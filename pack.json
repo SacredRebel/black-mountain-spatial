@@ -137,7 +137,6 @@
   },
   "dem": {
    "kind": "grid",
-   "file": "analysis/grids/dem.npz",
    "raster": "analysis/grids/dem.png",
    "meta": "analysis/grids/dem.json",
    "units": "m",
@@ -145,11 +144,10 @@
    "evidence": "measured",
    "method": "USGS 3DEP 5 m export (EPSG:3310) resampled bilinear to the pack frame",
    "generator": "scripts/land_layers.py",
-   "what": "ground elevation"
+   "what": "ground elevation (PNG + sidecar committed; npz rebuilt by the script \u2014 too large for the repository)"
   },
   "slope": {
    "kind": "grid",
-   "file": "analysis/grids/slope.npz",
    "raster": "analysis/grids/slope.png",
    "meta": "analysis/grids/slope.json",
    "units": "percent",
@@ -157,7 +155,7 @@
    "evidence": "modelled",
    "method": "3x3 gradient on the 5 m grid",
    "generator": "scripts/land_layers.py",
-   "what": "slope"
+   "what": "slope (PNG + sidecar committed; npz rebuilt by the script \u2014 too large for the repository)"
   },
   "aspect": {
    "kind": "grid",

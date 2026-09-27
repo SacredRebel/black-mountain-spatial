@@ -1,5 +1,5 @@
 
-import json, re, datetime
+import json, re, datetime, os
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.units import inch
 from reportlab.lib import colors
@@ -36,9 +36,11 @@ S = {
 }
 def P(t, s='p'): return Paragraph(t, S[s])
 
-def jpg(name, q=82):
+def jpg(name, q=int(os.environ.get('PDF_JPG_Q', '82'))):
     src = B+name; dst = B+name.replace('.png', '.jpg')
-    im = PILImage.open(src).convert('RGB'); im.save(dst, 'JPEG', quality=q, optimize=True)
+    im = PILImage.open(src).convert('RGB'); mw = int(os.environ.get('PDF_MAX_W', '0'))
+    if mw and im.width > mw: im = im.resize((mw, int(im.height*mw/im.width)), PILImage.LANCZOS)
+    im.save(dst, 'JPEG', quality=q, optimize=True)
     return dst, im.size
 
 def map_image(name, width=7.3*inch):
