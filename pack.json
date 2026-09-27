@@ -1,0 +1,339 @@
+{
+ "schema": 1,
+ "version": "0.1.0",
+ "id": "black-mountain",
+ "name": "Black Mountain Ranch",
+ "apn": "63 parcels: 035-0-020-010; 035-0-030-055 \u2026 -345; 035-0-350-015 \u2026 -335 (see parcels.csv)",
+ "situs": "Ojai-Santa Paula Road (SR-150), Upper Ojai, Ventura County, CA \u2014 south face of the valley, Sulphur Mountain crest and Lion Canyon",
+ "generated": "2026-09-27",
+ "crs": "EPSG:4326 for every GeoJSON; grids are in the pack frame below (5 m cells)",
+ "frame": {
+  "origin_lng": -119.246337,
+  "origin_lat": 34.403138,
+  "metres_per_deg_lng": 91946.072,
+  "metres_per_deg_lat": 110929.688,
+  "axes": "x east, y north, metres (equirectangular at origin_lat): lng = origin_lng + x/metres_per_deg_lng, lat = origin_lat + y/metres_per_deg_lat",
+  "note": "WGS84 meridional / prime-vertical radii at origin_lat (a=6378137, f=1/298.257223563), same convention as sulphur-mountain-world"
+ },
+ "aoi": {
+  "bbox": [
+   -119.246337,
+   34.403138,
+   -119.178341,
+   34.445242
+  ],
+  "note": "the 63 county parcel rings padded 300 m; every grid and terrain tile covers this box"
+ },
+ "spawn": {
+  "lng": -119.189025,
+  "lat": 34.432715,
+  "heading": 180,
+  "note": "the arrival lot on Ojai-Santa Paula Road (035-0-030-325), facing south up the mountain"
+ },
+ "layers": {
+  "survey": {
+   "file": "survey.geojson",
+   "authority": "survey",
+   "kind": "vector",
+   "evidence": "measured",
+   "units": "geometry",
+   "what": "EMPTY at v0.1 \u2014 no survey of record has been transcribed; when one exists it goes here and outranks the county rings"
+  },
+  "county": {
+   "file": "county.geojson",
+   "authority": "county",
+   "read": "2026-09-27",
+   "kind": "vector",
+   "evidence": "measured",
+   "units": "geometry",
+   "what": "63 assessor parcel rings with the per-parcel study attributes (zone, slope, bench, wells, hazards, program letter), county road centrelines and the county private-street layer. The rings are the working boundary until a survey exists; never used to site a structure"
+  },
+  "zoning": {
+   "file": "zoning.geojson",
+   "authority": "county",
+   "read": "2026-09-27",
+   "kind": "vector",
+   "evidence": "measured",
+   "units": "geometry",
+   "what": "zone designations (OS-40, OS-160, OS-20, AE-40 with overlay suffixes) and the HCWC, DKS, TRU, SRP, SOAR and scenic-corridor overlays"
+  },
+  "hazards": {
+   "file": "hazards.geojson",
+   "authority": "county / state / FEMA",
+   "read": "2026-09-27",
+   "kind": "vector",
+   "evidence": "measured",
+   "units": "geometry",
+   "what": "fire history perimeters, Very High fire severity (SRA), mapped landslides, CGS seismic zones, FEMA 100-yr floodplain, fault traces, fire stations. The 2017 Thomas Fire perimeter is missing from the county layer (gap)"
+  },
+  "water": {
+   "file": "water.geojson",
+   "authority": "county / DWR / USFWS / CalGEM",
+   "read": "2026-09-27",
+   "kind": "vector",
+   "evidence": "measured",
+   "units": "geometry",
+   "what": "surface water, NWI wetlands and ponds, DWR water wells, CalGEM oil and gas wells, the SCE 66 kV line, Casitas MWD boundary, DWR groundwater basin"
+  },
+  "habitat": {
+   "file": "habitat.geojson",
+   "authority": "county / NOAA",
+   "read": "2026-09-27",
+   "kind": "vector",
+   "evidence": "measured",
+   "units": "geometry",
+   "what": "WHR 2008 vegetation (grouped oak / riparian / chaparral / grassland / cropland), steelhead critical habitat, archaeological sensitivity classes, prominent ridgelines, cultural heritage points. CNDDB geometry is not redistributed (see docs/data-sources.md)"
+  },
+  "benches": {
+   "file": "benches.geojson",
+   "authority": "derived",
+   "kind": "vector",
+   "evidence": "modelled",
+   "units": "acres",
+   "generator": "scripts/vector_terrain.py",
+   "what": "every contiguous patch of ground under 20 % slope of 2 acres or more, with its acreage \u2014 the building ground"
+  },
+  "contours": {
+   "file": "contours.geojson",
+   "authority": "derived",
+   "kind": "vector",
+   "evidence": "measured",
+   "units": "ft",
+   "generator": "scripts/vector_terrain.py",
+   "what": "100-ft contours from the pack DEM (lightly smoothed)"
+  },
+  "program": {
+   "file": "program.geojson",
+   "authority": "proposal",
+   "kind": "vector",
+   "evidence": "derived",
+   "units": "geometry",
+   "generator": "scripts/build_layers.py",
+   "what": "the 18 program territories (letters A\u2013R) of the first-pass allocation, dissolved from their parcels, with concept lots, acres, gentle ground, why-here and permit path. For discussion"
+  },
+  "vision": {
+   "file": "vision.geojson",
+   "authority": "proposal",
+   "kind": "vector",
+   "evidence": "derived",
+   "units": "geometry",
+   "what": "one Point per program element at its anchor parcel: id, name, type, mode (vision), summary. Placeholders until each has a model \u2014 this pack carries no houses or structures yet"
+  },
+  "edits": {
+   "file": "edits.geojson",
+   "authority": "owner",
+   "kind": "vector",
+   "evidence": "derived",
+   "units": "geometry",
+   "note": "applied by the world on top of the record; grammar as sulphur-mountain-world (op + layer). Empty at v0.1"
+  },
+  "parcels": {
+   "file": "parcels.csv",
+   "authority": "county / derived",
+   "kind": "table",
+   "evidence": "measured",
+   "units": "acres, ft, %, m",
+   "what": "the 74-column per-parcel study table (zoning, overlays, hazards, terrain, water, habitat, culture, screening class) plus program letter and role"
+  },
+  "dem": {
+   "kind": "grid",
+   "file": "analysis/grids/dem.npz",
+   "raster": "analysis/grids/dem.png",
+   "meta": "analysis/grids/dem.json",
+   "units": "m",
+   "authority": "derived",
+   "evidence": "measured",
+   "method": "USGS 3DEP 5 m export (EPSG:3310) resampled bilinear to the pack frame",
+   "generator": "scripts/land_layers.py",
+   "what": "ground elevation"
+  },
+  "slope": {
+   "kind": "grid",
+   "file": "analysis/grids/slope.npz",
+   "raster": "analysis/grids/slope.png",
+   "meta": "analysis/grids/slope.json",
+   "units": "percent",
+   "authority": "derived",
+   "evidence": "modelled",
+   "method": "3x3 gradient on the 5 m grid",
+   "generator": "scripts/land_layers.py",
+   "what": "slope"
+  },
+  "aspect": {
+   "kind": "grid",
+   "raster": "analysis/grids/aspect.png",
+   "meta": "analysis/grids/aspect.json",
+   "units": "degrees clockwise from north",
+   "authority": "derived",
+   "evidence": "modelled",
+   "generator": "scripts/land_layers.py",
+   "what": "downslope direction (PNG + sidecar only; npz not committed, rebuild with the script)"
+  },
+  "hillshade": {
+   "kind": "grid",
+   "raster": "analysis/grids/hillshade.png",
+   "meta": "analysis/grids/hillshade.json",
+   "units": "normalised 0-1",
+   "authority": "derived",
+   "evidence": "modelled",
+   "generator": "scripts/land_layers.py",
+   "what": "hillshade, sun azimuth 315, altitude 45"
+  },
+  "landforms": {
+   "kind": "grid",
+   "file": "analysis/grids/landforms.npz",
+   "raster": "analysis/grids/landforms.png",
+   "meta": "analysis/grids/landforms.json",
+   "units": "class 1-6",
+   "authority": "derived",
+   "evidence": "modelled",
+   "method": "TPI radius 150 m, Weiss classes",
+   "generator": "scripts/land_layers.py",
+   "what": "landform class: 1 valley, 2 lower slope, 3 flat, 4 mid slope, 5 upper slope, 6 ridge"
+  },
+  "benches_grid": {
+   "kind": "grid",
+   "file": "analysis/grids/benches.npz",
+   "raster": "analysis/grids/benches.png",
+   "meta": "analysis/grids/benches.json",
+   "units": "acres",
+   "authority": "derived",
+   "evidence": "modelled",
+   "generator": "scripts/land_layers.py",
+   "what": "bench acreage per cell (0 = not a bench)"
+  },
+  "terrain": {
+   "kind": "terrarium",
+   "index": "terrain/index.json",
+   "template": "terrain/{z}/{x}/{y}.png",
+   "minzoom": 13,
+   "maxzoom": 16,
+   "source": "USGS 3DEP (best available; 1 m lidar where present) exported by USGS in EPSG:3857 one zoom at a time and terrarium-encoded \u2014 209 tiles, kept here so the ground loads with the pack",
+   "authority": "derived",
+   "evidence": "measured",
+   "units": "m",
+   "note": "z17 and a 1 m bake for the Phase 1 sites are B1 in docs/plans/ROADMAP.md"
+  },
+  "imagery": {
+   "kind": "xyz",
+   "template": "https://maps.ventura.org/arcgis/rest/services/SDs/2025UrbanAerial/MapServer/tile/{z}/{y}/{x}",
+   "maxzoom": 20,
+   "attribution": "Ventura County GIS \u2014 2025 Urban Aerial",
+   "captured": "2025",
+   "cors": "open",
+   "note": "streamed live, never committed; coverage of Upper Ojai to be confirmed \u2014 fall back to USGS NAIP (public domain) via https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+   "authority": "county",
+   "evidence": "measured",
+   "units": "rgb"
+  },
+  "imagery_fallback": {
+   "kind": "xyz",
+   "template": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+   "maxzoom": 16,
+   "attribution": "USGS National Map \u2014 NAIP (public domain)",
+   "authority": "USGS",
+   "evidence": "measured",
+   "units": "rgb",
+   "note": "streamed live, never committed"
+  },
+  "maps": {
+   "dir": "analysis/maps",
+   "kind": "plans",
+   "authority": "derived",
+   "evidence": "modelled",
+   "units": "image",
+   "generator": "scripts/render_maps.py",
+   "what": "the seven study maps of the framework document (aerial, zoning, terrain, hazards, water/energy/access, habitat/culture, program), JPEG"
+  },
+  "models": {
+   "dir": "models",
+   "authority": "proposal",
+   "kind": "table",
+   "evidence": "derived",
+   "units": "GLB",
+   "files": [],
+   "what": "EMPTY by decision at v0.1 \u2014 houses and structures are skipped; territories and points only"
+  }
+ },
+ "sources": [
+  {
+   "id": "county-gis",
+   "name": "Ventura County GIS (maps.ventura.org ArcGIS REST): SDs/Parcels/0; DataDownloads/LandUse 0-2; SDs/OverlayZones; DataDownloads/RegulatoryBoundaries; SDs/CV_Hazards/6; SDs/PlanningGIS_Hazzards 5,6,22; SDs/PWACalFireSRA; SDs/PWA_Floodplain; DataDownloads/Hazards 0-5; DataDownloads/Transportation/15 (+4); DataDownloads/SewerDistricts/11; DataDownloads/WaterDistricts; SDs/Groundwater; SDs/PlanningGIS_Resources 3,7,8,9,20,22,24,27; SDs/CV_PlanningGIs/8; SDs/PlanningGIS_Biological 3,4,10,12,13; DataDownloads/NaturalResources 0,2,3; SDs/CriticalFacilities/0",
+   "date": "read 2026-09-27",
+   "url": "https://maps.ventura.org/arcgis/rest/services/"
+  },
+  {
+   "id": "usgs-3dep",
+   "name": "USGS 3DEP elevation (3DEPElevation ImageServer): 5 m export for grids, EPSG:3857 exports for terrain tiles",
+   "date": "read 2026-09-27",
+   "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+   "licence": "public domain"
+  },
+  {
+   "id": "naip",
+   "name": "USDA NAIP orthoimagery via USGS National Map (basemap for the study maps; streamed, not committed)",
+   "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+   "licence": "public domain"
+  },
+  {
+   "id": "ordinance",
+   "name": "Ventura County Non-Coastal Zoning Ordinance, 9-16-25 edition \u2014 Sec. 8105-4 permitted-use matrix (OS column)",
+   "url": "https://docs.vcrma.org/images/pdf/planning/ordinances/VCNCZO_Current.pdf"
+  },
+  {
+   "id": "concept-boards",
+   "name": "Lemuria Life Network \u2014 Black Mountain Ranch master plan concept boards (September 2026): the 17 program elements and the 63 conceptual lot roles",
+   "date": "2026-09",
+   "note": "illustrative geometry; not kept in this repository"
+  }
+ ],
+ "reconciliation": [
+  {
+   "id": "no-survey",
+   "status": "open",
+   "what": "no survey of record transcribed; county rings are the boundary. Ranch roll acreage 3,380.2 vs GIS 3,365.6 (0.4 % drift)."
+  },
+  {
+   "id": "tru-overlay",
+   "status": "noted",
+   "what": "TRU overlay is 606 ac by the zone-string suffix and 326 ac by the county overlay layer; both are carried (parcels.csv)."
+  },
+  {
+   "id": "thomas-fire",
+   "status": "open",
+   "what": "the county fire-history layer stops before the 2017 Thomas Fire; add the CAL FIRE FRAP perimeter (B2)."
+  },
+  {
+   "id": "veg-2008",
+   "status": "noted",
+   "what": "vegetation is the county WHR 2008 layer and predates the 2017 fire; oak acreages are indicative until a canopy model is built from lidar (B3)."
+  },
+  {
+   "id": "idle-well",
+   "status": "open",
+   "what": "idle oil/gas well API 0411101380 on 035-0-350-075 (Lyon Canyon); CalGEM file review before any siting nearby."
+  },
+  {
+   "id": "central-lake",
+   "status": "resolved in the allocation",
+   "what": "the concept boards draw a central lake; no such water body exists and the watershed is steelhead critical habitat. The allocation uses the existing 3.1-ac pond on 035-0-030-205 and the 0.8-ac pond on -175."
+  }
+ ],
+ "rules": [
+  "survey beats county beats derived; a later date beats an earlier one only with a source",
+  "the county rings are the working boundary until a survey exists and are never used for siting",
+  "imagery is streamed by URL from its publishers and never bulk-copied here; terrain and grids are derived from public-domain USGS data",
+  "nothing here names a person: no owner names, no residents, no purchased data",
+  "the record is never rewritten: differences go in edits.geojson as dated, attributed features",
+  "no houses or structures are modelled at v0.1; the program is territories and points, marked proposal, for discussion"
+ ],
+ "pack_layers": {
+  "file": "pack-layers.json",
+  "kind": "table",
+  "authority": "derived",
+  "evidence": "modelled",
+  "units": "overlay registry",
+  "generator": "scripts/pack_manifest.py",
+  "what": "RGBA display rasters and drawable vector layers for the map UI"
+ }
+}

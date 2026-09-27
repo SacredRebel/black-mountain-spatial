@@ -1,0 +1,172 @@
+{
+ "schema": 1,
+ "pack_version": "0.1.0",
+ "generator": "scripts/pack_manifest.py",
+ "what": "Minimum a consumer can rely on without reading pack source.",
+ "semver": {
+  "patch": "data corrections that keep field names and meanings",
+  "minor": "new layers or new optional fields",
+  "major": "any published field or layer id removed or renamed"
+ },
+ "frame": {
+  "file": "pack.json",
+  "path": "frame",
+  "required_keys": [
+   "origin_lng",
+   "origin_lat",
+   "metres_per_deg_lng",
+   "metres_per_deg_lat",
+   "axes"
+  ],
+  "axes": "x east, y north, metres (equirectangular at origin_lat)",
+  "formulas": {
+   "lng": "origin_lng + east_m / metres_per_deg_lng",
+   "lat": "origin_lat + north_m / metres_per_deg_lat",
+   "east_m": "(lng - origin_lng) * metres_per_deg_lng",
+   "north_m": "(lat - origin_lat) * metres_per_deg_lat"
+  },
+  "worked_example": {
+   "east_m": 3000.0,
+   "north_m": 2000.0,
+   "lng": -119.21370917877017,
+   "lat": 34.4211674386116
+  }
+ },
+ "manifest": {
+  "file": "pack-layers.json",
+  "required_fields_all": [
+   "id",
+   "kind",
+   "path",
+   "bounds_lnglat",
+   "authority",
+   "evidence",
+   "units",
+   "legend",
+   "z"
+  ],
+  "required_fields_image": [
+   "id",
+   "kind",
+   "path",
+   "bounds_lnglat",
+   "authority",
+   "evidence",
+   "units",
+   "legend",
+   "z",
+   "data_raster"
+  ],
+  "required_fields_geojson": [
+   "id",
+   "kind",
+   "path",
+   "bounds_lnglat",
+   "authority",
+   "evidence",
+   "units",
+   "legend",
+   "z",
+   "style_by"
+  ],
+  "legend_min_stops_or_categories": 2,
+  "bounds_lnglat": "[west, south, east, north] in EPSG:4326"
+ },
+ "raster": {
+  "encoding": "uint16 greyscale PNG",
+  "nodata": 65535,
+  "row_order_png": "north_to_south (PNG row 0 = north edge)",
+  "col_order": "west_to_east",
+  "npz_axes": "row = north ascending (south at index 0), col = east ascending",
+  "png_to_npz_row": "i = nrows - 1 - png_row",
+  "decode": "if pixel == 65535: nodata; else value = value_min + (pixel / 65534) * (value_max - value_min)",
+  "sidecar_required": [
+   "ncols",
+   "nrows",
+   "value_min",
+   "value_max",
+   "nodata",
+   "bounds_lnglat",
+   "decode",
+   "raster"
+  ],
+  "cell_m": 5.0,
+  "grid_bounds_lnglat": [
+   -119.246337,
+   34.403138,
+   -119.178308,
+   34.4452818
+  ],
+  "worked_example": {
+   "layer": "dem",
+   "sidecar": "analysis/grids/dem.json",
+   "png": "analysis/grids/dem.png",
+   "png_row": 400,
+   "png_col": 600,
+   "pixel": 17970,
+   "decoded_value": 379.9619122277385,
+   "npz_row": 534,
+   "npz_value": 379.9600524902344,
+   "max_abs_diff": 0.02
+  }
+ },
+ "terrain": {
+  "index": "terrain/index.json",
+  "template": "terrain/{z}/{x}/{y}.png",
+  "encoding": "terrarium: elevation_m = (R*256 + G + B/256) - 32768",
+  "zooms": [
+   13,
+   16
+  ]
+ },
+ "units_notes": {
+  "geometry": "EPSG:4326 unless a layer states pack-frame metres",
+  "grid_values": "see each sidecar units field",
+  "proposal": "authority=proposal layers (program, vision) are for discussion; not measured ground, not an entitlement"
+ },
+ "compatibility": {
+  "baseline_version": "0.1.0",
+  "baseline_pack_layer_ids": [
+   "aspect",
+   "benches",
+   "benches_grid",
+   "contours",
+   "county",
+   "dem",
+   "edits",
+   "habitat",
+   "hazards",
+   "hillshade",
+   "imagery",
+   "imagery_fallback",
+   "landforms",
+   "maps",
+   "models",
+   "parcels",
+   "program",
+   "slope",
+   "survey",
+   "terrain",
+   "vision",
+   "water",
+   "zoning"
+  ],
+  "baseline_manifest_ids": [
+   "terrain",
+   "slope_classes",
+   "landforms",
+   "benches_raster",
+   "county",
+   "zoning",
+   "hazards",
+   "water",
+   "habitat",
+   "benches",
+   "contours",
+   "program",
+   "vision",
+   "edits",
+   "survey"
+  ]
+ }
+}

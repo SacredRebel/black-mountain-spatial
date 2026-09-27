@@ -1,0 +1,32 @@
+{
+ "id": "dem",
+ "kind": "grid",
+ "units": "m",
+ "what": "ground elevation",
+ "method": "USGS 3DEP 5 m, bilinear to pack frame",
+ "ncols": 1251,
+ "nrows": 935,
+ "cell_m": 5.0,
+ "origin_east_m": 0.0,
+ "origin_north_m": 0.0,
+ "bounds_lnglat": [
+  -119.246337,
+  34.403138,
+  -119.178308,
+  34.4452818
+ ],
+ "axes": "row = north ascending (south at index 0), col = east ascending",
+ "row_order": "north_to_south",
+ "encoding": "uint16 greyscale PNG",
+ "nodata": 65535,
+ "value_min": 198.49188232421875,
+ "value_max": 860.2869262695312,
+ "decode": "value = value_min + (pixel / 65534) * (value_max - value_min); 65535 = nodata",
+ "raster": "analysis/grids/dem.png",
+ "npz": "analysis/grids/dem.npz",
+ "authority": "derived",
+ "evidence": "measured",
+ "generator": "scripts/land_layers.py",
+ "source": "USGS 3DEP (5 m export, EPSG:3310) resampled bilinear to the pack frame",
+ "generated": "2026-09-27"
+}

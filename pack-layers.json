@@ -1,0 +1,1157 @@
+{
+ "schema": 1,
+ "generator": "scripts/pack_manifest.py",
+ "layers": [
+  {
+   "id": "terrain",
+   "label": "Terrain hillshade",
+   "group": "terrain",
+   "kind": "image",
+   "path": "analysis/display/terrain.png",
+   "data_raster": "analysis/grids/hillshade.json",
+   "bounds_lnglat": [
+    -119.246337,
+    34.403138,
+    -119.178308,
+    34.4452818
+   ],
+   "z": 8,
+   "opacity_default": 0.85,
+   "units": "normalised hillshade 0-1",
+   "authority": "derived",
+   "evidence": "measured",
+   "legend": {
+    "type": "ramp",
+    "stops": [
+     {
+      "value": 0.0,
+      "rgba": [
+       0,
+       0,
+       0,
+       255
+      ],
+      "label": "0"
+     },
+     {
+      "value": 0.5,
+      "rgba": [
+       128,
+       128,
+       128,
+       255
+      ],
+      "label": "0.5"
+     },
+     {
+      "value": 1.0,
+      "rgba": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "label": "1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "slope_classes",
+   "label": "Slope classes",
+   "group": "terrain",
+   "kind": "image",
+   "path": "analysis/display/slope_classes.png",
+   "data_raster": "analysis/grids/slope.json",
+   "bounds_lnglat": [
+    -119.246337,
+    34.403138,
+    -119.178308,
+    34.4452818
+   ],
+   "z": 9,
+   "opacity_default": 0.6,
+   "units": "percent",
+   "authority": "derived",
+   "evidence": "modelled",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": 0,
+      "rgba": [
+       89,
+       184,
+       89,
+       170
+      ],
+      "label": "under 15 %"
+     },
+     {
+      "value": 15,
+      "rgba": [
+       242,
+       217,
+       89,
+       170
+      ],
+      "label": "15\u201330 %"
+     },
+     {
+      "value": 30,
+      "rgba": [
+       219,
+       107,
+       89,
+       170
+      ],
+      "label": "over 30 %"
+     }
+    ]
+   }
+  },
+  {
+   "id": "landforms",
+   "label": "Landforms (TPI)",
+   "group": "terrain",
+   "kind": "image",
+   "path": "analysis/display/landforms.png",
+   "data_raster": "analysis/grids/landforms.json",
+   "bounds_lnglat": [
+    -119.246337,
+    34.403138,
+    -119.178308,
+    34.4452818
+   ],
+   "z": 9,
+   "opacity_default": 0.6,
+   "units": "class",
+   "authority": "derived",
+   "evidence": "modelled",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": 1,
+      "rgba": [
+       49,
+       130,
+       189,
+       170
+      ],
+      "label": "valley"
+     },
+     {
+      "value": 2,
+      "rgba": [
+       158,
+       202,
+       225,
+       170
+      ],
+      "label": "lower slope"
+     },
+     {
+      "value": 3,
+      "rgba": [
+       247,
+       247,
+       247,
+       90
+      ],
+      "label": "flat"
+     },
+     {
+      "value": 4,
+      "rgba": [
+       253,
+       208,
+       162,
+       170
+      ],
+      "label": "mid slope"
+     },
+     {
+      "value": 5,
+      "rgba": [
+       230,
+       85,
+       13,
+       170
+      ],
+      "label": "upper slope"
+     },
+     {
+      "value": 6,
+      "rgba": [
+       165,
+       15,
+       21,
+       170
+      ],
+      "label": "ridge"
+     }
+    ]
+   }
+  },
+  {
+   "id": "benches_raster",
+   "label": "Benches (raster)",
+   "group": "terrain",
+   "kind": "image",
+   "path": "analysis/display/benches.png",
+   "data_raster": "analysis/grids/benches.json",
+   "bounds_lnglat": [
+    -119.246337,
+    34.403138,
+    -119.178308,
+    34.4452818
+   ],
+   "z": 10,
+   "opacity_default": 0.6,
+   "units": "acres",
+   "authority": "derived",
+   "evidence": "modelled",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": 0,
+      "rgba": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "label": "not a bench"
+     },
+     {
+      "value": 2,
+      "rgba": [
+       255,
+       255,
+       255,
+       150
+      ],
+      "label": "bench, 2 ac or more"
+     }
+    ]
+   }
+  },
+  {
+   "id": "county",
+   "label": "Parcels and roads",
+   "group": "boundary",
+   "kind": "geojson",
+   "path": "county.geojson",
+   "style_by": "layer",
+   "bounds_lnglat": [
+    -119.246337,
+    34.403138,
+    -119.178341,
+    34.445242
+   ],
+   "z": 20,
+   "opacity_default": 1.0,
+   "units": "geometry",
+   "authority": "county",
+   "evidence": "measured",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "parcel",
+      "rgba": [
+       255,
+       214,
+       0,
+       255
+      ],
+      "label": "assessor parcel ring"
+     },
+     {
+      "value": "road",
+      "rgba": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "label": "road centreline"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zoning",
+   "label": "Zoning and overlays",
+   "group": "regulatory",
+   "kind": "geojson",
+   "path": "zoning.geojson",
+   "style_by": "base_zone",
+   "bounds_lnglat": [
+    -119.246337,
+    34.403138,
+    -119.178341,
+    34.445242
+   ],
+   "z": 11,
+   "opacity_default": 0.6,
+   "units": "geometry",
+   "authority": "county",
+   "evidence": "measured",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "OS-40 ac",
+      "rgba": [
+       207,
+       232,
+       194,
+       160
+      ],
+      "label": "OS-40"
+     },
+     {
+      "value": "OS-160 ac",
+      "rgba": [
+       143,
+       191,
+       132,
+       160
+      ],
+      "label": "OS-160"
+     },
+     {
+      "value": "OS-20 ac",
+      "rgba": [
+       234,
+       245,
+       220,
+       160
+      ],
+      "label": "OS-20"
+     },
+     {
+      "value": "AE-40 ac",
+      "rgba": [
+       242,
+       220,
+       174,
+       160
+      ],
+      "label": "AE-40"
+     },
+     {
+      "value": null,
+      "rgba": [
+       31,
+       111,
+       139,
+       60
+      ],
+      "label": "overlay (kind: HCWC, DKS, TRU, SRP, SOAR, SCENIC)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hazards",
+   "label": "Hazards",
+   "group": "hazards",
+   "kind": "geojson",
+   "path": "hazards.geojson",
+   "style_by": "layer",
+   "bounds_lnglat": [
+    -119.24634,
+    34.40314,
+    -119.17834,
+    34.44524
+   ],
+   "z": 12,
+   "opacity_default": 0.7,
+   "units": "geometry",
+   "authority": "county / state / FEMA",
+   "evidence": "measured",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "fire_history",
+      "rgba": [
+       255,
+       152,
+       0,
+       90
+      ],
+      "label": "wildfire perimeter"
+     },
+     {
+      "value": "fire_severity",
+      "rgba": [
+       213,
+       0,
+       0,
+       40
+      ],
+      "label": "Very High fire severity (all)"
+     },
+     {
+      "value": "landslide",
+      "rgba": [
+       141,
+       110,
+       99,
+       180
+      ],
+      "label": "mapped landslide"
+     },
+     {
+      "value": "seismic_zone",
+      "rgba": [
+       78,
+       52,
+       46,
+       90
+      ],
+      "label": "CGS seismic zone"
+     },
+     {
+      "value": "floodplain",
+      "rgba": [
+       30,
+       136,
+       229,
+       180
+      ],
+      "label": "FEMA 100-yr floodplain"
+     },
+     {
+      "value": "fault",
+      "rgba": [
+       213,
+       0,
+       0,
+       255
+      ],
+      "label": "fault trace"
+     },
+     {
+      "value": "fire_station",
+      "rgba": [
+       183,
+       28,
+       28,
+       255
+      ],
+      "label": "fire station"
+     }
+    ]
+   }
+  },
+  {
+   "id": "water",
+   "label": "Water and energy",
+   "group": "water",
+   "kind": "geojson",
+   "path": "water.geojson",
+   "style_by": "layer",
+   "bounds_lnglat": [
+    -119.24634,
+    34.40314,
+    -119.17834,
+    34.44524
+   ],
+   "z": 13,
+   "opacity_default": 0.7,
+   "units": "geometry",
+   "authority": "county / DWR / USFWS / CalGEM",
+   "evidence": "measured",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "surface_water",
+      "rgba": [
+       79,
+       195,
+       247,
+       230
+      ],
+      "label": "surface water"
+     },
+     {
+      "value": "wetland",
+      "rgba": [
+       38,
+       198,
+       218,
+       160
+      ],
+      "label": "NWI wetland / pond"
+     },
+     {
+      "value": "water_well",
+      "rgba": [
+       0,
+       229,
+       255,
+       255
+      ],
+      "label": "water well"
+     },
+     {
+      "value": "oil_gas_well",
+      "rgba": [
+       0,
+       0,
+       0,
+       255
+      ],
+      "label": "oil / gas well"
+     },
+     {
+      "value": "transmission_line",
+      "rgba": [
+       255,
+       0,
+       255,
+       255
+      ],
+      "label": "SCE 66 kV line"
+     },
+     {
+      "value": "district_boundary",
+      "rgba": [
+       255,
+       235,
+       59,
+       255
+      ],
+      "label": "Casitas MWD"
+     },
+     {
+      "value": "groundwater_basin",
+      "rgba": [
+       178,
+       255,
+       89,
+       120
+      ],
+      "label": "groundwater basin"
+     }
+    ]
+   }
+  },
+  {
+   "id": "habitat",
+   "label": "Habitat and culture",
+   "group": "habitat",
+   "kind": "geojson",
+   "path": "habitat.geojson",
+   "style_by": "group",
+   "bounds_lnglat": [
+    -119.24634,
+    34.40314,
+    -119.17834,
+    34.44524
+   ],
+   "z": 11,
+   "opacity_default": 0.6,
+   "units": "geometry",
+   "authority": "county / NOAA",
+   "evidence": "measured",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "oak",
+      "rgba": [
+       46,
+       125,
+       50,
+       180
+      ],
+      "label": "oak woodland"
+     },
+     {
+      "value": "riparian",
+      "rgba": [
+       0,
+       137,
+       123,
+       180
+      ],
+      "label": "riparian"
+     },
+     {
+      "value": "chaparral",
+      "rgba": [
+       197,
+       179,
+       88,
+       150
+      ],
+      "label": "chaparral / scrub"
+     },
+     {
+      "value": "grassland",
+      "rgba": [
+       245,
+       230,
+       163,
+       150
+      ],
+      "label": "grassland"
+     },
+     {
+      "value": "cropland",
+      "rgba": [
+       224,
+       201,
+       166,
+       150
+      ],
+      "label": "cropland"
+     },
+     {
+      "value": null,
+      "rgba": [
+       21,
+       101,
+       192,
+       120
+      ],
+      "label": "critical habitat / archaeology / ridgeline (layer field)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "benches",
+   "label": "Benches (2 ac or more)",
+   "group": "terrain",
+   "kind": "geojson",
+   "path": "benches.geojson",
+   "style_by": "acres",
+   "bounds_lnglat": [
+    -119.2463098,
+    34.4031605,
+    -119.1783352,
+    34.4452593
+   ],
+   "z": 14,
+   "opacity_default": 0.8,
+   "units": "acres",
+   "authority": "derived",
+   "evidence": "modelled",
+   "legend": {
+    "type": "ramp",
+    "stops": [
+     {
+      "value": 2,
+      "rgba": [
+       255,
+       255,
+       255,
+       120
+      ],
+      "label": "2 ac"
+     },
+     {
+      "value": 20,
+      "rgba": [
+       255,
+       255,
+       255,
+       200
+      ],
+      "label": "20 ac"
+     },
+     {
+      "value": 75,
+      "rgba": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "label": "75 ac"
+     }
+    ]
+   }
+  },
+  {
+   "id": "contours",
+   "label": "Contours 100 ft",
+   "group": "terrain",
+   "kind": "geojson",
+   "path": "contours.geojson",
+   "style_by": "index",
+   "bounds_lnglat": [
+    -119.2463098,
+    34.4031605,
+    -119.1783352,
+    34.4452593
+   ],
+   "z": 15,
+   "opacity_default": 0.8,
+   "units": "ft",
+   "authority": "derived",
+   "evidence": "measured",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": false,
+      "rgba": [
+       58,
+       42,
+       16,
+       140
+      ],
+      "label": "100 ft"
+     },
+     {
+      "value": true,
+      "rgba": [
+       58,
+       42,
+       16,
+       255
+      ],
+      "label": "500 ft index"
+     }
+    ]
+   }
+  },
+  {
+   "id": "program",
+   "label": "Program territories (proposal)",
+   "group": "proposal",
+   "kind": "geojson",
+   "path": "program.geojson",
+   "style_by": "letter",
+   "bounds_lnglat": [
+    -119.243073,
+    34.405842,
+    -119.181605,
+    34.442538
+   ],
+   "z": 16,
+   "opacity_default": 0.6,
+   "units": "geometry",
+   "authority": "proposal",
+   "evidence": "derived",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "A",
+      "rgba": [
+       230,
+       192,
+       74,
+       150
+      ],
+      "label": "A Founders Estates"
+     },
+     {
+      "value": "B",
+      "rgba": [
+       124,
+       196,
+       107,
+       150
+      ],
+      "label": "B Earth Village Pods"
+     },
+     {
+      "value": "C",
+      "rgba": [
+       63,
+       143,
+       214,
+       150
+      ],
+      "label": "C Lemuria World Resort & Wellness"
+     },
+     {
+      "value": "D",
+      "rgba": [
+       79,
+       181,
+       176,
+       150
+      ],
+      "label": "D Healing Campus"
+     },
+     {
+      "value": "E",
+      "rgba": [
+       142,
+       107,
+       199,
+       150
+      ],
+      "label": "E Retreat Center"
+     },
+     {
+      "value": "F",
+      "rgba": [
+       201,
+       79,
+       143,
+       150
+      ],
+      "label": "F Majestic Studios"
+     },
+     {
+      "value": "G",
+      "rgba": [
+       242,
+       140,
+       40,
+       150
+      ],
+      "label": "G White Buffalo Temple & Indigenous Wisdom Center"
+     },
+     {
+      "value": "H",
+      "rgba": [
+       155,
+       197,
+       61,
+       150
+      ],
+      "label": "H Regenerative Agriculture"
+     },
+     {
+      "value": "I",
+      "rgba": [
+       184,
+       217,
+       122,
+       150
+      ],
+      "label": "I Farm Community"
+     },
+     {
+      "value": "J",
+      "rgba": [
+       90,
+       169,
+       230,
+       150
+      ],
+      "label": "J Partner Campuses"
+     },
+     {
+      "value": "K",
+      "rgba": [
+       245,
+       208,
+       0,
+       150
+      ],
+      "label": "K Energy & Tech Infrastructure"
+     },
+     {
+      "value": "L",
+      "rgba": [
+       224,
+       90,
+       78,
+       150
+      ],
+      "label": "L Lemuria Village (arrival)"
+     },
+     {
+      "value": "M",
+      "rgba": [
+       212,
+       163,
+       115,
+       150
+      ],
+      "label": "M Chalets / Ridge Retreat"
+     },
+     {
+      "value": "N",
+      "rgba": [
+       160,
+       82,
+       45,
+       150
+      ],
+      "label": "N Equestrian & Ranch Life"
+     },
+     {
+      "value": "O",
+      "rgba": [
+       47,
+       125,
+       225,
+       150
+      ],
+      "label": "O Water & Recreation"
+     },
+     {
+      "value": "P",
+      "rgba": [
+       108,
+       199,
+       161,
+       150
+      ],
+      "label": "P Healing Gardens"
+     },
+     {
+      "value": "Q",
+      "rgba": [
+       200,
+       182,
+       255,
+       150
+      ],
+      "label": "Q Research & Demonstration"
+     },
+     {
+      "value": "R",
+      "rgba": [
+       61,
+       122,
+       74,
+       150
+      ],
+      "label": "R Conservation Sanctuary"
+     }
+    ]
+   }
+  },
+  {
+   "id": "vision",
+   "label": "Program points (proposal)",
+   "group": "proposal",
+   "kind": "geojson",
+   "path": "vision.geojson",
+   "style_by": "type",
+   "bounds_lnglat": [
+    -119.241305,
+    34.4167,
+    -119.1855,
+    34.433314
+   ],
+   "z": 30,
+   "opacity_default": 1.0,
+   "units": "geometry",
+   "authority": "proposal",
+   "evidence": "derived",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "residential",
+      "rgba": [
+       230,
+       192,
+       74,
+       255
+      ],
+      "label": "residential"
+     },
+     {
+      "value": "hospitality",
+      "rgba": [
+       63,
+       143,
+       214,
+       255
+      ],
+      "label": "hospitality"
+     },
+     {
+      "value": "wellness",
+      "rgba": [
+       79,
+       181,
+       176,
+       255
+      ],
+      "label": "wellness"
+     },
+     {
+      "value": "creative",
+      "rgba": [
+       201,
+       79,
+       143,
+       255
+      ],
+      "label": "creative"
+     },
+     {
+      "value": "ceremonial",
+      "rgba": [
+       242,
+       140,
+       40,
+       255
+      ],
+      "label": "ceremonial"
+     },
+     {
+      "value": "agriculture",
+      "rgba": [
+       155,
+       197,
+       61,
+       255
+      ],
+      "label": "agriculture"
+     },
+     {
+      "value": "community",
+      "rgba": [
+       224,
+       90,
+       78,
+       255
+      ],
+      "label": "community"
+     },
+     {
+      "value": "infrastructure",
+      "rgba": [
+       245,
+       208,
+       0,
+       255
+      ],
+      "label": "infrastructure"
+     },
+     {
+      "value": "recreation",
+      "rgba": [
+       47,
+       125,
+       225,
+       255
+      ],
+      "label": "recreation"
+     },
+     {
+      "value": "conservation",
+      "rgba": [
+       61,
+       122,
+       74,
+       255
+      ],
+      "label": "conservation"
+     }
+    ]
+   }
+  },
+  {
+   "id": "edits",
+   "label": "Owner edits",
+   "group": "record",
+   "kind": "geojson",
+   "path": "edits.geojson",
+   "style_by": "op",
+   "bounds_lnglat": [
+    -119.246337,
+    34.403138,
+    -119.178341,
+    34.445242
+   ],
+   "z": 40,
+   "opacity_default": 1.0,
+   "units": "geometry",
+   "authority": "owner",
+   "evidence": "derived",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "add",
+      "rgba": [
+       0,
+       200,
+       83,
+       255
+      ],
+      "label": "add"
+     },
+     {
+      "value": "remove",
+      "rgba": [
+       213,
+       0,
+       0,
+       255
+      ],
+      "label": "remove"
+     }
+    ]
+   }
+  },
+  {
+   "id": "survey",
+   "label": "Survey",
+   "group": "boundary",
+   "kind": "geojson",
+   "path": "survey.geojson",
+   "style_by": "kind",
+   "bounds_lnglat": [
+    -119.246337,
+    34.403138,
+    -119.178341,
+    34.445242
+   ],
+   "z": 25,
+   "opacity_default": 1.0,
+   "units": "geometry",
+   "authority": "survey",
+   "evidence": "measured",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "boundary",
+      "rgba": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "label": "surveyed boundary"
+     },
+     {
+      "value": "monument",
+      "rgba": [
+       255,
+       214,
+       0,
+       255
+      ],
+      "label": "monument"
+     }
+    ]
+   }
+  }
+ ],
+ "not_drawable": {
+  "parcels": "CSV study table, not geometry",
+  "imagery": "streamed XYZ tiles, never committed",
+  "terrain (tiles)": "terrarium pyramid the world walks on; hillshade display is the drawable",
+  "maps": "JPEG plans for documents, not georeferenced overlays (bounds are the frame AOI \u00b1 legend strip)",
+  "models": "empty at v0.1"
+ },
+ "pack_aliases": {
+  "terrain_hillshade": "terrain",
+  "benches_grid": "benches_raster"
+ }
+}
