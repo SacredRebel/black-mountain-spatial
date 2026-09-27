@@ -23,10 +23,11 @@
  "value_max": 278.28143310546875,
  "decode": "value = value_min + (pixel / 65534) * (value_max - value_min); 65535 = nodata",
  "raster": "analysis/grids/slope.png",
- "npz": "analysis/grids/slope.npz",
+ "npz": null,
  "authority": "derived",
  "evidence": "modelled",
  "generator": "scripts/land_layers.py",
  "source": "USGS 3DEP (5 m export, EPSG:3310) resampled bilinear to the pack frame",
- "generated": "2026-09-27"
+ "generated": "2026-09-27",
+ "note": "npz not committed; python scripts/land_layers.py rebuilds it"
 }
