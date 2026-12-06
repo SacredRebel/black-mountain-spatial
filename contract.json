@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "pack_version": "0.1.0",
+ "pack_version": "0.2.0",
  "generator": "scripts/pack_manifest.py",
  "what": "Minimum a consumer can rely on without reading pack source.",
  "semver": {
@@ -168,6 +168,46 @@
    "vision",
    "edits",
    "survey"
+  ],
+  "v0_2_added_pack_layer_ids": [
+   "drainage",
+   "scenarios",
+   "sites",
+   "structures",
+   "twin",
+   "walkable"
+  ],
+  "v0_2_added_manifest_ids": [
+   "drainage",
+   "sites",
+   "structures",
+   "walkable"
   ]
+ },
+ "twin": {
+  "bundle": "twin/data/twin.json",
+  "schema": 1,
+  "coordinates": "pack-frame metres (x east, y north), 0.1 m",
+  "heights": "uint16 little-endian rows north to south; z = terrain.zmin + v / 65535 * (terrain.zmax - terrain.zmin)",
+  "buildings_required": [
+   "id",
+   "type",
+   "scenario",
+   "x",
+   "y",
+   "rot",
+   "w",
+   "d",
+   "storeys",
+   "storey_h",
+   "roof",
+   "pad_z",
+   "base_z",
+   "tier",
+   "enterable",
+   "rooms"
+  ],
+  "rot": "radians, counter-clockwise from east; local width along rot, door on the local -depth side",
+  "scenarios_cumulative": true
  }
 }

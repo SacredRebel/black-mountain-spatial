@@ -1,0 +1,74 @@
+# The living twin — Black Mountain on its own ground
+
+`twin/index.html` is a walkable, geographically grounded twin of Black Mountain Ranch built only from
+this pack. You can fly over the 3,380 acres, walk them at eye height, switch between the land as
+recorded and three future scenarios, walk into every proposed building, read what governs any spot
+of ground, and leave notes for the community on the place they are about.
+
+Everything under your feet is real (USGS 3DEP 5 m ground, the county record, FEMA, CGS, CAL FIRE,
+DWR, NWI, CalGEM, NOAA). Everything standing on it is a concept: `authority: proposal`, placed by
+script, not surveyed, not engineered, not entitled.
+
+## Run it
+
+    python scripts/build_twin.py        # regenerates the twin bundle and the four new pack layers
+    python scripts/twin_manifest.py     # registers them in pack.json, pack-layers.json, contract.json
+    python scripts/check_pack.py        # green
+    python -m http.server 8000          # then open http://localhost:8000/twin/
+
+three.js 0.170.0 loads from jsDelivr; nothing else leaves the page. The page needs WebGL.
+
+## What you can do
+
+| | |
+|---|---|
+| **Fly over** | Drag to pan, right-drag or two fingers to orbit, wheel or pinch to zoom. Territory letters A–R float over their anchors; click one for its program. |
+| **Walk** | `V` or the Walk button. Click the view to steer with the mouse (or drag), `W A S D` / arrows to move, `Shift` to run, `Q`/`R` to turn. On a phone: the joystick moves, dragging looks. Heights follow the ground; buildings and interior walls are solid. |
+| **Guided walk** | The 1.46 km least-cost walk from the arrival lot on SR-150 to the ceremonial bench (G): 125 m of climb, no step steeper than 29.5 %. |
+| **Go to…** | Nine stops: arrival lot, ceremonial bench, Founders Estates, studio bench, market farm, the pond, the retreat bench, Lion Canyon gardens, the ridge chalets. The minimap jumps anywhere. |
+| **Scenarios** | `1`–`4` or the bar at the top. Each includes the one before it. Buildings, access drives, trees cleared for them and the metrics change together. |
+| **Enter a building** | Walk up to a front door (`E` or tap the prompt), or Inspect → *Walk inside*. Rooms are laid out from the building's program with labels and furniture blocks; two- and three-storey buildings have level buttons. |
+| **Inspect** | Click any ground: elevation, slope, parcel (APN, zoning, General Plan, gentle acres, wells, oak, fire, nearest road), program territory and permit path, vegetation, overlays, bench, nearest modelled drainage, hazards, critical habitat, wetlands, fires that burned it. Click a building: footprint, height, floor area, units or keys, pad and grade change, permit tier, rooms and its constraint flags. |
+| **Layers** | Land record (parcels, territories, zoning, overlays, building ground, contours), hazards (fire severity, fire history, floodplain, landslide and liquefaction, faults), water (modelled drainage, wetlands and ponds, water wells, oil and gas wells), ecology (vegetation, critical habitat, ridgelines, archaeological sensitivity), infrastructure (roads, the 66 kV line, new drives, 100-ft fuel modification, the walk). |
+| **Notes** | *Add a note* on any spot or building: idea, concern, question, proposed change, ecology observation. Each note keeps the scenario it was written in. Published as a Claude artifact, notes are shared with everyone the owner shares it with and walkers see each other live; opened from this repository, notes stay in the browser and copy out as GeoJSON in the `edits.geojson` spirit (`authority: community`). |
+
+## The four scenarios
+
+| | name | permit tier | what stands | buildings | units / keys | floor area |
+|---|---|---|---|---|---|---|
+| Today | the land as recorded | — | nothing drawn (existing structures are not in the record: B7) | 0 | 0 / 0 | 0 |
+| Phase 1 · Foundation | buildable now | Tier 1, by right | ten estate residences + ADUs, market farm and farm HQ, farmworker dwellings, tanks, accessory solar + storage, a stable, the farm stand | 33 | 20 / 0 | 115,367 sf |
+| Phase 2 · Expansion | conditional use permit | Tier 2 (+ Tier 1) | earth-village pods, ridge chalets, retreat lodge + spa + cabins, healing campus, ceremonial dome + wisdom centre, filming facility, partner campuses, energy hub, equestrian centre, boathouse, healing gardens, research sheds | 99 | 35 / 42 | 352,453 sf |
+| Phase 3 · Full vision | GPA + SOAR vote | Tier 3 | resort hotel wings, commercial village, studio complex, 64 cluster homes | 185 | 99 / 142 | 727,123 sf |
+
+The phase names follow the Lemuria masterplan (Foundation, Expansion, mature ecosystem); the tiers follow
+`docs/entitlement-ladder.md`. Metrics per scenario — impervious acres, fuel-modification acres and the oak
+woodland inside it, buildings in the Very High fire zone and on mapped landslides, water, energy, solar,
+daily trips, ranch left open — are in `scenarios.json` with every assumption written out.
+
+## How buildings are placed (and what that does not mean)
+
+For each territory the script finds the largest patch of buildable ground (a bench under 20 % or ground
+under 15 %, outside the FEMA 100-year floodplain, 30 m from modelled streams and NWI wetlands, clear of
+roads) and takes its most interior point as the site anchor (`sites.geojson`). Buildings of each scenario
+are placed nearest-first around the anchor, long side along the contour, on a pad at the highest ground
+under the footprint, with spacing per type. Access drives are least-cost paths from the anchor to the
+nearest road with no step steeper than 16 % (22 % where nothing else reaches).
+
+Mapped landslide deposits cover most of the mid-mountain benches. They are not excluded — they are where
+the gentle ground is — but every building on one is flagged, and the twin says *geotechnical study first*.
+The whole ranch is a Very High fire hazard severity zone; every habitable building carries that flag.
+
+None of this is a site plan. It is a way for the community to see, at true scale and on true ground, what
+each tier of the vision would put where, and what it would cost the land.
+
+## Files
+
+| file | what |
+|---|---|
+| `twin/index.html` | the twin (one page, no build step) |
+| `twin/data/twin.json` | layers in pack-frame metres, buildings, drives, walk, scenarios, tours |
+| `twin/data/terrain10.bin`, `terrain20.bin` | uint16 height grids (10 m desktop, 20 m phones), north row first |
+| `twin/data/drape.jpg` | derived cartography: WHR vegetation × hillshade, NWI wetlands, modelled drainage, ponds, roads. No imagery |
+| `drainage.geojson`, `walkable.geojson`, `sites.geojson`, `structures.geojson`, `scenarios.json` | the pack layers behind it (B4, B1, B6, B8 first passes) |
+| `scripts/build_twin.py`, `scripts/twin_manifest.py` | the generators |
