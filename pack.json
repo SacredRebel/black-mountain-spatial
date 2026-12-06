@@ -304,7 +304,7 @@
    "evidence": "derived",
    "units": "pack-frame metres",
    "generator": "scripts/build_twin.py",
-   "what": "the walkable-twin bundle read by twin/index.html: simplified layers in pack-frame metres, 10 m and 20 m height grids (twin/data/terrain10.bin, terrain20.bin), a derived cartographic drape (vegetation \u00d7 hillshade, water, roads \u2014 no imagery), buildings, drives, the walk route, scenarios and tours"
+   "what": "the walkable-twin bundle read by twin/index.html: simplified layers in pack-frame metres, 10 m and 20 m height grids (twin/data/terrain10.png, terrain20.png; v = R*256 + G), a derived cartographic drape (vegetation \u00d7 hillshade, water, roads \u2014 no imagery), buildings, drives, the walk route, scenarios and tours"
   }
  },
  "sources": [
@@ -387,6 +387,7 @@
   "imagery is streamed by URL from its publishers and never bulk-copied here; terrain and grids are derived from public-domain USGS data",
   "nothing here names a person: no owner names, no residents, no purchased data",
   "the record is never rewritten: differences go in edits.geojson as dated, attributed features",
+  "structures are conceptual massing only (structures.geojson, authority proposal): placed by script on gentle ground, labelled not surveyed, not engineered and not entitled; the twin shows them only inside a named scenario",
   "structures are conceptual massing only (structures.geojson, authority proposal): placed by script on gentle ground, labelled not surveyed, not engineered and not entitled; the twin shows them only inside a named scenario"
  ],
  "pack_layers": {

@@ -178,11 +178,17 @@ async function fetchBuf(url, f0, f1, msg){
     prog(f0 + (f1-f0)*(tot ? got/tot : Math.min(.95, got/1.2e6)), msg+' '+fmt(got/1024)+' KB'); }
   const out = new Uint8Array(got); let o=0; for (const p of parts){ out.set(p,o); o+=p.length; } return out.buffer;
 }
+async function heights(buf){ // lossless RGB PNG: v = R*256 + G
+  const bmp = await createImageBitmap(new Blob([buf],{type:'image/png'}), {colorSpaceConversion:'none', premultiplyAlpha:'none'});
+  const c = document.createElement('canvas'); c.width=bmp.width; c.height=bmp.height; const x=c.getContext('2d', {willReadFrequently:true});
+  x.drawImage(bmp,0,0); const d=x.getImageData(0,0,bmp.width,bmp.height).data, out=new Uint16Array(bmp.width*bmp.height);
+  for (let i=0;i<out.length;i++) out[i]=d[i*4]*256+d[i*4+1]; return out;
+}
 let T, H10, H20;
 try {
   T = JSON.parse(new TextDecoder().decode(await fetchBuf('data/twin.json', 0, .45, 'Reading the record…')));
-  H10 = new Uint16Array(await fetchBuf('data/terrain10.bin', .45, .75, 'Reading the ground…'));
-  if (mobile) H20 = new Uint16Array(await fetchBuf('data/terrain20.bin', .75, .8, 'Reading the ground…'));
+  H10 = await heights(await fetchBuf('data/'+T.terrain.file10, .45, .75, 'Reading the ground…'));
+  if (mobile) H20 = await heights(await fetchBuf('data/'+T.terrain.file20, .75, .8, 'Reading the ground…'));
 } catch(e){ $('lmsg').textContent = 'Could not load the twin data ('+e.message+').'; throw e; }
 const TR = T.terrain, ZR = TR.zmax - TR.zmin;
 const CX = TR.width/2, CY = TR.height/2;

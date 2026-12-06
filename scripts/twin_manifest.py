@@ -20,7 +20,7 @@ L = {
  'scenarios': dict(file='scenarios.json', authority='proposal', kind='table', evidence='modelled', units='see assumptions', generator='scripts/build_twin.py',
                    what='the four scenarios (Today, Phase 1 Foundation / Tier 1, Phase 2 Expansion / Tier 2, Phase 3 Full vision / Tier 3), each including the one before, with per-scenario metrics (units, keys, floor area, impervious, fuel modification, oak affected, water, energy, solar, trips) and the planning assumptions behind them'),
  'twin': dict(file='twin/data/twin.json', authority='derived / proposal', kind='bundle', evidence='derived', units='pack-frame metres', generator='scripts/build_twin.py',
-              what='the walkable-twin bundle read by twin/index.html: simplified layers in pack-frame metres, 10 m and 20 m height grids (twin/data/terrain10.bin, terrain20.bin), a derived cartographic drape (vegetation × hillshade, water, roads — no imagery), buildings, drives, the walk route, scenarios and tours'),
+              what='the walkable-twin bundle read by twin/index.html: simplified layers in pack-frame metres, 10 m and 20 m height grids (twin/data/terrain10.png, terrain20.png; v = R*256 + G), a derived cartographic drape (vegetation × hillshade, water, roads — no imagery), buildings, drives, the walk route, scenarios and tours'),
 }
 pack['layers'].update(L)
 pack['layers']['models'].update(what='no GLB models yet: conceptual massing is parametric in structures.geojson (B8 first pass) and drawn by the twin; licensed GLBs per site replace it when designs exist', files=[])
@@ -58,7 +58,7 @@ c = ct['compatibility']
 c['v0_2_added_pack_layer_ids'] = sorted(L.keys())
 c['v0_2_added_manifest_ids'] = sorted(ids)
 ct['twin'] = dict(bundle='twin/data/twin.json', schema=1, coordinates='pack-frame metres (x east, y north), 0.1 m',
-                  heights='uint16 little-endian rows north to south; z = terrain.zmin + v / 65535 * (terrain.zmax - terrain.zmin)',
+                  heights='RGB PNG rows north to south; v = R*256 + G; z = terrain.zmin + v / 65535 * (terrain.zmax - terrain.zmin)',
                   buildings_required=['id', 'type', 'scenario', 'x', 'y', 'rot', 'w', 'd', 'storeys', 'storey_h', 'roof', 'pad_z', 'base_z', 'tier', 'enterable', 'rooms'],
                   rot='radians, counter-clockwise from east; local width along rot, door on the local -depth side',
                   scenarios_cumulative=True)

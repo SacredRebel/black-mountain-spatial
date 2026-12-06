@@ -9,7 +9,7 @@ Writes (pack layers):
   structures.geojson  proposal  conceptual massing per scenario, enterable, with drives (B8)
   scenarios.json      proposal  the four scenarios, assumptions and per-scenario metrics
 Writes (twin bundle, read by twin/index.html):
-  twin/data/twin.json  twin/data/terrain10.bin  twin/data/terrain20.bin  twin/data/drape.jpg
+  twin/data/twin.json  twin/data/terrain10.png  twin/data/terrain20.png  twin/data/drape.jpg
 
 Everything is deterministic: same inputs, same outputs. No network. numpy, scipy, Pillow, matplotlib.
 Run:  python scripts/build_twin.py
@@ -504,9 +504,11 @@ json.dump(dict(schema=1, generated=TODAY, generator='scripts/build_twin.py', aut
 os.makedirs(J('twin/data'), exist_ok=True)
 ZMIN, ZMAX = float(dem5.min()), float(dem5.max())
 def write_bin(a, name):
-    q = np.clip(np.round((a - ZMIN) / (ZMAX - ZMIN) * 65535), 0, 65535).astype('<u2'); q.tofile(J('twin/data/' + name))
-write_bin(dem, 'terrain10.bin')
-dem20 = dem5[1::4, 1::4]; write_bin(dem20, 'terrain20.bin')
+    q = np.clip(np.round((a - ZMIN) / (ZMAX - ZMIN) * 65535), 0, 65535).astype(np.uint16)
+    rgb = np.zeros(q.shape + (3,), np.uint8); rgb[..., 0] = q >> 8; rgb[..., 1] = q & 255
+    Image.fromarray(rgb, 'RGB').save(J('twin/data/' + name), optimize=True)   # lossless: v = R*256 + G
+write_bin(dem, 'terrain10.png')
+dem20 = dem5[1::4, 1::4]; write_bin(dem20, 'terrain20.png')
 # drape: vegetation × hillshade, water, streams, roads — derived cartography, no imagery
 W = 2560; H = int(round(W * NR5 / NC5)); sx_ = W / (NC5 * 5.0); sy_ = H / (NR5 * 5.0)
 def tp(x, y): return (x * sx_, (NR5 * 5.0 - y) * sy_)
@@ -610,8 +612,8 @@ tours = [dict(name='Arrival lot on SR-150', at=[round(sx, 1), round(sy, 1)], hea
          dict(name='Ridge chalets on Sulphur Mountain (M)', at=anchor_xy('M'), heading=0)]
 twin = dict(schema=1, id='black-mountain', name=pack['name'], situs=pack['situs'], generated=TODAY, generator='scripts/build_twin.py',
             frame=F, terrain=dict(nx=NX, ny=NY, x0=X0, ytop=YTOP, step=STEP, zmin=round(ZMIN, 3), zmax=round(ZMAX, 3),
-                                  file10='terrain10.bin', file20='terrain20.bin', nx20=dem20.shape[1], ny20=dem20.shape[0], x020=7.5, ytop20=(NR5 - 1.5) * 5.0, step20=20.0,
-                                  width=NC5 * 5.0, height=NR5 * 5.0, drape='drape.jpg', encoding='uint16 little-endian, row 0 = north; z = zmin + v/65535*(zmax-zmin)'),
+                                  file10='terrain10.png', file20='terrain20.png', nx20=dem20.shape[1], ny20=dem20.shape[0], x020=7.5, ytop20=(NR5 - 1.5) * 5.0, step20=20.0,
+                                  width=NC5 * 5.0, height=NR5 * 5.0, drape='drape.jpg', encoding='RGB PNG, row 0 = north; v = R*256 + G; z = zmin + v/65535*(zmax-zmin)'),
             spawn=dict(x=round(sx, 1), y=round(sy, 1), heading=pack['spawn']['heading']),
             layers=layers, streams=streams_out, vision=vision_out, scenarios=scen_out, assumptions=ASSUME, assumptions_note=ASSUME_NOTES,
             buildings=buildings, drives=drives, walk_route=walk_route, tours=tours,
@@ -619,5 +621,5 @@ twin = dict(schema=1, id='black-mountain', name=pack['name'], situs=pack['situs'
                             ranking='survey > county > derived > proposal', survey='none yet: county rings are the working boundary',
                             proposal='Every building, drive and scenario is authority: proposal — conceptual massing for discussion; not surveyed, engineered or entitled.'))
 json.dump(twin, open(J('twin/data/twin.json'), 'w'), separators=(',', ':'))
-for n in ('twin.json', 'terrain10.bin', 'terrain20.bin', 'drape.jpg'):
+for n in ('twin.json', 'terrain10.png', 'terrain20.png', 'drape.jpg'):
     print(n, os.path.getsize(J('twin/data/' + n)) // 1024, 'KB')

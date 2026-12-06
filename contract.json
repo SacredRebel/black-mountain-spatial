@@ -188,7 +188,7 @@
   "bundle": "twin/data/twin.json",
   "schema": 1,
   "coordinates": "pack-frame metres (x east, y north), 0.1 m",
-  "heights": "uint16 little-endian rows north to south; z = terrain.zmin + v / 65535 * (terrain.zmax - terrain.zmin)",
+  "heights": "RGB PNG rows north to south; v = R*256 + G; z = terrain.zmin + v / 65535 * (terrain.zmax - terrain.zmin)",
   "buildings_required": [
    "id",
    "type",

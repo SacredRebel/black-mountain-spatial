@@ -68,7 +68,7 @@ each tier of the vision would put where, and what it would cost the land.
 |---|---|
 | `twin/index.html` | the twin (one page, no build step) |
 | `twin/data/twin.json` | layers in pack-frame metres, buildings, drives, walk, scenarios, tours |
-| `twin/data/terrain10.bin`, `terrain20.bin` | uint16 height grids (10 m desktop, 20 m phones), north row first |
+| `twin/data/terrain10.png`, `terrain20.png` | lossless height grids (10 m desktop, 20 m phones), north row first, v = R×256 + G |
 | `twin/data/drape.jpg` | derived cartography: WHR vegetation × hillshade, NWI wetlands, modelled drainage, ponds, roads. No imagery |
 | `drainage.geojson`, `walkable.geojson`, `sites.geojson`, `structures.geojson`, `scenarios.json` | the pack layers behind it (B4, B1, B6, B8 first passes) |
 | `scripts/build_twin.py`, `scripts/twin_manifest.py` | the generators |
