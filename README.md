@@ -12,8 +12,8 @@ edits grammar) so the same world can walk both.
 
 Black Mountain is 360 times the size of Sulphur Mountain, so this pack starts one level up:
 at the land — parcels, terrain, hazards, water, habitat, zoning and a first-pass program
-allocation — and deliberately carries **no houses or structures yet** (`models/` is empty by
-decision). The first product is the investor- and county-facing land framework in `docs/`;
+allocation — and deliberately carried no structures at B0. Since 0.2.0 it carries **conceptual massing only**
+(`structures.geojson`, `authority: proposal`) inside named scenarios; `models/` has no GLBs. The first product is the investor- and county-facing land framework in `docs/`;
 the second is the ground the world walks on. Structures come when the owner says go
 (`docs/plans/ROADMAP.md`, B8).
 
@@ -30,6 +30,9 @@ the second is the ground the world walks on. Structures come when the owner says
 | `habitat.geojson` | county / NOAA | 2008 / 2026 | WHR vegetation grouped (oak, riparian, chaparral, grassland, cropland), steelhead critical habitat, archaeological sensitivity, ridgelines, cultural heritage points |
 | `benches.geojson` · `contours.geojson` | derived | 2026-09-27 | every contiguous patch under 20 % slope of 2 ac or more, with its acreage; 100-ft contours |
 | `program.geojson` · `vision.geojson` | **proposal** | 2026-09-27 | the 18 program territories (A–R) of the first-pass allocation and one point per element at its anchor parcel — placeholders until each has a model |
+| `drainage.geojson` · `walkable.geojson` | derived | 2026-12-06 | modelled D8 streams (5 ha +); roads and private streets with grade, and the arrival → ceremonial bench walk |
+| `sites.geojson` · `structures.geojson` · `scenarios.json` | **proposal** | 2026-12-06 | one site per territory; conceptual massing and access drives per scenario; the four scenarios with metrics and assumptions |
+| `twin/` | derived / proposal | 2026-12-06 | the walkable twin and its bundle (`docs/twin.md`) |
 | `edits.geojson` | **owner** | — | empty: corrections applied on top of the record, in the sulphur-mountain-world grammar |
 | `parcels.csv` | county / derived | 2026-09-27 | the 74-column per-parcel study table plus program letter |
 | `analysis/grids/` | derived | 2026-09-27 | 5 m grids in the pack frame: dem, slope, aspect, hillshade, landforms, benches — uint16 PNG + sidecar (+ npz for dem, slope, landforms, benches) |
@@ -43,6 +46,13 @@ Imagery is streamed from its publisher by URL (Ventura County 2025 Urban Aerial 
 covers Upper Ojai, USGS NAIP otherwise) and is never copied here. The ground (USGS 3DEP,
 public domain) is kept in `terrain/` so the world can stand on this property with nothing
 but this repository.
+
+## The living twin
+
+`twin/index.html` walks this pack on its own ground: fly over or walk the 3,380 acres, switch between the
+land as recorded and three future scenarios (by right, by CUP, by General Plan amendment), enter every
+proposed building, read what governs any spot, and leave notes for the community. Serve the repository
+(`python -m http.server`) and open `/twin/`. How it is built and what it does not claim: `docs/twin.md`.
 
 ## How the layers rank
 

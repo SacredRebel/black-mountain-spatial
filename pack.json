@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "version": "0.1.0",
+ "version": "0.2.0",
  "id": "black-mountain",
  "name": "Black Mountain Ranch",
  "apn": "63 parcels: 035-0-020-010; 035-0-030-055 \u2026 -345; 035-0-350-015 \u2026 -335 (see parcels.csv)",
  "situs": "Ojai-Santa Paula Road (SR-150), Upper Ojai, Ventura County, CA \u2014 south face of the valley, Sulphur Mountain crest and Lion Canyon",
- "generated": "2026-09-27",
+ "generated": "2026-12-06",
  "crs": "EPSG:4326 for every GeoJSON; grids are in the pack frame below (5 m cells)",
  "frame": {
   "origin_lng": -119.246337,
@@ -250,7 +250,61 @@
    "evidence": "derived",
    "units": "GLB",
    "files": [],
-   "what": "EMPTY by decision at v0.1 \u2014 houses and structures are skipped; territories and points only"
+   "what": "no GLB models yet: conceptual massing is parametric in structures.geojson (B8 first pass) and drawn by the twin; licensed GLBs per site replace it when designs exist"
+  },
+  "drainage": {
+   "file": "drainage.geojson",
+   "authority": "derived",
+   "kind": "vector",
+   "evidence": "modelled",
+   "units": "ha",
+   "generator": "scripts/build_twin.py",
+   "what": "B4 first pass: D8 streams on the priority-flooded 10 m DEM, every cell draining 5 ha or more, with upslope area and a size class (1 < 40 ha, 2 < 200 ha, 3 larger). Modelled, not the county or NHD stream record"
+  },
+  "walkable": {
+   "file": "walkable.geojson",
+   "authority": "derived",
+   "kind": "vector",
+   "evidence": "modelled",
+   "units": "m, %",
+   "generator": "scripts/build_twin.py",
+   "what": "B1 first pass: every county road and private street with its length and steepest grade on the DEM, and the least-cost walk from the arrival lot to the ceremonial bench (G) with no step steeper than 30 %"
+  },
+  "sites": {
+   "file": "sites.geojson",
+   "authority": "proposal",
+   "kind": "vector",
+   "evidence": "derived",
+   "units": "acres, m, %",
+   "generator": "scripts/build_twin.py",
+   "what": "B6 first pass: one site per territory \u2014 the bench the program is placed on and its anchor (the most interior point of the largest buildable patch: < 15 % slope or bench, outside the 100-yr floodplain, 30 m from modelled streams and wetlands)"
+  },
+  "structures": {
+   "file": "structures.geojson",
+   "authority": "proposal",
+   "kind": "vector",
+   "evidence": "conceptual massing",
+   "units": "m",
+   "generator": "scripts/build_twin.py",
+   "what": "B8 conceptual massing: one footprint per proposed building, tagged with the scenario it first appears in, its type, storeys, height, pad elevation, permit tier and constraint flags (Very High fire zone, mapped landslide, oak); plus the new access drives per scenario. Not a design, not surveyed, not entitled"
+  },
+  "scenarios": {
+   "file": "scenarios.json",
+   "authority": "proposal",
+   "kind": "table",
+   "evidence": "modelled",
+   "units": "see assumptions",
+   "generator": "scripts/build_twin.py",
+   "what": "the four scenarios (Today, Phase 1 Foundation / Tier 1, Phase 2 Expansion / Tier 2, Phase 3 Full vision / Tier 3), each including the one before, with per-scenario metrics (units, keys, floor area, impervious, fuel modification, oak affected, water, energy, solar, trips) and the planning assumptions behind them"
+  },
+  "twin": {
+   "file": "twin/data/twin.json",
+   "authority": "derived / proposal",
+   "kind": "bundle",
+   "evidence": "derived",
+   "units": "pack-frame metres",
+   "generator": "scripts/build_twin.py",
+   "what": "the walkable-twin bundle read by twin/index.html: simplified layers in pack-frame metres, 10 m and 20 m height grids (twin/data/terrain10.png, terrain20.png; v = R*256 + G), a derived cartographic drape (vegetation \u00d7 hillshade, water, roads \u2014 no imagery), buildings, drives, the walk route, scenarios and tours"
   }
  },
  "sources": [
@@ -315,6 +369,16 @@
    "id": "central-lake",
    "status": "resolved in the allocation",
    "what": "the concept boards draw a central lake; no such water body exists and the watershed is steelhead critical habitat. The allocation uses the existing 3.1-ac pond on 035-0-030-205 and the 0.8-ac pond on -175."
+  },
+  {
+   "id": "landslide-benches",
+   "status": "open",
+   "what": "the mapped landslide deposit covers most of the mid-mountain benches, including the ceremonial (G), pond (O) and equestrian (N) benches; the twin places buildings there and flags each one \u2014 a geotechnical study comes before any siting"
+  },
+  {
+   "id": "existing-structures",
+   "status": "open",
+   "what": "existing buildings (the residence on 035-0-030-335 among them) are not in the county layers; the Today scenario draws none until B7 transcribes them"
   }
  ],
  "rules": [
@@ -323,7 +387,8 @@
   "imagery is streamed by URL from its publishers and never bulk-copied here; terrain and grids are derived from public-domain USGS data",
   "nothing here names a person: no owner names, no residents, no purchased data",
   "the record is never rewritten: differences go in edits.geojson as dated, attributed features",
-  "no houses or structures are modelled at v0.1; the program is territories and points, marked proposal, for discussion"
+  "structures are conceptual massing only (structures.geojson, authority proposal): placed by script on gentle ground, labelled not surveyed, not engineered and not entitled; the twin shows them only inside a named scenario",
+  "structures are conceptual massing only (structures.geojson, authority proposal): placed by script on gentle ground, labelled not surveyed, not engineered and not entitled; the twin shows them only inside a named scenario"
  ],
  "pack_layers": {
   "file": "pack-layers.json",
@@ -333,5 +398,16 @@
   "units": "overlay registry",
   "generator": "scripts/pack_manifest.py",
   "what": "RGBA display rasters and drawable vector layers for the map UI"
+ },
+ "twin": {
+  "entry": "twin/index.html",
+  "data": "twin/data/twin.json",
+  "scenarios": [
+   "existing",
+   "phase1",
+   "phase2",
+   "phase3"
+  ],
+  "note": "a self-contained preview of this pack on its own ground; the spatial-map engine remains the product renderer and can load the same layers"
  }
 }

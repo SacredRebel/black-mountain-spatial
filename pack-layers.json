@@ -1141,6 +1141,212 @@
      }
     ]
    }
+  },
+  {
+   "id": "drainage",
+   "label": "Modelled drainage",
+   "group": "water",
+   "kind": "geojson",
+   "path": "drainage.geojson",
+   "style_by": "class",
+   "bounds_lnglat": [
+    -119.246337,
+    34.403138,
+    -119.178341,
+    34.445242
+   ],
+   "z": 31,
+   "opacity_default": 1.0,
+   "units": "ha",
+   "authority": "derived",
+   "evidence": "modelled",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": 1,
+      "rgba": [
+       110,
+       196,
+       235,
+       200
+      ],
+      "label": "5\u201340 ha upslope"
+     },
+     {
+      "value": 2,
+      "rgba": [
+       70,
+       160,
+       220,
+       230
+      ],
+      "label": "40\u2013200 ha"
+     },
+     {
+      "value": 3,
+      "rgba": [
+       40,
+       120,
+       200,
+       255
+      ],
+      "label": "200 ha +"
+     }
+    ]
+   }
+  },
+  {
+   "id": "walkable",
+   "label": "Roads, grades and the arrival walk",
+   "group": "access",
+   "kind": "geojson",
+   "path": "walkable.geojson",
+   "style_by": "layer",
+   "bounds_lnglat": [
+    -119.246337,
+    34.403138,
+    -119.178341,
+    34.445242
+   ],
+   "z": 32,
+   "opacity_default": 1.0,
+   "units": "m, %",
+   "authority": "derived",
+   "evidence": "modelled",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "path",
+      "rgba": [
+       255,
+       240,
+       200,
+       255
+      ],
+      "label": "road / private street (grade in properties)"
+     },
+     {
+      "value": "route",
+      "rgba": [
+       98,
+       230,
+       255,
+       255
+      ],
+      "label": "arrival lot \u2192 ceremonial bench walk"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sites",
+   "label": "Program sites (B6 first pass)",
+   "group": "proposal",
+   "kind": "geojson",
+   "path": "sites.geojson",
+   "style_by": "letter",
+   "bounds_lnglat": [
+    -119.246337,
+    34.403138,
+    -119.178341,
+    34.445242
+   ],
+   "z": 33,
+   "opacity_default": 1.0,
+   "units": "acres",
+   "authority": "proposal",
+   "evidence": "derived",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "A",
+      "rgba": [
+       230,
+       192,
+       74,
+       200
+      ],
+      "label": "A Founders Estates"
+     },
+     {
+      "value": "G",
+      "rgba": [
+       242,
+       140,
+       40,
+       200
+      ],
+      "label": "G ceremonial bench"
+     },
+     {
+      "value": "*",
+      "rgba": [
+       200,
+       200,
+       200,
+       160
+      ],
+      "label": "other territories (colour of program.geojson)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "structures",
+   "label": "Conceptual massing by scenario",
+   "group": "proposal",
+   "kind": "geojson",
+   "path": "structures.geojson",
+   "style_by": "scenario",
+   "bounds_lnglat": [
+    -119.246337,
+    34.403138,
+    -119.178341,
+    34.445242
+   ],
+   "z": 34,
+   "opacity_default": 1.0,
+   "units": "m",
+   "authority": "proposal",
+   "evidence": "conceptual massing",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "phase1",
+      "rgba": [
+       230,
+       192,
+       74,
+       255
+      ],
+      "label": "Phase 1 \u00b7 Foundation (Tier 1)"
+     },
+     {
+      "value": "phase2",
+      "rgba": [
+       240,
+       138,
+       60,
+       255
+      ],
+      "label": "Phase 2 \u00b7 Expansion (Tier 2)"
+     },
+     {
+      "value": "phase3",
+      "rgba": [
+       224,
+       86,
+       122,
+       255
+      ],
+      "label": "Phase 3 \u00b7 Full vision (Tier 3)"
+     }
+    ]
+   }
   }
  ],
  "not_drawable": {

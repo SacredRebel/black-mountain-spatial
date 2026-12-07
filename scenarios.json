@@ -1,0 +1,408 @@
+{
+ "schema": 1,
+ "generated": "2026-12-06",
+ "generator": "scripts/build_twin.py",
+ "authority": "proposal",
+ "evidence": "conceptual massing",
+ "note": "Conceptual scenarios for discussion. Not surveyed, not engineered, not entitled. Each scenario includes the one before it.",
+ "assumptions": {
+  "gpd_per_unit": 300,
+  "gpd_per_key": 120,
+  "gpd_ag_building": 400,
+  "gpd_other_m2": 0.6,
+  "kwh_day_per_unit": 28,
+  "kwh_day_per_key": 14,
+  "kwh_day_other_m2": 0.12,
+  "solar_kw_per_m2_array": 0.1,
+  "rooftop_share": 0.35,
+  "rooftop_kw_per_m2": 0.18,
+  "sun_hours": 5.4,
+  "trips_per_unit": 9.4,
+  "trips_per_key": 8.0,
+  "trips_other_per_100m2": 2.0,
+  "drive_width_m": 6.0,
+  "fuel_mod_ring_m": 30.5
+ },
+ "assumptions_note": "Planning-level placeholders for comparing scenarios on this ground, not engineering: water from typical rural residential/lodging demand, energy from typical all-electric loads, trips from ITE-style daily rates, fuel modification at 100 ft (30.5 m) around habitable buildings. Replace with consultant numbers as they arrive.",
+ "scenarios": [
+  {
+   "id": "existing",
+   "name": "Today",
+   "title": "The land as recorded",
+   "tier": 0,
+   "blurb": "The county record and the ground: 63 parcels, roads, wells, ponds, the 66 kV line, oak woodland and Lion Canyon. No structures are drawn: existing buildings are not in the record yet (B7 survey).",
+   "adds": [],
+   "metrics": {
+    "buildings": 0,
+    "habitable": 0,
+    "dwelling_units": 0,
+    "lodging_keys": 0,
+    "floor_area_sf": 0,
+    "footprint_ac": 0.0,
+    "new_drive_km": 0.0,
+    "impervious_ac": 0.0,
+    "oak_in_footprints_ac": 0.0,
+    "oak_in_fuel_mod_ac": 0.0,
+    "fuel_mod_ac": 0.0,
+    "in_very_high_fire_zone": 0,
+    "on_mapped_landslide": 0,
+    "water_gpd": 0.0,
+    "energy_kwh_day": 0,
+    "solar_kw": 0,
+    "solar_kwh_day": 0,
+    "daily_trips": 0,
+    "by_tier": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "open_land_pct": 100.0
+   }
+  },
+  {
+   "id": "phase1",
+   "name": "Phase 1 \u00b7 Foundation",
+   "title": "Buildable now (Tier 1, by right)",
+   "tier": 1,
+   "blurb": "The first ten estate residences, ADUs, the market farm and farm headquarters, farmworker dwellings, accessory solar and storage, water tanks, a stable. Zoning Clearance or exempt uses only.",
+   "adds": [
+    {
+     "territory": "A",
+     "type": "estate_home",
+     "count": 10
+    },
+    {
+     "territory": "A",
+     "type": "adu",
+     "count": 4
+    },
+    {
+     "territory": "A",
+     "type": "tank",
+     "count": 1
+    },
+    {
+     "territory": "H",
+     "type": "barn",
+     "count": 1
+    },
+    {
+     "territory": "H",
+     "type": "greenhouse",
+     "count": 3
+    },
+    {
+     "territory": "H",
+     "type": "farmworker",
+     "count": 2
+    },
+    {
+     "territory": "H",
+     "type": "tank",
+     "count": 1
+    },
+    {
+     "territory": "I",
+     "type": "barn",
+     "count": 1
+    },
+    {
+     "territory": "I",
+     "type": "farmworker",
+     "count": 4
+    },
+    {
+     "territory": "I",
+     "type": "tank",
+     "count": 1
+    },
+    {
+     "territory": "L",
+     "type": "farm_stand",
+     "count": 1
+    },
+    {
+     "territory": "K",
+     "type": "solar",
+     "count": 2
+    },
+    {
+     "territory": "K",
+     "type": "battery",
+     "count": 1
+    },
+    {
+     "territory": "N",
+     "type": "stable",
+     "count": 1
+    }
+   ],
+   "metrics": {
+    "buildings": 33,
+    "habitable": 27,
+    "dwelling_units": 20,
+    "lodging_keys": 0,
+    "floor_area_sf": 115367,
+    "footprint_ac": 2.45,
+    "new_drive_km": 2.05,
+    "impervious_ac": 5.5,
+    "oak_in_footprints_ac": 0.1,
+    "oak_in_fuel_mod_ac": 0.7,
+    "fuel_mod_ac": 34.1,
+    "in_very_high_fire_zone": 27,
+    "on_mapped_landslide": 1,
+    "water_gpd": 8400.0,
+    "energy_kwh_day": 564,
+    "solar_kw": 613,
+    "solar_kwh_day": 3310,
+    "daily_trips": 189,
+    "by_tier": {
+     "1": 33,
+     "2": 0,
+     "3": 0
+    },
+    "open_land_pct": 98.8
+   }
+  },
+  {
+   "id": "phase2",
+   "name": "Phase 2 \u00b7 Expansion",
+   "title": "By conditional use permit (Tier 2)",
+   "tier": 2,
+   "blurb": "Earth-village pods and ridge chalets, the retreat lodge and spa with cabins, the healing campus, the ceremonial dome and wisdom centre, a permanent filming facility, partner campuses, the energy hub, equestrian centre, pond and healing gardens. Master CUPs with an EIR.",
+   "adds": [
+    {
+     "territory": "B",
+     "type": "pod_home",
+     "count": 12
+    },
+    {
+     "territory": "M",
+     "type": "chalet",
+     "count": 3
+    },
+    {
+     "territory": "C",
+     "type": "lodge",
+     "count": 1
+    },
+    {
+     "territory": "C",
+     "type": "spa",
+     "count": 1
+    },
+    {
+     "territory": "C",
+     "type": "cabin",
+     "count": 12
+    },
+    {
+     "territory": "C",
+     "type": "tank",
+     "count": 1
+    },
+    {
+     "territory": "D",
+     "type": "pavilion",
+     "count": 3
+    },
+    {
+     "territory": "D",
+     "type": "kitchen_hall",
+     "count": 1
+    },
+    {
+     "territory": "E",
+     "type": "retreat_hall",
+     "count": 1
+    },
+    {
+     "territory": "E",
+     "type": "cabin",
+     "count": 6
+    },
+    {
+     "territory": "F",
+     "type": "stage",
+     "count": 2
+    },
+    {
+     "territory": "F",
+     "type": "studio_support",
+     "count": 1
+    },
+    {
+     "territory": "F",
+     "type": "tank",
+     "count": 1
+    },
+    {
+     "territory": "G",
+     "type": "temple",
+     "count": 1
+    },
+    {
+     "territory": "G",
+     "type": "wisdom",
+     "count": 1
+    },
+    {
+     "territory": "J",
+     "type": "partner_hall",
+     "count": 4
+    },
+    {
+     "territory": "K",
+     "type": "solar",
+     "count": 6
+    },
+    {
+     "territory": "K",
+     "type": "battery",
+     "count": 1
+    },
+    {
+     "territory": "L",
+     "type": "visitor",
+     "count": 1
+    },
+    {
+     "territory": "N",
+     "type": "arena",
+     "count": 1
+    },
+    {
+     "territory": "O",
+     "type": "boathouse",
+     "count": 1
+    },
+    {
+     "territory": "P",
+     "type": "greenhouse",
+     "count": 2
+    },
+    {
+     "territory": "P",
+     "type": "pavilion",
+     "count": 1
+    },
+    {
+     "territory": "Q",
+     "type": "research",
+     "count": 2
+    }
+   ],
+   "metrics": {
+    "buildings": 99,
+    "habitable": 84,
+    "dwelling_units": 35,
+    "lodging_keys": 42,
+    "floor_area_sf": 352453,
+    "footprint_ac": 8.65,
+    "new_drive_km": 9.86,
+    "impervious_ac": 23.3,
+    "oak_in_footprints_ac": 0.8,
+    "oak_in_fuel_mod_ac": 7.8,
+    "fuel_mod_ac": 117.6,
+    "in_very_high_fire_zone": 84,
+    "on_mapped_landslide": 25,
+    "water_gpd": 27700.0,
+    "energy_kwh_day": 3123,
+    "solar_kw": 2148,
+    "solar_kwh_day": 11599,
+    "daily_trips": 924,
+    "by_tier": {
+     "1": 61,
+     "2": 38,
+     "3": 0
+    },
+    "open_land_pct": 95.8
+   }
+  },
+  {
+   "id": "phase3",
+   "name": "Phase 3 \u00b7 Full vision",
+   "title": "Long-range option (Tier 3: General Plan amendment + SOAR vote)",
+   "tier": 3,
+   "blurb": "The concept boards at full scale: resort hotel wings, a commercial village, the studio complex, clustered homes. Not permitted in Open Space today; shown so the community can see what it would mean on this ground.",
+   "adds": [
+    {
+     "territory": "C",
+     "type": "hotel_wing",
+     "count": 2
+    },
+    {
+     "territory": "L",
+     "type": "village_shop",
+     "count": 8
+    },
+    {
+     "territory": "F",
+     "type": "stage",
+     "count": 4
+    },
+    {
+     "territory": "F",
+     "type": "studio_support",
+     "count": 1
+    },
+    {
+     "territory": "A",
+     "type": "cluster_home",
+     "count": 40
+    },
+    {
+     "territory": "J",
+     "type": "cluster_home",
+     "count": 24
+    },
+    {
+     "territory": "K",
+     "type": "solar",
+     "count": 6
+    },
+    {
+     "territory": "K",
+     "type": "battery",
+     "count": 1
+    }
+   ],
+   "metrics": {
+    "buildings": 185,
+    "habitable": 163,
+    "dwelling_units": 99,
+    "lodging_keys": 142,
+    "floor_area_sf": 727123,
+    "footprint_ac": 14.95,
+    "new_drive_km": 9.86,
+    "impervious_ac": 29.6,
+    "oak_in_footprints_ac": 1.0,
+    "oak_in_fuel_mod_ac": 10.5,
+    "fuel_mod_ac": 189.6,
+    "in_very_high_fire_zone": 163,
+    "on_mapped_landslide": 51,
+    "water_gpd": 65400.0,
+    "energy_kwh_day": 7612,
+    "solar_kw": 3979,
+    "solar_kwh_day": 21487,
+    "daily_trips": 2542,
+    "by_tier": {
+     "1": 68,
+     "2": 38,
+     "3": 79
+    },
+    "open_land_pct": 93.5
+   }
+  }
+ ],
+ "walk_route": {
+  "length_m": 1459,
+  "max_grade_pct": 29.5,
+  "on_road_m": 0,
+  "climb_m": 124.7,
+  "start": [
+   5269.6,
+   3281.0
+  ]
+ }
+}

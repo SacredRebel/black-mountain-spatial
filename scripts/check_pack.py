@@ -45,10 +45,10 @@ F = pack['frame']; e, n = 3000.0, 2000.0
 lng = F['origin_lng'] + e / F['metres_per_deg_lng']; lat = F['origin_lat'] + n / F['metres_per_deg_lat']
 if abs((lng - F['origin_lng']) * F['metres_per_deg_lng'] - e) > 1e-6 or abs((lat - F['origin_lat']) * F['metres_per_deg_lat'] - n) > 1e-6: fail('frame round-trip')
 # people, emails, imagery
-FORBIDDEN = [r'\bJohny\b', r'\bJonathan\b', r'\bPaul\b', r'\bMuresan\b', r'[\w.+-]+@[\w-]+\.[\w.]+']
+FORBIDDEN = [r'\bJohny\b', r'\bJonathan\b', r'\bPaul\b', r'\bMuresan\b', r'[\w.+-]+@[\w-]+\.[A-Za-z][\w.]*']   # an address needs a letter after the dot (not a package@1.2.3 pin)
 ALLOW_EMAIL = {'paulmuresan77' + '@gmail.com'}   # the commit identity, allowed only in README / agent brief / roadmap
 for path in glob.glob(os.path.join(ROOT, '**', '*'), recursive=True):
-    if os.path.isdir(path) or '/.git/' in path or path.endswith(('.png', '.jpg', '.npz', '.pdf', '.xlsx', '.pyc')): continue
+    if os.path.isdir(path) or '/.git/' in path or path.endswith(('.png', '.jpg', '.npz', '.pdf', '.xlsx', '.pyc', '.bin')): continue
     try: txt = open(path, encoding='utf-8', errors='ignore').read()
     except Exception: continue
     for pat in FORBIDDEN:
