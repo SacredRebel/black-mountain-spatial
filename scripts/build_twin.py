@@ -271,6 +271,13 @@ TYPES = {
  'solar':         dict(w=60, d=18, st=1, sh=2.4, roof='panel', use='energy', col='#24324a', infra=True, label='Ground-mount solar array'),
  'battery':       dict(w=22, d=10, st=1, sh=3.5, roof='flat', use='energy', col='#c9ccd1', infra=True, label='Battery & microgrid hub'),
  'tank':          dict(w=12, d=12, st=1, sh=7.0, roof='cylinder', use='water', col='#8fa3ad', infra=True, round=True, label='Water storage tank (fire + domestic)'),
+ # landscape types: drawn on the ground, not on a pad; no floor area
+ 'field':         dict(w=80, d=36, st=1, sh=0.3, roof='field', use='agriculture', col='#6f8a3a', infra=True, ground=True, label='Market-farm field (crop rows)'),
+ 'orchard':       dict(w=60, d=40, st=1, sh=0.3, roof='orchard', use='agriculture', col='#5f7d36', infra=True, ground=True, label='Orchard / food forest'),
+ 'garden':        dict(w=30, d=20, st=1, sh=0.3, roof='garden', use='wellness', col='#7b9a4c', infra=True, ground=True, label='Healing garden (planted beds)'),
+ 'plaza':         dict(w=40, d=28, st=1, sh=0.3, roof='plaza', use='community', col='#cdbb98', infra=True, ground=True, label='Village plaza'),
+ 'backlot':       dict(w=70, d=45, st=1, sh=0.3, roof='plaza', use='creative', col='#bdb4a4', infra=True, ground=True, label='Studio backlot (paved)'),
+ 'pool':          dict(w=24, d=10, st=1, sh=0.6, roof='pool', use='wellness', col='#4aa3c0', infra=True, label='Mineral pool'),
 }
 # Scenario programme: (territory, type, count, spacing m). Each scenario adds to the one before it.
 SCEN = [
@@ -282,11 +289,12 @@ SCEN = [
       adds=[('A', 'estate_home', 10, 75), ('A', 'adu', 4, 45), ('A', 'tank', 1, 30),
             ('H', 'barn', 1, 40), ('H', 'greenhouse', 3, 18), ('H', 'farmworker', 2, 25), ('H', 'tank', 1, 30),
             ('I', 'barn', 1, 40), ('I', 'farmworker', 4, 22), ('I', 'tank', 1, 30),
-            ('L', 'farm_stand', 1, 20), ('K', 'solar', 2, 25), ('K', 'battery', 1, 30), ('N', 'stable', 1, 40)]),
+            ('L', 'farm_stand', 1, 20), ('K', 'solar', 2, 25), ('K', 'battery', 1, 30), ('N', 'stable', 1, 40),
+            ('H', 'field', 4, 10), ('H', 'orchard', 1, 12), ('I', 'field', 2, 10), ('I', 'orchard', 1, 12)]),
  dict(id='phase2', name='Phase 2 · Expansion', title='By conditional use permit (Tier 2)', tier=2,
       blurb='Earth-village pods and ridge chalets, the retreat lodge and spa with cabins, the healing campus, the ceremonial dome and wisdom centre, a permanent filming facility, partner campuses, the energy hub, equestrian centre, pond and healing gardens. Master CUPs with an EIR.',
       adds=[('B', 'pod_home', 12, 110), ('M', 'chalet', 3, 140),
-            ('C', 'lodge', 1, 50), ('C', 'spa', 1, 40), ('C', 'cabin', 12, 22), ('C', 'tank', 1, 30),
+            ('C', 'lodge', 1, 50), ('C', 'spa', 1, 40), ('C', 'pool', 1, 16), ('C', 'cabin', 12, 22), ('C', 'tank', 1, 30), ('D', 'garden', 1, 14), ('P', 'garden', 2, 14), ('L', 'plaza', 1, 20),
             ('D', 'pavilion', 3, 30), ('D', 'kitchen_hall', 1, 30),
             ('E', 'retreat_hall', 1, 40), ('E', 'cabin', 6, 22),
             ('F', 'stage', 2, 30), ('F', 'studio_support', 1, 30), ('F', 'tank', 1, 30),
@@ -296,7 +304,7 @@ SCEN = [
             ('P', 'greenhouse', 2, 20), ('P', 'pavilion', 1, 30), ('Q', 'research', 2, 40)]),
  dict(id='phase3', name='Phase 3 · Full vision', title='Long-range option (Tier 3: General Plan amendment + SOAR vote)', tier=3,
       blurb='The concept boards at full scale: resort hotel wings, a commercial village, the studio complex, clustered homes. Not permitted in Open Space today; shown so the community can see what it would mean on this ground.',
-      adds=[('C', 'hotel_wing', 2, 30), ('L', 'village_shop', 8, 28), ('F', 'stage', 4, 30), ('F', 'studio_support', 1, 30),
+      adds=[('C', 'hotel_wing', 2, 30), ('L', 'village_shop', 8, 28), ('F', 'backlot', 1, 20), ('F', 'stage', 4, 30), ('F', 'studio_support', 1, 30),
             ('A', 'cluster_home', 40, 26), ('J', 'cluster_home', 24, 26), ('K', 'solar', 6, 25), ('K', 'battery', 1, 30)]),
 ]
 TIER_OF_TYPE = {}   # first scenario a type appears in is its tier, except tier3-only types
@@ -336,7 +344,7 @@ def footprint_nodes(x, y, w, d, rot, pad):
             out.add(xy_node(x + u * c - v * s, y + u * s + v * c))
     return out
 
-BY_RIGHT = {'estate_home', 'adu', 'farmworker', 'barn', 'greenhouse', 'farm_stand', 'solar', 'battery', 'tank', 'stable', 'chalet', 'pod_home', 'research'}
+BY_RIGHT = {'estate_home', 'adu', 'farmworker', 'barn', 'greenhouse', 'farm_stand', 'solar', 'battery', 'tank', 'stable', 'chalet', 'pod_home', 'research', 'field', 'orchard'}
 buildings = []; bid = 0
 for s in SCEN:
     for L, t, count, spacing in s['adds']:
@@ -369,7 +377,7 @@ for s in SCEN:
                                     pad_z=round(pad_z, 2), base_z=round(base_z, 2), tier=tier,
                                     enterable=not T.get('infra'), rooms=T.get('rooms', []), round=T.get('round', False),
                                     glass=T.get('glass', False), open_sides=T.get('open_sides', False),
-                                    units=T.get('units', 0), keys=T.get('keys', 0),
+                                    units=T.get('units', 0), keys=T.get('keys', 0), ground=T.get('ground', False),
                                     vhfhsz=bool(vhf_m[i, j]), oak=bool(oak_m[i, j]), landslide=bool(slide_m[i, j]),
                                     permit_path=terr[L][0]['permit_path']))
         if placed < count: print(f'  {s["id"]} {L} {t}: placed {placed}/{count}')
@@ -392,11 +400,103 @@ print('drives', len(drives))
 # B1: arrival lot → ceremonial bench walk
 sp = pack['spawn']; sx, sy = to_f(sp['lng'], sp['lat']); s_node = xy_node(sx, sy)
 g_node = anchors['G']
-walk = astar(s_node, {g_node}, max_grade=0.30, road_factor=0.5, bbox_pad=900, goal_point=g_node)
+walk = astar(s_node, {g_node}, max_grade=0.30, road_factor=0.3, bbox_pad=900, goal_point=g_node)
 wpts, wlen, wmax, wroad = path_stats(walk)
 walk_route = dict(p=simp(wpts, 3), length_m=round(wlen), max_grade_pct=round(wmax * 100, 1), on_road_m=round(wroad),
                   climb_m=round(dem[g_node] - dem[s_node], 1), start=[round(sx, 1), round(sy, 1)])
 print('walk', walk_route['length_m'], 'm, max grade', walk_route['max_grade_pct'])
+
+
+# ---------------------------------------------------------------- T2: grades, accessibility, fire access, utilities, checks
+ACC = [(5, 'accessible route (≤ 5 %)'), (8.33, 'ramp grade (5–8.33 %)'), (12, 'hard for wheelchairs (8.33–12 %)'), (20, 'steep walk (12–20 %)'), (1e9, 'very steep (> 20 %)')]
+FIRE = [(10, '≤ 10 % (CFC App. D default)'), (15, '10–15 %'), (20, '15–20 %'), (1e9, '> 20 %')]
+def cls(g, table): return next(i for i, (t, _) in enumerate(table) if g <= t)
+def grade_segments(line, step=20.0):
+    out = []
+    for (ax, ay), (bx, by) in zip(line, line[1:]):
+        L_ = math.hypot(bx - ax, by - ay); n = max(1, int(round(L_ / step)))
+        for k in range(n):
+            x0, y0 = ax + (bx - ax) * k / n, ay + (by - ay) * k / n; x1, y1 = ax + (bx - ax) * (k + 1) / n, ay + (by - ay) * (k + 1) / n
+            d = L_ / n
+            if d < 2: continue
+            g = abs(elev_at(x1, y1) - elev_at(x0, y0)) / d * 100
+            out.append(((round(x0, 1), round(y0, 1)), (round(x1, 1), round(y1, 1)), round(g, 1), d))
+    return out
+grades = []
+for f in roads:
+    for l in lines_of(f['geometry']):
+        for a, b, g, d in grade_segments(l): grades.append(dict(p=[list(a), list(b)], g=g, k=f['properties']['kind'], s=None, len=round(d, 1)))
+for dv in drives:
+    for a, b, g, d in grade_segments(dv['p']): grades.append(dict(p=[list(a), list(b)], g=g, k='drive', s=dv['scenario'], t=dv['territory'], len=round(d, 1)))
+def share(items, lim): tot = sum(i['len'] for i in items); return round(100 * sum(i['len'] for i in items if i['g'] > lim) / tot, 1) if tot else 0
+for dv in drives:
+    mine = [g for g in grades if g['k'] == 'drive' and g.get('t') == dv['territory']]
+    dv['over10_pct'] = share(mine, 10); dv['over15_pct'] = share(mine, 15); dv['over20_pct'] = share(mine, 20)
+    dv['max_seg_grade_pct'] = max([g['g'] for g in mine] or [0])
+road_items = [g for g in grades if g['k'] != 'drive']
+circulation = dict(road_km=round(sum(g['len'] for g in road_items) / 1000, 2),
+                   road_share_by_access_class={ACC[i][1]: round(100 * sum(g['len'] for g in road_items if cls(g['g'], ACC) == i) / max(1, sum(g['len'] for g in road_items)), 1) for i in range(len(ACC))},
+                   road_share_by_fire_class={FIRE[i][1]: round(100 * sum(g['len'] for g in road_items if cls(g['g'], FIRE) == i) / max(1, sum(g['len'] for g in road_items)), 1) for i in range(len(FIRE))},
+                   segment_m=20, fire_note='Classes compare against the California Fire Code Appendix D default (10 %). The governing limit is the Ventura County Fire Apparatus Access Code (VCFPD Ordinance 29) and Standard 501, which could not be retrieved for this pass: confirm the limit and any approved exceptions with VCFD before relying on these classes.',
+                   access_note='Running grade measured along each 20 m piece on the 5 m DEM. Accessibility also depends on cross-slope, surface, width and landings, none of which is modelled.')
+# step-free route tests: arrival lot -> ceremonial bench
+acc_tests = []
+for lim in (0.0833, 0.12, 0.20):
+    pth = astar(s_node, {g_node}, max_grade=lim, road_factor=0.3, bbox_pad=1400, goal_point=g_node)
+    if pth:
+        pts_, L_, gm, onr = path_stats(pth); acc_tests.append(dict(max_grade_pct=round(lim * 100, 2), found=True, length_m=round(L_), on_road_m=round(onr), steepest_pct=round(gm * 100, 1), p=simp(pts_, 3)))
+    else: acc_tests.append(dict(max_grade_pct=round(lim * 100, 2), found=False))
+    print('route at', lim, acc_tests[-1].get('length_m'))
+circulation['arrival_to_ceremonial_bench'] = [{k: v for k, v in t.items() if k != 'p'} for t in acc_tests]
+circulation['road_link_note'] = 'No mapped road or private street links the arrival lot to the ceremonial bench, so every route there runs cross-country until a path is built.'
+circulation['route_note'] = 'Least-cost paths on the 10 m grid, so switchbacks tighter than 10 m are not represented; a route that fails here may still be buildable with engineered switchbacks or ramps.'
+
+# conceptual utilities: water from wells on ranch parcels; power from the phase 1 microgrid hub
+ranch_m = mask_polys([p for f in parcels for p in rings_of(f['geometry'])])
+wells_ranch = []
+for f in water:
+    if f['properties']['layer'] == 'water_well' and f['properties'].get('status') == 'Active':
+        x, y = to_f(*f['geometry']['coordinates'][:2]); i, j = xy_node(x, y)
+        if inb(i, j) and ranch_m[i, j]: wells_ranch.append((x, y, f['properties'].get('swn')))
+print('active wells on ranch parcels', len(wells_ranch))
+hub = next((b for b in buildings if b['type'] == 'battery'), None)
+utilities, uncertain = [], []
+grid_net = np.zeros((NY, NX), bool)
+if hub: grid_net[xy_node(hub['x'], hub['y'])] = True
+seen_cluster = set()
+for sc in SCEN:
+    for L in dict.fromkeys(b['territory'] for b in buildings if b['scenario'] == sc['id'] and b['enterable']):
+        if L in seen_cluster: continue
+        seen_cluster.add(L); ax, ay = sites[L]['anchor']; an = anchors[L]
+        tank = next((b for b in buildings if b['territory'] == L and b['type'] == 'tank'), None)
+        tx, ty = (tank['x'], tank['y']) if tank else (ax, ay)
+        if wells_ranch:
+            wx, wy, swn = min(wells_ranch, key=lambda w: math.hypot(w[0] - tx, w[1] - ty)); dist = math.hypot(wx - tx, wy - ty)
+        else: dist = 1e9
+        if dist <= 1500:
+            pth = astar(xy_node(wx, wy), {xy_node(tx, ty)}, max_grade=1.0, road_factor=0.6, bbox_pad=400, goal_point=xy_node(tx, ty))
+            if pth:
+                pts_, L_, _, _ = path_stats(pth)
+                utilities.append(dict(kind='water', scenario=sc['id'], territory=L, p=simp(pts_, 4), length_m=round(L_), source=swn,
+                                      note=f'nearest active DWR well on a ranch parcel ({swn}) to the {"cluster tank" if tank else "site anchor"}; yield and water rights unknown'))
+        else:
+            uncertain.append(dict(territory=L, scenario=sc['id'], kind='water', note=f'no active DWR well on a ranch parcel within 1.5 km of the {"tank" if tank else "anchor"} (nearest {round(dist)} m): water source unresolved — new well, hauling or a shared system'))
+        if hub and L != hub['territory']:
+            # grow one feeder tree from the hub: each new cluster joins the nearest point already on the network
+            pth = astar(an, grid_net, max_grade=1.0, road_factor=0.5, bbox_pad=7000)
+            if pth:
+                for n_ in pth: grid_net[n_] = True
+                pts_, L_, _, _ = path_stats(pth)
+                utilities.append(dict(kind='power', scenario=sc['id'], territory=L, p=simp(pts_[::-1], 5), length_m=round(L_),
+                                      note='conceptual underground feeder: joins the nearest point of the microgrid network that grows from the hub (K), along drives and roads where it can; SCE interconnection not studied'))
+print('utilities', len(utilities), 'uncertain', len(uncertain))
+
+# coordinate frame check: how far the equirectangular frame drifts from true distance across the AOI
+lat_top = F['origin_lat'] + YTOP / MY
+frame_err = abs(NC5 * 5.0 * (1 - math.cos(math.radians(lat_top)) / math.cos(math.radians(F['origin_lat']))))
+frame_check = dict(crs='EPSG:4326 in every GeoJSON; pack frame x east / y north metres, equirectangular at origin_lat', extent_m=[NC5 * 5.0, NR5 * 5.0],
+                   max_east_west_scale_error_m=round(frame_err, 2), note='largest east-west distance error from the equirectangular frame at the north edge of the AOI; heights are NAVD88 metres from USGS 3DEP')
+print('frame error m', frame_check['max_east_west_scale_error_m'])
 
 # ---------------------------------------------------------------- metrics per scenario (cumulative)
 ASSUME = dict(gpd_per_unit=300, gpd_per_key=120, gpd_ag_building=400, gpd_other_m2=0.6,
@@ -404,14 +504,15 @@ ASSUME = dict(gpd_per_unit=300, gpd_per_key=120, gpd_ag_building=400, gpd_other_
               solar_kw_per_m2_array=0.10, rooftop_share=0.35, rooftop_kw_per_m2=0.18, sun_hours=5.4,
               trips_per_unit=9.4, trips_per_key=8.0, trips_other_per_100m2=2.0, drive_width_m=6.0,
               fuel_mod_ring_m=30.5)
-ASSUME_NOTES = 'Planning-level placeholders for comparing scenarios on this ground, not engineering: water from typical rural residential/lodging demand, energy from typical all-electric loads, trips from ITE-style daily rates, fuel modification at 100 ft (30.5 m) around habitable buildings. Replace with consultant numbers as they arrive.'
+ASSUME_NOTES = 'Planning-level placeholders for comparing scenarios on this ground, not engineering: water from typical rural residential/lodging demand, energy from typical all-electric loads, trips from ITE-style daily rates, fuel modification at 100 ft (30.5 m) around habitable buildings. Irrigation for fields, orchards and gardens is not estimated. Replace with consultant numbers as they arrive.'
 def metrics(sid):
     ids = [x['id'] for x in SCEN][:[x['id'] for x in SCEN].index(sid) + 1]
     bs = [b for b in buildings if b['scenario'] in ids]; ds = [d for d in drives if d['scenario'] in ids]
     m = dict(buildings=len(bs), habitable=sum(1 for b in bs if b['enterable']), dwelling_units=sum(b['units'] for b in bs),
              lodging_keys=sum(b['keys'] for b in bs))
     gfa = sum(b['w'] * b['d'] * b['storeys'] for b in bs if b['enterable'])
-    fp = sum(b['w'] * b['d'] for b in bs)
+    fp = sum(b['w'] * b['d'] for b in bs if not b.get('ground'))
+    m['cultivated_ac'] = round(sum(b['w'] * b['d'] for b in bs if b['type'] in ('field', 'orchard', 'garden')) / 4046.86, 1)
     m['floor_area_sf'] = round(gfa * 10.7639); m['footprint_ac'] = round(fp / 4046.86, 2)
     m['new_drive_km'] = round(sum(d['length_m'] for d in ds) / 1000, 2)
     m['impervious_ac'] = round((fp + sum(d['length_m'] for d in ds) * ASSUME['drive_width_m']) / 4046.86, 1)
@@ -428,7 +529,7 @@ def metrics(sid):
     m['in_very_high_fire_zone'] = sum(1 for b in bs if b['vhfhsz'] and b['enterable'])
     m['on_mapped_landslide'] = sum(1 for b in bs if b['landslide'] and b['enterable'])
     other = sum(b['w'] * b['d'] * b['storeys'] for b in bs if b['enterable'] and not b['units'] and not b['keys'] and b['use'] != 'agriculture')
-    ag = sum(1 for b in bs if b['use'] == 'agriculture')
+    ag = sum(1 for b in bs if b['use'] == 'agriculture' and not b.get('ground'))  # irrigation of fields and orchards is not estimated
     m['water_gpd'] = round(m['dwelling_units'] * ASSUME['gpd_per_unit'] + m['lodging_keys'] * ASSUME['gpd_per_key'] + ag * ASSUME['gpd_ag_building'] + other * ASSUME['gpd_other_m2'], -2)
     m['energy_kwh_day'] = round(m['dwelling_units'] * ASSUME['kwh_day_per_unit'] + m['lodging_keys'] * ASSUME['kwh_day_per_key'] + other * ASSUME['kwh_day_other_m2'])
     arr = sum(b['w'] * b['d'] for b in bs if b['type'] == 'solar')
@@ -436,6 +537,13 @@ def metrics(sid):
     m['solar_kw'] = round(arr * ASSUME['solar_kw_per_m2_array'] + roof * ASSUME['rooftop_share'] * ASSUME['rooftop_kw_per_m2'])
     m['solar_kwh_day'] = round(m['solar_kw'] * ASSUME['sun_hours'])
     m['daily_trips'] = round(m['dwelling_units'] * ASSUME['trips_per_unit'] + m['lodging_keys'] * ASSUME['trips_per_key'] + other / 100 * ASSUME['trips_other_per_100m2'])
+    ds_ids = {d['territory'] for d in ds}
+    dg = [g for g in grades if g['k'] == 'drive' and g.get('t') in ds_ids]
+    m['drive_over10_pct'] = share(dg, 10); m['drive_over15_pct'] = share(dg, 15); m['drive_over20_pct'] = share(dg, 20)
+    us = [u for u in utilities if u['scenario'] in ids]
+    m['water_main_km'] = round(sum(u['length_m'] for u in us if u['kind'] == 'water') / 1000, 2)
+    m['power_feeder_km'] = round(sum(u['length_m'] for u in us if u['kind'] == 'power') / 1000, 2)
+    m['clusters_without_ranch_well'] = sum(1 for u in uncertain if u['scenario'] in ids and u['kind'] == 'water')
     m['by_tier'] = {str(t): sum(1 for b in bs if b['tier'] == t) for t in (1, 2, 3)}
     m['open_land_pct'] = round(100 - (m['impervious_ac'] + m['fuel_mod_ac']) / 3380 * 100, 1)
     return m
@@ -466,6 +574,15 @@ walk_feats.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordi
                    'length_m': walk_route['length_m'], 'max_grade_pct': walk_route['max_grade_pct'], 'on_road_m': walk_route['on_road_m'],
                    'climb_m': walk_route['climb_m'], 'rule': 'least-cost path on the 10 m DEM, no step steeper than 30 %, roads preferred',
                    'authority': 'derived', 'evidence': 'modelled', 'units': 'm, %'}})
+for g in grades:
+    walk_feats.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': [to_ll(*g['p'][0]), to_ll(*g['p'][1])]},
+        'properties': {'layer': 'grade_segment', 'kind': g['k'], 'scenario': g['s'], 'grade_pct': g['g'], 'length_m': g['len'],
+                       'access_class': ACC[cls(g['g'], ACC)][1], 'fire_class': FIRE[cls(g['g'], FIRE)][1], 'authority': 'derived' if g['k'] != 'drive' else 'proposal', 'evidence': 'modelled', 'units': '%, m'}})
+for t in acc_tests:
+    if t['found']:
+        walk_feats.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': [to_ll(x, y) for x, y in t['p']]},
+            'properties': {'layer': 'route_test', 'id': f"arrival-to-G-max-{t['max_grade_pct']}", 'max_grade_pct': t['max_grade_pct'], 'length_m': t['length_m'], 'on_road_m': t['on_road_m'],
+                           'rule': 'least-cost path on the 10 m grid with no step steeper than max_grade_pct', 'authority': 'derived', 'evidence': 'modelled', 'units': 'm, %'}})
 dump('walkable.geojson', fc(walk_feats))
 site_feats = []
 for L, s_ in sites.items():
@@ -493,11 +610,15 @@ def bfeat(b):
 sfeats = [bfeat(b) for b in buildings] + [{'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': [to_ll(x, y) for x, y in d['p']]},
     'properties': {'layer': 'drive', 'territory': d['territory'], 'scenario': d['scenario'], 'length_m': d['length_m'], 'max_grade_pct': d['max_grade_pct'],
                    'rule': 'least-cost access from the site anchor to the nearest county road or private street, no step steeper than 16 % (22 % where nothing else reaches)',
-                   'authority': 'proposal', 'evidence': 'modelled', 'units': 'm, %'}} for d in drives]
+                   'over10_pct': d['over10_pct'], 'over15_pct': d['over15_pct'], 'over20_pct': d['over20_pct'],
+                   'authority': 'proposal', 'evidence': 'modelled', 'units': 'm, %'}} for d in drives] + [{'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': [to_ll(x, y) for x, y in u['p']]},
+    'properties': {'layer': 'utility', 'kind': u['kind'], 'territory': u['territory'], 'scenario': u['scenario'], 'length_m': u['length_m'], 'note': u['note'],
+                   'authority': 'proposal', 'evidence': 'modelled', 'units': 'm'}} for u in utilities]
 dump('structures.geojson', fc(sfeats))
 json.dump(dict(schema=1, generated=TODAY, generator='scripts/build_twin.py', authority='proposal', evidence='conceptual massing',
                note='Conceptual scenarios for discussion. Not surveyed, not engineered, not entitled. Each scenario includes the one before it.',
-               assumptions=ASSUME, assumptions_note=ASSUME_NOTES, scenarios=scen_out, walk_route={k: v for k, v in walk_route.items() if k != 'p'}),
+               assumptions=ASSUME, assumptions_note=ASSUME_NOTES, scenarios=scen_out, walk_route={k: v for k, v in walk_route.items() if k != 'p'},
+               circulation=circulation, uncertain=uncertain, frame_check=frame_check),
           open(J('scenarios.json'), 'w'), indent=1)
 
 # ---------------------------------------------------------------- twin bundle
@@ -617,6 +738,14 @@ twin = dict(schema=1, id='black-mountain', name=pack['name'], situs=pack['situs'
             spawn=dict(x=round(sx, 1), y=round(sy, 1), heading=pack['spawn']['heading']),
             layers=layers, streams=streams_out, vision=vision_out, scenarios=scen_out, assumptions=ASSUME, assumptions_note=ASSUME_NOTES,
             buildings=buildings, drives=drives, walk_route=walk_route, tours=tours,
+            grades=[{k: v for k, v in g.items() if k != 'len'} for g in grades], utilities=utilities, uncertain=uncertain, circulation=circulation,
+            route_tests=[t for t in acc_tests if t['found']], frame_check=frame_check,
+            sources=pack['sources'] + [dict(id='dwr-wells', name='DWR well completion records via Ventura County (water wells)', date='read 2026-09-27'),
+                                       dict(id='whr-2008', name='County WHR vegetation 2008 (pre-Thomas Fire)', date='2008'),
+                                       dict(id='fema', name='FEMA National Flood Hazard Layer via county (100-year floodplain)'), dict(id='cgs', name='California Geological Survey landslide and liquefaction zones via county'),
+                                       dict(id='calfire-fhsz', name='CAL FIRE Fire Hazard Severity Zones (SRA) via county'), dict(id='nwi', name='USFWS National Wetlands Inventory'),
+                                       dict(id='usfws-ch', name='USFWS critical habitat (steelhead, California red-legged frog)'), dict(id='calgem', name='CalGEM oil and gas wells')],
+            reconciliation=pack['reconciliation'],
             provenance=dict(record='Ventura County GIS read 2026-09-27; USGS 3DEP 5 m; FEMA; CGS; CAL FIRE; DWR; USFWS NWI; CalGEM; NOAA (see docs/data-sources.md)',
                             ranking='survey > county > derived > proposal', survey='none yet: county rings are the working boundary',
                             proposal='Every building, drive and scenario is authority: proposal — conceptual massing for discussion; not surveyed, engineered or entitled.'))

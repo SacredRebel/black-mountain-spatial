@@ -23,7 +23,7 @@
   "drive_width_m": 6.0,
   "fuel_mod_ring_m": 30.5
  },
- "assumptions_note": "Planning-level placeholders for comparing scenarios on this ground, not engineering: water from typical rural residential/lodging demand, energy from typical all-electric loads, trips from ITE-style daily rates, fuel modification at 100 ft (30.5 m) around habitable buildings. Replace with consultant numbers as they arrive.",
+ "assumptions_note": "Planning-level placeholders for comparing scenarios on this ground, not engineering: water from typical rural residential/lodging demand, energy from typical all-electric loads, trips from ITE-style daily rates, fuel modification at 100 ft (30.5 m) around habitable buildings. Irrigation for fields, orchards and gardens is not estimated. Replace with consultant numbers as they arrive.",
  "scenarios": [
   {
    "id": "existing",
@@ -37,6 +37,7 @@
     "habitable": 0,
     "dwelling_units": 0,
     "lodging_keys": 0,
+    "cultivated_ac": 0.0,
     "floor_area_sf": 0,
     "footprint_ac": 0.0,
     "new_drive_km": 0.0,
@@ -51,6 +52,12 @@
     "solar_kw": 0,
     "solar_kwh_day": 0,
     "daily_trips": 0,
+    "drive_over10_pct": 0,
+    "drive_over15_pct": 0,
+    "drive_over20_pct": 0,
+    "water_main_km": 0.0,
+    "power_feeder_km": 0.0,
+    "clusters_without_ranch_well": 0,
     "by_tier": {
      "1": 0,
      "2": 0,
@@ -135,13 +142,34 @@
      "territory": "N",
      "type": "stable",
      "count": 1
+    },
+    {
+     "territory": "H",
+     "type": "field",
+     "count": 4
+    },
+    {
+     "territory": "H",
+     "type": "orchard",
+     "count": 1
+    },
+    {
+     "territory": "I",
+     "type": "field",
+     "count": 2
+    },
+    {
+     "territory": "I",
+     "type": "orchard",
+     "count": 1
     }
    ],
    "metrics": {
-    "buildings": 33,
+    "buildings": 41,
     "habitable": 27,
     "dwelling_units": 20,
     "lodging_keys": 0,
+    "cultivated_ac": 5.5,
     "floor_area_sf": 115367,
     "footprint_ac": 2.45,
     "new_drive_km": 2.05,
@@ -156,8 +184,14 @@
     "solar_kw": 613,
     "solar_kwh_day": 3310,
     "daily_trips": 189,
+    "drive_over10_pct": 39.5,
+    "drive_over15_pct": 4.6,
+    "drive_over20_pct": 0.0,
+    "water_main_km": 1.69,
+    "power_feeder_km": 7.46,
+    "clusters_without_ranch_well": 0,
     "by_tier": {
-     "1": 33,
+     "1": 41,
      "2": 0,
      "3": 0
     },
@@ -193,12 +227,32 @@
     },
     {
      "territory": "C",
+     "type": "pool",
+     "count": 1
+    },
+    {
+     "territory": "C",
      "type": "cabin",
      "count": 12
     },
     {
      "territory": "C",
      "type": "tank",
+     "count": 1
+    },
+    {
+     "territory": "D",
+     "type": "garden",
+     "count": 1
+    },
+    {
+     "territory": "P",
+     "type": "garden",
+     "count": 2
+    },
+    {
+     "territory": "L",
+     "type": "plaza",
      "count": 1
     },
     {
@@ -293,30 +347,37 @@
     }
    ],
    "metrics": {
-    "buildings": 99,
+    "buildings": 112,
     "habitable": 84,
     "dwelling_units": 35,
     "lodging_keys": 42,
+    "cultivated_ac": 5.9,
     "floor_area_sf": 352453,
-    "footprint_ac": 8.65,
+    "footprint_ac": 8.71,
     "new_drive_km": 9.86,
     "impervious_ac": 23.3,
     "oak_in_footprints_ac": 0.8,
-    "oak_in_fuel_mod_ac": 7.8,
-    "fuel_mod_ac": 117.6,
+    "oak_in_fuel_mod_ac": 8.2,
+    "fuel_mod_ac": 121.2,
     "in_very_high_fire_zone": 84,
-    "on_mapped_landslide": 25,
+    "on_mapped_landslide": 26,
     "water_gpd": 27700.0,
     "energy_kwh_day": 3123,
     "solar_kw": 2148,
     "solar_kwh_day": 11599,
     "daily_trips": 924,
+    "drive_over10_pct": 56.1,
+    "drive_over15_pct": 20.6,
+    "drive_over20_pct": 3.8,
+    "water_main_km": 6.21,
+    "power_feeder_km": 11.56,
+    "clusters_without_ranch_well": 2,
     "by_tier": {
-     "1": 61,
-     "2": 38,
+     "1": 69,
+     "2": 43,
      "3": 0
     },
-    "open_land_pct": 95.8
+    "open_land_pct": 95.7
    }
   },
   {
@@ -335,6 +396,11 @@
      "territory": "L",
      "type": "village_shop",
      "count": 8
+    },
+    {
+     "territory": "F",
+     "type": "backlot",
+     "count": 1
     },
     {
      "territory": "F",
@@ -368,30 +434,37 @@
     }
    ],
    "metrics": {
-    "buildings": 185,
+    "buildings": 199,
     "habitable": 163,
     "dwelling_units": 99,
     "lodging_keys": 142,
+    "cultivated_ac": 5.9,
     "floor_area_sf": 727123,
-    "footprint_ac": 14.95,
+    "footprint_ac": 15.01,
     "new_drive_km": 9.86,
     "impervious_ac": 29.6,
-    "oak_in_footprints_ac": 1.0,
-    "oak_in_fuel_mod_ac": 10.5,
-    "fuel_mod_ac": 189.6,
+    "oak_in_footprints_ac": 1.2,
+    "oak_in_fuel_mod_ac": 10.9,
+    "fuel_mod_ac": 193.5,
     "in_very_high_fire_zone": 163,
-    "on_mapped_landslide": 51,
+    "on_mapped_landslide": 52,
     "water_gpd": 65400.0,
     "energy_kwh_day": 7612,
     "solar_kw": 3979,
     "solar_kwh_day": 21487,
     "daily_trips": 2542,
+    "drive_over10_pct": 56.1,
+    "drive_over15_pct": 20.6,
+    "drive_over20_pct": 3.8,
+    "water_main_km": 6.21,
+    "power_feeder_km": 11.56,
+    "clusters_without_ranch_well": 2,
     "by_tier": {
-     "1": 68,
-     "2": 38,
-     "3": 79
+     "1": 76,
+     "2": 43,
+     "3": 80
     },
-    "open_land_pct": 93.5
+    "open_land_pct": 93.4
    }
   }
  ],
@@ -404,5 +477,69 @@
    5269.6,
    3281.0
   ]
+ },
+ "circulation": {
+  "road_km": 48.29,
+  "road_share_by_access_class": {
+   "accessible route (\u2264 5 %)": 55.8,
+   "ramp grade (5\u20138.33 %)": 14.6,
+   "hard for wheelchairs (8.33\u201312 %)": 12.1,
+   "steep walk (12\u201320 %)": 12.3,
+   "very steep (> 20 %)": 5.1
+  },
+  "road_share_by_fire_class": {
+   "\u2264 10 % (CFC App. D default)": 76.8,
+   "10\u201315 %": 11.8,
+   "15\u201320 %": 6.2,
+   "> 20 %": 5.1
+  },
+  "segment_m": 20,
+  "fire_note": "Classes compare against the California Fire Code Appendix D default (10 %). The governing limit is the Ventura County Fire Apparatus Access Code (VCFPD Ordinance 29) and Standard 501, which could not be retrieved for this pass: confirm the limit and any approved exceptions with VCFD before relying on these classes.",
+  "access_note": "Running grade measured along each 20 m piece on the 5 m DEM. Accessibility also depends on cross-slope, surface, width and landings, none of which is modelled.",
+  "arrival_to_ceremonial_bench": [
+   {
+    "max_grade_pct": 8.33,
+    "found": false
+   },
+   {
+    "max_grade_pct": 12.0,
+    "found": true,
+    "length_m": 2272,
+    "on_road_m": 0,
+    "steepest_pct": 11.9
+   },
+   {
+    "max_grade_pct": 20.0,
+    "found": true,
+    "length_m": 1542,
+    "on_road_m": 0,
+    "steepest_pct": 19.9
+   }
+  ],
+  "road_link_note": "No mapped road or private street links the arrival lot to the ceremonial bench, so every route there runs cross-country until a path is built.",
+  "route_note": "Least-cost paths on the 10 m grid, so switchbacks tighter than 10 m are not represented; a route that fails here may still be buildable with engineered switchbacks or ramps."
+ },
+ "uncertain": [
+  {
+   "territory": "B",
+   "scenario": "phase2",
+   "kind": "water",
+   "note": "no active DWR well on a ranch parcel within 1.5 km of the anchor (nearest 1951 m): water source unresolved \u2014 new well, hauling or a shared system"
+  },
+  {
+   "territory": "Q",
+   "scenario": "phase2",
+   "kind": "water",
+   "note": "no active DWR well on a ranch parcel within 1.5 km of the anchor (nearest 1981 m): water source unresolved \u2014 new well, hauling or a shared system"
+  }
+ ],
+ "frame_check": {
+  "crs": "EPSG:4326 in every GeoJSON; pack frame x east / y north metres, equirectangular at origin_lat",
+  "extent_m": [
+   6255.0,
+   4675.0
+  ],
+  "max_east_west_scale_error_m": 3.15,
+  "note": "largest east-west distance error from the equirectangular frame at the north edge of the AOI; heights are NAVD88 metres from USGS 3DEP"
  }
 }

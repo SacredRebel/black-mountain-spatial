@@ -5,18 +5,18 @@ Idempotent: run after scripts/build_twin.py. Adds or replaces only the entries i
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda p: os.path.join(ROOT, p)
-VERSION = '0.2.0'
+VERSION = '0.3.0'
 pack = json.load(open(J('pack.json'))); pl = json.load(open(J('pack-layers.json'))); ct = json.load(open(J('contract.json')))
 BB = pack['aoi']['bbox']
 L = {
  'drainage': dict(file='drainage.geojson', authority='derived', kind='vector', evidence='modelled', units='ha', generator='scripts/build_twin.py',
                   what='B4 first pass: D8 streams on the priority-flooded 10 m DEM, every cell draining 5 ha or more, with upslope area and a size class (1 < 40 ha, 2 < 200 ha, 3 larger). Modelled, not the county or NHD stream record'),
  'walkable': dict(file='walkable.geojson', authority='derived', kind='vector', evidence='modelled', units='m, %', generator='scripts/build_twin.py',
-                  what='B1 first pass: every county road and private street with its length and steepest grade on the DEM, and the least-cost walk from the arrival lot to the ceremonial bench (G) with no step steeper than 30 %'),
+                  what='B1: every county road and private street with its length and steepest grade on the DEM; 20 m grade segments of roads and proposed drives with an accessibility class (5 / 8.33 / 12 / 20 %) and a fire-apparatus class (10 / 15 / 20 %, county limit to confirm with VCFD); the least-cost walk from the arrival lot to the ceremonial bench (G) with no step steeper than 30 %, and route tests at 8.33 %, 12 % and 20 %'),
  'sites': dict(file='sites.geojson', authority='proposal', kind='vector', evidence='derived', units='acres, m, %', generator='scripts/build_twin.py',
                what='B6 first pass: one site per territory — the bench the program is placed on and its anchor (the most interior point of the largest buildable patch: < 15 % slope or bench, outside the 100-yr floodplain, 30 m from modelled streams and wetlands)'),
  'structures': dict(file='structures.geojson', authority='proposal', kind='vector', evidence='conceptual massing', units='m', generator='scripts/build_twin.py',
-                    what='B8 conceptual massing: one footprint per proposed building, tagged with the scenario it first appears in, its type, storeys, height, pad elevation, permit tier and constraint flags (Very High fire zone, mapped landslide, oak); plus the new access drives per scenario. Not a design, not surveyed, not entitled'),
+                    what='B8 conceptual massing: one footprint per proposed building, tagged with the scenario it first appears in, its type, storeys, height, pad elevation, permit tier and constraint flags (Very High fire zone, mapped landslide, oak); plus the new access drives per scenario (share steeper than 10 / 15 / 20 %), and conceptual utility lines: water mains from the nearest active DWR well on a ranch parcel to each cluster tank, and microgrid feeders grown as one network from the K hub. Landscape pieces (fields, orchards, gardens, plazas, backlot) carry ground: true. Not a design, not surveyed, not entitled'),
  'scenarios': dict(file='scenarios.json', authority='proposal', kind='table', evidence='modelled', units='see assumptions', generator='scripts/build_twin.py',
                    what='the four scenarios (Today, Phase 1 Foundation / Tier 1, Phase 2 Expansion / Tier 2, Phase 3 Full vision / Tier 3), each including the one before, with per-scenario metrics (units, keys, floor area, impervious, fuel modification, oak affected, water, energy, solar, trips) and the planning assumptions behind them'),
  'twin': dict(file='twin/data/twin.json', authority='derived / proposal', kind='bundle', evidence='derived', units='pack-frame metres', generator='scripts/build_twin.py',
@@ -30,8 +30,11 @@ rules.append('structures are conceptual massing only (structures.geojson, author
 pack['rules'] = rules
 pack['twin'] = dict(entry='twin/index.html', data='twin/data/twin.json', scenarios=['existing', 'phase1', 'phase2', 'phase3'],
                     note='a self-contained preview of this pack on its own ground; the spatial-map engine remains the product renderer and can load the same layers')
-rec = [r for r in pack['reconciliation'] if r['id'] not in ('landslide-benches', 'existing-structures')]
+rec = [r for r in pack['reconciliation'] if r['id'] not in ('landslide-benches', 'existing-structures', 'fire-access-limit', 'water-source', 'hub-distance')]
 rec += [dict(id='landslide-benches', status='open', what='the mapped landslide deposit covers most of the mid-mountain benches, including the ceremonial (G), pond (O) and equestrian (N) benches; the twin places buildings there and flags each one — a geotechnical study comes before any siting'),
+        dict(id='fire-access-limit', status='open', what='drive grades are classed against the California Fire Code Appendix D default (10 %); the Ventura County Fire Apparatus Access Code (VCFPD Ord. 29, Standard 501) governs and was not retrievable in this pass — confirm the limit with VCFD. 39–56 % of proposed drive length is steeper than 10 %, 5–21 % steeper than 15 %'),
+        dict(id='water-source', status='open', what='9 active DWR wells sit on ranch parcels; the B (earth village) and Q (research) clusters have none within 1.5 km. Yields and water rights are unknown for every well'),
+        dict(id='hub-distance', status='noted', what='the K energy hub is about 6 km from the valley clusters; a single microgrid from K needs ~7.5 km of feeders in Phase 1 alone — per-cluster solar with a later tie may be the better first step'),
         dict(id='existing-structures', status='open', what='existing buildings (the residence on 035-0-030-335 among them) are not in the county layers; the Today scenario draws none until B7 transcribes them')]
 pack['reconciliation'] = rec
 json.dump(pack, open(J('pack.json'), 'w'), indent=1)
