@@ -43,7 +43,7 @@ h2{font-size:15px;margin:0 0 6px;font-weight:700}
 <header id="top" class="panel">
   <h1>Black Mountain Ranch · living twin</h1>
   <div class="small">3,380 acres · 63 parcels · Upper Ojai, Ventura County. Real ground (USGS 3DEP, county record); every building is a concept.</div>
-  <span class="tag">Proposal · not surveyed · not entitled</span>
+  <span class="tag">Proposal · not surveyed · not entitled</span><div><a style="color:var(--gold)" href="explore.html">Text-based explorer</a></div>
   <div class="small links">Part of Lemuria: <a href="https://lemuria.life/black-mountain">land plan</a> · <a href="https://playground-app-main.vercel.app/node/black-mountain-ranch">Playground globe</a> · <a href="https://lemuria-worlds.vercel.app/worlds/black-mountain">Lemuria Worlds</a></div>
 </header>
 <nav id="scen" class="panel" aria-label="Scenario"></nav>
@@ -124,7 +124,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 <div id="prompt" class="panel"></div>
 <div id="floor" class="panel"></div>
 <div id="joy"><i></i></div>
-<div id="loading" class="panel"><div><h1>Black Mountain Ranch</h1><div class="small" id="lmsg">Loading the ground…</div><div id="prog"><i></i></div></div></div>
+<div id="loading" class="panel"><div><h1>Black Mountain Ranch</h1><div class="small" id="lmsg">Loading the ground…</div><div id="prog"><i></i></div><p><a style="color:var(--gold)" href="explore.html">Use the text-based explorer instead</a></p></div></div>
 
 <style>
 #dlg{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.45);z-index:8}
@@ -919,7 +919,7 @@ function frame(now){
 }
 if (location.hash==='#perf'){ const d=document.createElement('div'); d.className='panel small'; d.style.cssText='right:12px;bottom:72px;padding:8px 10px;z-index:7;font-variant-numeric:tabular-nums'; document.body.append(d);
   let n=0, t0=performance.now(); const tick=()=>{ n++; const now=performance.now(); if (now-t0>1000){ const i=renderer.info; d.textContent=`${Math.round(n*1000/(now-t0))} fps · ${i.render.calls} draws · ${(i.render.triangles/1e6).toFixed(2)} M tris · ${i.memory.geometries} geos · ${i.memory.textures} tex · ready in ${Math.round(READY)} ms`; n=0; t0=now; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
-let si=2; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
+let si=0; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
 applyScenario(si); renderPins();
 $('loading').style.display='none'; const READY = performance.now();
 requestAnimationFrame(frame);
