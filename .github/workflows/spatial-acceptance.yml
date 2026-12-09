@@ -41,3 +41,28 @@ jobs:
             execFileSync(process.execPath,['--check',path],{stdio:'inherit'});
           }
           JS
+  browser-smoke:
+    needs: source-and-pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test dependencies outside repository
+        run: |
+          npm install --prefix "$RUNNER_TEMP/spatial-browser" --no-save --package-lock=false playwright@1.51.1 three@0.170.0
+          "$RUNNER_TEMP/spatial-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Real browser smoke (software GPU and mobile viewport)
+        run: |
+          PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/spatial-evidence" node tests/spatial-browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spatial-browser-evidence
+          path: ${{ runner.temp }}/spatial-evidence/*.png
+          if-no-files-found: ignore
+          retention-days: 14
