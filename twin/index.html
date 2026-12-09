@@ -950,8 +950,46 @@ function frame(now){
   } else { markers.visible=markersFar.visible=false; stepWalk(dt); }
   renderer.render(scene, camera); requestAnimationFrame(frame);
 }
-if (location.hash==='#perf'){ const d=document.createElement('div'); d.className='panel small'; d.style.cssText='right:12px;bottom:72px;padding:8px 10px;z-index:7;font-variant-numeric:tabular-nums'; document.body.append(d);
-  let n=0, t0=performance.now(); const tick=()=>{ n++; const now=performance.now(); if (now-t0>1000){ const i=renderer.info; d.textContent=`${Math.round(n*1000/(now-t0))} fps · ${i.render.calls} draws · ${(i.render.triangles/1e6).toFixed(2)} M tris · ${i.memory.geometries} geos · ${i.memory.textures} tex · ready in ${Math.round(READY)} ms`; n=0; t0=now; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+
+function frameSummary(samples){
+ if(!Array.isArray(samples)||samples.length<2||samples.some(x=>!Number.isFinite(x)||x<=0))return null;
+ const sorted=[...samples].sort((a,b)=>a-b), total=sorted.reduce((a,b)=>a+b,0);
+ const p=q=>sorted[Math.min(sorted.length-1,Math.ceil(q*sorted.length)-1)];
+ return {frames:sorted.length,duration_ms:total,mean_fps:1000*sorted.length/total,p50_ms:p(.5),p95_ms:p(.95),p99_ms:p(.99),worst_ms:sorted[sorted.length-1]};
+}
+if(location.hash==='#perf'){
+ const panel=document.createElement('div');panel.className='panel small';panel.style.cssText='right:12px;bottom:72px;padding:8px 10px;z-index:7;max-width:min(420px,90vw);font-variant-numeric:tabular-nums';
+ const live=document.createElement('p'),status=document.createElement('p'),startButton=document.createElement('button'),download=document.createElement('button');
+ live.style.margin='0';status.setAttribute('role','status');startButton.className=download.className='btn';startButton.textContent='Measure 10 seconds';download.textContent='Download measurement';download.disabled=true;
+ panel.append(live,status,startButton,download);document.body.append(panel);
+ let n=0,t0=performance.now(),previous=null,capture=null,report=null;
+ const current=()=>({scenario:SCN[scenIdx],mode,width:innerWidth,height:innerHeight,pixel_ratio:renderer.getPixelRatio()});
+ const abort=()=>{if(!capture)return;capture=null;startButton.disabled=false;status.textContent='Measurement canceled; keep the same visible scenario, mode and viewport.';};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)abort()});
+ startButton.onclick=()=>{if(document.hidden)return;report=null;download.disabled=true;capture={context:current(),samples:[],began:null,peak:{draw_calls:0,triangles:0,geometries:0,textures:0}};startButton.disabled=true;status.textContent='Measuring visible browser frames for 10 seconds…';};
+ download.onclick=()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='black-mountain-performance.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ const tick=now=>{
+  n++;const i=renderer.info;
+  if(now-t0>1000){live.textContent=Math.round(n*1000/(now-t0))+' fps · '+i.render.calls+' draws · '+(i.render.triangles/1e6).toFixed(2)+' M tris · '+i.memory.geometries+' geos · '+i.memory.textures+' tex · ready '+Math.round(READY)+' ms';n=0;t0=now;}
+  if(capture){
+   if(document.hidden||JSON.stringify(current())!==JSON.stringify(capture.context))abort();
+   else if(capture.began===null)capture.began=now;
+   else {
+    const dt=now-previous;
+    if(dt>0&&Number.isFinite(dt))capture.samples.push(dt);
+    const peak=capture.peak;peak.draw_calls=Math.max(peak.draw_calls,i.render.calls);peak.triangles=Math.max(peak.triangles,i.render.triangles);peak.geometries=Math.max(peak.geometries,i.memory.geometries);peak.textures=Math.max(peak.textures,i.memory.textures);
+    if(now-capture.began>=10000||capture.samples.length>=10000){
+     const summary=frameSummary(capture.samples);
+     report=summary?{schema:1,kind:'browser-frame-observation',property:T.id,source_generated:T.generated,context:capture.context,frames:summary,peak_renderer_counts:peak,data_ready_ms:READY,renderer: 'three.js '+THREE.REVISION,limitations:'Browser rAF intervals, not GPU timing or physical-device certification. Counts are not memory bytes. Tester must record hardware, browser, commit, conditions and observed input latency separately.'}:null;
+     capture=null;startButton.disabled=false;download.disabled=!report;status.textContent=report?'Measurement ready. Download locally; nothing uploaded.':'Insufficient valid frame samples.';
+    }
+   }
+  }
+  previous=now;requestAnimationFrame(tick);
+ };
+ requestAnimationFrame(tick);
+}
+
 let si=0; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
 applyScenario(si); renderPins();
 $('loading').style.display='none'; const READY = performance.now();
