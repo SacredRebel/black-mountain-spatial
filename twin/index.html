@@ -153,7 +153,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt">
   <form class="panel" id="noteForm">
     <h2 id="dlgt">Add a note here</h2>
-    <div class="small" id="noteWhere"></div><p class="small">Notes may be shared in a collaborative artifact or stored in this browser. Do not enter confidential details here. For an unsubmitted local proposal use the <a style="color:var(--gold)" href="explore.html">text-based explorer</a>.</p>
+    <div class="small" id="noteWhere"></div><p class="small"><span id="noteScopeText"></span> Do not enter confidential details here. For an unsubmitted local proposal use the <a style="color:var(--gold)" href="explore.html">text-based explorer</a>.</p>
     <label for="nkind">Kind</label>
     <select id="nkind"><option value="idea">Idea</option><option value="concern">Concern</option><option value="question">Question</option><option value="proposal">Proposed change</option><option value="ecology">Ecology observation</option></select>
     <label for="ntext">Note</label>
@@ -581,6 +581,12 @@ for (const v of T.vision){ if (v.x==null) continue; const [a,c]=S(v.x,v.y), z=hA
   const f=label(v.letter, 34, '#1b1406', 'rgba(230,192,74,.95)'); f.position.set(a,z,c); f.material.sizeAttenuation=false; f.scale.set(f.userData.aspect*.03,.03,1); f.userData.v=v; markersFar.add(f); }
 
 function applyScenario(i){
+  if (!Number.isInteger(i) || i<0 || i>=SCN.length) return;
+  if (i!==scenIdx){
+    resetInput(); clearDoor();
+    if (inside && SCN.indexOf(inside.scenario)>i) exitBuilding();
+    $('b-ins').innerHTML = '<p class="small">Scenario changed. Select a visible building or the ground to inspect it.</p>';
+  }
   scenIdx = i;
   for (const b of T.buildings){ b.g.visible = inScen(b); if (b.gm) b.gm.visible = inScen(b); }
   for (const m of batchMeshes) m.visible = SCN.indexOf(m.userData.batch) <= scenIdx;
@@ -653,6 +659,7 @@ function svc(b){
    + (pw?`<dt>Power</dt><dd>${fmt(pw.length_m)} m microgrid feeder (concept)</dd>`:'');
 }
 function inspectBuilding(b){
+  if (!T.buildings.includes(b) || !inScen(b)) return;
   const gfa = b.w*b.d*b.storeys*10.7639, H=b.storeys*b.storey_h;
   const s = T.scenarios.find(x=>x.id===b.scenario);
   $('b-ins').innerHTML = `<h2>${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} — first appears in <b style="color:${SC_COL[b.scenario]}">${esc(s.name)}</b></div>
@@ -664,7 +671,7 @@ function inspectBuilding(b){
    <div class="small" style="margin-top:6px">Conceptual massing placed by script on the territory's gentle ground — not a design, not surveyed, not entitled.</div></div>
    ${b.enterable?'<button class="btn gold" id="b-enter">Walk inside</button>':''} <button class="btn" id="b-note">Add a note here</button>`;
   if (b.enterable) $('b-enter').onclick = () => enterBuilding(b);
-  $('b-note').onclick = () => openNote(b.x, b.y, b.id);
+  $('b-note').onclick = () => { if (inScen(b)) openNote(b.x, b.y, b.id); };
   showTab('ins');
 }
 function showTab(k){ for (const t of ['ins','met','not','dat']){ $('t-'+t).setAttribute('aria-selected', t===k); $('b-'+t).hidden = t!==k; } $('right').classList.remove('collapsed'); }
@@ -677,6 +684,7 @@ fly.enableDamping = true; fly.maxPolarAngle = Math.PI*0.47; fly.minDistance = 25
 let mode='fly', yaw=0, pitch=0, walkPos={x:0,y:0,z:0}, keys={}, inside=null, floorN=0, guide=null, run=false;
 const EYE=1.7;
 function setMode(m){
+  resetInput(); clearDoor();
   mode=m; fly.enabled = m==='fly';
   $('m-fly').setAttribute('aria-pressed', m==='fly'); $('m-walk').setAttribute('aria-pressed', m==='walk'); $('m-guide').setAttribute('aria-pressed', m==='guide');
   $('hud').style.display = m==='fly'?'none':'block'; $('here').style.display = m==='fly'?'none':'block';
@@ -686,6 +694,7 @@ function setMode(m){
     const [sx,sz]=S(walkPos.x,walkPos.y); fly.target.set(sx, walkPos.z, sz); camera.position.set(sx+260, walkPos.z+320, sz+380); fly.update(); }
 }
 function startWalk(x, y, heading){
+  exitBuilding(true);
   walkPos = {x, y, z:hAt(x,y)}; yaw = heading!=null ? -heading*Math.PI/180 : yaw; pitch = 0; guide=null; setMode('walk');
 }
 $('m-fly').onclick = () => { guide=null; setMode('fly'); };
@@ -695,7 +704,10 @@ $('tours').innerHTML += T.tours.map((t,i)=>`<option value="${i}">${esc(t.name)}<
 $('tours').onchange = e => { const t=T.tours[+e.target.value]; e.target.value=''; if(!t) return; if (mode==='fly'){ flyTo(t.at[0],t.at[1]); } else startWalk(t.at[0],t.at[1],t.heading); };
 let flyAnim=null;
 function flyTo(x,y){ const [sx,sz]=S(x,y), z=hAt(x,y); flyAnim={t0:performance.now(), fromT:fly.target.clone(), toT:new THREE.Vector3(sx,z,sz), fromC:camera.position.clone(), toC:new THREE.Vector3(sx+300,z+380,sz+420)}; }
-addEventListener('keydown', e => { if (e.target.closest('input,textarea,select')) return; keys[e.code]=true;
+addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])') || $('dlg').style.display==='grid') return;
+  if (e.repeat && /^(Key[VEN]|Digit[1-4])$/.test(e.code)) return;
+  keys[e.code]=true;
   if (e.code==='KeyV') mode==='fly'?$('m-walk').click():$('m-fly').click();
   if (e.code==='KeyE' && nearDoor) enterBuilding(nearDoor); else if (e.code==='KeyE' && inside) exitBuilding();
   if (/Digit[1-4]/.test(e.code)) applyScenario(+e.code.slice(5)-1);
@@ -714,7 +726,21 @@ addEventListener('pointerup', e => { if (drag && e.pointerId===drag.id) drag=nul
 const joy={x:0,y:0,id:null};
 $('joy').addEventListener('pointerdown', e=>{ joy.id=e.pointerId; $('joy').setPointerCapture(e.pointerId); joyMove(e); });
 $('joy').addEventListener('pointermove', e=>{ if(joy.id===e.pointerId) joyMove(e); });
-$('joy').addEventListener('pointerup', ()=>{ joy.id=null; joy.x=joy.y=0; $('joy').firstChild.style.transform=''; });
+function resetInput(){
+  for (const key of Object.keys(keys)) keys[key]=false;
+  drag=null; down=null; joy.id=null; joy.x=joy.y=0;
+  $('joy').firstChild.style.transform='';
+}
+function interruptWalk(){
+  resetInput();
+  if (mode==='guide'){ guide=null; setMode('walk'); }
+}
+$('joy').addEventListener('pointerup', e=>{ if (joy.id===e.pointerId){ joy.id=null; joy.x=joy.y=0; $('joy').firstChild.style.transform=''; } });
+$('joy').addEventListener('lostpointercapture', e=>{ if (joy.id===e.pointerId) resetInput(); });
+addEventListener('pointercancel', resetInput);
+addEventListener('blur', interruptWalk);
+document.addEventListener('visibilitychange', ()=>{ if (document.hidden) interruptWalk(); });
+document.addEventListener('pointerlockchange', ()=>{ if (!document.pointerLockElement) resetInput(); });
 function joyMove(e){ const r=$('joy').getBoundingClientRect(); let x=(e.clientX-r.left-60)/50, y=(e.clientY-r.top-60)/50; const l=Math.hypot(x,y); if(l>1){x/=l;y/=l;} joy.x=x; joy.y=y; $('joy').firstChild.style.transform=`translate(${x*40}px,${y*40}px)`; }
 
 // ------------------------------------------------------------------ picking
@@ -739,6 +765,7 @@ function pick(){
 
 // ------------------------------------------------------------------ walking physics, doors, interiors
 let nearDoor=null;
+function clearDoor(){ nearDoor=null; $('prompt').style.display='none'; $('prompt').onclick=null; }
 function local(b, x, y){ const dx=x-b.x, dy=y-b.y, c=Math.cos(b.rot), s=Math.sin(b.rot); return [dx*c+dy*s, -dx*s+dy*c]; }
 function blocked(x, y){
   for (const b of T.buildings){ if (!inScen(b)) continue; const R=Math.max(b.w,b.d); if (Math.abs(x-b.x)>R || Math.abs(y-b.y)>R) continue;
@@ -759,6 +786,8 @@ function groundAt(x,y){
   return {z:hAt(x,y), b:null};
 }
 function enterBuilding(b){
+  if (!T.buildings.includes(b) || !b.enterable || !inScen(b)) return;
+  resetInput(); clearDoor();
   if (!b.det){ b.det=detailBuilding(b); b.g.add(b.det); } hide(b,true); b.det.visible=true;
   const c=Math.cos(b.rot), s=Math.sin(b.rot), v=b.round? -b.w/2+2 : -b.d/2+1.2, x=b.x+(-v*s), y=b.y+(v*c);
   inside=b; floorN=0; walkPos={x, y, z:b.pad_z+.2};
@@ -830,6 +859,10 @@ MC.addEventListener('click', e => { const r=MC.getBoundingClientRect(); const x=
 // ------------------------------------------------------------------ notes (shared when the page runs as a Claude artifact; local otherwise)
 const NOTE_COL = {idea:'#e6c04a', concern:'#ff6b4a', question:'#8fc6ff', proposal:'#c49bff', ecology:'#5fd39a'};
 let notes=[], db=null, me=null, userNS=null, myDoc=null, myItems=[];
+let noteScope=window.claude?.use?'connecting':'local', noteEpoch=0;
+function noteWriteAllowed(scope,epoch){ return (noteScope==='local'||noteScope==='shared') && scope===noteScope && epoch===noteEpoch; }
+function changeNoteScope(scope){ if(noteScope===scope)return; noteScope=scope; noteEpoch++; pending=null; $('dlg').style.display='none'; }
+function noteUnavailable(){ changeNoteScope('unavailable'); myItems=[]; notes=[]; renderPins(); }
 const pinRoot = new THREE.Group(); scene.add(pinRoot);
 function renderPins(){
   pinRoot.clear();
@@ -843,9 +876,9 @@ async function renderNoteList(){
   const ids=[...new Set(notes.map(n=>n.by).filter(Boolean))]; let ps={};
   if (userNS && ids.length){ try{ ps = await userNS.profiles(ids); }catch(e){} }
   const sorted=[...notes].sort((a,b)=>(b.at||0)-(a.at||0));
-  $('b-not').innerHTML = `<p class="small" style="margin-top:0">${db?'Notes are shared with everyone who opens this twin.':'Notes are saved in this browser only. Opened as a shared Claude artifact, they are shared with collaborators.'} Pick a spot with <b>Add a note</b>, or from any inspected place.</p>
+  $('b-not').innerHTML = `<p class="small" style="margin-top:0">${noteScope==='shared'?'Notes are shared with collaborators.':noteScope==='local'?'Notes are saved in this browser only. They are never automatically uploaded.':'Community notes are unavailable while the shared context is connecting or cannot be verified.'} Pick a spot with <b>Add a note</b>, or from any inspected place.</p>
    ${sorted.length?'':'<div class="card small">No notes yet. Be the first to mark an idea, a concern or an ecological observation on the ground.</div>'}
-   <div id="nl"></div>${db?'':'<button class="btn" id="nexp">Copy notes as GeoJSON</button>'}`;
+   <div id="nl"></div>${noteScope==='local'?'<button class="btn" id="nexp">Copy notes as GeoJSON</button>':''}`;
   const nl=$('nl');
   for (const n of sorted){ const d=document.createElement('div'); d.className='card'; const who = n.by ? ((ps[n.by]&&ps[n.by].name)||'Someone') : 'You';
     const h=document.createElement('h3'); h.innerHTML=`<span class="sw" style="display:inline-block;background:${NOTE_COL[n.kind]||'#fff'}"></span> `; h.append(document.createTextNode((n.kind||'note').replace(/^./,c=>c.toUpperCase())+' · '+who));
@@ -860,19 +893,19 @@ async function renderNoteList(){
 }
 function showNote(n){ showTab('not'); }
 let pending=null;
-function openNote(x,y,b){ pending={x,y,b}; $('noteWhere').textContent=`${fmt(hAt(x,y)*3.28084)} ft${b?' · on '+(T.buildings.find(q=>q.id===b)||{}).label:''} · while viewing ${T.scenarios[scenIdx].name}`; $('dlg').style.display='grid'; $('ntext').value=''; $('ntext').focus(); if (document.pointerLockElement) document.exitPointerLock(); }
-$('ncancel').onclick = () => { $('dlg').style.display='none'; };
+function openNote(x,y,b){ if (!noteWriteAllowed(noteScope,noteEpoch)){ showTab('not'); return; } if (b && !T.buildings.some(q=>q.id===b && inScen(q))) return; resetInput(); pending={x,y,b,scen:SCN[scenIdx],scope:noteScope,epoch:noteEpoch}; $('noteWhere').textContent=`${fmt(hAt(x,y)*3.28084)} ft${b?' · on '+(T.buildings.find(q=>q.id===b)||{}).label:''} · while viewing ${T.scenarios[scenIdx].name}`; $('noteScopeText').textContent=noteScope==='shared'?'Submitting shares this community note with collaborators.':'Submitting stores this community note in this browser; it is not an authenticated private project.'; $('dlg').style.display='grid'; $('ntext').value=''; $('ntext').focus(); if (document.pointerLockElement) document.exitPointerLock(); }
+$('ncancel').onclick = () => { pending=null; $('dlg').style.display='none'; };
 $('m-note').onclick = () => { if (mode==='fly'){ noteMode=true; renderer.domElement.style.cursor='crosshair'; $('prompt').style.display='block'; $('prompt').textContent='Click the ground where the note belongs'; setTimeout(()=>{ if(noteMode) $('prompt').style.display='none'; },3500); } else openNote(walkPos.x, walkPos.y); };
-$('noteForm').addEventListener('submit', async e => { e.preventDefault(); const text=$('ntext').value.trim(); if(!text) return;
+$('noteForm').addEventListener('submit', async e => { e.preventDefault(); const text=$('ntext').value.trim(); if(!text || !pending || pending.scen!==SCN[scenIdx] || !noteWriteAllowed(pending.scope,pending.epoch)) return;
   const n={id:Math.random().toString(36).slice(2,10), x:Math.round(pending.x*10)/10, y:Math.round(pending.y*10)/10, b:pending.b||null, kind:$('nkind').value, text, scen:SCN[scenIdx], at:Date.now()};
-  $('dlg').style.display='none'; myItems=[...myItems, n]; await saveMine(); });
+  $('dlg').style.display='none'; pending=null; myItems=[...myItems, n]; await saveMine(); });
 async function saveMine(){
-  if (db && myDoc){ try{ await myDoc.set({items:myItems}); }catch(e){ $('b-not').insertAdjacentHTML('afterbegin','<div class="card small">Could not save to the shared notes: you may only have view access.</div>'); } }
-  else { try{ localStorage.setItem('bmr-notes', JSON.stringify(myItems)); }catch(e){} notes=myItems.map(n=>({...n, mine:true})); renderPins(); }
+  if (noteScope==='shared' && db && myDoc){ try{ await myDoc.set({items:myItems}); }catch(e){ $('b-not').insertAdjacentHTML('afterbegin','<div class="card small">Could not save to the shared notes: you may only have view access.</div>'); } }
+  else if (noteScope==='local') { try{ localStorage.setItem('bmr-notes', JSON.stringify(myItems)); }catch(e){} notes=myItems.map(n=>({...n, mine:true})); renderPins(); }
   showTab('not');
 }
-async function deleteNote(n){ myItems = myItems.filter(q=>q.id!==n.id); await saveMine(); }
-try{ myItems = JSON.parse(localStorage.getItem('bmr-notes')||'[]'); notes=myItems.map(n=>({...n,mine:true})); }catch(e){}
+async function deleteNote(n){ if(!noteWriteAllowed(noteScope,noteEpoch)||!notes.includes(n)||!n.mine||!myItems.some(q=>q.id===n.id))return; myItems = myItems.filter(q=>q.id!==n.id); await saveMine(); }
+if(noteScope==='local')try{ myItems = JSON.parse(localStorage.getItem('bmr-notes')||'[]'); notes=myItems.map(n=>({...n,mine:true})); }catch(e){}
 
 // presence: people walking the twin right now
 const peers={}; let room=null, lastPres=0; const avatars=new THREE.Group(); scene.add(avatars);
@@ -892,13 +925,12 @@ async function renderPeers(list){
   try{ userNS = await claude.use('user'); }catch(e){}
   try{ db = await claude.use('db'); }catch(e){ db=null; }
   if (db && userNS){ try{ me = await userNS.id(); myDoc = db.doc('notes/'+me);
-      const local = myItems; let first=true;
-      const timer=setTimeout(()=>{ if(first){ db=null; renderPins(); } },10000);
-      db.collection('notes').onSnapshot(snap => { clearTimeout(timer);
-        const all=[]; (snap.docs||snap).forEach(d=>{ const data=(typeof d.data==='function'?d.data():d.data)||{}; const id=d.id; for (const n of (data.items||[])) if (n && typeof n.x==='number' && typeof n.y==='number') all.push({...n, kind:String(n.kind||'idea'), text:String(n.text||''), by:id, mine:id===me}); if (id===me) myItems=(data.items||[]); });
-        if (first && local.length && !all.some(n=>n.mine)){ myItems=local; saveMine(); }
-        first=false; notes=all; renderPins(); }, () => { db=null; renderPins(); });
-    }catch(e){ db=null; } }
+      let first=true;
+      const timer=setTimeout(()=>{ if(first){ first=false; noteUnavailable(); } },10000);
+      db.collection('notes').onSnapshot(snap => { clearTimeout(timer); if(noteScope==='unavailable')return;
+        let own=[]; const all=[]; (snap.docs||snap).forEach(d=>{ const data=(typeof d.data==='function'?d.data():d.data)||{}; const id=d.id; for (const n of (data.items||[])) if (n && typeof n.x==='number' && typeof n.y==='number') all.push({...n, kind:String(n.kind||'idea'), text:String(n.text||''), by:id, mine:id===me}); if (id===me) own=(data.items||[]); });
+        changeNoteScope('shared'); myItems=own; first=false; notes=all; renderPins(); }, () => { clearTimeout(timer); noteUnavailable(); });
+    }catch(e){ noteUnavailable(); } } else { noteUnavailable(); }
   try{ room = await claude.use('room'); if (room){ room.onPeers(list=>renderPeers(list||[])); sendPresence(); } }catch(e){ room=null; }
 })();
 
@@ -918,8 +950,46 @@ function frame(now){
   } else { markers.visible=markersFar.visible=false; stepWalk(dt); }
   renderer.render(scene, camera); requestAnimationFrame(frame);
 }
-if (location.hash==='#perf'){ const d=document.createElement('div'); d.className='panel small'; d.style.cssText='right:12px;bottom:72px;padding:8px 10px;z-index:7;font-variant-numeric:tabular-nums'; document.body.append(d);
-  let n=0, t0=performance.now(); const tick=()=>{ n++; const now=performance.now(); if (now-t0>1000){ const i=renderer.info; d.textContent=`${Math.round(n*1000/(now-t0))} fps · ${i.render.calls} draws · ${(i.render.triangles/1e6).toFixed(2)} M tris · ${i.memory.geometries} geos · ${i.memory.textures} tex · ready in ${Math.round(READY)} ms`; n=0; t0=now; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+
+function frameSummary(samples){
+ if(!Array.isArray(samples)||samples.length<2||samples.some(x=>!Number.isFinite(x)||x<=0))return null;
+ const sorted=[...samples].sort((a,b)=>a-b), total=sorted.reduce((a,b)=>a+b,0);
+ const p=q=>sorted[Math.min(sorted.length-1,Math.ceil(q*sorted.length)-1)];
+ return {frames:sorted.length,duration_ms:total,mean_fps:1000*sorted.length/total,p50_ms:p(.5),p95_ms:p(.95),p99_ms:p(.99),worst_ms:sorted[sorted.length-1]};
+}
+if(location.hash==='#perf'){
+ const panel=document.createElement('div');panel.className='panel small';panel.style.cssText='right:12px;bottom:72px;padding:8px 10px;z-index:7;max-width:min(420px,90vw);font-variant-numeric:tabular-nums';
+ const live=document.createElement('p'),status=document.createElement('p'),startButton=document.createElement('button'),download=document.createElement('button');
+ live.style.margin='0';status.setAttribute('role','status');startButton.className=download.className='btn';startButton.textContent='Measure 10 seconds';download.textContent='Download measurement';download.disabled=true;
+ panel.append(live,status,startButton,download);document.body.append(panel);
+ let n=0,t0=performance.now(),previous=null,capture=null,report=null;
+ const current=()=>({scenario:SCN[scenIdx],mode,width:innerWidth,height:innerHeight,pixel_ratio:renderer.getPixelRatio()});
+ const abort=()=>{if(!capture)return;capture=null;startButton.disabled=false;status.textContent='Measurement canceled; keep the same visible scenario, mode and viewport.';};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)abort()});
+ startButton.onclick=()=>{if(document.hidden)return;report=null;download.disabled=true;capture={context:current(),samples:[],began:null,peak:{draw_calls:0,triangles:0,geometries:0,textures:0}};startButton.disabled=true;status.textContent='Measuring visible browser frames for 10 seconds…';};
+ download.onclick=()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='black-mountain-performance.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ const tick=now=>{
+  n++;const i=renderer.info;
+  if(now-t0>1000){live.textContent=Math.round(n*1000/(now-t0))+' fps · '+i.render.calls+' draws · '+(i.render.triangles/1e6).toFixed(2)+' M tris · '+i.memory.geometries+' geos · '+i.memory.textures+' tex · ready '+Math.round(READY)+' ms';n=0;t0=now;}
+  if(capture){
+   if(document.hidden||JSON.stringify(current())!==JSON.stringify(capture.context))abort();
+   else if(capture.began===null)capture.began=now;
+   else {
+    const dt=now-previous;
+    if(dt>0&&Number.isFinite(dt))capture.samples.push(dt);
+    const peak=capture.peak;peak.draw_calls=Math.max(peak.draw_calls,i.render.calls);peak.triangles=Math.max(peak.triangles,i.render.triangles);peak.geometries=Math.max(peak.geometries,i.memory.geometries);peak.textures=Math.max(peak.textures,i.memory.textures);
+    if(now-capture.began>=10000||capture.samples.length>=10000){
+     const summary=frameSummary(capture.samples);
+     report=summary?{schema:1,kind:'browser-frame-observation',property:T.id,source_generated:T.generated,context:capture.context,frames:summary,peak_renderer_counts:peak,data_ready_ms:READY,renderer: 'three.js '+THREE.REVISION,limitations:'Browser rAF intervals, not GPU timing or physical-device certification. Counts are not memory bytes. Tester must record hardware, browser, commit, conditions and observed input latency separately.'}:null;
+     capture=null;startButton.disabled=false;download.disabled=!report;status.textContent=report?'Measurement ready. Download locally; nothing uploaded.':'Insufficient valid frame samples.';
+    }
+   }
+  }
+  previous=now;requestAnimationFrame(tick);
+ };
+ requestAnimationFrame(tick);
+}
+
 let si=0; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
 applyScenario(si); renderPins();
 $('loading').style.display='none'; const READY = performance.now();

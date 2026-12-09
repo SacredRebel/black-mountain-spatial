@@ -45,3 +45,41 @@ export function localProposal(d, scenario, objectId, idea, snapshot, createdAt) 
 export function scenarioLabel(s) {
   return s.id === "existing" ? "Recorded landscape" : s.name + " — concept";
 }
+
+// B2: bounded local guide over the existing scenario explorer. No AI provider,
+// movement, private storage, network request or design mutation.
+export function guideAnswer(d, context, question) {
+ const no=message=>({kind:'unavailable',message});
+ if(typeof question!=='string'||question.length>200||/[\x00-\x1f\x7f]/.test(question))return no('Ask a short question about the displayed concept.');
+ const q=question.trim().toLowerCase().replace(/[?.!]$/,'').trim();
+ const s=d.scenarios.find(s=>s.id===context?.scenario);
+ if(!s)return no('Choose a valid scenario first.');
+ const objects=visibleObjects(d,s.id), selected=objects.find(b=>b.id===context.objectId);
+ if(context.objectId&&!selected)return no('The selected object is no longer available. Select it again.');
+ const source={property:d.id,generated:d.generated,scenario:s.id,scope:'snapshot-only'};
+ const answer=(message,extra={})=>({kind:'answer',message,source,...extra});
+ const describe=b=>b.label+' — proposed '+b.type.replace(/_/g,' ')+'. First shown in '+scenarioLabel(d.scenarios.find(s=>s.id===b.scenario))+'. '+(b.rooms?.length?'Concept rooms: '+b.rooms.join(', ')+'. ':'')+'Not a surveyed or approved building.';
+ if(/^(what already exists here|what is proposed here and what already exists|what exists here|compare scenarios)$/.test(q))
+  return answer('Recorded landscape is separate from proposed development. Existing-structure inventory is incomplete. '+objects.length+' proposed objects are displayed; these are not built facilities or approvals. Scenario counts: '+d.scenarios.map(s=>scenarioLabel(s)+': '+s.metrics.buildings).join('; ')+'.');
+ if(/^(what is this building|what am i looking at|describe this object)$/.test(q))
+  return selected?answer(describe(selected)):answer('No building selected. '+scenarioLabel(s)+' displays '+objects.length+' proposed objects. Select a visible object to inspect its concept.');
+ if(/^show me the primary (bedroom|suite)$/.test(q)){
+  if(!selected)return no('Select a proposed residence first.');
+  const room=selected.rooms?.find(s=>/primary (suite|bedroom)/i.test(s));
+  return room?answer(room+' is listed in the selected concept. A reviewed room arrival point is not available in this explorer; no movement performed.',{room}):no('No primary suite or bedroom is listed for this object.');
+ }
+ if(/^how could we improve (this|the) garden$/.test(q)){
+  if(!selected||!/(garden|orchard)/i.test(selected.type+' '+selected.label))return no('Select a visible garden or orchard.');
+  return answer('Consider locally appropriate native planting, shade, accessible paths and water-efficient irrigation. Verify ecology, terrain, water and permissions first. Suggestions only, not measured conditions or modifications.',{draftSuggestion:'Review native planting, shade, accessible paths and water-efficient irrigation for this conceptual garden; verify ecology, water availability and approvals.'});
+ }
+ const target=q.match(/^(?:take me to|find|show me) (?:the )?(.+)$/)?.[1];
+ if(target){
+  const exact=objects.filter(b=>b.label.toLowerCase()===target||b.id===target);
+  const match=b=>b.label.toLowerCase().includes(target)||b.type.replace(/_/g,' ').toLowerCase()===target;
+  const matches=exact.length?exact:objects.filter(match);
+  if(matches.length===1)return answer(describe(matches[0])+' You can inspect this object; no movement or automatic phase change.',{inspectId:matches[0].id});
+  if(matches.length>1)return answer(matches.length+' visible concepts match. Choose one in the existing inspector.',{filter:target});
+  return no(d.buildings.some(match)?'A matching concept is listed in another scenario. Select the relevant phase explicitly.':'No matching reviewed destination is registered in this bundle. A generic concept is not a substitute.');
+ }
+ return no('This local guide supports object identification, scenario comparisons, destination lookup, primary suite questions and garden suggestions. It cannot execute edits or navigate.');
+}
