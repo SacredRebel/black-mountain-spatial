@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: siting study and game map (B6, proposal)
+- `scripts/siting_study.py`: every parcel's building ground (117 sites: 52 benches 2 ac+, 65 pads) scored for each of the 16 scorable programs on 23 recorded factors with recorded weights and gates, then a joint placement with neighbour terms. Verdict per program against `sites.geojson`: 4 keep (A, D refine, H, L), 7 flag (C, E, F, J, K, O, P), 5 move (B, I, M, N, Q); G gated, R protected. Outputs in `analysis/siting/` and `twin/data/siting.json`; write-up `docs/analysis/siting-study.md`.
+- Twin: optional layers *Siting study → Proposed anchors* and *Game zones*, a **Game** tab (honest state ladder, quests on land facts, phases as chapters), deep links `#from= #zone= #quest= #view=` and an arrival card for the Playground globe and Lemuria Worlds. The twin loads as before without `siting.json`. Design: `docs/plans/gamified-map-design.md`, screenshots in `docs/plans/siting-shots/`.
+
 ## 0.3.0 — 2026-12-06 (T2 twin)
 - Circulation: 20 m grade segments for roads and drives with accessibility and fire-apparatus classes; arrival → ceremonial bench route tests at 8.33 / 12 / 20 %.
 - Conceptual water mains from active ranch wells and microgrid feeders from the K hub; unresolved water marked for B and Q.

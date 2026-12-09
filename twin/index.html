@@ -88,12 +88,32 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
     <button role="tab" id="t-met" aria-selected="false">Scenario</button>
     <button role="tab" id="t-not" aria-selected="false">Notes <span id="ncount" class="small"></span></button>
     <button role="tab" id="t-dat" aria-selected="false">Data</button>
+    <button role="tab" id="t-gam" aria-selected="false" hidden>Game</button>
   </div>
   <div class="tabbody" id="b-ins"><p class="small">Click the ground or a building to see what is there: parcel, zoning, slope, vegetation, hazards, water — and for proposed buildings, their program, permit path and constraints. Walk mode lets you go inside.</p></div>
   <div class="tabbody" id="b-met" hidden></div>
   <div class="tabbody" id="b-not" hidden></div>
   <div class="tabbody" id="b-dat" hidden></div>
+  <div class="tabbody" id="b-gam" hidden></div>
 </aside>
+<style>
+/* game map (siting study overlay): honest states, quests on land facts, phases as chapters */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:4px}
+.rung{border:1px solid var(--line);border-radius:8px;padding:5px 2px;text-align:center;font-size:11px;color:var(--dim)}
+.rung b{display:block;font-size:16px;color:var(--dim)}.rung.on{border-color:var(--gold);color:var(--ink)}.rung.on b{color:var(--gold)}
+.quest{border-top:1px solid var(--line);padding:7px 0}.quest:first-of-type{border-top:0}.quest.done b{color:#7cdc8c}
+.quest .btn{min-height:34px;padding:4px 10px}
+.chap,.zone{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:rgba(0,0,0,.12);border-radius:9px;padding:7px 9px;margin:5px 0;min-height:44px}
+.chap{flex-direction:column;gap:1px}.chap.cur{border-color:var(--gold)}
+.zb{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#14110a}
+.zd{margin:-2px 0 8px 35px}
+#arrive{left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92vw);padding:16px 18px;z-index:6}
+#arrive .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+#toast{left:50%;top:22%;transform:translateX(-50%);padding:8px 14px;font-weight:600;z-index:6;display:none;pointer-events:none}
+</style>
+<div id="arrive" class="panel" role="dialog" aria-label="Arrival" hidden></div>
+<div id="toast" class="panel" role="status"></div>
 
 <style>
 #bottom{left:50%;bottom:12px;transform:translateX(-50%);padding:6px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 290px)}
@@ -196,6 +216,8 @@ try {
   H10 = await heights(await fetchBuf('data/'+T.terrain.file10, .45, .75, 'Reading the ground…'));
   if (mobile) H20 = await heights(await fetchBuf('data/'+T.terrain.file20, .75, .8, 'Reading the ground…'));
 } catch(e){ $('lmsg').textContent = 'Could not load the twin data ('+e.message+').'; throw e; }
+let SIT = null; // optional: siting study + game map (scripts/siting_study.py); the twin runs without it
+try { const r = await fetch('data/siting.json'); if (r.ok) SIT = await r.json(); } catch(e){}
 const TR = T.terrain, ZR = TR.zmax - TR.zmin;
 const CX = TR.width/2, CY = TR.height/2;
 const S = (x, y) => [x - CX, -(y - CY)];          // map frame → scene x,z
@@ -299,6 +321,9 @@ const LAYERS = [
  {g:'Circulation', id:'routes', name:'Arrival → bench at ≤ 12 % and ≤ 20 %', col:'#c49bff', on:false, draw:null},
  {g:'Circulation', id:'unknowns', name:'Unresolved: no ranch well within 1.5 km', col:'#ffffff', on:true, draw:null},
 ];
+if (SIT) LAYERS.push(
+ {g:'Siting study', id:'siting', name:'Proposed anchors: keep · move · flag', col:'#62e6ff', on:false, draw:null},
+ {g:'Siting study', id:'zones', name:'Game zones and quest waypoints', col:'#c49bff', on:false, draw:null});
 const LMAP = Object.fromEntries(LAYERS.map(l=>[l.id,l]));
 L.streams = T.streams.map(s=>({g:'line', p:s.p, o:s.o, ha:s.ha}));
 function hexA(h, a){ const n=parseInt(h.slice(1),16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; }
@@ -331,12 +356,43 @@ function redrawOverlay(){
     if (l.id==='routes') for (const r of T.route_tests||[]) line({c:[r.p]},{stroke:r.max_grade_pct<=12?'#c49bff':'#ff8fd0', lw:2.6, dash:[3,4]});
     if (l.id==='unknowns') for (const u of T.uncertain||[]) if (SCN.indexOf(u.scenario)<=scenIdx){ const st=T.vision.find(v=>v.letter===u.territory); if(!st||st.x==null) continue; const [a,c]=P([st.x,st.y]); ox.beginPath(); ox.arc(a,c,22,0,7); ox.strokeStyle='#fff'; ox.lineWidth=3; ox.setLineDash([5,4]); ox.stroke(); ox.setLineDash([]); ox.fillStyle='#fff'; ox.font='bold 26px Manrope,sans-serif'; ox.textAlign='center'; ox.textBaseline='middle'; ox.fillText('?',a,c+1); }
     if (l.id==='walk'){ line({c:[T.walk_route.p]},{stroke:'rgba(20,60,80,.7)',lw:5}); line({c:[T.walk_route.p]},{stroke:'rgba(98,230,255,.95)',lw:2.6,dash:[6,5]}); }
+    if (l.id==='zones') drawZones();
+    if (l.id==='siting') drawSiting();
   }
   for (const b of T.buildings) if (inScen(b) && !b.ground) { // footprints so they read from the air and on the minimap
     const c=Math.cos(b.rot), s=Math.sin(b.rot), hw=b.w/2, hd=b.d/2;
     path([[[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]].map(([u,v])=>[b.x+u*c-v*s, b.y+u*s+v*c])]); ox.fillStyle='rgba(60,50,40,.55)'; ox.fill(); }
   otex.needsUpdate = true; drawMini();
 }
+// siting study + game zones (only when data/siting.json is there)
+const VCOL = {KEEP:'#7cdc8c', MOVE:'#62e6ff', FLAG:'#ffb347', GATED:'#9a9a9a', PROTECTED:'#5fbf6f'};
+function badge(xy, txt, col, hollow){ const [a,b]=P(xy); ox.beginPath(); ox.arc(a,b,22,0,7); ox.fillStyle=hollow?'rgba(10,20,30,.4)':col; ox.fill();
+  ox.lineWidth=4; ox.strokeStyle=hollow?col:'rgba(10,20,30,.85)'; ox.setLineDash(hollow?[6,4]:[]); ox.stroke(); ox.setLineDash([]);
+  ox.fillStyle=hollow?col:'#0d1510'; ox.font='bold 25px Manrope,sans-serif'; ox.textAlign='center'; ox.textBaseline='middle'; ox.fillText(txt,a,b+1); }
+function arrow(p, q, col){ const [x0,y0]=P(p), [x1,y1]=P(q), t=Math.atan2(y1-y0,x1-x0), xe=x1-27*Math.cos(t), ye=y1-27*Math.sin(t);
+  ox.lineCap='round'; ox.beginPath(); ox.moveTo(x0+24*Math.cos(t),y0+24*Math.sin(t)); ox.lineTo(xe,ye); ox.strokeStyle='rgba(10,20,30,.65)'; ox.lineWidth=7; ox.stroke();
+  ox.strokeStyle=col; ox.lineWidth=3.4; ox.setLineDash([12,7]); ox.stroke(); ox.setLineDash([]);
+  ox.beginPath(); ox.moveTo(xe+8*Math.cos(t),ye+8*Math.sin(t)); ox.lineTo(xe-15*Math.cos(t-.45),ye-15*Math.sin(t-.45)); ox.lineTo(xe-15*Math.cos(t+.45),ye-15*Math.sin(t+.45)); ox.closePath(); ox.fillStyle=col; ox.fill(); }
+function drawSiting(){
+  for (const z of SIT.zones){ if (z.state==='gated' || z.state==='protected') continue;   // G gets nothing; R stays conservation
+    const col = VCOL[z.verdict] || '#fff';
+    for (const e of z.extra||[]){ const [a,b]=P(e); ox.beginPath(); ox.arc(a,b,9,0,7); ox.fillStyle=col; ox.fill(); ox.lineWidth=2.5; ox.strokeStyle='rgba(10,20,30,.8)'; ox.stroke(); }
+    if (z.verdict==='MOVE' && z.cur && z.rec){ badge(z.cur, z.letter, col, true); arrow(z.cur, z.rec, col); badge(z.rec, z.letter, col, false); }
+    else if (z.rec || z.cur) badge(z.rec || z.cur, z.letter, col, false); }
+}
+function drawZones(){
+  const st = {}; for (const z of SIT.zones) st[z.letter] = z;
+  for (const f of L.territories||[]){ const z = st[f.p.letter]; if (!z) continue;
+    if (z.state==='gated') poly(f, {fill:'rgba(30,30,30,.35)', stroke:'rgba(200,200,200,.8)', lw:2, dash:[3,5], hatch:true});
+    else if (z.state==='protected') poly(f, {fill:'rgba(95,191,111,.16)', stroke:'rgba(95,191,111,.9)', lw:2.4});
+    else poly(f, {fill:hexA(z.color,.14), stroke:hexA(z.color,.95), lw:2.6, dash:[14,6]}); }
+  for (const q of SIT.quests){ const d = QDONE[q.id] || {};
+    q.stops.forEach((s,i)=>{ const [a,b]=P(s.at), done=d.done || (d.stops||[]).includes(i); ox.beginPath(); ox.arc(a,b,Math.max(10,s.r*kx),0,7);
+      ox.fillStyle = done ? 'rgba(124,220,140,.35)' : 'rgba(196,155,255,.18)'; ox.fill(); ox.lineWidth=2.4; ox.setLineDash(done?[]:[5,4]); ox.strokeStyle = done ? '#7cdc8c' : '#c49bff'; ox.stroke(); ox.setLineDash([]);
+      ox.fillStyle='#fff'; ox.font='bold 15px Manrope,sans-serif'; ox.textAlign='center'; ox.textBaseline='middle'; ox.fillText(done?'✓':'★', a, b+1); }); }
+}
+let QDONE = {}; try { QDONE = JSON.parse(localStorage.getItem('bmr-quests')||'{}') || {}; } catch(e){}
+let useRec = false, openZone = null;
 // layer panel
 {
   const groups = [...new Set(LAYERS.map(l=>l.g))];
@@ -578,6 +634,10 @@ const markersFar = new THREE.Group(); scene.add(markersFar);
 for (const v of T.vision){ if (v.x==null) continue; const [a,c]=S(v.x,v.y), z=hAt(v.x,v.y)+40;
   const s=label(v.letter+' · '+v.name, 30, '#1b1406', 'rgba(230,192,74,.92)'); s.position.set(a,z,c); s.material.sizeAttenuation=false; s.scale.set(s.userData.aspect*.024,.024,1); s.userData.v=v; markers.add(s);
   const f=label(v.letter, 34, '#1b1406', 'rgba(230,192,74,.95)'); f.position.set(a,z,c); f.material.sizeAttenuation=false; f.scale.set(f.userData.aspect*.03,.03,1); f.userData.v=v; markersFar.add(f); }
+function placeMarkers(){ // territory markers at the record's anchors, or at the siting study's proposed anchors
+  for (const s of [...markers.children, ...markersFar.children]){ const v=s.userData.v, z=SIT && useRec && SIT.zones.find(q=>q.letter===v.letter);
+    const [x,y] = z && z.rec ? z.rec : [v.x, v.y], [a,c]=S(x,y); s.position.set(a, hAt(x,y)+40, c); }
+}
 
 function applyScenario(i){
   scenIdx = i;
@@ -586,7 +646,7 @@ function applyScenario(i){
   for (const d of T.drives) d.mesh.visible = SCN.indexOf(d.scenario) <= scenIdx;
   document.querySelectorAll('#scen button').forEach((el,k)=>el.setAttribute('aria-pressed', k===i));
   const s = T.scenarios[i]; $('scenDesc').innerHTML = `<b>${esc(s.title)}.</b> ${esc(s.blurb)}`;
-  placeTrees(); redrawOverlay(); renderMetrics(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
+  placeTrees(); redrawOverlay(); renderMetrics(); renderGame(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
 }
 $('scen').innerHTML = T.scenarios.map((s,i)=>`<button aria-pressed="false" data-i="${i}" title="${esc(s.title)}"><i style="background:${SC_COL[s.id]}"></i>${esc(s.name)}</button>`).join('');
 $('scen').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) applyScenario(+b.dataset.i); });
@@ -666,8 +726,9 @@ function inspectBuilding(b){
   $('b-note').onclick = () => openNote(b.x, b.y, b.id);
   showTab('ins');
 }
-function showTab(k){ for (const t of ['ins','met','not','dat']){ $('t-'+t).setAttribute('aria-selected', t===k); $('b-'+t).hidden = t!==k; } $('right').classList.remove('collapsed'); }
-for (const t of ['ins','met','not','dat']) $('t-'+t).onclick = () => { if (mobile && $('t-'+t).getAttribute('aria-selected')==='true') $('right').classList.toggle('collapsed'); else showTab(t); };
+const TABS = SIT ? ['ins','met','not','dat','gam'] : ['ins','met','not','dat'];
+function showTab(k){ for (const t of TABS){ $('t-'+t).setAttribute('aria-selected', t===k); $('b-'+t).hidden = t!==k; } $('right').classList.remove('collapsed'); }
+for (const t of TABS) $('t-'+t).onclick = () => { if (mobile && $('t-'+t).getAttribute('aria-selected')==='true') $('right').classList.toggle('collapsed'); else showTab(t); };
 
 // ------------------------------------------------------------------ controls: fly, walk, guided
 const fly = new MapControls(camera, renderer.domElement);
@@ -901,6 +962,52 @@ async function renderPeers(list){
   try{ room = await claude.use('room'); if (room){ room.onPeers(list=>renderPeers(list||[])); sendPresence(); } }catch(e){ room=null; }
 })();
 
+// ------------------------------------------------------------------ game map: zones, quests, chapters (siting study data)
+const UNLOCK = ['', 'Tier 1 zoning clearances (by right)', 'a Conditional Use Permit (Tier 2)', 'a General Plan amendment and a SOAR vote (Tier 3)'];
+function renderGame(){
+  if (!SIT) return;
+  const Z=SIT.zones, Q=SIT.quests, B=SIT.budget, cnt=k=>Z.filter(z=>z.state===k).length, vc={};
+  for (const z of Z) vc[z.verdict]=(vc[z.verdict]||0)+1;
+  const xp=Q.reduce((s,q)=>s+((QDONE[q.id]||{}).done?q.xp:0),0), xpAll=Q.reduce((s,q)=>s+q.xp,0);
+  $('b-gam').innerHTML = `<h2>Game map <span class="chip">concept</span></h2>
+   <p class="small" style="margin-top:0">The ranch as a map you can play: zones on the real ground, quests on real land facts, chapters that are the permit phases. Nothing here is proposed to the county, approved or built.</p>
+   <div class="card"><h3>Where every zone stands</h3><div class="ladder">${SIT.states.map(s=>`<div class="rung ${cnt(s.id)?'on':''}" title="${esc(s.what)}"><b>${cnt(s.id)}</b>${esc(s.name)}</div>`).join('')}</div>
+     <p class="small" style="margin:6px 0 0">${cnt('gated')} gated (G: reserved, no asset) · ${cnt('protected')} protected (R: stays conservation)</p></div>
+   <div class="card"><h3>Quests <span class="small">${xp} / ${xpAll} XP</span></h3>${Q.map(q=>{ const d=QDONE[q.id]||{}, n=(d.stops||[]).length;
+     return `<div class="quest ${d.done?'done':''}"><b>${d.done?'✓ ':''}${esc(q.title)}</b> <span class="chip">${q.xp} XP</span>${q.stops.length>1?` <span class="small">${n} / ${q.stops.length}</span>`:''}
+       <p class="small" style="margin:3px 0 5px">${esc(q.fact)}</p><button class="btn" data-q="${esc(q.id)}">Go there</button></div>`; }).join('')}
+     <p class="small" style="margin:6px 0 0">Every quest happens here in the twin: walk (V) to a waypoint to complete it. The ranch is private land: no visits without written permission. Progress stays in this browser.</p></div>
+   <div class="card"><h3>Chapters</h3>${T.scenarios.map((s,i)=>`<button class="chap ${i===scenIdx?'cur':''}" data-ch="${i}"><b>${esc(s.name)}</b><span class="small">${i===0?'The land as recorded: open.':`Locked: opens with ${esc(UNLOCK[i])}. Nothing filed, preview only.`}</span></button>`).join('')}</div>
+   <div class="card"><h3>Siting study</h3><p class="small" style="margin:2px 0">${fmt(B.building_ground_ac)} ac of building ground on a ${fmt(B.ranch_ac)}-ac ranch (slope under 20 %, out of the floodplain, 30 m from creeks, 2 ac+). The full vision needs about ${fmt(B.need_phase3_ac)} ac of it.</p>
+     <p class="small" style="margin:4px 0">${['KEEP','MOVE','FLAG'].map(k=>`<span class="chip" style="color:${VCOL[k]}">${vc[k]||0} ${k.toLowerCase()}</span>`).join('')}</p>
+     <label class="lay"><input type="checkbox" id="g-rec" ${useRec?'checked':''}><span>Territory markers at the proposed anchors</span></label>
+     ${Z.map(z=>`<button class="zone" data-z="${esc(z.letter)}" aria-expanded="${openZone===z.letter}"><span class="zb" style="background:${esc(z.color)}">${esc(z.letter)}</span><span><b>${esc(z.name)}</b><br><span class="small">${esc(z.state)} · <span style="color:${VCOL[z.verdict]}">${esc(z.verdict.toLowerCase())}</span>${z.verdict==='MOVE'&&z.gain!=null?` (+${z.gain})`:''}${(z.flags||[]).length?` · ${z.flags.length} flag${z.flags.length>1?'s':''}`:''}</span></span></button>
+       ${openZone===z.letter?`<div class="zd small">${z.state==='gated'?'Gated: not scored, no asset, no move. Its parcel is reserved.':z.state==='protected'?'Stays conservation: not scored, closed to building.':`${esc(z.needs||'')}<br>Score here ${z.cur_score??'—'}${z.verdict==='MOVE'?` → ${z.rec_score} on ${esc(z.rec_apn)}`:''} (of 100).`}${(z.flags||[]).map(f=>`<div><span class="chip warn">${esc(f)}</span></div>`).join('')}</div>`:''}`).join('')}
+     <p class="small" style="margin:6px 0 0">Weights, scores and reasons: docs/analysis/siting-study.md.</p></div>`;
+}
+function setLayer(id, on){ if (!LMAP[id]) return; LMAP[id].on=on; const cb=document.querySelector(`#layers [data-l="${id}"]`); if (cb) cb.checked=on; redrawOverlay(); }
+function zoneAt(z){ return z.rec || z.cur; }
+function goQuest(q){ const d=QDONE[q.id]||{}, s=q.stops.find((_,i)=>!(d.stops||[]).includes(i)) || q.stops[0]; setLayer('zones', true); if (mode==='fly') flyTo(s.at[0], s.at[1]); else startWalk(s.at[0]-25, s.at[1]-25); }
+if (SIT){
+  $('t-gam').hidden = false;
+  $('b-gam').addEventListener('click', e => { const b=e.target.closest('button'); if (!b) return;
+    if (b.dataset.q){ const q=SIT.quests.find(x=>x.id===b.dataset.q); if (q) goQuest(q); }
+    if (b.dataset.ch){ applyScenario(+b.dataset.ch); }
+    if (b.dataset.z){ const z=SIT.zones.find(x=>x.letter===b.dataset.z); openZone = openZone===z.letter ? null : z.letter; renderGame();
+      if (openZone && z.state!=='gated' && zoneAt(z)){ setLayer('siting', true); const [x,y]=zoneAt(z); mode==='fly' ? flyTo(x,y) : startWalk(x,y); } } });
+  $('b-gam').addEventListener('change', e => { if (e.target.id==='g-rec'){ useRec=e.target.checked; placeMarkers(); } });
+}
+let lastQ=0, toastT=0;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toastT); toastT=setTimeout(()=>{ t.style.display='none'; }, 3200); }
+function questTick(now){
+  if (!SIT || now-lastQ<500) return; lastQ=now; let ch=false;
+  for (const q of SIT.quests){ const d=QDONE[q.id]||{stops:[]}; if (d.done) continue;
+    q.stops.forEach((s,i)=>{ if (!d.stops.includes(i) && Math.hypot(walkPos.x-s.at[0], walkPos.y-s.at[1]) <= s.r){ d.stops.push(i); ch=true; toast(`${q.title}: ${s.name}`); } });
+    if (d.stops.length >= q.stops.length){ d.done=true; toast(`Quest complete: ${q.title} (+${q.xp} XP)`); }
+    if (ch) QDONE[q.id]=d; }
+  if (ch){ try{ localStorage.setItem('bmr-quests', JSON.stringify(QDONE)); }catch(e){} renderGame(); if (LMAP.zones?.on) redrawOverlay(); }
+}
+
 // ------------------------------------------------------------------ loop
 function resize(){ const w=innerWidth, h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
@@ -914,7 +1021,7 @@ function frame(now){
     const [mx,my]=M(camera.position.x,camera.position.z); const g=hAt(mx,my)+8; if (camera.position.y<g) camera.position.y=g;
     const d=camera.position.distanceTo(fly.target); markers.visible = d>350 && d<2600; markersFar.visible = d>=2600;
     if (now-lastHere>500){ lastHere=now; drawMini(); }
-  } else { markers.visible=markersFar.visible=false; stepWalk(dt); }
+  } else { markers.visible=markersFar.visible=false; stepWalk(dt); questTick(now); }
   renderer.render(scene, camera); requestAnimationFrame(frame);
 }
 if (location.hash==='#perf'){ const d=document.createElement('div'); d.className='panel small'; d.style.cssText='right:12px;bottom:72px;padding:8px 10px;z-index:7;font-variant-numeric:tabular-nums'; document.body.append(d);
@@ -923,7 +1030,22 @@ let si=2; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localS
 applyScenario(si); renderPins();
 $('loading').style.display='none'; const READY = performance.now();
 requestAnimationFrame(frame);
-window.__twin = {renderer, scene, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, get mode(){return mode}, get walkPos(){return walkPos}, camera, keys};
+// deep links from the Playground globe and Lemuria Worlds: #from=playground|worlds|lemuria  &zone=C  &quest=gate  &view=siting|game
+if (SIT){
+  const HP = new URLSearchParams(location.hash.slice(1)), FROM = {playground:['the Playground globe','https://playground-app-main.vercel.app/node/black-mountain-ranch'],
+    worlds:['Lemuria Worlds','https://lemuria-worlds.vercel.app/worlds/black-mountain'], lemuria:['lemuria.life','https://lemuria.life/black-mountain']};
+  const z = SIT.zones.find(q=>q.letter===(HP.get('zone')||'').toUpperCase()), q = SIT.quests.find(x=>x.id===HP.get('quest')), v = HP.get('view');
+  if (v==='siting' || z) setLayer('siting', true);
+  if (v==='game' || q || HP.has('from')) setLayer('zones', true);
+  if (v || z || q || HP.has('from')){ openZone = z ? z.letter : null; renderGame(); showTab('gam'); }
+  if (z && z.state!=='gated' && zoneAt(z)) flyTo(...zoneAt(z)); else if (q) goQuest(q);
+  const f = FROM[HP.get('from')];
+  if (f){ $('arrive').innerHTML = `<h2>Welcome to Black Mountain Ranch</h2><p class="small">You came from ${esc(f[0])}. This is the real ground (USGS terrain, the county record) under a proposal: nothing here is surveyed, entitled or built. Zones are concepts; quests take you, inside this twin, to real land facts. The ranch is private land: please don't visit it without written permission.</p>
+      <div class="row"><button class="btn gold" id="a-go">Start: arrive at the gate</button><a class="btn" href="${f[1]}">Back to ${esc(f[0])}</a><button class="btn" id="a-x">Look around</button></div>`;
+    $('arrive').hidden = false; $('a-x').onclick = () => { $('arrive').hidden = true; };
+    $('a-go').onclick = () => { $('arrive').hidden = true; const g=SIT.quests.find(x=>x.id==='gate'); if (g) startWalk(g.stops[0].at[0]-30, g.stops[0].at[1]-30); }; }
+}
+window.__twin = {renderer, scene, batchMeshes, T, SIT, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, renderGame, get mode(){return mode}, get walkPos(){return walkPos}, camera, keys};
 }
 </script>
 </body>

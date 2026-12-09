@@ -1,0 +1,2589 @@
+{
+ "schema": 1,
+ "generated": "2026-12-08",
+ "generator": "scripts/siting_study.py",
+ "authority": "proposal",
+ "evidence": "derived",
+ "note": "A transparent multi-criteria siting study for discussion. Not a site plan; not surveyed, engineered or entitled. Territory G is gated (not scored); R stays conservation.",
+ "move_gain": 8.0,
+ "keep_bias": 8.0,
+ "objective": 1410.5,
+ "unplaced": [],
+ "budget": {
+  "ranch_ac": 3371.9,
+  "under20_ac": 681.6,
+  "building_ground_ac": 311.4,
+  "pad_ac": 69.9,
+  "open_to_programs_ac": 293.4,
+  "by_territory": {
+   "A": {
+    "bench_ac": 84.8,
+    "pad_ac": 5.6,
+    "sites": 18
+   },
+   "B": {
+    "bench_ac": 4.1,
+    "pad_ac": 13.0,
+    "sites": 15
+   },
+   "C": {
+    "bench_ac": 23.9,
+    "pad_ac": 4.0,
+    "sites": 8
+   },
+   "D": {
+    "bench_ac": 8.7,
+    "pad_ac": 1.4,
+    "sites": 3
+   },
+   "E": {
+    "bench_ac": 4.7,
+    "pad_ac": 3.8,
+    "sites": 5
+   },
+   "F": {
+    "bench_ac": 16.8,
+    "pad_ac": 0.7,
+    "sites": 4
+   },
+   "G": {
+    "bench_ac": 13.0,
+    "pad_ac": 1.7,
+    "sites": 2
+   },
+   "H": {
+    "bench_ac": 43.6,
+    "pad_ac": 1.9,
+    "sites": 5
+   },
+   "I": {
+    "bench_ac": 17.7,
+    "pad_ac": 0.7,
+    "sites": 3
+   },
+   "J": {
+    "bench_ac": 24.8,
+    "pad_ac": 4.6,
+    "sites": 10
+   },
+   "K": {
+    "bench_ac": 5.7,
+    "pad_ac": 5.0,
+    "sites": 7
+   },
+   "L": {
+    "bench_ac": 35.5,
+    "pad_ac": 1.7,
+    "sites": 4
+   },
+   "M": {
+    "bench_ac": 0.0,
+    "pad_ac": 1.2,
+    "sites": 1
+   },
+   "N": {
+    "bench_ac": 5.3,
+    "pad_ac": 10.0,
+    "sites": 10
+   },
+   "O": {
+    "bench_ac": 10.5,
+    "pad_ac": 0.7,
+    "sites": 4
+   },
+   "P": {
+    "bench_ac": 2.6,
+    "pad_ac": 1.5,
+    "sites": 3
+   },
+   "Q": {
+    "bench_ac": 4.5,
+    "pad_ac": 0.0,
+    "sites": 2
+   },
+   "R": {
+    "bench_ac": 5.0,
+    "pad_ac": 12.6,
+    "sites": 13
+   }
+  },
+  "need_phase1_ac": 28.5,
+  "need_phase2_ac": 118.2,
+  "need_phase3_ac": 138.9,
+  "rule": "building ground = slope < 20 %, outside the FEMA 100-yr floodplain and 30 m from modelled streams and NWI wetlands, cut by parcel lines; bench = 2.0 ac+, pad = 0.5-2.0 ac",
+  "need_rule": "need = sum over the scenario buildings of count x max(w + 10 m, spacing) x max(d + 10 m, spacing): footprint, a 5 m margin, and the spacing build_twin.py uses"
+ },
+ "placements": {
+  "A": {
+   "letter": "A",
+   "name": "Founders Estates",
+   "needs": "Private estate homes (Tier 1, by right): views, sun, quiet, a well, a road, stable ground.",
+   "weights": {
+    "fit": 10,
+    "view": 15,
+    "sun": 10,
+    "quiet": 10,
+    "remote": 5,
+    "water": 15,
+    "road": 10,
+    "geo": 10,
+    "oak_free": 5,
+    "culture_clear": 5,
+    "habitat_clear": 5
+   },
+   "need_ac": {
+    "phase1": 16.1,
+    "phase2": 16.1,
+    "phase3": 22.8
+   },
+   "need_used_ac": 22.8,
+   "verdict": "KEEP",
+   "gain": 0.0,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "030-335-3",
+    "apn": "035-0-030-335",
+    "territory": "A",
+    "kind": "bench",
+    "area_ac": 21.68,
+    "anchor": [
+     5667.5,
+     3207.5
+    ],
+    "anchor_ll": [
+     -119.1846976,
+     34.4320527
+    ],
+    "elev_ft": 1287,
+    "slope_mean_pct": 7.0,
+    "score": 60.8,
+    "ineligible": null,
+    "factors": {
+     "fit": 0.951,
+     "view": 0.218,
+     "sun": 0.569,
+     "quiet": 0.169,
+     "remote": 0.0,
+     "water": 0.864,
+     "road": 0.631,
+     "geo": 1.0,
+     "oak_free": 0.923,
+     "culture_clear": 0.343,
+     "habitat_clear": 1.0
+    },
+    "d_road_m": 327,
+    "d_well_m": 420,
+    "d_arrival_m": 405,
+    "d_hwy_m": 327,
+    "landslide_pct": 0,
+    "oak_pct": 8,
+    "how": "on",
+    "sites_anchor": [
+     5682.5,
+     3122.5
+    ]
+   },
+   "recommended": {
+    "site": "030-335-3",
+    "apn": "035-0-030-335",
+    "territory": "A",
+    "kind": "bench",
+    "area_ac": 21.68,
+    "anchor": [
+     5667.5,
+     3207.5
+    ],
+    "anchor_ll": [
+     -119.1846976,
+     34.4320527
+    ],
+    "elev_ft": 1287,
+    "slope_mean_pct": 7.0,
+    "score": 60.8,
+    "ineligible": null,
+    "factors": {
+     "fit": 0.951,
+     "view": 0.218,
+     "sun": 0.569,
+     "quiet": 0.169,
+     "remote": 0.0,
+     "water": 0.864,
+     "road": 0.631,
+     "geo": 1.0,
+     "oak_free": 0.923,
+     "culture_clear": 0.343,
+     "habitat_clear": 1.0
+    },
+    "d_road_m": 327,
+    "d_well_m": 420,
+    "d_arrival_m": 405,
+    "d_hwy_m": 327,
+    "landslide_pct": 0,
+    "oak_pct": 8
+   },
+   "rec_flags": [],
+   "flags": [],
+   "alternatives": [
+    {
+     "site": "030-235-3",
+     "apn": "035-0-030-235",
+     "territory": "I",
+     "score": 67.5,
+     "area_ac": 11.95
+    },
+    {
+     "site": "030-065-4",
+     "apn": "035-0-030-065",
+     "territory": "H",
+     "score": 65.3,
+     "area_ac": 23.01
+    },
+    {
+     "site": "030-075-2",
+     "apn": "035-0-030-075",
+     "territory": "L",
+     "score": 64.7,
+     "area_ac": 19.66
+    },
+    {
+     "site": "030-095-1",
+     "apn": "035-0-030-095",
+     "territory": "C",
+     "score": 64.4,
+     "area_ac": 15.14
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "030-235-3",
+    "score": 67.5
+   }
+  },
+  "B": {
+   "letter": "B",
+   "name": "Earth Village Pods",
+   "needs": "Twelve earth-sheltered pods, one per lot: south-facing pads, water, a lane, stable ground, wild land kept wild.",
+   "weights": {
+    "snug": 10,
+    "sun": 15,
+    "water": 20,
+    "road": 10,
+    "geo": 10,
+    "oak_free": 10,
+    "remote": 5,
+    "habitat_clear": 10,
+    "culture_clear": 5,
+    "gentle": 5
+   },
+   "need_ac": {
+    "phase1": 0.0,
+    "phase2": 35.9,
+    "phase3": 35.9
+   },
+   "need_used_ac": 0.5,
+   "verdict": "MOVE",
+   "gain": 52.2,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "350-255-5",
+    "apn": "035-0-350-255",
+    "territory": "B",
+    "kind": "bench",
+    "area_ac": 4.14,
+    "anchor": [
+     2507.5,
+     1127.5
+    ],
+    "anchor_ll": [
+     -119.2190656,
+     34.4133021
+    ],
+    "elev_ft": 1637,
+    "slope_mean_pct": 12.7,
+    "score": 36.0,
+    "ineligible": null,
+    "factors": {
+     "snug": 0.413,
+     "sun": 0.033,
+     "water": 0.0,
+     "road": 0.0,
+     "geo": 0.0,
+     "oak_free": 0.897,
+     "remote": 1.0,
+     "habitat_clear": 1.0,
+     "culture_clear": 1.0,
+     "gentle": 0.487
+    },
+    "d_road_m": 822,
+    "d_well_m": 1912,
+    "d_arrival_m": 3502,
+    "d_hwy_m": 2777,
+    "landslide_pct": 100,
+    "oak_pct": 10,
+    "how": "on",
+    "sites_anchor": [
+     2452.5,
+     1122.5
+    ]
+   },
+   "recommended": {
+    "site": "030-065-3",
+    "apn": "035-0-030-065",
+    "territory": "H",
+    "kind": "pad",
+    "area_ac": 1.85,
+    "anchor": [
+     4972.5,
+     3352.5
+    ],
+    "anchor_ll": [
+     -119.1922564,
+     34.4333598
+    ],
+    "elev_ft": 1257,
+    "slope_mean_pct": 1.5,
+    "score": 88.2,
+    "ineligible": null,
+    "factors": {
+     "snug": 0.922,
+     "sun": 1.0,
+     "water": 1.0,
+     "road": 0.896,
+     "geo": 1.0,
+     "oak_free": 1.0,
+     "remote": 0.0,
+     "habitat_clear": 1.0,
+     "culture_clear": 0.0,
+     "gentle": 1.0
+    },
+    "d_road_m": 128,
+    "d_well_m": 152,
+    "d_arrival_m": 306,
+    "d_hwy_m": 128,
+    "landslide_pct": 0,
+    "oak_pct": 0
+   },
+   "rec_flags": [
+    "100 % very sensitive archaeology: records search, and AB 52 tribal consultation for any discretionary permit"
+   ],
+   "flags": [
+    "100 % on a mapped landslide deposit: geotechnical study first",
+    "no active ranch well within 1.5 km (nearest 1,912 m): water unresolved",
+    "822 m from the nearest mapped road: fire access to be built"
+   ],
+   "alternatives": [
+    {
+     "site": "030-065-1",
+     "apn": "035-0-030-065",
+     "territory": "H",
+     "score": 85.5,
+     "area_ac": 2.66
+    },
+    {
+     "site": "030-105-1",
+     "apn": "035-0-030-105",
+     "territory": "D",
+     "score": 84.7,
+     "area_ac": 3.04
+    },
+    {
+     "site": "030-055-3",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 83.7,
+     "area_ac": 4.62
+    },
+    {
+     "site": "030-335-2",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 83.0,
+     "area_ac": 4.89
+    },
+    {
+     "site": "030-055-5",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 82.9,
+     "area_ac": 4.66
+    }
+   ],
+   "dispersed": {
+    "asked": 12,
+    "found": 12,
+    "sites": [
+     "030-055-5",
+     "030-335-1",
+     "030-325-1",
+     "030-255-20",
+     "030-345-1",
+     "350-055-1",
+     "030-265-1",
+     "030-245-3",
+     "030-235-3",
+     "350-045-12",
+     "030-225-1"
+    ]
+   },
+   "best_anywhere": {
+    "site": "030-065-3",
+    "score": 88.2
+   }
+  },
+  "C": {
+   "letter": "C",
+   "name": "Lemuria World Resort & Wellness",
+   "needs": "Retreat lodge, spa and cabins (CUP): room for a cluster, guests by road from the arrival, views, water.",
+   "weights": {
+    "fit": 15,
+    "gentle": 10,
+    "road": 15,
+    "arrival": 10,
+    "view": 10,
+    "water": 15,
+    "geo": 10,
+    "oak_free": 5,
+    "screened": 5,
+    "culture_clear": 5
+   },
+   "need_ac": {
+    "phase1": 0.0,
+    "phase2": 3.0,
+    "phase3": 4.4
+   },
+   "need_used_ac": 4.4,
+   "verdict": "FLAG",
+   "gain": 0.0,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "030-095-1",
+    "apn": "035-0-030-095",
+    "territory": "C",
+    "kind": "bench",
+    "area_ac": 15.14,
+    "anchor": [
+     4862.5,
+     3027.5
+    ],
+    "anchor_ll": [
+     -119.1934527,
+     34.4304301
+    ],
+    "elev_ft": 1276,
+    "slope_mean_pct": 3.8,
+    "score": 79.8,
+    "ineligible": null,
+    "factors": {
+     "fit": 1.0,
+     "gentle": 1.0,
+     "road": 0.968,
+     "arrival": 0.944,
+     "view": 0.202,
+     "water": 0.805,
+     "geo": 1.0,
+     "oak_free": 1.0,
+     "screened": 0.0,
+     "culture_clear": 0.35
+    },
+    "d_road_m": 74,
+    "d_well_m": 494,
+    "d_arrival_m": 480,
+    "d_hwy_m": 399,
+    "landslide_pct": 0,
+    "oak_pct": 0,
+    "how": "on",
+    "sites_anchor": [
+     4872.5,
+     3052.5
+    ]
+   },
+   "recommended": {
+    "site": "030-095-1",
+    "apn": "035-0-030-095",
+    "territory": "C",
+    "kind": "bench",
+    "area_ac": 15.14,
+    "anchor": [
+     4862.5,
+     3027.5
+    ],
+    "anchor_ll": [
+     -119.1934527,
+     34.4304301
+    ],
+    "elev_ft": 1276,
+    "slope_mean_pct": 3.8,
+    "score": 79.8,
+    "ineligible": null,
+    "factors": {
+     "fit": 1.0,
+     "gentle": 1.0,
+     "road": 0.968,
+     "arrival": 0.944,
+     "view": 0.202,
+     "water": 0.805,
+     "geo": 1.0,
+     "oak_free": 1.0,
+     "screened": 0.0,
+     "culture_clear": 0.35
+    },
+    "d_road_m": 74,
+    "d_well_m": 494,
+    "d_arrival_m": 480,
+    "d_hwy_m": 399,
+    "landslide_pct": 0,
+    "oak_pct": 0
+   },
+   "rec_flags": [
+    "100 % inside the SR-150 scenic corridor: design review for tall buildings"
+   ],
+   "flags": [
+    "100 % inside the SR-150 scenic corridor: design review for tall buildings"
+   ],
+   "alternatives": [
+    {
+     "site": "030-335-2",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 82.6,
+     "area_ac": 4.89
+    },
+    {
+     "site": "030-335-1",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 81.2,
+     "area_ac": 10.25
+    },
+    {
+     "site": "030-325-1",
+     "apn": "035-0-030-325",
+     "territory": "L",
+     "score": 81.0,
+     "area_ac": 7.56
+    },
+    {
+     "site": "030-345-1",
+     "apn": "035-0-030-345",
+     "territory": "L",
+     "score": 80.4,
+     "area_ac": 8.33
+    },
+    {
+     "site": "030-055-5",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 80.1,
+     "area_ac": 4.66
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "030-335-2",
+    "score": 82.6
+   }
+  },
+  "D": {
+   "letter": "D",
+   "name": "Healing Campus",
+   "needs": "Healing pavilions, gardens and a farm kitchen (CUP): flat, sunny, quiet, water, some soil.",
+   "weights": {
+    "fit": 10,
+    "snug": 5,
+    "flat": 10,
+    "quiet": 15,
+    "sun": 10,
+    "water": 15,
+    "ag": 5,
+    "road": 10,
+    "geo": 10,
+    "oak_free": 5,
+    "culture_clear": 5
+   },
+   "need_ac": {
+    "phase1": 0.0,
+    "phase2": 1.3,
+    "phase3": 1.3
+   },
+   "need_used_ac": 1.3,
+   "verdict": "KEEP",
+   "gain": 14.3,
+   "refine": true,
+   "displaced_by": null,
+   "current": {
+    "site": "030-105-3",
+    "apn": "035-0-030-105",
+    "territory": "D",
+    "kind": "bench",
+    "area_ac": 5.68,
+    "anchor": [
+     4342.5,
+     2842.5
+    ],
+    "anchor_ll": [
+     -119.1991082,
+     34.4287623
+    ],
+    "elev_ft": 1246,
+    "slope_mean_pct": 9.2,
+    "score": 68.0,
+    "ineligible": null,
+    "factors": {
+     "fit": 1.0,
+     "snug": 0.848,
+     "flat": 0.582,
+     "quiet": 0.267,
+     "sun": 0.255,
+     "water": 0.878,
+     "ag": 0.808,
+     "road": 1.0,
+     "geo": 0.788,
+     "oak_free": 0.888,
+     "culture_clear": 0.376
+    },
+    "d_road_m": 45,
+    "d_well_m": 403,
+    "d_arrival_m": 1026,
+    "d_hwy_m": 430,
+    "landslide_pct": 21,
+    "oak_pct": 11,
+    "how": "on",
+    "sites_anchor": [
+     4352.5,
+     2832.5
+    ]
+   },
+   "recommended": {
+    "site": "030-105-1",
+    "apn": "035-0-030-105",
+    "territory": "D",
+    "kind": "bench",
+    "area_ac": 3.04,
+    "anchor": [
+     4617.5,
+     2947.5
+    ],
+    "anchor_ll": [
+     -119.1961173,
+     34.4297089
+    ],
+    "elev_ft": 1261,
+    "slope_mean_pct": 2.9,
+    "score": 82.3,
+    "ineligible": null,
+    "factors": {
+     "fit": 1.0,
+     "snug": 1.0,
+     "flat": 1.0,
+     "quiet": 0.233,
+     "sun": 1.0,
+     "water": 0.783,
+     "ag": 1.0,
+     "road": 0.984,
+     "geo": 1.0,
+     "oak_free": 1.0,
+     "culture_clear": 0.444
+    },
+    "d_road_m": 62,
+    "d_well_m": 521,
+    "d_arrival_m": 732,
+    "d_hwy_m": 395,
+    "landslide_pct": 0,
+    "oak_pct": 0
+   },
+   "rec_flags": [],
+   "flags": [],
+   "alternatives": [
+    {
+     "site": "030-055-5",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 82.4,
+     "area_ac": 4.66
+    },
+    {
+     "site": "030-055-3",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 80.4,
+     "area_ac": 4.62
+    },
+    {
+     "site": "030-335-2",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 80.1,
+     "area_ac": 4.89
+    },
+    {
+     "site": "030-055-2",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 78.7,
+     "area_ac": 7.51
+    },
+    {
+     "site": "030-065-1",
+     "apn": "035-0-030-065",
+     "territory": "H",
+     "score": 78.6,
+     "area_ac": 2.66
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "030-055-5",
+    "score": 82.4
+   }
+  },
+  "E": {
+   "letter": "E",
+   "name": "Retreat Center",
+   "needs": "Retreat hall and cabins (CUP): quiet and remote first, then views or a sheltered hollow.",
+   "weights": {
+    "quiet": 20,
+    "remote": 15,
+    "view": 10,
+    "shelter": 5,
+    "fit": 5,
+    "snug": 5,
+    "road": 10,
+    "water": 10,
+    "geo": 10,
+    "oak_free": 5,
+    "habitat_clear": 5
+   },
+   "need_ac": {
+    "phase1": 0.0,
+    "phase2": 1.1,
+    "phase3": 1.1
+   },
+   "need_used_ac": 1.1,
+   "verdict": "FLAG",
+   "gain": 0.0,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "030-185-8",
+    "apn": "035-0-030-185",
+    "territory": "E",
+    "kind": "bench",
+    "area_ac": 2.55,
+    "anchor": [
+     4417.5,
+     1317.5
+    ],
+    "anchor_ll": [
+     -119.1982925,
+     34.4150149
+    ],
+    "elev_ft": 2306,
+    "slope_mean_pct": 11.7,
+    "score": 71.3,
+    "ineligible": null,
+    "factors": {
+     "quiet": 1.0,
+     "remote": 0.547,
+     "view": 0.618,
+     "shelter": 0.55,
+     "fit": 1.0,
+     "snug": 1.0,
+     "road": 0.881,
+     "water": 0.535,
+     "geo": 0.0,
+     "oak_free": 1.0,
+     "habitat_clear": 1.0
+    },
+    "d_road_m": 139,
+    "d_well_m": 831,
+    "d_arrival_m": 2140,
+    "d_hwy_m": 1956,
+    "landslide_pct": 100,
+    "oak_pct": 0,
+    "how": "on",
+    "sites_anchor": [
+     4422.5,
+     1322.5
+    ]
+   },
+   "recommended": {
+    "site": "030-185-8",
+    "apn": "035-0-030-185",
+    "territory": "E",
+    "kind": "bench",
+    "area_ac": 2.55,
+    "anchor": [
+     4417.5,
+     1317.5
+    ],
+    "anchor_ll": [
+     -119.1982925,
+     34.4150149
+    ],
+    "elev_ft": 2306,
+    "slope_mean_pct": 11.7,
+    "score": 71.3,
+    "ineligible": null,
+    "factors": {
+     "quiet": 1.0,
+     "remote": 0.547,
+     "view": 0.618,
+     "shelter": 0.55,
+     "fit": 1.0,
+     "snug": 1.0,
+     "road": 0.881,
+     "water": 0.535,
+     "geo": 0.0,
+     "oak_free": 1.0,
+     "habitat_clear": 1.0
+    },
+    "d_road_m": 139,
+    "d_well_m": 831,
+    "d_arrival_m": 2140,
+    "d_hwy_m": 1956,
+    "landslide_pct": 100,
+    "oak_pct": 0
+   },
+   "rec_flags": [
+    "100 % on a mapped landslide deposit: geotechnical study first"
+   ],
+   "flags": [
+    "100 % on a mapped landslide deposit: geotechnical study first"
+   ],
+   "alternatives": [
+    {
+     "site": "350-045-14",
+     "apn": "035-0-350-045",
+     "territory": "K",
+     "score": 76.7,
+     "area_ac": 3.4
+    },
+    {
+     "site": "350-035-16",
+     "apn": "035-0-350-035",
+     "territory": "Q",
+     "score": 76.4,
+     "area_ac": 2.42
+    },
+    {
+     "site": "030-285-6",
+     "apn": "035-0-030-285",
+     "territory": "J",
+     "score": 73.3,
+     "area_ac": 9.62
+    },
+    {
+     "site": "350-335-1",
+     "apn": "035-0-350-335",
+     "territory": "K",
+     "score": 73.0,
+     "area_ac": 2.3
+    },
+    {
+     "site": "350-035-11",
+     "apn": "035-0-350-035",
+     "territory": "Q",
+     "score": 71.5,
+     "area_ac": 2.13
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "350-045-14",
+    "score": 76.7
+   }
+  },
+  "F": {
+   "letter": "F",
+   "name": "Majestic Studios",
+   "needs": "Stages and a backlot: the largest flat ground, truck access, out of the scenic corridor.",
+   "weights": {
+    "fit": 20,
+    "flat": 20,
+    "road": 15,
+    "screened": 15,
+    "power": 5,
+    "geo": 10,
+    "oak_free": 5,
+    "water": 5,
+    "culture_clear": 5
+   },
+   "need_ac": {
+    "phase1": 0.0,
+    "phase2": 1.7,
+    "phase3": 5.3
+   },
+   "need_used_ac": 5.3,
+   "verdict": "FLAG",
+   "gain": 0.0,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "030-055-2",
+    "apn": "035-0-030-055",
+    "territory": "F",
+    "kind": "bench",
+    "area_ac": 7.51,
+    "anchor": [
+     4407.5,
+     3152.5
+    ],
+    "anchor_ll": [
+     -119.1984013,
+     34.4315569
+    ],
+    "elev_ft": 1235,
+    "slope_mean_pct": 2.7,
+    "score": 75.0,
+    "ineligible": null,
+    "factors": {
+     "fit": 1.0,
+     "flat": 1.0,
+     "road": 0.943,
+     "screened": 0.0,
+     "power": 0.0,
+     "geo": 1.0,
+     "oak_free": 1.0,
+     "water": 1.0,
+     "culture_clear": 0.179
+    },
+    "d_road_m": 93,
+    "d_well_m": 229,
+    "d_arrival_m": 872,
+    "d_hwy_m": 133,
+    "landslide_pct": 0,
+    "oak_pct": 0,
+    "how": "on",
+    "sites_anchor": [
+     4412.5,
+     3142.5
+    ]
+   },
+   "recommended": {
+    "site": "030-055-2",
+    "apn": "035-0-030-055",
+    "territory": "F",
+    "kind": "bench",
+    "area_ac": 7.51,
+    "anchor": [
+     4407.5,
+     3152.5
+    ],
+    "anchor_ll": [
+     -119.1984013,
+     34.4315569
+    ],
+    "elev_ft": 1235,
+    "slope_mean_pct": 2.7,
+    "score": 75.0,
+    "ineligible": null,
+    "factors": {
+     "fit": 1.0,
+     "flat": 1.0,
+     "road": 0.943,
+     "screened": 0.0,
+     "power": 0.0,
+     "geo": 1.0,
+     "oak_free": 1.0,
+     "water": 1.0,
+     "culture_clear": 0.179
+    },
+    "d_road_m": 93,
+    "d_well_m": 229,
+    "d_arrival_m": 872,
+    "d_hwy_m": 133,
+    "landslide_pct": 0,
+    "oak_pct": 0
+   },
+   "rec_flags": [
+    "64 % very sensitive archaeology: records search, and AB 52 tribal consultation for any discretionary permit",
+    "100 % inside the SR-150 scenic corridor: design review for tall buildings"
+   ],
+   "flags": [
+    "64 % very sensitive archaeology: records search, and AB 52 tribal consultation for any discretionary permit",
+    "100 % inside the SR-150 scenic corridor: design review for tall buildings"
+   ],
+   "alternatives": [
+    {
+     "site": "030-335-1",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 74.8,
+     "area_ac": 10.25
+    },
+    {
+     "site": "030-095-1",
+     "apn": "035-0-030-095",
+     "territory": "C",
+     "score": 74.7,
+     "area_ac": 15.14
+    },
+    {
+     "site": "030-335-2",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 74.1,
+     "area_ac": 4.89
+    },
+    {
+     "site": "030-055-5",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 73.9,
+     "area_ac": 4.66
+    },
+    {
+     "site": "030-325-1",
+     "apn": "035-0-030-325",
+     "territory": "L",
+     "score": 73.8,
+     "area_ac": 7.56
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "030-055-2",
+    "score": 75.0
+   }
+  },
+  "G": {
+   "letter": "G",
+   "name": "White Buffalo Temple & Indigenous Wisdom Center",
+   "verdict": "GATED",
+   "note": "Territory G is gated: not scored, no asset, no move. Its parcel is reserved and no other program is placed on it.",
+   "current": {
+    "apn": "035-0-030-115",
+    "anchor": [
+     4322.5,
+     2252.5
+    ]
+   }
+  },
+  "H": {
+   "letter": "H",
+   "name": "Regenerative Agriculture",
+   "needs": "Market farm and orchards (exempt / ZC): former cropland, flat, water, sun, a road.",
+   "weights": {
+    "ag": 25,
+    "flat": 15,
+    "water": 20,
+    "fit": 15,
+    "sun": 10,
+    "road": 10,
+    "geo": 5
+   },
+   "need_ac": {
+    "phase1": 6.5,
+    "phase2": 6.5,
+    "phase3": 6.5
+   },
+   "need_used_ac": 6.5,
+   "verdict": "KEEP",
+   "gain": 0.0,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "030-065-4",
+    "apn": "035-0-030-065",
+    "territory": "H",
+    "kind": "bench",
+    "area_ac": 23.01,
+    "anchor": [
+     4637.5,
+     3137.5
+    ],
+    "anchor_ll": [
+     -119.1958998,
+     34.4314217
+    ],
+    "elev_ft": 1251,
+    "slope_mean_pct": 2.3,
+    "score": 94.3,
+    "ineligible": null,
+    "factors": {
+     "ag": 1.0,
+     "flat": 0.996,
+     "water": 0.847,
+     "fit": 1.0,
+     "sun": 0.971,
+     "road": 0.772,
+     "geo": 1.0
+    },
+    "d_road_m": 221,
+    "d_well_m": 441,
+    "d_arrival_m": 648,
+    "d_hwy_m": 221,
+    "landslide_pct": 0,
+    "oak_pct": 0,
+    "how": "on",
+    "sites_anchor": [
+     4632.5,
+     3152.5
+    ]
+   },
+   "recommended": {
+    "site": "030-065-4",
+    "apn": "035-0-030-065",
+    "territory": "H",
+    "kind": "bench",
+    "area_ac": 23.01,
+    "anchor": [
+     4637.5,
+     3137.5
+    ],
+    "anchor_ll": [
+     -119.1958998,
+     34.4314217
+    ],
+    "elev_ft": 1251,
+    "slope_mean_pct": 2.3,
+    "score": 94.3,
+    "ineligible": null,
+    "factors": {
+     "ag": 1.0,
+     "flat": 0.996,
+     "water": 0.847,
+     "fit": 1.0,
+     "sun": 0.971,
+     "road": 0.772,
+     "geo": 1.0
+    },
+    "d_road_m": 221,
+    "d_well_m": 441,
+    "d_arrival_m": 648,
+    "d_hwy_m": 221,
+    "landslide_pct": 0,
+    "oak_pct": 0
+   },
+   "rec_flags": [],
+   "flags": [],
+   "alternatives": [
+    {
+     "site": "030-055-2",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 99.4,
+     "area_ac": 7.51
+    },
+    {
+     "site": "030-335-1",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 98.2,
+     "area_ac": 10.25
+    },
+    {
+     "site": "030-325-1",
+     "apn": "035-0-030-325",
+     "territory": "L",
+     "score": 97.7,
+     "area_ac": 7.56
+    },
+    {
+     "site": "030-345-1",
+     "apn": "035-0-030-345",
+     "territory": "L",
+     "score": 96.2,
+     "area_ac": 8.33
+    },
+    {
+     "site": "030-335-2",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 95.8,
+     "area_ac": 4.89
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "030-055-2",
+    "score": 99.4
+   }
+  },
+  "I": {
+   "letter": "I",
+   "name": "Farm Community",
+   "needs": "Farm HQ, packing barn and farmworker homes: beside the farm, water, a road, out of the creek.",
+   "weights": {
+    "fit": 10,
+    "snug": 5,
+    "gentle": 10,
+    "water": 20,
+    "ag": 5,
+    "road": 15,
+    "geo": 10,
+    "sun": 10,
+    "oak_free": 5,
+    "culture_clear": 5,
+    "habitat_clear": 5
+   },
+   "need_ac": {
+    "phase1": 4.1,
+    "phase2": 4.1,
+    "phase3": 4.1
+   },
+   "need_used_ac": 4.1,
+   "verdict": "MOVE",
+   "gain": 12.4,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "030-235-3",
+    "apn": "035-0-030-235",
+    "territory": "I",
+    "kind": "bench",
+    "area_ac": 11.95,
+    "anchor": [
+     3862.5,
+     2687.5
+    ],
+    "anchor_ll": [
+     -119.2043287,
+     34.4273651
+    ],
+    "elev_ft": 1269,
+    "slope_mean_pct": 11.8,
+    "score": 83.1,
+    "ineligible": null,
+    "factors": {
+     "fit": 1.0,
+     "snug": 1.0,
+     "gentle": 0.547,
+     "water": 1.0,
+     "ag": 0.331,
+     "road": 0.983,
+     "geo": 1.0,
+     "sun": 0.437,
+     "oak_free": 1.0,
+     "culture_clear": 0.48,
+     "habitat_clear": 0.885
+    },
+    "d_road_m": 63,
+    "d_well_m": 110,
+    "d_arrival_m": 1527,
+    "d_hwy_m": 716,
+    "landslide_pct": 0,
+    "oak_pct": 0,
+    "how": "on",
+    "sites_anchor": [
+     3862.5,
+     2702.5
+    ]
+   },
+   "recommended": {
+    "site": "030-335-2",
+    "apn": "035-0-030-335",
+    "territory": "A",
+    "kind": "bench",
+    "area_ac": 4.89,
+    "anchor": [
+     5432.5,
+     3422.5
+    ],
+    "anchor_ll": [
+     -119.1872535,
+     34.4339909
+    ],
+    "elev_ft": 1270,
+    "slope_mean_pct": 3.2,
+    "score": 95.5,
+    "ineligible": null,
+    "factors": {
+     "fit": 1.0,
+     "snug": 1.0,
+     "gentle": 1.0,
+     "water": 1.0,
+     "ag": 0.985,
+     "road": 0.993,
+     "geo": 1.0,
+     "sun": 0.992,
+     "oak_free": 1.0,
+     "culture_clear": 0.149,
+     "habitat_clear": 1.0
+    },
+    "d_road_m": 55,
+    "d_well_m": 113,
+    "d_arrival_m": 216,
+    "d_hwy_m": 55,
+    "landslide_pct": 0,
+    "oak_pct": 0
+   },
+   "rec_flags": [
+    "70 % very sensitive archaeology: records search, and AB 52 tribal consultation for any discretionary permit"
+   ],
+   "flags": [],
+   "alternatives": [
+    {
+     "site": "030-055-2",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 95.0,
+     "area_ac": 7.51
+    },
+    {
+     "site": "030-335-1",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 94.8,
+     "area_ac": 10.25
+    },
+    {
+     "site": "030-055-5",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 94.5,
+     "area_ac": 4.66
+    },
+    {
+     "site": "030-055-3",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 94.3,
+     "area_ac": 4.62
+    },
+    {
+     "site": "030-325-1",
+     "apn": "035-0-030-325",
+     "territory": "L",
+     "score": 93.3,
+     "area_ac": 7.56
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "030-335-2",
+    "score": 95.5
+   }
+  },
+  "J": {
+   "letter": "J",
+   "name": "Partner Campuses",
+   "needs": "Four partner halls on separate lots (CUP): road access, close enough to the arrival, 2 ac each.",
+   "weights": {
+    "fit": 10,
+    "snug": 5,
+    "road": 20,
+    "arrival": 10,
+    "gentle": 10,
+    "water": 10,
+    "geo": 10,
+    "oak_free": 10,
+    "screened": 5,
+    "culture_clear": 10
+   },
+   "need_ac": {
+    "phase1": 0.0,
+    "phase2": 25.3,
+    "phase3": 29.3
+   },
+   "need_used_ac": 2.0,
+   "verdict": "FLAG",
+   "gain": 0.0,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "030-285-6",
+    "apn": "035-0-030-285",
+    "territory": "J",
+    "kind": "bench",
+    "area_ac": 9.62,
+    "anchor": [
+     3622.5,
+     2552.5
+    ],
+    "anchor_ll": [
+     -119.2069389,
+     34.4261481
+    ],
+    "elev_ft": 1223,
+    "slope_mean_pct": 11.4,
+    "score": 80.5,
+    "ineligible": null,
+    "factors": {
+     "fit": 1.0,
+     "snug": 0.799,
+     "road": 1.0,
+     "arrival": 0.531,
+     "gentle": 0.573,
+     "water": 1.0,
+     "geo": 1.0,
+     "oak_free": 0.978,
+     "screened": 1.0,
+     "culture_clear": 0.071
+    },
+    "d_road_m": 43,
+    "d_well_m": 103,
+    "d_arrival_m": 1801,
+    "d_hwy_m": 968,
+    "landslide_pct": 0,
+    "oak_pct": 2,
+    "how": "on",
+    "sites_anchor": [
+     3322.5,
+     2432.5
+    ]
+   },
+   "recommended": {
+    "site": "030-285-6",
+    "apn": "035-0-030-285",
+    "territory": "J",
+    "kind": "bench",
+    "area_ac": 9.62,
+    "anchor": [
+     3622.5,
+     2552.5
+    ],
+    "anchor_ll": [
+     -119.2069389,
+     34.4261481
+    ],
+    "elev_ft": 1223,
+    "slope_mean_pct": 11.4,
+    "score": 80.5,
+    "ineligible": null,
+    "factors": {
+     "fit": 1.0,
+     "snug": 0.799,
+     "road": 1.0,
+     "arrival": 0.531,
+     "gentle": 0.573,
+     "water": 1.0,
+     "geo": 1.0,
+     "oak_free": 0.978,
+     "screened": 1.0,
+     "culture_clear": 0.071
+    },
+    "d_road_m": 43,
+    "d_well_m": 103,
+    "d_arrival_m": 1801,
+    "d_hwy_m": 968,
+    "landslide_pct": 0,
+    "oak_pct": 2
+   },
+   "rec_flags": [
+    "86 % very sensitive archaeology: records search, and AB 52 tribal consultation for any discretionary permit"
+   ],
+   "flags": [
+    "86 % very sensitive archaeology: records search, and AB 52 tribal consultation for any discretionary permit"
+   ],
+   "alternatives": [
+    {
+     "site": "030-055-5",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 86.5,
+     "area_ac": 4.66
+    },
+    {
+     "site": "030-335-2",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 86.4,
+     "area_ac": 4.89
+    },
+    {
+     "site": "030-105-1",
+     "apn": "035-0-030-105",
+     "territory": "D",
+     "score": 85.6,
+     "area_ac": 3.04
+    },
+    {
+     "site": "030-235-2",
+     "apn": "035-0-030-235",
+     "territory": "I",
+     "score": 84.6,
+     "area_ac": 5.78
+    },
+    {
+     "site": "030-335-1",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 84.4,
+     "area_ac": 10.25
+    }
+   ],
+   "dispersed": {
+    "asked": 4,
+    "found": 4,
+    "sites": [
+     "030-235-2",
+     "030-105-3",
+     "030-215-1"
+    ]
+   },
+   "best_anywhere": {
+    "site": "030-055-5",
+    "score": 86.5
+   }
+  },
+  "K": {
+   "letter": "K",
+   "name": "Energy & Tech Infrastructure",
+   "needs": "Solar, batteries and the microgrid hub: next to the 66 kV line, sun, flat, no oaks.",
+   "weights": {
+    "power": 30,
+    "sun": 20,
+    "flat": 15,
+    "fit": 10,
+    "road": 10,
+    "oak_free": 10,
+    "screened": 5
+   },
+   "need_ac": {
+    "phase1": 1.2,
+    "phase2": 4.3,
+    "phase3": 7.5
+   },
+   "need_used_ac": 7.5,
+   "verdict": "FLAG",
+   "gain": 0.0,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "350-045-14",
+    "apn": "035-0-350-045",
+    "territory": "K",
+    "kind": "bench",
+    "area_ac": 3.4,
+    "anchor": [
+     522.5,
+     2107.5
+    ],
+    "anchor_ll": [
+     -119.2406543,
+     34.4221365
+    ],
+    "elev_ft": 1005,
+    "slope_mean_pct": 13.2,
+    "score": 77.5,
+    "ineligible": null,
+    "factors": {
+     "power": 0.95,
+     "sun": 0.98,
+     "flat": 0.0,
+     "fit": 0.453,
+     "road": 0.991,
+     "oak_free": 1.0,
+     "screened": 1.0
+    },
+    "d_road_m": 57,
+    "d_well_m": 3212,
+    "d_arrival_m": 4890,
+    "d_hwy_m": 3850,
+    "landslide_pct": 0,
+    "oak_pct": 0,
+    "how": "on",
+    "sites_anchor": [
+     532.5,
+     2102.5
+    ]
+   },
+   "recommended": {
+    "site": "350-045-14",
+    "apn": "035-0-350-045",
+    "territory": "K",
+    "kind": "bench",
+    "area_ac": 3.4,
+    "anchor": [
+     522.5,
+     2107.5
+    ],
+    "anchor_ll": [
+     -119.2406543,
+     34.4221365
+    ],
+    "elev_ft": 1005,
+    "slope_mean_pct": 13.2,
+    "score": 77.5,
+    "ineligible": null,
+    "factors": {
+     "power": 0.95,
+     "sun": 0.98,
+     "flat": 0.0,
+     "fit": 0.453,
+     "road": 0.991,
+     "oak_free": 1.0,
+     "screened": 1.0
+    },
+    "d_road_m": 57,
+    "d_well_m": 3212,
+    "d_arrival_m": 4890,
+    "d_hwy_m": 3850,
+    "landslide_pct": 0,
+    "oak_pct": 0
+   },
+   "rec_flags": [
+    "3.4 ac of building ground for a 7.5 ac full-vision program"
+   ],
+   "flags": [
+    "3.4 ac of building ground for a 7.5 ac full-vision program"
+   ],
+   "alternatives": [
+    {
+     "site": "350-335-1",
+     "apn": "035-0-350-335",
+     "territory": "K",
+     "score": 77.2,
+     "area_ac": 2.3
+    },
+    {
+     "site": "030-055-2",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 64.3,
+     "area_ac": 7.51
+    },
+    {
+     "site": "030-335-1",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 63.2,
+     "area_ac": 10.25
+    },
+    {
+     "site": "030-325-1",
+     "apn": "035-0-030-325",
+     "territory": "L",
+     "score": 62.7,
+     "area_ac": 7.56
+    },
+    {
+     "site": "030-065-4",
+     "apn": "035-0-030-065",
+     "territory": "H",
+     "score": 62.1,
+     "area_ac": 23.01
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "350-045-14",
+    "score": 77.5
+   }
+  },
+  "L": {
+   "letter": "L",
+   "name": "Lemuria Village (arrival)",
+   "needs": "The arrival village: on the SR-150 frontage, flat, a well, the first thing a visitor meets.",
+   "weights": {
+    "arrival": 30,
+    "road": 20,
+    "flat": 15,
+    "fit": 10,
+    "water": 10,
+    "geo": 5,
+    "oak_free": 5,
+    "culture_clear": 5
+   },
+   "need_ac": {
+    "phase1": 0.1,
+    "phase2": 1.0,
+    "phase3": 2.8
+   },
+   "need_used_ac": 2.8,
+   "verdict": "KEEP",
+   "gain": 0.0,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "030-075-2",
+    "apn": "035-0-030-075",
+    "territory": "L",
+    "kind": "bench",
+    "area_ac": 19.66,
+    "anchor": [
+     5037.5,
+     3077.5
+    ],
+    "anchor_ll": [
+     -119.1915495,
+     34.4308808
+    ],
+    "elev_ft": 1274,
+    "slope_mean_pct": 3.9,
+    "score": 89.3,
+    "ineligible": null,
+    "factors": {
+     "arrival": 0.997,
+     "road": 0.756,
+     "flat": 0.924,
+     "fit": 1.0,
+     "water": 0.872,
+     "geo": 0.976,
+     "oak_free": 0.977,
+     "culture_clear": 0.39
+    },
+    "d_road_m": 233,
+    "d_well_m": 410,
+    "d_arrival_m": 309,
+    "d_hwy_m": 410,
+    "landslide_pct": 2,
+    "oak_pct": 2,
+    "how": "on",
+    "sites_anchor": [
+     5032.5,
+     3092.5
+    ]
+   },
+   "recommended": {
+    "site": "030-075-2",
+    "apn": "035-0-030-075",
+    "territory": "L",
+    "kind": "bench",
+    "area_ac": 19.66,
+    "anchor": [
+     5037.5,
+     3077.5
+    ],
+    "anchor_ll": [
+     -119.1915495,
+     34.4308808
+    ],
+    "elev_ft": 1274,
+    "slope_mean_pct": 3.9,
+    "score": 89.3,
+    "ineligible": null,
+    "factors": {
+     "arrival": 0.997,
+     "road": 0.756,
+     "flat": 0.924,
+     "fit": 1.0,
+     "water": 0.872,
+     "geo": 0.976,
+     "oak_free": 0.977,
+     "culture_clear": 0.39
+    },
+    "d_road_m": 233,
+    "d_well_m": 410,
+    "d_arrival_m": 309,
+    "d_hwy_m": 410,
+    "landslide_pct": 2,
+    "oak_pct": 2
+   },
+   "rec_flags": [],
+   "flags": [],
+   "alternatives": [
+    {
+     "site": "030-335-2",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 95.6,
+     "area_ac": 4.89
+    },
+    {
+     "site": "030-325-1",
+     "apn": "035-0-030-325",
+     "territory": "L",
+     "score": 93.4,
+     "area_ac": 7.56
+    },
+    {
+     "site": "030-065-1",
+     "apn": "035-0-030-065",
+     "territory": "H",
+     "score": 93.0,
+     "area_ac": 2.66
+    },
+    {
+     "site": "030-095-1",
+     "apn": "035-0-030-095",
+     "territory": "C",
+     "score": 92.0,
+     "area_ac": 15.14
+    },
+    {
+     "site": "030-345-1",
+     "apn": "035-0-030-345",
+     "territory": "L",
+     "score": 91.9,
+     "area_ac": 8.33
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "030-335-2",
+    "score": 95.6
+   }
+  },
+  "M": {
+   "letter": "M",
+   "name": "Chalets / Ridge Retreat",
+   "needs": "Three ridge chalets: long views, on the ridge road, below the skyline.",
+   "weights": {
+    "view": 30,
+    "snug": 5,
+    "road": 15,
+    "quiet": 10,
+    "remote": 5,
+    "skyline": 10,
+    "geo": 10,
+    "water": 5,
+    "oak_free": 5,
+    "sun": 5
+   },
+   "need_ac": {
+    "phase1": 0.0,
+    "phase2": 14.5,
+    "phase3": 14.5
+   },
+   "need_used_ac": 0.5,
+   "verdict": "MOVE",
+   "gain": 22.0,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "030-155-5",
+    "apn": "035-0-030-155",
+    "territory": "M",
+    "kind": "pad",
+    "area_ac": 1.22,
+    "anchor": [
+     5092.5,
+     1677.5
+    ],
+    "anchor_ll": [
+     -119.1909513,
+     34.4182602
+    ],
+    "elev_ft": 2019,
+    "slope_mean_pct": 14.0,
+    "score": 55.3,
+    "ineligible": null,
+    "factors": {
+     "view": 0.554,
+     "snug": 1.0,
+     "road": 0.557,
+     "quiet": 1.0,
+     "remote": 0.371,
+     "skyline": 1.0,
+     "geo": 0.0,
+     "water": 0.519,
+     "oak_free": 0.177,
+     "sun": 0.0
+    },
+    "d_road_m": 382,
+    "d_well_m": 851,
+    "d_arrival_m": 1613,
+    "d_hwy_m": 1750,
+    "landslide_pct": 100,
+    "oak_pct": 82,
+    "how": "on",
+    "sites_anchor": [
+     5102.5,
+     1672.5
+    ]
+   },
+   "recommended": {
+    "site": "030-195-11",
+    "apn": "035-0-030-195",
+    "territory": "N",
+    "kind": "pad",
+    "area_ac": 1.49,
+    "anchor": [
+     4222.5,
+     1367.5
+    ],
+    "anchor_ll": [
+     -119.2004133,
+     34.4154656
+    ],
+    "elev_ft": 2331,
+    "slope_mean_pct": 13.1,
+    "score": 77.3,
+    "ineligible": null,
+    "factors": {
+     "view": 0.989,
+     "snug": 1.0,
+     "road": 0.679,
+     "quiet": 1.0,
+     "remote": 0.56,
+     "skyline": 1.0,
+     "geo": 0.0,
+     "water": 0.563,
+     "oak_free": 1.0,
+     "sun": 0.372
+    },
+    "d_road_m": 291,
+    "d_well_m": 796,
+    "d_arrival_m": 2181,
+    "d_hwy_m": 1906,
+    "landslide_pct": 100,
+    "oak_pct": 0
+   },
+   "rec_flags": [
+    "100 % on a mapped landslide deposit: geotechnical study first"
+   ],
+   "flags": [
+    "100 % on a mapped landslide deposit: geotechnical study first"
+   ],
+   "alternatives": [
+    {
+     "site": "030-265-1",
+     "apn": "035-0-030-265",
+     "territory": "P",
+     "score": 80.3,
+     "area_ac": 0.91
+    },
+    {
+     "site": "350-205-6",
+     "apn": "035-0-350-205",
+     "territory": "B",
+     "score": 75.2,
+     "area_ac": 1.2
+    },
+    {
+     "site": "350-055-1",
+     "apn": "035-0-350-055",
+     "territory": "K",
+     "score": 73.6,
+     "area_ac": 0.7
+    },
+    {
+     "site": "350-045-12",
+     "apn": "035-0-350-045",
+     "territory": "K",
+     "score": 73.3,
+     "area_ac": 1.74
+    },
+    {
+     "site": "030-195-13",
+     "apn": "035-0-030-195",
+     "territory": "N",
+     "score": 71.3,
+     "area_ac": 1.53
+    }
+   ],
+   "dispersed": {
+    "asked": 3,
+    "found": 3,
+    "sites": [
+     "350-205-6",
+     "350-135-20"
+    ]
+   },
+   "best_anywhere": {
+    "site": "030-265-1",
+    "score": 80.3
+   }
+  },
+  "N": {
+   "letter": "N",
+   "name": "Equestrian & Ranch Life",
+   "needs": "Stable, arena and paddocks: grassland, gentle ground, water, trails, away from the highway.",
+   "weights": {
+    "pasture": 20,
+    "gentle": 15,
+    "fit": 5,
+    "snug": 10,
+    "water": 10,
+    "pond": 5,
+    "road": 10,
+    "geo": 10,
+    "oak_free": 10,
+    "quiet": 5
+   },
+   "need_ac": {
+    "phase1": 0.5,
+    "phase2": 1.2,
+    "phase3": 1.2
+   },
+   "need_used_ac": 1.2,
+   "verdict": "MOVE",
+   "gain": 17.2,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "030-175-1",
+    "apn": "035-0-030-175",
+    "territory": "N",
+    "kind": "bench",
+    "area_ac": 3.04,
+    "anchor": [
+     4467.5,
+     2292.5
+    ],
+    "anchor_ll": [
+     -119.1977487,
+     34.4238042
+    ],
+    "elev_ft": 1638,
+    "slope_mean_pct": 12.8,
+    "score": 73.0,
+    "ineligible": null,
+    "factors": {
+     "pasture": 0.982,
+     "gentle": 0.48,
+     "fit": 1.0,
+     "snug": 1.0,
+     "water": 1.0,
+     "pond": 0.879,
+     "road": 0.285,
+     "geo": 0.0,
+     "oak_free": 0.992,
+     "quiet": 0.797
+    },
+    "d_road_m": 586,
+    "d_well_m": 168,
+    "d_arrival_m": 1273,
+    "d_hwy_m": 987,
+    "landslide_pct": 100,
+    "oak_pct": 1,
+    "how": "on",
+    "sites_anchor": [
+     4472.5,
+     2292.5
+    ]
+   },
+   "recommended": {
+    "site": "030-055-3",
+    "apn": "035-0-030-055",
+    "territory": "F",
+    "kind": "bench",
+    "area_ac": 4.62,
+    "anchor": [
+     4252.5,
+     3067.5
+    ],
+    "anchor_ll": [
+     -119.2000871,
+     34.4307907
+    ],
+    "elev_ft": 1230,
+    "slope_mean_pct": 2.6,
+    "score": 90.2,
+    "ineligible": null,
+    "factors": {
+     "pasture": 1.0,
+     "gentle": 1.0,
+     "fit": 1.0,
+     "snug": 0.906,
+     "water": 1.0,
+     "pond": 0.291,
+     "road": 0.963,
+     "geo": 1.0,
+     "oak_free": 0.981,
+     "quiet": 0.055
+    },
+    "d_road_m": 78,
+    "d_well_m": 222,
+    "d_arrival_m": 1039,
+    "d_hwy_m": 208,
+    "landslide_pct": 0,
+    "oak_pct": 2
+   },
+   "rec_flags": [
+    "54 % very sensitive archaeology: records search, and AB 52 tribal consultation for any discretionary permit"
+   ],
+   "flags": [
+    "100 % on a mapped landslide deposit: geotechnical study first",
+    "76 % very sensitive archaeology: records search, and AB 52 tribal consultation for any discretionary permit"
+   ],
+   "alternatives": [
+    {
+     "site": "030-055-2",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 89.2,
+     "area_ac": 7.51
+    },
+    {
+     "site": "030-055-5",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 89.1,
+     "area_ac": 4.66
+    },
+    {
+     "site": "030-105-1",
+     "apn": "035-0-030-105",
+     "territory": "D",
+     "score": 88.8,
+     "area_ac": 3.04
+    },
+    {
+     "site": "030-335-2",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 88.4,
+     "area_ac": 4.89
+    },
+    {
+     "site": "030-065-1",
+     "apn": "035-0-030-065",
+     "territory": "H",
+     "score": 87.9,
+     "area_ac": 2.66
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "030-055-3",
+    "score": 90.2
+   }
+  },
+  "O": {
+   "letter": "O",
+   "name": "Water & Recreation",
+   "needs": "Swim and event lawn on an existing pond (no new lake in steelhead watershed).",
+   "weights": {
+    "pond": 50,
+    "fit": 5,
+    "snug": 5,
+    "gentle": 10,
+    "road": 10,
+    "geo": 10,
+    "habitat_clear": 10
+   },
+   "need_ac": {
+    "phase1": 0.0,
+    "phase2": 0.2,
+    "phase3": 0.2
+   },
+   "need_used_ac": 1.0,
+   "verdict": "FLAG",
+   "gain": 0.0,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "030-205-4",
+    "apn": "035-0-030-205",
+    "territory": "O",
+    "kind": "bench",
+    "area_ac": 5.49,
+    "anchor": [
+     4042.5,
+     1912.5
+    ],
+    "anchor_ll": [
+     -119.202371,
+     34.4203787
+    ],
+    "elev_ft": 1783,
+    "slope_mean_pct": 13.9,
+    "score": 72.7,
+    "ineligible": null,
+    "factors": {
+     "pond": 0.976,
+     "fit": 1.0,
+     "snug": 0.723,
+     "gentle": 0.407,
+     "road": 0.119,
+     "geo": 0.0,
+     "habitat_clear": 1.0
+    },
+    "d_road_m": 711,
+    "d_well_m": 413,
+    "d_arrival_m": 1838,
+    "d_hwy_m": 1382,
+    "landslide_pct": 100,
+    "oak_pct": 23,
+    "how": "on",
+    "sites_anchor": [
+     4052.5,
+     1912.5
+    ]
+   },
+   "recommended": {
+    "site": "030-205-4",
+    "apn": "035-0-030-205",
+    "territory": "O",
+    "kind": "bench",
+    "area_ac": 5.49,
+    "anchor": [
+     4042.5,
+     1912.5
+    ],
+    "anchor_ll": [
+     -119.202371,
+     34.4203787
+    ],
+    "elev_ft": 1783,
+    "slope_mean_pct": 13.9,
+    "score": 72.7,
+    "ineligible": null,
+    "factors": {
+     "pond": 0.976,
+     "fit": 1.0,
+     "snug": 0.723,
+     "gentle": 0.407,
+     "road": 0.119,
+     "geo": 0.0,
+     "habitat_clear": 1.0
+    },
+    "d_road_m": 711,
+    "d_well_m": 413,
+    "d_arrival_m": 1838,
+    "d_hwy_m": 1382,
+    "landslide_pct": 100,
+    "oak_pct": 23
+   },
+   "rec_flags": [
+    "100 % on a mapped landslide deposit: geotechnical study first",
+    "711 m from the nearest mapped road: fire access to be built"
+   ],
+   "flags": [
+    "100 % on a mapped landslide deposit: geotechnical study first",
+    "711 m from the nearest mapped road: fire access to be built"
+   ],
+   "alternatives": [
+    {
+     "site": "030-055-2",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 80.5,
+     "area_ac": 7.51
+    },
+    {
+     "site": "030-205-1",
+     "apn": "035-0-030-205",
+     "territory": "O",
+     "score": 77.3,
+     "area_ac": 2.1
+    },
+    {
+     "site": "030-065-4",
+     "apn": "035-0-030-065",
+     "territory": "H",
+     "score": 76.5,
+     "area_ac": 23.01
+    },
+    {
+     "site": "030-215-11",
+     "apn": "035-0-030-215",
+     "territory": "A",
+     "score": 75.9,
+     "area_ac": 7.44
+    },
+    {
+     "site": "030-205-9",
+     "apn": "035-0-030-205",
+     "territory": "O",
+     "score": 73.4,
+     "area_ac": 2.89
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "030-055-2",
+    "score": 80.5
+   }
+  },
+  "P": {
+   "letter": "P",
+   "name": "Healing Gardens",
+   "needs": "Healing and botanical gardens along the creek, outside its 30 m buffer.",
+   "weights": {
+    "riparian": 30,
+    "water": 15,
+    "gentle": 5,
+    "snug": 5,
+    "road": 10,
+    "quiet": 10,
+    "geo": 10,
+    "sun": 5,
+    "culture_clear": 10
+   },
+   "need_ac": {
+    "phase1": 0.0,
+    "phase2": 1.2,
+    "phase3": 1.2
+   },
+   "need_used_ac": 1.2,
+   "verdict": "FLAG",
+   "gain": 0.0,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "030-255-29",
+    "apn": "035-0-030-255",
+    "territory": "P",
+    "kind": "bench",
+    "area_ac": 2.58,
+    "anchor": [
+     3577.5,
+     2932.5
+    ],
+    "anchor_ll": [
+     -119.2074283,
+     34.4295737
+    ],
+    "elev_ft": 1234,
+    "slope_mean_pct": 10.9,
+    "score": 82.4,
+    "ineligible": null,
+    "factors": {
+     "riparian": 1.0,
+     "water": 0.939,
+     "gentle": 0.607,
+     "snug": 1.0,
+     "road": 0.564,
+     "quiet": 0.566,
+     "geo": 1.0,
+     "sun": 0.801,
+     "culture_clear": 0.5
+    },
+    "d_road_m": 377,
+    "d_well_m": 326,
+    "d_arrival_m": 1728,
+    "d_hwy_m": 744,
+    "landslide_pct": 0,
+    "oak_pct": 0,
+    "how": "on",
+    "sites_anchor": [
+     3572.5,
+     2932.5
+    ]
+   },
+   "recommended": {
+    "site": "030-255-29",
+    "apn": "035-0-030-255",
+    "territory": "P",
+    "kind": "bench",
+    "area_ac": 2.58,
+    "anchor": [
+     3577.5,
+     2932.5
+    ],
+    "anchor_ll": [
+     -119.2074283,
+     34.4295737
+    ],
+    "elev_ft": 1234,
+    "slope_mean_pct": 10.9,
+    "score": 82.4,
+    "ineligible": null,
+    "factors": {
+     "riparian": 1.0,
+     "water": 0.939,
+     "gentle": 0.607,
+     "snug": 1.0,
+     "road": 0.564,
+     "quiet": 0.566,
+     "geo": 1.0,
+     "sun": 0.801,
+     "culture_clear": 0.5
+    },
+    "d_road_m": 377,
+    "d_well_m": 326,
+    "d_arrival_m": 1728,
+    "d_hwy_m": 744,
+    "landslide_pct": 0,
+    "oak_pct": 0
+   },
+   "rec_flags": [
+    "90 % within 100 m of critical habitat"
+   ],
+   "flags": [
+    "90 % within 100 m of critical habitat"
+   ],
+   "alternatives": [
+    {
+     "site": "030-055-5",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 84.6,
+     "area_ac": 4.66
+    },
+    {
+     "site": "030-105-1",
+     "apn": "035-0-030-105",
+     "territory": "D",
+     "score": 83.4,
+     "area_ac": 3.04
+    },
+    {
+     "site": "030-285-6",
+     "apn": "035-0-030-285",
+     "territory": "J",
+     "score": 83.1,
+     "area_ac": 9.62
+    },
+    {
+     "site": "030-235-2",
+     "apn": "035-0-030-235",
+     "territory": "I",
+     "score": 82.9,
+     "area_ac": 5.78
+    },
+    {
+     "site": "350-035-11",
+     "apn": "035-0-350-035",
+     "territory": "Q",
+     "score": 82.2,
+     "area_ac": 2.13
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "030-055-5",
+    "score": 84.6
+   }
+  },
+  "Q": {
+   "letter": "Q",
+   "name": "Research & Demonstration",
+   "needs": "Research plots and sheds: soil, water, a fire road, light structures only.",
+   "weights": {
+    "ag": 20,
+    "water": 15,
+    "road": 15,
+    "snug": 10,
+    "gentle": 10,
+    "geo": 10,
+    "habitat_clear": 10,
+    "remote": 10
+   },
+   "need_ac": {
+    "phase1": 0.0,
+    "phase2": 0.8,
+    "phase3": 0.8
+   },
+   "need_used_ac": 1.0,
+   "verdict": "MOVE",
+   "gain": 38.8,
+   "refine": false,
+   "displaced_by": null,
+   "current": {
+    "site": "350-035-16",
+    "apn": "035-0-350-035",
+    "territory": "Q",
+    "kind": "bench",
+    "area_ac": 2.42,
+    "anchor": [
+     1782.5,
+     2087.5
+    ],
+    "anchor_ll": [
+     -119.2269506,
+     34.4219562
+    ],
+    "elev_ft": 951,
+    "slope_mean_pct": 16.0,
+    "score": 49.8,
+    "ineligible": null,
+    "factors": {
+     "ag": 0.0,
+     "water": 0.0,
+     "road": 1.0,
+     "snug": 1.0,
+     "gentle": 0.267,
+     "geo": 1.0,
+     "habitat_clear": 0.217,
+     "remote": 1.0
+    },
+    "d_road_m": 20,
+    "d_well_m": 1985,
+    "d_arrival_m": 3686,
+    "d_hwy_m": 2711,
+    "landslide_pct": 0,
+    "oak_pct": 0,
+    "how": "on",
+    "sites_anchor": [
+     1782.5,
+     2102.5
+    ]
+   },
+   "recommended": {
+    "site": "030-065-1",
+    "apn": "035-0-030-065",
+    "territory": "H",
+    "kind": "bench",
+    "area_ac": 2.66,
+    "anchor": [
+     5122.5,
+     3407.5
+    ],
+    "anchor_ll": [
+     -119.190625,
+     34.4338557
+    ],
+    "elev_ft": 1261,
+    "slope_mean_pct": 1.9,
+    "score": 88.6,
+    "ineligible": null,
+    "factors": {
+     "ag": 0.968,
+     "water": 1.0,
+     "road": 0.948,
+     "snug": 1.0,
+     "gentle": 1.0,
+     "geo": 1.0,
+     "habitat_clear": 1.0,
+     "remote": 0.0
+    },
+    "d_road_m": 89,
+    "d_well_m": 113,
+    "d_arrival_m": 194,
+    "d_hwy_m": 89,
+    "landslide_pct": 0,
+    "oak_pct": 10
+   },
+   "rec_flags": [
+    "100 % very sensitive archaeology: records search, and AB 52 tribal consultation for any discretionary permit"
+   ],
+   "flags": [
+    "74 % very sensitive archaeology: records search, and AB 52 tribal consultation for any discretionary permit",
+    "78 % within 100 m of critical habitat"
+   ],
+   "alternatives": [
+    {
+     "site": "030-055-5",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 88.7,
+     "area_ac": 4.66
+    },
+    {
+     "site": "030-335-2",
+     "apn": "035-0-030-335",
+     "territory": "A",
+     "score": 87.5,
+     "area_ac": 4.89
+    },
+    {
+     "site": "030-105-1",
+     "apn": "035-0-030-105",
+     "territory": "D",
+     "score": 87.2,
+     "area_ac": 3.04
+    },
+    {
+     "site": "030-235-2",
+     "apn": "035-0-030-235",
+     "territory": "I",
+     "score": 85.9,
+     "area_ac": 5.78
+    },
+    {
+     "site": "030-055-3",
+     "apn": "035-0-030-055",
+     "territory": "F",
+     "score": 85.6,
+     "area_ac": 4.62
+    }
+   ],
+   "dispersed": null,
+   "best_anywhere": {
+    "site": "030-055-5",
+    "score": 88.7
+   }
+  },
+  "R": {
+   "letter": "R",
+   "name": "Conservation Sanctuary",
+   "verdict": "PROTECTED",
+   "note": "The Conservation Sanctuary stays conservation: not scored, and its 17 parcels are closed to every building program. Its sites.geojson anchor sits on 035-0-020-010 at [3912.5, 3302.5]: a trailhead marker at most, never a building site.",
+   "current": {
+    "apn": "035-0-020-010",
+    "anchor": [
+     3912.5,
+     3302.5
+    ]
+   }
+  }
+ }
+}
