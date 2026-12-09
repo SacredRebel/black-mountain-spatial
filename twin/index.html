@@ -153,7 +153,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt">
   <form class="panel" id="noteForm">
     <h2 id="dlgt">Add a note here</h2>
-    <div class="small" id="noteWhere"></div><p class="small">Notes may be shared in a collaborative artifact or stored in this browser. Do not enter confidential details here. For an unsubmitted local proposal use the <a style="color:var(--gold)" href="explore.html">text-based explorer</a>.</p>
+    <div class="small" id="noteWhere"></div><p class="small"><span id="noteScopeText"></span> Do not enter confidential details here. For an unsubmitted local proposal use the <a style="color:var(--gold)" href="explore.html">text-based explorer</a>.</p>
     <label for="nkind">Kind</label>
     <select id="nkind"><option value="idea">Idea</option><option value="concern">Concern</option><option value="question">Question</option><option value="proposal">Proposed change</option><option value="ecology">Ecology observation</option></select>
     <label for="ntext">Note</label>
@@ -859,6 +859,10 @@ MC.addEventListener('click', e => { const r=MC.getBoundingClientRect(); const x=
 // ------------------------------------------------------------------ notes (shared when the page runs as a Claude artifact; local otherwise)
 const NOTE_COL = {idea:'#e6c04a', concern:'#ff6b4a', question:'#8fc6ff', proposal:'#c49bff', ecology:'#5fd39a'};
 let notes=[], db=null, me=null, userNS=null, myDoc=null, myItems=[];
+let noteScope=window.claude?.use?'connecting':'local', noteEpoch=0;
+function noteWriteAllowed(scope,epoch){ return (noteScope==='local'||noteScope==='shared') && scope===noteScope && epoch===noteEpoch; }
+function changeNoteScope(scope){ if(noteScope===scope)return; noteScope=scope; noteEpoch++; pending=null; $('dlg').style.display='none'; }
+function noteUnavailable(){ changeNoteScope('unavailable'); myItems=[]; notes=[]; renderPins(); }
 const pinRoot = new THREE.Group(); scene.add(pinRoot);
 function renderPins(){
   pinRoot.clear();
@@ -872,9 +876,9 @@ async function renderNoteList(){
   const ids=[...new Set(notes.map(n=>n.by).filter(Boolean))]; let ps={};
   if (userNS && ids.length){ try{ ps = await userNS.profiles(ids); }catch(e){} }
   const sorted=[...notes].sort((a,b)=>(b.at||0)-(a.at||0));
-  $('b-not').innerHTML = `<p class="small" style="margin-top:0">${db?'Notes are shared with everyone who opens this twin.':'Notes are saved in this browser only. Opened as a shared Claude artifact, they are shared with collaborators.'} Pick a spot with <b>Add a note</b>, or from any inspected place.</p>
+  $('b-not').innerHTML = `<p class="small" style="margin-top:0">${noteScope==='shared'?'Notes are shared with collaborators.':noteScope==='local'?'Notes are saved in this browser only. They are never automatically uploaded.':'Community notes are unavailable while the shared context is connecting or cannot be verified.'} Pick a spot with <b>Add a note</b>, or from any inspected place.</p>
    ${sorted.length?'':'<div class="card small">No notes yet. Be the first to mark an idea, a concern or an ecological observation on the ground.</div>'}
-   <div id="nl"></div>${db?'':'<button class="btn" id="nexp">Copy notes as GeoJSON</button>'}`;
+   <div id="nl"></div>${noteScope==='local'?'<button class="btn" id="nexp">Copy notes as GeoJSON</button>':''}`;
   const nl=$('nl');
   for (const n of sorted){ const d=document.createElement('div'); d.className='card'; const who = n.by ? ((ps[n.by]&&ps[n.by].name)||'Someone') : 'You';
     const h=document.createElement('h3'); h.innerHTML=`<span class="sw" style="display:inline-block;background:${NOTE_COL[n.kind]||'#fff'}"></span> `; h.append(document.createTextNode((n.kind||'note').replace(/^./,c=>c.toUpperCase())+' · '+who));
@@ -889,19 +893,19 @@ async function renderNoteList(){
 }
 function showNote(n){ showTab('not'); }
 let pending=null;
-function openNote(x,y,b){ if (b && !T.buildings.some(q=>q.id===b && inScen(q))) return; resetInput(); pending={x,y,b,scen:SCN[scenIdx]}; $('noteWhere').textContent=`${fmt(hAt(x,y)*3.28084)} ft${b?' · on '+(T.buildings.find(q=>q.id===b)||{}).label:''} · while viewing ${T.scenarios[scenIdx].name}`; $('dlg').style.display='grid'; $('ntext').value=''; $('ntext').focus(); if (document.pointerLockElement) document.exitPointerLock(); }
+function openNote(x,y,b){ if (!noteWriteAllowed(noteScope,noteEpoch)){ showTab('not'); return; } if (b && !T.buildings.some(q=>q.id===b && inScen(q))) return; resetInput(); pending={x,y,b,scen:SCN[scenIdx],scope:noteScope,epoch:noteEpoch}; $('noteWhere').textContent=`${fmt(hAt(x,y)*3.28084)} ft${b?' · on '+(T.buildings.find(q=>q.id===b)||{}).label:''} · while viewing ${T.scenarios[scenIdx].name}`; $('noteScopeText').textContent=noteScope==='shared'?'Submitting shares this community note with collaborators.':'Submitting stores this community note in this browser; it is not an authenticated private project.'; $('dlg').style.display='grid'; $('ntext').value=''; $('ntext').focus(); if (document.pointerLockElement) document.exitPointerLock(); }
 $('ncancel').onclick = () => { pending=null; $('dlg').style.display='none'; };
 $('m-note').onclick = () => { if (mode==='fly'){ noteMode=true; renderer.domElement.style.cursor='crosshair'; $('prompt').style.display='block'; $('prompt').textContent='Click the ground where the note belongs'; setTimeout(()=>{ if(noteMode) $('prompt').style.display='none'; },3500); } else openNote(walkPos.x, walkPos.y); };
-$('noteForm').addEventListener('submit', async e => { e.preventDefault(); const text=$('ntext').value.trim(); if(!text || !pending || pending.scen!==SCN[scenIdx]) return;
+$('noteForm').addEventListener('submit', async e => { e.preventDefault(); const text=$('ntext').value.trim(); if(!text || !pending || pending.scen!==SCN[scenIdx] || !noteWriteAllowed(pending.scope,pending.epoch)) return;
   const n={id:Math.random().toString(36).slice(2,10), x:Math.round(pending.x*10)/10, y:Math.round(pending.y*10)/10, b:pending.b||null, kind:$('nkind').value, text, scen:SCN[scenIdx], at:Date.now()};
   $('dlg').style.display='none'; pending=null; myItems=[...myItems, n]; await saveMine(); });
 async function saveMine(){
-  if (db && myDoc){ try{ await myDoc.set({items:myItems}); }catch(e){ $('b-not').insertAdjacentHTML('afterbegin','<div class="card small">Could not save to the shared notes: you may only have view access.</div>'); } }
-  else { try{ localStorage.setItem('bmr-notes', JSON.stringify(myItems)); }catch(e){} notes=myItems.map(n=>({...n, mine:true})); renderPins(); }
+  if (noteScope==='shared' && db && myDoc){ try{ await myDoc.set({items:myItems}); }catch(e){ $('b-not').insertAdjacentHTML('afterbegin','<div class="card small">Could not save to the shared notes: you may only have view access.</div>'); } }
+  else if (noteScope==='local') { try{ localStorage.setItem('bmr-notes', JSON.stringify(myItems)); }catch(e){} notes=myItems.map(n=>({...n, mine:true})); renderPins(); }
   showTab('not');
 }
-async function deleteNote(n){ myItems = myItems.filter(q=>q.id!==n.id); await saveMine(); }
-try{ myItems = JSON.parse(localStorage.getItem('bmr-notes')||'[]'); notes=myItems.map(n=>({...n,mine:true})); }catch(e){}
+async function deleteNote(n){ if(!noteWriteAllowed(noteScope,noteEpoch)||!notes.includes(n)||!n.mine||!myItems.some(q=>q.id===n.id))return; myItems = myItems.filter(q=>q.id!==n.id); await saveMine(); }
+if(noteScope==='local')try{ myItems = JSON.parse(localStorage.getItem('bmr-notes')||'[]'); notes=myItems.map(n=>({...n,mine:true})); }catch(e){}
 
 // presence: people walking the twin right now
 const peers={}; let room=null, lastPres=0; const avatars=new THREE.Group(); scene.add(avatars);
@@ -921,13 +925,12 @@ async function renderPeers(list){
   try{ userNS = await claude.use('user'); }catch(e){}
   try{ db = await claude.use('db'); }catch(e){ db=null; }
   if (db && userNS){ try{ me = await userNS.id(); myDoc = db.doc('notes/'+me);
-      const local = myItems; let first=true;
-      const timer=setTimeout(()=>{ if(first){ db=null; renderPins(); } },10000);
-      db.collection('notes').onSnapshot(snap => { clearTimeout(timer);
-        const all=[]; (snap.docs||snap).forEach(d=>{ const data=(typeof d.data==='function'?d.data():d.data)||{}; const id=d.id; for (const n of (data.items||[])) if (n && typeof n.x==='number' && typeof n.y==='number') all.push({...n, kind:String(n.kind||'idea'), text:String(n.text||''), by:id, mine:id===me}); if (id===me) myItems=(data.items||[]); });
-        if (first && local.length && !all.some(n=>n.mine)){ myItems=local; saveMine(); }
-        first=false; notes=all; renderPins(); }, () => { db=null; renderPins(); });
-    }catch(e){ db=null; } }
+      let first=true;
+      const timer=setTimeout(()=>{ if(first){ first=false; noteUnavailable(); } },10000);
+      db.collection('notes').onSnapshot(snap => { clearTimeout(timer); if(noteScope==='unavailable')return;
+        let own=[]; const all=[]; (snap.docs||snap).forEach(d=>{ const data=(typeof d.data==='function'?d.data():d.data)||{}; const id=d.id; for (const n of (data.items||[])) if (n && typeof n.x==='number' && typeof n.y==='number') all.push({...n, kind:String(n.kind||'idea'), text:String(n.text||''), by:id, mine:id===me}); if (id===me) own=(data.items||[]); });
+        changeNoteScope('shared'); myItems=own; first=false; notes=all; renderPins(); }, () => { clearTimeout(timer); noteUnavailable(); });
+    }catch(e){ noteUnavailable(); } } else { noteUnavailable(); }
   try{ room = await claude.use('room'); if (room){ room.onPeers(list=>renderPeers(list||[])); sendPresence(); } }catch(e){ room=null; }
 })();
 
