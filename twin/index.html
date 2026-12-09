@@ -581,6 +581,12 @@ for (const v of T.vision){ if (v.x==null) continue; const [a,c]=S(v.x,v.y), z=hA
   const f=label(v.letter, 34, '#1b1406', 'rgba(230,192,74,.95)'); f.position.set(a,z,c); f.material.sizeAttenuation=false; f.scale.set(f.userData.aspect*.03,.03,1); f.userData.v=v; markersFar.add(f); }
 
 function applyScenario(i){
+  if (!Number.isInteger(i) || i<0 || i>=SCN.length) return;
+  if (i!==scenIdx){
+    resetInput(); clearDoor();
+    if (inside && SCN.indexOf(inside.scenario)>i) exitBuilding();
+    $('b-ins').innerHTML = '<p class="small">Scenario changed. Select a visible building or the ground to inspect it.</p>';
+  }
   scenIdx = i;
   for (const b of T.buildings){ b.g.visible = inScen(b); if (b.gm) b.gm.visible = inScen(b); }
   for (const m of batchMeshes) m.visible = SCN.indexOf(m.userData.batch) <= scenIdx;
@@ -653,6 +659,7 @@ function svc(b){
    + (pw?`<dt>Power</dt><dd>${fmt(pw.length_m)} m microgrid feeder (concept)</dd>`:'');
 }
 function inspectBuilding(b){
+  if (!T.buildings.includes(b) || !inScen(b)) return;
   const gfa = b.w*b.d*b.storeys*10.7639, H=b.storeys*b.storey_h;
   const s = T.scenarios.find(x=>x.id===b.scenario);
   $('b-ins').innerHTML = `<h2>${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} — first appears in <b style="color:${SC_COL[b.scenario]}">${esc(s.name)}</b></div>
@@ -664,7 +671,7 @@ function inspectBuilding(b){
    <div class="small" style="margin-top:6px">Conceptual massing placed by script on the territory's gentle ground — not a design, not surveyed, not entitled.</div></div>
    ${b.enterable?'<button class="btn gold" id="b-enter">Walk inside</button>':''} <button class="btn" id="b-note">Add a note here</button>`;
   if (b.enterable) $('b-enter').onclick = () => enterBuilding(b);
-  $('b-note').onclick = () => openNote(b.x, b.y, b.id);
+  $('b-note').onclick = () => { if (inScen(b)) openNote(b.x, b.y, b.id); };
   showTab('ins');
 }
 function showTab(k){ for (const t of ['ins','met','not','dat']){ $('t-'+t).setAttribute('aria-selected', t===k); $('b-'+t).hidden = t!==k; } $('right').classList.remove('collapsed'); }
@@ -677,6 +684,7 @@ fly.enableDamping = true; fly.maxPolarAngle = Math.PI*0.47; fly.minDistance = 25
 let mode='fly', yaw=0, pitch=0, walkPos={x:0,y:0,z:0}, keys={}, inside=null, floorN=0, guide=null, run=false;
 const EYE=1.7;
 function setMode(m){
+  resetInput(); clearDoor();
   mode=m; fly.enabled = m==='fly';
   $('m-fly').setAttribute('aria-pressed', m==='fly'); $('m-walk').setAttribute('aria-pressed', m==='walk'); $('m-guide').setAttribute('aria-pressed', m==='guide');
   $('hud').style.display = m==='fly'?'none':'block'; $('here').style.display = m==='fly'?'none':'block';
@@ -686,6 +694,7 @@ function setMode(m){
     const [sx,sz]=S(walkPos.x,walkPos.y); fly.target.set(sx, walkPos.z, sz); camera.position.set(sx+260, walkPos.z+320, sz+380); fly.update(); }
 }
 function startWalk(x, y, heading){
+  exitBuilding(true);
   walkPos = {x, y, z:hAt(x,y)}; yaw = heading!=null ? -heading*Math.PI/180 : yaw; pitch = 0; guide=null; setMode('walk');
 }
 $('m-fly').onclick = () => { guide=null; setMode('fly'); };
@@ -695,7 +704,10 @@ $('tours').innerHTML += T.tours.map((t,i)=>`<option value="${i}">${esc(t.name)}<
 $('tours').onchange = e => { const t=T.tours[+e.target.value]; e.target.value=''; if(!t) return; if (mode==='fly'){ flyTo(t.at[0],t.at[1]); } else startWalk(t.at[0],t.at[1],t.heading); };
 let flyAnim=null;
 function flyTo(x,y){ const [sx,sz]=S(x,y), z=hAt(x,y); flyAnim={t0:performance.now(), fromT:fly.target.clone(), toT:new THREE.Vector3(sx,z,sz), fromC:camera.position.clone(), toC:new THREE.Vector3(sx+300,z+380,sz+420)}; }
-addEventListener('keydown', e => { if (e.target.closest('input,textarea,select')) return; keys[e.code]=true;
+addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])') || $('dlg').style.display==='grid') return;
+  if (e.repeat && /^(Key[VEN]|Digit[1-4])$/.test(e.code)) return;
+  keys[e.code]=true;
   if (e.code==='KeyV') mode==='fly'?$('m-walk').click():$('m-fly').click();
   if (e.code==='KeyE' && nearDoor) enterBuilding(nearDoor); else if (e.code==='KeyE' && inside) exitBuilding();
   if (/Digit[1-4]/.test(e.code)) applyScenario(+e.code.slice(5)-1);
@@ -714,7 +726,21 @@ addEventListener('pointerup', e => { if (drag && e.pointerId===drag.id) drag=nul
 const joy={x:0,y:0,id:null};
 $('joy').addEventListener('pointerdown', e=>{ joy.id=e.pointerId; $('joy').setPointerCapture(e.pointerId); joyMove(e); });
 $('joy').addEventListener('pointermove', e=>{ if(joy.id===e.pointerId) joyMove(e); });
-$('joy').addEventListener('pointerup', ()=>{ joy.id=null; joy.x=joy.y=0; $('joy').firstChild.style.transform=''; });
+function resetInput(){
+  for (const key of Object.keys(keys)) keys[key]=false;
+  drag=null; down=null; joy.id=null; joy.x=joy.y=0;
+  $('joy').firstChild.style.transform='';
+}
+function interruptWalk(){
+  resetInput();
+  if (mode==='guide'){ guide=null; setMode('walk'); }
+}
+$('joy').addEventListener('pointerup', e=>{ if (joy.id===e.pointerId){ joy.id=null; joy.x=joy.y=0; $('joy').firstChild.style.transform=''; } });
+$('joy').addEventListener('lostpointercapture', e=>{ if (joy.id===e.pointerId) resetInput(); });
+addEventListener('pointercancel', resetInput);
+addEventListener('blur', interruptWalk);
+document.addEventListener('visibilitychange', ()=>{ if (document.hidden) interruptWalk(); });
+document.addEventListener('pointerlockchange', ()=>{ if (!document.pointerLockElement) resetInput(); });
 function joyMove(e){ const r=$('joy').getBoundingClientRect(); let x=(e.clientX-r.left-60)/50, y=(e.clientY-r.top-60)/50; const l=Math.hypot(x,y); if(l>1){x/=l;y/=l;} joy.x=x; joy.y=y; $('joy').firstChild.style.transform=`translate(${x*40}px,${y*40}px)`; }
 
 // ------------------------------------------------------------------ picking
@@ -739,6 +765,7 @@ function pick(){
 
 // ------------------------------------------------------------------ walking physics, doors, interiors
 let nearDoor=null;
+function clearDoor(){ nearDoor=null; $('prompt').style.display='none'; $('prompt').onclick=null; }
 function local(b, x, y){ const dx=x-b.x, dy=y-b.y, c=Math.cos(b.rot), s=Math.sin(b.rot); return [dx*c+dy*s, -dx*s+dy*c]; }
 function blocked(x, y){
   for (const b of T.buildings){ if (!inScen(b)) continue; const R=Math.max(b.w,b.d); if (Math.abs(x-b.x)>R || Math.abs(y-b.y)>R) continue;
@@ -759,6 +786,8 @@ function groundAt(x,y){
   return {z:hAt(x,y), b:null};
 }
 function enterBuilding(b){
+  if (!T.buildings.includes(b) || !b.enterable || !inScen(b)) return;
+  resetInput(); clearDoor();
   if (!b.det){ b.det=detailBuilding(b); b.g.add(b.det); } hide(b,true); b.det.visible=true;
   const c=Math.cos(b.rot), s=Math.sin(b.rot), v=b.round? -b.w/2+2 : -b.d/2+1.2, x=b.x+(-v*s), y=b.y+(v*c);
   inside=b; floorN=0; walkPos={x, y, z:b.pad_z+.2};
@@ -860,12 +889,12 @@ async function renderNoteList(){
 }
 function showNote(n){ showTab('not'); }
 let pending=null;
-function openNote(x,y,b){ pending={x,y,b}; $('noteWhere').textContent=`${fmt(hAt(x,y)*3.28084)} ft${b?' · on '+(T.buildings.find(q=>q.id===b)||{}).label:''} · while viewing ${T.scenarios[scenIdx].name}`; $('dlg').style.display='grid'; $('ntext').value=''; $('ntext').focus(); if (document.pointerLockElement) document.exitPointerLock(); }
-$('ncancel').onclick = () => { $('dlg').style.display='none'; };
+function openNote(x,y,b){ if (b && !T.buildings.some(q=>q.id===b && inScen(q))) return; resetInput(); pending={x,y,b,scen:SCN[scenIdx]}; $('noteWhere').textContent=`${fmt(hAt(x,y)*3.28084)} ft${b?' · on '+(T.buildings.find(q=>q.id===b)||{}).label:''} · while viewing ${T.scenarios[scenIdx].name}`; $('dlg').style.display='grid'; $('ntext').value=''; $('ntext').focus(); if (document.pointerLockElement) document.exitPointerLock(); }
+$('ncancel').onclick = () => { pending=null; $('dlg').style.display='none'; };
 $('m-note').onclick = () => { if (mode==='fly'){ noteMode=true; renderer.domElement.style.cursor='crosshair'; $('prompt').style.display='block'; $('prompt').textContent='Click the ground where the note belongs'; setTimeout(()=>{ if(noteMode) $('prompt').style.display='none'; },3500); } else openNote(walkPos.x, walkPos.y); };
-$('noteForm').addEventListener('submit', async e => { e.preventDefault(); const text=$('ntext').value.trim(); if(!text) return;
+$('noteForm').addEventListener('submit', async e => { e.preventDefault(); const text=$('ntext').value.trim(); if(!text || !pending || pending.scen!==SCN[scenIdx]) return;
   const n={id:Math.random().toString(36).slice(2,10), x:Math.round(pending.x*10)/10, y:Math.round(pending.y*10)/10, b:pending.b||null, kind:$('nkind').value, text, scen:SCN[scenIdx], at:Date.now()};
-  $('dlg').style.display='none'; myItems=[...myItems, n]; await saveMine(); });
+  $('dlg').style.display='none'; pending=null; myItems=[...myItems, n]; await saveMine(); });
 async function saveMine(){
   if (db && myDoc){ try{ await myDoc.set({items:myItems}); }catch(e){ $('b-not').insertAdjacentHTML('afterbegin','<div class="card small">Could not save to the shared notes: you may only have view access.</div>'); } }
   else { try{ localStorage.setItem('bmr-notes', JSON.stringify(myItems)); }catch(e){} notes=myItems.map(n=>({...n, mine:true})); renderPins(); }
