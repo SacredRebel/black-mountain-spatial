@@ -1,7 +1,7 @@
 # STATUS - Agent B
 updated: 2026-12-06
-phase: T1 twin (first passes of B1, B4, B6, B8)
+phase: T2 twin (circulation, fire access, utilities, landscapes, rendering)
 state: done
-checks: check_pack green; pack.json 29 layers; pack-layers 19 drawables; terrain 209 tiles z13-16; twin loads desktop + 390 px (headless Chromium)
+checks: check_pack green; pack 0.3.0; 29 layers; 19 drawables; twin Phase 3 94 draw calls / 1.36 M triangles desktop, 80 / 0.41 M phone (SwiftShader)
 blocked-by: nothing
-notes: pack 0.2.0. 185 conceptual buildings in 3 scenarios + Today; 17 drives; 151 modelled streams; walk 1,459 m <= 30 %. Queue: B1 proper (walk graph on the fire roads), B2 hazards refresh (Thomas Fire), B3 canopy, B7 survey (existing structures).
+notes: open: Thomas Fire perimeter, VCFD access limit, existing structures (B7), survey, canopy (B3). Queue: B2 hazards refresh, B7 survey transcription.

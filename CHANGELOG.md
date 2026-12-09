@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-06 (T2 twin)
+- Circulation: 20 m grade segments for roads and drives with accessibility and fire-apparatus classes; arrival → ceremonial bench route tests at 8.33 / 12 / 20 %.
+- Conceptual water mains from active ranch wells and microgrid feeders from the K hub; unresolved water marked for B and Q.
+- Landscape pieces: fields, orchards, healing gardens, village plaza, mineral pool, studio backlot. Porches, chimneys, furnished interiors.
+- Twin: Data tab (frame error, sources, open questions), new layers, batched rendering (Phase 3: 630 → 94 draw calls, 3.0 → 1.4 M triangles), `#perf` readout.
+- `pack.json` 0.3.0: reconciliation `fire-access-limit`, `water-source`, `hub-distance`. See `docs/plans/T2-twin-done.md`.
+
 ## 0.2.0 — 2026-12-06 (T1 twin)
 - The living twin: `twin/index.html` + `twin/data/` — fly and walk the ranch on the 3DEP ground, four scenarios (Today, Phase 1 Tier 1, Phase 2 Tier 2, Phase 3 Tier 3), enterable buildings with room plans, inspect any ground or building, layers for land record, hazards, water, ecology and infrastructure, community notes (shared and live presence when published as a Claude artifact). See `docs/twin.md`.
 - New layers: `drainage.geojson` (B4 first pass), `walkable.geojson` (B1 first pass), `sites.geojson` (B6 first pass), `structures.geojson` and `scenarios.json` (B8 conceptual massing, proposal).
