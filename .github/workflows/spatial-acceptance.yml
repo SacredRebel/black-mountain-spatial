@@ -1,0 +1,43 @@
+name: Combined spatial acceptance
+on:
+  push:
+    branches: [v20/combined-spatial-acceptance]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  source-and-pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing pack validation
+        run: python3 scripts/check_pack.py
+      - name: Existing scenario and B2 test suites
+        run: node --test tests/v17-explorer-model.test.mjs tests/v20-b2-*.test.mjs
+      - name: Existing B1 asset preflight and async lifecycle suite
+        run: node tests/v20-asset-preflight.test.mjs
+      - name: Parse inline ES modules
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+          import {tmpdir} from 'node:os';
+          import {join} from 'node:path';
+          import {execFileSync} from 'node:child_process';
+          const dir=mkdtempSync(join(tmpdir(),'twin-check-'));
+          for(const file of ['twin/index.html','twin/explore.html']){
+            const html=readFileSync(file,'utf8');
+            const code=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
+            if(!code)throw Error('Missing inline module: '+file);
+            const path=join(dir,file.split('/').pop()+'.mjs');
+            writeFileSync(path,code);
+            execFileSync(process.execPath,['--check',path],{stdio:'inherit'});
+          }
+          JS
