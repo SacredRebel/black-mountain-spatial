@@ -114,8 +114,12 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 <div id="bottom" class="panel" role="toolbar" aria-label="Modes">
   <button class="btn" id="m-fly" aria-pressed="true">Fly over</button>
   <button class="btn" id="m-walk" aria-pressed="false">Walk</button>
-  <button class="btn" id="m-guide" aria-pressed="false" title="Walk the 1.5 km path from the arrival lot to the ceremonial bench">Guided walk</button>
   <select id="tours" aria-label="Go to a place"><option value="">Go to…</option></select>
+  <select id="light" aria-label="Time of day">
+    <option value="day">Daylight</option><option value="dawn">Sunrise</option>
+    <option value="dusk">Sunset</option><option value="night">Night</option>
+  </select>
+  <button class="btn" id="m-guide" aria-pressed="false" title="Walk the 1.5 km path from the arrival lot to the ceremonial bench">Guided walk</button>
   <button class="btn gold" id="m-note">Add a note</button>
 </div>
 <div id="mini" class="panel"><canvas id="minic" width="500" height="374" aria-label="Map: click to go there"></canvas></div>
@@ -124,7 +128,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 <div id="prompt" class="panel"></div>
 <div id="floor" class="panel"></div>
 <div id="joy"><i></i></div>
-<div id="loading" class="panel"><div><h1>Black Mountain Ranch</h1><div class="small" id="lmsg">Loading the ground…</div><div id="prog"><i></i></div></div></div>
+<div id="loading" class="panel"><div><h1>Black Mountain Ranch</h1><div class="small" id="lmsg" role="status">Loading the ground…</div><div id="prog"><i></i></div><button class="btn" id="retry" hidden>Reload world</button></div></div>
 
 <style>
 #dlg{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.45);z-index:8}
@@ -173,6 +177,12 @@ const T0 = performance.now();
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (n, d=0) => (n==null||isNaN(n)) ? '—' : Number(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+function showLoadFailure(message){
+  $('loading').style.display='grid';
+  $('lmsg').textContent=message;
+  $('retry').hidden=false;
+}
+$('retry').onclick=()=>location.reload();
 const mobile = matchMedia('(max-width:760px), (pointer:coarse)').matches;
 const SC_COL = {existing:'#9fb3a3', phase1:'#e6c04a', phase2:'#f08a3c', phase3:'#e0567a'};
 const prog = (f, m) => { $('prog').firstChild.style.width = Math.round(f*100)+'%'; if (m) $('lmsg').textContent = m; };
@@ -195,7 +205,8 @@ try {
   T = JSON.parse(new TextDecoder().decode(await fetchBuf('data/twin.json', 0, .45, 'Reading the record…')));
   H10 = await heights(await fetchBuf('data/'+T.terrain.file10, .45, .75, 'Reading the ground…'));
   if (mobile) H20 = await heights(await fetchBuf('data/'+T.terrain.file20, .75, .8, 'Reading the ground…'));
-} catch(e){ $('lmsg').textContent = 'Could not load the twin data ('+e.message+').'; throw e; }
+} catch(e){ showLoadFailure('Could not load the terrain. Reload to try again.'); console.error(e); }
+if (T && H10 && (!mobile || H20)) {
 const TR = T.terrain, ZR = TR.zmax - TR.zmin;
 const CX = TR.width/2, CY = TR.height/2;
 const S = (x, y) => [x - CX, -(y - CY)];          // map frame → scene x,z
@@ -215,17 +226,57 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, mobile?1.25:2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 const scene = new THREE.Scene();
+let contextLost=false;
+renderer.domElement.addEventListener('webglcontextlost', event=>{
+  event.preventDefault();
+  contextLost=true;
+  showLoadFailure('Graphics were interrupted. Reload to return to the world.');
+});
 const SKY = new THREE.Color('#bcd3dd');
 scene.background = SKY; scene.fog = new THREE.Fog(SKY, 2500, 11000);
 const camera = new THREE.PerspectiveCamera(55, 1, 0.3, 30000);
-scene.add(new THREE.HemisphereLight('#dfeaf2', '#5a4a30', 1.15));
+const ambient = new THREE.HemisphereLight('#dfeaf2', '#5a4a30', 1.15); scene.add(ambient);
 const sun = new THREE.DirectionalLight('#fff1d6', 2.1); sun.position.set(-2500, 3200, 1800); scene.add(sun);
+let skyMaterial;
 { // sky dome
   const g = new THREE.SphereGeometry(20000, 32, 16), c = new THREE.Color();
   const col = []; const p = g.attributes.position;
   for (let i=0;i<p.count;i++){ const t = Math.max(0, p.getY(i)/20000); c.set('#e8eef0').lerp(new THREE.Color('#6f9ec2'), Math.pow(t,.55)); col.push(c.r,c.g,c.b); }
   g.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
-  scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.BackSide, fog:false, depthWrite:false})));
+  skyMaterial = new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.BackSide, fog:false, depthWrite:false});
+  scene.add(new THREE.Mesh(g, skyMaterial));
+}
+const lightPresets = {
+  day:  ['#ffffff','#bcd3dd','#fff1d6','#dfeaf2',2.1,1.15,-2500,3200,1800],
+  dawn: ['#ffc2a0','#db9b91','#ffb274','#e6b7c8',1.8,.95,3300,730,-1000],
+  dusk: ['#ffb2a3','#c68594','#ff9258','#d3a4be',1.8,.95,-3300,630,1300],
+  night:['#33456e','#273857','#adc9ff','#a8bbdf',.45,.58,2000,2500,-1800],
+};
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let lightBlend=null;
+$('light').value='day';
+$('light').onchange=()=>{
+  const preset=lightPresets[$('light').value];
+  lightBlend={
+    elapsed:0,
+    start:[skyMaterial.color,SKY,sun.color,ambient.color].map(c=>c.clone()),
+    colors:preset.slice(0,4).map(c=>new THREE.Color(c)),
+    sun:sun.intensity, ambient:ambient.intensity, position:sun.position.clone(),
+    target:new THREE.Vector3(...preset.slice(6)), intensity:preset.slice(4,6),
+  };
+};
+function updateLight(dt){
+  if (!lightBlend) return;
+  const state=lightBlend;
+  state.elapsed+=dt;
+  const t=motionPreference.matches?1:Math.min(1,state.elapsed/1.2);
+  const blend=t*t*(3-2*t);
+  [skyMaterial.color,SKY,sun.color,ambient.color].forEach((c,i)=>c.lerpColors(state.start[i],state.colors[i],blend));
+  scene.fog.color.copy(SKY);
+  sun.intensity=THREE.MathUtils.lerp(state.sun,state.intensity[0],blend);
+  ambient.intensity=THREE.MathUtils.lerp(state.ambient,state.intensity[1],blend);
+  sun.position.lerpVectors(state.position,state.target,blend);
+  if(t===1) lightBlend=null;
 }
 // terrain
 function terrainGeo(H, nx, ny, x0, ytop, step){
@@ -237,14 +288,54 @@ function terrainGeo(H, nx, ny, x0, ytop, step){
   const idx = new Uint32Array((nx-1)*(ny-1)*6); let o=0;
   for (let i=0;i<ny-1;i++) for (let j=0;j<nx-1;j++){ const a=i*nx+j,b=a+1,c=a+nx,d=c+1; idx[o++]=a;idx[o++]=c;idx[o++]=b;idx[o++]=b;idx[o++]=c;idx[o++]=d; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3)); g.setAttribute('uv', new THREE.BufferAttribute(uv,2));
-  g.setIndex(new THREE.BufferAttribute(idx,1)); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+  g.setIndex(new THREE.BufferAttribute(idx,1)); g.computeVertexNormals(); return g;
 }
 prog(.82, 'Shaping the terrain…');
 const tgeo = mobile ? terrainGeo(H20, TR.nx20, TR.ny20, TR.x020, TR.ytop20, TR.step20) : terrainGeo(H10, TR.nx, TR.ny, TR.x0, TR.ytop, TR.step);
-const drapeImg = await new Promise((res, rej) => { const im = new Image(); im.onload=()=>res(im); im.onerror=rej; im.src='data/drape.jpg'; });
+const drapeImg = await new Promise(res => {
+  const im=new Image();
+  im.onload=()=>res(im);
+  im.onerror=()=>{ showLoadFailure('Could not load the landscape surface. Reload to try again.'); res(null); };
+  im.src='data/drape.jpg';
+});
+if (drapeImg) {
 const drapeTex = new THREE.Texture(drapeImg); drapeTex.colorSpace = THREE.SRGBColorSpace; drapeTex.anisotropy = 8; drapeTex.needsUpdate = true;
 const tmat = new THREE.MeshLambertMaterial({map:drapeTex});
-const terrain = new THREE.Mesh(tgeo, tmat);
+// Share the complete vertex data so tile edges retain the original normals and UVs.
+const terrain = new THREE.Group();
+{
+const terrainColumns = G.nx, terrainRows = G.ny;
+const terrainIndices = tgeo.index.array, terrainPositions = tgeo.attributes.position;
+const rowsPerTile = mobile ? 48 : 96;
+const vertex = new THREE.Vector3();
+for (let row=0; row<terrainRows-1; row+=rowsPerTile){
+  const rowEnd=Math.min(row+rowsPerTile,terrainRows-1);
+  for (let column=0; column<terrainColumns-1; column+=rowsPerTile){
+    const columnEnd=Math.min(column+rowsPerTile,terrainColumns-1);
+    const index=new Uint32Array((rowEnd-row)*(columnEnd-column)*6);
+    const bounds=new THREE.Box3();
+    let offset=0;
+    for(let i=row;i<rowEnd;i++){
+      const start=(i*(terrainColumns-1)+column)*6;
+      const end=start+(columnEnd-column)*6;
+      index.set(terrainIndices.subarray(start,end),offset);
+      offset+=end-start;
+    }
+    for(let i=row;i<=rowEnd;i++){
+      for(let j=column;j<=columnEnd;j++){
+        bounds.expandByPoint(vertex.fromBufferAttribute(terrainPositions,i*terrainColumns+j));
+      }
+    }
+    const geometry=new THREE.BufferGeometry();
+    for(const [name,attribute] of Object.entries(tgeo.attributes)) geometry.setAttribute(name,attribute);
+    geometry.setIndex(new THREE.BufferAttribute(index,1));
+    geometry.boundingBox=bounds;
+    geometry.boundingSphere=bounds.getBoundingSphere(new THREE.Sphere());
+    terrain.add(new THREE.Mesh(geometry,tmat));
+  }
+}
+tgeo.setIndex(null);
+}
 scene.add(terrain);
 { // skirt around the edge of the data and a far valley floor, so the ranch does not float
   const nx = mobile?TR.nx20:TR.nx, ny = mobile?TR.ny20:TR.ny, pos=tgeo.attributes.position, ring=[];
@@ -259,7 +350,7 @@ scene.add(terrain);
 // overlay canvas, re-drawn when layers change
 const OC = document.createElement('canvas'); OC.width = mobile?1536:2560; OC.height = Math.round(OC.width*TR.height/TR.width);
 const ox = OC.getContext('2d'); const otex = new THREE.CanvasTexture(OC); otex.colorSpace = THREE.SRGBColorSpace; otex.anisotropy=8;
-// the layer canvas is blended inside the terrain shader after lighting: one mesh, one draw call, overlays stay legible on shaded slopes
+// Blend the layer canvas into the shared terrain material so overlays stay legible on shaded slopes.
 tmat.onBeforeCompile = sh => { sh.uniforms.ovMap = {value: otex};
   sh.fragmentShader = 'uniform sampler2D ovMap;\n' + sh.fragmentShader.replace('#include <tonemapping_fragment>', '{ vec4 ov = texture2D(ovMap, vMapUv); gl_FragColor.rgb = mix(gl_FragColor.rgb, ov.rgb * 0.92, ov.a); }\n#include <tonemapping_fragment>'); };
 tmat.customProgramCacheKey = () => 'terrain-overlay';
@@ -677,6 +768,7 @@ let mode='fly', yaw=0, pitch=0, walkPos={x:0,y:0,z:0}, keys={}, inside=null, flo
 const EYE=1.7;
 function setMode(m){
   mode=m; fly.enabled = m==='fly';
+  $('m-guide').textContent=m==='guide'?'Pause guide':guide?'Resume guide':'Guided walk';
   $('m-fly').setAttribute('aria-pressed', m==='fly'); $('m-walk').setAttribute('aria-pressed', m==='walk'); $('m-guide').setAttribute('aria-pressed', m==='guide');
   $('hud').style.display = m==='fly'?'none':'block'; $('here').style.display = m==='fly'?'none':'block';
   $('joy').style.display = (m==='walk' && mobile)?'block':'none';
@@ -685,16 +777,20 @@ function setMode(m){
     const [sx,sz]=S(walkPos.x,walkPos.y); fly.target.set(sx, walkPos.z, sz); camera.position.set(sx+260, walkPos.z+320, sz+380); fly.update(); }
 }
 function startWalk(x, y, heading){
+  exitBuilding(true); nearDoor=null; arrivalUntil=0;
   walkPos = {x, y, z:hAt(x,y)}; yaw = heading!=null ? -heading*Math.PI/180 : yaw; pitch = 0; guide=null; setMode('walk');
 }
 $('m-fly').onclick = () => { guide=null; setMode('fly'); };
 $('m-walk').onclick = () => { if (mode==='walk') return; const [mx,my]=M(fly.target.x, fly.target.z); startWalk(mode==='fly'?mx:walkPos.x, mode==='fly'?my:walkPos.y); };
-$('m-guide').onclick = () => { const p=T.walk_route.p; startWalk(p[0][0],p[0][1]); setMode('guide'); guide={i:0,t:0}; };
+$('m-guide').onclick = () => { if (mode==='guide'){ releaseInput(); setMode('walk'); return; }
+  if (mode==='walk' && guide){ setMode('guide'); return; }
+  const p=T.walk_route.p; startWalk(p[0][0],p[0][1]); guide={i:0,t:0}; setMode('guide'); };
 $('tours').innerHTML += T.tours.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');
-$('tours').onchange = e => { const t=T.tours[+e.target.value]; e.target.value=''; if(!t) return; if (mode==='fly'){ flyTo(t.at[0],t.at[1]); } else startWalk(t.at[0],t.at[1],t.heading); };
+$('tours').onchange = e => { const value=e.target.value; e.target.value=''; if(value==='') return; const t=T.tours[+value]; if(!t) return; if (mode==='fly'){ flyTo(t.at[0],t.at[1]); } else startWalk(t.at[0],t.at[1],t.heading); };
 let flyAnim=null;
 function flyTo(x,y){ const [sx,sz]=S(x,y), z=hAt(x,y); flyAnim={t0:performance.now(), fromT:fly.target.clone(), toT:new THREE.Vector3(sx,z,sz), fromC:camera.position.clone(), toC:new THREE.Vector3(sx+300,z+380,sz+420)}; }
-addEventListener('keydown', e => { if (e.target.closest('input,textarea,select')) return; keys[e.code]=true;
+addEventListener('keydown', e => { if (e.target.closest('input,textarea,select,[contenteditable]') || $('dlg').style.display==='grid') return; keys[e.code]=true;
+  if (e.repeat) return;
   if (e.code==='KeyV') mode==='fly'?$('m-walk').click():$('m-fly').click();
   if (e.code==='KeyE' && nearDoor) enterBuilding(nearDoor); else if (e.code==='KeyE' && inside) exitBuilding();
   if (/Digit[1-4]/.test(e.code)) applyScenario(+e.code.slice(5)-1);
@@ -708,12 +804,20 @@ addEventListener('mousemove', e => { if (document.pointerLockElement===renderer.
 let drag=null;
 renderer.domElement.addEventListener('pointerdown', e => { down={x:e.clientX,y:e.clientY,t:performance.now()}; if (mode!=='fly' && !document.pointerLockElement) drag={x:e.clientX,y:e.clientY,id:e.pointerId}; });
 addEventListener('pointermove', e => { if (drag && e.pointerId===drag.id){ yaw -= (e.clientX-drag.x)*0.005; pitch=Math.max(-1.3,Math.min(1.3,pitch-(e.clientY-drag.y)*0.005)); drag.x=e.clientX; drag.y=e.clientY; } });
-addEventListener('pointerup', e => { if (drag && e.pointerId===drag.id) drag=null; });
+for (const event of ['pointerup','pointercancel']) {
+  addEventListener(event, e=>{ if (drag && e.pointerId===drag.id) drag=null; });
+}
 // joystick
 const joy={x:0,y:0,id:null};
 $('joy').addEventListener('pointerdown', e=>{ joy.id=e.pointerId; $('joy').setPointerCapture(e.pointerId); joyMove(e); });
 $('joy').addEventListener('pointermove', e=>{ if(joy.id===e.pointerId) joyMove(e); });
-$('joy').addEventListener('pointerup', ()=>{ joy.id=null; joy.x=joy.y=0; $('joy').firstChild.style.transform=''; });
+function resetJoy(){ joy.id=null; joy.x=joy.y=0; $('joy').firstChild.style.transform=''; }
+for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+  $('joy').addEventListener(event, e=>{ if (joy.id===e.pointerId) resetJoy(); });
+}
+function releaseInput(){ for (const key of Object.keys(keys)) delete keys[key]; drag=null; resetJoy(); }
+addEventListener('blur',releaseInput);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) releaseInput(); });
 function joyMove(e){ const r=$('joy').getBoundingClientRect(); let x=(e.clientX-r.left-60)/50, y=(e.clientY-r.top-60)/50; const l=Math.hypot(x,y); if(l>1){x/=l;y/=l;} joy.x=x; joy.y=y; $('joy').firstChild.style.transform=`translate(${x*40}px,${y*40}px)`; }
 
 // ------------------------------------------------------------------ picking
@@ -758,10 +862,11 @@ function groundAt(x,y){
   return {z:hAt(x,y), b:null};
 }
 function enterBuilding(b){
+  guide=null; arrivalUntil=0;
   if (!b.det){ b.det=detailBuilding(b); b.g.add(b.det); } hide(b,true); b.det.visible=true;
   const c=Math.cos(b.rot), s=Math.sin(b.rot), v=b.round? -b.w/2+2 : -b.d/2+1.2, x=b.x+(-v*s), y=b.y+(v*c);
   inside=b; floorN=0; walkPos={x, y, z:b.pad_z+.2};
-  yaw = b.rot; pitch = -0.05; if (mode==='fly') setMode('walk'); else mode==='guide' && setMode('walk');
+  yaw = b.rot; pitch = -0.05; setMode('walk');
   renderFloor(); inspectBuilding(b);
 }
 function exitBuilding(silent){
@@ -782,21 +887,28 @@ function updateLOD(){
     if (b.det && b.det.visible!==want){ b.det.visible=want; hide(b,want); } }
 }
 const fwd = new THREE.Vector3();
-let lastHere=0;
+let lastHere=0, arrivalUntil=0;
 function stepWalk(dt){
   let mvx=0, mvy=0;
   if (mode==='guide' && guide){ const p=T.walk_route.p; const sp=(keys.ShiftLeft?4:1)*1.4*3;
     let rem = sp*dt; while (rem>0 && guide.i<p.length-1){ const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1], L_=Math.hypot(x1-x0,y1-y0), left=(1-guide.t)*L_;
       if (rem<left){ guide.t+=rem/L_; rem=0; } else { rem-=left; guide.i++; guide.t=0; } }
-    if (guide.i>=p.length-1){ guide=null; setMode('walk'); $('prompt').style.display='block'; $('prompt').textContent='You have arrived at the ceremonial bench.'; setTimeout(()=>$('prompt').style.display='none',4000); }
+    if (guide.i>=p.length-1){
+      [walkPos.x,walkPos.y]=p.at(-1);
+      guide=null; setMode('walk');
+      arrivalUntil=performance.now()+4000;
+    }
     else { const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1]; walkPos.x=x0+(x1-x0)*guide.t; walkPos.y=y0+(y1-y0)*guide.t; const ty=Math.atan2(y1-y0, x1-x0)-Math.PI/2; let dy=ty-yaw; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); yaw+=dy*Math.min(1,dt*2); } }
   else {
     const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y, s_=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;
     if (keys.KeyQ) yaw+=dt*1.6; if (keys.KeyR) yaw-=dt*1.6;
     const sp = (keys.ShiftLeft||keys.ShiftRight||Math.hypot(joy.x,joy.y)>.95 ? 5.5 : 1.6) * (inside?0.8:1);
     // yaw 0 faces map north; forward vector in map = (-sin yaw, cos yaw)
-    mvx = (f*-Math.sin(yaw) + s_*Math.cos(yaw))*sp*dt; mvy = (f*Math.cos(yaw) + s_*Math.sin(yaw))*sp*dt;
-    if (mvx||mvy){ const nx=walkPos.x+mvx, ny=walkPos.y+mvy;
+    const magnitude=Math.max(1,Math.hypot(f,s_));
+    mvx = (f*-Math.sin(yaw) + s_*Math.cos(yaw))*sp*dt/magnitude; mvy = (f*Math.cos(yaw) + s_*Math.sin(yaw))*sp*dt/magnitude;
+    if (mvx||mvy){
+      if(guide){ guide=null; $('m-guide').textContent='Guided walk'; }
+      const nx=walkPos.x+mvx, ny=walkPos.y+mvy;
       if (!blocked(nx,ny)){ walkPos.x=nx; walkPos.y=ny; } else if (!blocked(nx,walkPos.y)) walkPos.x=nx; else if (!blocked(walkPos.x,ny)) walkPos.y=ny; }
   }
   walkPos.x=Math.max(5,Math.min(TR.width-5,walkPos.x)); walkPos.y=Math.max(5,Math.min(TR.height-5,walkPos.y));
@@ -808,7 +920,12 @@ function stepWalk(dt){
   nearDoor=null;
   if (!inside) for (const b of T.buildings){ if (!b.enterable || !inScen(b)) continue; const [u,v]=local(b,walkPos.x,walkPos.y);
     const dd = b.round ? Math.abs(Math.hypot(u,v)-b.w/2) : (Math.abs(u)<2.5 ? Math.abs(v+b.d/2) : 99); if (dd<4){ nearDoor=b; break; } }
-  $('prompt').style.display = nearDoor ? 'block':'none'; if (nearDoor){ $('prompt').textContent = (mobile?'Tap ':'Press E or tap ')+'to enter: '+nearDoor.label; $('prompt').onclick=()=>enterBuilding(nearDoor); $('prompt').style.pointerEvents='auto'; }
+  const arrived=performance.now()<arrivalUntil;
+  $('prompt').style.display=(nearDoor||arrived)?'block':'none';
+  $('prompt').onclick=nearDoor?()=>enterBuilding(nearDoor):null;
+  $('prompt').style.pointerEvents=nearDoor?'auto':'none';
+  if (nearDoor) $('prompt').textContent=(mobile?'Tap ':'Press E or tap ')+'to enter: '+nearDoor.label;
+  else if (arrived) $('prompt').textContent='You have arrived at the ceremonial bench.';
   const now=performance.now(); if (now-lastHere>400){ lastHere=now; const par=fNear('parcels',walkPos.x,walkPos.y)[0], ter=fNear('territories',walkPos.x,walkPos.y)[0];
     $('here').textContent = `${fmt(walkPos.z*3.28084)} ft · ${fmt(slopeAt(walkPos.x,walkPos.y))} % · ${inside? inside.label+(inside.storeys>1?' · '+(floorN?'level '+(floorN+1):'ground'):'') : par? 'parcel '+par.p.apn : 'outside the ranch'}${ter&&!inside?' · '+ter.p.letter+' '+ter.p.name:''}`;
     updateLOD(); sendPresence(); drawMini(); }
@@ -908,6 +1025,8 @@ $('layersBtn').style.display = matchMedia('(max-width:760px)').matches?'block':'
 let last=performance.now();
 function frame(now){
   const dt=Math.min(.1,(now-last)/1000); last=now;
+  if(contextLost) return;
+  updateLight(dt);
   if (mode==='fly'){
     if (flyAnim){ const t=Math.min(1,(now-flyAnim.t0)/1400), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; fly.target.lerpVectors(flyAnim.fromT,flyAnim.toT,e); camera.position.lerpVectors(flyAnim.fromC,flyAnim.toC,e); if(t>=1) flyAnim=null; }
     fly.update();
@@ -923,7 +1042,9 @@ let si=2; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localS
 applyScenario(si); renderPins();
 $('loading').style.display='none'; const READY = performance.now();
 requestAnimationFrame(frame);
-window.__twin = {renderer, scene, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, get mode(){return mode}, get walkPos(){return walkPos}, camera, keys};
+window.__twin = {renderer, scene, terrain, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, get mode(){return mode}, get walkPos(){return walkPos}, camera, keys};
+}
+}
 }
 </script>
 </body>
