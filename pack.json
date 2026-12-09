@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "0.2.0",
+ "version": "0.3.0",
  "id": "black-mountain",
  "name": "Black Mountain Ranch",
  "apn": "63 parcels: 035-0-020-010; 035-0-030-055 \u2026 -345; 035-0-350-015 \u2026 -335 (see parcels.csv)",
@@ -268,7 +268,7 @@
    "evidence": "modelled",
    "units": "m, %",
    "generator": "scripts/build_twin.py",
-   "what": "B1 first pass: every county road and private street with its length and steepest grade on the DEM, and the least-cost walk from the arrival lot to the ceremonial bench (G) with no step steeper than 30 %"
+   "what": "B1: every county road and private street with its length and steepest grade on the DEM; 20 m grade segments of roads and proposed drives with an accessibility class (5 / 8.33 / 12 / 20 %) and a fire-apparatus class (10 / 15 / 20 %, county limit to confirm with VCFD); the least-cost walk from the arrival lot to the ceremonial bench (G) with no step steeper than 30 %, and route tests at 8.33 %, 12 % and 20 %"
   },
   "sites": {
    "file": "sites.geojson",
@@ -286,7 +286,7 @@
    "evidence": "conceptual massing",
    "units": "m",
    "generator": "scripts/build_twin.py",
-   "what": "B8 conceptual massing: one footprint per proposed building, tagged with the scenario it first appears in, its type, storeys, height, pad elevation, permit tier and constraint flags (Very High fire zone, mapped landslide, oak); plus the new access drives per scenario. Not a design, not surveyed, not entitled"
+   "what": "B8 conceptual massing: one footprint per proposed building, tagged with the scenario it first appears in, its type, storeys, height, pad elevation, permit tier and constraint flags (Very High fire zone, mapped landslide, oak); plus the new access drives per scenario (share steeper than 10 / 15 / 20 %), and conceptual utility lines: water mains from the nearest active DWR well on a ranch parcel to each cluster tank, and microgrid feeders grown as one network from the K hub. Landscape pieces (fields, orchards, gardens, plazas, backlot) carry ground: true. Not a design, not surveyed, not entitled"
   },
   "scenarios": {
    "file": "scenarios.json",
@@ -376,6 +376,21 @@
    "what": "the mapped landslide deposit covers most of the mid-mountain benches, including the ceremonial (G), pond (O) and equestrian (N) benches; the twin places buildings there and flags each one \u2014 a geotechnical study comes before any siting"
   },
   {
+   "id": "fire-access-limit",
+   "status": "open",
+   "what": "drive grades are classed against the California Fire Code Appendix D default (10 %); the Ventura County Fire Apparatus Access Code (VCFPD Ord. 29, Standard 501) governs and was not retrievable in this pass \u2014 confirm the limit with VCFD. 39\u201356 % of proposed drive length is steeper than 10 %, 5\u201321 % steeper than 15 %"
+  },
+  {
+   "id": "water-source",
+   "status": "open",
+   "what": "9 active DWR wells sit on ranch parcels; the B (earth village) and Q (research) clusters have none within 1.5 km. Yields and water rights are unknown for every well"
+  },
+  {
+   "id": "hub-distance",
+   "status": "noted",
+   "what": "the K energy hub is about 6 km from the valley clusters; a single microgrid from K needs ~7.5 km of feeders in Phase 1 alone \u2014 per-cluster solar with a later tie may be the better first step"
+  },
+  {
    "id": "existing-structures",
    "status": "open",
    "what": "existing buildings (the residence on 035-0-030-335 among them) are not in the county layers; the Today scenario draws none until B7 transcribes them"
@@ -387,6 +402,9 @@
   "imagery is streamed by URL from its publishers and never bulk-copied here; terrain and grids are derived from public-domain USGS data",
   "nothing here names a person: no owner names, no residents, no purchased data",
   "the record is never rewritten: differences go in edits.geojson as dated, attributed features",
+  "structures are conceptual massing only (structures.geojson, authority proposal): placed by script on gentle ground, labelled not surveyed, not engineered and not entitled; the twin shows them only inside a named scenario",
+  "structures are conceptual massing only (structures.geojson, authority proposal): placed by script on gentle ground, labelled not surveyed, not engineered and not entitled; the twin shows them only inside a named scenario",
+  "structures are conceptual massing only (structures.geojson, authority proposal): placed by script on gentle ground, labelled not surveyed, not engineered and not entitled; the twin shows them only inside a named scenario",
   "structures are conceptual massing only (structures.geojson, authority proposal): placed by script on gentle ground, labelled not surveyed, not engineered and not entitled; the twin shows them only inside a named scenario",
   "structures are conceptual massing only (structures.geojson, authority proposal): placed by script on gentle ground, labelled not surveyed, not engineered and not entitled; the twin shows them only inside a named scenario"
  ],
