@@ -976,7 +976,7 @@ function renderGame(){
    <div class="card"><h3>Quests <span class="small">${xp} / ${xpAll} XP</span></h3>${Q.map(q=>{ const d=QDONE[q.id]||{}, n=(d.stops||[]).length;
      return `<div class="quest ${d.done?'done':''}"><b>${d.done?'✓ ':''}${esc(q.title)}</b> <span class="chip">${q.xp} XP</span>${q.stops.length>1?` <span class="small">${n} / ${q.stops.length}</span>`:''}
        <p class="small" style="margin:3px 0 5px">${esc(q.fact)}</p><button class="btn" data-q="${esc(q.id)}">Go there</button></div>`; }).join('')}
-     <p class="small" style="margin:6px 0 0">Walk (V) to a waypoint to complete it. Progress stays in this browser.</p></div>
+     <p class="small" style="margin:6px 0 0">Every quest happens here in the twin: walk (V) to a waypoint to complete it. The ranch is private land: no visits without written permission. Progress stays in this browser.</p></div>
    <div class="card"><h3>Chapters</h3>${T.scenarios.map((s,i)=>`<button class="chap ${i===scenIdx?'cur':''}" data-ch="${i}"><b>${esc(s.name)}</b><span class="small">${i===0?'The land as recorded: open.':`Locked: opens with ${esc(UNLOCK[i])}. Nothing filed, preview only.`}</span></button>`).join('')}</div>
    <div class="card"><h3>Siting study</h3><p class="small" style="margin:2px 0">${fmt(B.building_ground_ac)} ac of building ground on a ${fmt(B.ranch_ac)}-ac ranch (slope under 20 %, out of the floodplain, 30 m from creeks, 2 ac+). The full vision needs about ${fmt(B.need_phase3_ac)} ac of it.</p>
      <p class="small" style="margin:4px 0">${['KEEP','MOVE','FLAG'].map(k=>`<span class="chip" style="color:${VCOL[k]}">${vc[k]||0} ${k.toLowerCase()}</span>`).join('')}</p>
@@ -1040,7 +1040,7 @@ if (SIT){
   if (v || z || q || HP.has('from')){ openZone = z ? z.letter : null; renderGame(); showTab('gam'); }
   if (z && z.state!=='gated' && zoneAt(z)) flyTo(...zoneAt(z)); else if (q) goQuest(q);
   const f = FROM[HP.get('from')];
-  if (f){ $('arrive').innerHTML = `<h2>Welcome to Black Mountain Ranch</h2><p class="small">You came from ${esc(f[0])}. This is the real ground (USGS terrain, the county record) under a proposal: nothing here is surveyed, entitled or built. Zones are concepts; quests take you to real land facts.</p>
+  if (f){ $('arrive').innerHTML = `<h2>Welcome to Black Mountain Ranch</h2><p class="small">You came from ${esc(f[0])}. This is the real ground (USGS terrain, the county record) under a proposal: nothing here is surveyed, entitled or built. Zones are concepts; quests take you, inside this twin, to real land facts. The ranch is private land: please don't visit it without written permission.</p>
       <div class="row"><button class="btn gold" id="a-go">Start: arrive at the gate</button><a class="btn" href="${f[1]}">Back to ${esc(f[0])}</a><button class="btn" id="a-x">Look around</button></div>`;
     $('arrive').hidden = false; $('a-x').onclick = () => { $('arrive').hidden = true; };
     $('a-go').onclick = () => { $('arrive').hidden = true; const g=SIT.quests.find(x=>x.id==='gate'); if (g) startWalk(g.stops[0].at[0]-30, g.stops[0].at[1]-30); }; }

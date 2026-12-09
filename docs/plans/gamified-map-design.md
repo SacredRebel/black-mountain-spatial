@@ -2,6 +2,8 @@
 
 **Status: concept, prototyped in the twin as an optional layer.** The land is the board and its facts are the rules. Nothing on the map claims more than the record shows. No zone reads as proposed, approved or built until a dated public record says so.
 
+**Every quest and mission happens inside the twin, never on the land.** Black Mountain Ranch is private land. The rule is playground-app `AGENTS.md` rule 7: no access missions on Black Mountain Ranch or other private land without written permission. A player can look, inspect, plan, compare and walk the 3D ground in the twin's walk mode. Nothing in this design asks a person to go onto the property, and no quest may ever be written to do so.
+
 What exists now (this branch):
 - the twin's **Game** tab;
 - the layers **Siting study → Proposed anchors** and **Game zones and quest waypoints**;
@@ -55,7 +57,7 @@ Two states sit outside the ladder: **gated** (G) and **protected** (R).
 
 ![Game tab: the ladder, quests, chapters, zones](siting-shots/phone-game-tab.jpg)
 
-### Zones on the ground
+### Zones on the twin's terrain
 
 The **Game zones** layer paints each territory by state:
 - a concept zone gets a dashed outline in its colour;
@@ -75,7 +77,7 @@ The Game tab can also move the gold territory markers to the proposed anchors, s
 
 ## 2. Quests on land facts
 
-A quest is a walk to a real place that teaches one real fact. It completes when the walker comes within the waypoint's radius: walk mode (V), the guided walk or the phone joystick. Flying there does not count. Progress stays in the browser (`localStorage["bmr-quests"]`). **XP is a learning counter, nothing more.** It carries no reward, no token, no claim on land and no stake in the project.
+A quest is a walk inside the 3D twin, never on the real ranch (playground-app `AGENTS.md` rule 7: no access missions on Black Mountain Ranch or other private land without written permission). It goes to a real place on the twin's terrain and teaches one real fact. It completes when the walker comes within the waypoint's radius in the twin: walk mode (V), the guided walk or the phone joystick. Flying there does not count, and nothing is done on the land itself. Progress stays in the browser (`localStorage["bmr-quests"]`). **XP is a learning counter, nothing more.** It carries no reward, no token, no claim on land and no stake in the project.
 
 | Quest | XP | Waypoint | The fact (computed from the pack on each run) |
 |---|---:|---|---|
@@ -83,18 +85,19 @@ A quest is a walk to a real place that teaches one real fact. It completes when 
 | Inspect the healing campus bench | 20 | D's proposed site | 3.04 ac of building ground at 1,261 ft, 2.9 % mean slope, 0 % landslide, well 521 m |
 | Find the water | 20 | the three active wells nearest the arrival | 10 active DWR wells on ranch parcels; yield and rights unknown |
 | The pond, not a lake | 15 | the NWI pond nearest O | there is no central lake; the creek is steelhead critical habitat |
-| Walk the steepest fire-access grade | 25 | the steepest 20 m+ road stretch | 41.8 % over 23 m (terrain grid: check on the ground); 23.2 % of road length is steeper than the 10 % fire-apparatus default |
+| Walk the steepest fire-access grade | 25 | the steepest 20 m+ road stretch | 41.8 % over 23 m (estimated from the terrain grid, not surveyed); 23.2 % of road length is steeper than the 10 % fire-apparatus default |
 | Where the power comes in | 15 | the SCE 66 kV line | the line crosses only the south-west lots, 3.9 km from the arrival village's site |
 | Stand at the sanctuary edge | 15 | the highest R site | 1,366 ac kept wild: trails, wildlife corridor, habitat credit |
 | Find the chalet view | 15 | M's proposed pad | buildings stay below the mapped ridgeline, under Dark Sky rules |
 
 Rules for adding quests:
+- a quest happens in the twin only: look, inspect, plan, compare, or walk the 3D ground. It never asks anyone to visit the ranch, which is private land, and never sends anyone there without written permission;
 - a quest leads to a land fact with a source in the pack;
 - it never leads onto G's bench and never presents a concept as a promise;
 - its fact text is generated, so it changes when the data does.
 
 Candidates once the data exists:
-- "walk the fire-access loop", after VCFD confirms its grade limit;
+- "walk the fire-access loop" in the twin's walk mode, after VCFD confirms its grade limit;
 - "the survey corner", once a survey is transcribed (B7);
 - "the oak line", once a canopy layer lands (B3).
 
@@ -119,7 +122,7 @@ The pack has no field for that yet. The proposed addition is a `milestones` list
 
 1. On the Playground globe, the ranch's node (`/node/black-mountain-ranch`) links to `https://black-mountain-spatial.vercel.app/twin/#from=playground`. Lemuria Worlds links with `#from=worlds`, lemuria.life with `#from=lemuria`.
 2. The twin loads the real ground and opens the **arrival card**. It says where the visitor came from and what this is: real terrain and the county record under a proposal, nothing surveyed, entitled or built.
-3. **Start: arrive at the gate** puts the visitor on foot at the arrival lot. The first quest completes at once: *Quest complete: Arrive at the gate (+10 XP)*.
+3. **Start: arrive at the gate** puts the visitor in the twin's walk mode at the arrival lot. The first quest completes at once: *Quest complete: Arrive at the gate (+10 XP)*.
 4. **Back to …** returns to the page they came from. **Look around** closes the card. The Game tab and the zones layer are already open.
 
 ![Phone arrival](siting-shots/phone-arrival.jpg)
@@ -154,7 +157,8 @@ The parameters combine: `#from=playground&zone=D`. The twin's return links are f
 - **Display rules:**
   - show a zone's state exactly as `state` says;
   - never draw an asset for G;
-  - never present XP, a quest or a chapter as access, ownership, investment or approval.
+  - never present XP, a quest or a chapter as access, ownership, investment or approval;
+  - never turn a quest into an invitation to visit the land. Missions stay virtual: the ranch is private, and access needs written permission.
 
 ## 6. Prototype scope and what was not built
 
