@@ -1,0 +1,91 @@
+// Native Chromium browser smoke for the existing twin and accessible explorer.
+// Local pinned Three.js mirrors the production import map; no hosted account or writes.
+// This is desktop software rendering plus a mobile viewport, not physical device evidence.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {createServer} from 'node:http';
+import {readFileSync,statSync,mkdirSync} from 'node:fs';
+import {join,resolve,extname} from 'node:path';
+const deps=process.env.PW_ROOT, out=process.env.SPATIAL_EVIDENCE;
+if(!deps||!out)throw Error('PW_ROOT and SPATIAL_EVIDENCE required');
+const {chromium}=createRequire(join(deps,'package.json'))('playwright');
+const root=process.cwd();
+mkdirSync(out,{recursive:true});
+const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'};
+const server=createServer((req,res)=>{
+ try{
+  let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  if(path.endsWith('/'))path+='index.html';
+  const file=resolve(root,'.'+path);
+  if(!file.startsWith(root+'/')||!statSync(file).isFile())throw Error('missing');
+  res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'});
+  res.end(readFileSync(file));
+ }catch{res.writeHead(404);res.end();}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port;
+let browser;
+try{
+ browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ for(const mobile of [false,true]){
+  const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:900},isMobile:mobile,hasTouch:mobile,acceptDownloads:true});
+  const page=await context.newPage(), errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',route=>{
+   const rel=new URL(route.request().url()).pathname.split('/three@0.170.0/')[1];
+   const folder=resolve(deps,'node_modules/three'), file=resolve(folder,rel||'');
+   if(!file.startsWith(folder+'/'))return route.abort();
+   return route.fulfill({path:file,contentType:'text/javascript'});
+  });
+  try{
+   await page.goto(base+'/twin/explore.html');
+   await page.locator('#experience').waitFor({timeout:30000});
+   assert.equal(await page.locator('#scenario').inputValue(),'existing');
+   await page.locator('#scenario').selectOption('phase1');
+   await page.locator('#guideQuestion').fill('Find b001');
+   await page.locator('#guideForm button').click();
+   await page.locator('#guideAction').click();
+   assert.equal(await page.locator('#object').inputValue(),'b001');
+   await page.locator('#guideQuestion').fill('Show me the primary bedroom.');
+   await page.locator('#guideForm button').click();
+   assert.match(await page.locator('#guideAnswer').textContent(),/Primary suite/);
+   await page.locator('#idea').fill('Synthetic browser acceptance idea');
+   const dl=page.waitForEvent('download');
+   await page.locator('#download').click();
+   const download=await dl, record=JSON.parse(readFileSync(await download.path(),'utf8'));
+   assert.equal(record.status,'unsubmitted');assert.equal(record.object.id,'b001');assert.equal(record.scenario,'phase1');
+   await page.locator('#scenario').selectOption('existing');
+   await page.locator('#guideQuestion').fill('Take me to Oak Sanctuary.');
+   await page.locator('#guideForm button').click();
+   assert.match(await page.locator('#guideAnswer').textContent(),/No matching/);
+   assert.equal(await page.locator('#guideAction').isVisible(),false);
+   await page.screenshot({path:join(out,mobile?'explorer-phone.png':'explorer-desktop.png'),fullPage:true});
+   assert.equal(errors.length,0,errors.join('\n'));
+   if(!mobile){
+    await page.goto(base+'/twin/');
+    await page.waitForFunction(()=>!!window.__twin,{timeout:90000});
+    await page.locator('#scen button[data-i="1"]').click();
+    await page.locator('#t-ask').click();
+    await page.locator('#guide-question').fill('Find b001');
+    await page.locator('#guide-form button').click();
+    await page.locator('#guide-inspect').click();
+    assert.match(await page.locator('#b-ins h2').textContent(),/Estate residence/);
+    await page.locator('#b-enter').click();
+    await page.waitForFunction(()=>window.__twin.mode==='walk');
+    assert.equal(await page.locator('#floor').isVisible(),true);
+    await page.screenshot({path:join(out,'estate-concept-desktop.png')});
+    await page.locator('#scen button[data-i="0"]').click();
+    assert.equal(await page.locator('#floor').isVisible(),false);
+    await page.locator('#t-ask').click();
+    await page.locator('#guide-question').fill('Take me to the water sanctuary.');
+    await page.locator('#guide-form button').click();
+    assert.match(await page.locator('#guide-answer').textContent(),/No matching/);
+    assert.equal(await page.locator('#guide-view').isVisible(),false);
+    await page.screenshot({path:join(out,'3d-guide-desktop.png')});
+    assert.equal(errors.length,0,errors.join('\n'));
+   }
+   console.log((mobile?'Mobile viewport':'Desktop')+' browser smoke passed');
+  }catch(e){await page.screenshot({path:join(out,mobile?'failure-phone.png':'failure-desktop.png')}).catch(()=>{});throw e;}
+  finally{await context.close();}
+ }
+}finally{await browser?.close();server.close();}
