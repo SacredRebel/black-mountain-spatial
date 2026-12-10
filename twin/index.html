@@ -1173,6 +1173,11 @@ addEventListener('resize', resize); resize();
 $('layersBtn').style.display = matchMedia('(max-width:760px)').matches?'block':'none'; if (matchMedia('(max-width:760px)').matches) $('right').classList.add('collapsed'); $('layersBtn').onclick=()=>$('left').classList.toggle('open');
 let last=performance.now();
 function frame(now){
+  if (studySession && !studySession.entered) {
+    last=now;
+    requestAnimationFrame(frame);
+    return;
+  }
   const dt=Math.min(.1,(now-last)/1000); last=now;
   if (mode==='fly'){
     if (flyAnim){ const t=Math.min(1,(now-flyAnim.t0)/1400), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; fly.target.lerpVectors(flyAnim.fromT,flyAnim.toT,e); camera.position.lerpVectors(flyAnim.fromC,flyAnim.toC,e); if(t>=1) flyAnim=null; }
