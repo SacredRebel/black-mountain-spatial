@@ -67,26 +67,37 @@ def material(name, rgb, roughness, noise_scale=None):
         links.new(ramp.outputs["Color"], shader.inputs["Base Color"])
     return result
 
-stone = material("Warm hone limestone", (.62, .51, .35), .67, 8)
+stone = material("Warm hone limestone", (.63, .54, .41), .68, 13)
 cut_stone = material("Pale limestone paving", (.77, .66, .49), .67, 14)
 dark_stone = material("River basalt", (.115, .135, .12), .84, 6)
-oak = material("Quarter-sawn oak", (.34, .158, .062), .49)
-oak_light = material("Honey oak soffit", (.55, .289, .117), .58)
+oak = material("Quarter-sawn oak", (.34, .185, .079), .48, 8)
+oak_light = material("Honey oak soffit", (.55, .333, .15), .58, 9)
 metal = material("Patinated bronze", (.18, .108, .046), .35)
 metal.node_tree.nodes.get("Principled BSDF").inputs["Metallic"].default_value = .64
 linen = material("Natural flax", (.65, .53, .36), .82, 32)
-deep_green = material("Live oak | shade", (.039, .11, .045), .92)
-mid_green = material("Live oak | light", (.12, .236, .063), .87)
+deep_green = material("Live oak | shade", (.027, .067, .029), .92, 18)
+mid_green = material("Live oak | light", (.086, .153, .040), .87, 23)
 bright_green = material("River grasses", (.187, .28, .078), .84)
 dark_green = material("Emerald reeds", (.036, .165, .074), .82)
 mud = material("Mineral shore", (.39, .31, .18), .91, 5)
-lawn = material("Native meadow", (.168, .205, .087), .95, 3)
+lawn = material("Native meadow", (.119, .156, .057), .95, 3)
 trunk = material("Live oak bark", (.14, .092, .056), .91, 14)
-water = material("Turquoise lagoon", (.02, .23, .205), .17, 9)
+water = material("Turquoise lagoon", (.025, .16, .14), .205, 17)
 water_shader = water.node_tree.nodes.get("Principled BSDF")
 water_shader.inputs["IOR"].default_value = 1.333
 water_shader.inputs["Coat Weight"].default_value = .27
-water_shader.inputs["Coat Roughness"].default_value = .12
+water_shader.inputs["Coat Roughness"].default_value = .14
+water.node_tree.nodes.get("Bump").inputs["Strength"].default_value = .30
+water.node_tree.nodes.get("Bump").inputs["Distance"].default_value = .033
+for mat in (oak, oak_light):
+    nodes = mat.node_tree.nodes
+    links = mat.node_tree.links
+    coords = nodes.get("Texture Coordinate")
+    grain = nodes.new("ShaderNodeVectorMath")
+    grain.operation = "MULTIPLY"
+    grain.inputs[1].default_value = (5.8,.55,8.2)
+    links.new(coords.outputs["Object"],grain.inputs[0])
+    links.new(grain.outputs["Vector"],nodes.get("Noise Texture").inputs["Vector"])
 water_rt = material("Turquoise lagoon | realtime", (.02, .24, .21), .19)
 water_rt.node_tree.nodes.get("Principled BSDF").inputs["Metallic"].default_value = .22
 
@@ -187,11 +198,39 @@ basin.data.materials.append(lawn)
 for index, face in enumerate(basin.data.polygons):
     face.material_index = 0 if index // segments < 4 else 1
     face.use_smooth = True
-lagoon = cylinder("Lagoon | visual water, no navigation surface", (0, 0, -.25), 28, .032, water, water_group, 128)
-lagoon.scale.y = .85
-# A lowered second, analytic water shape is larger than the visible shoreline.
-lagoon.scale.x = 1.13
-lagoon.scale.y *= 1.13
+# Vertex colour and low-amplitude geometric ripples survive the extension-free export.
+water_vertices, water_faces, water_colors = [], [], []
+water_segments = 128
+rings = [(.01,(.014,.091,.096)),(8,(.014,.103,.103)),(13,(.016,.118,.113)),
+         (17.5,(.019,.132,.115)),(20.5,(.024,.166,.132)),(22,(.037,.204,.151)),
+         (23.5,(.067,.228,.156)),(25,(.118,.249,.16)),(27,(.17,.27,.17)),(30,(.27,.31,.205))]
+for radius, color in rings:
+    for i in range(water_segments):
+        theta = i * math.tau / water_segments
+        x, y, _ = polar(radius*turf_edge(theta),theta,0)
+        y *= .85
+        wave = .014 * math.sin(x*1.63 + y*2.41) + .011 * math.sin(y*2.1-x*.69)
+        water_vertices.append((x,y,-.234+wave))
+        shift = .93 + .12 * math.sin(x*.59 - y*.43)
+        water_colors.append((*(c*shift for c in color),1))
+for band in range(len(rings)-1):
+    for i in range(water_segments):
+        j = (i+1) % water_segments
+        water_faces.append((band*water_segments+i,(band+1)*water_segments+i,
+                            (band+1)*water_segments+j,band*water_segments+j))
+lagoon = mesh_obj("Lagoon | depth colour and ripples, no collision",
+                 water_vertices,water_faces,water,water_group)
+for face in lagoon.data.polygons:
+    face.use_smooth = True
+depth_attr = lagoon.data.color_attributes.new(name="Lagoon depth",type="FLOAT_COLOR",domain="POINT")
+for attribute,color in zip(depth_attr.data,water_colors):
+    attribute.color = color
+lagoon.data.color_attributes.active_color = depth_attr
+for mat in (water, water_rt):
+    nodes = mat.node_tree.nodes
+    colors = nodes.new("ShaderNodeVertexColor")
+    colors.layer_name = depth_attr.name
+    mat.node_tree.links.new(colors.outputs["Color"],nodes.get("Principled BSDF").inputs["Base Color"])
 
 # High-detail continuous roof and clear, human-scaled covered circulation.
 cylinder("Limestone island foundation", (0, 0, -.33), 11.0, 1.1, dark_stone, site, 96)
@@ -281,6 +320,10 @@ def ico(name, center, size, mat, group, subdivisions=2):
         surface = bpy.data.meshes.new(key[0]+" | planting geometry")
         model = bmesh.new()
         bmesh.ops.create_icosphere(model,subdivisions=subdivisions,radius=1.0)
+        for vertex in model.verts:
+            x, y, z = vertex.co
+            variation = 1 + .135 * math.sin(10*x+8*y)*math.cos(8*z-4*x) + .08*math.sin(17*z+9*x)
+            vertex.co *= variation
         model.to_mesh(surface)
         model.free()
         surface.materials.append(mat)
@@ -295,19 +338,45 @@ def ico(name, center, size, mat, group, subdivisions=2):
     return obj
 
 
+def leaf_sprays(center, width, count, mat):
+    vertices, faces = [], []
+    for _ in range(count):
+        angle = rng.uniform(0,math.tau)
+        h = rng.uniform(-.75,.94)
+        radius = math.sqrt(1-h*h)*width
+        x, y, _ = polar(radius*rng.uniform(.78,1.14),angle,0)
+        start = Vector((center[0]+x,center[1]+y*.90,center[2]+h*width*.64))
+        direction = Vector((math.cos(angle),math.sin(angle),rng.uniform(-.75,.65))).normalized()
+        side = direction.cross(Vector((.1,.4,1.0))).normalized()
+        length = rng.uniform(.09,.26)*width
+        for sign in (-1,1):
+            root = start+direction*length*.4
+            leaf_tip = start+direction*length+side*length*.34*sign
+            edge = (root+leaf_tip)/2
+            off = side*length*.18
+            offset = len(vertices)
+            vertices.extend((root,edge+off,leaf_tip,edge-off))
+            faces.append((offset,offset+1,offset+2,offset+3))
+    return mesh_obj("Live oak | individual foliage sprays",vertices,faces,mat,detail)
+
+
 def tree(x,y,z,size):
-    span("Mature live oak | trunk", (x,y,z-.12), (x,y,z+size*.72), size*.058,trunk,foliage)
-    for j in range(6):
-        angle = j * math.tau / 6 + rng.uniform(-.28,.28)
-        dx,dy,_ = polar(size*rng.uniform(.19,.38),angle,0)
-        height = size*rng.uniform(.55,.99)
-        end = (x+dx,y+dy,z+height)
-        span("Mature live oak | branch", (x,y,z+size*.36),end,size*.027,trunk,foliage,7)
-        width = size * rng.uniform(.25,.39)
-        ico("Live oak | canopy",end,(width,width*.90,width*.79),deep_green if j%3 else mid_green,foliage)
-        for k in range(5):
-            tip = (end[0]+rng.uniform(-width,width)*.67,end[1]+rng.uniform(-width,width)*.67,end[2]+rng.uniform(-width,width)*.56)
-            ico("Live oak | leaf clusters",tip,(width*.44,width*.36,width*.30),mid_green if k%2 else deep_green,detail)
+    shoulder = (x+size*.053,y-size*.045,z+size*.37)
+    crown = (x-size*.072,y+size*.031,z+size*.68)
+    span("Mature live oak | root trunk",(x,y,z-.10),shoulder,size*.073,trunk,foliage,10)
+    span("Mature live oak | tapered upper trunk",shoulder,crown,size*.049,trunk,foliage,10)
+    for j in range(7):
+        angle = j * math.tau / 7 + rng.uniform(-.28,.28)
+        dx,dy,_ = polar(size*rng.uniform(.13,.38),angle,0)
+        end = (x+dx,y+dy,z+size*rng.uniform(.56,.99))
+        elbow = (x+dx*.70,y+dy*.61,z+size*.51)
+        span("Mature live oak | crooked limb",shoulder,elbow,size*.036,trunk,foliage,6)
+        span("Mature live oak | ascending branch",elbow,end,size*.022,trunk,foliage,6)
+        width = size*rng.uniform(.22,.36)
+        primary = deep_green if j%3 else mid_green
+        ico("Live oak | irregular canopy",end,(width,width*.92,width*.58),primary,foliage)
+        leaf_sprays(end,width,52,mid_green if j%3 else deep_green)
+
 
 tree(0,0,.61,4.15)
 for theta_deg,radius,size in [(21,36,7),(45,34,6.5),(65,36,7),(81,37,5),(106,35,5),(133,34,8),(162,33,7),(188,36,6),(214,37,6),(232,33,5),(248,34,6),(259,35,6),(285,33,6),(301,33,6.5),(319,34,7),(333,33,7),(345,37,6)]:
@@ -327,14 +396,14 @@ def grass_cluster(x,y,z,scale,mat,group):
         faces += [(base,base+1,base+2,base+4),(base+4,base+2,base+3)]
     return mesh_obj("Tuft | native river grasses",vertices,faces,mat,group)
 
-for i in range(190):
+for i in range(312):
     angle = rng.uniform(0,math.tau)
     r = rng.uniform(26.4,36.1)*turf_edge(angle)
     x,y,_ = polar(r,angle,0)
     y *= .85
     if (abs(x)<2.3 and y<0) or (abs(y)<2.3 and x>0):
         continue
-    grass_cluster(x,y,-.17,rng.uniform(.47,1.24),dark_green if i%3 else bright_green,foliage if i%4==0 else detail)
+    grass_cluster(x,y,-.17,rng.uniform(.40,1.44),dark_green if i%3 else bright_green,foliage if i%4==0 else detail)
 for i in range(43):
     angle = rng.uniform(0,math.tau)
     r = rng.uniform(26,29.3)*turf_edge(angle)
@@ -342,8 +411,20 @@ for i in range(43):
     y *= .85
     if (abs(x)<2.4 and y<0) or (abs(y)<2.4 and x>0):
         continue
-    size = rng.uniform(.26,1.09)
-    ico("Shoreline | river basalt", (x,y,-.18),(size,size*.66,size*.62),dark_stone,site,1)
+    size = rng.uniform(.20,.94)
+    ico("Shoreline | river basalt", (x,y,-.18),(size,size*.66,size*.47),dark_stone,site,2)
+    if i % 3 == 0:
+        ico("Shoreline | basalt scatter",(x+size*.66,y+size*.39,-.13),(size*.41,size*.51,size*.29),dark_stone,site,1)
+for i in range(77):
+    theta = rng.uniform(0,math.tau)
+    radius = rng.uniform(29,38)*turf_edge(theta)
+    x,y,_ = polar(radius,theta,0)
+    y *= .85
+    if (abs(x)<3.1 and y<0) or (abs(y)<3.1 and x>0):
+        continue
+    width = rng.uniform(.26,.72)
+    ico("Bank shrub | uneven cover",(x,y,.21),(width,width*.83,width*.64),
+        deep_green if i%5 else mid_green,foliage,2)
 for i in range(21):
     x,y,_ = polar(rng.uniform(.65,1.64),rng.uniform(0,math.tau),0)
     grass_cluster(x,y,.62,rng.uniform(.27,.46),bright_green,detail)
@@ -378,8 +459,8 @@ def camera(name,loc,target,lens):
     cam.data.lens = lens
     return cam
 
-hero = camera("Hero | pavilion across water", (40,-48,16.3), (0,0,2.00), 49)
-interior = camera("Interior | covered oculus court", (-6,-6,1.94), (1.5,2.3,2.28), 23)
+hero = camera("Hero | pavilion across water", (20.6,-24.0,6.35), (.2,.0,1.85), 31)
+interior = camera("Interior | covered oculus court", (-5.5,-6,1.85), (1.1,1.7,1.93), 20)
 scene.camera = hero
 scene.render.engine = "CYCLES"
 scene.cycles.samples = 24
@@ -410,7 +491,11 @@ collision.hide_viewport = False
 bpy.ops.object.select_all(action="DESELECT")
 for obj in collision.objects:
     obj.select_set(True)
+# The released collision model has a stable identity across visual refreshes.
+display_name = scene.name
+scene.name = "Scene"
 export(DESTINATION/"living-water-collision.glb")
+scene.name = display_name
 collision.hide_viewport = True
 
 # Consolidate render-only object partitions in memory by material. Fine foliage

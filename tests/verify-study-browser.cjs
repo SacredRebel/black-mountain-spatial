@@ -3,21 +3,41 @@ const assert = require('node:assert/strict');
 const {mkdirSync,writeFileSync} = require('node:fs');
 const {join} = require('node:path');
 const output=process.env.STUDY_EVIDENCE || '../v21b-delivery/gameplay';
+const captureOnly=process.env.STUDY_CAPTURE_ONLY==='1';
 const base=process.env.STUDY_URL || 'http://127.0.0.1:3000/twin/';
 mkdirSync(output,{recursive:true});
 const tests=[];
+async function toggleRendering(page, enabled) {
+  if (!captureOnly) return;
+  await page.evaluate(enabled => {
+    const renderer=window.__twin.renderer;
+    window.studyOriginalRender ??= renderer.render;
+    renderer.render=enabled ? window.studyOriginalRender : ()=>{};
+  },enabled);
+}
 async function configureCapture(page) {
   await page.route('https://fonts.googleapis.com/**',route=>route.abort());
   await page.addInitScript(()=>{
     const schedule=window.requestAnimationFrame.bind(window);
     let paused=true, deferred=null;
-    window.requestAnimationFrame=callback=>schedule(time=>{
-      if(paused&&callback.name==='frame') deferred=callback;
-      else callback(time);
-    });
-    window.stepCaptureFrame=()=>{
-      if(deferred){const fn=deferred;deferred=null;fn(performance.now());}
+    window.requestAnimationFrame=callback=>{
+      if (paused && callback.name==='frame') {
+        deferred=callback;
+        return 0;
+      }
+      return schedule(time=>{
+        if (paused && callback.name==='frame') deferred=callback;
+        else callback(time);
+      });
     };
+    window.stepCaptureFrame=()=>new Promise(resolve=>schedule(time=>{
+      if (deferred) {
+        const frame=deferred;
+        deferred=null;
+        frame(time);
+      }
+      resolve();
+    }));
     window.setCapturePause=value=>{
       paused=value;
       if(!paused&&deferred){schedule(deferred);deferred=null;}
@@ -52,13 +72,15 @@ async function enter(page,id,lod){
   await page.waitForFunction(lod=>window.__twin?.study?.lod===lod ||
     document.querySelector('#study-status').textContent.startsWith('Study unavailable'),lod,{timeout:45000,polling:200});
   assert.equal(await page.evaluate(()=>window.__twin.study?.lod),lod,await page.locator('#study-status').textContent());
+  assert.equal(await page.evaluate(()=>window.__twin.renderer.shadowMap.enabled),lod===0);
 }
 async function keyWalk(page,key,predicate,timeout=45000){
   await page.keyboard.down('Shift');
   await page.keyboard.down(key);
+  await toggleRendering(page,false);
   await page.evaluate(()=>window.setCapturePause(false));
   try {await page.waitForFunction(predicate,null,{timeout,polling:100});}
-  finally {await page.keyboard.up(key); await page.keyboard.up('Shift'); await page.evaluate(()=>window.setCapturePause(true));}
+  finally {await page.keyboard.up(key); await page.keyboard.up('Shift'); await page.evaluate(()=>window.setCapturePause(true)); await toggleRendering(page,true);}
 }
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,
@@ -67,7 +89,12 @@ async function keyWalk(page,key,predicate,timeout=45000){
  try {
   const page=await browser.newPage({viewport:{width:960,height:640}});
   page.on('pageerror',e=>errors.push(e.message));
-  page.on('console',message=>{if(message.type()==='warning') console.warn(message.text());});
+  const checkDiagnostics=message=>{
+    const detail=message.text();
+    if (/THREE\.WebGLProgram|Study daylight unavailable/.test(detail)) errors.push(detail);
+    if (message.type()==='warning') console.warn(detail);
+  };
+  page.on('console',checkDiagnostics);
   await configureCapture(page);
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.__twin && !document.querySelector('#study-ui').hidden,null,{timeout:45000,polling:200});
@@ -94,6 +121,7 @@ async function keyWalk(page,key,predicate,timeout=45000){
     log('Verified navigation point and seated height at Oak upper landing',upstairs);
     await page.keyboard.press('Digit2');
     await page.waitForFunction(()=>!window.__twin.study&&document.querySelector('#scen button:nth-child(2)').getAttribute('aria-pressed')==='true',null,{polling:200});
+    assert.equal(await page.evaluate(()=>window.__twin.renderer.shadowMap.enabled),false);
     log('Oak interior rollback returned to geographic terrain and switched scenario');
   }
   await enter(page,'Majestic',0);
@@ -127,6 +155,7 @@ async function keyWalk(page,key,predicate,timeout=45000){
 
   const mobile=await browser.newPage({...devices['Pixel 5'],viewport:{width:390,height:844}});
   mobile.on('pageerror',e=>errors.push(e.message));
+  mobile.on('console',checkDiagnostics);
   await configureCapture(mobile);
   await mobile.goto(new URL('?community=synthetic',base).href,{waitUntil:'domcontentloaded'});
   await mobile.waitForFunction(()=>window.__twin && !document.querySelector('#study-ui').hidden,null,{polling:200});
@@ -146,6 +175,6 @@ async function keyWalk(page,key,predicate,timeout=45000){
  } catch(error){failures.push(error.stack);process.exitCode=1;}
  finally {
   await browser.close();
-  writeFileSync(join(output,'browser-run.json'),JSON.stringify({browser:'Chromium with SwiftShader',snapshots,tests,errors,failures},null,2)+'\n');
+  writeFileSync(join(output,'browser-run.json'),JSON.stringify({browser:'Chromium with SwiftShader',rendering:captureOnly?'Rendered stills. The renderer was paused during desktop keyboard input to isolate simulation on software graphics.':'Continuous rendering between captures.',snapshots,tests,errors,failures},null,2)+'\n');
  }
 })();

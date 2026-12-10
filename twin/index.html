@@ -62,6 +62,11 @@ body.in-study :is(#mini,#left,#right,#layersBtn,#scenDesc,#top,#bottom){visibili
   <summary>Architecture studies</summary>
   <label for="study-destination">Synthetic destination</label>
   <select id="study-destination"></select>
+  <label for="study-quality">Graphics</label>
+  <select id="study-quality">
+    <option value="auto">Auto</option>
+    <option value="compact">Compact</option>
+  </select>
   <button class="btn gold" id="study-enter" type="button">Visit</button>
   <button class="btn" id="study-return" type="button" hidden>Return to landscape</button>
   <button class="btn" id="study-turn" type="button" hidden>Turn 30°</button>
@@ -826,7 +831,7 @@ async function configureStudies() {
   try {
     const pack = await readStudyPack(studyPackURL(params));
     const {createArchitectureStudy}=await import('./architecture-study.mjs');
-    studies=createArchitectureStudy(scene,camera);
+    studies=createArchitectureStudy(scene,camera,renderer);
     const select = $('study-destination');
     pack.destinations.forEach((site, index)=>select.add(new Option(site.name, index)));
     const selected=pack.destinations.findIndex(site=>site.asset.id===params.get('destination'));
@@ -862,7 +867,8 @@ async function configureStudies() {
       $('study-enter').disabled=true;
       $('study-return').hidden=false;
       $('study-status').textContent='Verifying ' + site.name + '…';
-      const ready=await studies.enter(pack,site,mobile);
+      const compact=mobile || $('study-quality').value==='compact';
+      const ready=await studies.enter(pack,site,compact);
       if (request!==studyRequest) return;
       if (!ready) {
         leaveStudy('Study unavailable. The landscape remains available. Select Visit to retry.');
@@ -1045,6 +1051,7 @@ function stepWalk(dt){
     if (study) {
       const scale=Math.max(1,Math.hypot(f,s_));
       study.physics.move(study.position,mvx/scale,-mvy/scale);
+      studies.updateLighting();
       camera.position.copy(study.position);
       camera.position.y+=seated?1.2:EYE;
       fwd.set(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));

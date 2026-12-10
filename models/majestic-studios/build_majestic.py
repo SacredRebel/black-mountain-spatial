@@ -70,9 +70,31 @@ def grain(mat, scale, strength, stretch=(1, 1, 1)):
     links.new(noise.outputs["Fac"], bump.inputs["Height"])
     links.new(bump.outputs["Normal"], nodes.get("Principled BSDF").inputs["Normal"])
 
-limestone = material("Warm limestone", (.51, .415, .29), .68)
+def surface_variation(mat, color, noise_scale, contrast, stretch=(1, 1, 1)):
+    nodes = mat.node_tree.nodes
+    links = mat.node_tree.links
+    coordinates = nodes.new("ShaderNodeTexCoord")
+    vector = nodes.new("ShaderNodeVectorMath")
+    vector.operation = "MULTIPLY"
+    vector.inputs[1].default_value = stretch
+    noise = nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = noise_scale
+    noise.inputs["Detail"].default_value = 3.5
+    ramp = nodes.new("ShaderNodeValToRGB")
+    for element, location, factor in zip(ramp.color_ramp.elements, (.18, .82), (1 - contrast, 1 + contrast)):
+        element.position = location
+        element.color = (*[channel * factor for channel in color], 1)
+    links.new(coordinates.outputs["Object"], vector.inputs[0])
+    links.new(vector.outputs[0], noise.inputs["Vector"])
+    links.new(noise.outputs["Fac"], ramp.inputs[0])
+    links.new(ramp.outputs["Color"], nodes.get("Principled BSDF").inputs["Base Color"])
+
+limestone = material("Warm limestone", (.59, .50, .36), .69)
+stone_shades = [material(f"Limestone | Quarry tone {i+1}", color, .64 + i*.045) for i,color in enumerate(
+    ((.50,.414,.302),(.565,.474,.347),(.62,.529,.399)))]
+mortar = material("Limestone recessed joints", (.149, .111, .074), .91)
 travertine = material("Honed travertine", (.34, .28, .185), .46)
-oak = material("Smoked natural oak", (.31, .137, .041), .43)
+oak = material("Smoked natural oak", (.285, .143, .065), .43)
 dark = material("Graphite acoustic felt", (.023, .030, .035), .92)
 metal = material("Bronze anodized aluminum", (.31, .15, .068), .37, .68)
 black = material("Powder-coated steel", (.035, .045, .053), .34, .5)
@@ -80,14 +102,14 @@ concrete = material("Soundstage polished concrete", (.129, .147, .145), .38)
 grass = material("Low meadow planting", (.085, .149, .061), .84)
 soil = material("Earth and mulch", (.076, .047, .023), .94)
 green = [material("Laurel canopy " + str(i), color, .87) for i, color in enumerate(
-    ((.041, .103, .033), (.059, .153, .057), (.103, .204, .069)))]
+    ((.028, .068, .024), (.043, .112, .033), (.072, .159, .046)))]
 white = material("Warm linen and gypsum", (.73, .65, .50), .78)
 cloth = material("Olive upholstery", (.085, .153, .116), .92)
 red = material("Oxide upholstery", (.28, .076, .045), .79)
 amber = material("Warm architectural luminaires", (1, .54, .20), .34, emission=3)
 soft = material("Neutral production luminaires", (.68, .87, 1), .36, emission=2)
 display = material("Video control screens", (.031, .305, .39), .4, emission=1.05)
-glass = material("Neutral smoke glass", (.37, .49, .52), .12)
+glass = material("Neutral smoke glass", (.30, .44, .49), .11)
 glass_node = glass.node_tree.nodes.get("Principled BSDF")
 glass_node.inputs["Alpha"].default_value = .27
 glass_node.inputs["Transmission Weight"].default_value = .45
@@ -97,7 +119,14 @@ glass.use_transparency_overlap = False
 for mat, scale, strength in [(limestone, 18, .3), (travertine, 27, .18), (concrete, 55, .15),
                              (grass, 22, .37), (dark, 125, .2)]:
     grain(mat, scale, strength)
-grain(oak, 7, .26, (4, .12, 5))
+grain(oak, 6, .26, (3.2, .08, 5))
+surface_variation(oak, (.285,.143,.065), 13, .32, (2.3,.11,5))
+surface_variation(limestone, (.59,.5,.36), 6, .19)
+surface_variation(concrete, (.129,.147,.145), 2.8, .29)
+surface_variation(travertine, (.34,.28,.185), 10, .28, (1.1,.5,3.5))
+for mat in stone_shades:
+    grain(mat, 42, .25)
+    surface_variation(mat, tuple(mat.diffuse_color[:3]), 7, .17, (1, 1, 2))
 
 def cube(name, xyz, size, mat, group, bevel=0):
     x, y, z = (s / 2 for s in size)
@@ -219,6 +248,33 @@ for i in range(18):
     y = -14.6 + i * 1.68
     cube("West wall standing seam", (-22.205, y, 4.85), (.1, .085, 9.6), metal, fine, .02)
 
+# The façade is assembled from staggered limestone rainscreen panels and vertical sun fins.
+slab_board = .785
+for row in range(5):
+    z = .44 + row * .79
+    start = -21.79 - (row % 2) * .96
+    while start < 6.83:
+        left, right = max(start, -21.82), min(6.83, start + 1.91)
+        if right - left > .04:
+            cube("Honed limestone face panel", ((left+right)/2,-15.207,z),
+                 (right-left-.02,.05,slab_board-.013), random.choice(stone_shades), shell, .016)
+        start += 1.93
+cube("Recess under façade cap", (-7.44,-15.334,9.76), (29.23,.13,.093), mortar, shell)
+cube("Bronze façade cap", (-7.44,-15.352,9.83), (29.35,.46,.073), metal, shell, .014)
+cube("Deep roof edge on studio front", (-7.44,-15.31,10.101), (29.8,.12,.36), black, shell, .021)
+cube("Production wing shadow reveal", (14.5,-15.21,4.56), (15.3,.081,.096), mortar, shell)
+for x in (11.48, 17.54):
+    cube("Structural glazing mullion", (x,-15.103,1.65), (.065,.28,3.3), black, shell, .009)
+for i in range(9):
+    x = 10.95 + i*.89
+    cube("Patinated canopy rib", (x,-16.54,3.553), (.07,2.56,.08), oak, fine, .011)
+for x in (10.66, 18.34):
+    cube("Bronze column shoe", (x,-17.45,.084), (.255,.255,.168), metal, front, .025)
+for x in range(-21,24,3):
+    cube("Saw cut in forecourt paving", (x,-16.49,-.006), (.016,2.77,.009), mortar, fine)
+for y in (-14.57, -12.21, -9.85, -7.49, -5.13, -2.77, -.41, 1.95, 4.31, 6.67, 9.03, 11.39, 13.75):
+    cube("Stage isolation joint", (-7.5,y,.001), (28.4,.014,.002), dark, fine)
+
 # Walkable lobby, corridor, production and control rooms.
 wall_y("Production corridor wall A", 12, -5.7, 3.8, 3.2, oak, .18, production)
 wall_y("Production corridor wall B", 12, 5.8, 15, 3.2, oak, .18, production)
@@ -270,6 +326,22 @@ for y in (-12.5, -7.2, -1.9, 3.4, 8.7, 13.4):
         cube("Stage work light emitter", (x, y, 8.17), (1.39, .18, .035), soft, stage)
     area("Stage overhead bounce", (-7.8, y, 8.12), (-7.8, y, 0), 380, (.73, .83, 1), 9, "RECTANGLE", .8)
 
+# Acoustic absorption panels and services follow the main stage structure.
+for x in (-20.6,-17.4,-14.2,-11.0,-7.8,-4.6,-1.4,1.8,5.0):
+    cube("Wall absorption cassette", (x,14.72,5.80), (2.94,.14,4.70), black, stage, .055)
+    for z in (3.66, 6.4, 8.03):
+        cube("Absorber module rail", (x,14.624,z), (2.88,.046,.031), metal, fine, .005)
+for y in (-11.7,-8.3,-4.9,-1.5,1.9,5.3,8.7,12.1):
+    cube("Wing-wall acoustic banner", (-21.73,y,6.06), (.16,2.73,4.20), dark, stage, .07)
+for x in (-18.6,-4.8):
+    cube("Overhead cable tray", (x,0,7.72), (.28,28,.065), black, fine)
+    for y in (-11.5,-6.5,-1.5,3.5,8.5,13.5):
+        bar("Cable tray suspension", (x,y,7.7), (x,y,8.45), .032, metal, fine)
+for y in (-9.51,-6.49):
+    cube("Acoustic portal jamb", (6.98,y,1.41), (.63,.115,2.82), black, stage, .022)
+    cube("Portal safety marker", (6.636,y,1.36), (.019,.065,2.35), amber, stage, .012)
+cube("Acoustic portal frame head", (6.98,-8,2.825), (.63,3.09,.095), black, stage)
+
 # The textured appearance of the LED concept is modeled on the panel surface.
 palette = [
     material("LED | Deep reef", (.018, .091, .115), .42, emission=.85),
@@ -285,11 +357,12 @@ for col in range(tiles):
     angle = -.99 + 1.98 * (col + .5) / tiles
     x = center[0] + radius * math.sin(angle)
     y = center[1] + radius * math.cos(angle)
-    curve = math.sin(col * .27) + .5 * math.cos(col * .63)
+    curve = math.sin(col * .33) + .55 * math.cos(col * .58)
+    ridge = 2.8 * math.exp(-((col - 9) / 3.8) ** 2) + 2.1 * math.exp(-((col - 22) / 6) ** 2)
     for row in range(rows):
         if row < 3 + curve:
             color_index = 0 if row < 1 or (row + col) % 5 == 0 else 1
-        elif row < 5 + curve:
+        elif row < 4.3 + curve + ridge:
             color_index = 2
         elif row < 7.7:
             color_index = 3
@@ -316,13 +389,24 @@ for x in (-13, -4.8):
         solid("Road case", (x, y, .40), (1.09, .68, .8), black, stage, .055)
         for side in (-.43, .43):
             cube("Road case aluminum edging", (x + side, y, .415), (.09, .695, .825), metal, stage, .022)
-for x in (-10.55, -7.05):
+for x in (-9.18, -8.42):
     cube("Camera dolly track", (x, -4.5, .028), (.065, 5.2, .055), black, stage, .018)
-solid("Dolly platform", (-8.80, -4.9, .21), (2.15, 1.10, .42), black, stage, .065)
+cube("Dolly platform", (-8.80, -4.9, .223), (1.14, 1.10, .14), black, stage, .065)
+blockers.append(("Dolly platform", (-8.80, -4.9, .21), (2.15, 1.10, .42)))
+for x in (-9.18,-8.42):
+    for y in (-5.28,-4.52):
+        wheel = cylinder("Dolly guide wheel", (x,y,.118), .109, .09, black, stage, vertices=12)
+        wheel.rotation_euler.y = math.pi/2
+cube("Hydraulic slider base", (-8.8,-4.9,.36), (.70,.64,.147), metal, stage, .044)
 cylinder("Camera pedestal", (-8.8, -4.9, .85), .16, .9, metal, stage)
 solid("Cinema camera body", (-8.8, -4.83, 1.46), (.48, .69, .45), black, stage, .05)
 lens = cylinder("Cinema lens", (-8.8, -4.41, 1.47), .19, .34, black, stage)
 lens.rotation_euler.x = math.pi / 2
+cube("Cinema lens matte box", (-8.8,-4.205,1.46), (.43,.105,.31), black, stage, .035)
+cube("Cinema lens centre glass", (-8.8,-4.148,1.46), (.22,.013,.16), glass, stage)
+cube("Camera operator monitor back", (-8.8,-4.88,1.88), (.58,.07,.34), black, stage, .042)
+cube("Camera operator monitor", (-8.8,-4.92,1.88), (.49,.015,.254), display, stage, .019)
+bar("Operator monitor pivot", (-8.8,-4.9,1.52), (-8.8,-4.9,1.79), .036, metal, stage)
 solid("Director's working table", (1.5, -2.3, .39), (2.2, .76, .78), oak, stage, .06)
 for x in (.8, 2.15):
     cube("Stage reference monitor", (x, -2.14, 1.18), (.67, .16, .43), black, stage, .03)
@@ -331,24 +415,75 @@ area("Volume turquoise spill", (-11, 7.6, 3.9), (-10, -4, .15), 2650, (.30, .86,
 area("Volume gold spill", (-4, 7.5, 4.9), (-6, -3, .2), 2200, (1, .53, .24), 6, "RECTANGLE", 2)
 area("Stage key softbox", (-10.2, -3.3, 6.8), (-8.5, -4.8, 1.2), 780, (.94, .77, .61), 2.4)
 
-# Arrival garden. Walkable aisle between fixed planters, with ground-level flush paving.
+# Foliage is modeled foliage geometry supported by irregular forks and stems.
+def foliage(name, origin, extent, count, group, rng, density):
+    vertices = [[], [], []]
+    faces = [[], [], []]
+    for index in range(count):
+        azimuth = index * 2.399963 + rng.uniform(-.39, .39)
+        azimuth_vector = Vector((math.cos(azimuth),math.sin(azimuth),0))
+        z = rng.uniform(-.89,.99)
+        horizontal = math.sqrt(1-z*z) * rng.uniform(.62,1.02)
+        point = Vector(origin) + Vector((extent[0]*horizontal*math.cos(azimuth),
+                                         extent[1]*horizontal*math.sin(azimuth), extent[2]*z))
+        tip_direction = Vector((azimuth_vector.x,azimuth_vector.y,rng.uniform(-.8,.95))).normalized()
+        cross = tip_direction.cross(Vector((0,0,1))).normalized()
+        length = density * rng.uniform(.53,1.37)
+        broad = length * rng.uniform(.26,.57)
+        tip = point + tip_direction*length
+        midrib = point + tip_direction*length*.48 + Vector((0,0,length*.16))
+        wing_l = point + tip_direction*length*.40 - cross*broad
+        wing_r = point + tip_direction*length*.40 + cross*broad
+        bucket = index % 3
+        offset = len(vertices[bucket])
+        vertices[bucket].extend((point, wing_l, midrib, tip, wing_r))
+        faces[bucket].extend(tuple(offset+j for j in face)
+                             for face in ((0,1,2),(1,3,2),(0,2,4),(2,3,4)))
+    for i, mat in enumerate(green):
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata(vertices[i], [], faces[i])
+        mesh.materials.append(mat)
+        obj = bpy.data.objects.new(f"{name} | leaf tone {i+1}", mesh)
+        group.objects.link(obj)
+
+def tapered_branch(name, start, tip, base, end, mat, group):
+    origin = Vector(start)
+    direction = Vector(tip)-origin
+    bpy.ops.mesh.primitive_cone_add(vertices=8,radius1=base,radius2=end,depth=direction.length,
+                                   location=origin+direction/2)
+    obj = relocate(bpy.context.object, group)
+    obj.rotation_euler = direction.to_track_quat("Z","Y").to_euler()
+    obj.name = name
+    obj.data.materials.append(mat)
+
+plant_rng = random.Random(612)
 for x in (-17.8, -10.3, -2.8, 4.7):
-    solid("Limestone terraced planter", (x, -17.05, .26), (5.85, 1.05, .52), limestone, front, .065)
-    cube("Planted soil inset", (x, -17.05, .53), (5.53, .87, .045), soil, front, .06)
+    solid("Limestone terraced planter", (x,-17.05,.26), (5.85,1.05,.52), limestone, front, .065)
+    cube("Planted soil inset", (x,-17.05,.53), (5.53,.87,.045), soil, front, .06)
     for i in range(8):
-        sx = x - 2.52 + i * .71
-        sphere("Laurel mound", (sx, -17.04 + random.uniform(-.12, .12), .69),
-               (.42, .34, random.uniform(.26, .47)), green[i % 3], front)
-for x, y, size in ((-20.8, -18.38, 1.0), (-5, -18.42, .85), (22.1, -17.7, 1.12),
-                   (-23.25, 1.3, 1.21), (23.4, 7.1, 1.06), (-23.4, 12, .92)):
-    solid("Tree curb", (x, y, .18), (1.8, 1.75, .36), travertine, front, .07)
-    cylinder("Oak trunk", (x, y, 1.42 * size), .16 * size, 2.6 * size, oak, front)
-    for i in range(13):
-        azimuth = i * 2.39996
-        spread = (i % 5) * .24 * size
-        xyz = (x + spread * math.cos(azimuth), y + spread * math.sin(azimuth),
-               (2.42 + random.uniform(0, 1.28)) * size)
-        sphere("Canopy cluster", xyz, (1.01 * size, .91 * size, .67 * size), green[i % 3], front)
+        sx = x-2.52+i*.71
+        center = (sx, -17.04+plant_rng.uniform(-.087,.087), plant_rng.uniform(.69,.84))
+        foliage("Understory foliage", center, (.31,.26,.15), 102, front, plant_rng, .14)
+        foliage("Compact understory foliage", center, (.31,.26,.15), 29, front, plant_rng, .19)
+for x,y,size in ((-20.8,-18.38,1.0),(-5,-18.42,.85),(22.1,-17.7,1.12),
+                 (-23.25,1.3,1.21),(23.4,7.1,1.06),(-23.4,12,.92)):
+    solid("Tree curb", (x,y,.18), (1.8,1.75,.36), travertine, front, .07)
+    trunk_base = (x,y,.31)
+    fork = (x+.12*size,y-.11*size,1.95*size)
+    crown = (x+.24*size,y+.10*size,3.55*size)
+    tapered_branch("Oak taper | trunk", trunk_base, fork, .12*size, .078*size, oak, front)
+    tapered_branch("Oak taper | inner leader", fork, crown, .086*size,.039*size,oak,front)
+    for i in range(8):
+        azimuth = i*2.399963
+        spread = (.64 + plant_rng.random()*.51)*size
+        center = (x+spread*math.cos(azimuth),y+spread*math.sin(azimuth),
+                  (2.30+plant_rng.random()*1.42)*size)
+        root = (fork[0],fork[1],fork[2]+(i%3)*.27*size)
+        elbow = tuple((a+b)/2 for a,b in zip(root,center))
+        tapered_branch("Oak taper | main fork", root, elbow, .05*size, .033*size, oak, front)
+        tapered_branch("Oak taper | fine fork", elbow, center, .038*size, .010*size, oak, front)
+        foliage("Branch foliage", center, (.61*size,.53*size,.43*size), 147, front, plant_rng, .22*size)
+        foliage("Compact branch foliage", center, (.61*size,.53*size,.43*size), 48, front, plant_rng, .31*size)
 for x in (-21, -14, -7, 0, 7, 20):
     cube("Flush wayfinding inset", (x, -19, .006), (.1, .69, .011), metal, fine)
 for x in (-17.8, -10.3, -2.8, 4.7):
@@ -363,7 +498,7 @@ def camera(name, xyz, aim, focal_length):
     obj.rotation_euler = (Vector(aim) - obj.location).to_track_quat("-Z", "Y").to_euler()
     return obj
 
-arrival_camera = camera("Arrival | Limestone and bronze", (30.2, -45.5, 9.1), (1, -2, 3.3), 43)
+arrival_camera = camera("Arrival | Limestone and bronze", (28, -49, 7.0), (0,-5.5,3.5), 37)
 stage_camera = camera("Volume | On the studio floor", (-16.4, -10.9, 3.0), (-6.6, 3.3, 2.95), 22)
 lobby_camera = camera("Production | Arrival lobby", (14.32, -14.45, 1.7), (14.86, -2.25, 1.18), 20)
 SCENE.camera = arrival_camera
@@ -386,7 +521,7 @@ SCENE.render.resolution_x = 3840
 SCENE.render.resolution_y = 2160
 SCENE.render.resolution_percentage = 100
 SCENE.render.engine = "BLENDER_EEVEE_NEXT"
-SCENE.eevee.taa_render_samples = 16
+SCENE.eevee.taa_render_samples = 12
 
 collision_material = material("Collision preview", (.72, .18, .1))
 cube("walkable_ground", (0, 0, -.18), (48, 36, .36), collision_material, collisions)
@@ -394,6 +529,10 @@ for name, position, size in blockers:
     cube("blocking_" + name, position, size, collision_material, collisions)
 collisions.hide_render = True
 collisions.hide_viewport = True
+for obj in front.objects:
+    if obj.name.startswith("Compact"):
+        obj.hide_render = True
+        obj.hide_set(True)
 
 def gltf_coords(xyz):
     x, y, z = xyz
@@ -445,6 +584,15 @@ navigation = {
     "blockers": [collision_record(item) for item in blockers],
 }
 (OUT / "majestic-studios.navigation.json").write_text(json.dumps(navigation, indent=2) + "\n")
+bpy.ops.object.select_all(action="DESELECT")
+for screen in bpy.data.screens:
+    for editing_area in screen.areas:
+        if editing_area.type == "VIEW_3D":
+            view = editing_area.spaces.active
+            view.region_3d.view_perspective = "CAMERA"
+            view.region_3d.view_camera_zoom = 14
+            view.overlay.show_overlays = False
+            view.shading.color_type = "MATERIAL"
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "majestic-studios.blend"))
 
@@ -461,9 +609,8 @@ def batch_export(objects, file, evaluate_bevels, preserve_fine=True, preserve_la
     for obj in selected:
         if not preserve_fine and obj.name in fine.objects:
             continue
-        if not preserve_landscape and obj.name.startswith(("Canopy cluster", "Laurel mound")):
-            if int(obj.name.rpartition(".")[-1]) % 2 if "." in obj.name else False:
-                continue
+        if not preserve_landscape and obj.name.startswith("Oak taper | fine fork"):
+            continue
         if obj.type not in {"MESH", "FONT"}:
             continue
         source = obj.evaluated_get(depsgraph) if evaluate_bevels or obj.type == "FONT" else obj
@@ -490,8 +637,9 @@ def batch_export(objects, file, evaluate_bevels, preserve_fine=True, preserve_la
             node = runtime_material.node_tree.nodes.get("Principled BSDF")
             node.inputs["Transmission Weight"].default_value = 0
             node.inputs["Emission Strength"].default_value = min(1, node.inputs["Emission Strength"].default_value)
-            for link in list(node.inputs["Normal"].links):
-                runtime_material.node_tree.links.remove(link)
+            for socket in ("Base Color", "Normal", "Roughness"):
+                for link in list(node.inputs[socket].links):
+                    runtime_material.node_tree.links.remove(link)
         mesh.materials.append(runtime_material)
         for polygon, smooth in zip(mesh.polygons, shading):
             polygon.use_smooth = smooth
@@ -507,9 +655,12 @@ def batch_export(objects, file, evaluate_bevels, preserve_fine=True, preserve_la
         bpy.data.meshes.remove(mesh)
     bpy.data.collections.remove(temporary)
 
-visuals = [obj for group in visual_groups for obj in group.objects]
+visuals = [obj for group in visual_groups for obj in group.objects
+           if not obj.name.startswith("Compact")]
 batch_export(visuals, "majestic-studios.desktop.glb", True)
-batch_export(visuals, "majestic-studios.mobile-vr.glb", False, False, False)
+compact_visuals = [obj for group in visual_groups for obj in group.objects
+                   if obj.name.startswith("Compact") or "foliage" not in obj.name]
+batch_export(compact_visuals, "majestic-studios.mobile-vr.glb", False, False, False)
 batch_export(collisions.objects, "majestic-studios.collision.glb", False)
 
 if "--render" in sys.argv:

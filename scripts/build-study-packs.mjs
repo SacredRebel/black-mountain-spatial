@@ -7,6 +7,8 @@ import {preflightGLB, validateCatalog} from '../twin/asset-preflight.mjs';
 import {createStudyCollision} from '../twin/architecture-study.mjs';
 
 const delivery = resolve(process.argv[2] || '../v21b-delivery');
+const assetVersion = process.argv[3] || '1.0.0';
+if (!/^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(assetVersion)) throw Error('Expected a numeric asset version');
 const packRoot = resolve('models/study-packs');
 const loader = new GLTFLoader();
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -78,6 +80,10 @@ for (const site of definitions) {
     const anchors=Array.isArray(metadata.anchors)
       ? metadata.anchors.map(({id,position})=>[id,position])
       : Object.entries(metadata.anchors);
+    const sourceFile = metadata.build_source || site.source;
+    if (typeof sourceFile !== 'string' || !/^[a-z][a-z0-9_]*\.py$/.test(sourceFile)) {
+      throw Error('Invalid Blender build source');
+    }
     const navigation_anchors=anchors.map(([id,position_m])=>({id,position_m}));
     for (const anchor of navigation_anchors) {
       try { physics.place(anchor.position_m); }
@@ -85,8 +91,8 @@ for (const site of definitions) {
     }
     prepared.push({
       site:{id:site.id,name:site.name,description:site.description,heading:site.heading,arrival:site.arrival},
-      asset:{id:site.id,version:'1.0.0',authority:'proposal',placement:null,units:'m',axes:'gltf-y-up',
-        source_sha256:hash(await readFile(join(delivery,site.id,site.source))),
+      asset:{id:site.id,version:assetVersion,authority:'proposal',placement:null,units:'m',axes:'gltf-y-up',
+        source_sha256:hash(await readFile(join(delivery,site.id,sourceFile))),
         material_refs:[],navigation_anchors,lods:[desktop,compact].map(({entry},level)=>({level,...entry})),
         collision:collision.entry,
         ...(ground?{study_ground:{visual:ground.entry,collision:groundCollision.entry}}:{})}

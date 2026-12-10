@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import {shadeStudySurfaces} from './study-surfaces.mjs';
+import {createStudyDaylight} from './study-daylight.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {createAssetSlot, fetchVerifiedGLB, selectLod} from './asset-preflight.mjs';
 
@@ -109,20 +111,22 @@ export function createStudyCollision(root) {
   };
 }
 
-export function createArchitectureStudy(scene, camera) {
-  const light = new THREE.HemisphereLight('#f4f4ff', '#60523d', 2.1);
-  const sun = new THREE.DirectionalLight('#ffe0ad', 2.6);
-  sun.position.set(-18, 22, 14);
-  light.layers.set(STUDY_LAYER);
-  sun.layers.set(STUDY_LAYER);
-  scene.add(light, sun);
+export function createArchitectureStudy(scene, camera, renderer) {
+  const daylight = createStudyDaylight(scene, renderer, STUDY_LAYER);
   const slot = createAssetSlot(value => {
     dispose(value.visual);
     dispose(value.collision);
   });
   let current = null;
+  const surfaceTime = {value: 0};
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   return {
     get active() { return current; },
+    updateLighting() {
+      if (!current) return;
+      surfaceTime.value = reducedMotion.matches ? 0 : performance.now() * .001;
+      daylight.update(current.position);
+    },
     goTo(id) {
       const anchor = current?.site.asset.navigation_anchors.find(point => point.id === id);
       if (!anchor) return false;
@@ -132,6 +136,7 @@ export function createArchitectureStudy(scene, camera) {
     clear() {
       current = null;
       slot.clear();
+      daylight.clear();
       camera.layers.set(0);
     },
     async enter(pack, site, compact) {
@@ -154,6 +159,7 @@ export function createArchitectureStudy(scene, camera) {
           const physics = createStudyCollision(collision);
           const position = physics.place(site.arrival.position_m);
           visual.traverse(object => object.layers.set(STUDY_LAYER));
+          shadeStudySurfaces(visual, compact, surfaceTime);
           return {site, visual, collision, physics, position, lod: lod.level};
         } catch (error) {
           dispose(visual);
@@ -168,6 +174,12 @@ export function createArchitectureStudy(scene, camera) {
       current = slot.value;
       scene.add(current.visual);
       camera.layers.set(STUDY_LAYER);
+      try {
+        daylight.enter(current.visual, current.position, compact);
+      } catch (error) {
+        daylight.clear();
+        console.warn('Study daylight unavailable:', error.message);
+      }
       return true;
     }
   };
