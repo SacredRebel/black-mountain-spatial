@@ -6,6 +6,8 @@ import bpy
 root = Path(__file__).resolve().parent
 scene = bpy.context.scene
 scene.render.resolution_percentage = int(os.environ.get("OAK_PERCENT", 100))
+if scene.render.resolution_percentage == 100:
+    scene.eevee.shadow_pool_size = "1024"
 scene.eevee.taa_render_samples = int(os.environ.get("OAK_SAMPLES", 12))
 scene.render.image_settings.file_format = "JPEG"
 scene.render.image_settings.quality = 93

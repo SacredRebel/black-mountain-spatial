@@ -16,7 +16,7 @@ Detailed lighting uses a small generated sky environment with filtered reflectio
 
 ## Asset revisions
 
-- Oak Sanctuary keeps the approved study slab and estate bounds. Its Blender pass adds material graph detail, glazing, pool coping, garden furniture and layered planting. Use the original editable Oak scene as the refinement input. With `OAK_BASE` set to the V21-B Oak directory, use `refine_oak.py` in Blender and run `export_oak.py` against the refined scene. Preserve the original collider and navigation data in the V21-B input.
+- Oak Sanctuary keeps the existing study slab and estate bounds. Its Blender pass adds material graph detail, glazing, pool coping, garden furniture and layered planting. Use the original editable Oak scene as the refinement input. With `OAK_BASE` set to the V21-B Oak directory, use `refine_oak.py` in Blender and run `export_oak.py` against the refined scene. Preserve the original collider and navigation data in the V21-B input.
 - Majestic Studios adds rain-screen geometry, glazing and canopy detailing, acoustic wall cassettes, production equipment and modeled planting. `build_majestic.py` writes both visual variants. The reviewed collider is retained.
 - Living Water adds rippled water, vertex colors for the lagoon depth gradient, detailed planting and shoreline edges. `build_living_water.py` writes both variants and the same walkable mesh. The detailed procedural bump materials remain in the Blender scene.
 
