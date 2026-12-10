@@ -459,7 +459,7 @@ def camera(name,loc,target,lens):
     cam.data.lens = lens
     return cam
 
-hero = camera("Hero | pavilion across water", (20.6,-24.0,6.35), (.2,.0,1.85), 31)
+hero = camera("Hero | pavilion across water", (18.5,-18.0,7.7), (.2,.0,1.55), 33)
 interior = camera("Interior | covered oculus court", (-5.5,-6,1.85), (1.1,1.7,1.93), 20)
 scene.camera = hero
 scene.render.engine = "CYCLES"
