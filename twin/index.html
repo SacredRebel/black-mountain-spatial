@@ -39,6 +39,16 @@ h2{font-size:15px;margin:0 0 6px;font-weight:700}
 #scen button[aria-pressed=true]{background:rgba(239,232,214,.12);color:var(--ink)}
 #scenDesc{top:72px;left:50%;transform:translateX(-50%);padding:8px 14px;max-width:min(640px,92vw);font-size:13px;text-align:center}
 #scenDesc b{color:var(--ink)}
+#study-ui{position:fixed;z-index:9;bottom:90px;right:12px;width:min(320px,calc(100% - 24px));padding:10px 12px}
+#study-ui summary{cursor:pointer;font-weight:700}
+body.in-study #study-ui{bottom:14px;max-height:calc(100% - 128px);overflow:auto}
+#study-ui select,#study-ui button{margin-top:6px;max-width:100%}
+#study-ui p{margin:6px 0 0}
+#study-ui select{width:100%}
+body.in-study :is(#mini,#left,#right,#layersBtn,#scenDesc,#top,#bottom){visibility:hidden}
+#study-ui a{color:var(--gold)}
+#study-ui [hidden]{display:none}
+@media(max-width:760px){#study-ui{bottom:134px;width:min(244px,calc(100% - 24px))}}
 </style>
 <header id="top" class="panel">
   <h1>Black Mountain Ranch · living twin</h1>
@@ -48,6 +58,23 @@ h2{font-size:15px;margin:0 0 6px;font-weight:700}
 </header>
 <nav id="scen" class="panel" aria-label="Scenario"></nav>
 <div id="scenDesc" class="panel"></div>
+<details id="study-ui" class="panel" hidden>
+  <summary>Architecture studies</summary>
+  <label for="study-destination">Synthetic destination</label>
+  <select id="study-destination"></select>
+  <button class="btn gold" id="study-enter" type="button">Visit</button>
+  <button class="btn" id="study-return" type="button" hidden>Return to landscape</button>
+  <button class="btn" id="study-turn" type="button" hidden>Turn 30°</button>
+  <button class="btn" id="study-eye" type="button" aria-pressed="false" hidden>Seated view</button>
+  <div id="study-waypoints" hidden>
+    <label for="study-anchor">Navigation point</label>
+    <select id="study-anchor"></select>
+    <button class="btn" id="study-jump" type="button">Go to point</button>
+  </div>
+  <a id="study-text" class="small" href="explore.html#architecture-studies">Text guide</a>
+  <p id="study-controls" class="small" hidden></p>
+  <p id="study-status" class="small" role="status"></p>
+</details>
 
 <style>
 #left{top:190px;left:12px;width:290px;max-height:calc(100% - 450px);overflow:auto;padding:10px 12px}
@@ -170,6 +197,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 import * as THREE from 'three';
 import {MapControls} from 'three/addons/controls/MapControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {readStudyPack, studyPackURL} from './study-pack.mjs';
 import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 const T0 = performance.now();
 {
@@ -241,14 +269,48 @@ function terrainGeo(H, nx, ny, x0, ytop, step){
   const idx = new Uint32Array((nx-1)*(ny-1)*6); let o=0;
   for (let i=0;i<ny-1;i++) for (let j=0;j<nx-1;j++){ const a=i*nx+j,b=a+1,c=a+nx,d=c+1; idx[o++]=a;idx[o++]=c;idx[o++]=b;idx[o++]=b;idx[o++]=c;idx[o++]=d; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3)); g.setAttribute('uv', new THREE.BufferAttribute(uv,2));
-  g.setIndex(new THREE.BufferAttribute(idx,1)); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+  g.setIndex(new THREE.BufferAttribute(idx,1)); g.computeVertexNormals(); return g;
 }
 prog(.82, 'Shaping the terrain…');
 const tgeo = mobile ? terrainGeo(H20, TR.nx20, TR.ny20, TR.x020, TR.ytop20, TR.step20) : terrainGeo(H10, TR.nx, TR.ny, TR.x0, TR.ytop, TR.step);
 const drapeImg = await new Promise((res, rej) => { const im = new Image(); im.onload=()=>res(im); im.onerror=rej; im.src='data/drape.jpg'; });
 const drapeTex = new THREE.Texture(drapeImg); drapeTex.colorSpace = THREE.SRGBColorSpace; drapeTex.anisotropy = 8; drapeTex.needsUpdate = true;
 const tmat = new THREE.MeshLambertMaterial({map:drapeTex});
-const terrain = new THREE.Mesh(tgeo, tmat);
+// Share the complete vertex data so tile edges retain the original normals and UVs.
+const terrain = new THREE.Group();
+{
+const terrainColumns = G.nx, terrainRows = G.ny;
+const terrainIndices = tgeo.index.array, terrainPositions = tgeo.attributes.position;
+const rowsPerTile = mobile ? 48 : 96;
+const vertex = new THREE.Vector3();
+for (let row=0; row<terrainRows-1; row+=rowsPerTile){
+  const rowEnd=Math.min(row+rowsPerTile,terrainRows-1);
+  for (let column=0; column<terrainColumns-1; column+=rowsPerTile){
+    const columnEnd=Math.min(column+rowsPerTile,terrainColumns-1);
+    const index=new Uint32Array((rowEnd-row)*(columnEnd-column)*6);
+    const bounds=new THREE.Box3();
+    let offset=0;
+    for(let i=row;i<rowEnd;i++){
+      const start=(i*(terrainColumns-1)+column)*6;
+      const end=start+(columnEnd-column)*6;
+      index.set(terrainIndices.subarray(start,end),offset);
+      offset+=end-start;
+    }
+    for(let i=row;i<=rowEnd;i++){
+      for(let j=column;j<=columnEnd;j++){
+        bounds.expandByPoint(vertex.fromBufferAttribute(terrainPositions,i*terrainColumns+j));
+      }
+    }
+    const geometry=new THREE.BufferGeometry();
+    for(const [name,attribute] of Object.entries(tgeo.attributes)) geometry.setAttribute(name,attribute);
+    geometry.setIndex(new THREE.BufferAttribute(index,1));
+    geometry.boundingBox=bounds;
+    geometry.boundingSphere=bounds.getBoundingSphere(new THREE.Sphere());
+    terrain.add(new THREE.Mesh(geometry,tmat));
+  }
+}
+tgeo.setIndex(null);
+}
 scene.add(terrain);
 { // skirt around the edge of the data and a far valley floor, so the ranch does not float
   const nx = mobile?TR.nx20:TR.nx, ny = mobile?TR.ny20:TR.ny, pos=tgeo.attributes.position, ring=[];
@@ -585,6 +647,7 @@ for (const v of T.vision){ if (v.x==null) continue; const [a,c]=S(v.x,v.y), z=hA
 
 function applyScenario(i){
   if (!Number.isInteger(i) || i<0 || i>=SCN.length) return;
+  if (studySession) leaveStudy();
   if (i!==scenIdx){
     resetInput(); clearDoor();
     if (inside && SCN.indexOf(inside.scenario)>i) exitBuilding();
@@ -728,6 +791,107 @@ fly.enableDamping = true; fly.maxPolarAngle = Math.PI*0.47; fly.minDistance = 25
 { const [ax,az]=S(T.spawn.x-600, T.spawn.y-900); fly.target.set(ax, hAt(T.spawn.x-600,T.spawn.y-900), az); camera.position.set(ax+1600, 2300, az+2400); fly.update(); }
 let mode='fly', yaw=0, pitch=0, walkPos={x:0,y:0,z:0}, keys={}, inside=null, floorN=0, guide=null, run=false;
 const EYE=1.7;
+let studies = null;
+let studySession = null;
+let studyRequest = 0;
+let seated = false;
+function clearStudyInteraction() {
+  resetInput();
+  clearDoor();
+  pending=null;
+  $('dlg').style.display='none';
+  noteMode=false;
+  renderer.domElement.style.cursor='';
+  if (document.pointerLockElement) document.exitPointerLock();
+}
+function leaveStudy(message='Returned to recorded terrain.') {
+  if (!studySession) return;
+  const session = studySession;
+  studySession = null;
+  ++studyRequest;
+  studies?.clear();
+  clearStudyInteraction();
+  document.body.classList.remove('in-study');
+  $('study-enter').disabled=false;
+  $('study-return').hidden=true;
+  $('study-turn').hidden=true;
+  $('study-eye').hidden=true;
+  $('study-waypoints').hidden=true;
+  $('study-controls').hidden=true;
+  $('study-status').textContent=message;
+  if (session.entered) startWalk(T.spawn.x,T.spawn.y,T.spawn.heading);
+}
+async function configureStudies() {
+  const params = new URLSearchParams(location.search);
+  try {
+    const pack = await readStudyPack(studyPackURL(params));
+    const {createArchitectureStudy}=await import('./architecture-study.mjs');
+    studies=createArchitectureStudy(scene,camera);
+    const select = $('study-destination');
+    pack.destinations.forEach((site, index)=>select.add(new Option(site.name, index)));
+    const selected=pack.destinations.findIndex(site=>site.asset.id===params.get('destination'));
+    if (selected>=0) {
+      select.selectedIndex=selected;
+      $('study-ui').open=true;
+    }
+    if (params.get('community')==='synthetic') $('study-text').href='explore.html?community=synthetic#architecture-studies';
+    $('study-status').textContent=pack.name + ' · local study ground';
+    $('study-ui').hidden=false;
+    $('study-return').onclick=()=>leaveStudy();
+    $('study-turn').onclick=()=>{resetInput(); yaw-=Math.PI/6;};
+    $('study-eye').onclick=()=>{
+      seated=!seated;
+      $('study-eye').setAttribute('aria-pressed', String(seated));
+    };
+    $('study-jump').onclick=()=>{
+      try {
+        if (!studies.goTo($('study-anchor').value)) return;
+        clearStudyInteraction();
+        $('study-status').textContent='Arrived at ' + $('study-anchor').selectedOptions[0].textContent + '.';
+      } catch {
+        $('study-status').textContent='This navigation point is unavailable.';
+      }
+    };
+    $('study-enter').onclick=async()=>{
+      const site=pack.destinations[select.selectedIndex];
+      if (!site) return;
+      if (studySession) leaveStudy();
+      const request=++studyRequest;
+      studySession={entered:false};
+      clearStudyInteraction();
+      $('study-enter').disabled=true;
+      $('study-return').hidden=false;
+      $('study-status').textContent='Verifying ' + site.name + '…';
+      const ready=await studies.enter(pack,site,mobile);
+      if (request!==studyRequest) return;
+      if (!ready) {
+        leaveStudy('Study unavailable. The landscape remains available. Select Visit to retry.');
+        return;
+      }
+      studySession.entered=true;
+      exitBuilding(true);
+      guide=null;
+      setMode('walk');
+      yaw=site.heading*Math.PI/180;
+      pitch=0;
+      $('floor').style.display='none';
+      document.body.classList.add('in-study');
+      sendPresence();
+      $('study-enter').disabled=false;
+      $('study-turn').hidden=false;
+      $('study-eye').hidden=false;
+      $('study-status').textContent=site.description;
+      $('study-anchor').replaceChildren(...site.asset.navigation_anchors.map(point=>
+        new Option(point.id.replaceAll('-',' ').replaceAll('_',' '),point.id)));
+      $('study-waypoints').hidden=false;
+      $('study-controls').textContent=mobile?'Use the stick to walk and drag to look.':'Use WASD to walk and drag to look.';
+      $('study-controls').hidden=false;
+      $('study-ui').open=false;
+    };
+  } catch (error) {
+    if (error.message !== 'Study pack unavailable') console.warn('Study catalog unavailable:', error.message);
+  }
+}
 function setMode(m){
   resetInput(); clearDoor();
   mode=m; fly.enabled = m==='fly';
@@ -739,10 +903,14 @@ function setMode(m){
     const [sx,sz]=S(walkPos.x,walkPos.y); fly.target.set(sx, walkPos.z, sz); camera.position.set(sx+260, walkPos.z+320, sz+380); fly.update(); }
 }
 function startWalk(x, y, heading){
+  if (studySession) {
+    leaveStudy();
+    return;
+  }
   exitBuilding(true);
   walkPos = {x, y, z:hAt(x,y)}; yaw = heading!=null ? -heading*Math.PI/180 : yaw; pitch = 0; guide=null; setMode('walk');
 }
-$('m-fly').onclick = () => { guide=null; setMode('fly'); };
+$('m-fly').onclick = () => { if (studySession) leaveStudy(); guide=null; setMode('fly'); };
 $('m-walk').onclick = () => { if (mode==='walk') return; const [mx,my]=M(fly.target.x, fly.target.z); startWalk(mode==='fly'?mx:walkPos.x, mode==='fly'?my:walkPos.y); };
 $('m-guide').onclick = () => { const p=T.walk_route.p; startWalk(p[0][0],p[0][1]); setMode('guide'); guide={i:0,t:0}; };
 $('tours').innerHTML += T.tours.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');
@@ -754,6 +922,7 @@ addEventListener('keydown', e => {
   if (e.repeat && /^(Key[VEN]|Digit[1-4])$/.test(e.code)) return;
   keys[e.code]=true;
   if (e.code==='KeyV') mode==='fly'?$('m-walk').click():$('m-fly').click();
+  if (studySession && e.code==='KeyN') return;
   if (e.code==='KeyE' && nearDoor) enterBuilding(nearDoor); else if (e.code==='KeyE' && inside) exitBuilding();
   if (/Digit[1-4]/.test(e.code)) applyScenario(+e.code.slice(5)-1);
   if (e.code==='KeyN') openNote(walkPos.x, walkPos.y); });
@@ -797,6 +966,7 @@ renderer.domElement.addEventListener('pointerup', e => {
 });
 function pickCenter(){ ray.setFromCamera(new THREE.Vector2(0,0), camera); pick(); }
 function pick(){
+  if (studySession) return;
   const hits = ray.intersectObjects([bRoot, groundRoot, terrain, pinRoot, markers, markersFar], true);
   for (const h of hits){ if (h.object.userData.batch!==undefined && h.face){ const b=T.buildings[h.object.geometry.attributes.bidx.getX(h.face.a)]; if (!b || !inScen(b) || hideData[b.i*4]) continue;
       if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,b.id); return; } inspectBuilding(b); return; }
@@ -871,6 +1041,17 @@ function stepWalk(dt){
     const sp = (keys.ShiftLeft||keys.ShiftRight||Math.hypot(joy.x,joy.y)>.95 ? 5.5 : 1.6) * (inside?0.8:1);
     // yaw 0 faces map north; forward vector in map = (-sin yaw, cos yaw)
     mvx = (f*-Math.sin(yaw) + s_*Math.cos(yaw))*sp*dt; mvy = (f*Math.cos(yaw) + s_*Math.sin(yaw))*sp*dt;
+    const study=studies?.active;
+    if (study) {
+      const scale=Math.max(1,Math.hypot(f,s_));
+      study.physics.move(study.position,mvx/scale,-mvy/scale);
+      camera.position.copy(study.position);
+      camera.position.y+=seated?1.2:EYE;
+      fwd.set(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
+      camera.lookAt(camera.position.clone().add(fwd));
+      $('here').textContent=study.site.name+' · synthetic study';
+      return;
+    }
     if (mvx||mvy){ const nx=walkPos.x+mvx, ny=walkPos.y+mvy;
       if (!blocked(nx,ny)){ walkPos.x=nx; walkPos.y=ny; } else if (!blocked(nx,walkPos.y)) walkPos.x=nx; else if (!blocked(walkPos.x,ny)) walkPos.y=ny; }
   }
@@ -938,7 +1119,7 @@ async function renderNoteList(){
 }
 function showNote(n){ showTab('not'); }
 let pending=null;
-function openNote(x,y,b){ if (!noteWriteAllowed(noteScope,noteEpoch)){ showTab('not'); return; } if (b && !T.buildings.some(q=>q.id===b && inScen(q))) return; resetInput(); pending={x,y,b,scen:SCN[scenIdx],scope:noteScope,epoch:noteEpoch}; $('noteWhere').textContent=`${fmt(hAt(x,y)*3.28084)} ft${b?' · on '+(T.buildings.find(q=>q.id===b)||{}).label:''} · while viewing ${T.scenarios[scenIdx].name}`; $('noteScopeText').textContent=noteScope==='shared'?'Submitting shares this community note with collaborators.':'Submitting stores this community note in this browser; it is not an authenticated private project.'; $('dlg').style.display='grid'; $('ntext').value=''; $('ntext').focus(); if (document.pointerLockElement) document.exitPointerLock(); }
+function openNote(x,y,b){ if (studySession) return; if (!noteWriteAllowed(noteScope,noteEpoch)){ showTab('not'); return; } if (b && !T.buildings.some(q=>q.id===b && inScen(q))) return; resetInput(); pending={x,y,b,scen:SCN[scenIdx],scope:noteScope,epoch:noteEpoch}; $('noteWhere').textContent=`${fmt(hAt(x,y)*3.28084)} ft${b?' · on '+(T.buildings.find(q=>q.id===b)||{}).label:''} · while viewing ${T.scenarios[scenIdx].name}`; $('noteScopeText').textContent=noteScope==='shared'?'Submitting shares this community note with collaborators.':'Submitting stores this community note in this browser; it is not an authenticated private project.'; $('dlg').style.display='grid'; $('ntext').value=''; $('ntext').focus(); if (document.pointerLockElement) document.exitPointerLock(); }
 $('ncancel').onclick = () => { pending=null; $('dlg').style.display='none'; };
 $('m-note').onclick = () => { if (mode==='fly'){ noteMode=true; renderer.domElement.style.cursor='crosshair'; $('prompt').style.display='block'; $('prompt').textContent='Click the ground where the note belongs'; setTimeout(()=>{ if(noteMode) $('prompt').style.display='none'; },3500); } else openNote(walkPos.x, walkPos.y); };
 $('noteForm').addEventListener('submit', async e => { e.preventDefault(); const text=$('ntext').value.trim(); if(!text || !pending || pending.scen!==SCN[scenIdx] || !noteWriteAllowed(pending.scope,pending.epoch)) return;
@@ -955,7 +1136,7 @@ if(noteScope==='local')try{ myItems = JSON.parse(localStorage.getItem('bmr-notes
 // presence: people walking the twin right now
 const peers={}; let room=null, lastPres=0; const avatars=new THREE.Group(); scene.add(avatars);
 function sendPresence(){ if (!room) return; const now=performance.now(); if (now-lastPres<300) return; lastPres=now;
-  try{ room.presence(mode==='fly'? {x:null} : {x:Math.round(walkPos.x*10)/10, y:Math.round(walkPos.y*10)/10, z:Math.round(walkPos.z*10)/10, yaw:Math.round(yaw*100)/100, s:scenIdx}); }catch(e){} }
+  try{ room.presence(mode==='fly'||studies?.active? {x:null} : {x:Math.round(walkPos.x*10)/10, y:Math.round(walkPos.y*10)/10, z:Math.round(walkPos.z*10)/10, yaw:Math.round(yaw*100)/100, s:scenIdx}); }catch(e){} }
 async function renderPeers(list){
   avatars.clear(); for (const k in peers) delete peers[k];
   const ids=list.filter(p=>!p.self).map(p=>p.userId||p.id).filter(Boolean); let ps={}; if (userNS&&ids.length){ try{ ps=await userNS.profiles(ids); }catch(e){} }
@@ -1008,7 +1189,7 @@ if(location.hash==='#perf'){
  live.style.margin='0';status.setAttribute('role','status');startButton.className=download.className='btn';startButton.textContent='Measure 10 seconds';download.textContent='Download measurement';download.disabled=true;
  panel.append(live,status,startButton,download);document.body.append(panel);
  let n=0,t0=performance.now(),previous=null,capture=null,report=null;
- const current=()=>({scenario:SCN[scenIdx],mode,width:innerWidth,height:innerHeight,pixel_ratio:renderer.getPixelRatio()});
+ const current=()=>({scenario:SCN[scenIdx],study:studies?.active?.site.asset.id??null,lod:studies?.active?.lod??null,mode,width:innerWidth,height:innerHeight,pixel_ratio:renderer.getPixelRatio()});
  const abort=()=>{if(!capture)return;capture=null;startButton.disabled=false;status.textContent='Measurement canceled; keep the same visible scenario, mode and viewport.';};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)abort()});
  startButton.onclick=()=>{if(document.hidden)return;report=null;download.disabled=true;capture={context:current(),samples:[],began:null,peak:{draw_calls:0,triangles:0,geometries:0,textures:0}};startButton.disabled=true;status.textContent='Measuring visible browser frames for 10 seconds…';};
@@ -1036,10 +1217,10 @@ if(location.hash==='#perf'){
 }
 
 let si=0; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
-applyScenario(si); renderPins();
+applyScenario(si); renderPins(); void configureStudies();
 $('loading').style.display='none'; const READY = performance.now();
 requestAnimationFrame(frame);
-window.__twin = {renderer, scene, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, get mode(){return mode}, get walkPos(){return walkPos}, camera, keys};
+window.__twin = {renderer, scene, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, get mode(){return mode}, get walkPos(){return walkPos}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
 }
 </script>
 </body>

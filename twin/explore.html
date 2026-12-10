@@ -24,11 +24,13 @@ button{cursor:pointer}button:disabled{opacity:.65;cursor:default}label{display:b
 <section class="panel" aria-labelledby="object-heading"><h2 id="object-heading">3. Inspect a conceptual object</h2><label for="filter">Filter by name, type or territory</label><input id="filter" type="search" placeholder="For example, estate or garden"><label for="object">Object in this scenario</label><select id="object"></select><p id="objectStatus" role="status"></p><dl id="objectFacts" class="metrics"></dl></section>
 <section class="panel" aria-labelledby="guide-heading"><h2 id="guide-heading">Ask the world guide</h2><p>Local, read-only answers from the displayed scenario and selected concept. Not a connected AI service or navigation controller.</p><form id="guideForm"><label for="guideQuestion">Ask about this world</label><input id="guideQuestion" maxlength="200" placeholder="What is this building?" required><button type="submit">Ask guide</button></form><p id="guideAnswer" role="status" aria-live="polite"></p><p id="guideSource" class="muted"></p><button id="guideAction" type="button" hidden></button></section>
 <section class="panel" aria-labelledby="draft-heading"><h2 id="draft-heading">4. Prepare a local design proposal</h2><p>Write a concept for the selected scenario or object. Nothing is sent to a server, saved automatically or shared with other people. Download your own copy before leaving. The downloaded file is not encrypted; avoid sensitive information on shared devices.</p><p id="draftTarget" class="warning" aria-live="polite"></p><form id="proposal"><label for="idea">Design idea or question</label><textarea id="idea" maxlength="1200" required></textarea><button id="download" type="submit">Download local proposal JSON</button><p id="draftStatus" role="status"></p></form><p class="muted">Playground project linking requires its reviewed authenticated service. This file is a local handoff only, not an imported or accepted Playground project.</p></section>
+<section class="panel" id="architecture-studies" aria-labelledby="architecture-heading" hidden><h2 id="architecture-heading">Architecture studies</h2><p>These destinations use synthetic study ground and have no assigned parcels.</p><div id="architecture-list"></div></section>
 <section class="panel"><h2>Data and limitations</h2><p id="version"></p><ul id="sources"></ul><p>Existing structure inventory, survey boundaries, water rights and capacity, engineering and approvals require further verification.</p></section>
 </div>
 </main>
 <script type="module">
 import {validateBundle,visibleObjects,localProposal,scenarioLabel,guideAnswer} from './explorer-model.mjs';
+import {readStudyPack, studyPackURL} from './study-pack.mjs';
 const $=id=>document.getElementById(id);
 const nameFor=id=>scenarioLabel(data.scenarios.find(s=>s.id===id));
 const paths={existing:'No proposed development is displayed. Missing building records do not mean there are no buildings on the land.',phase1:'Potential lower-tier planning pathway only; legal lot status, zoning clearance, infrastructure, hazards and applicable approvals still require confirmation.',phase2:'Potential discretionary review pathway; no conditional use permit or environmental approval is implied.',phase3:'Long-range planning option; potential land-use amendments and other approvals must be assessed by the relevant authorities.'};
@@ -64,6 +66,30 @@ $('guideAction').addEventListener('click',()=>{
 
 $('scenario').addEventListener('change',()=>{$('object').value='';render()});$('filter').addEventListener('input',renderObjects);$('object').addEventListener('change',renderObject);$('retry').addEventListener('click',load);
 $('proposal').addEventListener('submit',e=>{e.preventDefault();const text=$('idea').value.trim();if(!data||!text){txt('draftStatus','Enter a design idea first.');return;}let record;try{record=localProposal(data,data.scenarios[selected].id,$('object').value,text,snapshot,new Date().toISOString());}catch(e){txt('draftStatus','Cannot export: '+e.message);return;}const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=data.id+'-local-proposal.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);txt('draftStatus','Download requested. Check your browser downloads. Nothing was submitted.');});
+async function loadArchitecture(){
+ const params=new URLSearchParams(location.search);
+ try {
+  const pack=await readStudyPack(studyPackURL(params));
+  for(const site of pack.destinations){
+   const article=document.createElement('article'), heading=document.createElement('h3');
+   const description=document.createElement('p'), stops=document.createElement('p'), link=document.createElement('a');
+   heading.textContent=site.name;
+   description.textContent=site.description;
+   stops.textContent='Navigation points · '+site.asset.navigation_anchors.map(point=>point.id.replace(/[-_]/g,' ')).join(', ');
+   const url=new URL('./',location.href);
+   if(params.get('community')==='synthetic') url.searchParams.set('community','synthetic');
+   url.searchParams.set('destination',site.asset.id);
+   link.href=url.href;
+   link.textContent='Open '+site.name+' in the 3D twin';
+   article.append(heading,description,stops,link);
+   $('architecture-list').append(article);
+  }
+  $('architecture-studies').hidden=false;
+ } catch {
+  // The recorded-land browser works without an optional architecture pack.
+ }
+}
 load();
+void loadArchitecture();
 </script>
 </body></html>
