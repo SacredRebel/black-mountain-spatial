@@ -65,6 +65,7 @@ body.in-study :is(#mini,#left,#right,#layersBtn,#scenDesc,#top,#bottom){visibili
   <label for="study-quality">Graphics</label>
   <select id="study-quality">
     <option value="auto">Auto</option>
+    <option value="detailed">Detailed</option>
     <option value="compact">Compact</option>
   </select>
   <button class="btn gold" id="study-enter" type="button">Visit</button>
@@ -826,6 +827,12 @@ function leaveStudy(message='Returned to recorded terrain.') {
   $('study-status').textContent=message;
   if (session.entered) startWalk(T.spawn.x,T.spawn.y,T.spawn.heading);
 }
+function usesSoftwareGraphics() {
+  const context=renderer.getContext();
+  const info=context.getExtension('WEBGL_debug_renderer_info');
+  const name=context.getParameter(info?.UNMASKED_RENDERER_WEBGL??context.RENDERER);
+  return /swiftshader|llvmpipe|softpipe|software rasterizer|microsoft basic render/i.test(name);
+}
 async function configureStudies() {
   const params = new URLSearchParams(location.search);
   try {
@@ -867,7 +874,8 @@ async function configureStudies() {
       $('study-enter').disabled=true;
       $('study-return').hidden=false;
       $('study-status').textContent='Verifying ' + site.name + '…';
-      const compact=mobile || $('study-quality').value==='compact';
+      const quality=$('study-quality').value;
+      const compact=quality==='compact'||quality==='auto'&&(mobile||usesSoftwareGraphics());
       const ready=await studies.enter(pack,site,compact);
       if (request!==studyRequest) return;
       if (!ready) {

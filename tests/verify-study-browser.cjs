@@ -62,13 +62,14 @@ const captures=async(page,name)=>{
   snapshots.push({name,...counts});
 };
 async function enter(page,id,lod){
-  await page.evaluate(id=>{
+  await page.evaluate(({id,lod})=>{
     document.querySelector('#study-ui').open=true;
     const select=document.querySelector('#study-destination');
+    document.querySelector('#study-quality').value=lod===0?'detailed':'auto';
     select.selectedIndex=[...select.options].findIndex(o=>o.textContent.includes(id));
     if(select.selectedIndex<0) throw Error('Unavailable: '+id);
     document.querySelector('#study-enter').click();
-  },id);
+  },{id,lod});
   await page.waitForFunction(lod=>window.__twin?.study?.lod===lod ||
     document.querySelector('#study-status').textContent.startsWith('Study unavailable'),lod,{timeout:45000,polling:200});
   assert.equal(await page.evaluate(()=>window.__twin.study?.lod),lod,await page.locator('#study-status').textContent());
@@ -140,6 +141,16 @@ async function keyWalk(page,key,predicate,timeout=45000){
   assert.equal(await page.evaluate(()=>window.__twin.study),null);
   await captures(page,'landscape-after-return');
 
+  await page.evaluate(()=>{
+    document.querySelector('#study-quality').value='auto';
+    document.querySelector('#study-enter').click();
+  });
+  await page.waitForFunction(()=>window.__twin.study?.lod===1,null,{polling:200});
+  log('Auto selected compact geometry on software graphics');
+  await page.evaluate(()=>{
+    document.querySelector('#study-return').click();
+    document.querySelector('#study-quality').value='detailed';
+  });
   let failedRequest=false;
   await page.route('**/models/study-packs/models/living-water/lod-0.glb',route=>{
     failedRequest=true;

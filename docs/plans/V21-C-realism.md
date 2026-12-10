@@ -10,7 +10,7 @@ Install the unpacked V21-C directory using the existing pack builder.
 node scripts/build-study-packs.mjs /path/to/v21c-delivery 1.1.0
 ```
 
-Serve the checkout over localhost or HTTPS, then open `/twin/`. Choose a destination under **Architecture studies**, then **Visit**. Graphics uses the detailed variant on desktop and the compact variant on mobile. Choose **Compact** before visiting to skip desktop shadow and material detail work.
+Serve the checkout over localhost or HTTPS, then open `/twin/`. Choose a destination under **Architecture studies**, then **Visit**. Auto uses the detailed variant on hardware-backed desktop graphics and the compact variant on mobile or detected software graphics. Select **Detailed** or **Compact** before visiting to override Auto.
 
 Detailed lighting uses a small generated sky environment with filtered reflections, cached local sun shadows, and tiled material relief for the architectural surfaces. The compact variant keeps daylight, reflections and water ripples. Water animation honors reduced-motion preference. Geographic view settings are restored when the study is cleared.
 
