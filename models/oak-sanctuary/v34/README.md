@@ -43,6 +43,19 @@ The generator is deterministic (fixed seeds). Render noise is seeded per image r
 - Known geometry deficiency (visible in section A-A): at the south gallery, the wing roof (+7.4 m) and the great-room shell overhang (+6.7 m) meet at different heights, leaving an unresolved slot. The next revision closes it, for example by extending the wing roof to the gallery void line.
 - Hills, terrain and orientation are synthetic. Nothing is surveyed, georeferenced, sited, entitled or engineered. Every structural statement in `schedules.json` is a concept awaiting a licensed architect and engineers.
 
+## Batch 2 (V34-ARCH + V34-B convergence, 2026-12-11)
+
+Same model, same program (1,114.73 m² measured), revised in place. Run `render_batch2.sh`.
+
+- **Roof junction closed.** Where the wing-roof band reaches the great-room shell, the shell soffit now rises smoothly from the +6.80 m spring line to the wing-roof soffit (+7.2 to +7.5 m around the rim; +7.40 m at the south gallery), and takes the wing roof's thickness. The wing roof is clipped to the same ellipse (`s > 1.25`) as the shell edge (`s = 1.27`), so the two surfaces overlap by about 0.13 m. Checked at 2,444 rim samples where both roofs exist: soffit and top surfaces agree within 0.01 m. The gallery void walls rise to +7.40 m into the shell. The rim fascia remains only where the shell edge is free. See `JN_S`, `JN_CLIP`, `jn_w` in `build_oak_v34.py` and section A-A.
+- **Kitchen and dining (ground, east):** curved natural-oak pantry walls, a quartzite counter with a full-height splash, a sculpted plaster hood, floating shelves with light lines, a walnut island with quartzite waterfall ends, sink and bronze tap, four stools and three rattan pendants. Also an oval walnut dining table for eight under a four-pendant cluster.
+- **Primary suite (upper, west):** a bed on a curved headboard wall, a dressing room behind it with wardrobes and a marble-topped island, and reading chairs at the pond glazing.
+- **Luxury baths, in both apse ends (primary upper west, guest ground east):** a marble floor and cladding, a floating walnut double vanity with a mirror and concealed light, a walk-in shower with a low-iron glass screen, a marble bench and a bronze rain head, and a freestanding oval stone tub on the pond glazing with a bronze floor filler.
+- **Defect fixed from batch 1:** two terrace olive trees, at (-17.5, 13.5) and (16.8, 13.2), stood inside the apse wings and grew through the spa and the bath rooms. They now stand on the pond terraces at 3.0 m.
+- **New views:** `07_kitchen_dining`, `08_primary_suite`, `09_primary_bath`, `10_poolside` and `12_cutaway_upper`.
+- **Still not detailed:** WC compartments, the wellness spa interior, the library, guest suites 2-3, the garage and service court, the outdoor kitchen and the fire features.
+- **Renderer:** still `pt.c`, not Cycles. The batch 2 session had no Blender, because `pip install bpy` is blocked by network policy there. The OBJ (`--obj`) is the hand-off to a Blender-capable session, which imports it with `production/` (V34-B) and saves the `.blend` master.
+
 ## Artifact storage
 
 Rendered PNGs, the scene binary, the OBJ and the plan drawings exist in the producing session and in the founder's chat. There is no approved private storage location yet, so they are **not** in any repository, release or LFS store. Everything can be regenerated from this source with the commands above. This blocker is recorded in lemuria-life #33.

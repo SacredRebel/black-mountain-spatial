@@ -65,6 +65,11 @@ M_BOOKS   = mat("Book spines", 0, 2, (.45, .32, .24), .8)
 M_PLANTER = mat("Terracotta planter", 0, 2, (.55, .36, .25), .8, bump=.5)
 M_BLACK   = mat("Matte black metal", 0, 0, (.04, .04, .04), .5, .6)
 M_KITCHEN_STONE = mat("Quartzite counters", 0, 5, (.86, .82, .76), .25, scale=2.)
+# V34 batch 2 interiors
+M_MARBLE  = mat("Honed warm-white marble slab", 0, 5, (.90, .87, .82), .18, scale=2.4, bump=.2)
+M_MIRROR  = mat("Silvered mirror", 0, 0, (.92, .92, .90), .02, 1.0)
+M_COVE    = mat("Warm concealed linear light", 3, 0, (0, 0, 0), emit=(7, 4.4, 2.1))
+M_WALNUT  = mat("Oiled walnut joinery", 0, 3, (.22, .13, .08), .4, bump=.3)
 
 # ---------------------------------------------------------------- mesh
 class Mesh:
@@ -492,7 +497,8 @@ for xy, closed in loops(f_upper):
     for run in runs_of(xy, closed, (sd >= 0) & ~void):
         stone_wall(run, FTF, 2 * FTF - .1, .45, f_upper, slot_every=6.0)
     for run in runs_of(xy, closed, void):
-        stone_wall(run, FTF, 2 * FTF - .1, .3, f_upper, m_out=M_PLASTER, slots=False)
+        # gallery void walls rise into the raised junction soffit (batch 2) so no clerestory slot remains
+        stone_wall(run, FTF, 2 * FTF + .4, .3, f_upper, m_out=M_PLASTER, slots=False)
 
 # --- Great room: elliptical glazed drum + vault
 mesh.group("Great room | curved glazing")
@@ -516,21 +522,54 @@ for run in split_runs(pe, ~outside_band):
         i = min(np.searchsorted(s, q), len(run) - 1)
         cylinder(run[i][0], run[i][1], 0, FTF - .3, .16, .16, M_OAK, n=14)
 
+# Wing-roof height fields (defined here so the great-room shell can meet them).
+def wing_roof_bot(x, y):
+    th, r = polar(np.array([x, y]))
+    ang = abs(float(th) + math.pi / 2)
+    base = 2 * FTF + .05 + .35 * math.cos(ang * 2.2)
+    rin = float(band_inner(th))
+    lift = .55 * max(0., (rin + 1.5 - float(r)) / 5.7) ** 1.6   # edge lifts toward the pond
+    return base + lift
+def wing_roof_top(x, y):
+    th, r = polar(np.array([x, y])); rin = float(band_inner(th))
+    d = min(max(0., float(r) - (rin - 4.2)), max(0., float(band_outer(th)) + .8 - float(r)))
+    return wing_roof_bot(x, y) + min(.5, .12 + .18 * d)
+
+# V34 batch 2 roof junction: the batch-1 shell rim curled down to ~+6.7 m while the
+# wing-roof soffit sat at ~+7.4 m on the same plan line, leaving an open slot over
+# the south gallery (section A-A). Wherever the wing-roof band reaches the shell
+# (weight JN_W), the shell soffit now rises smoothly from the spring line to the
+# wing soffit at s = JN_S and takes the wing roof's thickness, and the wing roof is
+# clipped to s > JN_CLIP on the same ellipse so the two shells overlap by ~0.13 m.
+JN_S, JN_CLIP = 1.27, 1.25
+def jn_w(x, y):
+    # 1 wherever the wing roof exists (v > 0), fading to 0 over 1.5 m beyond its free edge
+    v = float(f_band(np.array([x, y]), SPAN_U + .09, -4.2, .8))
+    return min(1., max(0., 1 + v / 1.5))
+def jn_u(s):
+    u = min(1., max(0., (s - 1) / (JN_S - 1))); return u * u * (3 - 2 * u)
 def vault_z(x, y):
     s = float(ell_s(np.array([x, y])))
     if s <= 1: return ELL_SPRING + 2.0 * (1 - s * s) ** .6
-    return ELL_SPRING - .55 * (s - 1) / .3 * (s - 1)   # soffit curling down beyond the glass
+    down = ELL_SPRING - .55 * (s - 1) / .3 * (s - 1)   # soffit curling down beyond the glass
+    w = jn_w(x, y)
+    if w <= 0: return down
+    up = ELL_SPRING + (wing_roof_bot(x, y) - ELL_SPRING) * jn_u(s)
+    return down + (up - down) * w
 OC_S = .30
 def f_ceiling(xy):
     s = ell_s(xy)
-    return np.minimum((1.27 - s), (s - OC_S)) * min(G_A, G_B)
+    return np.minimum((JN_S - s), (s - OC_S)) * min(G_A, G_B)
 mesh.group("Great room | vaulted cedar ceiling")
 region_surface(f_ceiling, vault_z, M_SOFFIT, -16, 16, -6.5, 14.5, cell=.18, down=True,
                uv_fn=lambda x, y: (math.atan2((y - G_C[1]) / G_B, (x - G_C[0]) / G_A) * 9.0, float(ell_s(np.array([x, y]))) * 9.0))
 ROOF_T = .55
 def roof_z(x, y):
     s = float(ell_s(np.array([x, y])))
-    th = ROOF_T * min(1, max(.18, (1.27 - s) / .35))
+    th = ROOF_T * min(1, max(.18, (JN_S - s) / .35))
+    if s > 1:
+        k = jn_w(x, y) * jn_u(s)
+        th = th + ((wing_roof_top(x, y) - wing_roof_bot(x, y)) - th) * k
     return vault_z(x, y) + th
 mesh.group("Great room | sculptural roof shell")
 segs_r = region_surface(f_ceiling, roof_z, M_SEDUM, -16, 16, -6.5, 14.5, cell=.25)
@@ -547,8 +586,11 @@ for sv, mm in [(1.27, M_PLASTER_EXT), (OC_S, M_OAK)]:
         cz = zt.max() + .2; ctr = mesh.v((G_C[0], G_C[1], cz + .15))
         ring = [mesh.v((p[0], p[1], cz)) for p in pr]
         for i in range(len(ring) - 1): mesh.tri(ctr, ring[i], ring[i + 1], M_GLASS)
-    else:
-        sweep(pr, zb - .02, zt, .06, mm, mm, ends=False)
+    else:   # rim fascia only where the shell edge is free (not under the wing-roof junction)
+        free = np.array([jn_w(*p) < .5 for p in pr])
+        for run in split_runs(pr, free):
+            i0 = np.array([np.argmin(np.linalg.norm(pr - q, axis=1)) for q in run])
+            sweep(run, zb[i0] - .02, zt[i0], .06, mm, mm, ends=False)
 # radiating glulam ribs under the vault
 for k in range(28):
     a = 2 * math.pi * k / 28
@@ -559,18 +601,7 @@ for k in range(28):
 # --- Wing roofs: flowing thin shell with cedar soffit, cantilevered toward pond
 mesh.group("Wing roofs | flowing shell")
 def f_wingroof(xy):
-    return np.minimum(f_band(xy, SPAN_U + .09, -4.2, .8), -f_ell(xy, UP_GROW + .6))
-def wing_roof_bot(x, y):
-    th, r = polar(np.array([x, y]))
-    ang = abs(float(th) + math.pi / 2)
-    base = 2 * FTF + .05 + .35 * math.cos(ang * 2.2)
-    rin = float(band_inner(th))
-    lift = .55 * max(0., (rin + 1.5 - float(r)) / 5.7) ** 1.6   # edge lifts toward the pond
-    return base + lift
-def wing_roof_top(x, y):
-    th, r = polar(np.array([x, y])); rin = float(band_inner(th))
-    d = min(max(0., float(r) - (rin - 4.2)), max(0., float(band_outer(th)) + .8 - float(r)))
-    return wing_roof_bot(x, y) + min(.5, .12 + .18 * d)
+    return np.minimum(f_band(xy, SPAN_U + .09, -4.2, .8), (ell_s(xy) - JN_CLIP) * min(G_A, G_B))
 region_surface(f_wingroof, wing_roof_bot, M_SOFFIT, -42, 42, -9, 16, cell=.3, down=True,
                uv_fn=lambda x, y: (float(polar(np.array([x, y]))[0]) * 24., float(polar(np.array([x, y]))[1])))
 region_surface(f_wingroof, wing_roof_top, M_SEDUM, -42, 42, -9, 16, cell=.35)
@@ -687,19 +718,7 @@ for (x, y) in [(-3.2, 5.6), (3.2, 5.6)]:
 rbox(RUG_C[0], RUG_C[1] + 2.75, .38, 3.2, .45, .76, M_OAK, rot=0.)
 for (x, y) in [(-3.6, 10.2), (5.8, 8.4)]:
     cylinder(x, y, 0, .7, .45, .32, M_PLANTER, n=22)
-# dining (east) visible through columns
-for (x, y) in [(10.5, 2.6)]:
-    rbox(x, y, .74, 3.4, 1.2, .06, M_OAK, rot=.35)
-    for k in range(4):
-        for sgn in (-1, 1):
-            ox = -1.2 + .8 * k
-            cx, cy = x + ox * math.cos(.35) - sgn * .9 * math.sin(.35), y + ox * math.sin(.35) + sgn * .9 * math.cos(.35)
-            rbox(cx, cy, .45, .5, .5, .1, M_LINEN, rot=.35)
-            rbox(cx + sgn * .22 * math.sin(.35), cy - sgn * .22 * math.cos(.35) * -1, .72, .48, .08, .5, M_OAK, rot=.35)
-    rbox(x, y, .37, .6, .6, .72, M_OAK, rot=.35)
-# kitchen island & cabinetry (east wing)
-rbox(15.2, 4.2, .48, 4.2, 1.2, .96, M_OAK, rot=.55)
-rbox(15.2, 4.2, .98, 4.3, 1.3, .05, M_KITCHEN_STONE, rot=.55)
+# (batch-1 placeholder dining table and box island replaced by the detailed kitchen below)
 # pendants: handwoven shades over the seating area
 for (x, y, z, r) in [(-.9, 4.3, 4.6, .55), (1.1, 3.8, 5.2, .7), (.2, 5.8, 4.3, .45)]:
     sphere(x, y, z, r, M_RATTAN, nu=28, nv=16, sz=.85)
@@ -715,13 +734,191 @@ mesh.group("Provisional room furnishing")
 def room_pt(th, rfrac, upper=False):
     ri = float(band_inner(th)) + (UP_IN if upper else 0); ro = float(band_outer(th)) + (UP_OUT if upper else -.5)
     r = ri + (ro - ri) * rfrac; return C + np.array([math.cos(th), math.sin(th)]) * r, th + math.pi / 2
-for th in [-math.pi / 2 - .85, -math.pi / 2 + .85]:
+for th in [-math.pi / 2 + .85]:   # guest suite 3 bed (primary suite now detailed below)
     (p, rot) = room_pt(th, .55, True)
     rbox(p[0], p[1], FTF + .25, 2.2, 2.3, .5, M_LINEN_W, rot=rot)
     rbox(p[0] - math.sin(rot) * -1.25, p[1] + math.cos(rot) * -1.25 * -1, FTF + .8, 2.3, .15, 1.2, M_OAK, rot=rot)
 for th in [-math.pi / 2 - .9]:
     (p, rot) = room_pt(th, .5)
     rbox(p[0], p[1], .25, 4.5, 2.6, .5, M_TRAV_IN, rot=rot)  # spa plinth
+
+# ---------------------------------------------------------------- V34 batch 2 detailed rooms
+# Kitchen + dining (ground, east), primary suite with dressing room and bath (upper, west
+# apse), guest suite 1 bed and bath (ground, east apse). Positions are polar (off = angle
+# from due south about the crescent centre C, r = radius); wall faces come from the same
+# fields that built the facades, so joinery follows the curved and apse-rounded walls.
+def PO(off, r):
+    th = -math.pi / 2 + off; return C + np.array([math.cos(th), math.sin(th)]) * r
+def r_edge(off, field, outer=True):
+    th = -math.pi / 2 + off; d = np.array([math.cos(th), math.sin(th)])
+    rs = np.linspace(12, 34, 1101); inside = np.nonzero(field(C + rs[:, None] * d) > 0)[0]
+    return float(rs[inside[-1]] if outer else rs[inside[0]])
+def edge_arc(off0, off1, field, d, outer=True, n=36):
+    offs = np.linspace(off0, off1, n)
+    return np.array([PO(o, r_edge(o, field, outer) + (-d if outer else d)) for o in offs])
+def arc(off0, off1, r, n=36):
+    return np.array([PO(o, r) for o in np.linspace(off0, off1, n)])
+def loc(cx, cy, a, lx, ly):
+    return cx + lx * math.cos(a) - ly * math.sin(a), cy + lx * math.sin(a) + ly * math.cos(a)
+def pendant(x, y, z, r, zc, m=None):
+    sphere(x, y, z, r, M_RATTAN if m is None else m, nu=24, nv=14, sz=.85)
+    sphere(x, y, z, .07, M_BULB)
+    cylinder(x, y, z + r * .85, zc, .006, .006, M_BLACK, n=6, cap=False)
+def chair(x, y, z0, a, back=True):
+    """Upholstered dining chair; local +x is the direction the sitter faces."""
+    for (lx, ly) in [(.2, .2), (.2, -.2), (-.2, .2), (-.2, -.2)]:
+        px, py = loc(x, y, a, lx, ly); cylinder(px, py, z0, z0 + .42, .018, .018, M_WALNUT, n=8)
+    rbox(x, y, z0 + .46, .5, .5, .09, M_LINEN, rot=a)
+    if back:
+        bx, by = loc(x, y, a, -.24, 0); rbox(bx, by, z0 + .74, .07, .48, .5, M_LINEN, rot=a)
+def armchair(x, y, z0, a):
+    rbox(x, y, z0 + .2, .85, .85, .3, M_LINEN_W, rot=a)
+    rbox(x, y, z0 + .42, .7, .7, .16, M_LINEN_W, rot=a)
+    bx, by = loc(x, y, a, -.36, 0); rbox(bx, by, z0 + .62, .16, .85, .56, M_LINEN_W, rot=a)
+    for s_ in (-1, 1):
+        ax, ay = loc(x, y, a, 0, s_ * .38); rbox(ax, ay, z0 + .5, .85, .14, .34, M_LINEN_W, rot=a)
+def bed(off, r_head, z0, w=2.0, L=2.2):
+    """King bed, head toward larger r, foot toward the pond."""
+    a = off + math.pi  # local +x = tangential, +y = radial outward (toward the head wall)
+    c = PO(off, r_head - L / 2 - .1)
+    rbox(c[0], c[1], z0 + .17, w + .3, L + .2, .26, M_WALNUT, rot=a)
+    rbox(c[0], c[1], z0 + .43, w, L, .26, M_LINEN_W, rot=a)
+    fx, fy = loc(c[0], c[1], a, 0, -L / 2 + .45); rbox(fx, fy, z0 + .58, w + .06, .75, .05, M_LINEN, rot=a)
+    for lx in (-.5, .5):
+        px, py = loc(c[0], c[1], a, lx, L / 2 - .3); rbox(px, py, z0 + .66, .75, .4, .2, M_LINEN_W, rot=a)
+    h = PO(off, r_head + .02); rbox(h[0], h[1], z0 + .7, w + 1.1, .12, 1.4, M_LINEN, rot=a)
+    for s_ in (-1, 1):   # walnut nightstands with linen-shaded lamps
+        nx, ny = loc(c[0], c[1], a, s_ * (w / 2 + .55), L / 2 - .3)
+        rbox(nx, ny, z0 + .25, .55, .45, .5, M_WALNUT, rot=a)
+        cylinder(nx, ny, z0 + .5, z0 + .78, .07, .05, M_CERAMIC, n=14)
+        sphere(nx, ny, z0 + .86, .05, M_BULB)
+        cylinder(nx, ny, z0 + .76, z0 + .98, .19, .15, M_LINEN_W, n=20, cap=False)
+    rug = PO(off, r_head - L / 2 - .4); rbox(rug[0], rug[1], z0 + .008, w + 1.8, L + 1.6, .016, M_RUG, rot=a)
+
+def bath_suite(z0, field, wall_t, sgn, o_part, o_tub, o_van, o_shw, ceil):
+    """Luxury bath in an apse end. sgn=-1 west wing, +1 east wing (offs given as magnitudes)."""
+    S = lambda o: sgn * o
+    def fb(xy):   # bath floor field: inside the storey field and beyond the partition angle
+        th, r = polar(xy); off = th + math.pi / 2
+        return np.minimum(field(xy), (sgn * off - o_part - .01) * r)
+    region_surface(fb, lambda x, y: z0 + .006, M_MARBLE, -42, 42, -8, 26, cell=.2, smooth=False)
+    # marble-clad outer wall, floating walnut double vanity, mirror, concealed light
+    o0, o1 = S(o_van[0]), S(o_van[1])
+    sweep(edge_arc(S(o_part + .02), S(o_shw[1]), field, wall_t + .01), z0, z0 + 2.7, .02, M_MARBLE, M_MARBLE)
+    sweep(edge_arc(o0, o1, field, wall_t + .80), z0 + .22, z0 + .82, .55, M_WALNUT, M_WALNUT)
+    sweep(edge_arc(o0, o1, field, wall_t + .79), z0 + .82, z0 + .87, .6, M_MARBLE, M_MARBLE)
+    sweep(edge_arc(o0, o1, field, wall_t + .85), z0 + .19, z0 + .21, .35, M_COVE, M_COVE)
+    sweep(edge_arc(o0 + S(.004), o1 - S(.004), field, wall_t + .03), z0 + 1.1, z0 + 2.1, .015, M_MIRROR, M_MIRROR)
+    sweep(edge_arc(o0, o1, field, wall_t + .1), z0 + 2.16, z0 + 2.19, .1, M_COVE, M_COVE)
+    for f in (.3, .7):
+        o = o0 + (o1 - o0) * f; p = PO(o, r_edge(o, field) - wall_t - .82)
+        sphere(p[0], p[1], z0 + .87, .23, M_CERAMIC, sz=.45)
+        q = PO(o, r_edge(o, field) - wall_t - .5)
+        tube([(q[0], q[1], z0 + .87), (q[0], q[1], z0 + 1.12), ((q[0] + p[0]) / 2, (q[1] + p[1]) / 2, z0 + 1.15)], [.015, .015, .012], M_BRONZE, n=8)
+    # walk-in shower in the apse tip: marble bench, low-iron glass screen, bronze rain head
+    s0, s1 = S(o_shw[0]), S(o_shw[1])
+    sweep(edge_arc(s0, s1, field, wall_t + .25, n=16), z0, z0 + .45, .4, M_MARBLE, M_MARBLE)
+    gl = edge_arc(s0, s1, field, wall_t + 2.1, n=16)
+    Pg = np.zeros((len(gl), 2, 3)); Pg[:, 0, :2] = gl; Pg[:, 1, :2] = gl; Pg[:, 0, 2] = z0 + .02; Pg[:, 1, 2] = z0 + 2.15
+    add_grid(Pg, None, np.zeros((len(gl), 2, 2)), M_GLASS)
+    sweep(gl, z0 + 2.13, z0 + 2.17, .03, M_BRONZE, M_BRONZE)
+    rh = PO((s0 + s1) / 2, r_edge((s0 + s1) / 2, field) - wall_t - 1.1)
+    cylinder(rh[0], rh[1], z0 + 2.38, z0 + 2.42, .2, .2, M_BRONZE, n=24)
+    cylinder(rh[0], rh[1], z0 + 2.42, ceil, .012, .012, M_BRONZE, n=6, cap=False)
+    # freestanding oval stone tub on the pond glazing, floor-mounted bronze filler
+    ot = S(o_tub); tc = PO(ot, r_edge(ot, field, outer=False) + 1.35); a = -math.pi / 2 + ot + math.pi / 2
+    e = np.linspace(0, 2 * math.pi, 64)
+    ring = np.stack([tc[0] + .92 * np.cos(e) * math.cos(a) - .47 * np.sin(e) * math.sin(a),
+                     tc[1] + .92 * np.cos(e) * math.sin(a) + .47 * np.sin(e) * math.cos(a)], -1)
+    sweep(ring, z0, z0 + .58, .07, M_CERAMIC, M_CERAMIC, ends=False)
+    def f_tub(xy, k=1.):
+        dx, dy = xy[..., 0] - tc[0], xy[..., 1] - tc[1]
+        u = dx * math.cos(a) + dy * math.sin(a); v = -dx * math.sin(a) + dy * math.cos(a)
+        return 1 - np.hypot(u / (.9 * k), v / (.45 * k))
+    region_surface(f_tub, lambda x, y: z0 + .1, M_CERAMIC, tc[0] - 1.2, tc[0] + 1.2, tc[1] - 1.2, tc[1] + 1.2, cell=.05, smooth=False)
+    region_surface(lambda xy: f_tub(xy, .97), lambda x, y: z0 + .47, M_WATER, tc[0] - 1.2, tc[0] + 1.2, tc[1] - 1.2, tc[1] + 1.2, cell=.05, smooth=False)
+    fx, fy = loc(tc[0], tc[1], a, 1.25, 0); hx, hy = loc(tc[0], tc[1], a, .85, 0)
+    tube([(fx, fy, z0), (fx, fy, z0 + .95), ((fx + hx) / 2, (fy + hy) / 2, z0 + 1.02), (hx, hy, z0 + .92)], [.03, .03, .022, .02], M_BRONZE, n=8)
+    pendant(tc[0], tc[1], z0 + 2.35, .3, ceil)
+    # bath partition with a door from the dressing side
+    ri, ro = r_edge(S(o_part), field, False), r_edge(S(o_part), field)
+    radial_wall(-math.pi / 2 + S(o_part), z0, ri - float(band_inner(-math.pi / 2 + S(o_part))) + .05,
+                ro - float(band_outer(-math.pi / 2 + S(o_part))) - wall_t, door=ro - wall_t - ri - 2.2, h=ceil - z0)
+
+mesh.group("Kitchen | joinery, island, dining")
+fG_ = lambda xy: f_band(xy, SPAN_G)
+K0, K1 = .455, .645
+sweep(edge_arc(K0, K1, fG_, .5 + .33), 0, .1, .5, M_BLACK, M_BLACK)                      # recessed plinth
+for (o0, o1) in [(K0, .50), (.60, K1)]:                                                     # tall oak pantry walls
+    sweep(edge_arc(o0, o1, fG_, .5 + .33, n=10), .1, 2.75, .64, M_OAK_LIGHT, M_OAK_LIGHT)
+sweep(edge_arc(.50, .60, fG_, .5 + .33, n=16), .1, .88, .62, M_OAK_LIGHT, M_OAK_LIGHT)     # base run
+sweep(edge_arc(.50, .60, fG_, .5 + .34, n=16), .88, .92, .68, M_KITCHEN_STONE, M_KITCHEN_STONE)
+sweep(edge_arc(.50, .60, fG_, .5 + .015, n=16), .92, 2.75, .03, M_KITCHEN_STONE, M_KITCHEN_STONE)  # full-height slab splash
+hc = PO(.55, r_edge(.55, fG_) - .5 - .34)
+rbox(hc[0], hc[1], 2.35, 1.5, .62, 1.0, M_PLASTER, rot=.55, r=.12)                         # sculpted plaster hood
+box(hc[0], hc[1], 1.84, 1.3, .45, .02, M_COVE, rot=.55)
+box(hc[0], hc[1], .925, .9, .52, .01, M_BLACK, rot=.55)                                     # induction top
+sweep(edge_arc(.50, .60, fG_, .5 + .2, n=16), 1.55, 1.58, .3, M_COVE, M_COVE)             # shelf light line
+sweep(edge_arc(.50, .535, fG_, .5 + .2, n=8), 1.58, 1.62, .32, M_OAK_LIGHT, M_OAK_LIGHT)   # floating shelves
+sweep(edge_arc(.565, .60, fG_, .5 + .2, n=8), 1.58, 1.62, .32, M_OAK_LIGHT, M_OAK_LIGHT)
+for k, o in enumerate(np.linspace(.505, .53, 5)):                                           # ceramics on shelf
+    p = PO(o, r_edge(o, fG_) - .5 - .2); cylinder(p[0], p[1], 1.62, 1.62 + .12 + .05 * (k % 2), .06, .05, M_CERAMIC, n=12)
+R_IS = r_edge(.55, fG_) - 3.6
+I0, I1 = .485, .615
+sweep(arc(I0, I1, R_IS), 0, .1, .9, M_BLACK, M_BLACK)
+sweep(arc(I0, I1, R_IS), .1, .88, 1.0, M_WALNUT, M_WALNUT)
+sweep(arc(I0 - .002, I1 + .002, R_IS - .1), .88, .94, 1.3, M_KITCHEN_STONE, M_KITCHEN_STONE)
+for o in (I0 - .002, I1 + .002):                                                           # waterfall ends
+    p = PO(o, R_IS - .1); box(p[0], p[1], .47, .06, 1.3, .94, M_KITCHEN_STONE, rot=o)
+sk = PO(.525, R_IS + .15); box(sk[0], sk[1], .942, .8, .44, .004, M_BLACK, rot=.525)
+tp = PO(.525, R_IS + .45); tq = PO(.525, R_IS + .2)
+tube([(tp[0], tp[1], .94), (tp[0], tp[1], 1.3), (tq[0], tq[1], 1.34), (tq[0], tq[1], 1.22)], [.018, .018, .015, .014], M_BRONZE, n=8)
+for o in np.linspace(.50, .60, 4):                                                          # counter stools, pond side
+    p = PO(o, R_IS - 1.05)
+    cylinder(p[0], p[1], 0, .02, .22, .22, M_BRONZE, n=18); cylinder(p[0], p[1], .02, .7, .03, .03, M_BRONZE, n=8)
+    cylinder(p[0], p[1], .7, .78, .21, .21, M_LINEN, n=20)
+    tube([PO(o - .007, R_IS - 1.22).tolist() + [.78], PO(o, R_IS - 1.27).tolist() + [.98], PO(o + .007, R_IS - 1.22).tolist() + [.78]], [.02, .02, .02], M_WALNUT, n=6)
+for o in (.51, .55, .59):
+    p = PO(o, R_IS); pendant(p[0], p[1], 2.3, .27, FTF - .3)
+DC = PO(.55, r_edge(.55, fG_, outer=False) + 3.5); DA = .55 + math.pi / 2                   # dining: long axis radial
+region_surface(lambda xy: 1 - np.hypot(((xy[..., 0] - DC[0]) * math.cos(DA) + (xy[..., 1] - DC[1]) * math.sin(DA)) / 1.65,
+                                       (-(xy[..., 0] - DC[0]) * math.sin(DA) + (xy[..., 1] - DC[1]) * math.cos(DA)) / .62),
+               lambda x, y: .76, M_WALNUT, DC[0] - 2, DC[0] + 2, DC[1] - 2, DC[1] + 2, cell=.05, smooth=False)
+for lx in (-.85, .85):
+    px, py = loc(DC[0], DC[1], DA, lx, 0); cylinder(px, py, 0, .73, .32, .2, M_WALNUT, n=24)
+rbox(DC[0], DC[1], .008, 4.6, 3.3, .016, M_RUG, rot=DA)
+for lx in (-1.0, 0., 1.0):
+    for s_ in (-1, 1):
+        px, py = loc(DC[0], DC[1], DA, lx, s_ * .92); chair(px, py, 0, DA - s_ * math.pi / 2)
+for s_ in (-1, 1):
+    px, py = loc(DC[0], DC[1], DA, s_ * 2.05, 0); chair(px, py, 0, DA + (math.pi if s_ > 0 else 0))
+for (lx, ly, z, r) in [(-.9, .1, 2.35, .24), (-.3, -.15, 2.15, .3), (.35, .12, 2.4, .26), (.95, -.08, 2.2, .22)]:
+    px, py = loc(DC[0], DC[1], DA, lx, ly); pendant(px, py, z, r, FTF - .3)
+for (o, z) in [(.47, .0), (.63, .0)]:                                                       # olive trees in planters
+    p = PO(o, r_edge(o, fG_, outer=False) + 1.0); cylinder(p[0], p[1], 0, .62, .42, .32, M_PLANTER, n=22)
+
+mesh.group("Primary suite | bedroom, dressing room")
+fU_ = f_upper
+zP = FTF
+bed(-.70, 24.6, zP)
+sweep(arc(-.605, -.795, 24.85, n=40), zP, 2 * FTF - .1, .2, M_PLASTER, M_PLASTER)            # curved headboard wall
+sweep(arc(-.64, -.76, 24.72, n=24), zP + 1.45, zP + 1.47, .06, M_COVE, M_COVE)
+sweep(edge_arc(-.575, -.825, fU_, .45 + .32), zP, zP + 2.7, .62, M_OAK_LIGHT, M_OAK_LIGHT)   # wardrobes
+sweep(edge_arc(-.575, -.825, fU_, .45 + .66), zP + 2.72, zP + 2.75, .1, M_COVE, M_COVE)
+dc = PO(-.70, 27.7); rbox(dc[0], dc[1], zP + .45, 2.4, .9, .9, M_WALNUT, rot=-.70)          # dressing island
+rbox(dc[0], dc[1], zP + .92, 2.45, .95, .04, M_MARBLE, rot=-.70)
+for o, a_ in [(-.64, 0), (-.755, 0)]:                                                       # reading chairs at the glass
+    p = PO(o, r_edge(o, fU_, outer=False) + 1.4); armchair(p[0], p[1], zP, -math.pi / 2 + o + math.pi + (-.5 if o > -.7 else .5))
+p = PO(-.70, r_edge(-.70, fU_, outer=False) + 1.25); cylinder(p[0], p[1], zP, zP + .5, .28, .28, M_TRAV_IN, n=24)
+for o in (-.67, -.73):
+    p = PO(o, 23.6); pendant(p[0], p[1], zP + 2.55, .2, 2 * FTF - .1)
+
+mesh.group("Primary suite | bath")
+bath_suite(FTF, fU_, .45, -1, .845, .925, (.875, .965), (.972, 1.012), 2 * FTF - .1)
+
+mesh.group("Guest suite 1 | bedroom and bath (ground, east)")
+bed(.78, r_edge(.78, fG_) - .5 - 2.6, 0)
+bath_suite(0., fG_, .5, 1, .905, .965, (.925, .99), (.995, 1.022), FTF - .3)
 
 # ---------------------------------------------------------------- landscape
 mesh.group("Landscape | terraces and paving")
@@ -912,8 +1109,11 @@ if VEG:
     for k, (x, y, h) in enumerate([(-31, 14, 11), (27, 21, 12.5), (-22, 37, 10), (35, 4, 10.5), (-38, -6, 9.5), (20, 44, 11), (-6, 46, 9), (40, 30, 11), (-45, 26, 12)]):
         oak_tree(x, y, terrain_h(x, y), h, 500 + k)
     mesh.group("Landscape | olive trees near terraces")
-    for k, (x, y) in enumerate([(-17.5, 13.5), (16.8, 13.2), (-9, 17.6)]):
-        oak_tree(x, y, -.04, 5.5, 900 + k, M_LEAF_OLIVE, spread=1.2, leaf_size=.35, density=.8)
+    # batch 2: the first two batch-1 positions, (-17.5, 13.5) and (16.8, 13.2), lay inside the apse
+    # wings (f_ground > 0) and grew through the spa, primary bath and guest bath. Now on the paved
+    # pond terraces, 3.0 m tall to clear the +3.2 m cantilever soffit above.
+    for k, (x, y, h) in enumerate([(-13.2, 16.4, 3.0), (13.0, 16.2, 3.0), (-9, 17.6, 5.5)]):
+        oak_tree(x, y, -.04, h, 900 + k, M_LEAF_OLIVE, spread=1.2, leaf_size=.35 if h > 4 else .3, density=.8)
     mesh.group("Interior | potted olive trees")
     for k, (x, y) in enumerate([(-3.6, 10.2), (5.8, 8.4)]):
         oak_tree(x, y, .65, 2.6, 950 + k, M_LEAF_OLIVE, spread=1.1, leaf_size=.22, density=.6)
