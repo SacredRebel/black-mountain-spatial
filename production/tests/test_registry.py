@@ -119,3 +119,12 @@ def test_keep_outputs_prunes_unreferenced_images(tmp_path):
     assert sorted(pruned) == ["orphan.json", "orphan.png"]
     assert sorted(p.name for p in stage_dir.iterdir()) == ["kept.json", "kept.png", "params.json"]
     assert job._prune_unreferenced({"id": "render-final"}, {}) == []  # no image list: never prune
+
+
+def test_public_manifest_has_no_paths(home, tmp_path):
+    inv, f = setup_inv(tmp_path)
+    registry.register(inv, identity="bm-estate/test-estate", role="master", version="v1", category="blender-master",
+                      path=f, responsible_agent="test")
+    m = registry.public_manifest(inv)
+    text = json.dumps(m)
+    assert m["assets"][0]["sha256"] and str(tmp_path) not in text and "origin_path" not in text
