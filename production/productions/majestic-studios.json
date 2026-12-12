@@ -1,7 +1,7 @@
 {
   "id": "bm-estate/majestic-studios",
   "name": "Majestic Studios",
-  "version": "v20-r1",
+  "version": "v20-r2",
   "description": "Synthetic, metric film-studio study (soundstage, LED volume, production wing) regenerated from models/majestic-studios/build_majestic.py. No geographic placement or production approval.",
   "model_dir": "models/majestic-studios",
   "delivery_source": "build_majestic.py",
@@ -22,12 +22,6 @@
       "object": "^scene$",
       "reason": "build_majestic.py does not group enclosed floors; area is not measured rather than invented.",
       "owner": "architecture session (models/majestic-studios/build_majestic.py)"
-    },
-    {
-      "check": "degenerate-faces",
-      "object": "^(Calibrated display geometry|Portal safety marker|Camera operator monitor back|Camera operator monitor|Stage reference display)(\\.\\d+)?$",
-      "reason": "build_majestic.py cube() bevels thin displays and markers by at least half their thickness (e.g. 0.016 m deep, 0.014 m bevel at line 310), collapsing faces. Fix belongs in the generator; renders are unaffected.",
-      "owner": "architecture session (models/majestic-studios/build_majestic.py:131,310,342,407-413)"
     }
   ],
   "stages": [
@@ -434,7 +428,7 @@
       "params": {
         "identity": "bm-estate/majestic-studios",
         "name": "Majestic Studios",
-        "version": "v20-r1",
+        "version": "v20-r2",
         "agent": "Claude (V34-B production automation)",
         "identity_meta": {
           "description": "Synthetic film-studio study; detailed estate namespace, no Worlds crosswalk."
