@@ -1,0 +1,2143 @@
+{
+ "schema": "bm-arch-handoff/1",
+ "revision": "V41-A",
+ "rules": [
+  "no parallel rendering engine: geometry goes through generator -> Codex adapter / bmprod -> GLB -> existing Spatial/Worlds loaders",
+  "bm-estate/* and worlds-residence/* stay distinct; any crosswalk needs an owner approval URL",
+  "no parcel placement without owner approval; every record says 'synthetic' until then",
+  "binaries are not committed to the public repository"
+ ],
+ "records": [
+  {
+   "id": "bm-estate/oak-sanctuary",
+   "source": {
+    "branch": "v41/arch-oak-acceptance",
+    "parent": "e91e0213587cba73190868d578ee9b2cb588949e",
+    "generator": "models/oak-sanctuary/v34/build_oak_v34.py",
+    "revision": "V41-A 0.3"
+   },
+   "state": "generator complete; Blender import pending on V41; three source lineages to reconcile",
+   "conceptual_dimensions": {
+    "enclosed_m2": 1115.03,
+    "levels": 2,
+    "floor_to_floor_m": 3.5
+   },
+   "room_schedule": "generator OUT/program.json (27 named + 2 residual)",
+   "component_metadata": "OUT/components.json (bm-organic-components/1, 109 objects)",
+   "materials": "OUT/materials_spec.json (bm-material-spec/1, 50)",
+   "openings_and_circulation": "OUT/program.json doors (26) + plan_data.json; stair 20R x 0.175",
+   "cameras_and_walkthrough": "models/oak-sanctuary/v34/views/*.txt (13); walkthrough gallery -> great room -> kitchen -> primary suite",
+   "landscape": "SPEC_V35.md planting, pond, terraces",
+   "collision_and_accessibility": "bmprod oak-sanctuary-v34-organic job; step-free guest suite 1",
+   "placement": "synthetic; no parcel",
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)",
+    "see acceptance/acceptance_v41.json render_review"
+   ]
+  },
+  {
+   "id": "bm-estate/majestic-studios",
+   "source": {
+    "branch": "v41/arch-program",
+    "parent": "c91ca4576b4bba06b36de6424de495b22c6ea1ab",
+    "generator": "models/majestic-studios/build_majestic.py"
+   },
+   "state": "V41 adds Enclosed floors, 7 named rooms, 8 openings and the edit-suite doorway; Blender regeneration pending",
+   "conceptual_dimensions": {
+    "enclosed_m2": 1271.99,
+    "levels": 1
+   },
+   "room_schedule": [
+    {
+     "id": "MS-G01",
+     "name": "Soundstage and LED volume",
+     "area_m2": 848.89
+    },
+    {
+     "id": "MS-G02",
+     "name": "Lobby and reception",
+     "area_m2": 132.2
+    },
+    {
+     "id": "MS-G03",
+     "name": "Staff corridor",
+     "area_m2": 99.34
+    },
+    {
+     "id": "MS-G04",
+     "name": "Production studio",
+     "area_m2": 68.68
+    },
+    {
+     "id": "MS-G05",
+     "name": "Edit and review suite",
+     "area_m2": 27.1
+    },
+    {
+     "id": "MS-G06",
+     "name": "Control room",
+     "area_m2": 63.95
+    },
+    {
+     "id": "MS-G07",
+     "name": "Talent and green room",
+     "area_m2": 31.83
+    }
+   ],
+   "openings_and_circulation": [
+    {
+     "id": "MS-O01",
+     "type": "open entrance",
+     "between": "forecourt / lobby",
+     "at_xy": [
+      14.5,
+      -15.0
+     ],
+     "clear_width_m": 2.9,
+     "clear_height_m": 3.3
+    },
+    {
+     "id": "MS-O02",
+     "type": "acoustic portal",
+     "between": "lobby-corridor / soundstage",
+     "at_xy": [
+      7.0,
+      -8.0
+     ],
+     "clear_width_m": 3.0,
+     "clear_height_m": 2.8
+    },
+    {
+     "id": "MS-O03",
+     "type": "doorway",
+     "between": "corridor / production studio",
+     "at_xy": [
+      12.0,
+      4.8
+     ],
+     "clear_width_m": 2.0,
+     "clear_height_m": 3.2
+    },
+    {
+     "id": "MS-O04",
+     "type": "doorway",
+     "between": "corridor / control room",
+     "at_xy": [
+      17.0,
+      0.0
+     ],
+     "clear_width_m": 2.2,
+     "clear_height_m": 3.2
+    },
+    {
+     "id": "MS-O05",
+     "type": "doorway",
+     "between": "corridor / edit and review suite",
+     "at_xy": [
+      12.0,
+      11.1
+     ],
+     "clear_width_m": 1.0,
+     "clear_height_m": 2.5
+    },
+    {
+     "id": "MS-O06",
+     "type": "open side",
+     "between": "corridor / talent and green room",
+     "at_xy": [
+      17.0,
+      11.45
+     ],
+     "clear_width_m": 6.73,
+     "clear_height_m": 3.2
+    },
+    {
+     "id": "MS-W01",
+     "type": "fixed structural glazing",
+     "between": "lobby / forecourt",
+     "at_xy": [
+      11.925,
+      -15.0
+     ],
+     "clear_width_m": 2.25,
+     "clear_height_m": 3.3
+    },
+    {
+     "id": "MS-W02",
+     "type": "fixed structural glazing",
+     "between": "lobby / forecourt",
+     "at_xy": [
+      17.075,
+      -15.0
+     ],
+     "clear_width_m": 2.25,
+     "clear_height_m": 3.3
+    }
+   ],
+   "component_metadata": "collections 01-07 + 'Enclosed floors' (FLOOR | <id> | <name>)",
+   "materials": "generator material() calls (Principled; no image textures)",
+   "cameras_and_walkthrough": "arrival / volume / production cameras; routes arrival-to-volume, lobby-to-production (+ edit suite link proposed)",
+   "landscape": "forecourt planters and tree curbs",
+   "collision_and_accessibility": "07 | Collision proxies; doorway 1.0 m min",
+   "placement": "synthetic; territory F parcel 055 NOT approved",
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ],
+   "production_config_proposal": {
+    "owner": "V34-B (production/**)",
+    "file": "production/productions/majestic-studios.json",
+    "change": [
+     "remove waiver missing-floor-definitions after a clean regeneration",
+     "validate-geometry.params.expected.enclosed_area_m2 = [1265, 1280]",
+     "validate-geometry.params.rooms = models/majestic-studios/qa/program.v41.json rooms[]",
+     "route_paths add 'corridor-to-edit-suite' once the generator emits an anchor at (12.0, 11.1)"
+    ]
+   }
+  },
+  {
+   "id": "bm-estate/living-water",
+   "source": {
+    "branch": "v41/arch-program",
+    "parent": "c91ca4576b4bba06b36de6424de495b22c6ea1ab",
+    "generator": "models/living-water/build_living_water.py"
+   },
+   "state": "V41 geometry fixes; findings classified (see models/living-water/qa/v41_findings.json)",
+   "qa": {
+    "base_c91ca45": {
+     "floating_warnings": 260,
+     "intersecting_pairs": 476,
+     "by_disposition": {
+      "fixed": 547,
+      "reclassified": 48,
+      "open-classified": 17,
+      "accepted": 124
+     }
+    },
+    "v41": {
+     "floating_warnings": 17,
+     "intersecting_pairs": 393,
+     "by_disposition": {
+      "open-classified": 17,
+      "accepted": 393
+     }
+    }
+   },
+   "conceptual_dimensions": {
+    "promenade_diameter_m": 21.7,
+    "finished_floor_m": 0.35,
+    "guard_top_m": 1.42
+   },
+   "room_schedule": "pavilion: covered promenade, oculus court (open-air); no enclosed rooms by design",
+   "openings_and_circulation": "two bridge apertures (south, east); bridge clear width 2.85 m",
+   "landscape": "lagoon, shoreline basalt, river grasses, live oaks",
+   "collision_and_accessibility": "06 | Hidden collision study; guard collision raised to +1.45",
+   "placement": "synthetic; NOT mapped to territory O",
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)",
+    "glass guards read as clear, not mirrored",
+    "ring beam visible beneath the rafters"
+   ],
+   "production_config_proposal": {
+    "owner": "V34-B",
+    "file": "production/productions/living-water.json",
+    "change": [
+     "no allow-list change needed: rafters are now named 'Roof | radial oak rafter'",
+     "optional engine improvement: treat terrain enclosing an object's base as support (would clear 4 grade-embedded slab warnings)"
+    ]
+   }
+  },
+  {
+   "id": "bm-estate/aqua-sanctuary",
+   "source": {
+    "branch": "v41/arch-program",
+    "spec": "models/estate-grammar/estate_designs_v41.json",
+    "seed": "models/estate-grammar/estate_families.json @ 8b6dc4b"
+   },
+   "state": "design package only; geometry to be built through the existing generator architecture AFTER Oak visual acceptance and owner coordination",
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 650,
+    "target_enclosed_ft2": 6997,
+    "levels": 1,
+    "floor_to_floor_m": null,
+    "ceiling_range_m": [
+     3.2,
+     4.6
+    ],
+    "envelope_m": [
+     58,
+     38
+    ],
+    "parti": "three single-storey pavilions (living / sleeping / wellness) set on a 1.2 m plinth around a 4 x 26 m pool court; a 0.8 m stone rill runs the length of the plinth and through the entry; glazed bridges link the pavilions over the rill",
+    "section": "butterfly roofs fold inward over each pavilion and drop rain into the rill via bronze scuppers; ceiling rises from 3.2 m at the eaves to 4.6 m at the valley glazing",
+    "structure": "load-bearing limestone-faced masonry end walls, steel and oak roof beams, glazed long sides",
+    "net_room_area_m2": 552,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 552
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": "estate_designs_v41.json:bm-estate/aqua-sanctuary.room_schedule (19 rooms)",
+   "component_metadata": [
+    "room",
+    "door",
+    "window",
+    null,
+    "guard",
+    "fireplace",
+    "joinery",
+    "pool"
+   ],
+   "materials": [
+    "limestone",
+    "oak",
+    "glass",
+    "zinc",
+    "bronze",
+    "travertine"
+   ],
+   "openings_and_circulation": {
+    "strategy": "solid limestone end walls; long sides fully glazed under deep 2.4 m eaves; clerestory strip along each butterfly valley",
+    "operable": "multi-panel lift-and-slide to the pool court (fire-rated tempered)",
+    "doors_min": 14,
+    "stair": null,
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": null
+   },
+   "cameras_and_walkthrough": {
+    "cameras": [
+     {
+      "id": "aqua-sanctuary--cam-01",
+      "intent": "arrival across the rill"
+     },
+     {
+      "id": "aqua-sanctuary--cam-02",
+      "intent": "pool court at dusk"
+     },
+     {
+      "id": "aqua-sanctuary--cam-03",
+      "intent": "great room to pool court"
+     },
+     {
+      "id": "aqua-sanctuary--cam-04",
+      "intent": "library over water"
+     },
+     {
+      "id": "aqua-sanctuary--cam-05",
+      "intent": "hydrotherapy studio"
+     },
+     {
+      "id": "aqua-sanctuary--cam-06",
+      "intent": "primary bath to rain garden"
+     },
+     {
+      "id": "aqua-sanctuary--cam-07",
+      "intent": "aerial of the three pavilions"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "AQ-ENTRY",
+      "AQ-GBRG",
+      "AQ-GREAT",
+      "AQ-KIT",
+      "AQ-LIB",
+      "AQ-WEL",
+      "AQ-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    }
+   },
+   "landscape": "reflecting rill and pool court",
+   "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+   "placement": {
+    "bench_min_ac": 2.0,
+    "slope_max_pct": 8,
+    "orientation": "pool court opening south-east",
+    "water": "rain harvesting cistern 60-100 m3 feeds the rill",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "water reads as the organising element from arrival onward",
+    "rill and pool are visibly the same water system",
+    "butterfly roofs read as three distinct folds, not one slab"
+   ]
+  },
+  {
+   "id": "bm-estate/golden-solar-estate",
+   "source": {
+    "branch": "v41/arch-program",
+    "spec": "models/estate-grammar/estate_designs_v41.json",
+    "seed": "models/estate-grammar/estate_families.json @ 8b6dc4b"
+   },
+   "state": "design package only; geometry to be built through the existing generator architecture AFTER Oak visual acceptance and owner coordination",
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 630,
+    "target_enclosed_ft2": 6781,
+    "levels": 1,
+    "floor_to_floor_m": null,
+    "ceiling_range_m": [
+     3.0,
+     5.2
+    ],
+    "envelope_m": [
+     58,
+     17
+    ],
+    "parti": "single linear bar 58 x 11 m on an east-west axis plus a 6 m deep south loggia; six sawtooth bays roof the public half and the studio",
+    "section": "each 7 m bay rises to 5.2 m; north faces glazed (glare-free light), south faces integrated PV; sleeping wing under a flat planted roof at 3.0 m",
+    "structure": "sandstone rubble walls with concrete bond beam; steel sawtooth trusses; bronze brise-soleil on the loggia",
+    "net_room_area_m2": 536,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 536
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": "estate_designs_v41.json:bm-estate/golden-solar-estate.room_schedule (19 rooms)",
+   "component_metadata": [
+    "room",
+    "door",
+    "window",
+    null,
+    "guard",
+    "fireplace",
+    "joinery",
+    "pool"
+   ],
+   "materials": [
+    "sandstone",
+    "bronze",
+    "glass",
+    "oak",
+    "terracotta",
+    "sedum"
+   ],
+   "openings_and_circulation": {
+    "strategy": "solid north wall with punched deep-reveal windows; open south face behind the loggia; north sawtooth glazing for even daylight",
+    "operable": "pivoting oak shutters in the loggia, operable clerestory vents for stack cooling",
+    "doors_min": 14,
+    "stair": null,
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": null
+   },
+   "cameras_and_walkthrough": {
+    "cameras": [
+     {
+      "id": "golden-solar-estate--cam-01",
+      "intent": "arrival along the north wall"
+     },
+     {
+      "id": "golden-solar-estate--cam-02",
+      "intent": "loggia at golden hour"
+     },
+     {
+      "id": "golden-solar-estate--cam-03",
+      "intent": "studio under north light"
+     },
+     {
+      "id": "golden-solar-estate--cam-04",
+      "intent": "sun court sundial (aerial)"
+     },
+     {
+      "id": "golden-solar-estate--cam-05",
+      "intent": "great room through the loggia"
+     },
+     {
+      "id": "golden-solar-estate--cam-06",
+      "intent": "orchard terraces"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "GS-ENTRY",
+      "GS-GAL",
+      "GS-GREAT",
+      "GS-KIT",
+      "GS-STU",
+      "GS-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    }
+   },
+   "landscape": "sun court and dry orchard",
+   "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+   "placement": {
+    "bench_min_ac": 2.5,
+    "slope_max_pct": 12,
+    "orientation": "long axis east-west within 15 deg; unobstructed south sky",
+    "water": "orchard drip irrigation",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "sawtooth rhythm legible in silhouette",
+    "south faces read as integrated solar, not panels on a roof",
+    "interior daylight even and glare-free in the studio"
+   ]
+  },
+  {
+   "id": "bm-estate/earth-sanctuary",
+   "source": {
+    "branch": "v41/arch-program",
+    "spec": "models/estate-grammar/estate_designs_v41.json",
+    "seed": "models/estate-grammar/estate_families.json @ 8b6dc4b"
+   },
+   "state": "design package only; geometry to be built through the existing generator architecture AFTER Oak visual acceptance and owner coordination",
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 470,
+    "target_enclosed_ft2": 5059,
+    "levels": 1,
+    "floor_to_floor_m": null,
+    "ceiling_range_m": [
+     2.9,
+     3.6
+    ],
+    "envelope_m": [
+     52,
+     26
+    ],
+    "parti": "crescent of rooms following one contour, backed into the slope on the north; planted roof returns to grade so the house disappears from uphill; spiral rammed-earth ramp descends from the arrival to the entry",
+    "section": "earth on the north, glass and deep overhang on the south; clerestory light scoops cut into the planted roof for rear rooms",
+    "structure": "reinforced rammed-earth walls 600 mm, concrete roof slab with waterproofing and drainage under the planted roof",
+    "net_room_area_m2": 403,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 403
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": "estate_designs_v41.json:bm-estate/earth-sanctuary.room_schedule (16 rooms)",
+   "component_metadata": [
+    "room",
+    "door",
+    "window",
+    null,
+    "guard",
+    "fireplace",
+    "joinery",
+    "pool"
+   ],
+   "materials": [
+    "rammed-earth",
+    "limestone",
+    "oak",
+    "sedum",
+    "glass",
+    "clay-plaster"
+   ],
+   "openings_and_circulation": {
+    "strategy": "all main glazing on the south arc under a 2.0 m overhang; north rooms lit by roof scoops; no openings toward the uphill slope",
+    "operable": "pivot doors to the sunken garden; night-purge vents in each scoop",
+    "doors_min": 11,
+    "stair": null,
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": null
+   },
+   "cameras_and_walkthrough": {
+    "cameras": [
+     {
+      "id": "earth-sanctuary--cam-01",
+      "intent": "approach from uphill: roof as meadow"
+     },
+     {
+      "id": "earth-sanctuary--cam-02",
+      "intent": "spiral ramp descent"
+     },
+     {
+      "id": "earth-sanctuary--cam-03",
+      "intent": "great room along the earth wall"
+     },
+     {
+      "id": "earth-sanctuary--cam-04",
+      "intent": "sunken garden fire circle at dusk"
+     },
+     {
+      "id": "earth-sanctuary--cam-05",
+      "intent": "light scoop interior"
+     },
+     {
+      "id": "earth-sanctuary--cam-06",
+      "intent": "aerial of the crescent"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "ES-ENTRY",
+      "ES-GREAT",
+      "ES-KIT",
+      "ES-CELL",
+      "ES-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    }
+   },
+   "landscape": "contour gardens and shaded berm",
+   "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+   "placement": {
+    "bench_min_ac": 1.5,
+    "slope_max_pct": 20,
+    "orientation": "south-facing slope 8-20 %",
+    "water": "drainage behind retaining earth walls is critical",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "from uphill the house is mostly invisible",
+    "rammed-earth lifts visible inside and out",
+    "the crescent follows the contour, not a straight line"
+   ]
+  },
+  {
+   "id": "bm-estate/mountain-panorama",
+   "source": {
+    "branch": "v41/arch-program",
+    "spec": "models/estate-grammar/estate_designs_v41.json",
+    "seed": "models/estate-grammar/estate_families.json @ 8b6dc4b"
+   },
+   "state": "design package only; geometry to be built through the existing generator architecture AFTER Oak visual acceptance and owner coordination",
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 720,
+    "target_enclosed_ft2": 7750,
+    "levels": 2,
+    "floor_to_floor_m": 3.4,
+    "ceiling_range_m": [
+     2.8,
+     4.2
+    ],
+    "envelope_m": [
+     48,
+     22
+    ],
+    "parti": "lower level: slate-clad plinth dug into the slope (guest, wellness, service); upper level: 40 m view bar perpendicular to the contour, cantilevering 6 m beyond the plinth",
+    "section": "one shed roof rising from 2.8 m at the uphill entry to 4.2 m at the view end; arrival at upper level from uphill (step-free), stair and lift down to the plinth",
+    "structure": "concrete plinth retaining the slope; steel truss walls in the bar carrying the cantilever (engineered, peer reviewed)",
+    "net_room_area_m2": 611,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 287,
+     "upper": 324
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": "estate_designs_v41.json:bm-estate/mountain-panorama.room_schedule (22 rooms)",
+   "component_metadata": [
+    "room",
+    "door",
+    "window",
+    "stair",
+    "guard",
+    "fireplace",
+    "joinery",
+    "pool"
+   ],
+   "materials": [
+    "slate",
+    "oak",
+    "glass",
+    "zinc",
+    "limestone"
+   ],
+   "openings_and_circulation": {
+    "strategy": "closed uphill (slate), progressively open toward the view; frameless corner glazing at the cantilever",
+    "operable": "pocket sliders to the sky deck",
+    "doors_min": 18,
+    "stair": {
+     "risers": 20,
+     "riser_m": 0.17,
+     "going_m": 0.29,
+     "blondel_m": 0.63,
+     "ok": true
+    },
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": "1.6 x 1.6 m shaft reserved"
+   },
+   "cameras_and_walkthrough": {
+    "cameras": [
+     {
+      "id": "mountain-panorama--cam-01",
+      "intent": "uphill arrival: no view yet"
+     },
+     {
+      "id": "mountain-panorama--cam-02",
+      "intent": "threshold reveal of the view"
+     },
+     {
+      "id": "mountain-panorama--cam-03",
+      "intent": "view gallery perspective"
+     },
+     {
+      "id": "mountain-panorama--cam-04",
+      "intent": "cantilever from below (aerial)"
+     },
+     {
+      "id": "mountain-panorama--cam-05",
+      "intent": "sky deck at sunset"
+     },
+     {
+      "id": "mountain-panorama--cam-06",
+      "intent": "plinth wellness"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "MP-ENTRY",
+      "MP-GAL",
+      "MP-GREAT",
+      "MP-VSTU",
+      "MP-STAIR",
+      "MP-WEL"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    }
+   },
+   "landscape": "view terrace and contour trails",
+   "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+   "placement": {
+    "bench_min_ac": 1.0,
+    "slope_max_pct": 25,
+    "orientation": "long axis toward the principal view; must stay below the ridgeline",
+    "water": "none",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "the cantilever reads as deliberate and engineered, not precarious",
+    "the view is withheld until the threshold",
+    "two levels without a skyline break"
+   ]
+  },
+  {
+   "id": "bm-estate/sacred-geometry-estate",
+   "source": {
+    "branch": "v41/arch-program",
+    "spec": "models/estate-grammar/estate_designs_v41.json",
+    "seed": "models/estate-grammar/estate_families.json @ 8b6dc4b"
+   },
+   "state": "design package only; geometry to be built through the existing generator architecture AFTER Oak visual acceptance and owner coordination",
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 750,
+    "target_enclosed_ft2": 8073,
+    "levels": 1,
+    "floor_to_floor_m": null,
+    "ceiling_range_m": [
+     3.2,
+     7.4
+    ],
+    "envelope_m": [
+     32,
+     32
+    ],
+    "parti": "3 x 3 grid of 9.8 m bays (with 0.6 m walls between); centre bay is the meditation hall rising in three stepped tiers to an oculus; corner bays are private, mid-side bays public; four walled gardens outside the square on the axes",
+    "section": "tiered roofs step up 3.2 / 5.0 / 7.4 m toward the hall; bays proportioned 1 : sqrt2 in section",
+    "structure": "limestone-faced reinforced masonry piers on the grid; concrete ring beams; oak coffered ceilings",
+    "net_room_area_m2": 634,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 634
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": "estate_designs_v41.json:bm-estate/sacred-geometry-estate.room_schedule (19 rooms)",
+   "component_metadata": [
+    "room",
+    "door",
+    "window",
+    null,
+    "guard",
+    "fireplace",
+    "joinery",
+    "pool"
+   ],
+   "materials": [
+    "limestone",
+    "bronze",
+    "clay-plaster",
+    "oak",
+    "travertine"
+   ],
+   "openings_and_circulation": {
+    "strategy": "openings on the bay grid only; each bay opens to one garden; the hall receives light only from the oculus and the four axial portals",
+    "operable": "bronze pivot doors on the axes",
+    "doors_min": 16,
+    "stair": null,
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": null
+   },
+   "cameras_and_walkthrough": {
+    "cameras": [
+     {
+      "id": "sacred-geometry-estate--cam-01",
+      "intent": "axial approach to the portal"
+     },
+     {
+      "id": "sacred-geometry-estate--cam-02",
+      "intent": "meditation hall under the oculus"
+     },
+     {
+      "id": "sacred-geometry-estate--cam-03",
+      "intent": "plan-view aerial of the nine squares"
+     },
+     {
+      "id": "sacred-geometry-estate--cam-04",
+      "intent": "cloister walk"
+     },
+     {
+      "id": "sacred-geometry-estate--cam-05",
+      "intent": "water garden at dawn"
+     },
+     {
+      "id": "sacred-geometry-estate--cam-06",
+      "intent": "great room symmetry"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "SG-ENTRY",
+      "SG-CLO",
+      "SG-HALL",
+      "SG-GREAT",
+      "SG-KIT",
+      "SG-LIB",
+      "SG-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    }
+   },
+   "landscape": "orthogonal geometry court and meditation axis",
+   "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+   "placement": {
+    "bench_min_ac": 2.5,
+    "slope_max_pct": 6,
+    "orientation": "entry axis aligned to solstice sunrise azimuth after survey; flat pad needed for the square",
+    "water": "basin recirculation",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "the nine-square order is legible in plan and from the air",
+    "the hall is the brightest, tallest and quietest space",
+    "symmetry is calm, not monumental"
+   ]
+  },
+  {
+   "id": "bm-estate/forest-sanctuary",
+   "source": {
+    "branch": "v41/arch-program",
+    "spec": "models/estate-grammar/estate_designs_v41.json",
+    "seed": "models/estate-grammar/estate_families.json @ 8b6dc4b"
+   },
+   "state": "design package only; geometry to be built through the existing generator architecture AFTER Oak visual acceptance and owner coordination",
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 620,
+    "target_enclosed_ft2": 6674,
+    "levels": 2,
+    "floor_to_floor_m": 3.3,
+    "ceiling_range_m": [
+     2.7,
+     6.0
+    ],
+    "envelope_m": [
+     64,
+     44
+    ],
+    "parti": "five narrow (7.5 m) gabled pavilions placed in clearings, each rotated to its own view between trunks; a raised glazed walkway on screw piles links them without trenching in tree protection zones",
+    "section": "steep 50 deg gables; living pavilion open to the ridge (6.0 m); two pavilions with a sleeping loft level",
+    "structure": "glulam frames on screw-pile or micro-pile foundations to protect roots; slate roofs; dark-stained ignition-resistant cladding",
+    "net_room_area_m2": 526,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 377,
+     "upper": 149
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": "estate_designs_v41.json:bm-estate/forest-sanctuary.room_schedule (19 rooms)",
+   "component_metadata": [
+    "room",
+    "door",
+    "window",
+    "stair",
+    "guard",
+    "fireplace",
+    "joinery",
+    "pool"
+   ],
+   "materials": [
+    "oak",
+    "slate",
+    "clay-plaster",
+    "glass",
+    "bronze",
+    "corten"
+   ],
+   "openings_and_circulation": {
+    "strategy": "gable-end windows frame specific trees; long sides mostly solid for fire; walkway fully glazed with tempered units",
+    "operable": "casements in the sleeping pavilions",
+    "doors_min": 16,
+    "stair": {
+     "risers": 19,
+     "riser_m": 0.1737,
+     "going_m": 0.29,
+     "blondel_m": 0.637,
+     "ok": true
+    },
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": "1.6 x 1.6 m shaft reserved"
+   },
+   "cameras_and_walkthrough": {
+    "cameras": [
+     {
+      "id": "forest-sanctuary--cam-01",
+      "intent": "arrival under the canopy"
+     },
+     {
+      "id": "forest-sanctuary--cam-02",
+      "intent": "walkway between trunks"
+     },
+     {
+      "id": "forest-sanctuary--cam-03",
+      "intent": "great room gable window"
+     },
+     {
+      "id": "forest-sanctuary--cam-04",
+      "intent": "woodland studio at canopy height"
+     },
+     {
+      "id": "forest-sanctuary--cam-05",
+      "intent": "sauna pavilion at dusk"
+     },
+     {
+      "id": "forest-sanctuary--cam-06",
+      "intent": "aerial: roofs among crowns"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "FS-ENTRY",
+      "FS-WALK",
+      "FS-GREAT",
+      "FS-KIT",
+      "FS-SAU",
+      "FS-STAIR",
+      "FS-WSTU"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    }
+   },
+   "landscape": "woodland glades and tree protection zones",
+   "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+   "placement": {
+    "bench_min_ac": 2.0,
+    "slope_max_pct": 18,
+    "orientation": "pavilions oriented by clearing, not by grid",
+    "water": "none; strict defensible space under existing canopy (limb-up, ladder fuel removal)",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "no tree appears cut or overlapped by a roof",
+    "pavilions read as separate volumes",
+    "walkway feels light and above the ground"
+   ]
+  },
+  {
+   "id": "bm-estate/crystal-light-residence",
+   "source": {
+    "branch": "v41/arch-program",
+    "spec": "models/estate-grammar/estate_designs_v41.json",
+    "seed": "models/estate-grammar/estate_families.json @ 8b6dc4b"
+   },
+   "state": "design package only; geometry to be built through the existing generator architecture AFTER Oak visual acceptance and owner coordination",
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 600,
+    "target_enclosed_ft2": 6458,
+    "levels": 2,
+    "floor_to_floor_m": 3.5,
+    "ceiling_range_m": [
+     3.0,
+     7.0
+    ],
+    "envelope_m": [
+     24,
+     24
+    ],
+    "parti": "compact square block around a 9 x 9 m light court open to the sky above a shallow water mirror; gallery ring on the upper level overlooks the court",
+    "section": "clerestory monitors on each wing; prism-glass stair in the court; double-height court 7.0 m",
+    "structure": "reinforced concrete frame clad in limestone; bronze window walls to the court",
+    "net_room_area_m2": 512,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 315,
+     "upper": 197
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": "estate_designs_v41.json:bm-estate/crystal-light-residence.room_schedule (19 rooms)",
+   "component_metadata": [
+    "room",
+    "door",
+    "window",
+    "stair",
+    "guard",
+    "fireplace",
+    "joinery",
+    "pool"
+   ],
+   "materials": [
+    "limestone",
+    "glass",
+    "bronze",
+    "oak",
+    "travertine"
+   ],
+   "openings_and_circulation": {
+    "strategy": "outer walls with deep vertical slots; inner walls fully glazed to the court; clerestories",
+    "operable": "court-side sliders on the ground level",
+    "doors_min": 16,
+    "stair": {
+     "risers": 20,
+     "riser_m": 0.175,
+     "going_m": 0.29,
+     "blondel_m": 0.64,
+     "ok": true
+    },
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": "1.6 x 1.6 m shaft reserved"
+   },
+   "cameras_and_walkthrough": {
+    "cameras": [
+     {
+      "id": "crystal-light-residence--cam-01",
+      "intent": "arrival slot in the limestone wall"
+     },
+     {
+      "id": "crystal-light-residence--cam-02",
+      "intent": "light court from above (aerial)"
+     },
+     {
+      "id": "crystal-light-residence--cam-03",
+      "intent": "prism stair"
+     },
+     {
+      "id": "crystal-light-residence--cam-04",
+      "intent": "gallery ring"
+     },
+     {
+      "id": "crystal-light-residence--cam-05",
+      "intent": "great room toward the court"
+     },
+     {
+      "id": "crystal-light-residence--cam-06",
+      "intent": "court at night"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "CL-ENTRY",
+      "CL-GREAT",
+      "CL-KIT",
+      "CL-STAIR",
+      "CL-ART",
+      "CL-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    }
+   },
+   "landscape": "light court and reflective garden",
+   "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+   "placement": {
+    "bench_min_ac": 1.2,
+    "slope_max_pct": 10,
+    "orientation": "court open to the sky; clerestories facing north",
+    "water": "mirror recirculation",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "light is the subject: interiors bright without glare",
+    "the court reads as the centre from every room",
+    "limestone volumes are precise and calm"
+   ]
+  },
+  {
+   "id": "bm-estate/regenerative-garden-estate",
+   "source": {
+    "branch": "v41/arch-program",
+    "spec": "models/estate-grammar/estate_designs_v41.json",
+    "seed": "models/estate-grammar/estate_families.json @ 8b6dc4b"
+   },
+   "state": "design package only; geometry to be built through the existing generator architecture AFTER Oak visual acceptance and owner coordination",
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 590,
+    "target_enclosed_ft2": 6351,
+    "levels": 1,
+    "floor_to_floor_m": null,
+    "ceiling_range_m": [
+     2.8,
+     5.2
+    ],
+    "envelope_m": [
+     38,
+     34
+    ],
+    "parti": "U of gabled wings (kitchen-living, sleeping, garden-work) around a 16 x 14 m kitchen-garden courtyard; open side faces the orchard; greenhouse closes one corner",
+    "section": "simple gables at 35 deg; kitchen wing open to the ridge at 5.2 m; deep porches on the court side",
+    "structure": "timber frame with clay-plaster infill (ignition-resistant exterior plaster), stone plinths",
+    "net_room_area_m2": 504,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 504
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": "estate_designs_v41.json:bm-estate/regenerative-garden-estate.room_schedule (19 rooms)",
+   "component_metadata": [
+    "room",
+    "door",
+    "window",
+    null,
+    "guard",
+    "fireplace",
+    "joinery",
+    "pool"
+   ],
+   "materials": [
+    "clay-plaster",
+    "oak",
+    "limestone",
+    "terracotta",
+    "bronze",
+    "glass"
+   ],
+   "openings_and_circulation": {
+    "strategy": "every room opens to the courtyard; outer walls with smaller deep windows",
+    "operable": "Dutch doors to the garden; sliding barn doors to the porch",
+    "doors_min": 15,
+    "stair": null,
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": null
+   },
+   "cameras_and_walkthrough": {
+    "cameras": [
+     {
+      "id": "regenerative-garden-estate--cam-01",
+      "intent": "arrival through the orchard"
+     },
+     {
+      "id": "regenerative-garden-estate--cam-02",
+      "intent": "courtyard from the kitchen"
+     },
+     {
+      "id": "regenerative-garden-estate--cam-03",
+      "intent": "harvest table under the pergola"
+     },
+     {
+      "id": "regenerative-garden-estate--cam-04",
+      "intent": "greenhouse"
+     },
+     {
+      "id": "regenerative-garden-estate--cam-05",
+      "intent": "great room hearth"
+     },
+     {
+      "id": "regenerative-garden-estate--cam-06",
+      "intent": "aerial of the U and garden"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "RG-ENTRY",
+      "RG-GREAT",
+      "RG-KIT",
+      "RG-PORCH",
+      "RG-GSTU",
+      "RG-GH",
+      "RG-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    }
+   },
+   "landscape": "productive courtyard and kitchen garden",
+   "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+   "placement": {
+    "bench_min_ac": 3.0,
+    "slope_max_pct": 8,
+    "orientation": "courtyard open to the south or south-west; soil suitable for gardens",
+    "water": "well or ranch supply for gardens; cisterns",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "the garden is clearly the centre of life",
+    "farmstead simplicity without rustic pastiche",
+    "working spaces are real, not decorative"
+   ]
+  },
+  {
+   "id": "bm-estate/lemuria-signature-estate",
+   "source": {
+    "branch": "v41/arch-program",
+    "spec": "models/estate-grammar/estate_designs_v41.json",
+    "seed": "models/estate-grammar/estate_families.json @ 8b6dc4b"
+   },
+   "state": "design package only; geometry to be built through the existing generator architecture AFTER Oak visual acceptance and owner coordination",
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 790,
+    "target_enclosed_ft2": 8503,
+    "levels": 1,
+    "floor_to_floor_m": null,
+    "ceiling_range_m": [
+     3.2,
+     6.2
+    ],
+    "envelope_m": [
+     84,
+     46
+    ],
+    "parti": "north-south axis 84 m long; gate pavilion and great room on the axis, private and guest wings symmetric left and right, each with its own court; central ceremonial garden between gate and great room",
+    "section": "stepped limestone roofs rising toward the great room (6.2 m); wings at 3.2 m",
+    "structure": "limestone-clad masonry with concrete frame; oak ceilings; bronze screens",
+    "net_room_area_m2": 675,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 675
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": "estate_designs_v41.json:bm-estate/lemuria-signature-estate.room_schedule (21 rooms)",
+   "component_metadata": [
+    "room",
+    "door",
+    "window",
+    null,
+    "guard",
+    "fireplace",
+    "joinery",
+    "pool"
+   ],
+   "materials": [
+    "limestone",
+    "oak",
+    "bronze",
+    "sedum",
+    "travertine",
+    "glass"
+   ],
+   "openings_and_circulation": {
+    "strategy": "axial portals; symmetric glazing to the courts; solid outer walls",
+    "operable": "large bronze pivot doors on the axis",
+    "doors_min": 18,
+    "stair": null,
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": null
+   },
+   "cameras_and_walkthrough": {
+    "cameras": [
+     {
+      "id": "lemuria-signature-estate--cam-01",
+      "intent": "forecourt to gate pavilion"
+     },
+     {
+      "id": "lemuria-signature-estate--cam-02",
+      "intent": "ceremonial garden gathering"
+     },
+     {
+      "id": "lemuria-signature-estate--cam-03",
+      "intent": "axial view through the great room"
+     },
+     {
+      "id": "lemuria-signature-estate--cam-04",
+      "intent": "emerald garden"
+     },
+     {
+      "id": "lemuria-signature-estate--cam-05",
+      "intent": "wellness court"
+     },
+     {
+      "id": "lemuria-signature-estate--cam-06",
+      "intent": "aerial of the axis"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "LS-ENTRY",
+      "LS-GATE",
+      "LS-GAL",
+      "LS-GREAT",
+      "LS-KIT",
+      "LS-WEL",
+      "LS-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    }
+   },
+   "landscape": "central ceremonial garden and emerald planting",
+   "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+   "placement": {
+    "bench_min_ac": 3.5,
+    "slope_max_pct": 6,
+    "orientation": "axis on a long flat bench; ceremonial garden visible from arrival",
+    "water": "court basin",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "procession reads clearly from arrival",
+    "ceremonial garden works for gatherings",
+    "symmetry stays warm and human-scaled"
+   ]
+  },
+  {
+   "id": "bm-program/earth-village-pods",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 2,
+   "placement": {
+    "parcels": [
+     "035-0-350-065",
+     "035-0-350-075",
+     "035-0-350-085",
+     "035-0-350-095",
+     "035-0-350-105",
+     "035-0-350-135",
+     "035-0-350-145",
+     "035-0-350-155",
+     "035-0-350-185",
+     "035-0-350-205",
+     "035-0-350-215",
+     "035-0-350-255"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.2196638,
+      34.413257
+     ],
+     "anchor_elev_m": 496.8,
+     "anchor_slope_pct": 10.8,
+     "bench_ac": 4.2
+    }
+   },
+   "conceptual_dimensions": {
+    "2": {
+     "structures": 12,
+     "types": {
+      "pod_home": 12
+     },
+     "footprint_m2": 2700,
+     "conceptual_floor_area_m2": 2700
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/wellness-resort",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 2,
+   "placement": {
+    "parcels": [
+     "035-0-030-095",
+     "035-0-030-085"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.193344,
+      34.4306554
+     ],
+     "anchor_elev_m": 388.3,
+     "anchor_slope_pct": 3.4,
+     "bench_ac": 781.8
+    }
+   },
+   "conceptual_dimensions": {
+    "2": {
+     "structures": 16,
+     "types": {
+      "lodge": 1,
+      "spa": 1,
+      "pool": 1,
+      "cabin": 12,
+      "tank": 1
+     },
+     "footprint_m2": 2536,
+     "conceptual_floor_area_m2": 3400
+    },
+    "3": {
+     "structures": 2,
+     "types": {
+      "hotel_wing": 2
+     },
+     "footprint_m2": 2880,
+     "conceptual_floor_area_m2": 8640
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/international-healing-center",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 2,
+   "placement": {
+    "parcels": [
+     "035-0-030-105"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.1989995,
+      34.4286722
+     ],
+     "anchor_elev_m": 380.4,
+     "anchor_slope_pct": 5.0,
+     "bench_ac": 781.8
+    }
+   },
+   "conceptual_dimensions": {
+    "2": {
+     "structures": 5,
+     "types": {
+      "garden": 1,
+      "pavilion": 3,
+      "kitchen_hall": 1
+     },
+     "footprint_m2": 1888,
+     "conceptual_floor_area_m2": 1888
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/retreat-center",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 2,
+   "placement": {
+    "parcels": [
+     "035-0-030-135",
+     "035-0-030-185"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.1982382,
+      34.41506
+     ],
+     "anchor_elev_m": 703.0,
+     "anchor_slope_pct": 7.7,
+     "bench_ac": 3.5
+    }
+   },
+   "conceptual_dimensions": {
+    "2": {
+     "structures": 7,
+     "types": {
+      "retreat_hall": 1,
+      "cabin": 6
+     },
+     "footprint_m2": 716,
+     "conceptual_floor_area_m2": 716
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/temple-of-the-white-buffalo-and-indigenous-wisdom-center",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 2,
+   "placement": {
+    "parcels": [
+     "035-0-030-115"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.1993257,
+      34.4234437
+     ],
+     "anchor_elev_m": 514.7,
+     "anchor_slope_pct": 12.5,
+     "bench_ac": 53.2
+    }
+   },
+   "conceptual_dimensions": {
+    "2": {
+     "structures": 2,
+     "types": {
+      "temple": 1,
+      "wisdom": 1
+     },
+     "footprint_m2": 1504,
+     "conceptual_floor_area_m2": 1504
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/regenerative-agriculture",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 1,
+   "placement": {
+    "parcels": [
+     "035-0-030-065",
+     "035-0-030-245"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.1959542,
+      34.4315569
+     ],
+     "anchor_elev_m": 381.1,
+     "anchor_slope_pct": 1.5,
+     "bench_ac": 781.8
+    }
+   },
+   "conceptual_dimensions": {
+    "1": {
+     "structures": 12,
+     "types": {
+      "barn": 1,
+      "greenhouse": 3,
+      "farmworker": 2,
+      "tank": 1,
+      "field": 4,
+      "orchard": 1
+     },
+     "footprint_m2": 15714,
+     "conceptual_floor_area_m2": 15714
+    },
+    "2": {
+     "structures": 5,
+     "types": {
+      "solar": 5
+     },
+     "footprint_m2": 5400,
+     "conceptual_floor_area_m2": 5400
+    },
+    "3": {
+     "structures": 6,
+     "types": {
+      "solar": 6
+     },
+     "footprint_m2": 6480,
+     "conceptual_floor_area_m2": 6480
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/farm-community",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 1,
+   "placement": {
+    "parcels": [
+     "035-0-030-235"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.2043287,
+      34.4275003
+     ],
+     "anchor_elev_m": 387.9,
+     "anchor_slope_pct": 10.1,
+     "bench_ac": 781.8
+    }
+   },
+   "conceptual_dimensions": {
+    "1": {
+     "structures": 9,
+     "types": {
+      "barn": 1,
+      "farmworker": 4,
+      "tank": 1,
+      "field": 2,
+      "orchard": 1
+     },
+     "footprint_m2": 9336,
+     "conceptual_floor_area_m2": 9336
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/strategic-partner-campuses",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 2,
+   "placement": {
+    "parcels": [
+     "035-0-030-285",
+     "035-0-030-295",
+     "035-0-030-305",
+     "035-0-350-125"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.2102017,
+      34.4250663
+     ],
+     "anchor_elev_m": 365.6,
+     "anchor_slope_pct": 7.4,
+     "bench_ac": 21.7
+    }
+   },
+   "conceptual_dimensions": {
+    "2": {
+     "structures": 4,
+     "types": {
+      "partner_hall": 4
+     },
+     "footprint_m2": 2176,
+     "conceptual_floor_area_m2": 4352
+    },
+    "3": {
+     "structures": 24,
+     "types": {
+      "cluster_home": 24
+     },
+     "footprint_m2": 2880,
+     "conceptual_floor_area_m2": 5760
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/energy-and-data-infrastructure",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 1,
+   "placement": {
+    "parcels": [
+     "035-0-350-055",
+     "035-0-350-335",
+     "035-0-350-045"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.2405456,
+      34.4220914
+     ],
+     "anchor_elev_m": 306.7,
+     "anchor_slope_pct": 11.9,
+     "bench_ac": 22.4
+    }
+   },
+   "conceptual_dimensions": {
+    "1": {
+     "structures": 3,
+     "types": {
+      "solar": 2,
+      "battery": 1
+     },
+     "footprint_m2": 2380,
+     "conceptual_floor_area_m2": 2380
+    },
+    "2": {
+     "structures": 2,
+     "types": {
+      "solar": 1,
+      "battery": 1
+     },
+     "footprint_m2": 1300,
+     "conceptual_floor_area_m2": 1300
+    },
+    "3": {
+     "structures": 1,
+     "types": {
+      "battery": 1
+     },
+     "footprint_m2": 220,
+     "conceptual_floor_area_m2": 220
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/lemuria-village-and-arrival",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 1,
+   "placement": {
+    "parcels": [
+     "035-0-030-325",
+     "035-0-030-345",
+     "035-0-030-075"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.1916038,
+      34.431016
+     ],
+     "anchor_elev_m": 388.0,
+     "anchor_slope_pct": 2.4,
+     "bench_ac": 781.8
+    }
+   },
+   "conceptual_dimensions": {
+    "1": {
+     "structures": 1,
+     "types": {
+      "farm_stand": 1
+     },
+     "footprint_m2": 36,
+     "conceptual_floor_area_m2": 36
+    },
+    "2": {
+     "structures": 2,
+     "types": {
+      "plaza": 1,
+      "visitor": 1
+     },
+     "footprint_m2": 1632,
+     "conceptual_floor_area_m2": 1632
+    },
+    "3": {
+     "structures": 8,
+     "types": {
+      "village_shop": 8
+     },
+     "footprint_m2": 2112,
+     "conceptual_floor_area_m2": 4224
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/chalets-ridge-retreat",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 2,
+   "placement": {
+    "parcels": [
+     "035-0-030-145",
+     "035-0-030-155",
+     "035-0-030-165"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.1908425,
+      34.4182151
+     ],
+     "anchor_elev_m": 615.1,
+     "anchor_slope_pct": 8.7,
+     "bench_ac": null
+    }
+   },
+   "conceptual_dimensions": {
+    "2": {
+     "structures": 3,
+     "types": {
+      "chalet": 3
+     },
+     "footprint_m2": 420,
+     "conceptual_floor_area_m2": 840
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/equestrian-and-ranch-life",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 1,
+   "placement": {
+    "parcels": [
+     "035-0-030-175",
+     "035-0-030-195"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.1976944,
+      34.4238042
+     ],
+     "anchor_elev_m": 498.9,
+     "anchor_slope_pct": 12.3,
+     "bench_ac": 53.2
+    }
+   },
+   "conceptual_dimensions": {
+    "1": {
+     "structures": 1,
+     "types": {
+      "stable": 1
+     },
+     "footprint_m2": 480,
+     "conceptual_floor_area_m2": 480
+    },
+    "2": {
+     "structures": 1,
+     "types": {
+      "arena": 1
+     },
+     "footprint_m2": 1920,
+     "conceptual_floor_area_m2": 1920
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/healing-gardens",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 2,
+   "placement": {
+    "parcels": [
+     "035-0-030-255",
+     "035-0-030-265"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.2074827,
+      34.4295737
+     ],
+     "anchor_elev_m": 375.8,
+     "anchor_slope_pct": 10.8,
+     "bench_ac": 781.8
+    }
+   },
+   "conceptual_dimensions": {
+    "2": {
+     "structures": 5,
+     "types": {
+      "garden": 2,
+      "greenhouse": 2,
+      "pavilion": 1
+     },
+     "footprint_m2": 2048,
+     "conceptual_floor_area_m2": 2048
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/research-and-demonstration",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 2,
+   "placement": {
+    "parcels": [
+     "035-0-350-035",
+     "035-0-350-015"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.2269506,
+      34.4220914
+     ],
+     "anchor_elev_m": 292.5,
+     "anchor_slope_pct": 16.8,
+     "bench_ac": 12.1
+    }
+   },
+   "conceptual_dimensions": {
+    "2": {
+     "structures": 2,
+     "types": {
+      "research": 2
+     },
+     "footprint_m2": 400,
+     "conceptual_floor_area_m2": 400
+    }
+   },
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  },
+  {
+   "id": "bm-program/conservation-sanctuary-and-trails",
+   "source": {
+    "spec": "docs/master-plan/master-program-v41.json"
+   },
+   "state": "program brief only (no geometry)",
+   "first_phase": 1,
+   "placement": {
+    "parcels": [
+     "035-0-020-010",
+     "035-0-030-275",
+     "035-0-350-025",
+     "035-0-350-115",
+     "035-0-350-165",
+     "035-0-350-175",
+     "035-0-350-195",
+     "035-0-350-225",
+     "035-0-350-235",
+     "035-0-350-245",
+     "035-0-350-265",
+     "035-0-350-275",
+     "035-0-350-285",
+     "035-0-350-295",
+     "035-0-350-305",
+     "035-0-350-315",
+     "035-0-350-325"
+    ],
+    "anchor": {
+     "anchor": [
+      -119.2037849,
+      34.4329091
+     ],
+     "anchor_elev_m": 381.2,
+     "anchor_slope_pct": 7.2,
+     "bench_ac": 781.8
+    }
+   },
+   "conceptual_dimensions": {},
+   "visual_acceptance": [
+    "0 geometry errors in bmprod inspect_master",
+    "every warning classified (no unclassified findings)",
+    "all walkthrough routes clear at 0.3 / 1.0 / 1.7 m",
+    "every room reachable (enclosure check)",
+    "materials 0 missing; PBR targets within spec",
+    "founder visual acceptance recorded on #33 (not implied by any check)"
+   ]
+  }
+ ]
+}

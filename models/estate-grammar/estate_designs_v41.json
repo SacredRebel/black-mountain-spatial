@@ -1,0 +1,3817 @@
+{
+ "schema": "bm-estate-design/1",
+ "revision": "V41-A",
+ "standards": {
+  "units": "m",
+  "axes": "Z up; +Y north in each estate's local frame until a parcel placement is approved",
+  "component_contract": "bm-organic-components/1 (collections: Enclosed floors, Architecture, Interiors, Landscape, Blocking geometry; tags door, window, stair, guard, pool, fireplace, room, joinery)",
+  "material_contract": "bm-material-spec/1 (PBR base colour, roughness, metallic, IOR/transmission where relevant)",
+  "stairs": {
+   "riser_m": [
+    0.15,
+    0.175
+   ],
+   "going_m": [
+    0.28,
+    0.3
+   ],
+   "blondel_2R_plus_G_m": [
+    0.62,
+    0.65
+   ],
+   "clear_width_min_m": 1.1,
+   "headroom_min_m": 2.05,
+   "landing_every_max_risers": 16
+  },
+  "doors": {
+   "clear_width_min_m": 0.9,
+   "primary_route_clear_width_m": 1.0,
+   "clear_height_m": 2.4,
+   "threshold_max_m": 0.013
+  },
+  "corridors_min_clear_m": 1.2,
+  "step_free": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+  "navigation_agent": {
+   "radius_m": 0.27,
+   "height_m": 1.8,
+   "max_step_m": 0.18,
+   "max_slope": "1:12 ramps, 1:20 walks"
+  },
+  "collision": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+  "guards": "1.07 m above finished surface where the drop exceeds 0.76 m; openings < 0.10 m sphere (concept target; code review required)",
+  "fire_resilience_objectives": [
+   "Class A roof assembly; non-combustible or ignition-resistant cladding (Chapter 7A objective)",
+   "ember-resistant vents (1/8 in mesh), boxed eaves, metal gutters with guards",
+   "dual-pane tempered exterior glazing",
+   "Zone 0 (0-1.5 m) non-combustible ground surface and no plants against walls; Zone 1 (1.5-9 m) lean, clean, green; Zone 2 (9-30 m) reduced fuel; 100 ft defensible space total",
+   "fire-flow water storage, hose connection and turnaround at every pad (VCFD standard to be confirmed)"
+  ],
+  "seismic_objectives": [
+   "regular lateral system per wing; seismic joints between wings with different heights",
+   "rammed earth and stone walls only with engineered reinforcement and bond beams",
+   "cantilevers > 3 m and long-span roofs require engineered design and peer review",
+   "geotechnical report required (state earthquake-induced landslide zone covers 2,368 ac of the ranch)"
+  ],
+  "landscape_principles": [
+   "keep every native oak and its protected zone (county Tree Protection Ordinance, 9.5 in circumference)",
+   "California-native and Mediterranean, summer-dry planting; no irrigated lawn beyond small, defined play/event areas",
+   "water features recirculate and are fed by harvested rainwater where possible; natural ponds use a regeneration zone, no chlorine",
+   "Dark Sky lighting: shielded, 2700 K or warmer, nothing above the horizontal"
+  ],
+  "validation": "Everything above is a design objective for concept review. A licensed architect, structural and geotechnical engineers, the county and VCFD must validate before any of it is relied upon."
+ },
+ "estates": [
+  {
+   "id": "bm-estate/aqua-sanctuary",
+   "name": "Aqua Sanctuary",
+   "source_seed": "models/estate-grammar/estate_families.json @ 8b6dc4b",
+   "status": "concept proposal for internal review; unassigned (no parcel, no Worlds/game identity); founder approval NOT obtained",
+   "design_language": {
+    "typology": "water-linked pavilions",
+    "tagline": "Three limestone pavilions on either side of a stone rill; you cross water to move between living, sleeping and bathing.",
+    "signature_moments": [
+     "entry across the rill on a single limestone slab",
+     "pool court framed by the three pavilions",
+     "hydrotherapy studio: warm pool, cold plunge, steam, rinse",
+     "library pavilion cantilevered 1.5 m over the rill"
+    ],
+    "roof": "butterfly, standing-seam zinc on oak deck, valley gutter discharging to the rill",
+    "palette": [
+     "limestone",
+     "oak",
+     "glass",
+     "zinc",
+     "bronze",
+     "travertine"
+    ],
+    "seed_layout_rows": [
+     "AA.C.DD",
+     "AA.C.DD",
+     "BBBCEEE",
+     "FFFCHHH",
+     "FFFCHHH"
+    ]
+   },
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 650,
+    "target_enclosed_ft2": 6997,
+    "levels": 1,
+    "floor_to_floor_m": null,
+    "ceiling_range_m": [
+     3.2,
+     4.6
+    ],
+    "envelope_m": [
+     58,
+     38
+    ],
+    "parti": "three single-storey pavilions (living / sleeping / wellness) set on a 1.2 m plinth around a 4 x 26 m pool court; a 0.8 m stone rill runs the length of the plinth and through the entry; glazed bridges link the pavilions over the rill",
+    "section": "butterfly roofs fold inward over each pavilion and drop rain into the rill via bronze scuppers; ceiling rises from 3.2 m at the eaves to 4.6 m at the valley glazing",
+    "structure": "load-bearing limestone-faced masonry end walls, steel and oak roof beams, glazed long sides",
+    "net_room_area_m2": 552,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 552
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": [
+    {
+     "id": "AQ-ENTRY",
+     "name": "Entry and coat",
+     "level": "ground",
+     "area_m2": 24,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "AQ-PWD",
+     "name": "Powder room",
+     "level": "ground",
+     "area_m2": 6,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "AQ-KIT",
+     "name": "Kitchen",
+     "level": "ground",
+     "area_m2": 42,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "AQ-DIN",
+     "name": "Dining",
+     "level": "ground",
+     "area_m2": 30,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "AQ-SCUL",
+     "name": "Scullery and pantry",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "AQ-LDY",
+     "name": "Laundry and mudroom",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "AQ-MECH",
+     "name": "Mechanical, water and battery room",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": "heat pumps, storage battery, water treatment; 1-hour separation"
+    },
+    {
+     "id": "AQ-PRI",
+     "name": "Primary bedroom",
+     "level": "ground",
+     "area_m2": 40,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "AQ-PRIB",
+     "name": "Primary bath",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "AQ-DRS",
+     "name": "Primary dressing",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "AQ-GS1",
+     "name": "Guest suite 1",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": "step-free suite"
+    },
+    {
+     "id": "AQ-GS1B",
+     "name": "Guest suite 1 bath",
+     "level": "ground",
+     "area_m2": 11,
+     "zone": "private",
+     "note": "1.50 m turning circle"
+    },
+    {
+     "id": "AQ-GS2",
+     "name": "Guest suite 2",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "AQ-GS2B",
+     "name": "Guest suite 2 bath",
+     "level": "ground",
+     "area_m2": 9,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "AQ-GREAT",
+     "name": "Great room",
+     "level": "ground",
+     "area_m2": 92,
+     "zone": "public",
+     "note": "4.6 m valley ceiling; full-height sliding glass to the pool court"
+    },
+    {
+     "id": "AQ-WEL",
+     "name": "Wellness studio and hydrotherapy",
+     "level": "ground",
+     "area_m2": 72,
+     "zone": "wellness",
+     "note": "warm pool 3 x 6 m, cold plunge 2 x 2.4 m, steam, rinse, rest room"
+    },
+    {
+     "id": "AQ-LIB",
+     "name": "Library over the rill",
+     "level": "ground",
+     "area_m2": 34,
+     "zone": "public",
+     "note": "reading room with floor glass over running water"
+    },
+    {
+     "id": "AQ-GBRG",
+     "name": "Glazed bridges (2)",
+     "level": "ground",
+     "area_m2": 36,
+     "zone": "circulation",
+     "note": "enclosed, conditioned links over the rill"
+    },
+    {
+     "id": "AQ-MEDI",
+     "name": "Morning room",
+     "level": "ground",
+     "area_m2": 18,
+     "zone": "private",
+     "note": "east-facing, off the primary suite"
+    }
+   ],
+   "openings_and_circulation": {
+    "strategy": "solid limestone end walls; long sides fully glazed under deep 2.4 m eaves; clerestory strip along each butterfly valley",
+    "operable": "multi-panel lift-and-slide to the pool court (fire-rated tempered)",
+    "doors_min": 14,
+    "stair": null,
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": null
+   },
+   "interiors_and_furnishing": {
+    "great room": "low linen sofas around a sunken limestone hearth, oak ceiling boards following the fold",
+    "kitchen": "travertine monolith island 4.2 m, oak tall run concealing appliances",
+    "primary suite": "bed faces the pool court; bath with a sunken stone tub opening to a walled rain garden",
+    "wellness": "wet floor of flamed limestone, cedar-free (non-combustible) palette, skylight over the warm pool"
+   },
+   "materials": {
+    "limestone": {
+     "base_color": [
+      0.78,
+      0.7,
+      0.58
+     ],
+     "roughness": 0.62,
+     "metallic": 0,
+     "spec": "honed warm limestone, 30 mm cladding / 50 mm paving"
+    },
+    "oak": {
+     "base_color": [
+      0.55,
+      0.38,
+      0.22
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "white oak, oiled; glulam where structural"
+    },
+    "glass": {
+     "base_color": [
+      0.9,
+      0.94,
+      0.94
+     ],
+     "roughness": 0.02,
+     "metallic": 0,
+     "spec": "low-iron insulated glass; IOR 1.52; tempered exterior"
+    },
+    "zinc": {
+     "base_color": [
+      0.52,
+      0.55,
+      0.57
+     ],
+     "roughness": 0.45,
+     "metallic": 0.8,
+     "spec": "pre-weathered standing-seam zinc"
+    },
+    "bronze": {
+     "base_color": [
+      0.36,
+      0.24,
+      0.13
+     ],
+     "roughness": 0.35,
+     "metallic": 0.9,
+     "spec": "patinated bronze windows, fascias, hardware"
+    },
+    "travertine": {
+     "base_color": [
+      0.84,
+      0.78,
+      0.67
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "filled travertine, honed"
+    }
+   },
+   "landscape": {
+    "concept": "reflecting rill and pool court",
+    "zones": [
+     "rill and pool court (recirculating, rain-fed)",
+     "walled rain gardens off each bathroom",
+     "native meadow beyond Zone 1",
+     "oak grove kept as the backdrop"
+    ],
+    "planting": [
+     "Juncus patens",
+     "Carex praegracilis",
+     "Festuca californica",
+     "Leymus condensatus 'Canyon Prince'",
+     "Olea europaea (fruitless)"
+    ],
+    "water": "rill 0.8 x 40 m and pool 4 x 26 m (pool depth 1.4 m; rill 0.15 m, child-safe)"
+   },
+   "resilience": {
+    "fire": [
+     "Class A roof assembly; non-combustible or ignition-resistant cladding (Chapter 7A objective)",
+     "ember-resistant vents (1/8 in mesh), boxed eaves, metal gutters with guards",
+     "dual-pane tempered exterior glazing",
+     "Zone 0 (0-1.5 m) non-combustible ground surface and no plants against walls; Zone 1 (1.5-9 m) lean, clean, green; Zone 2 (9-30 m) reduced fuel; 100 ft defensible space total",
+     "fire-flow water storage, hose connection and turnaround at every pad (VCFD standard to be confirmed)"
+    ],
+    "seismic": [
+     "regular lateral system per wing; seismic joints between wings with different heights",
+     "rammed earth and stone walls only with engineered reinforcement and bond beams",
+     "cantilevers > 3 m and long-span roofs require engineered design and peer review",
+     "geotechnical report required (state earthquake-induced landslide zone covers 2,368 ac of the ranch)"
+    ],
+    "validation": "Everything above is a design objective for concept review. A licensed architect, structural and geotechnical engineers, the county and VCFD must validate before any of it is relied upon."
+   },
+   "pipeline": {
+    "collections": [
+     "Enclosed floors",
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "component_tags_required": [
+     "room",
+     "door",
+     "window",
+     null,
+     "guard",
+     "fireplace",
+     "joinery",
+     "pool"
+    ],
+    "cameras": [
+     {
+      "id": "aqua-sanctuary--cam-01",
+      "intent": "arrival across the rill"
+     },
+     {
+      "id": "aqua-sanctuary--cam-02",
+      "intent": "pool court at dusk"
+     },
+     {
+      "id": "aqua-sanctuary--cam-03",
+      "intent": "great room to pool court"
+     },
+     {
+      "id": "aqua-sanctuary--cam-04",
+      "intent": "library over water"
+     },
+     {
+      "id": "aqua-sanctuary--cam-05",
+      "intent": "hydrotherapy studio"
+     },
+     {
+      "id": "aqua-sanctuary--cam-06",
+      "intent": "primary bath to rain garden"
+     },
+     {
+      "id": "aqua-sanctuary--cam-07",
+      "intent": "aerial of the three pavilions"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "AQ-ENTRY",
+      "AQ-GBRG",
+      "AQ-GREAT",
+      "AQ-KIT",
+      "AQ-LIB",
+      "AQ-WEL",
+      "AQ-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    },
+    "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+    "navigation_agent": {
+     "radius_m": 0.27,
+     "height_m": 1.8,
+     "max_step_m": 0.18,
+     "max_slope": "1:12 ramps, 1:20 walks"
+    }
+   },
+   "placement": {
+    "bench_min_ac": 2.0,
+    "slope_max_pct": 8,
+    "orientation": "pool court opening south-east",
+    "water": "rain harvesting cistern 60-100 m3 feeds the rill",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance_criteria": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "water reads as the organising element from arrival onward",
+    "rill and pool are visibly the same water system",
+    "butterfly roofs read as three distinct folds, not one slab"
+   ]
+  },
+  {
+   "id": "bm-estate/golden-solar-estate",
+   "name": "Golden Solar Estate",
+   "source_seed": "models/estate-grammar/estate_families.json @ 8b6dc4b",
+   "status": "concept proposal for internal review; unassigned (no parcel, no Worlds/game identity); founder approval NOT obtained",
+   "design_language": {
+    "typology": "sawtooth sun bar",
+    "tagline": "A long sandstone bar along the contour, roofed by north-light sawtooth bays whose south faces carry the solar array.",
+    "signature_moments": [
+     "sun court with a floor sundial and solstice line",
+     "artist studio under three north-light bays",
+     "120 m2 loggia with adjustable bronze brise-soleil",
+     "dry orchard on the slope below"
+    ],
+    "roof": "sawtooth: north glazing, south PV (about 60 kWp concept), standing-seam bronze-tone metal; flat sedum over the sleeping wing",
+    "palette": [
+     "sandstone",
+     "bronze",
+     "glass",
+     "oak",
+     "terracotta",
+     "sedum"
+    ],
+    "seed_layout_rows": [
+     "AABBCC",
+     "AABBCC",
+     "CCCCCC",
+     "DDDEEF",
+     "DDDEEF"
+    ]
+   },
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 630,
+    "target_enclosed_ft2": 6781,
+    "levels": 1,
+    "floor_to_floor_m": null,
+    "ceiling_range_m": [
+     3.0,
+     5.2
+    ],
+    "envelope_m": [
+     58,
+     17
+    ],
+    "parti": "single linear bar 58 x 11 m on an east-west axis plus a 6 m deep south loggia; six sawtooth bays roof the public half and the studio",
+    "section": "each 7 m bay rises to 5.2 m; north faces glazed (glare-free light), south faces integrated PV; sleeping wing under a flat planted roof at 3.0 m",
+    "structure": "sandstone rubble walls with concrete bond beam; steel sawtooth trusses; bronze brise-soleil on the loggia",
+    "net_room_area_m2": 536,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 536
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": [
+    {
+     "id": "GS-ENTRY",
+     "name": "Entry and coat",
+     "level": "ground",
+     "area_m2": 24,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "GS-PWD",
+     "name": "Powder room",
+     "level": "ground",
+     "area_m2": 6,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "GS-KIT",
+     "name": "Kitchen",
+     "level": "ground",
+     "area_m2": 42,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "GS-DIN",
+     "name": "Dining",
+     "level": "ground",
+     "area_m2": 30,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "GS-SCUL",
+     "name": "Scullery and pantry",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "GS-LDY",
+     "name": "Laundry and mudroom",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "GS-MECH",
+     "name": "Mechanical, water and battery room",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": "heat pumps, storage battery, water treatment; 1-hour separation"
+    },
+    {
+     "id": "GS-PRI",
+     "name": "Primary bedroom",
+     "level": "ground",
+     "area_m2": 40,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "GS-PRIB",
+     "name": "Primary bath",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "GS-DRS",
+     "name": "Primary dressing",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "GS-GS1",
+     "name": "Guest suite 1",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": "step-free suite"
+    },
+    {
+     "id": "GS-GS1B",
+     "name": "Guest suite 1 bath",
+     "level": "ground",
+     "area_m2": 11,
+     "zone": "private",
+     "note": "1.50 m turning circle"
+    },
+    {
+     "id": "GS-GS2",
+     "name": "Guest suite 2",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "GS-GS2B",
+     "name": "Guest suite 2 bath",
+     "level": "ground",
+     "area_m2": 9,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "GS-GREAT",
+     "name": "Great room",
+     "level": "ground",
+     "area_m2": 84,
+     "zone": "public",
+     "note": "under two sawtooth bays; terracotta floor; sliding to the loggia"
+    },
+    {
+     "id": "GS-STU",
+     "name": "Studio (north light)",
+     "level": "ground",
+     "area_m2": 64,
+     "zone": "public",
+     "note": "double sawtooth; wash-up sink, storage wall, own terrace"
+    },
+    {
+     "id": "GS-GAL",
+     "name": "Gallery spine",
+     "level": "ground",
+     "area_m2": 46,
+     "zone": "circulation",
+     "note": "3 m wide spine on the north side, art wall"
+    },
+    {
+     "id": "GS-MEDIA",
+     "name": "Media room",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "GS-OFF",
+     "name": "Office",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "public",
+     "note": ""
+    }
+   ],
+   "openings_and_circulation": {
+    "strategy": "solid north wall with punched deep-reveal windows; open south face behind the loggia; north sawtooth glazing for even daylight",
+    "operable": "pivoting oak shutters in the loggia, operable clerestory vents for stack cooling",
+    "doors_min": 14,
+    "stair": null,
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": null
+   },
+   "interiors_and_furnishing": {
+    "great room": "terracotta floor, sandstone hearth wall, oak furniture in low warm tones",
+    "studio": "concrete floor, north-light bays, large worktables, wash-up",
+    "primary suite": "opens to a private walled sun court with outdoor shower"
+   },
+   "materials": {
+    "sandstone": {
+     "base_color": [
+      0.8,
+      0.63,
+      0.43
+     ],
+     "roughness": 0.7,
+     "metallic": 0,
+     "spec": "split-face golden sandstone, rubble and ashlar"
+    },
+    "bronze": {
+     "base_color": [
+      0.36,
+      0.24,
+      0.13
+     ],
+     "roughness": 0.35,
+     "metallic": 0.9,
+     "spec": "patinated bronze windows, fascias, hardware"
+    },
+    "glass": {
+     "base_color": [
+      0.9,
+      0.94,
+      0.94
+     ],
+     "roughness": 0.02,
+     "metallic": 0,
+     "spec": "low-iron insulated glass; IOR 1.52; tempered exterior"
+    },
+    "oak": {
+     "base_color": [
+      0.55,
+      0.38,
+      0.22
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "white oak, oiled; glulam where structural"
+    },
+    "terracotta": {
+     "base_color": [
+      0.7,
+      0.4,
+      0.27
+     ],
+     "roughness": 0.75,
+     "metallic": 0,
+     "spec": "handmade terracotta tile"
+    },
+    "sedum": {
+     "base_color": [
+      0.33,
+      0.42,
+      0.2
+     ],
+     "roughness": 0.9,
+     "metallic": 0,
+     "spec": "extensive green roof, 100-150 mm substrate"
+    }
+   },
+   "landscape": {
+    "concept": "sun court and dry orchard",
+    "zones": [
+     "gravel sun court with sundial and solstice line",
+     "dry orchard of olive, fig, pomegranate on contour terraces (Zone 2 spacing)",
+     "loggia planters of rosemary and lavender (outside Zone 0)"
+    ],
+    "planting": [
+     "Olea europaea (fruitless cultivar near the house)",
+     "Ficus carica",
+     "Punica granatum",
+     "Rosmarinus officinalis",
+     "Lavandula spp.",
+     "Salvia leucophylla",
+     "Eriogonum fasciculatum"
+    ],
+    "water": "no water feature; drip-irrigated orchard on harvested rainwater"
+   },
+   "resilience": {
+    "fire": [
+     "Class A roof assembly; non-combustible or ignition-resistant cladding (Chapter 7A objective)",
+     "ember-resistant vents (1/8 in mesh), boxed eaves, metal gutters with guards",
+     "dual-pane tempered exterior glazing",
+     "Zone 0 (0-1.5 m) non-combustible ground surface and no plants against walls; Zone 1 (1.5-9 m) lean, clean, green; Zone 2 (9-30 m) reduced fuel; 100 ft defensible space total",
+     "fire-flow water storage, hose connection and turnaround at every pad (VCFD standard to be confirmed)"
+    ],
+    "seismic": [
+     "regular lateral system per wing; seismic joints between wings with different heights",
+     "rammed earth and stone walls only with engineered reinforcement and bond beams",
+     "cantilevers > 3 m and long-span roofs require engineered design and peer review",
+     "geotechnical report required (state earthquake-induced landslide zone covers 2,368 ac of the ranch)"
+    ],
+    "validation": "Everything above is a design objective for concept review. A licensed architect, structural and geotechnical engineers, the county and VCFD must validate before any of it is relied upon."
+   },
+   "pipeline": {
+    "collections": [
+     "Enclosed floors",
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "component_tags_required": [
+     "room",
+     "door",
+     "window",
+     null,
+     "guard",
+     "fireplace",
+     "joinery",
+     "pool"
+    ],
+    "cameras": [
+     {
+      "id": "golden-solar-estate--cam-01",
+      "intent": "arrival along the north wall"
+     },
+     {
+      "id": "golden-solar-estate--cam-02",
+      "intent": "loggia at golden hour"
+     },
+     {
+      "id": "golden-solar-estate--cam-03",
+      "intent": "studio under north light"
+     },
+     {
+      "id": "golden-solar-estate--cam-04",
+      "intent": "sun court sundial (aerial)"
+     },
+     {
+      "id": "golden-solar-estate--cam-05",
+      "intent": "great room through the loggia"
+     },
+     {
+      "id": "golden-solar-estate--cam-06",
+      "intent": "orchard terraces"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "GS-ENTRY",
+      "GS-GAL",
+      "GS-GREAT",
+      "GS-KIT",
+      "GS-STU",
+      "GS-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    },
+    "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+    "navigation_agent": {
+     "radius_m": 0.27,
+     "height_m": 1.8,
+     "max_step_m": 0.18,
+     "max_slope": "1:12 ramps, 1:20 walks"
+    }
+   },
+   "placement": {
+    "bench_min_ac": 2.5,
+    "slope_max_pct": 12,
+    "orientation": "long axis east-west within 15 deg; unobstructed south sky",
+    "water": "orchard drip irrigation",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance_criteria": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "sawtooth rhythm legible in silhouette",
+    "south faces read as integrated solar, not panels on a roof",
+    "interior daylight even and glare-free in the studio"
+   ]
+  },
+  {
+   "id": "bm-estate/earth-sanctuary",
+   "name": "Earth Sanctuary",
+   "source_seed": "models/estate-grammar/estate_families.json @ 8b6dc4b",
+   "status": "concept proposal for internal review; unassigned (no parcel, no Worlds/game identity); founder approval NOT obtained",
+   "design_language": {
+    "typology": "earth-sheltered crescent",
+    "tagline": "A rammed-earth crescent dug into the hill: planted roof continuous with the slope, the whole south face open to a sunken garden.",
+    "signature_moments": [
+     "spiral rammed-earth arrival ramp (1:20)",
+     "sunken fire circle in the garden",
+     "root cellar and fermentation room in the earth",
+     "light scoops bringing sun to the rear rooms"
+    ],
+    "roof": "intensive planted roof (300-450 mm) of native bunchgrasses, continuous with grade",
+    "palette": [
+     "rammed-earth",
+     "limestone",
+     "oak",
+     "sedum",
+     "glass",
+     "clay-plaster"
+    ],
+    "seed_layout_rows": [
+     ".AABB.",
+     "CAABBC",
+     "CCCCCC",
+     "DDDEEE",
+     "DDDEEE"
+    ]
+   },
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 470,
+    "target_enclosed_ft2": 5059,
+    "levels": 1,
+    "floor_to_floor_m": null,
+    "ceiling_range_m": [
+     2.9,
+     3.6
+    ],
+    "envelope_m": [
+     52,
+     26
+    ],
+    "parti": "crescent of rooms following one contour, backed into the slope on the north; planted roof returns to grade so the house disappears from uphill; spiral rammed-earth ramp descends from the arrival to the entry",
+    "section": "earth on the north, glass and deep overhang on the south; clerestory light scoops cut into the planted roof for rear rooms",
+    "structure": "reinforced rammed-earth walls 600 mm, concrete roof slab with waterproofing and drainage under the planted roof",
+    "net_room_area_m2": 403,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 403
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": [
+    {
+     "id": "ES-ENTRY",
+     "name": "Entry and coat",
+     "level": "ground",
+     "area_m2": 24,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "ES-PWD",
+     "name": "Powder room",
+     "level": "ground",
+     "area_m2": 6,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "ES-KIT",
+     "name": "Kitchen",
+     "level": "ground",
+     "area_m2": 42,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "ES-DIN",
+     "name": "Dining",
+     "level": "ground",
+     "area_m2": 30,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "ES-SCUL",
+     "name": "Scullery and pantry",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "ES-LDY",
+     "name": "Laundry and mudroom",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "ES-MECH",
+     "name": "Mechanical, water and battery room",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": "heat pumps, storage battery, water treatment; 1-hour separation"
+    },
+    {
+     "id": "ES-PRI",
+     "name": "Primary bedroom",
+     "level": "ground",
+     "area_m2": 40,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "ES-PRIB",
+     "name": "Primary bath",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "ES-DRS",
+     "name": "Primary dressing",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "ES-GS1",
+     "name": "Guest suite 1",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": "step-free suite"
+    },
+    {
+     "id": "ES-GS1B",
+     "name": "Guest suite 1 bath",
+     "level": "ground",
+     "area_m2": 11,
+     "zone": "private",
+     "note": "1.50 m turning circle"
+    },
+    {
+     "id": "ES-GREAT",
+     "name": "Great room",
+     "level": "ground",
+     "area_m2": 76,
+     "zone": "public",
+     "note": "curved rammed-earth back wall, glazed front"
+    },
+    {
+     "id": "ES-CELL",
+     "name": "Root cellar and fermentation",
+     "level": "ground",
+     "area_m2": 18,
+     "zone": "service",
+     "note": "earth-cooled, 12-15 C passive"
+    },
+    {
+     "id": "ES-MEDI",
+     "name": "Contemplation room",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "private",
+     "note": "under a light scoop"
+    },
+    {
+     "id": "ES-STU",
+     "name": "Craft studio",
+     "level": "ground",
+     "area_m2": 28,
+     "zone": "public",
+     "note": ""
+    }
+   ],
+   "openings_and_circulation": {
+    "strategy": "all main glazing on the south arc under a 2.0 m overhang; north rooms lit by roof scoops; no openings toward the uphill slope",
+    "operable": "pivot doors to the sunken garden; night-purge vents in each scoop",
+    "doors_min": 11,
+    "stair": null,
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": null
+   },
+   "interiors_and_furnishing": {
+    "great room": "exposed rammed-earth lifts, limestone floor, built-in curved oak banquette along the earth wall",
+    "primary suite": "bed under a light scoop; bath with a stone-lined plunge"
+   },
+   "materials": {
+    "rammed-earth": {
+     "base_color": [
+      0.62,
+      0.45,
+      0.33
+     ],
+     "roughness": 0.88,
+     "metallic": 0,
+     "spec": "stabilised rammed earth 450-600 mm, visible lifts, local soil"
+    },
+    "limestone": {
+     "base_color": [
+      0.78,
+      0.7,
+      0.58
+     ],
+     "roughness": 0.62,
+     "metallic": 0,
+     "spec": "honed warm limestone, 30 mm cladding / 50 mm paving"
+    },
+    "oak": {
+     "base_color": [
+      0.55,
+      0.38,
+      0.22
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "white oak, oiled; glulam where structural"
+    },
+    "sedum": {
+     "base_color": [
+      0.33,
+      0.42,
+      0.2
+     ],
+     "roughness": 0.9,
+     "metallic": 0,
+     "spec": "extensive green roof, 100-150 mm substrate"
+    },
+    "glass": {
+     "base_color": [
+      0.9,
+      0.94,
+      0.94
+     ],
+     "roughness": 0.02,
+     "metallic": 0,
+     "spec": "low-iron insulated glass; IOR 1.52; tempered exterior"
+    },
+    "clay-plaster": {
+     "base_color": [
+      0.86,
+      0.78,
+      0.66
+     ],
+     "roughness": 0.85,
+     "metallic": 0,
+     "spec": "lime-clay plaster, hand-trowelled"
+    }
+   },
+   "landscape": {
+    "concept": "contour gardens and shaded berm",
+    "zones": [
+     "sunken garden with fire circle (non-combustible Zone 0 apron)",
+     "contour swales and berms planted with bunchgrasses",
+     "planted roof meeting grade (Zone 1 managed)"
+    ],
+    "planting": [
+     "Muhlenbergia rigens (deer grass)",
+     "Festuca californica",
+     "Stipa pulchra (purple needlegrass)",
+     "Leymus condensatus 'Canyon Prince'",
+     "Salvia apiana",
+     "Eriogonum fasciculatum"
+    ],
+    "water": "swales only; no open water"
+   },
+   "resilience": {
+    "fire": [
+     "Class A roof assembly; non-combustible or ignition-resistant cladding (Chapter 7A objective)",
+     "ember-resistant vents (1/8 in mesh), boxed eaves, metal gutters with guards",
+     "dual-pane tempered exterior glazing",
+     "Zone 0 (0-1.5 m) non-combustible ground surface and no plants against walls; Zone 1 (1.5-9 m) lean, clean, green; Zone 2 (9-30 m) reduced fuel; 100 ft defensible space total",
+     "fire-flow water storage, hose connection and turnaround at every pad (VCFD standard to be confirmed)"
+    ],
+    "seismic": [
+     "regular lateral system per wing; seismic joints between wings with different heights",
+     "rammed earth and stone walls only with engineered reinforcement and bond beams",
+     "cantilevers > 3 m and long-span roofs require engineered design and peer review",
+     "geotechnical report required (state earthquake-induced landslide zone covers 2,368 ac of the ranch)"
+    ],
+    "validation": "Everything above is a design objective for concept review. A licensed architect, structural and geotechnical engineers, the county and VCFD must validate before any of it is relied upon."
+   },
+   "pipeline": {
+    "collections": [
+     "Enclosed floors",
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "component_tags_required": [
+     "room",
+     "door",
+     "window",
+     null,
+     "guard",
+     "fireplace",
+     "joinery",
+     "pool"
+    ],
+    "cameras": [
+     {
+      "id": "earth-sanctuary--cam-01",
+      "intent": "approach from uphill: roof as meadow"
+     },
+     {
+      "id": "earth-sanctuary--cam-02",
+      "intent": "spiral ramp descent"
+     },
+     {
+      "id": "earth-sanctuary--cam-03",
+      "intent": "great room along the earth wall"
+     },
+     {
+      "id": "earth-sanctuary--cam-04",
+      "intent": "sunken garden fire circle at dusk"
+     },
+     {
+      "id": "earth-sanctuary--cam-05",
+      "intent": "light scoop interior"
+     },
+     {
+      "id": "earth-sanctuary--cam-06",
+      "intent": "aerial of the crescent"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "ES-ENTRY",
+      "ES-GREAT",
+      "ES-KIT",
+      "ES-CELL",
+      "ES-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    },
+    "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+    "navigation_agent": {
+     "radius_m": 0.27,
+     "height_m": 1.8,
+     "max_step_m": 0.18,
+     "max_slope": "1:12 ramps, 1:20 walks"
+    }
+   },
+   "placement": {
+    "bench_min_ac": 1.5,
+    "slope_max_pct": 20,
+    "orientation": "south-facing slope 8-20 %",
+    "water": "drainage behind retaining earth walls is critical",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance_criteria": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "from uphill the house is mostly invisible",
+    "rammed-earth lifts visible inside and out",
+    "the crescent follows the contour, not a straight line"
+   ]
+  },
+  {
+   "id": "bm-estate/mountain-panorama",
+   "name": "Mountain Panorama",
+   "source_seed": "models/estate-grammar/estate_families.json @ 8b6dc4b",
+   "status": "concept proposal for internal review; unassigned (no parcel, no Worlds/game identity); founder approval NOT obtained",
+   "design_language": {
+    "typology": "cantilevered view bar",
+    "tagline": "A slate plinth set into the slope carries an oak-and-glass bar that cantilevers toward the mountain view under a single rising shed roof.",
+    "signature_moments": [
+     "18 m view gallery ending in a full-glass room",
+     "sky deck on the plinth roof",
+     "arrival at the top: the view opens only after the threshold",
+     "view studio at the tip of the cantilever"
+    ],
+    "roof": "single shed, standing-seam zinc, rising to the view; deep 2.5 m oversail at the view end",
+    "palette": [
+     "slate",
+     "oak",
+     "glass",
+     "zinc",
+     "limestone"
+    ],
+    "seed_layout_rows": [
+     "AABBC",
+     "CCCCC",
+     "DDEEC",
+     "DDEEC",
+     "...FC"
+    ]
+   },
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 720,
+    "target_enclosed_ft2": 7750,
+    "levels": 2,
+    "floor_to_floor_m": 3.4,
+    "ceiling_range_m": [
+     2.8,
+     4.2
+    ],
+    "envelope_m": [
+     48,
+     22
+    ],
+    "parti": "lower level: slate-clad plinth dug into the slope (guest, wellness, service); upper level: 40 m view bar perpendicular to the contour, cantilevering 6 m beyond the plinth",
+    "section": "one shed roof rising from 2.8 m at the uphill entry to 4.2 m at the view end; arrival at upper level from uphill (step-free), stair and lift down to the plinth",
+    "structure": "concrete plinth retaining the slope; steel truss walls in the bar carrying the cantilever (engineered, peer reviewed)",
+    "net_room_area_m2": 611,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 287,
+     "upper": 324
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": [
+    {
+     "id": "MP-ENTRY",
+     "name": "Entry and coat",
+     "level": "ground",
+     "area_m2": 24,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "MP-PWD",
+     "name": "Powder room",
+     "level": "ground",
+     "area_m2": 6,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "MP-KIT",
+     "name": "Kitchen",
+     "level": "ground",
+     "area_m2": 42,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "MP-DIN",
+     "name": "Dining",
+     "level": "ground",
+     "area_m2": 30,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "MP-SCUL",
+     "name": "Scullery and pantry",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "MP-LDY",
+     "name": "Laundry and mudroom",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "MP-MECH",
+     "name": "Mechanical, water and battery room",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": "heat pumps, storage battery, water treatment; 1-hour separation"
+    },
+    {
+     "id": "MP-PRI",
+     "name": "Primary bedroom",
+     "level": "upper",
+     "area_m2": 40,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "MP-PRIB",
+     "name": "Primary bath",
+     "level": "upper",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "MP-DRS",
+     "name": "Primary dressing",
+     "level": "upper",
+     "area_m2": 16,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "MP-GS1",
+     "name": "Guest suite 1",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": "step-free suite"
+    },
+    {
+     "id": "MP-GS1B",
+     "name": "Guest suite 1 bath",
+     "level": "ground",
+     "area_m2": 11,
+     "zone": "private",
+     "note": "1.50 m turning circle"
+    },
+    {
+     "id": "MP-GS2",
+     "name": "Guest suite 2",
+     "level": "upper",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "MP-GS2B",
+     "name": "Guest suite 2 bath",
+     "level": "upper",
+     "area_m2": 9,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "MP-GS3",
+     "name": "Guest suite 3",
+     "level": "upper",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "MP-GS3B",
+     "name": "Guest suite 3 bath",
+     "level": "upper",
+     "area_m2": 9,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "MP-GREAT",
+     "name": "Great room (view end)",
+     "level": "upper",
+     "area_m2": 88,
+     "zone": "public",
+     "note": "4.2 m ceiling, three glass sides"
+    },
+    {
+     "id": "MP-GAL",
+     "name": "View gallery",
+     "level": "upper",
+     "area_m2": 54,
+     "zone": "circulation",
+     "note": "18 m long, 3 m wide"
+    },
+    {
+     "id": "MP-VSTU",
+     "name": "View studio",
+     "level": "upper",
+     "area_m2": 30,
+     "zone": "public",
+     "note": "tip of the cantilever"
+    },
+    {
+     "id": "MP-WEL",
+     "name": "Wellness (sauna, steam, plunge)",
+     "level": "ground",
+     "area_m2": 46,
+     "zone": "wellness",
+     "note": "in the plinth, opening to a terrace"
+    },
+    {
+     "id": "MP-FAM",
+     "name": "Family room",
+     "level": "ground",
+     "area_m2": 36,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "MP-STAIR",
+     "name": "Stair and lift hall (both levels)",
+     "level": "ground",
+     "area_m2": 22,
+     "zone": "circulation",
+     "note": "lift 1.6 x 1.6 m"
+    }
+   ],
+   "openings_and_circulation": {
+    "strategy": "closed uphill (slate), progressively open toward the view; frameless corner glazing at the cantilever",
+    "operable": "pocket sliders to the sky deck",
+    "doors_min": 18,
+    "stair": {
+     "risers": 20,
+     "riser_m": 0.17,
+     "going_m": 0.29,
+     "blondel_m": 0.63,
+     "ok": true
+    },
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": "1.6 x 1.6 m shaft reserved"
+   },
+   "interiors_and_furnishing": {
+    "great room": "oak floor running out to the glass; low furniture so the horizon stays clear",
+    "view studio": "single desk facing the view, bench seat in the glass corner",
+    "primary suite": "upper level, bed facing the valley"
+   },
+   "materials": {
+    "slate": {
+     "base_color": [
+      0.24,
+      0.25,
+      0.26
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "riven slate roof and paving"
+    },
+    "oak": {
+     "base_color": [
+      0.55,
+      0.38,
+      0.22
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "white oak, oiled; glulam where structural"
+    },
+    "glass": {
+     "base_color": [
+      0.9,
+      0.94,
+      0.94
+     ],
+     "roughness": 0.02,
+     "metallic": 0,
+     "spec": "low-iron insulated glass; IOR 1.52; tempered exterior"
+    },
+    "zinc": {
+     "base_color": [
+      0.52,
+      0.55,
+      0.57
+     ],
+     "roughness": 0.45,
+     "metallic": 0.8,
+     "spec": "pre-weathered standing-seam zinc"
+    },
+    "limestone": {
+     "base_color": [
+      0.78,
+      0.7,
+      0.58
+     ],
+     "roughness": 0.62,
+     "metallic": 0,
+     "spec": "honed warm limestone, 30 mm cladding / 50 mm paving"
+    }
+   },
+   "landscape": {
+    "concept": "view terrace and contour trails",
+    "zones": [
+     "sky deck with gravel and low grasses on the plinth roof",
+     "contour trails linking to the ranch trail network",
+     "chaparral restoration below (Zone 2)"
+    ],
+    "planting": [
+     "Heteromeles arbutifolia (toyon)",
+     "Arctostaphylos spp. (manzanita)",
+     "Ceanothus spp.",
+     "Salvia leucophylla",
+     "Salvia apiana",
+     "Muhlenbergia rigens (deer grass)",
+     "Festuca californica"
+    ],
+    "water": "none"
+   },
+   "resilience": {
+    "fire": [
+     "Class A roof assembly; non-combustible or ignition-resistant cladding (Chapter 7A objective)",
+     "ember-resistant vents (1/8 in mesh), boxed eaves, metal gutters with guards",
+     "dual-pane tempered exterior glazing",
+     "Zone 0 (0-1.5 m) non-combustible ground surface and no plants against walls; Zone 1 (1.5-9 m) lean, clean, green; Zone 2 (9-30 m) reduced fuel; 100 ft defensible space total",
+     "fire-flow water storage, hose connection and turnaround at every pad (VCFD standard to be confirmed)"
+    ],
+    "seismic": [
+     "regular lateral system per wing; seismic joints between wings with different heights",
+     "rammed earth and stone walls only with engineered reinforcement and bond beams",
+     "cantilevers > 3 m and long-span roofs require engineered design and peer review",
+     "geotechnical report required (state earthquake-induced landslide zone covers 2,368 ac of the ranch)"
+    ],
+    "validation": "Everything above is a design objective for concept review. A licensed architect, structural and geotechnical engineers, the county and VCFD must validate before any of it is relied upon."
+   },
+   "pipeline": {
+    "collections": [
+     "Enclosed floors",
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "component_tags_required": [
+     "room",
+     "door",
+     "window",
+     "stair",
+     "guard",
+     "fireplace",
+     "joinery",
+     "pool"
+    ],
+    "cameras": [
+     {
+      "id": "mountain-panorama--cam-01",
+      "intent": "uphill arrival: no view yet"
+     },
+     {
+      "id": "mountain-panorama--cam-02",
+      "intent": "threshold reveal of the view"
+     },
+     {
+      "id": "mountain-panorama--cam-03",
+      "intent": "view gallery perspective"
+     },
+     {
+      "id": "mountain-panorama--cam-04",
+      "intent": "cantilever from below (aerial)"
+     },
+     {
+      "id": "mountain-panorama--cam-05",
+      "intent": "sky deck at sunset"
+     },
+     {
+      "id": "mountain-panorama--cam-06",
+      "intent": "plinth wellness"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "MP-ENTRY",
+      "MP-GAL",
+      "MP-GREAT",
+      "MP-VSTU",
+      "MP-STAIR",
+      "MP-WEL"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    },
+    "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+    "navigation_agent": {
+     "radius_m": 0.27,
+     "height_m": 1.8,
+     "max_step_m": 0.18,
+     "max_slope": "1:12 ramps, 1:20 walks"
+    }
+   },
+   "placement": {
+    "bench_min_ac": 1.0,
+    "slope_max_pct": 25,
+    "orientation": "long axis toward the principal view; must stay below the ridgeline",
+    "water": "none",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance_criteria": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "the cantilever reads as deliberate and engineered, not precarious",
+    "the view is withheld until the threshold",
+    "two levels without a skyline break"
+   ]
+  },
+  {
+   "id": "bm-estate/sacred-geometry-estate",
+   "name": "Sacred Geometry Estate",
+   "source_seed": "models/estate-grammar/estate_families.json @ 8b6dc4b",
+   "status": "concept proposal for internal review; unassigned (no parcel, no Worlds/game identity); founder approval NOT obtained",
+   "design_language": {
+    "typology": "nine-square mandala",
+    "tagline": "A square plan of nine bays around a stepped central meditation hall; proportions from the square and its diagonal, four gardens on the cardinal axes.",
+    "signature_moments": [
+     "central meditation hall under a 3 m oculus",
+     "solstice sunrise axis through the entry and hall (alignment subject to survey)",
+     "four cloister gardens: water, stone, scent, shade",
+     "geometric inlaid limestone floor"
+    ],
+    "roof": "stepped: three tiers of flat limestone-gravel roofs with bronze fascias; oculus 3.0 m over the hall",
+    "palette": [
+     "limestone",
+     "bronze",
+     "clay-plaster",
+     "oak",
+     "travertine"
+    ],
+    "seed_layout_rows": [
+     "..AA..",
+     "BBCCDD",
+     "BBCCDD",
+     "CCCCCC",
+     "EECCFF",
+     "EECCFF",
+     "..HH.."
+    ]
+   },
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 750,
+    "target_enclosed_ft2": 8073,
+    "levels": 1,
+    "floor_to_floor_m": null,
+    "ceiling_range_m": [
+     3.2,
+     7.4
+    ],
+    "envelope_m": [
+     32,
+     32
+    ],
+    "parti": "3 x 3 grid of 9.8 m bays (with 0.6 m walls between); centre bay is the meditation hall rising in three stepped tiers to an oculus; corner bays are private, mid-side bays public; four walled gardens outside the square on the axes",
+    "section": "tiered roofs step up 3.2 / 5.0 / 7.4 m toward the hall; bays proportioned 1 : sqrt2 in section",
+    "structure": "limestone-faced reinforced masonry piers on the grid; concrete ring beams; oak coffered ceilings",
+    "net_room_area_m2": 634,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 634
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": [
+    {
+     "id": "SG-ENTRY",
+     "name": "Entry and coat",
+     "level": "ground",
+     "area_m2": 24,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "SG-PWD",
+     "name": "Powder room",
+     "level": "ground",
+     "area_m2": 6,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "SG-KIT",
+     "name": "Kitchen",
+     "level": "ground",
+     "area_m2": 42,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "SG-DIN",
+     "name": "Dining",
+     "level": "ground",
+     "area_m2": 30,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "SG-SCUL",
+     "name": "Scullery and pantry",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "SG-LDY",
+     "name": "Laundry and mudroom",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "SG-MECH",
+     "name": "Mechanical, water and battery room",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": "heat pumps, storage battery, water treatment; 1-hour separation"
+    },
+    {
+     "id": "SG-PRI",
+     "name": "Primary bedroom",
+     "level": "ground",
+     "area_m2": 40,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "SG-PRIB",
+     "name": "Primary bath",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "SG-DRS",
+     "name": "Primary dressing",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "SG-GS1",
+     "name": "Guest suite 1",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": "step-free suite"
+    },
+    {
+     "id": "SG-GS1B",
+     "name": "Guest suite 1 bath",
+     "level": "ground",
+     "area_m2": 11,
+     "zone": "private",
+     "note": "1.50 m turning circle"
+    },
+    {
+     "id": "SG-GS2",
+     "name": "Guest suite 2",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "SG-GS2B",
+     "name": "Guest suite 2 bath",
+     "level": "ground",
+     "area_m2": 9,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "SG-HALL",
+     "name": "Meditation hall",
+     "level": "ground",
+     "area_m2": 92,
+     "zone": "wellness",
+     "note": "centre bay, 7.4 m, oculus"
+    },
+    {
+     "id": "SG-GREAT",
+     "name": "Great room",
+     "level": "ground",
+     "area_m2": 92,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "SG-LIB",
+     "name": "Library",
+     "level": "ground",
+     "area_m2": 46,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "SG-CLO",
+     "name": "Cloister walks (4)",
+     "level": "ground",
+     "area_m2": 64,
+     "zone": "circulation",
+     "note": "glazed cloister bays between the hall and the side rooms"
+    },
+    {
+     "id": "SG-YOGA",
+     "name": "Movement studio",
+     "level": "ground",
+     "area_m2": 40,
+     "zone": "wellness",
+     "note": ""
+    }
+   ],
+   "openings_and_circulation": {
+    "strategy": "openings on the bay grid only; each bay opens to one garden; the hall receives light only from the oculus and the four axial portals",
+    "operable": "bronze pivot doors on the axes",
+    "doors_min": 16,
+    "stair": null,
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": null
+   },
+   "interiors_and_furnishing": {
+    "meditation hall": "clay plaster, limestone floor with inlaid geometry, no furniture but cushions and a low bench ring",
+    "great room": "coffered oak ceiling on the grid, symmetric hearth",
+    "primary suite": "corner bay with its own scent garden"
+   },
+   "materials": {
+    "limestone": {
+     "base_color": [
+      0.78,
+      0.7,
+      0.58
+     ],
+     "roughness": 0.62,
+     "metallic": 0,
+     "spec": "honed warm limestone, 30 mm cladding / 50 mm paving"
+    },
+    "bronze": {
+     "base_color": [
+      0.36,
+      0.24,
+      0.13
+     ],
+     "roughness": 0.35,
+     "metallic": 0.9,
+     "spec": "patinated bronze windows, fascias, hardware"
+    },
+    "clay-plaster": {
+     "base_color": [
+      0.86,
+      0.78,
+      0.66
+     ],
+     "roughness": 0.85,
+     "metallic": 0,
+     "spec": "lime-clay plaster, hand-trowelled"
+    },
+    "oak": {
+     "base_color": [
+      0.55,
+      0.38,
+      0.22
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "white oak, oiled; glulam where structural"
+    },
+    "travertine": {
+     "base_color": [
+      0.84,
+      0.78,
+      0.67
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "filled travertine, honed"
+    }
+   },
+   "landscape": {
+    "concept": "orthogonal geometry court and meditation axis",
+    "zones": [
+     "four cloister gardens: water (still basin), stone (raked gravel), scent (lavender, sage, rosemary), shade (oak and fern)",
+     "axial approach walk",
+     "native grassland beyond Zone 1"
+    ],
+    "planting": [
+     "Lavandula spp.",
+     "Salvia apiana",
+     "Rosmarinus officinalis",
+     "Quercus agrifolia (existing)",
+     "Polystichum munitum (western sword fern)"
+    ],
+    "water": "one still basin 6 x 6 m, 0.3 m deep"
+   },
+   "resilience": {
+    "fire": [
+     "Class A roof assembly; non-combustible or ignition-resistant cladding (Chapter 7A objective)",
+     "ember-resistant vents (1/8 in mesh), boxed eaves, metal gutters with guards",
+     "dual-pane tempered exterior glazing",
+     "Zone 0 (0-1.5 m) non-combustible ground surface and no plants against walls; Zone 1 (1.5-9 m) lean, clean, green; Zone 2 (9-30 m) reduced fuel; 100 ft defensible space total",
+     "fire-flow water storage, hose connection and turnaround at every pad (VCFD standard to be confirmed)"
+    ],
+    "seismic": [
+     "regular lateral system per wing; seismic joints between wings with different heights",
+     "rammed earth and stone walls only with engineered reinforcement and bond beams",
+     "cantilevers > 3 m and long-span roofs require engineered design and peer review",
+     "geotechnical report required (state earthquake-induced landslide zone covers 2,368 ac of the ranch)"
+    ],
+    "validation": "Everything above is a design objective for concept review. A licensed architect, structural and geotechnical engineers, the county and VCFD must validate before any of it is relied upon."
+   },
+   "pipeline": {
+    "collections": [
+     "Enclosed floors",
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "component_tags_required": [
+     "room",
+     "door",
+     "window",
+     null,
+     "guard",
+     "fireplace",
+     "joinery",
+     "pool"
+    ],
+    "cameras": [
+     {
+      "id": "sacred-geometry-estate--cam-01",
+      "intent": "axial approach to the portal"
+     },
+     {
+      "id": "sacred-geometry-estate--cam-02",
+      "intent": "meditation hall under the oculus"
+     },
+     {
+      "id": "sacred-geometry-estate--cam-03",
+      "intent": "plan-view aerial of the nine squares"
+     },
+     {
+      "id": "sacred-geometry-estate--cam-04",
+      "intent": "cloister walk"
+     },
+     {
+      "id": "sacred-geometry-estate--cam-05",
+      "intent": "water garden at dawn"
+     },
+     {
+      "id": "sacred-geometry-estate--cam-06",
+      "intent": "great room symmetry"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "SG-ENTRY",
+      "SG-CLO",
+      "SG-HALL",
+      "SG-GREAT",
+      "SG-KIT",
+      "SG-LIB",
+      "SG-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    },
+    "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+    "navigation_agent": {
+     "radius_m": 0.27,
+     "height_m": 1.8,
+     "max_step_m": 0.18,
+     "max_slope": "1:12 ramps, 1:20 walks"
+    }
+   },
+   "placement": {
+    "bench_min_ac": 2.5,
+    "slope_max_pct": 6,
+    "orientation": "entry axis aligned to solstice sunrise azimuth after survey; flat pad needed for the square",
+    "water": "basin recirculation",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance_criteria": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "the nine-square order is legible in plan and from the air",
+    "the hall is the brightest, tallest and quietest space",
+    "symmetry is calm, not monumental"
+   ]
+  },
+  {
+   "id": "bm-estate/forest-sanctuary",
+   "name": "Forest Sanctuary",
+   "source_seed": "models/estate-grammar/estate_families.json @ 8b6dc4b",
+   "status": "concept proposal for internal review; unassigned (no parcel, no Worlds/game identity); founder approval NOT obtained",
+   "design_language": {
+    "typology": "gabled pavilions among oaks",
+    "tagline": "Five slender gabled pavilions threaded between existing oaks and joined by a glazed timber walkway raised above the root zones.",
+    "signature_moments": [
+     "raised timber walkway through the trees",
+     "woodland studio on piles at canopy height",
+     "living pavilion open to the ridge with a full-height gable window",
+     "no oak removed: every pavilion sits in an existing clearing"
+    ],
+    "roof": "steep gables, riven slate, no overhang on the gable ends; concealed metal gutters",
+    "palette": [
+     "oak",
+     "slate",
+     "clay-plaster",
+     "glass",
+     "bronze",
+     "corten"
+    ],
+    "seed_layout_rows": [
+     "AAC..",
+     "AACDD",
+     "BBCDD",
+     "CCCCC",
+     "EECHH",
+     "..CHH"
+    ]
+   },
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 620,
+    "target_enclosed_ft2": 6674,
+    "levels": 2,
+    "floor_to_floor_m": 3.3,
+    "ceiling_range_m": [
+     2.7,
+     6.0
+    ],
+    "envelope_m": [
+     64,
+     44
+    ],
+    "parti": "five narrow (7.5 m) gabled pavilions placed in clearings, each rotated to its own view between trunks; a raised glazed walkway on screw piles links them without trenching in tree protection zones",
+    "section": "steep 50 deg gables; living pavilion open to the ridge (6.0 m); two pavilions with a sleeping loft level",
+    "structure": "glulam frames on screw-pile or micro-pile foundations to protect roots; slate roofs; dark-stained ignition-resistant cladding",
+    "net_room_area_m2": 526,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 377,
+     "upper": 149
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": [
+    {
+     "id": "FS-ENTRY",
+     "name": "Entry and coat",
+     "level": "ground",
+     "area_m2": 24,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "FS-PWD",
+     "name": "Powder room",
+     "level": "ground",
+     "area_m2": 6,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "FS-KIT",
+     "name": "Kitchen",
+     "level": "ground",
+     "area_m2": 42,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "FS-DIN",
+     "name": "Dining",
+     "level": "ground",
+     "area_m2": 30,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "FS-SCUL",
+     "name": "Scullery and pantry",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "FS-LDY",
+     "name": "Laundry and mudroom",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "FS-MECH",
+     "name": "Mechanical, water and battery room",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": "heat pumps, storage battery, water treatment; 1-hour separation"
+    },
+    {
+     "id": "FS-PRI",
+     "name": "Primary bedroom",
+     "level": "upper",
+     "area_m2": 40,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "FS-PRIB",
+     "name": "Primary bath",
+     "level": "upper",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "FS-DRS",
+     "name": "Primary dressing",
+     "level": "upper",
+     "area_m2": 16,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "FS-GS1",
+     "name": "Guest suite 1",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": "step-free suite"
+    },
+    {
+     "id": "FS-GS1B",
+     "name": "Guest suite 1 bath",
+     "level": "ground",
+     "area_m2": 11,
+     "zone": "private",
+     "note": "1.50 m turning circle"
+    },
+    {
+     "id": "FS-GS2",
+     "name": "Guest suite 2",
+     "level": "upper",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "FS-GS2B",
+     "name": "Guest suite 2 bath",
+     "level": "upper",
+     "area_m2": 9,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "FS-GREAT",
+     "name": "Great room pavilion",
+     "level": "ground",
+     "area_m2": 82,
+     "zone": "public",
+     "note": "open to the 6.0 m ridge"
+    },
+    {
+     "id": "FS-WALK",
+     "name": "Glazed walkway",
+     "level": "ground",
+     "area_m2": 64,
+     "zone": "circulation",
+     "note": "raised 0.6-1.2 m, step-free ramps at 1:20"
+    },
+    {
+     "id": "FS-WSTU",
+     "name": "Woodland studio",
+     "level": "upper",
+     "area_m2": 32,
+     "zone": "public",
+     "note": "on piles, reached by bridge from the walkway's high end"
+    },
+    {
+     "id": "FS-SAU",
+     "name": "Sauna and cold plunge pavilion",
+     "level": "ground",
+     "area_m2": 30,
+     "zone": "wellness",
+     "note": "non-combustible interior lining; Zone 0 apron"
+    },
+    {
+     "id": "FS-STAIR",
+     "name": "Stair and lift hall",
+     "level": "ground",
+     "area_m2": 18,
+     "zone": "circulation",
+     "note": "lift 1.6 x 1.6 m"
+    }
+   ],
+   "openings_and_circulation": {
+    "strategy": "gable-end windows frame specific trees; long sides mostly solid for fire; walkway fully glazed with tempered units",
+    "operable": "casements in the sleeping pavilions",
+    "doors_min": 16,
+    "stair": {
+     "risers": 19,
+     "riser_m": 0.1737,
+     "going_m": 0.29,
+     "blondel_m": 0.637,
+     "ok": true
+    },
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": "1.6 x 1.6 m shaft reserved"
+   },
+   "interiors_and_furnishing": {
+    "great room": "oak frames exposed, clay plaster between, slate hearth",
+    "woodland studio": "desk at canopy height facing one oak",
+    "primary suite": "upper sleeping loft under the gable"
+   },
+   "materials": {
+    "oak": {
+     "base_color": [
+      0.55,
+      0.38,
+      0.22
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "white oak, oiled; glulam where structural"
+    },
+    "slate": {
+     "base_color": [
+      0.24,
+      0.25,
+      0.26
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "riven slate roof and paving"
+    },
+    "clay-plaster": {
+     "base_color": [
+      0.86,
+      0.78,
+      0.66
+     ],
+     "roughness": 0.85,
+     "metallic": 0,
+     "spec": "lime-clay plaster, hand-trowelled"
+    },
+    "glass": {
+     "base_color": [
+      0.9,
+      0.94,
+      0.94
+     ],
+     "roughness": 0.02,
+     "metallic": 0,
+     "spec": "low-iron insulated glass; IOR 1.52; tempered exterior"
+    },
+    "bronze": {
+     "base_color": [
+      0.36,
+      0.24,
+      0.13
+     ],
+     "roughness": 0.35,
+     "metallic": 0.9,
+     "spec": "patinated bronze windows, fascias, hardware"
+    },
+    "corten": {
+     "base_color": [
+      0.45,
+      0.22,
+      0.11
+     ],
+     "roughness": 0.7,
+     "metallic": 0.3,
+     "spec": "weathering steel, fascias and screens"
+    }
+   },
+   "landscape": {
+    "concept": "woodland glades and tree protection zones",
+    "zones": [
+     "tree protection zones fenced during construction, no grading under drip lines",
+     "woodland glade floors of leaf litter beyond Zone 1, mulch-free Zone 0",
+     "fern and sedge understorey near the pavilions"
+    ],
+    "planting": [
+     "Quercus agrifolia (coast live oak)",
+     "Quercus engelmannii (Engelmann oak)",
+     "Quercus lobata (valley oak)",
+     "Polystichum munitum",
+     "Carex praegracilis",
+     "Heteromeles arbutifolia"
+    ],
+    "water": "none"
+   },
+   "resilience": {
+    "fire": [
+     "Class A roof assembly; non-combustible or ignition-resistant cladding (Chapter 7A objective)",
+     "ember-resistant vents (1/8 in mesh), boxed eaves, metal gutters with guards",
+     "dual-pane tempered exterior glazing",
+     "Zone 0 (0-1.5 m) non-combustible ground surface and no plants against walls; Zone 1 (1.5-9 m) lean, clean, green; Zone 2 (9-30 m) reduced fuel; 100 ft defensible space total",
+     "fire-flow water storage, hose connection and turnaround at every pad (VCFD standard to be confirmed)"
+    ],
+    "seismic": [
+     "regular lateral system per wing; seismic joints between wings with different heights",
+     "rammed earth and stone walls only with engineered reinforcement and bond beams",
+     "cantilevers > 3 m and long-span roofs require engineered design and peer review",
+     "geotechnical report required (state earthquake-induced landslide zone covers 2,368 ac of the ranch)"
+    ],
+    "validation": "Everything above is a design objective for concept review. A licensed architect, structural and geotechnical engineers, the county and VCFD must validate before any of it is relied upon."
+   },
+   "pipeline": {
+    "collections": [
+     "Enclosed floors",
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "component_tags_required": [
+     "room",
+     "door",
+     "window",
+     "stair",
+     "guard",
+     "fireplace",
+     "joinery",
+     "pool"
+    ],
+    "cameras": [
+     {
+      "id": "forest-sanctuary--cam-01",
+      "intent": "arrival under the canopy"
+     },
+     {
+      "id": "forest-sanctuary--cam-02",
+      "intent": "walkway between trunks"
+     },
+     {
+      "id": "forest-sanctuary--cam-03",
+      "intent": "great room gable window"
+     },
+     {
+      "id": "forest-sanctuary--cam-04",
+      "intent": "woodland studio at canopy height"
+     },
+     {
+      "id": "forest-sanctuary--cam-05",
+      "intent": "sauna pavilion at dusk"
+     },
+     {
+      "id": "forest-sanctuary--cam-06",
+      "intent": "aerial: roofs among crowns"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "FS-ENTRY",
+      "FS-WALK",
+      "FS-GREAT",
+      "FS-KIT",
+      "FS-SAU",
+      "FS-STAIR",
+      "FS-WSTU"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    },
+    "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+    "navigation_agent": {
+     "radius_m": 0.27,
+     "height_m": 1.8,
+     "max_step_m": 0.18,
+     "max_slope": "1:12 ramps, 1:20 walks"
+    }
+   },
+   "placement": {
+    "bench_min_ac": 2.0,
+    "slope_max_pct": 18,
+    "orientation": "pavilions oriented by clearing, not by grid",
+    "water": "none; strict defensible space under existing canopy (limb-up, ladder fuel removal)",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance_criteria": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "no tree appears cut or overlapped by a roof",
+    "pavilions read as separate volumes",
+    "walkway feels light and above the ground"
+   ]
+  },
+  {
+   "id": "bm-estate/crystal-light-residence",
+   "name": "Crystal Light Residence",
+   "source_seed": "models/estate-grammar/estate_families.json @ 8b6dc4b",
+   "status": "concept proposal for internal review; unassigned (no parcel, no Worlds/game identity); founder approval NOT obtained",
+   "design_language": {
+    "typology": "light-court house",
+    "tagline": "Two levels of limestone rooms wrapped around a glazed light court with a water mirror; clerestory roofs pull light deep into every room.",
+    "signature_moments": [
+     "light court with a 0.05 m water mirror",
+     "prismatic glass stair",
+     "upper art gallery ring",
+     "clerestory light in every room"
+    ],
+    "roof": "flat with four clerestory monitors (north-facing glass), limestone-gravel ballast",
+    "palette": [
+     "limestone",
+     "glass",
+     "bronze",
+     "oak",
+     "travertine"
+    ],
+    "seed_layout_rows": [
+     "AABBC",
+     "AABBC",
+     "CCCCC",
+     "CDDEE",
+     "CDDEE"
+    ]
+   },
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 600,
+    "target_enclosed_ft2": 6458,
+    "levels": 2,
+    "floor_to_floor_m": 3.5,
+    "ceiling_range_m": [
+     3.0,
+     7.0
+    ],
+    "envelope_m": [
+     24,
+     24
+    ],
+    "parti": "compact square block around a 9 x 9 m light court open to the sky above a shallow water mirror; gallery ring on the upper level overlooks the court",
+    "section": "clerestory monitors on each wing; prism-glass stair in the court; double-height court 7.0 m",
+    "structure": "reinforced concrete frame clad in limestone; bronze window walls to the court",
+    "net_room_area_m2": 512,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 315,
+     "upper": 197
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": [
+    {
+     "id": "CL-ENTRY",
+     "name": "Entry and coat",
+     "level": "ground",
+     "area_m2": 24,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "CL-PWD",
+     "name": "Powder room",
+     "level": "ground",
+     "area_m2": 6,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "CL-KIT",
+     "name": "Kitchen",
+     "level": "ground",
+     "area_m2": 42,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "CL-DIN",
+     "name": "Dining",
+     "level": "ground",
+     "area_m2": 30,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "CL-SCUL",
+     "name": "Scullery and pantry",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "CL-LDY",
+     "name": "Laundry and mudroom",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "CL-MECH",
+     "name": "Mechanical, water and battery room",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": "heat pumps, storage battery, water treatment; 1-hour separation"
+    },
+    {
+     "id": "CL-PRI",
+     "name": "Primary bedroom",
+     "level": "upper",
+     "area_m2": 40,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "CL-PRIB",
+     "name": "Primary bath",
+     "level": "upper",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "CL-DRS",
+     "name": "Primary dressing",
+     "level": "upper",
+     "area_m2": 16,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "CL-GS1",
+     "name": "Guest suite 1",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": "step-free suite"
+    },
+    {
+     "id": "CL-GS1B",
+     "name": "Guest suite 1 bath",
+     "level": "ground",
+     "area_m2": 11,
+     "zone": "private",
+     "note": "1.50 m turning circle"
+    },
+    {
+     "id": "CL-GS2",
+     "name": "Guest suite 2",
+     "level": "upper",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "CL-GS2B",
+     "name": "Guest suite 2 bath",
+     "level": "upper",
+     "area_m2": 9,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "CL-GREAT",
+     "name": "Great room",
+     "level": "ground",
+     "area_m2": 80,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "CL-ART",
+     "name": "Gallery ring (upper)",
+     "level": "upper",
+     "area_m2": 58,
+     "zone": "circulation",
+     "note": "art walls, 2.2 m wide, guard 1.07 m"
+    },
+    {
+     "id": "CL-MUS",
+     "name": "Music room",
+     "level": "ground",
+     "area_m2": 28,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "CL-STAIR",
+     "name": "Prism stair and lift",
+     "level": "ground",
+     "area_m2": 24,
+     "zone": "circulation",
+     "note": "lift 1.6 x 1.6 m"
+    },
+    {
+     "id": "CL-SPA",
+     "name": "Spa bath",
+     "level": "upper",
+     "area_m2": 22,
+     "zone": "wellness",
+     "note": ""
+    }
+   ],
+   "openings_and_circulation": {
+    "strategy": "outer walls with deep vertical slots; inner walls fully glazed to the court; clerestories",
+    "operable": "court-side sliders on the ground level",
+    "doors_min": 16,
+    "stair": {
+     "risers": 20,
+     "riser_m": 0.175,
+     "going_m": 0.29,
+     "blondel_m": 0.64,
+     "ok": true
+    },
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": "1.6 x 1.6 m shaft reserved"
+   },
+   "interiors_and_furnishing": {
+    "great room": "white oak, travertine, minimal furniture with reflective bronze accents",
+    "gallery": "museum lighting rail, linen wall",
+    "primary suite": "upper level, bath opening to a private roof terrace"
+   },
+   "materials": {
+    "limestone": {
+     "base_color": [
+      0.78,
+      0.7,
+      0.58
+     ],
+     "roughness": 0.62,
+     "metallic": 0,
+     "spec": "honed warm limestone, 30 mm cladding / 50 mm paving"
+    },
+    "glass": {
+     "base_color": [
+      0.9,
+      0.94,
+      0.94
+     ],
+     "roughness": 0.02,
+     "metallic": 0,
+     "spec": "low-iron insulated glass; IOR 1.52; tempered exterior"
+    },
+    "bronze": {
+     "base_color": [
+      0.36,
+      0.24,
+      0.13
+     ],
+     "roughness": 0.35,
+     "metallic": 0.9,
+     "spec": "patinated bronze windows, fascias, hardware"
+    },
+    "oak": {
+     "base_color": [
+      0.55,
+      0.38,
+      0.22
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "white oak, oiled; glulam where structural"
+    },
+    "travertine": {
+     "base_color": [
+      0.84,
+      0.78,
+      0.67
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "filled travertine, honed"
+    }
+   },
+   "landscape": {
+    "concept": "light court and reflective garden",
+    "zones": [
+     "water mirror court (child-safe depth 0.05 m)",
+     "white-stone and silver-foliage garden around the block",
+     "native meadow beyond"
+    ],
+    "planting": [
+     "Leymus condensatus 'Canyon Prince'",
+     "Salvia leucophylla",
+     "Artemisia (outside Zone 1)",
+     "Dudleya pulverulenta"
+    ],
+    "water": "water mirror 9 x 9 m, 50 mm"
+   },
+   "resilience": {
+    "fire": [
+     "Class A roof assembly; non-combustible or ignition-resistant cladding (Chapter 7A objective)",
+     "ember-resistant vents (1/8 in mesh), boxed eaves, metal gutters with guards",
+     "dual-pane tempered exterior glazing",
+     "Zone 0 (0-1.5 m) non-combustible ground surface and no plants against walls; Zone 1 (1.5-9 m) lean, clean, green; Zone 2 (9-30 m) reduced fuel; 100 ft defensible space total",
+     "fire-flow water storage, hose connection and turnaround at every pad (VCFD standard to be confirmed)"
+    ],
+    "seismic": [
+     "regular lateral system per wing; seismic joints between wings with different heights",
+     "rammed earth and stone walls only with engineered reinforcement and bond beams",
+     "cantilevers > 3 m and long-span roofs require engineered design and peer review",
+     "geotechnical report required (state earthquake-induced landslide zone covers 2,368 ac of the ranch)"
+    ],
+    "validation": "Everything above is a design objective for concept review. A licensed architect, structural and geotechnical engineers, the county and VCFD must validate before any of it is relied upon."
+   },
+   "pipeline": {
+    "collections": [
+     "Enclosed floors",
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "component_tags_required": [
+     "room",
+     "door",
+     "window",
+     "stair",
+     "guard",
+     "fireplace",
+     "joinery",
+     "pool"
+    ],
+    "cameras": [
+     {
+      "id": "crystal-light-residence--cam-01",
+      "intent": "arrival slot in the limestone wall"
+     },
+     {
+      "id": "crystal-light-residence--cam-02",
+      "intent": "light court from above (aerial)"
+     },
+     {
+      "id": "crystal-light-residence--cam-03",
+      "intent": "prism stair"
+     },
+     {
+      "id": "crystal-light-residence--cam-04",
+      "intent": "gallery ring"
+     },
+     {
+      "id": "crystal-light-residence--cam-05",
+      "intent": "great room toward the court"
+     },
+     {
+      "id": "crystal-light-residence--cam-06",
+      "intent": "court at night"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "CL-ENTRY",
+      "CL-GREAT",
+      "CL-KIT",
+      "CL-STAIR",
+      "CL-ART",
+      "CL-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    },
+    "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+    "navigation_agent": {
+     "radius_m": 0.27,
+     "height_m": 1.8,
+     "max_step_m": 0.18,
+     "max_slope": "1:12 ramps, 1:20 walks"
+    }
+   },
+   "placement": {
+    "bench_min_ac": 1.2,
+    "slope_max_pct": 10,
+    "orientation": "court open to the sky; clerestories facing north",
+    "water": "mirror recirculation",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance_criteria": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "light is the subject: interiors bright without glare",
+    "the court reads as the centre from every room",
+    "limestone volumes are precise and calm"
+   ]
+  },
+  {
+   "id": "bm-estate/regenerative-garden-estate",
+   "name": "Regenerative Garden Estate",
+   "source_seed": "models/estate-grammar/estate_families.json @ 8b6dc4b",
+   "status": "concept proposal for internal review; unassigned (no parcel, no Worlds/game identity); founder approval NOT obtained",
+   "design_language": {
+    "typology": "farmstead courtyard compound",
+    "tagline": "Gabled clay-plaster wings around a productive courtyard, with the kitchen at the heart and the garden as the main room.",
+    "signature_moments": [
+     "chef's kitchen opening directly onto the kitchen garden",
+     "harvest table under a vine pergola",
+     "greenhouse and potting studio",
+     "cold store and preserving room"
+    ],
+    "roof": "gable, standing-seam metal (bronze tone), rainwater to two cisterns",
+    "palette": [
+     "clay-plaster",
+     "oak",
+     "limestone",
+     "terracotta",
+     "bronze",
+     "glass"
+    ],
+    "seed_layout_rows": [
+     "AACBB",
+     "AACBB",
+     "CCCCC",
+     "DDC..",
+     "DDCEE",
+     "..CEE",
+     "HHCCC"
+    ]
+   },
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 590,
+    "target_enclosed_ft2": 6351,
+    "levels": 1,
+    "floor_to_floor_m": null,
+    "ceiling_range_m": [
+     2.8,
+     5.2
+    ],
+    "envelope_m": [
+     38,
+     34
+    ],
+    "parti": "U of gabled wings (kitchen-living, sleeping, garden-work) around a 16 x 14 m kitchen-garden courtyard; open side faces the orchard; greenhouse closes one corner",
+    "section": "simple gables at 35 deg; kitchen wing open to the ridge at 5.2 m; deep porches on the court side",
+    "structure": "timber frame with clay-plaster infill (ignition-resistant exterior plaster), stone plinths",
+    "net_room_area_m2": 504,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 504
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": [
+    {
+     "id": "RG-ENTRY",
+     "name": "Entry and coat",
+     "level": "ground",
+     "area_m2": 24,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "RG-PWD",
+     "name": "Powder room",
+     "level": "ground",
+     "area_m2": 6,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "RG-KIT",
+     "name": "Kitchen",
+     "level": "ground",
+     "area_m2": 42,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "RG-DIN",
+     "name": "Dining",
+     "level": "ground",
+     "area_m2": 30,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "RG-SCUL",
+     "name": "Scullery and pantry",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "RG-LDY",
+     "name": "Laundry and mudroom",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "RG-MECH",
+     "name": "Mechanical, water and battery room",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": "heat pumps, storage battery, water treatment; 1-hour separation"
+    },
+    {
+     "id": "RG-PRI",
+     "name": "Primary bedroom",
+     "level": "ground",
+     "area_m2": 40,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "RG-PRIB",
+     "name": "Primary bath",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "RG-DRS",
+     "name": "Primary dressing",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "RG-GS1",
+     "name": "Guest suite 1",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": "step-free suite"
+    },
+    {
+     "id": "RG-GS1B",
+     "name": "Guest suite 1 bath",
+     "level": "ground",
+     "area_m2": 11,
+     "zone": "private",
+     "note": "1.50 m turning circle"
+    },
+    {
+     "id": "RG-GS2",
+     "name": "Guest suite 2",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "RG-GS2B",
+     "name": "Guest suite 2 bath",
+     "level": "ground",
+     "area_m2": 9,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "RG-GREAT",
+     "name": "Great room and harvest kitchen hall",
+     "level": "ground",
+     "area_m2": 86,
+     "zone": "public",
+     "note": "kitchen and living share the 5.2 m volume"
+    },
+    {
+     "id": "RG-GSTU",
+     "name": "Garden studio and potting room",
+     "level": "ground",
+     "area_m2": 30,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "RG-GH",
+     "name": "Greenhouse",
+     "level": "ground",
+     "area_m2": 40,
+     "zone": "service",
+     "note": "tempered glass, ventilated"
+    },
+    {
+     "id": "RG-COLD",
+     "name": "Cold store and preserving",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "RG-PORCH",
+     "name": "Courtyard porch (enclosed winter room)",
+     "level": "ground",
+     "area_m2": 32,
+     "zone": "public",
+     "note": ""
+    }
+   ],
+   "openings_and_circulation": {
+    "strategy": "every room opens to the courtyard; outer walls with smaller deep windows",
+    "operable": "Dutch doors to the garden; sliding barn doors to the porch",
+    "doors_min": 15,
+    "stair": null,
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": null
+   },
+   "interiors_and_furnishing": {
+    "kitchen": "big hearth range, scrubbed oak table for 12, open shelving, terracotta floor",
+    "primary suite": "opens to a private herb garden"
+   },
+   "materials": {
+    "clay-plaster": {
+     "base_color": [
+      0.86,
+      0.78,
+      0.66
+     ],
+     "roughness": 0.85,
+     "metallic": 0,
+     "spec": "lime-clay plaster, hand-trowelled"
+    },
+    "oak": {
+     "base_color": [
+      0.55,
+      0.38,
+      0.22
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "white oak, oiled; glulam where structural"
+    },
+    "limestone": {
+     "base_color": [
+      0.78,
+      0.7,
+      0.58
+     ],
+     "roughness": 0.62,
+     "metallic": 0,
+     "spec": "honed warm limestone, 30 mm cladding / 50 mm paving"
+    },
+    "terracotta": {
+     "base_color": [
+      0.7,
+      0.4,
+      0.27
+     ],
+     "roughness": 0.75,
+     "metallic": 0,
+     "spec": "handmade terracotta tile"
+    },
+    "bronze": {
+     "base_color": [
+      0.36,
+      0.24,
+      0.13
+     ],
+     "roughness": 0.35,
+     "metallic": 0.9,
+     "spec": "patinated bronze windows, fascias, hardware"
+    },
+    "glass": {
+     "base_color": [
+      0.9,
+      0.94,
+      0.94
+     ],
+     "roughness": 0.02,
+     "metallic": 0,
+     "spec": "low-iron insulated glass; IOR 1.52; tempered exterior"
+    }
+   },
+   "landscape": {
+    "concept": "productive courtyard and kitchen garden",
+    "zones": [
+     "raised kitchen-garden beds in the courtyard",
+     "orchard beyond the open side",
+     "hedgerow of natives for pollinators",
+     "chicken run and compost yard"
+    ],
+    "planting": [
+     "vegetable and herb beds",
+     "Citrus spp. (court)",
+     "Ficus carica",
+     "Punica granatum",
+     "Ceanothus spp. (hedgerow)",
+     "Eriogonum fasciculatum"
+    ],
+    "water": "two rain cisterns 40 m3; drip only"
+   },
+   "resilience": {
+    "fire": [
+     "Class A roof assembly; non-combustible or ignition-resistant cladding (Chapter 7A objective)",
+     "ember-resistant vents (1/8 in mesh), boxed eaves, metal gutters with guards",
+     "dual-pane tempered exterior glazing",
+     "Zone 0 (0-1.5 m) non-combustible ground surface and no plants against walls; Zone 1 (1.5-9 m) lean, clean, green; Zone 2 (9-30 m) reduced fuel; 100 ft defensible space total",
+     "fire-flow water storage, hose connection and turnaround at every pad (VCFD standard to be confirmed)"
+    ],
+    "seismic": [
+     "regular lateral system per wing; seismic joints between wings with different heights",
+     "rammed earth and stone walls only with engineered reinforcement and bond beams",
+     "cantilevers > 3 m and long-span roofs require engineered design and peer review",
+     "geotechnical report required (state earthquake-induced landslide zone covers 2,368 ac of the ranch)"
+    ],
+    "validation": "Everything above is a design objective for concept review. A licensed architect, structural and geotechnical engineers, the county and VCFD must validate before any of it is relied upon."
+   },
+   "pipeline": {
+    "collections": [
+     "Enclosed floors",
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "component_tags_required": [
+     "room",
+     "door",
+     "window",
+     null,
+     "guard",
+     "fireplace",
+     "joinery",
+     "pool"
+    ],
+    "cameras": [
+     {
+      "id": "regenerative-garden-estate--cam-01",
+      "intent": "arrival through the orchard"
+     },
+     {
+      "id": "regenerative-garden-estate--cam-02",
+      "intent": "courtyard from the kitchen"
+     },
+     {
+      "id": "regenerative-garden-estate--cam-03",
+      "intent": "harvest table under the pergola"
+     },
+     {
+      "id": "regenerative-garden-estate--cam-04",
+      "intent": "greenhouse"
+     },
+     {
+      "id": "regenerative-garden-estate--cam-05",
+      "intent": "great room hearth"
+     },
+     {
+      "id": "regenerative-garden-estate--cam-06",
+      "intent": "aerial of the U and garden"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "RG-ENTRY",
+      "RG-GREAT",
+      "RG-KIT",
+      "RG-PORCH",
+      "RG-GSTU",
+      "RG-GH",
+      "RG-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    },
+    "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+    "navigation_agent": {
+     "radius_m": 0.27,
+     "height_m": 1.8,
+     "max_step_m": 0.18,
+     "max_slope": "1:12 ramps, 1:20 walks"
+    }
+   },
+   "placement": {
+    "bench_min_ac": 3.0,
+    "slope_max_pct": 8,
+    "orientation": "courtyard open to the south or south-west; soil suitable for gardens",
+    "water": "well or ranch supply for gardens; cisterns",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance_criteria": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "the garden is clearly the centre of life",
+    "farmstead simplicity without rustic pastiche",
+    "working spaces are real, not decorative"
+   ]
+  },
+  {
+   "id": "bm-estate/lemuria-signature-estate",
+   "name": "Lemuria Signature Estate",
+   "source_seed": "models/estate-grammar/estate_families.json @ 8b6dc4b",
+   "status": "concept proposal for internal review; unassigned (no parcel, no Worlds/game identity); founder approval NOT obtained",
+   "design_language": {
+    "typology": "ceremonial processional axis",
+    "tagline": "A single-level estate organised as a procession: forecourt, gate pavilion, ceremonial garden, great room and emerald garden on one long axis.",
+    "signature_moments": [
+     "gate pavilion opening onto the ceremonial garden",
+     "ceremonial garden for gatherings of 60",
+     "great room on the axis looking through to the emerald garden",
+     "wellness studio wing with its own court"
+    ],
+    "roof": "stepped flat roofs with bronze fascias; planted wing roofs",
+    "palette": [
+     "limestone",
+     "oak",
+     "bronze",
+     "sedum",
+     "travertine",
+     "glass"
+    ],
+    "seed_layout_rows": [
+     "..AAA..",
+     "BBCCCDD",
+     "BBCCCDD",
+     "CCCCCCC",
+     "EECCCFF",
+     "EE.C.FF",
+     "..CCC.."
+    ]
+   },
+   "conceptual_dimensions": {
+    "target_enclosed_m2": 790,
+    "target_enclosed_ft2": 8503,
+    "levels": 1,
+    "floor_to_floor_m": null,
+    "ceiling_range_m": [
+     3.2,
+     6.2
+    ],
+    "envelope_m": [
+     84,
+     46
+    ],
+    "parti": "north-south axis 84 m long; gate pavilion and great room on the axis, private and guest wings symmetric left and right, each with its own court; central ceremonial garden between gate and great room",
+    "section": "stepped limestone roofs rising toward the great room (6.2 m); wings at 3.2 m",
+    "structure": "limestone-clad masonry with concrete frame; oak ceilings; bronze screens",
+    "net_room_area_m2": 675,
+    "walls_and_circulation_factor": 1.177,
+    "net_by_level_m2": {
+     "ground": 675
+    },
+    "basis": "net room schedule x Oak measured enclosed/named-room ratio; proposed, unapproved"
+   },
+   "room_schedule": [
+    {
+     "id": "LS-ENTRY",
+     "name": "Entry and coat",
+     "level": "ground",
+     "area_m2": 24,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "LS-PWD",
+     "name": "Powder room",
+     "level": "ground",
+     "area_m2": 6,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "LS-KIT",
+     "name": "Kitchen",
+     "level": "ground",
+     "area_m2": 42,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "LS-DIN",
+     "name": "Dining",
+     "level": "ground",
+     "area_m2": 30,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "LS-SCUL",
+     "name": "Scullery and pantry",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "LS-LDY",
+     "name": "Laundry and mudroom",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": ""
+    },
+    {
+     "id": "LS-MECH",
+     "name": "Mechanical, water and battery room",
+     "level": "ground",
+     "area_m2": 14,
+     "zone": "service",
+     "note": "heat pumps, storage battery, water treatment; 1-hour separation"
+    },
+    {
+     "id": "LS-PRI",
+     "name": "Primary bedroom",
+     "level": "ground",
+     "area_m2": 40,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "LS-PRIB",
+     "name": "Primary bath",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "LS-DRS",
+     "name": "Primary dressing",
+     "level": "ground",
+     "area_m2": 16,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "LS-GS1",
+     "name": "Guest suite 1",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": "step-free suite"
+    },
+    {
+     "id": "LS-GS1B",
+     "name": "Guest suite 1 bath",
+     "level": "ground",
+     "area_m2": 11,
+     "zone": "private",
+     "note": "1.50 m turning circle"
+    },
+    {
+     "id": "LS-GS2",
+     "name": "Guest suite 2",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "LS-GS2B",
+     "name": "Guest suite 2 bath",
+     "level": "ground",
+     "area_m2": 9,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "LS-GS3",
+     "name": "Guest suite 3",
+     "level": "ground",
+     "area_m2": 26,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "LS-GS3B",
+     "name": "Guest suite 3 bath",
+     "level": "ground",
+     "area_m2": 9,
+     "zone": "private",
+     "note": ""
+    },
+    {
+     "id": "LS-GATE",
+     "name": "Gate pavilion",
+     "level": "ground",
+     "area_m2": 40,
+     "zone": "public",
+     "note": "open loggia with doors to the ceremonial garden"
+    },
+    {
+     "id": "LS-GREAT",
+     "name": "Great room",
+     "level": "ground",
+     "area_m2": 110,
+     "zone": "public",
+     "note": "6.2 m"
+    },
+    {
+     "id": "LS-WEL",
+     "name": "Wellness studio (pool, sauna, treatment)",
+     "level": "ground",
+     "area_m2": 84,
+     "zone": "wellness",
+     "note": "indoor-outdoor pool 3 x 14 m"
+    },
+    {
+     "id": "LS-LIB",
+     "name": "Library",
+     "level": "ground",
+     "area_m2": 36,
+     "zone": "public",
+     "note": ""
+    },
+    {
+     "id": "LS-GAL",
+     "name": "Axial galleries",
+     "level": "ground",
+     "area_m2": 70,
+     "zone": "circulation",
+     "note": ""
+    }
+   ],
+   "openings_and_circulation": {
+    "strategy": "axial portals; symmetric glazing to the courts; solid outer walls",
+    "operable": "large bronze pivot doors on the axis",
+    "doors_min": 18,
+    "stair": null,
+    "step_free_route": "arrival -> entry -> great room, kitchen, dining, powder room and one bedroom suite with a 1.50 m turning circle in its bath, on one level, no steps; two-level homes reserve a lift shaft 1.6 x 1.6 m",
+    "lift": null
+   },
+   "interiors_and_furnishing": {
+    "great room": "symmetric hearth, oak coffers, travertine floor, large gathering table",
+    "gate pavilion": "stone benches, bronze lanterns",
+    "primary suite": "own court with still water"
+   },
+   "materials": {
+    "limestone": {
+     "base_color": [
+      0.78,
+      0.7,
+      0.58
+     ],
+     "roughness": 0.62,
+     "metallic": 0,
+     "spec": "honed warm limestone, 30 mm cladding / 50 mm paving"
+    },
+    "oak": {
+     "base_color": [
+      0.55,
+      0.38,
+      0.22
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "white oak, oiled; glulam where structural"
+    },
+    "bronze": {
+     "base_color": [
+      0.36,
+      0.24,
+      0.13
+     ],
+     "roughness": 0.35,
+     "metallic": 0.9,
+     "spec": "patinated bronze windows, fascias, hardware"
+    },
+    "sedum": {
+     "base_color": [
+      0.33,
+      0.42,
+      0.2
+     ],
+     "roughness": 0.9,
+     "metallic": 0,
+     "spec": "extensive green roof, 100-150 mm substrate"
+    },
+    "travertine": {
+     "base_color": [
+      0.84,
+      0.78,
+      0.67
+     ],
+     "roughness": 0.55,
+     "metallic": 0,
+     "spec": "filled travertine, honed"
+    },
+    "glass": {
+     "base_color": [
+      0.9,
+      0.94,
+      0.94
+     ],
+     "roughness": 0.02,
+     "metallic": 0,
+     "spec": "low-iron insulated glass; IOR 1.52; tempered exterior"
+    }
+   },
+   "landscape": {
+    "concept": "central ceremonial garden and emerald planting",
+    "zones": [
+     "ceremonial garden: decomposed granite floor, oak grove ring, seating for 60",
+     "emerald garden: deep green native and Mediterranean planting beyond the great room",
+     "wing courts",
+     "native meadow beyond Zone 1"
+    ],
+    "planting": [
+     "Quercus agrifolia",
+     "Heteromeles arbutifolia",
+     "Rhamnus californica (coffeeberry)",
+     "Festuca californica",
+     "Myrtus communis"
+    ],
+    "water": "still water in the primary court 8 x 3 m"
+   },
+   "resilience": {
+    "fire": [
+     "Class A roof assembly; non-combustible or ignition-resistant cladding (Chapter 7A objective)",
+     "ember-resistant vents (1/8 in mesh), boxed eaves, metal gutters with guards",
+     "dual-pane tempered exterior glazing",
+     "Zone 0 (0-1.5 m) non-combustible ground surface and no plants against walls; Zone 1 (1.5-9 m) lean, clean, green; Zone 2 (9-30 m) reduced fuel; 100 ft defensible space total",
+     "fire-flow water storage, hose connection and turnaround at every pad (VCFD standard to be confirmed)"
+    ],
+    "seismic": [
+     "regular lateral system per wing; seismic joints between wings with different heights",
+     "rammed earth and stone walls only with engineered reinforcement and bond beams",
+     "cantilevers > 3 m and long-span roofs require engineered design and peer review",
+     "geotechnical report required (state earthquake-induced landslide zone covers 2,368 ac of the ranch)"
+    ],
+    "validation": "Everything above is a design objective for concept review. A licensed architect, structural and geotechnical engineers, the county and VCFD must validate before any of it is relied upon."
+   },
+   "pipeline": {
+    "collections": [
+     "Enclosed floors",
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "component_tags_required": [
+     "room",
+     "door",
+     "window",
+     null,
+     "guard",
+     "fireplace",
+     "joinery",
+     "pool"
+    ],
+    "cameras": [
+     {
+      "id": "lemuria-signature-estate--cam-01",
+      "intent": "forecourt to gate pavilion"
+     },
+     {
+      "id": "lemuria-signature-estate--cam-02",
+      "intent": "ceremonial garden gathering"
+     },
+     {
+      "id": "lemuria-signature-estate--cam-03",
+      "intent": "axial view through the great room"
+     },
+     {
+      "id": "lemuria-signature-estate--cam-04",
+      "intent": "emerald garden"
+     },
+     {
+      "id": "lemuria-signature-estate--cam-05",
+      "intent": "wellness court"
+     },
+     {
+      "id": "lemuria-signature-estate--cam-06",
+      "intent": "aerial of the axis"
+     }
+    ],
+    "walkthrough": {
+     "rooms": [
+      "LS-ENTRY",
+      "LS-GATE",
+      "LS-GAL",
+      "LS-GREAT",
+      "LS-KIT",
+      "LS-WEL",
+      "LS-PRI"
+     ],
+     "speed_m_s": 1.1,
+     "eye_height_m": 1.65
+    },
+    "collision_and_accessibility": "COL_WALK_* floors/terraces/stairs, COL_BLOCK_* walls/furniture/guards/water edges, hidden collection 'Blocking geometry'; every door opening clear in the blocking set; water bodies blocking unless a swim zone is declared",
+    "navigation_agent": {
+     "radius_m": 0.27,
+     "height_m": 1.8,
+     "max_step_m": 0.18,
+     "max_slope": "1:12 ramps, 1:20 walks"
+    }
+   },
+   "placement": {
+    "bench_min_ac": 3.5,
+    "slope_max_pct": 6,
+    "orientation": "axis on a long flat bench; ceremonial garden visible from arrival",
+    "water": "court basin",
+    "assumptions": "synthetic local frame; any parcel placement requires owner approval, survey, geotechnical and VCFD review",
+    "constraints": [
+     "below ridgeline / skyline",
+     "outside 30 m stream and wetland buffers and the 100-yr floodplain",
+     "oak protected zones avoided",
+     "two-way fire access and turnaround"
+    ]
+   },
+   "visual_acceptance_criteria": [
+    "reads as its own family, never as a variation of Oak Sanctuary or another estate",
+    "human scale at entry and in every room (furniture at true size)",
+    "material palette as specified; no default grey or untextured surfaces",
+    "indoor-outdoor transitions visible in at least two camera stations",
+    "landscape planted per palette, oaks intact",
+    "no floating, intersecting or clipped geometry in camera views",
+    "procession reads clearly from arrival",
+    "ceremonial garden works for gatherings",
+    "symmetry stays warm and human-scaled"
+   ]
+  }
+ ],
+ "distinctness_matrix": [
+  {
+   "id": "bm-estate/aqua-sanctuary",
+   "typology": "water-linked pavilions",
+   "levels": 1,
+   "roof": "butterfly",
+   "primary_material": "limestone",
+   "water": "rill 0.8 x 40 m and pool 4 x 26 m (pool depth 1.4 m",
+   "target_m2": 650
+  },
+  {
+   "id": "bm-estate/golden-solar-estate",
+   "typology": "sawtooth sun bar",
+   "levels": 1,
+   "roof": "sawtooth: north glazing",
+   "primary_material": "sandstone",
+   "water": "no water feature",
+   "target_m2": 630
+  },
+  {
+   "id": "bm-estate/earth-sanctuary",
+   "typology": "earth-sheltered crescent",
+   "levels": 1,
+   "roof": "intensive planted roof (300-450 mm) of native bunchgrasses",
+   "primary_material": "rammed-earth",
+   "water": "swales only",
+   "target_m2": 470
+  },
+  {
+   "id": "bm-estate/mountain-panorama",
+   "typology": "cantilevered view bar",
+   "levels": 2,
+   "roof": "single shed",
+   "primary_material": "slate",
+   "water": "none",
+   "target_m2": 720
+  },
+  {
+   "id": "bm-estate/sacred-geometry-estate",
+   "typology": "nine-square mandala",
+   "levels": 1,
+   "roof": "stepped: three tiers of flat limestone-gravel roofs with bronze fascias; oculus 3.0 m over the hall",
+   "primary_material": "limestone",
+   "water": "one still basin 6 x 6 m, 0.3 m deep",
+   "target_m2": 750
+  },
+  {
+   "id": "bm-estate/forest-sanctuary",
+   "typology": "gabled pavilions among oaks",
+   "levels": 2,
+   "roof": "steep gables",
+   "primary_material": "oak",
+   "water": "none",
+   "target_m2": 620
+  },
+  {
+   "id": "bm-estate/crystal-light-residence",
+   "typology": "light-court house",
+   "levels": 2,
+   "roof": "flat with four clerestory monitors (north-facing glass)",
+   "primary_material": "limestone",
+   "water": "water mirror 9 x 9 m, 50 mm",
+   "target_m2": 600
+  },
+  {
+   "id": "bm-estate/regenerative-garden-estate",
+   "typology": "farmstead courtyard compound",
+   "levels": 1,
+   "roof": "gable",
+   "primary_material": "clay-plaster",
+   "water": "two rain cisterns 40 m3",
+   "target_m2": 590
+  },
+  {
+   "id": "bm-estate/lemuria-signature-estate",
+   "typology": "ceremonial processional axis",
+   "levels": 1,
+   "roof": "stepped flat roofs with bronze fascias; planted wing roofs",
+   "primary_material": "limestone",
+   "water": "still water in the primary court 8 x 3 m",
+   "target_m2": 790
+  }
+ ],
+ "oak_reference": {
+  "id": "bm-estate/oak-sanctuary",
+  "typology": "crescent around a natural swimming pond with a vaulted elliptical great room",
+  "levels": 2,
+  "target_m2": 1114.84
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "schema": "bm-room-program/1",
+ "asset": "bm-estate/majestic-studios",
+ "revision": "V41-A",
+ "authority": "synthetic architectural study; no parcel placement; not for construction",
+ "units": "m",
+ "axes": "Blender Z-up (east, north, up)",
+ "rooms": [
+  {
+   "id": "MS-G01",
+   "name": "Soundstage and LED volume",
+   "level": "ground",
+   "finished_floor_m": 0.0,
+   "bounds_xy": [
+    -21.82,
+    -14.82,
+    6.82,
+    14.82
+   ],
+   "area_m2": 848.89,
+   "clear_height_m": 9.95,
+   "clear_height_basis": "to roof underside; production-wing partitions are 3.2 m and open above, corridor has baffles at 3.52 m",
+   "use": "sound stage with curved LED volume, rigging grid, camera dolly; acoustic portal to the production wing",
+   "floor_object": "FLOOR | MS-G01 | Soundstage and LED volume"
+  },
+  {
+   "id": "MS-G02",
+   "name": "Lobby and reception",
+   "level": "ground",
+   "finished_floor_m": 0.0,
+   "bounds_xy": [
+    7.18,
+    -14.82,
+    21.82,
+    -5.79
+   ],
+   "area_m2": 132.2,
+   "clear_height_m": 4.67,
+   "clear_height_basis": "to roof underside; production-wing partitions are 3.2 m and open above, corridor has baffles at 3.52 m",
+   "use": "arrival, reception desk, waiting lounge; glazed street front",
+   "floor_object": "FLOOR | MS-G02 | Lobby and reception"
+  },
+  {
+   "id": "MS-G03",
+   "name": "Staff corridor",
+   "level": "ground",
+   "finished_floor_m": 0.0,
+   "bounds_xy": [
+    12.09,
+    -5.79,
+    16.91,
+    14.82
+   ],
+   "area_m2": 99.34,
+   "clear_height_m": 3.52,
+   "clear_height_basis": "to roof underside; production-wing partitions are 3.2 m and open above, corridor has baffles at 3.52 m",
+   "use": "spine between lobby, stage portal, production studio, edit suite and control room",
+   "floor_object": "FLOOR | MS-G03 | Staff corridor"
+  },
+  {
+   "id": "MS-G04",
+   "name": "Production studio",
+   "level": "ground",
+   "finished_floor_m": 0.0,
+   "bounds_xy": [
+    7.18,
+    -5.61,
+    11.91,
+    8.91
+   ],
+   "area_m2": 68.68,
+   "clear_height_m": 4.67,
+   "clear_height_basis": "to roof underside; production-wing partitions are 3.2 m and open above, corridor has baffles at 3.52 m",
+   "use": "production office and conference table for 6",
+   "floor_object": "FLOOR | MS-G04 | Production studio"
+  },
+  {
+   "id": "MS-G05",
+   "name": "Edit and review suite",
+   "level": "ground",
+   "finished_floor_m": 0.0,
+   "bounds_xy": [
+    7.18,
+    9.09,
+    11.91,
+    14.82
+   ],
+   "area_m2": 27.1,
+   "clear_height_m": 4.67,
+   "clear_height_basis": "to roof underside; production-wing partitions are 3.2 m and open above, corridor has baffles at 3.52 m",
+   "use": "editorial / review room (use proposed; the space existed without an opening before V41)",
+   "floor_object": "FLOOR | MS-G05 | Edit and review suite"
+  },
+  {
+   "id": "MS-G06",
+   "name": "Control room",
+   "level": "ground",
+   "finished_floor_m": 0.0,
+   "bounds_xy": [
+    17.09,
+    -5.61,
+    21.82,
+    7.91
+   ],
+   "area_m2": 63.95,
+   "clear_height_m": 4.67,
+   "clear_height_basis": "to roof underside; production-wing partitions are 3.2 m and open above, corridor has baffles at 3.52 m",
+   "use": "volume control: two desks of three calibrated displays",
+   "floor_object": "FLOOR | MS-G06 | Control room"
+  },
+  {
+   "id": "MS-G07",
+   "name": "Talent and green room",
+   "level": "ground",
+   "finished_floor_m": 0.0,
+   "bounds_xy": [
+    17.09,
+    8.09,
+    21.82,
+    14.82
+   ],
+   "area_m2": 31.83,
+   "clear_height_m": 4.67,
+   "clear_height_basis": "to roof underside; production-wing partitions are 3.2 m and open above, corridor has baffles at 3.52 m",
+   "use": "support room open to the corridor (use proposed; unnamed in the source before V41)",
+   "floor_object": "FLOOR | MS-G07 | Talent and green room"
+  }
+ ],
+ "openings": [
+  {
+   "id": "MS-O01",
+   "type": "open entrance",
+   "between": "forecourt / lobby",
+   "at_xy": [
+    14.5,
+    -15.0
+   ],
+   "clear_width_m": 2.9,
+   "clear_height_m": 3.3
+  },
+  {
+   "id": "MS-O02",
+   "type": "acoustic portal",
+   "between": "lobby-corridor / soundstage",
+   "at_xy": [
+    7.0,
+    -8.0
+   ],
+   "clear_width_m": 3.0,
+   "clear_height_m": 2.8
+  },
+  {
+   "id": "MS-O03",
+   "type": "doorway",
+   "between": "corridor / production studio",
+   "at_xy": [
+    12.0,
+    4.8
+   ],
+   "clear_width_m": 2.0,
+   "clear_height_m": 3.2
+  },
+  {
+   "id": "MS-O04",
+   "type": "doorway",
+   "between": "corridor / control room",
+   "at_xy": [
+    17.0,
+    0.0
+   ],
+   "clear_width_m": 2.2,
+   "clear_height_m": 3.2
+  },
+  {
+   "id": "MS-O05",
+   "type": "doorway",
+   "between": "corridor / edit and review suite",
+   "at_xy": [
+    12.0,
+    11.1
+   ],
+   "clear_width_m": 1.0,
+   "clear_height_m": 2.5
+  },
+  {
+   "id": "MS-O06",
+   "type": "open side",
+   "between": "corridor / talent and green room",
+   "at_xy": [
+    17.0,
+    11.45
+   ],
+   "clear_width_m": 6.73,
+   "clear_height_m": 3.2
+  },
+  {
+   "id": "MS-W01",
+   "type": "fixed structural glazing",
+   "between": "lobby / forecourt",
+   "at_xy": [
+    11.925,
+    -15.0
+   ],
+   "clear_width_m": 2.25,
+   "clear_height_m": 3.3
+  },
+  {
+   "id": "MS-W02",
+   "type": "fixed structural glazing",
+   "between": "lobby / forecourt",
+   "at_xy": [
+    17.075,
+    -15.0
+   ],
+   "clear_width_m": 2.25,
+   "clear_height_m": 3.3
+  }
+ ],
+ "not_in_this_revision": [
+  "toilets, showers and dressing rooms",
+  "loading dock and scene dock door",
+  "mechanical / electrical rooms and stage power distribution",
+  "fire separation, exits and occupant load",
+  "acoustic isolation design"
+ ],
+ "enclosed_area_m2": 1271.99
+}
