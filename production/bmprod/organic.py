@@ -220,7 +220,7 @@ def stage_plan(params: dict) -> dict:
                          "detail": f"upward slab faces {measured} m2 vs generator program {declared} m2"})
     bmin, bmax = P.min(0), P.max(0)
     plan = {
-        "schema": "bm-organic-blender-plan/1", "created_at": utc_now(),
+        "schema": "bm-organic-blender-plan/1",  # no timestamp: the plan is deterministic, so the master is not rebuilt needlessly
         "units": {"system": "METRIC", "scale_length": 1.0, "length_unit": "METERS"},
         "axes": program.get("axes"), "identity": params.get("identity"), "generation": params.get("generation"),
         "scene": {"file": str(scene), "sha256": sha256_file(scene), "vertices": int(len(P)), "triangles": int(len(T)),
