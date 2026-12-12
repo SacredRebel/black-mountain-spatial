@@ -14,7 +14,7 @@ This public file references private assets by identity and SHA-256 only.
 |---|---|---|---|
 | `bm-estate/oak-sanctuary` | `productions/oak-sanctuary.json` | `models/oak-sanctuary/` (V18 → V21-B → V21-C) | `oak-sanctuary.glb`, `oak-sanctuary-mobile.glb`, `oak-sanctuary-collision.glb`, `oak-estate-study-ground.glb`, `oak-estate-study-ground-collision.glb`, `navigation.json` |
 | `bm-estate/oak-sanctuary` (organic, v34-organic-r1) | `productions/oak-sanctuary-v34-organic.json` | V34-ARCH organic generator, pinned | owned by the architecture and Codex lanes |
-| `bm-estate/majestic-studios` | `productions/majestic-studios.json` | `models/majestic-studios/build_majestic.py` | `majestic-studios.desktop.glb`, `majestic-studios.mobile-vr.glb`, `majestic-studios.collision.glb`, `majestic-studios.navigation.json` |
+| `bm-estate/majestic-studios` (v20-r2) | `productions/majestic-studios.json` | `models/majestic-studios/build_majestic.py` (with the V40-C bevel clamp) | `majestic-studios.desktop.glb`, `majestic-studios.mobile-vr.glb`, `majestic-studios.collision.glb`, `majestic-studios.navigation.json` |
 | `bm-estate/living-water` | `productions/living-water.json` | `models/living-water/build_living_water.py` | `living-water.glb`, `living-water-mobile.glb`, `living-water-collision.glb`, `navigation.json` |
 
 Each production also produces:
@@ -25,13 +25,14 @@ Each production also produces:
 - QA reports.
 
 `manifests/production-assets.json` lists every registered file with its category, bytes,
-SHA-256, source commit and review status. As of 2026-12-12 it holds 134 files:
+SHA-256, source commit and review status. As of 2026-12-12 it holds 175 records:
 
-| Identity | Files | Size | Review |
-|---|---:|---:|---|
-| `bm-estate/oak-sanctuary` (v21c-r1) | 61 | 39.2 MB | 60 pending, 1 superseded |
-| `bm-estate/majestic-studios` (v20-r1) | 41 | 27.7 MB | 41 pending |
-| `bm-estate/living-water` (v20-r1) | 32 | 24.9 MB | 32 pending |
+| Identity | Version | Files | Size | Review |
+|---|---|---:|---:|---|
+| `bm-estate/oak-sanctuary` | v21c-r1 | 61 | 39.2 MB | 60 pending, 1 superseded |
+| `bm-estate/majestic-studios` | **v20-r2** (V40-C bevel clamp) | 41 | 27.7 MB | 41 pending |
+| `bm-estate/majestic-studios` | v20-r1 | 41 | 27.7 MB | 41 superseded (history) |
+| `bm-estate/living-water` | v20-r1 | 32 | 24.3 MB | 32 pending |
 
 Registry checks report 0 missing, 0 stale, 0 duplicates and 0 broken dependencies. Every
 file is still `local-only` (see section 2).
@@ -79,14 +80,14 @@ node scripts/build-study-packs.mjs /private/delivery 1.0.0
 - Result: `models/study-packs/pack.json` (`black-mountain-studies`) and
   `synthetic-pack.json`, which are the format the existing study viewer and Worlds
   loaders already read.
-- Verified on 2026-12-12 with all three residences. Every GLB passed preflight, the
+- Verified on 2026-12-12 with all three residences (Majestic re-verified on v20-r2). Every GLB passed preflight, the
   catalog validated, and every navigation anchor was placed on collision:
 
 | Asset | Role | Bytes | Triangles |
 |---|---|---:|---:|
 | oak-sanctuary | lod-0 / lod-1 / collision | 3,689,016 / 804,612 / 202,944 | 79,316 / 16,330 / 3,850 |
 | oak-sanctuary | ground / ground-collision | 246,736 / 180,688 | 9,800 / 9,800 |
-| majestic-studios | lod-0 / lod-1 / collision | 7,216,200 / 2,441,596 / 63,200 | 109,616 / 43,908 / 1,140 |
+| majestic-studios (v20-r2) | lod-0 / lod-1 / collision | 7,227,792 / 2,441,596 / 63,200 | 109,616 / 43,908 / 1,140 |
 | living-water | lod-0 / lod-1 / collision | 3,675,768 / 1,794,296 / 131,776 | 86,084 / 52,208 / 1,952 |
 
 Packs say `authority: "proposal"` / `"synthetic"` with `placement: null`. Keep these
@@ -154,8 +155,8 @@ python -m pytest -q tests
 - **Architecture lane:**
   - Enclosed-floor collections, room names and opening data for Majestic and Living
     Water.
-  - Bevels thinner than half their depth: Oak `build_oak.py:116`, Majestic
-    `build_majestic.py:131`.
+  - Oak `build_oak.py:116` still bevels thin furnishings past half their depth (waived).
+    Majestic is fixed by the V40-C clamp: v20-r2 has 0 degenerate faces, and its waiver is removed.
   - The organic Oak completion (`v35/arch-oak-completion`) and its circulation
     blockers.
 - **Owner:** crosswalks between `bm-estate/*` and `worlds-residence/*`, if wanted.

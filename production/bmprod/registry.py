@@ -227,8 +227,8 @@ def stale(inv):
                 latest[key] = rec
     out = []
     for rec in inv["assets"].values():
-        if rec["category"] in ("blender-master", "source-script"):
-            continue
+        if rec["category"] in ("blender-master", "source-script") or rec["review"]["status"] == "superseded":
+            continue  # superseded records are history, already known to be out of date
         prov = rec.get("provenance") or {}
         master_sha = prov.get("master_sha256")
         head = latest.get((rec["identity"], rec.get("generation") or generation_of(rec["version"])))
@@ -290,9 +290,13 @@ def reconcile_reported(inv):
 
 
 def duplicates(inv):
+    """Identical bytes registered more than once among current records. A superseded
+    version that shares bytes with its successor (a file the change did not affect) is
+    history, not duplication."""
     by_sha = defaultdict(list)
     for rec in inv["assets"].values():
-        by_sha[rec["file"]["sha256"]].append(rec["asset_id"])
+        if rec["review"]["status"] != "superseded":
+            by_sha[rec["file"]["sha256"]].append(rec["asset_id"])
     return [{"sha256": k, "assets": v} for k, v in by_sha.items() if len(v) > 1]
 
 
