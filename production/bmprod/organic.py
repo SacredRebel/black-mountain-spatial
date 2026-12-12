@@ -388,12 +388,18 @@ def stage_lineage(params: dict) -> dict:
                 edges.append([f"src:{params['source_prefix']}pt.c", r, "renderer"])
             else:
                 edges.append([m, r, "rendered-by-cycles"])
+    engine = params.get("source") or state.get("source")
     lineage = {"schema": "bm-lineage/1", "generated_at": utc_now(), "production": params["production"],
-               "engine_source": state.get("source"), "nodes": nodes, "edges": edges}
+               "engine_source": engine,
+               "stage_runs": {sid: {"status": r.get("status"), "finished": r.get("finished"),
+                                    "engine_commit": (r.get("source") or {}).get("commit"),
+                                    "engine_dirty": (r.get("source") or {}).get("dirty")} for sid, r in stages.items()},
+               "nodes": nodes, "edges": edges}
     out = Path(params["out"])
     write_json(out / "lineage.json", lineage)
-    md = ["# Source-to-render lineage", "", f"Production `{params['production']}`; engine source "
-          f"`{(state.get('source') or {}).get('commit', '?')}` ({(state.get('source') or {}).get('branch')}).", "",
+    md = ["# Source-to-render lineage", "", f"Production `{params['production']}`; lineage written by engine "
+          f"`{(engine or {}).get('commit', '?')}` ({(engine or {}).get('branch')}). Each stage's own engine revision is in "
+          "lineage.json `stage_runs`.", "",
           "```mermaid", "flowchart LR"]
     ids = {n["id"]: f"n{i}" for i, n in enumerate(nodes)}
     for n in nodes:
