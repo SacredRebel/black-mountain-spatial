@@ -620,7 +620,9 @@ region_surface(lambda xy: np.minimum(f_upper(xy), 5), lambda x, y: 2 * FTF - .1,
 # slender bronze columns supporting roof cantilever tips
 for th in np.linspace(TH_U[0] + .05, TH_U[1] - .05, 16):
     p = C + np.array([math.cos(th), math.sin(th)]) * (float(band_inner(th)) - 3.6)
-    if ell_s(p, UP_GROW + .6) > 1.05:
+    # batch 2: only where the roof shell actually covers the post (batch-1 end posts stood past
+    # the rounded apse roof and showed above it)
+    if ell_s(p, UP_GROW + .6) > 1.05 and f_wingroof(p[None])[0] > .3:
         cylinder(p[0], p[1], FTF, wing_roof_bot(*p), .06, .06, M_BRONZE, n=10, cap=False)
 
 # --- Room partitions (radial walls) and rooms
