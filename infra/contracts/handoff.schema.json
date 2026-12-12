@@ -1,0 +1,235 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "lemuria-handoff/1",
+ "title": "Codex production -> application handoff",
+ "description": "Shape only. Semantic checks (bytes, hashes, manifest agreement, stale records, dependencies, identity approval, anchor bounds) are enforced by infra/lib/handoff.py and fail closed.",
+ "type": "object",
+ "required": [
+  "schema",
+  "identity",
+  "version",
+  "source",
+  "units",
+  "files",
+  "anchors",
+  "review",
+  "compatibility",
+  "artifact_location",
+  "producer"
+ ],
+ "properties": {
+  "schema": {
+   "const": "lemuria-handoff/1"
+  },
+  "identity": {
+   "type": "string",
+   "pattern": "^(bm-estate|worlds-residence)/[a-z0-9-]+$"
+  },
+  "version": {
+   "type": "string"
+  },
+  "app_identity": {
+   "type": "string",
+   "description": "Only when different from identity; requires an approved mapping (--mappings)."
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "repo",
+    "commit"
+   ],
+   "properties": {
+    "repo": {
+     "type": "string"
+    },
+    "commit": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    }
+   }
+  },
+  "units": {
+   "const": {
+    "length": "m",
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "right"
+   }
+  },
+  "files": {
+   "type": "array",
+   "minItems": 2,
+   "items": {
+    "type": "object",
+    "required": [
+     "role",
+     "path",
+     "sha256",
+     "bytes"
+    ],
+    "properties": {
+     "role": {
+      "enum": [
+       "lod-0",
+       "lod-1",
+       "lod-2",
+       "collision",
+       "ground",
+       "ground-collision",
+       "navigation",
+       "texture",
+       "material",
+       "master"
+      ]
+     },
+     "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*://).+$"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "bytes": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "manifest_asset_id": {
+      "type": "string"
+     },
+     "triangles": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "anchors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "position"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "spawn",
+       "door",
+       "interaction",
+       "navigation",
+       "stair",
+       "camera"
+      ]
+     },
+     "position": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "target": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "anchor_tolerance_m": {
+   "type": "number",
+   "minimum": 0
+  },
+  "review": {
+   "type": "object",
+   "required": [
+    "status"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "pending",
+      "accepted",
+      "rejected",
+      "superseded"
+     ]
+    },
+    "reviewer": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string"
+    }
+   }
+  },
+  "compatibility": {
+   "type": "object",
+   "required": [
+    "apps",
+    "gltf",
+    "max_texture_px"
+   ],
+   "properties": {
+    "apps": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "enum": [
+       "lemuria-worlds",
+       "lemuria-life",
+       "playground-app",
+       "black-mountain-spatial"
+      ]
+     }
+    },
+    "gltf": {
+     "type": "object",
+     "properties": {
+      "extensions_allowed": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "max_texture_px": {
+     "type": "integer"
+    }
+   }
+  },
+  "artifact_location": {
+   "type": "object",
+   "required": [
+    "kind",
+    "authorized_by"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "local-only",
+      "private-release",
+      "private-drive"
+     ]
+    },
+    "authorized_by": {
+     "type": "string",
+     "pattern": "^https://github.com/SacredRebel/"
+    }
+   }
+  },
+  "producer": {
+   "type": "object",
+   "required": [
+    "lane"
+   ]
+  }
+ }
+}

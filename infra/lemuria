@@ -9,6 +9,7 @@
 #   infra/lemuria review                            founder review page from real receipts
 #   infra/lemuria task start|check|list|finish ...    isolated worktree with declared file ownership
 #   infra/lemuria film-verify FILM [--derive DIR]     full-decode film acceptance + WebM/mobile/poster
+#   infra/lemuria handoff validate|consume|receipt|draft ...  Codex->app asset handoff contract (fail closed)
 #   infra/lemuria render|verify-assets ...          pass through to the existing bmprod engine
 set -euo pipefail
 INFRA="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -29,6 +30,7 @@ case "$cmd" in
   render-bench)  cd "$ROOT/production" && exec "$BPY" "$INFRA/lib/render_bench.py" "$@" ;;
   review)        exec "$PY" "$INFRA/lib/review.py" "$@" ;;
   task)          exec "$PY" "$INFRA/lib/tasks.py" "$@" ;;
+  handoff)       exec "$PY" "$INFRA/lib/handoff.py" "$@" ;;
   film-verify)   exec "$PY" "$INFRA/lib/film_verify.py" "$@" ;;
   test)
     "$PY" -m pytest -q "$INFRA/tests"
@@ -36,6 +38,6 @@ case "$cmd" in
   render)        cd "$ROOT/production" && exec "$BPY" -m bmprod run "$@" ;;
   verify-assets) cd "$ROOT/production" && exec "$BPY" -m bmprod registry verify "$@" ;;
   bmprod)        cd "$ROOT/production" && exec "$BPY" -m bmprod "$@" ;;
-  help|-h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' ;;
+  help|-h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//' ;;
   *) echo "unknown command: $cmd (try: infra/lemuria help)" >&2; exit 2 ;;
 esac

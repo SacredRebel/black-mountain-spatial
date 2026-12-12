@@ -59,6 +59,26 @@ The workflow file stays the single source of truth; no gate is re-implemented he
 
 **Deviations** from GitHub's runner are listed in every receipt. The main one: Playwright pins (1.51.1, Chromium revision 1161) cannot download browsers from this network, so the pinned revision is served by the preinstalled Chromium build, and every receipt says so.
 
+## Asset handoff contract (`lib/handoff.py`, `contracts/`)
+
+The producer (Codex, Blender lane) hands runtime assets to the application lanes (Claude) through two JSON documents. The asset inventory stays bmprod; a handoff only points at `production/manifests/production-assets.json` records by `manifest_asset_id`.
+
+| Document | Schema | Says |
+|---|---|---|
+| Producer handoff | [`contracts/handoff.schema.json`](contracts/handoff.schema.json) (`lemuria-handoff/1`) | identity, version, exact source commit, every file with role (lod-0/1/2, collision, ground, navigation, texture, material, master), SHA-256 and bytes, navigation/door/interaction anchors in metres, glTF units and orientation, material and texture dependencies, artifact location with its #33 authorization, review status, required app compatibility |
+| Consumer receipt | [`contracts/receipt.schema.json`](contracts/receipt.schema.json) (`lemuria-receipt/1`) | exact consumed version and hashes, app commit, acceptance level (mocked, origin-mapped, local-authenticated, real-device, production), import result, load/render/collision/navigation tests with evidence files, performance measurements, PNG screenshots, open defects |
+
+```bash
+infra/lemuria handoff draft bm-estate/living-water@v20-r1 > handoff.json   # files filled from the manifest only
+infra/lemuria handoff validate handoff.json --artifacts /private/delivery   # against the actual bytes
+infra/lemuria handoff consume  handoff.json --artifacts /private/delivery --app lemuria-worlds --out receipt.json
+infra/lemuria handoff receipt  receipt.json --handoff handoff.json --evidence /private/evidence --app-repo ../lemuria-worlds
+```
+
+**Fails closed** on: no artifact directory or an unavailable file; size or SHA-256 mismatch; a version, hash or source commit that disagrees with the manifest; a superseded (stale) record; a GLB that is not a valid glTF 2.0 container; an undeclared or missing texture/material dependency; a required glTF extension the handoff does not allow; missing lod-0 or collision; no spawn or door anchor; an anchor outside the lod-0 bounds; a `pending` asset used for `--purpose production`; and any `app_identity` different from the production identity without an approved mapping (`--mappings`, owner approval URL). A receipt is refused when it claims `passed` without evidence files whose hashes match, `accepted` without every required test passed and a screenshot, or a consumed version other than the handoff's.
+
+`consume` records only what it measured (container import, triangles, meshes, materials). Load, render, collision and navigation stay `not-run` until the application run supplies evidence. Nothing here fetches, uploads or simulates a file: `test_real_manifest_asset_travels_or_fails_closed` validates the real `bm-estate/living-water@v20-r1` when `LEMURIA_HANDOFF_FILE` and `LEMURIA_HANDOFF_ARTIFACTS` point at the producer's handoff and bytes, and otherwise proves the same asset is refused.
+
 ## Cross-app links
 
 The apps do not accept local URLs for each other:
