@@ -87,22 +87,46 @@ def keyed_camera(name, poses, lens=20.0, fps=24, start_frame=1):
     return cam
 
 
-def render_frames(cam, out_dir: Path, every=1, frames=None):
-    """Render frames individually as PNG; existing non-empty frames are kept (resumable)."""
+def render_frames(cam, out_dir: Path, every=1, frames=None, settings=None):
+    """Render frames individually as PNG and resume or reuse them.
+
+    Each frame's fingerprint covers what changes its pixels: the camera pose and lens at
+    that frame plus `settings` (master bytes, quality, lighting, Blender version). A frame
+    is reused only when its file exists and its recorded fingerprint matches, so a code
+    change that leaves the poses alone does not re-render a film, while a changed pose,
+    master or quality re-renders exactly the affected frames. Frames without a record
+    (an interrupted render) are kept only if the same settings are being resumed.
+    """
+    import hashlib
     scene = bpy.context.scene
     scene.camera = cam
     out_dir.mkdir(parents=True, exist_ok=True)
-    done, rendered = [], 0
-    selected = frames or range(scene.frame_start, scene.frame_end + 1, every)
+    manifest_path = out_dir / "frames.json"
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.is_file() else {}
+    base = json.dumps(settings or {}, sort_keys=True, default=str)
+    done, rendered, reused = [], 0, 0
+    selected = list(frames or range(scene.frame_start, scene.frame_end + 1, every))
     for frame in selected:
         path = out_dir / f"frame-{frame:05d}.png"
-        if path.is_file() and path.stat().st_size > 0:
-            done.append(path.name)
-            continue
         scene.frame_set(frame)
+        pose = [[round(v, 6) for v in row] for row in cam.matrix_world]
+        fp = hashlib.sha256((base + json.dumps([pose, round(cam.data.lens, 4)])).encode()).hexdigest()
+        if path.is_file() and path.stat().st_size > 0 and manifest.get(path.name) == fp:
+            done.append(path.name)
+            reused += 1
+            continue
         scene.render.filepath = str(path.with_suffix(".tmp.png"))
         bpy.ops.render.render(write_still=True)
         Path(scene.render.filepath).replace(path)
+        manifest[path.name] = fp
         done.append(path.name)
         rendered += 1
+        if rendered % 10 == 0:  # keep the record current so an interruption loses little
+            manifest_path.write_text(json.dumps(manifest, indent=0, sort_keys=True))
+    keep = set(done)
+    for stale in out_dir.glob("frame-*.png"):  # frames of a shorter or changed path
+        if stale.name not in keep:
+            stale.unlink()
+    manifest = {k: v for k, v in manifest.items() if k in keep}
+    manifest_path.write_text(json.dumps(manifest, indent=0, sort_keys=True))
     return done, rendered

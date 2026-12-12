@@ -87,9 +87,27 @@ also carries a `category` (`geometry-render`, `clay-render`, `wireframe-evidence
 No paid or remote rendering is started. GPU devices are used only when present and named
 in `BMPROD_CYCLES_DEVICE` (`CUDA`, `OPTIX`, `HIP`, `METAL`, `ONEAPI`).
 
+## Productions
+
+| File | Identity | Generator |
+|---|---|---|
+| `productions/oak-sanctuary.json` | `bm-estate/oak-sanctuary` | `models/oak-sanctuary/` (V18, V21-B, V21-C) |
+| `productions/majestic-studios.json` | `bm-estate/majestic-studios` | `models/majestic-studios/build_majestic.py` |
+| `productions/living-water.json` | `bm-estate/living-water` | `models/living-water/build_living_water.py` |
+| `productions/fixture-pavilion.json` | `bm-fixture/pavilion` | synthetic fixture (software test only) |
+
+Collections differ per residence, so a production names its own (`architecture`,
+`integrity_collections`, `route_obstacles`, `exclude_collections` for collision proxies
+that carry no materials). Nothing is renamed in the masters.
+
 ## Walkthroughs (`bmprod/paths.py`, `bmtk/walk.py`)
 
-Shots are made from recorded navigation routes or explicit floor-level waypoints. The
+Shots are made from recorded navigation routes or explicit floor-level waypoints.
+`bmprod/navigation.py` reads the three shapes the generators already write: Oak's named
+`routes`, Majestic's `anchors` plus `bidirectionalLinks`, and Living Water's `anchors`
+plus one `route`. A production can name anchor paths (`route_paths`); on a linked graph
+every step must follow a recorded link, so a path never crosses a wall the generator did
+not open. The
 camera stays at human eye height above the floor points, including on stairs and terraces.
 
 The path is smoothed with centripetal Catmull-Rom and reparameterised by arc length.

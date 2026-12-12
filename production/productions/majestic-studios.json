@@ -1,0 +1,520 @@
+{
+  "id": "bm-estate/majestic-studios",
+  "name": "Majestic Studios",
+  "version": "v20-r1",
+  "description": "Synthetic, metric film-studio study (soundstage, LED volume, production wing) regenerated from models/majestic-studios/build_majestic.py. No geographic placement or production approval.",
+  "model_dir": "models/majestic-studios",
+  "agent": "Claude (V34-B production automation)",
+  "identity_meta": {
+    "distinct_from": [],
+    "note": "No compact Worlds residence identity is mapped; a crosswalk needs owner approval."
+  },
+  "open_tasks": [
+    "Owner: name an approved private storage destination (records are local-only).",
+    "Human visual acceptance of every render and film.",
+    "Architecture session: the generator has no enclosed-floor collection, named rooms or opening data, so floor area and room schedules cannot be measured.",
+    "Original Blender 4.3 bytes unrecovered; regenerated under Blender 5.3.1."
+  ],
+  "waivers": [
+    {
+      "check": "missing-floor-definitions",
+      "object": "^scene$",
+      "reason": "build_majestic.py does not group enclosed floors; area is not measured rather than invented.",
+      "owner": "architecture session (models/majestic-studios/build_majestic.py)"
+    },
+    {
+      "check": "degenerate-faces",
+      "object": "^(Calibrated display geometry|Portal safety marker|Camera operator monitor back|Camera operator monitor|Stage reference display)(\\.\\d+)?$",
+      "reason": "build_majestic.py cube() bevels thin displays and markers by at least half their thickness (e.g. 0.016 m deep, 0.014 m bevel at line 310), collapsing faces. Fix belongs in the generator; renders are unaffected.",
+      "owner": "architecture session (models/majestic-studios/build_majestic.py:131,310,342,407-413)"
+    }
+  ],
+  "stages": [
+    {
+      "id": "master",
+      "kind": "blender-script",
+      "label": "Regenerate the Majestic Studios master and runtime exports",
+      "script": "build_majestic.py",
+      "workspace": "majestic",
+      "outputs": [
+        "majestic-studios.blend",
+        "*.glb",
+        "majestic-studios.navigation.json"
+      ]
+    },
+    {
+      "id": "validate-geometry",
+      "kind": "toolkit",
+      "tool": "inspect_master",
+      "label": "Geometry, scale, routes, cameras, collision",
+      "after": [
+        "master"
+      ],
+      "open": "{ws:majestic}/majestic-studios.blend",
+      "gate": "blocking",
+      "params": {
+        "architecture": [
+          "01 | Architectural shell",
+          "03 | Production wing",
+          "04 | Soundstage and LED volume"
+        ],
+        "integrity_collections": [
+          "01 | Architectural shell",
+          "03 | Production wing",
+          "04 | Soundstage and LED volume"
+        ],
+        "routes_file": "{ws:majestic}/majestic-studios.navigation.json",
+        "route_obstacles": [
+          "01 | Architectural shell",
+          "03 | Production wing",
+          "04 | Soundstage and LED volume"
+        ],
+        "route_paths": {
+          "arrival-to-volume": [
+            "arrival",
+            "entry",
+            "lobby",
+            "cross-aisle",
+            "stage-door",
+            "soundstage",
+            "volume-view"
+          ],
+          "lobby-to-production": [
+            "lobby",
+            "cross-aisle",
+            "staff-corridor",
+            "studio-turn",
+            "production-door",
+            "production-room"
+          ]
+        },
+        "require_collision": [
+          "07 | Collision proxies"
+        ],
+        "floating": {
+          "collections": [
+            "01 | Architectural shell",
+            "03 | Production wing"
+          ],
+          "tolerance": 0.05,
+          "allow": [
+            "(?i)light|lamp|luminaire|truss|grid|rig|led|screen|panel|roof|canopy|beam|fascia|soffit|header|lintel|sign|glass|glazing|mullion"
+          ]
+        },
+        "intersections": {
+          "collections": [
+            "01 | Architectural shell"
+          ],
+          "max_report": 25
+        }
+      }
+    },
+    {
+      "id": "validate-materials",
+      "kind": "toolkit",
+      "tool": "qa_materials",
+      "label": "Materials and texture dependencies",
+      "after": [
+        "master"
+      ],
+      "open": "{ws:majestic}/majestic-studios.blend",
+      "gate": "blocking",
+      "params": {
+        "exclude_collections": [
+          "07 | Collision proxies"
+        ]
+      }
+    },
+    {
+      "id": "validate-exports",
+      "kind": "host",
+      "tool": "glb.stage_validate",
+      "label": "GLB integrity and world bounds",
+      "after": [
+        "master"
+      ],
+      "gate": "blocking",
+      "params": {
+        "files": [
+          "{ws:majestic}/majestic-studios.desktop.glb",
+          "{ws:majestic}/majestic-studios.mobile-vr.glb",
+          "{ws:majestic}/majestic-studios.collision.glb"
+        ],
+        "tolerance_m": 0.02
+      }
+    },
+    {
+      "id": "render-preview",
+      "kind": "toolkit",
+      "tool": "render",
+      "keep_outputs": true,
+      "label": "Q1 previews, clay, wireframe, cutaways",
+      "after": [
+        "validate-geometry"
+      ],
+      "open": "{ws:majestic}/majestic-studios.blend",
+      "gate": "blocking",
+      "params": {
+        "prefix": "majestic",
+        "source": {
+          "production": "bm-estate/majestic-studios"
+        },
+        "cameras": [
+          "Arrival | Limestone and bronze",
+          "Volume | On the studio floor",
+          "Production | Arrival lobby"
+        ],
+        "renders": [
+          {
+            "preset": "exterior",
+            "level": 1,
+            "cameras": [
+              "Arrival | Limestone and bronze"
+            ]
+          },
+          {
+            "preset": "interior",
+            "level": 1,
+            "cameras": [
+              "Volume | On the studio floor",
+              "Production | Arrival lobby"
+            ]
+          },
+          {
+            "preset": "clay",
+            "level": 1
+          },
+          {
+            "preset": "wireframe",
+            "level": 1,
+            "cameras": [
+              "Arrival | Limestone and bronze"
+            ]
+          },
+          {
+            "preset": "cutaway-plan",
+            "level": 1,
+            "cut_height_m": 1.2
+          },
+          {
+            "preset": "aerial",
+            "level": 1,
+            "aerial_count": 1
+          }
+        ],
+        "focus_collections": [
+          "01 | Architectural shell",
+          "03 | Production wing",
+          "04 | Soundstage and LED volume"
+        ]
+      }
+    },
+    {
+      "id": "render-final",
+      "kind": "toolkit",
+      "tool": "render",
+      "keep_outputs": true,
+      "label": "Q3 Cycles renders from the same master",
+      "after": [
+        "render-preview"
+      ],
+      "open": "{ws:majestic}/majestic-studios.blend",
+      "gate": "blocking",
+      "timeout": 14400,
+      "params": {
+        "prefix": "majestic",
+        "source": {
+          "production": "bm-estate/majestic-studios"
+        },
+        "quality_overrides": {
+          "3": {
+            "samples": 64,
+            "resolution": [
+              1280,
+              720
+            ]
+          }
+        },
+        "renders": [
+          {
+            "preset": "exterior",
+            "level": 3,
+            "cameras": [
+              "Arrival | Limestone and bronze"
+            ]
+          },
+          {
+            "preset": "interior",
+            "level": 3,
+            "cameras": [
+              "Volume | On the studio floor",
+              "Production | Arrival lobby"
+            ]
+          }
+        ],
+        "focus_collections": [
+          "01 | Architectural shell",
+          "03 | Production wing",
+          "04 | Soundstage and LED volume"
+        ]
+      }
+    },
+    {
+      "id": "walkthrough",
+      "kind": "toolkit",
+      "tool": "walkthrough",
+      "label": "Eye-level paths along the generator's recorded links",
+      "after": [
+        "validate-geometry"
+      ],
+      "open": "{ws:majestic}/majestic-studios.blend",
+      "gate": "blocking",
+      "timeout": 14400,
+      "params": {
+        "routes_file": "{ws:majestic}/majestic-studios.navigation.json",
+        "fps": 24,
+        "lens": 20,
+        "every": 3,
+        "render_level": 1,
+        "quality_overrides": {
+          "resolution": [
+            960,
+            540
+          ]
+        },
+        "route_paths": {
+          "arrival-to-volume": [
+            "arrival",
+            "entry",
+            "lobby",
+            "cross-aisle",
+            "stage-door",
+            "soundstage",
+            "volume-view"
+          ],
+          "lobby-to-production": [
+            "lobby",
+            "cross-aisle",
+            "staff-corridor",
+            "studio-turn",
+            "production-door",
+            "production-room"
+          ]
+        },
+        "obstacles": [
+          "01 | Architectural shell",
+          "03 | Production wing",
+          "04 | Soundstage and LED volume"
+        ],
+        "shots": [
+          {
+            "name": "arrival-to-volume",
+            "route": "arrival-to-volume",
+            "check_floor": false,
+            "clearance": 0.2
+          },
+          {
+            "name": "lobby-to-production",
+            "route": "lobby-to-production",
+            "check_floor": false,
+            "clearance": 0.2
+          }
+        ]
+      },
+      "keep_outputs": true
+    },
+    {
+      "id": "films",
+      "kind": "host",
+      "tool": "video.stage_films",
+      "label": "Films, stills and contact sheets",
+      "after": [
+        "walkthrough"
+      ],
+      "params": {
+        "walkthrough_result": "{stage:walkthrough}/result.json",
+        "prefix": "majestic-walkthrough"
+      }
+    },
+    {
+      "id": "documentation",
+      "kind": "toolkit",
+      "tool": "documentation",
+      "label": "Plans, sections, elevations, schedules",
+      "after": [
+        "validate-geometry"
+      ],
+      "open": "{ws:majestic}/majestic-studios.blend",
+      "gate": "blocking",
+      "params": {
+        "title": "Majestic Studios",
+        "scale": 200,
+        "architecture": [
+          "01 | Architectural shell",
+          "03 | Production wing",
+          "04 | Soundstage and LED volume"
+        ],
+        "drawn_collections": [
+          "01 | Architectural shell",
+          "03 | Production wing",
+          "04 | Soundstage and LED volume"
+        ],
+        "plan_levels": [
+          {
+            "name": "Ground floor",
+            "cut_z": 1.2
+          }
+        ],
+        "sections": [
+          {
+            "name": "A",
+            "axis": "y",
+            "at": -8.0
+          },
+          {
+            "name": "B",
+            "axis": "x",
+            "at": 14.5
+          }
+        ],
+        "elevations": [
+          "south",
+          "east"
+        ],
+        "elevation_level": 1,
+        "elevation_resolution": [
+          1600,
+          700
+        ]
+      }
+    },
+    {
+      "id": "image-qa",
+      "kind": "host",
+      "tool": "imageqa.stage_check",
+      "label": "Blank, corrupt, size, clipping and stale-render checks",
+      "after": [
+        "render-preview",
+        "render-final",
+        "films",
+        "documentation"
+      ],
+      "gate": "blocking",
+      "params": {
+        "dirs": [
+          "{stage:render-preview}",
+          "{stage:render-final}",
+          "{stage:documentation}"
+        ],
+        "master": "{ws:majestic}/majestic-studios.blend",
+        "contact_sheets": [
+          {
+            "name": "majestic-renders-contact.jpg",
+            "dirs": [
+              "{stage:render-preview}",
+              "{stage:render-final}"
+            ],
+            "title": "Majestic Studios - preview and Q3 renders (pending human review)",
+            "columns": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "register",
+      "kind": "host",
+      "tool": "registry.register_run",
+      "label": "Register every output in the private inventory",
+      "after": [
+        "image-qa",
+        "validate-exports",
+        "validate-materials"
+      ],
+      "params": {
+        "identity": "bm-estate/majestic-studios",
+        "name": "Majestic Studios",
+        "version": "v20-r1",
+        "agent": "Claude (V34-B production automation)",
+        "identity_meta": {
+          "description": "Synthetic film-studio study; detailed estate namespace, no Worlds crosswalk."
+        },
+        "rules": [
+          {
+            "glob": "ws/majestic/majestic-studios.blend",
+            "category": "blender-master",
+            "role": "master/majestic",
+            "primary": true,
+            "required": true,
+            "generator": "models/majestic-studios/build_majestic.py"
+          },
+          {
+            "glob": "ws/majestic/*collision*.glb",
+            "category": "collision-export",
+            "role": "export/{stem}"
+          },
+          {
+            "glob": "ws/majestic/*.glb",
+            "category": "geometry-export",
+            "role": "export/{stem}",
+            "required": true
+          },
+          {
+            "glob": "ws/majestic/*navigation.json",
+            "category": "navigation-metadata",
+            "role": "export/navigation"
+          },
+          {
+            "glob": "stages/render-*/*.png",
+            "category": "from-sidecar",
+            "role": "render/{stem}"
+          },
+          {
+            "glob": "stages/films/*.mp4",
+            "category": "walkthrough-film",
+            "role": "film/{stem}"
+          },
+          {
+            "glob": "stages/films/*--still-*.png",
+            "category": "walkthrough-still",
+            "role": "film-still/{stem}"
+          },
+          {
+            "glob": "stages/films/*.jpg",
+            "category": "contact-sheet",
+            "role": "contact/{stem}"
+          },
+          {
+            "glob": "stages/image-qa/*.jpg",
+            "category": "contact-sheet",
+            "role": "contact/{stem}"
+          },
+          {
+            "glob": "stages/documentation/*.svg",
+            "category": "documentation",
+            "role": "drawing/{stem}"
+          },
+          {
+            "glob": "stages/documentation/elevation-*.png",
+            "category": "documentation",
+            "role": "drawing/{stem}"
+          },
+          {
+            "glob": "stages/documentation/schedules.*",
+            "category": "schedule",
+            "role": "schedule/{name}"
+          },
+          {
+            "glob": "stages/validate-*/result.json",
+            "category": "qa-report",
+            "role": "qa/{parent}"
+          },
+          {
+            "glob": "stages/image-qa/result.json",
+            "category": "qa-report",
+            "role": "qa/image-qa"
+          }
+        ]
+      }
+    }
+  ]
+}

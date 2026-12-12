@@ -135,8 +135,27 @@ def _closeup_camera(pattern):
     lo, hi = sc.world_bounds([obj])
     centre = (lo + hi) / 2
     size = max((hi - lo).length, 0.5)
-    loc = centre + Vector((size * 0.9, -size * 1.1, size * 0.35))
-    return cams.make_camera("BM close-up", loc, centre, lens=85)
+    # Look at the object from outside the building: start from the direction pointing away
+    # from the architecture's centre, then rotate in 30° steps until a ray from the camera
+    # reaches the object itself (not a wall, floor or neighbour in front of it).
+    arch = sc.objects_in([sc.ARCHITECTURE]) or sc.mesh_objects()
+    alo, ahi = sc.world_bounds(arch)
+    outward = (centre - (alo + ahi) / 2).to_2d()
+    base = math.atan2(outward.y, outward.x) if outward.length > 1e-6 else -math.pi / 2
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    distance = size * 1.4
+    first = None
+    for step in (0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6):
+        angle = base + math.radians(30 * step)
+        loc = centre + Vector((math.cos(angle) * distance, math.sin(angle) * distance, size * 0.35))
+        first = first or loc
+        direction = (centre - loc).normalized()
+        hit, _, _, _, hit_obj, _ = bpy.context.scene.ray_cast(depsgraph, loc, direction,
+                                                              distance=(centre - loc).length + size)
+        if hit and hit_obj is not None and hit_obj.original == obj:
+            return cams.make_camera("BM close-up", loc, centre, lens=85)
+    # No clear line of sight found: keep the outward view; image QA and review decide.
+    return cams.make_camera("BM close-up", first, centre, lens=85)
 
 
 def select_cameras(spec: str, params: dict):

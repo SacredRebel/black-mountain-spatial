@@ -67,7 +67,12 @@ def evaluated_bmesh(obj, depsgraph=None, world=True):
     depsgraph = depsgraph or bpy.context.evaluated_depsgraph_get()
     evaluated = obj.evaluated_get(depsgraph)
     bm = bmesh.new()
-    bm.from_object(evaluated, depsgraph)
+    try:
+        bm.from_object(evaluated, depsgraph)
+    except ValueError:
+        # Objects excluded from the evaluated view layer (e.g. a hidden collision collection)
+        # have no evaluated mesh; their authored mesh is the geometry the generator wrote.
+        bm.from_mesh(obj.data)
     if world:
         bm.transform(obj.matrix_world)
     return bm

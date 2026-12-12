@@ -5,6 +5,8 @@ from pathlib import Path
 
 import bpy
 
+from bmprod import navigation
+
 from bmtk import integrity, scene as sc, stagekit
 from bmtk import docs as d
 
@@ -58,7 +60,8 @@ findings += integrity.camera_checks(cams, sc.mesh_objects(visible_only=True))
 routes_report = None
 if p.get("routes_file") and Path(p["routes_file"]).is_file():
     nav = json.loads(Path(p["routes_file"]).read_text())
-    routes = {k: [stagekit.gltf_to_blender(pt) for pt in v] for k, v in nav.get("routes", {}).items()}
+    routes = {k: [stagekit.gltf_to_blender(pt) for pt in v]
+              for k, v in navigation.routes(nav, p.get("route_paths")).items()}
     obstacles = sc.objects_in(p.get("route_obstacles", [sc.ARCHITECTURE]))
     route_findings = integrity.route_obstructions(routes, obstacles, p.get("route_heights", [0.3, 1.0, 1.7]))
     findings += route_findings
