@@ -242,8 +242,27 @@ class Job:
         results = []
         with self.lock():
             self.state.setdefault("source", git_info())
+            blocked = set()
             for stage in self.plan(selected, until):
                 sid = stage["id"]
+                upstream = [d for d in stage.get("after", []) if d in blocked]
+                if upstream:
+                    self._mark_blocked(stage, "blocked-upstream", f"waiting for {', '.join(upstream)}")
+                    blocked.add(sid)
+                    log(f"  block  {sid} (upstream {', '.join(upstream)} not available)")
+                    results.append((sid, "blocked-upstream"))
+                    continue
+                if stage.get("kind") in ("blender-script", "toolkit"):
+                    try:
+                        self.blender
+                    except blender.BlenderUnavailable as exc:
+                        # Not a failure of the production: the tool is missing in this session. The
+                        # stage stays pending and runs, with everything downstream, once Blender exists.
+                        self._mark_blocked(stage, "blocked", f"Blender unavailable in this session: {exc}")
+                        blocked.add(sid)
+                        log(f"  block  {sid} (Blender unavailable here; resumable when it is)")
+                        results.append((sid, "blocked"))
+                        continue
                 forced = sid in force or "all" in force
                 fresh = not forced and self.is_fresh(stage)
                 if fresh:
@@ -258,7 +277,8 @@ class Job:
                 started = time.time()
                 fp_start = fingerprint(self._stage_inputs(stage))
                 previous = self.state["stages"].get(sid, {})
-                resuming = previous.get("status") in ("running", "failed") and previous.get("started_fingerprint") == fp_start
+                resuming = (previous.get("status") in ("running", "failed", "interrupted")
+                            and previous.get("started_fingerprint") == fp_start)
                 if not resuming and stage.get("kind") != "blender-script" and not stage.get("keep_outputs"):
                     self._clear(self.stage_dir(sid))
                 log(f"         {'resuming interrupted work' if resuming else 'fresh inputs'}")
@@ -285,6 +305,11 @@ class Job:
                         record["error"] = record.get("summary") or "quality gate failed"
                     else:
                         record["status"] = "done-with-findings" if gate_failed else "done"
+                except KeyboardInterrupt:
+                    record.update(status="interrupted", error="interrupted; rerun resumes this stage", finished=utc_now())
+                    self.save()
+                    log(f"         {sid}: interrupted (state saved; rerun to resume)")
+                    raise
                 except Exception as exc:  # recorded, then re-raised to stop the batch
                     record.update(status="failed", error=f"{type(exc).__name__}: {exc}")
                 record["finished"] = utc_now()
@@ -297,6 +322,17 @@ class Job:
                 if record["status"] == "failed":
                     break
         return results
+
+    def _mark_blocked(self, stage: dict, status: str, reason: str):
+        previous = self.state["stages"].get(stage["id"], {})
+        if previous.get("status") in ("done", "done-with-findings"):
+            # keep the last good record visible, but say it could not be re-validated here
+            previous["revalidation"] = {"status": status, "reason": reason, "at": utc_now()}
+            self.save()
+            return
+        self.state["stages"][stage["id"]] = {"status": status, "error": reason, "at": utc_now(), "kind": stage.get("kind"),
+                                             "resumable": True}
+        self.save()
 
     def _prune_unreferenced(self, stage: dict, detail: dict) -> list[str]:
         """A keep_outputs stage keeps earlier renders so unchanged images are reused, but an image
@@ -368,7 +404,11 @@ class Job:
         rows = []
         for stage in self.config["stages"]:
             record = self.state["stages"].get(stage["id"], {})
+            try:
+                fresh = self.is_fresh(stage) if record else False
+            except blender.BlenderUnavailable:
+                fresh = False
             rows.append({"stage": stage["id"], "status": record.get("status", "never-run"),
-                         "fresh": self.is_fresh(stage) if record else False,
+                         "fresh": fresh,
                          "finished": record.get("finished"), "summary": record.get("summary") or record.get("error")})
         return rows

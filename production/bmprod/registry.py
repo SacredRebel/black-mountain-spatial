@@ -29,7 +29,7 @@ NAMESPACES = {
 CATEGORIES = {"blender-master", "geometry-export", "geometry-render", "collision-export", "navigation-metadata", "texture", "render",
               "clay-render", "wireframe-evidence", "architectural-cutaway", "walkthrough-film", "walkthrough-still",
               "contact-sheet", "documentation", "schedule", "qa-report", "review-report", "concept-illustration",
-              "gameplay-capture", "source-script"}
+              "gameplay-capture", "source-script", "generated-geometry", "build-plan", "source-manifest", "lineage"}
 REVIEW = {"pending", "accepted", "rejected", "superseded"}
 
 
@@ -86,9 +86,20 @@ def asset_id(identity, role, version):
     return f"{identity}#{role}@{version}"
 
 
+def generation_of(version: str) -> str:
+    """Architectural generation of a version: 'v21c-r1' -> 'v21c', 'v34-organic-r2' -> 'v34-organic'.
+
+    Generations of one identity are parallel design lines (the V21-C box estate and the V34
+    organic re-plan); a newer generation never makes an older one's renders stale. Versions
+    without a '-rN' revision suffix ('v1', 'v2') belong to one 'default' line, so a newer
+    version of the same line still stales the older renders."""
+    m = re.match(r"^(.*)-r\d+$", version or "")
+    return m.group(1) if m else "default"
+
+
 def register(inv, *, identity, role, version, category, path, source=None, dependencies=(), master=None,
              geometry=None, materials=None, renders=(), walkthroughs=(), rights=None, responsible_agent,
-             issues=(), provenance=None, store_local=True, review="pending") -> dict:
+             issues=(), provenance=None, store_local=True, review="pending", generation=None) -> dict:
     if identity not in inv["identities"]:
         raise RegistryError(f"identity {identity} is not defined; run `bmprod registry identity` first")
     if category not in CATEGORIES:
@@ -110,7 +121,8 @@ def register(inv, *, identity, role, version, category, path, source=None, depen
         if loc not in locations:
             locations.append(loc)
     record = {
-        "asset_id": aid, "identity": identity, "role": role, "version": version, "category": category,
+        "asset_id": aid, "identity": identity, "role": role, "version": version, "generation": generation or generation_of(version),
+        "category": category,
         "file": {"name": path.name, "bytes": path.stat().st_size, "sha256": sha},
         "source": source or git_info(), "dependencies": list(dependencies), "master": master,
         "geometry": geometry, "materials": materials, "renders": list(renders), "walkthroughs": list(walkthroughs),
@@ -204,24 +216,77 @@ def missing(inv):
 
 
 def stale(inv):
-    """Renders/films/docs whose recorded master is not the latest registered master for
-    that identity, or whose render sidecar names a different master hash."""
+    """Renders/films/docs whose recorded master is not the latest registered master of the same
+    identity AND generation, or whose render sidecar names a different master hash."""
     latest = {}
     for rec in inv["assets"].values():
         if rec["category"] == "blender-master" and rec["review"]["status"] != "superseded":
-            cur = latest.get(rec["identity"])
+            key = (rec["identity"], rec.get("generation") or generation_of(rec["version"]))
+            cur = latest.get(key)
             if cur is None or rec["registered_at"] > cur["registered_at"]:
-                latest[rec["identity"]] = rec
+                latest[key] = rec
     out = []
     for rec in inv["assets"].values():
         if rec["category"] in ("blender-master", "source-script"):
             continue
-        master_sha = (rec.get("provenance") or {}).get("master_sha256")
-        head = latest.get(rec["identity"])
-        if head and master_sha and master_sha != head["file"]["sha256"]:
+        prov = rec.get("provenance") or {}
+        master_sha = prov.get("master_sha256")
+        head = latest.get((rec["identity"], rec.get("generation") or generation_of(rec["version"])))
+        if head and master_sha and master_sha != head["file"]["sha256"] and not prov.get("study_render"):
             out.append({"asset_id": rec["asset_id"], "rendered_from": master_sha[:12],
                         "current_master": head["asset_id"], "current_sha": head["file"]["sha256"][:12]})
     return out
+
+
+# -- outputs reported by other sessions/agents but not present here -------------------------
+_HEX = re.compile(r"`?([0-9a-f]{12,64})`?$")
+
+
+def parse_handoff_tables(body: str) -> list[dict]:
+    """Rows of Markdown tables in a GitHub handoff comment that carry bytes and a SHA-256
+    (full or prefix). Handles `| category | role | bytes | sha |` and `| file | bytes | sha |`."""
+    rows = []
+    for line in body.splitlines():
+        line = line.strip()
+        if not (line.startswith("|") and line.endswith("|")):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        m = _HEX.match(cells[-1]) if cells else None
+        if not m or len(cells) < 3:
+            continue
+        try:
+            size = int(cells[-2].replace(",", "").strip())
+        except ValueError:
+            continue
+        name = cells[-3].strip("` ")
+        rows.append({"name": name, "category": cells[0] if len(cells) >= 4 else None, "bytes": size, "sha256": m.group(1)})
+    return rows
+
+
+def import_reported(inv, *, rows, identity, version, agent, evidence_url, reported_by, note=""):
+    """Record outputs another session reported, without bytes. They are never treated as
+    retrievable: `retrieval` stays `unretrievable-here` until bytes with the same hash exist."""
+    reported = inv.setdefault("reported", {})
+    added = []
+    for r in rows:
+        key = f"{identity}#{r['name']}@{version}"
+        reported[key] = {"key": key, "identity": identity, "version": version, "generation": generation_of(version),
+                         "name": r["name"], "category": r.get("category"), "bytes": r["bytes"], "sha256": r["sha256"],
+                         "sha256_is_prefix": len(r["sha256"]) < 64, "evidence_url": evidence_url, "reported_by": reported_by,
+                         "imported_by": agent, "imported_at": utc_now(), "note": note}
+        added.append(key)
+    reconcile_reported(inv)
+    return added
+
+
+def reconcile_reported(inv):
+    """Match reported outputs against bytes present in this inventory by SHA-256 (or prefix)."""
+    shas = {rec["file"]["sha256"]: rec["asset_id"] for rec in inv["assets"].values()}
+    for rep in inv.get("reported", {}).values():
+        match = next((aid for sha, aid in shas.items() if sha.startswith(rep["sha256"])), None)
+        rep["retrieval"] = {"state": "reproduced-here" if match else "unretrievable-here", "matched_asset": match,
+                            "checked_at": utc_now()}
+    return inv.get("reported", {})
 
 
 def duplicates(inv):
@@ -255,6 +320,8 @@ def report(inv) -> tuple[dict, str]:
         "unverified": sum(1 for a in assets if "retrieval" not in a),
         "review": {s: sum(1 for a in assets if a["review"]["status"] == s) for s in sorted(REVIEW)},
         "stale": stale(inv), "duplicates": duplicates(inv), "dependency_problems": dependency_check(inv),
+        "reported_elsewhere": {s: sum(1 for r in inv.get("reported", {}).values() if r.get("retrieval", {}).get("state") == s)
+                               for s in ("reproduced-here", "unretrievable-here")},
     }
     md = [f"# Production inventory report — {summary['generated_at']}", "",
           f"{summary['assets']} assets, {summary['bytes'] / 1e6:.1f} MB across {summary['identities']} identities. "
@@ -267,6 +334,13 @@ def report(inv) -> tuple[dict, str]:
         for a in sorted(rows, key=lambda r: (r["category"], r["role"])):
             md.append(f"| `{a['role']}@{a['version']}` | {a['category']} | {a['file']['bytes']:,} | `{a['file']['sha256'][:16]}` | "
                       f"{a.get('retrieval', {}).get('state', 'unverified')} | {a['review']['status']} |")
+        md.append("")
+    if inv.get("reported"):
+        md += ["## Reported by other sessions (bytes not held here)", "",
+               "| Identity@version | Name | Bytes | SHA-256 | State | Evidence |", "|---|---|---:|---|---|---|"]
+        for r in sorted(inv["reported"].values(), key=lambda r: r["key"]):
+            md.append(f"| `{r['identity']}@{r['version']}` | {r['name']} | {r['bytes']:,} | `{r['sha256'][:16]}` | "
+                      f"{r.get('retrieval', {}).get('state', '?')} | [{r['reported_by']}]({r['evidence_url']}) |")
         md.append("")
     for key, title in (("stale", "Stale outputs"), ("duplicates", "Duplicate bytes"), ("dependency_problems", "Dependency problems")):
         md += [f"## {title}", ""] + ([f"- `{json.dumps(x)}`" for x in summary[key]] or ["None."]) + [""]
@@ -308,6 +382,7 @@ def _register_run(params: dict) -> dict:
             category = meta.get("category") if rule.get("category") == "from-sidecar" else rule["category"]
             category = category or "render"
             rec = register(inv, identity=params["identity"], role=role, version=version, category=category, path=path,
+                           generation=params.get("generation"),
                            source=params.get("source"), master=master_id if category != "blender-master" else None,
                            geometry=rule.get("geometry"), provenance={**meta, "generator": rule.get("generator")},
                            responsible_agent=params["agent"], issues=rule.get("issues", []))
@@ -324,6 +399,7 @@ def _register_run(params: dict) -> dict:
                 and rec["review"]["status"] in ("pending", "rejected")):
             set_review(inv, aid, "superseded", params["agent"], "no longer produced by the production run")
             retired.append(aid)
+    reconcile_reported(inv)
     save(inv)
     missing_rules = [r["glob"] for r in rules if r.get("required") and not any(fnmatch.fnmatch(s, r["glob"]) for s in seen)]
     findings = [{"check": "missing-required-output", "severity": "error", "object": g, "detail": "no file matched"}

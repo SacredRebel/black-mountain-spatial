@@ -252,6 +252,57 @@ with `twin/asset-preflight.mjs`; no new loader, identity system or database is i
 Renders and films are included only when accepted for publication, or with
 `--review-copy` for a private review build.
 
+## Parallel architectural generations (V35-B)
+
+One estate identity can have more than one design generation. Each generation has its own
+production file, run directory and registry `version`/`generation`, so neither overwrites
+nor stales the other:
+
+| Generation | Production | Source | Blender master |
+|---|---|---|---|
+| V21-C box estate | `productions/oak-sanctuary.json` (`v21c-r1`) | PR #12 Blender scripts in this branch | built by the V18/V21 generators |
+| V34 organic crescent | `productions/oak-sanctuary-v34-organic.json` (`v34-organic-r1`) | V34-ARCH `build_oak_v34.py`, **pinned by commit** | built by `bmtk/stages/import_organic.py` |
+
+**Pinned upstream sources.** `sources.stage_pinned` reads another lane's files from the Git
+object store at an exact commit (`git cat-file`), records path, blob id and SHA-256, and
+never merges, checks out or fetches. A missing commit fails with the exact bounded fetch to
+run. If the lane's branch has moved inside the pinned paths, the stage warns, and
+`bmprod sync` lists the pin as stale; outputs stay tied to the pinned commit until the
+production file's pin is moved deliberately.
+
+**Organic pipeline.** `recover-v34-source` → `generate` (runs the pinned generator; checks
+the architecture handoff's SHA-256s and the enclosed-area program) → `blender-plan`
+(components in generator order, collections, PBR conversion, cameras, sun, provenance) →
+`blender-master` → the existing geometry/material QA, Q1/Q3 renders and documentation.
+`pt-study-renders` runs the architecture lane's own `pt.c` on the same `scene.bin`; its
+images are labelled *study render, not Cycles* in every sidecar. `lineage` writes
+`lineage.json` and a Mermaid graph from commit → source files → generated files → plan →
+master → each render.
+
+**Procedural → PBR.** `bmprod/pbr.py` converts every `mats.txt` row into a Principled node
+specification and lists each approximation in the plan and on the material
+(`bm_conversion`). Exact where the maths allows: water absorption equals pt.c's
+σa = (1.7, 0.55, 0.55)/m through Cycles Volume Absorption (density × (1 − colour)); the woven
+rattan lattice alpha is pt.c's formula in Math nodes; emission, IOR and roughness are copied.
+Approximate: stone, timber, travertine, plaster and landscape patterns are re-expressed with
+Brick/Wave/Noise/Voronoi nodes on the generator's metric UVs; leaf alpha uses a Voronoi mask.
+
+**Blocked, not failed.** When Blender cannot run in a session, Blender stages are recorded
+`blocked` (and their dependants `blocked-upstream`) with `resumable: true`; independent
+host stages still run. SIGTERM/SIGINT mark the running stage `interrupted`; the next
+`bmprod run` resumes it and keeps finished per-image work.
+
+**Reported outputs.** `bmprod registry import-handoff --url <comment permalink> --identity …
+--version … --agent …` records the byte sizes and SHA-256s from another session's handoff
+table without bytes. They stay `unretrievable-here` until bytes with the same hash are
+registered (`reproduced-here`).
+
+**Coordination analysis.** `bmprod sync` now adds tracked branches (`branches` in
+`coordination.json`), overlapping agent assignments (same files on two branches, files
+claimed by two lanes, out-of-lane edits, unconfirmed assignments), stale pins and renders,
+inaccessible outputs (reported-only, local-only, expiring CI artifacts) and the exact stage
+dependency graph of every production.
+
 ## Tests
 
 ```sh
