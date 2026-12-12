@@ -392,7 +392,7 @@ class Replay:
         if not sha:
             raise SystemExit(f"cannot resolve {self.ref} in {self.repo}")
         mx_tag = "-".join(f"{k}={v}" for k, v in sorted(self.matrix.items())) or "nomatrix"
-        run_id = f"{self.repo.name}-{sha[:8]}-{self.job_name}-{mx_tag}-{time.strftime('%Y%m%dT%H%M%S')}"
+        run_id = f"{self.repo.name}-{sha[:8]}-{self.job_name}-{mx_tag}-{time.strftime('%Y%m%dT%H%M%S')}-{os.urandom(3).hex()}"
         base = infra_home() / "ci" / run_id
         wt, temp, logs = base / "work", base / "runner-temp", base / "logs"
         temp.mkdir(parents=True)
@@ -426,6 +426,10 @@ class Replay:
             "GITHUB_REPOSITORY": (receipt["remote"] or "").removeprefix("https://github.com/").removesuffix(".git"),
             "RUNNER_TEMP": str(temp), "RUNNER_OS": "Linux", "PLAYWRIGHT_BROWSERS_PATH": str(alias_root),
         })
+        # GitHub runners do not sign commits; host signing helpers may live in the hidden /tmp.
+        n = int(env.get("GIT_CONFIG_COUNT", "0") or 0)
+        env.update({"GIT_CONFIG_COUNT": str(n + 2), f"GIT_CONFIG_KEY_{n}": "commit.gpgsign", f"GIT_CONFIG_VALUE_{n}": "false",
+                    f"GIT_CONFIG_KEY_{n + 1}": "tag.gpgsign", f"GIT_CONFIG_VALUE_{n + 1}": "false"})
         env.update({k: str(v) for k, v in (self.wf.get("env") or {}).items()})
         ctx = {
             "matrix": dict(self.matrix),
@@ -451,6 +455,15 @@ class Replay:
         if self.job.get("needs"):
             self.deviations.append(f"needs {self.job['needs']} not replayed; GitHub runs it on a separate runner")
         exit_code = 0
+        private_tmp = self.private_tmp = None
+        under_tmp = str(base.resolve()).startswith("/tmp/")
+        if os.geteuid() == 0 and shutil.which("unshare") and not under_tmp:
+            private_tmp = self.private_tmp = base / "tmp"
+            private_tmp.mkdir(mode=0o1777)
+            os.chmod(private_tmp, 0o1777)
+            self.deviations.append("each replay gets a private /tmp (mount namespace) so fixed /tmp paths behave as on a fresh runner")
+        else:
+            self.deviations.append("shared /tmp: not root, no unshare, or LEMURIA_INFRA_HOME under /tmp; workflows that assume a fresh /tmp may collide with earlier runs")
         pw_specs = pinned_playwright_specs(self.job, wt)
         self.deviations.extend(browser_aliases(alias_root, [wt, temp], pw_specs))
         try:
@@ -492,6 +505,10 @@ class Replay:
                         raise Refused(f"shell '{shell}' unsupported")
                     cmd = ["bash", "--noprofile", "--norc", "-eo", "pipefail", str(script_file)] if shell == "bash" \
                         else ["sh", "-e", str(script_file)]
+                    if private_tmp:
+                        # fresh-runner semantics: this run's own /tmp, shared by its steps only
+                        cmd = ["unshare", "-m", "--propagation", "private", "bash", "-c",
+                               'mount --bind "$0" /tmp && exec "$@"', str(private_tmp), *cmd]
                     timeout = st.get("timeout-minutes") or self.job.get("timeout-minutes")
                     with open(log, "w") as fh:
                         try:
@@ -580,6 +597,8 @@ class Replay:
             copied = 0
             for pat in [p for p in w.get("path", "").splitlines() if p.strip()]:
                 pat = pat.strip()
+                if getattr(self, "private_tmp", None) and (pat == "/tmp" or pat.startswith("/tmp/")):
+                    pat = str(self.private_tmp) + pat[4:]  # the steps' /tmp is this run's private directory
                 root = Path(pat) if os.path.isabs(pat) else wt / pat
                 for f in glob.glob(str(root), recursive=True):
                     fp = Path(f)

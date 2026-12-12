@@ -147,3 +147,28 @@ def test_matrix_value_required(tmp_path):
     r = C.Replay(tmp_path, p, "check", {}, "HEAD", False, None, None, None)
     with pytest.raises(SystemExit):
         r.plan()
+
+
+def test_private_tmp_isolation(tmp_path, monkeypatch):
+    import os
+    import shutil
+    if os.geteuid() != 0 or not shutil.which("unshare"):
+        pytest.skip("needs root and unshare")
+    home = Path.home() / ".lemuria-infra-test" / tmp_path.name
+    monkeypatch.setenv("LEMURIA_INFRA_HOME", str(home))
+    repo = tmp_path / "repo"
+    (repo / ".github" / "workflows").mkdir(parents=True)
+    (repo / ".github" / "workflows" / "t.yml").write_text(
+        "jobs:\n  j:\n    steps:\n      - run: test ! -e /tmp/lemuria-fixed && touch /tmp/lemuria-fixed\n"
+        "      - run: test -e /tmp/lemuria-fixed\n"
+        "      - uses: actions/upload-artifact@v4\n        with:\n          name: a\n          path: /tmp/lemuria-fixed\n"
+        "          if-no-files-found: error\n")
+    for cmd in (["init", "-q"], ["add", "-A"], ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "t"]):
+        subprocess.run(["git", "-C", str(repo), *cmd], check=True)
+    try:
+        for _ in range(2):  # the second run must not see the first run's /tmp file
+            rec = C.Replay(repo, repo / ".github/workflows/t.yml", "j", {}, "HEAD", False, None, None, None).run()
+            assert rec["result"] == "passed", rec["steps"]
+        assert not Path("/tmp/lemuria-fixed").exists()
+    finally:
+        shutil.rmtree(home, ignore_errors=True)
