@@ -113,8 +113,38 @@ def verify(path: Path, expect_frames=None, expect_fps=None, frames_json: Path | 
         names = sorted(k for k in fj if k.startswith("frame-")) if isinstance(fj, dict) else []
         rec["binding"] = {"frames_json": str(frames_json), "rendered_frames": len(names),
                           "first": names[0] if names else None, "last": names[-1] if names else None}
+        concat = path.with_suffix(".frames.txt")
+        if concat.exists() and p.get("fps"):
+            # bmprod's films stage encodes an ffmpeg concat list: each rendered frame is held for a
+            # stated duration (frames rendered every Nth pose), and the last file is repeated so its
+            # duration applies. Bind the film to that list instead of to a raw PNG count.
+            files, durs = [], []
+            for line in concat.read_text().splitlines():
+                line = line.strip()
+                if line.startswith("file "):
+                    files.append(Path(line[5:].strip().strip("'")).name)
+                elif line.startswith("duration "):
+                    durs.append(float(line.split()[1]))
+            listed = set(files)
+            hold = max(durs) if durs else 0
+            want = round(sum(durs) * p["fps"])
+            tol = int(round(hold * p["fps"])) + 1
+            rec["binding"].update({"concat_list": concat.name, "concat_entries": len(files),
+                                   "held_seconds_per_frame": sorted(set(durs)),
+                                   "expected_frames_from_list": want, "tolerance_frames": tol})
+            missing = sorted(listed - set(names))
+            unused = sorted(set(names) - listed)
+            if missing:
+                problems.append(f"{len(missing)} listed frame(s) not in frames.json, e.g. {missing[0]}")
+            if unused:
+                problems.append(f"{len(unused)} rendered frame(s) not used in the film, e.g. {unused[0]}")
+            if expect_frames is None and abs(d["decoded_frames"] - want) > tol:
+                problems.append(f"decoded {d['decoded_frames']} frames, concat list implies {want} (±{tol})")
+            expect_frames = expect_frames if expect_frames is not None else "from-list"
         if expect_frames is None and names:
             expect_frames = len(names)
+    if expect_frames == "from-list":
+        expect_frames = None
     sidecar = path.with_suffix(path.suffix + ".json") if not str(path).endswith(".json") else None
     for cand in (sidecar, path.with_suffix(".json")):
         if cand and cand.exists():

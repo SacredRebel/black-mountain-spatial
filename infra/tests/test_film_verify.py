@@ -45,3 +45,37 @@ def test_frame_mismatch_and_frozen_run(tmp_path):
     assert rec["result"] == "failed"
     assert any("expected 48" in p for p in rec["problems"])
     assert rec["decode"]["longest_identical_run"] >= 72 and "note_frozen" in rec
+
+
+def _concat_film(tmp: Path, n=10, hold=0.125, fps=24, drop_from_json=None) -> Path:
+    """A film made the way bmprod's films stage makes one: an ffmpeg concat list of held frames."""
+    src = tmp / "frames"
+    src.mkdir()
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=320x180:rate=8",
+                    "-frames:v", str(n), str(src / "frame-%05d.png")], check=True)
+    names = sorted(p.name for p in src.glob("frame-*.png"))
+    lines = []
+    for name in names:
+        lines += [f"file '{src / name}'", f"duration {hold:.6f}"]
+    lines.append(f"file '{src / names[-1]}'")
+    film = tmp / "walk.mp4"
+    (tmp / "walk.frames.txt").write_text("\n".join(lines) + "\n")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(tmp / "walk.frames.txt"),
+                    "-r", str(fps), "-pix_fmt", "yuv420p", "-c:v", "libx264", str(film)], check=True)
+    (src / "frames.json").write_text(json.dumps({k: "fp" for k in names if k != drop_from_json}))
+    return film
+
+
+def test_concat_list_binding(tmp_path):
+    film = _concat_film(tmp_path)
+    rec = F.verify(film, frames_json=tmp_path / "frames" / "frames.json")
+    assert rec["result"] == "passed", rec["problems"]
+    assert rec["binding"]["concat_entries"] == 11
+    assert rec["binding"]["expected_frames_from_list"] == 30
+
+
+def test_concat_list_frame_not_rendered(tmp_path):
+    film = _concat_film(tmp_path, drop_from_json="frame-00003.png")
+    rec = F.verify(film, frames_json=tmp_path / "frames" / "frames.json")
+    assert rec["result"] == "failed"
+    assert any("not in frames.json" in p for p in rec["problems"])
