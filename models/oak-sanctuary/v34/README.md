@@ -22,6 +22,20 @@ This folder holds the reproducible **source** for the V34 organic refinement of 
 - `plans.py` draws the ground and upper plans, section A-A and the room/opening/material schedules from the same fields.
 - `views/` holds the camera files for every delivered image.
 
+## V35-C completion (revision V35-C 0.2)
+
+The residence is now architecturally complete as a concept. See **`SPEC_V35.md`** for the full specification.
+
+- **Gallery roof junction resolved.** The ring wall is replaced by a glulam colonnade and a curved ring beam. The wing roof runs continuously into the vault shell, with a bronze box gutter, and the upper gallery overlooks the great room.
+- **Every room planned, walled, doored and furnished at metric scale.**
+  - Ground floor: entry, powder room and coat store; library and studio; the wellness suite with steam room, sauna, cold plunge and treatment room; dining, kitchen, wine room and scullery; guest suite 1.
+  - Upper floor: the gallery; the primary suite with bedroom, fireplace, dressing room, bath and morning room; the media lounge; guest suites 2 and 3.
+  - A new cantilevered stair runs along the arrival wall. V34's stair clipped that wall.
+- **Outdoors.** A pond regeneration zone and weir, swim deck, beach, hot pool, fire-pit lounge, and outdoor kitchen with pergola. Planting is denser.
+- **Programme preserved.** 1,115.03 m² measured from the model triangles, against the 1,114.84 m² target.
+- **Handoff to Blender (Codex V35-A importer, `production/` engine).** `--obj` writes 107 named objects. `components.json`, `materials_spec.json`, `program.json` and `plan_data.json` carry the tags and metric properties.
+- `render_all.sh` renders the 13 review views. They come from the unchanged V34 CPU path tracer and are **not** Cycles finals.
+
 ## Reproduce
 
 ```sh
