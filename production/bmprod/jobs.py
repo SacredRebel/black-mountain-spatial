@@ -271,6 +271,8 @@ class Job:
                     detail = apply_waivers(detail or {}, self.config.get("waivers", []) + stage.get("waivers", []))
                     if detail.get("findings") is not None and stage.get("kind") != "blender-script":
                         write_json(self.stage_dir(stage["id"]) / "result.json", detail)
+                    if stage.get("keep_outputs"):
+                        record["pruned"] = self._prune_unreferenced(stage, detail)
                     outputs = self._collect_outputs(stage)  # after the result is final, so freshness checks match
                     if stage.get("outputs") and not outputs:
                         raise StageFailed(f"{sid} produced none of its declared outputs {stage['outputs']}")
@@ -295,6 +297,25 @@ class Job:
                 if record["status"] == "failed":
                     break
         return results
+
+    def _prune_unreferenced(self, stage: dict, detail: dict) -> list[str]:
+        """A keep_outputs stage keeps earlier renders so unchanged images are reused, but an image
+        the current configuration no longer produces (and its sidecar) must not survive to be
+        registered as current. Only image/sidecar pairs are pruned, and only when the stage
+        reported its images."""
+        images = detail.get("images")
+        if not isinstance(images, list):
+            return []
+        keep = {Path(i.get("file", "")).stem for i in images if isinstance(i, dict)}
+        root = self.stage_dir(stage["id"])
+        pruned = []
+        for path in sorted(root.glob("*.png")) + sorted(root.glob("*.exr")):
+            if path.stem not in keep:
+                for doomed in (path, path.with_suffix(".json")):
+                    if doomed.is_file():
+                        doomed.unlink()
+                        pruned.append(doomed.name)
+        return pruned
 
     def _clear(self, directory: Path):
         import shutil
@@ -321,6 +342,8 @@ class Job:
                     "blender": {k: self.blender[k] for k in ("version", "build_hash", "adapter")}, "log": str(logfile)}
         params = self.resolve(stage.get("params", {}))
         params.update(production=self.config["id"], stage=stage["id"], out=str(out), run=str(self.run_dir))
+        # Every stage records the exact source revision it ran from (configured keys win).
+        params["source"] = {**git_info(), **(params.get("source") or {})}
         params_path = out / "params.json"
         write_json(params_path, params)
         if kind == "toolkit":

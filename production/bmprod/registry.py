@@ -18,7 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import storage
-from .util import git_info, production_home, read_json, sha256_file, utc_now, write_json
+from .util import git_info, inside, production_home, read_json, sha256_file, utc_now, write_json
 
 SCHEMA = "bm-production-inventory/1"
 NAMESPACES = {
@@ -314,9 +314,20 @@ def _register_run(params: dict) -> dict:
             if category == "blender-master" and rule.get("primary"):
                 master_id = rec["asset_id"]
             registered.append(rec["asset_id"])
+    # Records of this identity and version that came from this run directory but are no longer
+    # produced by it (a removed camera or preset) are retired, never left looking current.
+    retired = []
+    for aid, rec in inv["assets"].items():
+        origin = rec.get("origin_path", "")
+        if (rec.get("identity") == params["identity"] and rec.get("version") == version and aid not in registered
+                and origin and inside(Path(origin), run) and not Path(origin).is_file()
+                and rec["review"]["status"] in ("pending", "rejected")):
+            set_review(inv, aid, "superseded", params["agent"], "no longer produced by the production run")
+            retired.append(aid)
     save(inv)
     missing_rules = [r["glob"] for r in rules if r.get("required") and not any(fnmatch.fnmatch(s, r["glob"]) for s in seen)]
     findings = [{"check": "missing-required-output", "severity": "error", "object": g, "detail": "no file matched"}
                 for g in missing_rules]
     return {"registered": len(registered), "assets": registered, "master": master_id, "inventory": str(inventory_path()),
-            "findings": findings, "passed": not findings, "summary": f"{len(registered)} assets registered"}
+            "findings": findings, "passed": not findings, "retired": retired,
+            "summary": f"{len(registered)} assets registered, {len(retired)} retired"}

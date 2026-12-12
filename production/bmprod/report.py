@@ -55,6 +55,9 @@ def build(identity_filter=None, out_path=None, qa_results=None, tasks=None) -> P
             continue
         by_identity[rec["identity"]].append(rec)
     sections = []
+    superseded = {i: [r for r in rs if r["review"]["status"] == "superseded"] for i, rs in by_identity.items()}
+    # Superseded records stay in the inventory for history but are never shown as current media.
+    by_identity = {i: [r for r in rs if r["review"]["status"] != "superseded"] for i, rs in by_identity.items()}
     for identity, recs in sorted(by_identity.items()):
         ident = inv["identities"].get(identity, {})
         fixture = identity.startswith("bm-fixture/")
@@ -119,6 +122,7 @@ def build(identity_filter=None, out_path=None, qa_results=None, tasks=None) -> P
   <p class="note">Automated checks cover blank, corrupt, clipped, mis-sized and stale images only. Architectural beauty, composition,
   material quality and realism need a person's visual acceptance; every image below is pending until accepted.</p>
   <div class="gallery">{''.join(gallery) or '<p>No registered images.</p>'}</div>
+  {('<p class="note">Superseded and not shown: ' + escape(', '.join(r['role'] + '@' + r['version'] for r in superseded.get(identity, []))) + '</p>') if superseded.get(identity) else ''}
   <h3>Walkthrough films</h3>
   <table><tr><th>Film</th><th>Bytes</th><th>SHA-256</th><th>ffprobe</th><th>Retrieval</th></tr>{film_rows or '<tr><td colspan=5>No films registered.</td></tr>'}</table>
   <h3>Architectural documentation</h3>

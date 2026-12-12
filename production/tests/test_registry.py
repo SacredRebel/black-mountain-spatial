@@ -85,3 +85,37 @@ def test_report(home, tmp_path):
                       path=f, responsible_agent="t")
     summary, md = registry.report(inv)
     assert summary["assets"] == 1 and "bm-estate/test-estate" in md
+
+
+def test_register_run_retires_outputs_no_longer_produced(home, tmp_path):
+    run = tmp_path / "run"
+    (run / "stages" / "render").mkdir(parents=True)
+    a = run / "stages" / "render" / "x--exterior.png"
+    b = run / "stages" / "render" / "x--interior.png"
+    a.write_bytes(b"a")
+    b.write_bytes(b"b")
+    params = {"run": str(run), "identity": "bm-fixture/t", "name": "T", "version": "v1", "agent": "test",
+              "rules": [{"glob": "stages/render/*.png", "category": "geometry-render", "role": "render/{stem}"}]}
+    first = registry.register_run(params)
+    assert first["registered"] == 2 and first["retired"] == []
+    a.unlink()  # the configuration no longer produces this view
+    second = registry.register_run(params)
+    assert second["registered"] == 1 and len(second["retired"]) == 1
+    inv = registry.load()
+    assert inv["assets"][second["retired"][0]]["review"]["status"] == "superseded"
+
+
+def test_keep_outputs_prunes_unreferenced_images(tmp_path):
+    from bmprod.jobs import Job
+    job = Job.__new__(Job)
+    stage_dir = tmp_path / "render-final"
+    stage_dir.mkdir()
+    for stem in ("kept", "orphan"):
+        (stage_dir / f"{stem}.png").write_bytes(b"x")
+        (stage_dir / f"{stem}.json").write_text("{}")
+    (stage_dir / "params.json").write_text("{}")
+    job.stage_dir = lambda sid: stage_dir
+    pruned = job._prune_unreferenced({"id": "render-final"}, {"images": [{"file": "kept.png"}]})
+    assert sorted(pruned) == ["orphan.json", "orphan.png"]
+    assert sorted(p.name for p in stage_dir.iterdir()) == ["kept.json", "kept.png", "params.json"]
+    assert job._prune_unreferenced({"id": "render-final"}, {}) == []  # no image list: never prune
