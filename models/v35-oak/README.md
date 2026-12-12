@@ -14,10 +14,10 @@ umask 077
 export BMPROD_HOME="$(mktemp -d /tmp/oak-private.XXXXXXXX)"
 git worktree add --detach "$BMPROD_HOME/arch" 301b7e2134a6265dbfbe39b55b34765b1ce24ce8
 python models/v35-oak/extract.py "$BMPROD_HOME/arch/models/oak-sanctuary/v34/build_oak_v34.py" "$BMPROD_HOME/input"
-(cd production && python -m bmprod run oak-organic --until organic-materials)
+(cd production && python -m bmprod run ../scripts/v35-oak-organic.json --until organic-materials)
 run="$BMPROD_HOME/runs/bm-estate__oak-sanctuary"
 blender -b "$run/ws/organic/oak-organic.blend" --python-exit-code 1 -P scripts/verify_v35_oak.py
-(cd production && python -m bmprod run oak-organic --stage organic-geometry)
+(cd production && python -m bmprod run ../scripts/v35-oak-organic.json --stage organic-geometry)
 ```
 
 The final gate currently fails. Inspect stages/organic-geometry/result.json under
