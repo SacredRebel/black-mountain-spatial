@@ -25,7 +25,16 @@ Each production also produces:
 - QA reports.
 
 `manifests/production-assets.json` lists every registered file with its category, bytes,
-SHA-256, source commit and review status.
+SHA-256, source commit and review status. As of 2026-12-12 it holds 134 files:
+
+| Identity | Files | Size | Review |
+|---|---:|---:|---|
+| `bm-estate/oak-sanctuary` (v21c-r1) | 61 | 39.2 MB | 60 pending, 1 superseded |
+| `bm-estate/majestic-studios` (v20-r1) | 41 | 27.7 MB | 41 pending |
+| `bm-estate/living-water` (v20-r1) | 32 | 24.9 MB | 32 pending |
+
+Registry checks report 0 missing, 0 stale, 0 duplicates and 0 broken dependencies. Every
+file is still `local-only` (see section 2).
 
 **Identities.** `bm-estate/*` (detailed estates) and `worlds-residence/*` (the compact
 Worlds residences) are separate namespaces. Nothing maps one to the other until the owner
@@ -104,7 +113,8 @@ labels in the UI. Nothing here is surveyed, georeferenced, acquired or entitled.
 
   The Q3 renders are of the current low-poly study models: **not photorealistic** and
   not concept art. Never present a gameplay capture as an architectural render.
-- **Review page.** `bmprod report --identity bm-estate/` writes one self-contained,
+- **Review page.** `bmprod report --identity bm-estate/ --production oak-sanctuary
+  --production majestic-studios --production living-water` writes one self-contained,
   private HTML page with every image, film, drawing, QA result and open task. Use it
   for owner review; do not host it.
 
