@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Lemuria ecosystem command. Local only: nothing here deploys, releases, publishes or pays.
+#   infra/lemuria bootstrap [--system] [--no-apps]   install pinned tools (isolated) and npm ci
+#   infra/lemuria doctor [--json]                   what this machine can actually run
+#   infra/lemuria start|stop|status [apps] [--backend]  the four apps on 127.0.0.1:8181-8184
+#   infra/lemuria ci <repo> [workflow] [job] [--matrix k=v]  replay a repo's own CI job locally
+#   infra/lemuria test                              infra unit tests + production engine tests
+#   infra/lemuria render-bench [...]                Cycles CPU/GPU benchmark on an authorized scene
+#   infra/lemuria review                            founder review page from real receipts
+#   infra/lemuria task start|check|list|finish ...    isolated worktree with declared file ownership
+#   infra/lemuria film-verify FILM [--derive DIR]     full-decode film acceptance + WebM/mobile/poster
+#   infra/lemuria render|verify-assets ...          pass through to the existing bmprod engine
+set -euo pipefail
+INFRA="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(dirname "$INFRA")"
+TOOLS="${LEMURIA_TOOLS:-$HOME/.lemuria-tools}"
+export PATH="$TOOLS/bin:$PATH"
+PY="$TOOLS/venv/bin/python"
+[ -x "$PY" ] || PY="$(command -v python3)"
+BPY="${BMPROD_PYTHON:-$HOME/.venv-bpy/bin/python}"
+export BMPROD_HOME="${BMPROD_HOME:-$HOME/bm-production}"
+
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  bootstrap)     exec python3 "$INFRA/lib/bootstrap.py" "$@" ;;
+  doctor)        exec "$PY" "$INFRA/lib/doctor.py" "$@" ;;
+  start|stop|status) exec "$PY" "$INFRA/lib/stack.py" "$cmd" "$@" ;;
+  ci)            exec "$PY" "$INFRA/lib/ci_local.py" "$@" ;;
+  render-bench)  cd "$ROOT/production" && exec "$BPY" "$INFRA/lib/render_bench.py" "$@" ;;
+  review)        exec "$PY" "$INFRA/lib/review.py" "$@" ;;
+  task)          exec "$PY" "$INFRA/lib/tasks.py" "$@" ;;
+  film-verify)   exec "$PY" "$INFRA/lib/film_verify.py" "$@" ;;
+  test)
+    "$PY" -m pytest -q "$INFRA/tests"
+    cd "$ROOT/production" && BMPROD_SKIP_GL_PROBE=1 "$BPY" -m pytest -q tests ;;
+  render)        cd "$ROOT/production" && exec "$BPY" -m bmprod run "$@" ;;
+  verify-assets) cd "$ROOT/production" && exec "$BPY" -m bmprod registry verify "$@" ;;
+  bmprod)        cd "$ROOT/production" && exec "$BPY" -m bmprod "$@" ;;
+  help|-h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) echo "unknown command: $cmd (try: infra/lemuria help)" >&2; exit 2 ;;
+esac

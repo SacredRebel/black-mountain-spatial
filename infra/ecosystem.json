@@ -1,0 +1,48 @@
+{
+  "schema": "lemuria-ecosystem/1",
+  "coordination_issue": "SacredRebel/lemuria-life#33",
+  "repos": [
+    {"name": "lemuria-life", "dir": "lemuria-life", "github": "SacredRebel/lemuria-life", "visibility": "private",
+     "lane": "website (Paul's Claude); open PRs, never self-merge, main is the live site", "instructions": ["AI_RULES.md", "CONTRIBUTING.md"]},
+    {"name": "playground-app", "dir": "playground-app", "github": "SacredRebel/playground-app", "visibility": "private",
+     "lane": "platform (Mark's GPT agent)", "instructions": ["AGENTS.md"]},
+    {"name": "lemuria-worlds", "dir": "lemuria-worlds", "github": "SacredRebel/lemuria-worlds", "visibility": "public",
+     "lane": "worlds and Blender (Mark's Claude)", "instructions": ["AGENTS.md", "CLAUDE.md"]},
+    {"name": "black-mountain-spatial", "dir": "black-mountain-spatial", "github": "SacredRebel/black-mountain-spatial", "visibility": "public",
+     "lane": "spatial twin, architecture source, production engine (production/), ecosystem infrastructure (infra/)", "instructions": ["infra/AGENTS.md", "production/README.md"]}
+  ],
+  "apps": [
+    {"name": "lemuria-life", "repo": "lemuria-life", "cwd": ".", "port": 8181,
+     "install": ["npm", "ci", "--no-audit", "--no-fund"],
+     "start": ["npx", "vite", "--host", "127.0.0.1", "--port", "{port}", "--strictPort"],
+     "health": [{"path": "/", "expect_status": 200, "expect_text": "id=\"root\""}]},
+    {"name": "playground-app", "repo": "playground-app", "cwd": ".", "port": 8182,
+     "install": ["npm", "ci", "--no-audit", "--no-fund"],
+     "start": ["npx", "vite", "--host", "127.0.0.1", "--port", "{port}", "--strictPort"],
+     "env_backend": {"VITE_SUPABASE_URL": "{API_URL}", "VITE_SUPABASE_ANON_KEY": "{ANON_KEY}", "VITE_APP_ENV": "development"},
+     "health": [{"path": "/", "expect_status": 200, "expect_text": "id=\"root\""}]},
+    {"name": "lemuria-worlds", "repo": "lemuria-worlds", "cwd": "app", "port": 8183,
+     "install": ["npm", "ci", "--no-audit", "--no-fund"],
+     "prepare": {"cmd": ["npm", "run", "assets:worlds"], "creates_glob": "../assets/export/worlds/**/*.glb", "note": "runtime GLBs are generated from pinned sources, never committed (W-01)"},
+     "start": ["npx", "vite", "--host", "127.0.0.1", "--port", "{port}", "--strictPort"],
+     "health": [{"path": "/", "expect_status": 200, "expect_text": "id=\"root\""},
+                {"path": "/worlds/detail/future-earth.glb", "expect_status": 200, "expect_text": "glTF"}]},
+    {"name": "black-mountain-spatial", "repo": "black-mountain-spatial", "cwd": ".", "port": 8184,
+     "start": ["python3", "-m", "http.server", "{port}", "--bind", "127.0.0.1"],
+     "health": [{"path": "/twin/", "expect_status": 200, "expect_text": "<canvas"}, {"path": "/pack.json", "expect_status": 200}]}
+  ],
+  "backend": {
+    "owner": "playground-app (local Supabase gate, .github/workflows/local-supabase.yml)",
+    "repo": "playground-app", "supabase_cli": "2.81.3",
+    "api_url": "http://127.0.0.1:54321",
+    "health": "/auth/v1/health",
+    "note": "Disposable loopback-only stack with synthetic accounts. Never linked to a hosted project."
+  },
+  "production_origins": {
+    "comment": "Origins the apps hard-code or accept only over https. Local cross-app navigation is mapped onto these in browser tests (origin mapping), because the apps do not accept http://127.0.0.1 overrides. See infra/README.md 'Cross-app links'.",
+    "lemuria-life": ["https://lemuria.life"],
+    "playground-app": ["https://playground-app-main.vercel.app"],
+    "lemuria-worlds": ["https://lemuria-worlds.vercel.app"],
+    "black-mountain-spatial": ["https://black-mountain-spatial.vercel.app"]
+  }
+}
