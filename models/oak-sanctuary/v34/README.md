@@ -60,3 +60,10 @@ The generator is deterministic (fixed seeds). Render noise is seeded per image r
 ## Artifact storage
 
 Rendered PNGs, the scene binary, the OBJ and the plan drawings exist in the producing session and in the founder's chat. There is no approved private storage location yet, so they are **not** in any repository, release or LFS store. Everything can be regenerated from this source with the commands above. This blocker is recorded in lemuria-life #33.
+
+## V41-A (revision V41-A 0.3)
+
+- Wine room door `DOOR-G-WINE` added; the room was fully enclosed in V35-C 0.2. Wine racks moved to the side walls.
+- Batch-2 terrace-post guard carried over from `3da4ad7`. Two posts that stood outside the roof shell are removed.
+- `qa/oak_connectivity.py` is a room-enclosure check that runs on `plan_data.json`.
+- The acceptance package for founder review is `acceptance/ACCEPTANCE_V41.md` and `acceptance/acceptance_v41.json`. It is not an approval.

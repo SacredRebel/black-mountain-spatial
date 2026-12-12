@@ -1,0 +1,450 @@
+{
+ "schema": "bm-arch-acceptance/1",
+ "asset": "bm-estate/oak-sanctuary",
+ "revision": "V41-A 0.3",
+ "status": "PREPARED FOR FOUNDER REVIEW — founder approval NOT obtained; no professional review",
+ "source_pins": {
+  "this_package": "SacredRebel/black-mountain-spatial v41/arch-oak-acceptance (parent e91e0213587cba73190868d578ee9b2cb588949e)",
+  "claude_v35c_completion": "v35/arch-oak-completion e91e0213587cba73190868d578ee9b2cb588949e (27 named rooms + 2 circulation residuals, 25 doors, 107 components, 1,115.03 m2)",
+  "claude_v35c_sibling": "v35/c-oak-organic 86b8951a9c5ccc32e9640dba566012282437474f (separate Claude V35-C lineage on b1f90e9: closed single roof assembly, 311->0 sub-threshold faces, 18 rooms, 44 openings, 1,114.73 m2) — never reconciled with e91e021",
+  "claude_batch2": "v34/arch-oak-batch2 3da4ad73064908269802fc7b8ab373e7ed102b27 (terrace-post guard) — carried into this package",
+  "codex_master": "v35/a-oak-master b1f90e9b2abaea5aff239d960416439c8d99d09c (adapter, public)",
+  "codex_r10": "local-private generator 73f23d73bf4e6abfaa7677f3d40deeff5263573b, adapter f91ca8436a97a7189975399ddb0a40f7844c6109, route refinement 6e93fca32e1c8e94f28730443eab049bff2781e1 — NOT pushed; R10 diff unavailable",
+  "production_engine": "v34/production-engine c91ca4576b4bba06b36de6424de495b22c6ea1ab"
+ },
+ "v41_changes": [
+  {
+   "change": "wine room door (DOOR-G-WINE, 0.90 x 2.40 m) from the ground gallery; side racks moved to the radial walls; display rack kept behind the dining glass",
+   "defect": "wine room fully enclosed (no opening) in e91e021",
+   "evidence": "qa/oak_connectivity.py: e91e021 ground unreachable ['Wine room'] -> V41 []. Same defect Codex found in R8 (#issuecomment-7643221315).",
+   "ids": "explicit id keeps DOOR-G-8..12 and all other component ids stable"
+  },
+  {
+   "change": "terrace posts only where the wing roof covers them (batch-2 guard)",
+   "defect": "2 bronze end posts stood beyond the roof shell in e91e021 (80 triangles removed)",
+   "evidence": "triangles 1,484,443 -> 1,484,363"
+  }
+ ],
+ "measured": {
+  "enclosed_m2": {
+   "ground_measured_from_triangles": 692.18,
+   "upper_measured_from_triangles": 422.85,
+   "total": 1115.03,
+   "target": 1114.84,
+   "total_ft2": 12002.0,
+   "note": "stair opening excluded from the upper floor; light slot and great-room void are not floor"
+  },
+  "named_rooms": 27,
+  "circulation_residuals": 2,
+  "doors": 26,
+  "components": 109,
+  "scene_bin_sha256": "d52b0a2523d7e92ec23fc212d06acd1fd409cfa86dda7858ac345c674379b7d7",
+  "connectivity": {
+   "ground": {
+    "start": "Entry hall and gallery",
+    "rooms": [
+     {
+      "room": "Entry hall and gallery",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Coat store",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Powder room",
+      "reachable_from_start": true
+     },
+     {
+      "room": "UP 20R",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Library and creative studio",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Wellness lounge and cold plunge",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Steam room",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Cedar sauna",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Treatment room and spa shower",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Dining",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Kitchen",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Wine room",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Scullery, pantry and laundry",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Guest suite 1 (step-free)",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Guest suite 1 bath",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Guest suite 1 vestibule and wardrobe",
+      "reachable_from_start": true
+     }
+    ],
+    "unreachable": []
+   },
+   "upper": {
+    "start": "Gallery bridge and corridor",
+    "rooms": [
+     {
+      "room": "Gallery bridge and corridor",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Primary bedroom and sitting",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Primary vestibule",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Primary dressing room",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Primary bath",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Primary morning room",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Media lounge",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Guest suite 2",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Guest suite 2 bath",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Guest suite 3",
+      "reachable_from_start": true
+     },
+     {
+      "room": "Guest suite 3 bath",
+      "reachable_from_start": true
+     }
+    ],
+    "unreachable": []
+   }
+  }
+ },
+ "room_reconciliation": {
+  "finding": "There is no 28-room design. e91e021 schedules 29 rows: 27 named rooms plus 2 unassigned circulation residuals (G-CIRC 89.8 m2, U-CIRC 77.6 m2). '28 rooms' in the V35-C handoff (#issuecomment-7643862014) is a reporting error. Codex R10 reports 27 named zones plus two unassigned circulation categories, so the COUNTS agree.",
+  "equivalence": "NOT claimed. Name-by-name and boundary-by-boundary equivalence needs the R10 zone list; R10 sources are local-private.",
+  "named_rooms": [
+   {
+    "id": "G-GREAT",
+    "name": "Great room (double height, vaulted)",
+    "level": "ground",
+    "area_m2": 173.6
+   },
+   {
+    "id": "G-COAT",
+    "name": "Coat store",
+    "level": "ground",
+    "area_m2": 4.1
+   },
+   {
+    "id": "G-PWD",
+    "name": "Powder room",
+    "level": "ground",
+    "area_m2": 5.6
+   },
+   {
+    "id": "G-WINE",
+    "name": "Wine room",
+    "level": "ground",
+    "area_m2": 6.6
+   },
+   {
+    "id": "G-GS1V",
+    "name": "Guest suite 1 vestibule and wardrobe",
+    "level": "ground",
+    "area_m2": 7.5
+   },
+   {
+    "id": "G-STEAM",
+    "name": "Steam room",
+    "level": "ground",
+    "area_m2": 7.9
+   },
+   {
+    "id": "G-SAUNA",
+    "name": "Cedar sauna",
+    "level": "ground",
+    "area_m2": 8.5
+   },
+   {
+    "id": "G-GS1B",
+    "name": "Guest suite 1 bath",
+    "level": "ground",
+    "area_m2": 12.9
+   },
+   {
+    "id": "G-DIN",
+    "name": "Dining",
+    "level": "ground",
+    "area_m2": 19.3
+   },
+   {
+    "id": "G-SCUL",
+    "name": "Scullery, pantry and laundry",
+    "level": "ground",
+    "area_m2": 39.8
+   },
+   {
+    "id": "G-KIT",
+    "name": "Kitchen",
+    "level": "ground",
+    "area_m2": 35.7
+   },
+   {
+    "id": "G-TREAT",
+    "name": "Treatment room and spa shower",
+    "level": "ground",
+    "area_m2": 31.2
+   },
+   {
+    "id": "G-WEL",
+    "name": "Wellness lounge and cold plunge",
+    "level": "ground",
+    "area_m2": 58.8
+   },
+   {
+    "id": "G-LIB",
+    "name": "Library and creative studio",
+    "level": "ground",
+    "area_m2": 57.7
+   },
+   {
+    "id": "G-ENTRY",
+    "name": "Entry hall and gallery",
+    "level": "ground",
+    "area_m2": 71.6
+   },
+   {
+    "id": "G-GS1",
+    "name": "Guest suite 1 (step-free)",
+    "level": "ground",
+    "area_m2": 61.8
+   },
+   {
+    "id": "U-PRIV",
+    "name": "Primary vestibule",
+    "level": "upper",
+    "area_m2": 5.2
+   },
+   {
+    "id": "U-GS2B",
+    "name": "Guest suite 2 bath",
+    "level": "upper",
+    "area_m2": 8.5
+   },
+   {
+    "id": "U-GS3B",
+    "name": "Guest suite 3 bath",
+    "level": "upper",
+    "area_m2": 11.3
+   },
+   {
+    "id": "U-DRS",
+    "name": "Primary dressing room",
+    "level": "upper",
+    "area_m2": 19.2
+   },
+   {
+    "id": "U-MED",
+    "name": "Media lounge",
+    "level": "upper",
+    "area_m2": 28.1
+   },
+   {
+    "id": "U-GS2",
+    "name": "Guest suite 2",
+    "level": "upper",
+    "area_m2": 32.5
+   },
+   {
+    "id": "U-GAL",
+    "name": "Gallery bridge and corridor",
+    "level": "upper",
+    "area_m2": 63.5
+   },
+   {
+    "id": "U-PRIB",
+    "name": "Primary bath",
+    "level": "upper",
+    "area_m2": 51.8
+   },
+   {
+    "id": "U-PRIM",
+    "name": "Primary morning room",
+    "level": "upper",
+    "area_m2": 36.8
+   },
+   {
+    "id": "U-PRI",
+    "name": "Primary bedroom and sitting",
+    "level": "upper",
+    "area_m2": 44.5
+   },
+   {
+    "id": "U-GS3",
+    "name": "Guest suite 3",
+    "level": "upper",
+    "area_m2": 43.9
+   }
+  ],
+  "residuals": [
+   {
+    "id": "G-CIRC",
+    "area_m2": 89.8
+   },
+   {
+    "id": "U-CIRC",
+    "area_m2": 77.6
+   }
+  ],
+  "counts": {
+   "v35c_e91e021": {
+    "named": 27,
+    "residual": 2,
+    "doors": 25,
+    "components": 107
+   },
+   "v41_this": {
+    "named": 27,
+    "residual": 2,
+    "doors": 26,
+    "components": 109
+   },
+   "codex_r10_reported": {
+    "named_zones": 27,
+    "residual_categories": 2,
+    "door_centres": 26,
+    "components": 109,
+    "enclosed_m2": 1114.811
+   },
+   "claude_86b8951_reported": {
+    "rooms": 18,
+    "openings": 44,
+    "enclosed_m2": 1114.73
+   }
+  }
+ },
+ "p0_checklist": [
+  {
+   "item": "organic roof and gallery junction",
+   "state": "resolved in e91e021 (colonnade + ring beam, continuous wing-to-shell blend, bronze box gutter); 86b8951 resolves it differently (one closed roof field, cricket ~1.7 %)",
+   "open": "choose one roof-junction lineage; R10 retention unknown"
+  },
+  {
+   "item": "glulam colonnade and curved ring beam",
+   "state": "e91e021: Ø0.34 m glulam columns at 3.4 m, ring beam top +6.84 m",
+   "open": "structural concept only"
+  },
+  {
+   "item": "gallery light slot",
+   "state": "1.2 m slot, upper gallery overlooks the great room",
+   "open": "guard detail at the slot edge to be drawn"
+  },
+  {
+   "item": "stair placement and circulation",
+   "state": "cantilevered on the arrival wall, 20R x 0.175, G 0.29, 2R+G 0.64, 1.30 m wide, headroom >= 2.05 m; V41 connectivity: every room reachable on both levels",
+   "open": "furniture-aware clearance (Codex found 6 upper approaches blocked by furniture/door swings in R4) not yet ported to this lane"
+  },
+  {
+   "item": "all rooms and functions",
+   "state": "27 named rooms, all walled and doored after the V41 wine-room fix",
+   "open": "garage/service court not modelled"
+  },
+  {
+   "item": "kitchen and dining",
+   "state": "4.4 x 1.2 m island, stone back run, scullery/laundry, dining for 10, wine room on the dining glass",
+   "open": "appliance schedule; ventilation"
+  },
+  {
+   "item": "primary bedroom, bath and morning room",
+   "state": "bedroom with plaster fireplace 44.5 m2, dressing 19.2 m2, bath 51.8 m2 with tub at the glass, morning room 36.8 m2",
+   "open": "privacy of the bath glazing from the pond terrace to be reviewed in Cycles"
+  },
+  {
+   "item": "wellness, sauna and plunge",
+   "state": "steam 7.9, cedar sauna 8.5, cold plunge 3.6 x 2.2 m in a 58.8 m2 lounge, treatment 31.2 m2",
+   "open": "sauna lining vs. fire objectives (interior only)"
+  },
+  {
+   "item": "natural swimming pond",
+   "state": "regeneration zone behind a submerged weir, 6 x 3 m cedar swim deck, sandstone steps, gravel beach",
+   "open": "pond engineering, liner, water source"
+  },
+  {
+   "item": "terraces and outdoor entertainment",
+   "state": "Ø3.2 m hot pool, fire-pit lounge, outdoor kitchen with wood oven, 5.2 x 3.8 m pergola dining",
+   "open": "R9 terrace sliders and R10 west-bench split exist only in Codex's private source"
+  },
+  {
+   "item": "furniture and landscape integration",
+   "state": "furniture-inside-floor check 0 warnings; 13 oaks; olives moved out of the apses",
+   "open": "furniture reads generic/CG at close range (study renderer)"
+  }
+ ],
+ "render_review": {
+  "reviewed": [
+   "V41 01_exterior_hero.png (this session, pt.c 32 spp, sha256 8658709e5f0c76172381512a5c44fd740c17557abff8a22221fa536dce348b18)",
+   "V35-C 13 study renders (V40-C, byte-identical to originals) — reviewed from prior sessions' notes"
+  ],
+  "not_reviewable_here": [
+   "Codex R10/R4/R1 Cycles PNGs: owner-only Google Drive, no Drive connector in this session"
+  ],
+  "improvements_for_exceptional_quality": [
+   "limestone apse walls: replace the uniform ashlar grid with random-range coursing, deeper joints and per-stone colour variation; the current coursing reads as tile",
+   "great-room dome: the sedum crown reads as a heavy green mound above the eaves line; lower its crown or add a bronze/zinc crown ring around the oculus so the vault reads as crafted, not landscaped",
+   "pond edge: the pale stone curb reads as concrete; make the beach and weir edges irregular with stone and planting overlaps, and thicken the reed and lily drifts so the regeneration zone reads as a planted wetland",
+   "roof edges: add the visible bronze gutter/drip line along the cedar soffit sweep; the edge currently reads paper-thin at distance",
+   "lighting: hero sun is high and frontal; a lower, raking late-afternoon sun would model the curved walls and roof shadows",
+   "interiors (from the V35-C study set): several views dark or tightly framed; furniture is generic parametric geometry; Cycles with real PBR textures is the step that will lift quality, not more pt.c samples",
+   "landscape scale: olives read well; add the coast live oaks into hero views so the house sits in woodland as the program intends"
+  ]
+ },
+ "next": [
+  "Codex: push or export the R10 generator diff vs e91e021 (or list kept/changed decisions) so the lineages can converge; adopt V41 wine-room door id DOOR-G-WINE or report the R10 id",
+  "Owner: choose the canonical source lineage among e91e021+V41 (this), 86b8951, and Codex R10",
+  "V34-B / bpy session: import V41 OBJ + components.json; inspect_master; Cycles Q3 of the 13 views",
+  "Founder: visual review of the V41 study renders and the improvement list above"
+ ]
+}
