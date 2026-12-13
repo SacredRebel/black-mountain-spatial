@@ -99,6 +99,19 @@
      },
      "triangles": {
       "type": "integer"
+     },
+     "remote": {
+      "type": "object",
+      "required": [
+       "asset_id"
+      ],
+      "properties": {
+       "asset_id": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Immutable GitHub release-asset id. Tags and names are never used to locate bytes."
+       }
+      }
      }
     }
    }
@@ -139,6 +152,19 @@
      },
      "label": {
       "type": "string"
+     },
+     "dynamic": {
+      "type": "boolean",
+      "description": "door anchors: false declares an open threshold with no leaf to toggle"
+     },
+     "normal": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "door passage direction (optional)"
      }
     }
    }
@@ -202,6 +228,16 @@
     },
     "max_texture_px": {
      "type": "integer"
+    },
+    "devices": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "desktop",
+       "mobile",
+       "xr"
+      ]
+     }
     }
    }
   },
@@ -221,7 +257,20 @@
     },
     "authorized_by": {
      "type": "string",
-     "pattern": "^https://github.com/SacredRebel/"
+     "pattern": "^https://github.com/SacredRebel/",
+     "description": "For consumption (infra/lemuria asset): a #33 comment URL whose body quotes this handoff's content digest."
+    },
+    "repo": {
+     "type": "string",
+     "pattern": "^SacredRebel/[A-Za-z0-9_.-]+$",
+     "description": "private-release: repository holding the release."
+    },
+    "receivers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "GitHub logins allowed to fetch; any other consumer is refused before a request is made."
     }
    }
   },
@@ -230,6 +279,30 @@
    "required": [
     "lane"
    ]
+  },
+  "variants": {
+   "type": "object",
+   "additionalProperties": {
+    "enum": [
+     "lod-0",
+     "lod-1",
+     "lod-2"
+    ]
+   },
+   "description": "Optional explicit role per device (desktop|mobile|xr); otherwise device-profiles.json preference order."
+  },
+  "navigation_paths": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "walk": {
+   "type": "object",
+   "description": "Overrides for infra/lib/walk_accept.py DEFAULTS (metres)."
   }
  }
 }

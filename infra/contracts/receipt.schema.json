@@ -25,7 +25,8 @@
    "required": [
     "identity",
     "version",
-    "files"
+    "files",
+    "content_digest"
    ],
    "properties": {
     "identity": {
@@ -54,6 +55,10 @@
        }
       }
      }
+    },
+    "content_digest": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
     }
    }
   },
@@ -141,7 +146,7 @@
      }
     }
    },
-   "description": "Must include load, render, collision and navigation."
+   "description": "Must include load, render, collision, navigation and dynamic-doors, each exactly once."
   },
   "performance": {
    "type": "array",
@@ -198,7 +203,15 @@
    "type": "object",
    "required": [
     "lane"
-   ]
+   ],
+   "properties": {
+    "lane": {
+     "type": "string"
+    },
+    "login": {
+     "type": "string"
+    }
+   }
   },
   "overall": {
    "enum": [

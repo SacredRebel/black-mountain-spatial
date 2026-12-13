@@ -1,0 +1,13 @@
+{
+  "schema": "lemuria-device-profiles/1",
+  "note": "Consumer budgets for automatic variant selection (infra/lib/assets.py select). A device loads the first role in 'prefer' whose measured triangles, bytes and largest embedded texture fit. No fit: the handoff is rejected for that device, never silently downgraded. Budgets are starting values for review by the app lanes, not measured device limits.",
+  "profiles": {
+    "desktop": {"prefer": ["lod-0", "lod-1"], "max_triangles": 1500000, "max_bytes": 67108864, "max_texture_px": 4096,
+                "browser": {"viewport": [1440, 900], "deviceScaleFactor": 1, "isMobile": false}},
+    "mobile":  {"prefer": ["lod-1", "lod-2", "lod-0"], "max_triangles": 300000, "max_bytes": 16777216, "max_texture_px": 2048,
+                "browser": {"viewport": [390, 844], "deviceScaleFactor": 3, "isMobile": true, "hasTouch": true}},
+    "xr":      {"prefer": ["lod-1", "lod-2"], "max_triangles": 200000, "max_bytes": 16777216, "max_texture_px": 2048,
+                "browser": {"viewport": [1832, 1920], "deviceScaleFactor": 1, "isMobile": true, "hasTouch": true},
+                "note": "Standalone-headset budget. The browser probe renders one eye-sized frame; it is not a WebXR session."}
+  }
+}

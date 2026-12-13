@@ -40,7 +40,10 @@ REVIEW = {"pending", "accepted", "rejected", "superseded"}
 PURPOSES = {"internal-review": {"pending", "accepted"}, "production": {"accepted"}}
 ACCEPTANCE = ["mocked", "origin-mapped", "local-authenticated", "real-device", "production"]
 TEST_STATUS = {"passed", "failed", "not-run", "blocked"}
-REQUIRED_TESTS = ["load", "render", "collision", "navigation"]
+REQUIRED_TESTS = ["load", "render", "collision", "navigation", "dynamic-doors"]
+# Levels that can carry an integrated acceptance. mocked and origin-mapped runs are evidence of
+# tooling only and can never make a receipt "accepted" (V43-G #7661916861).
+INTEGRATED = {"local-authenticated", "real-device", "production"}
 
 
 class Report:
@@ -267,6 +270,11 @@ def validate_handoff(h: dict, artifacts: Path | None, manifest: dict, mappings: 
 
 # ---------------------------------------------------------------- receipt
 def validate_receipt(r: dict, h: dict, artifacts: Path | None, evidence: Path | None, app_repo: Path | None) -> Report:
+    """Consumer receipt against its handoff. Fixes from V43-G #7661916861: the consumed set must be
+    exactly the handoff's runtime files (no missing, extra or duplicate paths), consumed bytes are
+    re-hashed when artifacts are given, duplicate test names are refused, an integrated level and a
+    real app checkout of the named repository are required for acceptance, and the receipt must quote
+    the handoff content digest so it cannot be replayed against other bytes."""
     rep = Report()
     if r.get("schema") != RECEIPT_SCHEMA:
         rep.err(f"schema must be {RECEIPT_SCHEMA}")
@@ -277,24 +285,64 @@ def validate_receipt(r: dict, h: dict, artifacts: Path | None, evidence: Path | 
     c = r["consumed"]
     if (c.get("identity"), c.get("version")) != (h["identity"], h["version"]):
         rep.err(f"consumed {c.get('identity')}@{c.get('version')} is not the handoff {h['identity']}@{h['version']} (stale or wrong asset)")
-    want = {f["path"]: f["sha256"] for f in h["files"]}
+    import assets as _assets  # local import: assets imports this module
+    digest = _assets.content_digest(h)
+    if c.get("content_digest") != digest:
+        rep.err("consumed.content_digest does not match the handoff (receipt not bound to these bytes)")
+    want = {f["path"]: f["sha256"] for f in h["files"] if f.get("role") != "master"}
+    listed = [f.get("path") for f in c.get("files", [])]
+    dups = sorted({p for p in listed if listed.count(p) > 1})
+    if dups:
+        rep.err(f"consumed.files: duplicate paths {dups}")
     got = {f.get("path"): f.get("sha256") for f in c.get("files", [])}
-    for p, s in got.items():
-        if want.get(p) != s:
+    for p, s_ in got.items():
+        if p not in want:
+            rep.err(f"consumed file {p}: not a runtime file of the handoff")
+        elif want[p] != s_:
             rep.err(f"consumed file {p}: hash does not match the handoff")
+    missing = sorted(set(want) - set(got))
+    if missing:
+        rep.err(f"consumed.files: runtime files not consumed {missing}")
     if not got:
         rep.err("consumed.files: empty")
+    if artifacts is not None:
+        for p in got:
+            if p in want and _safe_rel(str(p)):
+                fp = artifacts / p
+                if not fp.is_file():
+                    rep.err(f"consumed file {p}: bytes unavailable in {artifacts}")
+                elif sha256_file(fp) != want[p]:
+                    rep.err(f"consumed file {p}: actual bytes do not match the handoff")
     app = r["app"]
+    level = r.get("acceptance_level")
     if not (app.get("repo") and SHA40.match(str(app.get("commit", "")))):
         rep.err("app: need repo and full 40-hex commit")
-    elif app_repo is not None:
-        if subprocess.run(["git", "-C", str(app_repo), "cat-file", "-e", app["commit"] + "^{commit}"], capture_output=True).returncode:
-            rep.err(f"app.commit {app['commit'][:12]} does not exist in {app_repo}")
-    if r["acceptance_level"] not in ACCEPTANCE:
+    else:
+        apps = (h.get("compatibility") or {}).get("apps") or []
+        if str(app["repo"]).split("/")[-1] not in apps:
+            rep.err(f"app {app['repo']} is not a consuming app declared by the handoff")
+        if app_repo is None:
+            if level in INTEGRATED or r.get("overall") == "accepted":
+                rep.err("app checkout not given: an integrated or accepted receipt needs --app-repo to prove the commit")
+        else:
+            if subprocess.run(["git", "-C", str(app_repo), "cat-file", "-e", app["commit"] + "^{commit}"], capture_output=True).returncode:
+                rep.err(f"app.commit {app['commit'][:12]} does not exist in {app_repo}")
+            origin = subprocess.run(["git", "-C", str(app_repo), "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
+            if origin and not re.search(r"[/:]" + re.escape(str(app["repo"])) + r"(\.git)?/?$", origin):
+                rep.err(f"app checkout origin {redact_url(origin)} is not {app['repo']}")
+    if level not in ACCEPTANCE:
         rep.err(f"acceptance_level must be one of {ACCEPTANCE}")
+    loc = h.get("artifact_location") or {}
+    who = (r.get("consumer") or {}).get("login")
+    if loc.get("kind") == "private-release" and level in INTEGRATED and who not in (loc.get("receivers") or []):
+        rep.err(f"consumer.login {who!r} is not a named receiver of the handoff")
     imp = r["import"]
     if imp.get("status") not in {"succeeded", "failed"}:
         rep.err("import.status must be succeeded|failed")
+    names = [t.get("name") for t in r["tests"]]
+    tdups = sorted({n for n in names if names.count(n) > 1})
+    if tdups:
+        rep.err(f"tests: duplicate names {tdups} (one result per test)")
     tests = {t.get("name"): t for t in r["tests"]}
     for name in REQUIRED_TESTS:
         if name not in tests:
@@ -310,13 +358,16 @@ def validate_receipt(r: dict, h: dict, artifacts: Path | None, evidence: Path | 
                 _check_evidence(e, evidence, f"test {t.get('name')}", rep)
         if t.get("status") in {"not-run", "blocked"} and not t.get("reason"):
             rep.err(f"test {t.get('name')}: {t.get('status')} needs a reason")
-    if imp.get("status") == "failed" and any(t.get("status") == "passed" for t in r["tests"] if t.get("name") in {"render", "collision", "navigation"}):
+    if imp.get("status") == "failed" and any(t.get("status") == "passed" for t in r["tests"] if t.get("name") in {"render", "collision", "navigation", "dynamic-doors"}):
         rep.err("import failed but downstream tests claim passed")
     for i, m in enumerate(r["performance"]):
         if not (isinstance(m.get("value"), (int, float)) and m.get("unit") and m.get("metric") and m.get("device")):
             rep.err(f"performance[{i}]: need metric, value (number), unit and device")
-    for i, s in enumerate(r["screenshots"]):
-        _check_evidence(s, evidence, f"screenshots[{i}]", rep, png=True)
+    shots = [s_.get("path") for s_ in r["screenshots"]]
+    if len(shots) != len(set(shots)):
+        rep.err("screenshots: duplicate paths")
+    for i, s_ in enumerate(r["screenshots"]):
+        _check_evidence(s_, evidence, f"screenshots[{i}]", rep, png=True)
     if not isinstance(r["defects"], list):
         rep.err("defects must be a list (empty when none)")
     if r.get("overall") == "accepted":
@@ -326,7 +377,15 @@ def validate_receipt(r: dict, h: dict, artifacts: Path | None, evidence: Path | 
             rep.err("overall accepted with a blocking defect open")
         if not r["screenshots"]:
             rep.err("overall accepted without screenshots")
+        if level not in INTEGRATED:
+            rep.err(f"overall accepted at acceptance_level {level!r}: mocked/origin-mapped runs cannot be integrated acceptance")
+        if (h.get("review") or {}).get("status") == "pending" and level == "production":
+            rep.err("production acceptance of an asset whose review is still pending")
     return rep
+
+
+def redact_url(u: str) -> str:
+    return re.sub(r"//[^@/]+@", "//[redacted]@", u)
 
 
 def _check_evidence(e, evidence: Path | None, where, rep, png=False):
@@ -346,6 +405,11 @@ def _check_evidence(e, evidence: Path | None, where, rep, png=False):
 
 
 # ---------------------------------------------------------------- consume (measured receipt draft)
+def _content_digest(h):
+    import assets
+    return assets.content_digest(h)
+
+
 def consume(h: dict, artifacts: Path, app: str, manifest: dict, mappings: dict) -> tuple[Report, dict | None]:
     """Run the handoff checks on real bytes and draft a receipt holding only what was measured here.
 
@@ -364,12 +428,12 @@ def consume(h: dict, artifacts: Path, app: str, manifest: dict, mappings: dict) 
     measured = {f["path"]: read_glb(artifacts / f["path"]) for f in h["files"] if f["role"] in GLB_ROLES}
     receipt = {
         "schema": RECEIPT_SCHEMA,
-        "consumed": {"identity": h["identity"], "version": h["version"],
-                     "files": [{"path": f["path"], "sha256": f["sha256"]} for f in h["files"]]},
+        "consumed": {"identity": h["identity"], "version": h["version"], "content_digest": _content_digest(h),
+                     "files": [{"path": f["path"], "sha256": f["sha256"]} for f in h["files"] if f["role"] != "master"]},
         "app": {"repo": f"SacredRebel/{app}", "commit": commit},
         "acceptance_level": "mocked",
         "import": {"status": "succeeded", "stage": "container", "detail": {k: {x: v[x] for x in ("triangles", "meshes", "materials")} for k, v in measured.items()}},
-        "tests": [{"name": n, "status": "not-run", "reason": "requires the application run; fill with evidence"} for n in REQUIRED_TESTS],
+        "tests": [{"name": n, "status": "not-run", "reason": "requires the application run (infra/lemuria asset gate --browser); fill with evidence"} for n in REQUIRED_TESTS],
         "performance": [], "screenshots": [], "defects": [],
         "consumer": {"lane": "claude-application", "tool": "infra/lemuria handoff consume"},
         "overall": "incomplete",
