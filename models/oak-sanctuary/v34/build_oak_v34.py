@@ -855,7 +855,9 @@ def partition(pts, lvl, doors_at=(), thick=.14, m=M_PLASTER, m_b=None, label=Non
             box(p[0] + math.cos(rot) * (Lw - .06) / 2, p[1] + math.sin(rot) * (Lw - .06) / 2, z0 + DOOR_H / 2, Lw - .06, .045, DOOR_H - .02, M_OAK, rot=rot)
             for q in (a, b): box(q[0], q[1], z0 + DOOR_H / 2, .05, thick + .02, DOOR_H, M_OAK_LIGHT, rot=ang)   # jambs
             PLAN["doors"][lvl].append({"id": COMPONENTS[-1]["id"], "at": ((a + b) / 2).round(3).tolist(), "clear_width_m": round(w, 2), "clear_height_m": DOOR_H,
-                                       "between": door_info[k] if door_info else None})
+                                       "between": door_info[k] if door_info else None,
+                                       # V42: unit plan normal through the opening (walk direction), for crossing checks and runtime anchors
+                                       "normal": [round(-math.sin(ang), 4), round(math.cos(ang), 4)]})
             comp(host["id"] + "-c", host["name"] + " (cont.)", host["collection"], host["bm_component"], room=host["room"], level=host["level"])
 
 def arc_pts(lvl, d, ph0, ph1, step=.2):
@@ -1074,7 +1076,7 @@ sweep(arc_pts(G, .35, -40.3, -44.7), 0, .48, .5, M_TADELAKT, M_TADELAKT)
 # sauna: cedar lining, two benches and stove
 polar_patch(G, -45.1, -50.2, .02, 3.0, .006, M_CEDAR)
 sweep(arc_pts(G, .3, -45.3, -50.0), 0, .45, .55, M_CEDAR, M_CEDAR); sweep(arc_pts(G, .3, -45.3, -50.0), .45, .95, .35, M_CEDAR, M_CEDAR)
-q = PD(-48.6, 2.45, G); rbox(q[0], q[1], .4, .5, .45, .8, M_BLACK, rot=ang_pond(-46.6))
+q = PD(-49.7, 2.45, G); rbox(q[0], q[1], .4, .5, .45, .8, M_BLACK, rot=ang_pond(-49.7))   # V42: stove in the far corner, out of the door path (DOOR-G-6)
 for k in range(9): sphere(q[0] + (k % 3 - 1) * .12, q[1] + (k // 3 - 1) * .1, .86, .07, M_ROCK, nu=8, nv=6)
 # cold plunge: raised limestone basin, 2.2 x 3.6 m, water 1.2 m deep (basin below floor not modelled)
 pp = PD(-44.5, 7.6, G); rot = ang_east(-44.5)
@@ -1114,7 +1116,11 @@ for ph in (22.45, 26.55):                                              # side ra
 arc_wall(G, 2.55, 27.0, 42.0, doors=[(39.5, .9)], between="gallery / scullery")
 polar_patch(G, 27.1, 41.9, 2.6, 5.4, .006, M_BATH_STONE)
 for d in (2.9,): wardrobe(arc_pts(G, d, 27.4, 36.5), 0, h=2.4, depth=.6)
-rbox(*PD(32.0, 4.85, G), .46, 4.0, .62, .92, M_OAK, rot=ang_east(32.0))
+# V42: the scullery counter started in front of the kitchen door (DOOR-G-8, blocked in Codex's
+# V42-B crossing probes); it now starts 0.85 m past the door edge and keeps its east end.
+_rc = ro_lvl(32.0, G) - 4.85
+_a0 = 28.4 + math.degrees((.45 + .85) / _rc); _a1 = 32.0 + math.degrees(2.0 / _rc)
+rbox(*PD((_a0 + _a1) / 2, 4.85, G), .46, math.radians(_a1 - _a0) * _rc, .62, .92, M_OAK, rot=ang_east((_a0 + _a1) / 2))
 rbox(*PD(39.0, 4.85, G), .46, 2.6, .62, .92, M_STEEL, rot=ang_east(39.0))     # laundry machines (panelled)
 # kitchen: back run on the d = 5.45 wall, tall units at both ends, plaster hood over the range
 comp("JOIN-KIT", "Kitchen joinery island and appliances", "Interiors", "joinery", room="kitchen", level=G,
@@ -1155,9 +1161,9 @@ vanity(PD(49.5, 3.4, G), th_of(49.5), 0, length=1.6, basins=2)
 shower(PD(51.6, 1.1, G), ang_east(51.6), 1.4, 1.8, 0)
 wc(PD(47.0, .35, G), ang_pond(47.0), 0)
 wardrobe(arc_pts(G, .35, 43.0, 45.7), 0)
-bed(PD(48.0, 5.3, G), ang_pond(48.0), 0)
+bed(PD(49.5, 5.3, G), ang_pond(49.5), 0)                     # V42: bedside table cleared DOOR-G-11's approach
 lounge_chair(PD(53.5, 9.0, G), ang_pond(53.5) + 1.2, 0, M_SAGE)
-rug(PD(48.0, 6.2, G), ang_east(48.0), 3.6, 2.8, 0)
+rug(PD(49.5, 6.2, G), ang_east(49.5), 3.6, 2.8, 0)
 
 # ---------------------------------------------------------------- UPPER FLOOR
 U = "upper"; zU = FTF
@@ -1211,7 +1217,8 @@ bookshelf(arc_pts(U, .35, -50.6, -54.0), zU, h=2.4, depth=.35)
 rug(PD(-54.0, 7.0, U), ang_east(-54.0), 3.0, 2.4, zU)
 # ---- Media lounge and guest suites 2-3 (east)
 comp("INT-U-EAST", "Media lounge and guest suites 2 and 3", "Interiors", "room", room="guest-suites", level=U)
-arc_wall(U, 1.9, 20.0, 45.0, doors=[(31.6, 1.0), (41.5, .9)], between="corridor / media, guest suite 2")
+# V42: media door moved 0.25 deg east and to 0.90 m so the media wall clears it (DOOR-U-8 needed an alternate approach in V42-B)
+arc_wall(U, 1.9, 20.0, 45.0, doors=[(31.85, .9), (41.5, .9)], between="corridor / media, guest suite 2")
 radial_wall2(U, 33.0, 1.9)
 radial_wall2(U, 45.0, 0, doors=[(.95, .9)], between="corridor / guest suite 3")
 room("U-MED", "Media lounge", U, 25.5, 33.0, 1.9, 99, use="film, family lounge, bar")
@@ -1220,11 +1227,12 @@ room("U-GS2B", "Guest suite 2 bath", U, 33.0, 39.0, 1.9, 4.9, use="shower, WC, v
 room("U-GS3", "Guest suite 3", U, 45.0, 60.0, 3.5, 99, use="bedroom, sitting")
 room("U-GS3B", "Guest suite 3 bath", U, 48.0, 55.0, 0, 3.5, use="shower, WC, vanity")
 # media
-sofa(PD(28.2, 6.6, U), th_of(28.2), zU, length=3.2, m=M_SAGE)
-rbox(*PD(28.2, 1.99, U), zU + 1.45, 2.4, .05, 1.35, M_BLACK, rot=ang_east(28.2))
-rbox(*PD(28.2, 2.2, U), zU + .25, 3.0, .45, .5, M_OAK, rot=ang_east(28.2))
-rug(PD(28.2, 4.8, U), ang_east(28.2), 3.6, 3.0, zU)
-lounge_chair(PD(31.0, 4.6, U), face_to(PD(31.0, 4.6, U), PD(28.2, 2.0, U)), zU, M_LINEN)
+MEDIA_PH = 27.8                      # V42: media wall recentred and the console shortened to 2.0 m, clear of the door
+sofa(PD(MEDIA_PH, 6.6, U), th_of(MEDIA_PH), zU, length=3.2, m=M_SAGE)
+rbox(*PD(MEDIA_PH, 1.99, U), zU + 1.45, 2.0, .05, 1.13, M_BLACK, rot=ang_east(MEDIA_PH))
+rbox(*PD(MEDIA_PH, 2.2, U), zU + .25, 2.0, .45, .5, M_OAK, rot=ang_east(MEDIA_PH))
+rug(PD(MEDIA_PH, 4.8, U), ang_east(MEDIA_PH), 3.6, 3.0, zU)
+lounge_chair(PD(30.6, 4.9, U), face_to(PD(30.6, 4.9, U), PD(MEDIA_PH, 2.0, U)), zU, M_LINEN)
 # guest suite 2
 arc_wall(U, 4.9, 33.0, 39.0)
 radial_wall2(U, 39.0, 1.9, 4.9, doors=[(3.4, .85)], between="suite 2 entry / bath")
@@ -1243,7 +1251,7 @@ polar_patch(U, 48.1, 54.9, .02, 3.45, zU + .006, M_BATH_STONE)
 vanity(PD(51.5, 3.2, U), th_of(51.5), zU, length=1.6, basins=2)
 shower(PD(53.6, 1.2, U), ang_east(53.6), 1.4, 1.8, zU)
 wc(PD(49.0, .35, U), ang_pond(49.0), zU)
-bed(PD(50.5, 5.0, U), ang_pond(50.5), zU)
+bed(PD(51.5, 5.0, U), ang_pond(51.5), zU)                    # V42: bedside table cleared DOOR-U-12's approach
 lounge_chair(PD(55.5, 8.4, U), ang_pond(55.5) + 1.1, zU, M_SAGE)
 wardrobe(arc_pts(U, .35, 45.6, 47.7), zU)
 
@@ -1615,6 +1623,17 @@ for i, m in enumerate(MATS):
                      "specification": MAT_SPEC.get(m["name"], "concept finish; specify with architect"),
                      "texture_source": "procedural in pt.c; Blender: choose CC0 scanned set (e.g. Poly Haven / ambientCG), record licence and URL in the registry"})
 
+# V42: drop zero-area triangles (sweep end caps and poles emitted collapsed faces; 3,678 in V41-A 0.3,
+# also cleaned by Codex in V42-B) and remap component / group triangle starts.
+_Pz = np.array(mesh.P); _Tz = np.array([t[:3] for t in mesh.T])
+_ar = np.linalg.norm(np.cross(_Pz[_Tz[:, 1]] - _Pz[_Tz[:, 0]], _Pz[_Tz[:, 2]] - _Pz[_Tz[:, 0]]), axis=1)
+_keep = _ar > 2e-10
+_newidx = np.concatenate([[0], np.cumsum(_keep)])
+DEGENERATE_REMOVED = int((~_keep).sum())
+mesh.T = [t for t, k in zip(mesh.T, _keep) if k]
+for c in COMPONENTS: c["tri_start"] = int(_newidx[c["tri_start"]])
+mesh.groups = [(g, int(_newidx[s0])) for g, s0 in mesh.groups]
+
 # finalise component triangle ranges and bounds
 tri_ends = [c["tri_start"] for c in COMPONENTS[1:]] + [len(mesh.T)]
 _P = np.array(mesh.P)
@@ -1627,7 +1646,7 @@ for c, end in zip(COMPONENTS, tri_ends):
         c["materials"] = sorted({MATS[t[3]]["name"] for t in mesh.T[c["tri_start"]:end]})
 
 # ---------------------------------------------------------------- write
-REVISION = "V41-A 0.3"
+REVISION = "V42-A 0.4"
 P = np.array(mesh.P, np.float32); N = np.array(mesh.N, np.float32); UV = np.array(mesh.UV, np.float32)
 T = np.array(mesh.T, np.int32)
 with open(OUT / "scene.bin", "wb") as f:
@@ -1673,7 +1692,7 @@ program = {
     "not_in_this_revision": ["garage and service court geometry", "structure, MEP, energy and code compliance", "survey, siting, grading and drainage",
                              "operable glazing mechanisms (tagged as concept only)", "lighting design beyond indicative fixtures"],
     "furniture_placement_warnings": FURN_WARN,
-    "mesh": {"vertices": int(len(P)), "triangles": int(len(T)), "materials": len(MATS), "components": len(COMPONENTS)},
+    "mesh": {"vertices": int(len(P)), "triangles": int(len(T)), "materials": len(MATS), "components": len(COMPONENTS), "zero_area_triangles_removed": DEGENERATE_REMOVED},
     "materials": [m["name"] for m in MATS],
 }
 (OUT / "program.json").write_text(json.dumps(program, indent=2) + "\n")

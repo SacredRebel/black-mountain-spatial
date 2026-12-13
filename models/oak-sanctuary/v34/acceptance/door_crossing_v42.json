@@ -1,0 +1,28 @@
+{
+ "schema": "bm-qa-door-crossing/1",
+ "revision": "V42-A 0.4",
+ "tool": "qa/oak_door_crossing.py",
+ "inputs": "generator OUT with --obj",
+ "method": "vertical body cylinder swept 0.75 m each side through each door centre along the generator's door normal; 0.15-1.80 m above floor; door leaves excluded (runtime hinged); zero-area triangles ignored",
+ "results": {
+  "radius_0.37": {
+   "doors": 26,
+   "blocked": []
+  },
+  "radius_0.27": {
+   "doors": 26,
+   "blocked": []
+  }
+ },
+ "v41_baseline_radius_0.37": {
+  "blocked": [
+   "DOOR-G-6",
+   "DOOR-G-8",
+   "DOOR-G-11",
+   "DOOR-U-8",
+   "DOOR-U-12"
+  ],
+  "note": "V41 also showed false hits from zero-area triangles (U-13) and from a wrong wall normal (U-2); both are tool fixes, not design changes"
+ },
+ "codex_v42b": "DOOR-G-8 and DOOR-U-12 blocked; DOOR-U-8 and DOOR-G-11 needed alternate approaches (#issuecomment-7659081185)"
+}
