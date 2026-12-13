@@ -4,7 +4,7 @@ blocks it. 'ready' means it can start with what exists today."""
 import json
 from pathlib import Path
 OAK = "black-mountain-spatial v42/arch-oak 110622d5a1a676a4ed3112254cf9d4239731e698"
-PROG = "black-mountain-spatial v42/arch-program (this commit's parent chain from d7f9257695c4fa0121f166342af04e1cc77d8471)"
+PROG = "black-mountain-spatial v42/arch-program 0ef2b7d13b11bc2f8e6253ec071c7a5847c88daf"
 T = []
 def t(id, lane, title, inputs, output, accept, blocked_by=(), status="ready"):
     T.append(dict(id=id, lane=lane, title=title, inputs=inputs, output=output, acceptance=accept, blocked_by=list(blocked_by), status=status if not blocked_by else "blocked"))
