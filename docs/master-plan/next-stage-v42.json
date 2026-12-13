@@ -1,0 +1,310 @@
+{
+ "schema": "bm-task-plan/1",
+ "revision": "V42-A",
+ "rules": [
+  "no founder or owner approval is implied by any check",
+  "no parcel or identity mapping without an approval URL",
+  "binaries stay out of the public repo"
+ ],
+ "tasks": [
+  {
+   "id": "D1",
+   "lane": "owner",
+   "title": "Choose the canonical Oak lineage",
+   "inputs": [
+    "V42 Oak black-mountain-spatial v42/arch-oak 110622d5a1a676a4ed3112254cf9d4239731e698",
+    "86b8951 organic sibling",
+    "Codex R10 (private)"
+   ],
+   "output": "decision recorded on #33",
+   "acceptance": [
+    "one lineage named; others archived as alternatives"
+   ],
+   "blocked_by": [],
+   "status": "needs-decision"
+  },
+  {
+   "id": "D2",
+   "lane": "founder",
+   "title": "Visual review of the Oak acceptance package",
+   "inputs": [
+    "models/oak-sanctuary/v34/acceptance/*",
+    "Cycles Q3 renders from P1"
+   ],
+   "output": "approve / changes list on #33",
+   "acceptance": [
+    "founder's words on #33; nothing implied by checks"
+   ],
+   "blocked_by": [
+    "P1"
+   ],
+   "status": "blocked"
+  },
+  {
+   "id": "D3",
+   "lane": "owner",
+   "title": "Founders count and lot strategy (RV-FOUNDERS-COUNT)",
+   "inputs": [
+    "docs/master-plan/master-program-v41.json review_items"
+   ],
+   "output": "9 or 10 estates; tentative-map path or alternatives",
+   "acceptance": [
+    "decision recorded"
+   ],
+   "blocked_by": [],
+   "status": "needs-decision"
+  },
+  {
+   "id": "D4",
+   "lane": "founder",
+   "title": "Order of the nine estate families",
+   "inputs": [
+    "models/estate-grammar/estate_designs_v41.json",
+    "estate_massing_v42.py sheet"
+   ],
+   "output": "ranked list; first two to design",
+   "acceptance": [
+    "ranking on #33"
+   ],
+   "blocked_by": [],
+   "status": "needs-decision"
+  },
+  {
+   "id": "D5",
+   "lane": "owner",
+   "title": "Identity / placement for Living Water (O?) and Majestic (F parcel 055?)",
+   "inputs": [
+    "master-program review items RV-LIVING-WATER-ID, RV-STUDIOS-SCALE"
+   ],
+   "output": "approved mapping URL or 'remain synthetic'",
+   "acceptance": [
+    "owner approval URL"
+   ],
+   "blocked_by": [],
+   "status": "needs-decision"
+  },
+  {
+   "id": "D6",
+   "lane": "owner",
+   "title": "Headquarters allocation",
+   "inputs": [
+    "master-program unallocated_elements"
+   ],
+   "output": "territory and use framing",
+   "acceptance": [
+    "decision recorded"
+   ],
+   "blocked_by": [],
+   "status": "needs-decision"
+  },
+  {
+   "id": "P1",
+   "lane": "codex-blender",
+   "title": "Rebuild Oak V42 and render Cycles Q3",
+   "inputs": [
+    "black-mountain-spatial v42/arch-oak 110622d5a1a676a4ed3112254cf9d4239731e698",
+    "views/*.txt"
+   ],
+   "output": "OBJ/GLB + 13 Cycles views + inspect_master report",
+   "acceptance": [
+    "0 geometry errors",
+    "26/26 door crossings clear in Spatial probes (Claude check: 0/26 blocked at 0.37 m)",
+    "zero-area faces 0"
+   ],
+   "blocked_by": [],
+   "status": "ready"
+  },
+  {
+   "id": "P2",
+   "lane": "codex-blender",
+   "title": "Rebuild Majestic and Living Water at v42/arch-program",
+   "inputs": [
+    "black-mountain-spatial v42/arch-program (this commit's parent chain from d7f9257695c4fa0121f166342af04e1cc77d8471)"
+   ],
+   "output": "blend + GLBs + reports",
+   "acceptance": [
+    "Majestic floating <= 3 and pairs ~175, each matching models/majestic-studios/qa/v42_findings.json classes",
+    "Living Water strict preflight passes with the realtime glass (no transmission/IOR)",
+    "missing-floor-definitions waiver removed"
+   ],
+   "blocked_by": [],
+   "status": "ready"
+  },
+  {
+   "id": "P3",
+   "lane": "codex",
+   "title": "Expose the R10 diff or decision list vs e91e021",
+   "inputs": [
+    "R10 73f23d7 private"
+   ],
+   "output": "patch or decision list on #33",
+   "acceptance": [
+    "stair, colonnade/ring beam, light slot, olives, plunge, west bench, sliders each marked kept/changed"
+   ],
+   "blocked_by": [],
+   "status": "ready"
+  },
+  {
+   "id": "P4",
+   "lane": "codex-blender",
+   "title": "Send the Living Water and Majestic warning rows (all checks, not only floating)",
+   "inputs": [
+    "P2 reports"
+   ],
+   "output": "CSV / JSON rows",
+   "acceptance": [
+    "every row classifiable by the models/_qa classifiers"
+   ],
+   "blocked_by": [
+    "P2"
+   ],
+   "status": "blocked"
+  },
+  {
+   "id": "A1",
+   "lane": "claude-architecture",
+   "title": "Oak quality pass from the render review",
+   "inputs": [
+    "black-mountain-spatial v42/arch-oak 110622d5a1a676a4ed3112254cf9d4239731e698",
+    "acceptance_v41.json render_review"
+   ],
+   "output": "generator changes: random-range coursing, dome crown ring, natural pond edge, visible gutter, upholstered seating, rear practicals",
+   "acceptance": [
+    "each item visible in a pt.c study and in P1 Cycles",
+    "door crossing, enclosure, area, component checks unchanged or better"
+   ],
+   "blocked_by": [
+    "D1"
+   ],
+   "status": "blocked"
+  },
+  {
+   "id": "A2",
+   "lane": "claude-architecture",
+   "title": "Classify the remaining Blender rows for Living Water and Majestic",
+   "inputs": [
+    "P4 rows",
+    "models/_qa"
+   ],
+   "output": "updated qa/v4x_findings.json",
+   "acceptance": [
+    "0 unclassified rows"
+   ],
+   "blocked_by": [
+    "P4"
+   ],
+   "status": "blocked"
+  },
+  {
+   "id": "A3",
+   "lane": "claude-architecture",
+   "title": "First two estates through the generator architecture",
+   "inputs": [
+    "D4 ranking",
+    "estate_designs_v41.json",
+    "Oak generator pattern"
+   ],
+   "output": "build_<slug>.py, program/components/materials json, OBJ",
+   "acceptance": [
+    "same contract and checks as Oak (areas within 3 % of schedule, enclosure, door crossing, no zero-area faces)"
+   ],
+   "blocked_by": [
+    "D2",
+    "D4"
+   ],
+   "status": "blocked"
+  },
+  {
+   "id": "A4",
+   "lane": "claude-architecture",
+   "title": "Phase 2 design packages (resort, healing campus, retreat, temple process, equestrian centre, pond)",
+   "inputs": [
+    "master-program-v41.json",
+    "docs/land-and-program-framework.md"
+   ],
+   "output": "phase2_designs.py + JSON, same validation style as phase 1",
+   "acceptance": [
+    "every CUP use named; temple remains process-only pending tribal consultation"
+   ],
+   "blocked_by": [],
+   "status": "ready"
+  },
+  {
+   "id": "A5",
+   "lane": "claude-architecture",
+   "title": "Phase 1 packages through massing",
+   "inputs": [
+    "docs/master-plan/phase1-designs-v42.json"
+   ],
+   "output": "massing OBJs for farm stand, barn, packing, greenhouses, farmworker homes, stable",
+   "acceptance": [
+    "areas match package; thresholds re-checked"
+   ],
+   "blocked_by": [],
+   "status": "ready"
+  },
+  {
+   "id": "A6",
+   "lane": "claude-architecture",
+   "title": "Estate test-fits on candidate benches (alternatives, not placements)",
+   "inputs": [
+    "terrain/*",
+    "sites/program geojson",
+    "massing_v42"
+   ],
+   "output": "fit studies labelled 'alternative, unapproved'",
+   "acceptance": [
+    "no parcel or identity mapping written; slope / oak / fire-access checks per alternative"
+   ],
+   "blocked_by": [
+    "D3"
+   ],
+   "status": "blocked"
+  },
+  {
+   "id": "A7",
+   "lane": "claude-architecture",
+   "title": "Update twin estate massing (720 m2 placeholders) from approved sizes",
+   "inputs": [
+    "structures.geojson",
+    "D3",
+    "D4"
+   ],
+   "output": "PR to structures.geojson massing only",
+   "acceptance": [
+    "counts follow D3; sizes follow approved packages"
+   ],
+   "blocked_by": [
+    "D3",
+    "D4"
+   ],
+   "status": "blocked"
+  },
+  {
+   "id": "C1",
+   "lane": "claude-infra",
+   "title": "Consume Oak / Majestic / Living Water handoffs after authorized access",
+   "inputs": [
+    "infra 9cfca85",
+    "P1",
+    "P2"
+   ],
+   "output": "consumer receipts: load, render, collision, navigation, doors, mobile/XR",
+   "acceptance": [
+    "receipts on #33"
+   ],
+   "blocked_by": [
+    "P1",
+    "P2"
+   ],
+   "status": "blocked"
+  }
+ ],
+ "ready_now": [
+  "P1",
+  "P2",
+  "P3",
+  "A4",
+  "A5"
+ ]
+}

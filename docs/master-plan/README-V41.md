@@ -86,3 +86,18 @@ The estates are deliberately not variations of one house.
 | Lemuria Signature Estate | ceremonial processional axis | 1 | ceremonial garden for 60 | 790 |
 
 No estate is mapped to a parcel or a game identity. Geometry is built through the existing generator architecture only after Oak passes visual acceptance and the owners coordinate.
+
+## V42-A additions
+
+| File | What it holds |
+|---|---|
+| `phase1_designs_v42.py` → `phase1-designs-v42.json` | Nine Phase 1 building packages: farm stand, trailhead, market barn, packing shed, greenhouses, four farmworker homes, private stable, accessory energy, trails and meditation stations. The permit thresholds from the framework are checked in code. Tier 2 uses are moved out of Phase 1 and listed as review items. |
+| `build_next_stage.py` → `next-stage-v42.json` | The next-stage task plan (`bm-task-plan/1`). Each task has an owner, exact inputs, an output, acceptance criteria and blockers. It covers 6 decisions, 4 production tasks, 7 architecture tasks and 1 consumer task. |
+| `../../models/estate-grammar/estate_massing_v42.py` → `massing_v42.json` | Concept massing for the nine families, all on one scale. The script fails if a model's enclosed area misses the schedule by more than 15 %; currently all are within 0.1 %. It writes OBJs and a 3×3 comparison sheet (not committed; run it to get them). |
+
+Massing exposed three inconsistent envelopes in the V41 packages:
+- Sacred Geometry: the bays are 9.1 m, not 9.8 m.
+- Crystal Light: about 21 m square, with the upper level on two wings only.
+- Regenerative Garden: 34 × 30 m.
+
+These are now corrected in `estate_designs_v41.py`.
