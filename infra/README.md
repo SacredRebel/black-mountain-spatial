@@ -36,6 +36,12 @@ Private state lives outside every checkout:
 | `node infra/tests/ecosystem-smoke.mjs` | Founder-journey browser smoke across the running apps, at desktop and 390 px. |
 | `infra/lemuria review` | Private `~/.lemuria-infra/founder-review.html` built from receipts. |
 | `infra/lemuria test` | Infra unit tests plus the production engine's pytest suite. |
+| `infra/lemuria capabilities derive\|check\|show` | The shared capability contract ([`contracts/capabilities.json`](contracts/capabilities.json)), derived from the four checkouts; `check` fails on drift. |
+| `infra/lemuria pipeline handoffs DIR` | Producer to consumer: every `DIR/*/handoff.json` validated against bytes and capabilities, loaded by each consuming app's loader path, receipts written and re-validated. |
+| `infra/lemuria pipeline compat [--generate]` | Real Worlds runtime GLBs through every app's loader path, compared with what the capability contract predicts. |
+| `infra/lemuria gate <repo> [sha]` | Mandatory release gates at an exact commit ([`contracts/release-gates.json`](contracts/release-gates.json)). No override flag. |
+| `infra/lemuria founder-review [--deliveries DIR] [--backend]` | Doctor, capabilities, start, status, smoke, compat, handoffs, gates and review page under one trace id. |
+| `infra/lemuria events [N]` | Last N structured events from `~/.lemuria-infra/events.jsonl`. |
 
 ## CI replay (`lib/ci_local.py`)
 
@@ -79,13 +85,46 @@ infra/lemuria handoff receipt  receipt.json --handoff handoff.json --evidence /p
 
 `consume` records only what it measured (container import, triangles, meshes, materials). Load, render, collision and navigation stay `not-run` until the application run supplies evidence. Nothing here fetches, uploads or simulates a file: `test_real_manifest_asset_travels_or_fails_closed` validates the real `bm-estate/living-water@v20-r1` when `LEMURIA_HANDOFF_FILE` and `LEMURIA_HANDOFF_ARTIFACTS` point at the producer's handoff and bytes, and otherwise proves the same asset is refused.
 
+### V43-C: canonical roles, anchors and compatibility
+
+**LOD naming.** One vocabulary, decided from the file name's tokens (any of `-`, `.`, `_` as separators) and the manifest category, never by default:
+
+| Handoff role | Name tokens | Twin `lods[].level` |
+|---|---|---|
+| `lod-0` (full / desktop) | none, `lod0`, `desktop`, `full`, `hero` | 0 |
+| `lod-1` (mobile / VR) | `lod1`, `mobile`, `mobile-vr`, `vr`, `quest` | 1 |
+| `lod-2` (far) | `lod2`, `far`, `thumb` | 2 |
+| `collision`, `ground`, `ground-collision` | `collision` (category `collision-export`), `ground` | – |
+
+A name with two LOD tokens, a collision name in `geometry-export` (or the reverse), or two files claiming one role is refused. A role different from the classification needs `role_override {reason, approved_by}`.
+
+**Anchors.** Positions are glTF scene space (`anchor_frame: gltf-scene`): Y-up metres after node transforms. They are checked against the bounds of the vertices lod-0 and ground actually index, after the default scene's transforms (unused vertices, such as Oak's at −60 m, no longer count). A door anchor carries `door: {leaf, opening_id}`; `leaf: none` is an **open threshold** (passable, nothing moves) and needs no dynamic-door test; `hinged`, `sliding` or `pocket` adds a required `doors` test to the receipt. `door` is required for `--purpose production`.
+
+**Compatibility.** `compatibility.apps` is checked against `contracts/capabilities.json`: every extension a GLB *uses* must be decodable by every listed app with code the app ships (drei's Draco decoder comes from `www.gstatic.com`, so Draco does not count), file size, embedded images and texture size must fit each app, and Lemuria.life, which loads no GLB, cannot be a target. Today: the twin accepts no extension and no embedded image; Playground has no Draco, meshopt or KTX2 decoder; Worlds has meshopt but no KTX2.
+
+**Identity and sessions** (recorded in the contract, not changed here): Playground's Supabase project is the identity provider; Worlds signs in with it (PKCE, `detectSessionInUrl` off, tokens never in URLs); sessions are per origin. Lemuria.life keeps a separate member session against a different project; there is no identity continuity between the website and Playground until the owners decide one.
+
+## Release safeguards
+
+`infra/lemuria gate` passes a repository only when every mandatory check concluded `success` at that exact commit and the local receipts (capabilities, compatibility matrix) are ok. Missing, pending, skipped or cancelled is not a pass. It reports `deployed-past-failed-gate` when the deploy check already ran over a failure. Waivers live only in `release-gates.json` with the exact sha, an owner URL and an expiry, and are printed every time.
+
+## Observability
+
+Every command inherits one `LEMURIA_TRACE_ID`. Structured events (`ts, trace_id, component, event, status, …`, token patterns redacted) go to `~/.lemuria-infra/events.jsonl`; receipts carry the trace id. Cross-command errors use one shape: `{code, message, component, hint, trace_id}`. Health: `infra/lemuria status --json` (apps and local backend) and the gate and review receipts.
+
+## Rollback
+
+Everything here is additive and local. To roll back V43-C, check out `9cfca851752280e326ecf7c53c7b13f25c0f5e31` (`infra/**` only changed); `rm -rf infra/runtime/node_modules`; receipts under `~/.lemuria-infra/{pipeline,gates,founder-review}` and `events.jsonl` can be deleted. Handoffs written for V42 still validate except where they relied on the old misclassification (e.g. a mobile export drafted as a second lod-0) — that refusal is intended. The application patches are separate commits on exact bases; reverting one is `git revert <commit>` in that repository.
+
 ## Cross-app links
 
 The apps do not accept local URLs for each other:
 - `lemuria-life/src/lib/playground.ts` accepts only `https:` overrides.
 - playground-app and lemuria-worlds hard-code their production origins.
 
-So the local stack cannot link app to app with real local URLs. The browser smoke maps each production origin (`ecosystem.json` `production_origins`) onto the local server, and every receipt calls this "origin-mapped". Accepting `http://127.0.0.1` overrides in development would be a change in those repositories. It is listed as a handoff in #33, not done here.
+So the local stack cannot link app to app with real local URLs. The browser smoke maps each production origin (`ecosystem.json` `production_origins`) onto the local server, and every receipt calls this "origin-mapped".
+
+V43-C prepared exact-base patches for the owning lanes (posted in #33, not merged here): lemuria-life accepts `http://127.0.0.1:PORT` / `http://localhost:PORT` overrides only when `import.meta.env.DEV` (its check proves the production bundle contains no loopback rule), and lemuria-worlds accepts a loopback `VITE_PLAYGROUND_ORIGIN` only when `VITE_APP_ENV=development`, like its local Supabase rule. Playground's hard-coded origins (`src/data/communities.ts`, `src/pages/Worlds.tsx`) need the same treatment from the platform lane. Separately, lemuria-worlds `app/src/plugs/missions.ts` falls back to `playground-app-kappa-orpin.vercel.app` while every other app uses `playground-app-main.vercel.app`; `capabilities check` reports it until the owners pick one.
 
 ## Blocked here (recorded, not worked around)
 
@@ -93,7 +132,8 @@ So the local stack cannot link app to app with real local URLs. The browser smok
 |---|---|---|
 | Local Supabase stack: image source | `public.ecr.aws` (the CLI default) answers "Data limit exceeded" and redirects to `d2glxqk2uabbnd.cloudfront.net`, which this network does not allow. **Worked around:** pull the same images from Docker Hub and run with `--env SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io`. Docker Hub may answer 429 to anonymous pulls; retry later. | Environment owner (allow the CDN host), or keep using Docker Hub |
 | Local Supabase stack: Realtime | Cloud session kernels have no IPv6, and the Realtime image hard-codes an IPv6 HTTP listener (`socket_opts: [:inet6]`), so it exits with `eafnosupport`. **Worked around:** `--env SUPABASE_REALTIME_ENABLED=false`. No playground-app gate test uses Realtime (checked). | None needed for the gate; a machine with IPv6 runs it unchanged |
-| Local Supabase stack: edge functions | Functions import from `deno.land`, which this network does not allow. playground-app gate step 7 calls `/functions/v1/*` (`wallet-proof`, disabled legacy functions), so steps 7–9 cannot pass here. Step 6 (stack start, every migration applied, installed-version checks for fresh and upgrade) runs with `--env SUPABASE_EDGE_RUNTIME_ENABLED=false`. | Environment owner: allow `deno.land` (and the hosts the functions import), or run the full gate on a machine with open egress or in GitHub Actions |
+| Local Supabase stack: edge functions | The functions themselves now import only `npm:` specifiers, but the CLI's own edge-runtime main worker imports `https://deno.land/std/...`, and containers have no DNS or proxy route out of a cloud session (V43-C: `worker boot error ... dns error`). Step 6 (stack start, every migration, installed-version checks, fresh and upgrade) **passes** here with `--env SUPABASE_EDGE_RUNTIME_ENABLED=false`; steps 7–9 need functions. | GitHub Actions is the authoritative runner (stack start, functions and migration inventory pass there; only the browser journey fails). Locally: a machine with open egress. |
 | GPU rendering | No GPU in cloud sessions. Cycles runs on CPU; the benchmark records the device list. | Run `render-bench` on a GPU machine with `BMPROD_CYCLES_DEVICE`. |
 | Pinned Playwright browsers | `cdn.playwright.dev` and `playwright.download.prss.microsoft.com` are not allowed. | Mapped to the preinstalled Chromium, recorded as a deviation. |
-| Hosted Supabase status | Read-only checks need the owner's project access. No hosted call is made from here. | Paul (#33, Playground #15). |
+| Hosted Supabase status | V43-C read the one project this account sees (`prxxjicrzhfosqggqtup`) with read-only `list_projects`/`list_migrations`; nothing was changed. Its history does not match the repository (see #33). | Paul (#33, Playground #15). |
+| npm registry (V41/V42) | **Resolved**: `registry.npmjs.org` is reachable; `bootstrap` installs every pinned tool and `npm ci` passes in all three app checkouts. | – |

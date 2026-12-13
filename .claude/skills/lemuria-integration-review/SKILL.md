@@ -17,3 +17,11 @@ description: Start the four Lemuria apps (and the local backend when available),
    - each failure with its owner lane;
    - deviations (origin mapping, browser substitution);
    - what was not tested (authenticated persistence, XR on devices, hosted services).
+
+## One command (V43-C)
+
+`infra/lemuria founder-review [--deliveries DIR] [--backend]` runs doctor, `capabilities check`, start, status, the smoke, `pipeline compat`, `pipeline handoffs` (when Codex bytes are on the machine), `gate` for each repo at its exact HEAD, and the review page under one trace id. Its receipt is `~/.lemuria-infra/founder-review/<trace>.json`; `infra/lemuria events` shows the structured log. Report every step's status, including `blocked` ones and why.
+
+- **Asset handoffs:** `infra/lemuria pipeline handoffs <delivery root>` turns each `*/handoff.json` into per-app receipts. Load and render are `harness` level (the app's pinned three.js loader in Chromium, software WebGL). Collision, navigation and doors stay `not-run` until the app itself is exercised. Never report harness results as app acceptance.
+- **Compatibility:** `infra/lemuria pipeline compat` must show 0 disagreements with `contracts/capabilities.json`. A disagreement means an app or the contract changed: re-derive and review the diff.
+- **Release:** `infra/lemuria gate <repo>` is the only release verdict. There is no override flag; a waiver needs an owner URL, the exact sha and an expiry in `contracts/release-gates.json`.

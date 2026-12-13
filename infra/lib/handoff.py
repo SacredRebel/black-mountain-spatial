@@ -27,6 +27,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import SPATIAL_ROOT, ecosystem_repo_paths, load_json, sha256_file, write_json_atomic  # noqa: E402
+import capabilities as CAP  # noqa: E402
+from gltf_inspect import _image_size, inspect_glb, union_bounds  # noqa: E402
 
 HANDOFF_SCHEMA = "lemuria-handoff/1"
 RECEIPT_SCHEMA = "lemuria-receipt/1"
@@ -38,8 +40,10 @@ GLB_ROLES = {"lod-0", "lod-1", "lod-2", "collision", "ground", "ground-collision
 ANCHOR_KINDS = {"spawn", "door", "interaction", "navigation", "stair", "camera"}
 REVIEW = {"pending", "accepted", "rejected", "superseded"}
 PURPOSES = {"internal-review": {"pending", "accepted"}, "production": {"accepted"}}
-ACCEPTANCE = ["mocked", "origin-mapped", "local-authenticated", "real-device", "production"]
+# harness = the app's pinned three.js loader in a real browser on the real bytes, outside the app UI
+ACCEPTANCE = ["mocked", "harness", "origin-mapped", "local-authenticated", "real-device", "production"]
 TEST_STATUS = {"passed", "failed", "not-run", "blocked"}
+DOOR_LEAVES = {"hinged", "sliding", "pocket", "none"}
 REQUIRED_TESTS = ["load", "render", "collision", "navigation"]
 
 
@@ -71,45 +75,64 @@ def _safe_rel(p: str) -> bool:
 
 # ---------------------------------------------------------------- GLB parsing (no dependencies)
 def read_glb(path: Path) -> dict:
-    """Parse a binary glTF 2.0 container. Raises ValueError on any structural problem."""
-    data = path.read_bytes()
-    if len(data) < 20:
-        raise ValueError("shorter than a GLB header")
-    magic, version, length = struct.unpack_from("<4sII", data, 0)
-    if magic != b"glTF":
-        raise ValueError("not a GLB (magic)")
-    if version != 2:
-        raise ValueError(f"GLB container version {version}, need 2")
-    if length != len(data):
-        raise ValueError(f"header length {length} != file size {len(data)} (truncated or padded)")
-    clen, ctype = struct.unpack_from("<I4s", data, 12)
-    if ctype != b"JSON":
-        raise ValueError("first chunk is not JSON")
-    gltf = json.loads(data[20:20 + clen].decode("utf-8"))
-    if str(gltf.get("asset", {}).get("version")) != "2.0":
-        raise ValueError("asset.version is not 2.0")
-    lo, hi, tris = [math.inf] * 3, [-math.inf] * 3, 0
-    acc = gltf.get("accessors", [])
-    for mesh in gltf.get("meshes", []):
-        for prim in mesh.get("primitives", []):
-            pos = prim.get("attributes", {}).get("POSITION")
-            if pos is None:
-                continue
-            a = acc[pos]
-            if "min" in a and "max" in a:
-                lo = [min(x, y) for x, y in zip(lo, a["min"])]
-                hi = [max(x, y) for x, y in zip(hi, a["max"])]
-            if prim.get("mode", 4) == 4:
-                n = acc[prim["indices"]]["count"] if "indices" in prim else a["count"]
-                tris += n // 3
-    # Node transforms are not applied; a residence export with transformed nodes reports bounds=None
-    transformed = any(any(k in n for k in ("matrix", "rotation", "scale", "translation")) for n in gltf.get("nodes", []))
-    bounds = None if transformed or lo[0] == math.inf else {"min": lo, "max": hi}
-    uris = [b["uri"] for b in gltf.get("buffers", []) if "uri" in b] + [i["uri"] for i in gltf.get("images", []) if "uri" in i]
-    return {"meshes": len(gltf.get("meshes", [])), "materials": len(gltf.get("materials", [])),
-            "textures": len(gltf.get("textures", [])), "triangles": tris, "bounds": bounds,
-            "external_uris": uris, "extensions_required": gltf.get("extensionsRequired", []),
-            "extensions_used": gltf.get("extensionsUsed", [])}
+    """Parse a binary glTF 2.0 container (see gltf_inspect). Raises ValueError on any structural problem."""
+    return inspect_glb(path)
+
+
+# ---------------------------------------------------------------- canonical runtime roles
+# One vocabulary for every lane. The handoff role is canonical; producers' file names and the twin's
+# integer LOD level map onto it. lod-0 = full-detail desktop runtime, lod-1 = mobile / VR runtime,
+# lod-2 = far / thumbnail. Names that fit none of these are refused, never defaulted to lod-0
+# (V42-B: majestic-studios.mobile-vr was silently drafted as a second lod-0).
+LOD_TOKENS = {
+    "lod-0": {"lod0", "desktop", "full", "hero"},
+    "lod-1": {"lod1", "mobile", "mobilevr", "vr", "quest"},
+    "lod-2": {"lod2", "far", "thumb", "thumbnail"},
+}
+TWIN_LEVEL = {"lod-0": 0, "lod-1": 1, "lod-2": 2}
+
+
+def _tokens(stem: str) -> list[str]:
+    parts = [t for t in re.split(r"[^a-z0-9]+", stem.lower()) if t]
+    # rejoin "mobile vr" / "lod 1" / "ground collision" so separators never matter
+    out, i = [], 0
+    while i < len(parts):
+        two = parts[i] + (parts[i + 1] if i + 1 < len(parts) else "")
+        if two in {"mobilevr", "lod0", "lod1", "lod2", "groundcollision"}:
+            out.append(two)
+            i += 2
+        else:
+            out.append(parts[i])
+            i += 1
+    return out
+
+
+def classify_role(rec: dict) -> tuple[str | None, str]:
+    """Canonical handoff role for a bmprod manifest record, with the reason. None = unclassifiable."""
+    cat = rec.get("category")
+    if cat == "navigation-metadata":
+        return "navigation", "category navigation-metadata"
+    if cat == "blender-master":
+        return "master", "category blender-master"
+    if cat not in ("geometry-export", "collision-export"):
+        return None, f"category {cat} is not a runtime export"
+    toks = _tokens(Path(rec["file"]).stem)
+    ground = "ground" in toks or "groundcollision" in toks
+    collision = "collision" in toks or "groundcollision" in toks
+    if collision and cat != "collision-export":
+        return None, f"name says collision but manifest category is {cat}"
+    if cat == "collision-export" and not collision:
+        return None, "manifest category collision-export but the name has no collision token"
+    if ground:
+        return ("ground-collision" if collision else "ground"), "ground token"
+    if collision:
+        return "collision", "collision token"
+    lods = [r for r, words in LOD_TOKENS.items() if words & set(toks)]
+    if len(lods) > 1:
+        return None, f"name carries several LOD tokens {lods}"
+    if lods:
+        return lods[0], f"token {sorted(LOD_TOKENS[lods[0]] & set(toks))[0]}"
+    return "lod-0", "no variant token (base export)"
 
 
 # ---------------------------------------------------------------- handoff
@@ -120,8 +143,13 @@ def load_manifest(path: Path) -> dict:
     return {a["asset_id"]: a for a in m["assets"]}
 
 
-def validate_handoff(h: dict, artifacts: Path | None, manifest: dict, mappings: dict, purpose="internal-review") -> Report:
+def validate_handoff(h: dict, artifacts: Path | None, manifest: dict, mappings: dict, purpose="internal-review",
+                     caps: dict | None = None) -> Report:
+    """caps: the capability contract (contracts/capabilities.json). None loads the committed one;
+    {} skips app-capability checks (unit tests of other rules only)."""
     rep = Report()
+    if caps is None:
+        caps = CAP.load_contract() if CAP.CONTRACT.is_file() else {}
     if h.get("schema") != HANDOFF_SCHEMA:
         rep.err(f"schema must be {HANDOFF_SCHEMA}")
         return rep
@@ -148,6 +176,15 @@ def validate_handoff(h: dict, artifacts: Path | None, manifest: dict, mappings: 
     _need(comp, ["apps", "gltf", "max_texture_px"], "compatibility", rep)
     if not comp.get("apps") or not isinstance(comp.get("gltf"), dict):
         rep.err("compatibility: name at least one consuming app and a gltf section")
+    decodable = None
+    if caps and comp.get("apps"):
+        decodable, cerrs = CAP.compatible_extensions(caps, comp["apps"])
+        for e in cerrs:
+            rep.err(e)
+        allowed = set((comp.get("gltf") or {}).get("extensions_allowed", []))
+        if decodable is not None and allowed - decodable:
+            rep.err(f"compatibility: extensions_allowed {sorted(allowed - decodable)} are not decodable by every target app "
+                    f"({', '.join(comp['apps'])}); see infra/contracts/capabilities.json")
 
     # identity mapping: the app identity defaults to the production identity; anything else needs approval
     app_ident = h.get("app_identity", ident)
@@ -186,6 +223,18 @@ def validate_handoff(h: dict, artifacts: Path | None, manifest: dict, mappings: 
                     rep.err(f"{where}: manifest source_commit {rec['source_commit'][:12]} != handoff source {str(src.get('commit'))[:12]}")
         elif f.get("role") in GLB_ROLES:
             rep.err(f"{where}: runtime geometry must reference its bmprod manifest_asset_id")
+        if mid and manifest.get(mid) is not None and f.get("role") in GLB_ROLES | {"navigation", "master"}:
+            canon, why = classify_role(manifest[mid])
+            ov = f.get("role_override") or {}
+            if canon != f.get("role"):
+                if ov.get("reason") and str(ov.get("approved_by", "")).startswith("https://github.com/SacredRebel/"):
+                    rep.notes.append(f"{where}: role {f.get('role')} overrides manifest classification {canon} ({ov['reason']})")
+                else:
+                    rep.err(f"{where}: role {f.get('role')} disagrees with the manifest classification {canon or 'unclassifiable'} "
+                            f"({why}); fix the name/category in bmprod or add role_override {{reason, approved_by}}")
+    for role, fs in roles.items():
+        if role in {"lod-0", "lod-1", "lod-2", "collision"} and len(fs) > 1:
+            rep.err(f"files: {len(fs)} files claim {role} ({', '.join(str(x.get('path')) for x in fs)}); one per role")
     for need in ("lod-0", "collision"):
         if need not in roles:
             rep.err(f"files: missing required role {need}")
@@ -205,10 +254,21 @@ def validate_handoff(h: dict, artifacts: Path | None, manifest: dict, mappings: 
         p = a.get("position")
         if not (isinstance(p, list) and len(p) == 3 and all(isinstance(x, (int, float)) and math.isfinite(x) for x in p)):
             rep.err(f"{where}: position must be three finite numbers (metres)")
+        if a.get("kind") == "door":
+            d = a.get("door")
+            if d is None:
+                msg = f"{where}: door anchor without door {{leaf, opening_id}}; dynamic-door test applicability unknown"
+                (rep.err if purpose == "production" else rep.notes.append)(msg)
+            elif not (isinstance(d, dict) and d.get("leaf") in DOOR_LEAVES):
+                rep.err(f"{where}: door.leaf must be one of {sorted(DOOR_LEAVES)} (none = open threshold, no moving leaf)")
     kinds = {a.get("kind") for a in anchors}
     for need in ("spawn", "door"):
         if need not in kinds:
             rep.err(f"anchors: need at least one {need} anchor")
+    frame = h.get("anchor_frame", "gltf-scene")
+    if frame != "gltf-scene":
+        rep.err("anchor_frame must be gltf-scene (Y-up metres after node transforms; convert Blender Z-up with "
+                "twin/asset-preflight.mjs sourceToGLTF before handing off)")
 
     if artifacts is None:
         rep.err("artifacts: no directory given; a handoff is only valid against the actual bytes")
@@ -236,6 +296,15 @@ def validate_handoff(h: dict, artifacts: Path | None, manifest: dict, mappings: 
                 rep.err(f"{f['path']}: invalid GLB: {e}")
                 continue
             measured[f["path"]] = g
+            if not g["default_scene_nodes"]:
+                rep.err(f"{f['path']}: no default scene with nodes (three.js would return gltf.scene undefined)")
+            for img in g["images"]:  # external images: measure the declared file itself
+                if img.get("uri") and not str(img["uri"]).startswith("data:") and "width" not in img:
+                    dep = p.parent / img["uri"]
+                    if dep.is_file():
+                        size = _image_size(dep.read_bytes()[:65536])
+                        if size:
+                            img.update(width=size[0], height=size[1], format=size[2])
             for uri in g["external_uris"]:
                 if uri.startswith("data:"):
                     continue
@@ -248,19 +317,46 @@ def validate_handoff(h: dict, artifacts: Path | None, manifest: dict, mappings: 
             unsupported = set(g["extensions_required"]) - set(comp.get("gltf", {}).get("extensions_allowed", []))
             if unsupported:
                 rep.err(f"{f['path']}: requires extensions not allowed by compatibility: {sorted(unsupported)}")
+            if decodable is not None:
+                silent = set(g["extensions_used"]) - decodable
+                if silent:
+                    rep.err(f"{f['path']}: uses {sorted(silent)}, which not every target app decodes "
+                            f"(a used-but-unsupported extension renders differently per app)")
+            for app in (comp.get("apps") or []) if caps else []:
+                lim = CAP.app_limits(caps, app)
+                if lim.get("max_file_bytes") and f.get("bytes", 0) > lim["max_file_bytes"]:
+                    rep.err(f"{f['path']}: {f['bytes']} bytes exceeds {app} limit {lim['max_file_bytes']}")
+                if g["images"] and lim.get("max_texture_px") == 0:
+                    rep.err(f"{f['path']}: {len(g['images'])} embedded image(s); {app} accepts none ({lim.get('embedded_images')})")
+                big = [i for i in g["images"] if max(i.get("width", 0), i.get("height", 0)) > (lim.get("max_texture_px") or 1 << 30)]
+                if big and lim.get("max_texture_px"):
+                    rep.err(f"{f['path']}: {len(big)} texture(s) larger than {app} max {lim['max_texture_px']} px")
+            cap_px = comp.get("max_texture_px")
+            over = [i for i in g["images"] if isinstance(cap_px, int) and max(i.get("width", 0), i.get("height", 0)) > cap_px]
+            if over:
+                rep.err(f"{f['path']}: {len(over)} texture(s) exceed the declared max_texture_px {cap_px}")
+            unmeasured = [i["index"] for i in g["images"] if "width" not in i]
+            if unmeasured:
+                rep.err(f"{f['path']}: image(s) {unmeasured} have no measurable dimensions")
             if f.get("triangles") is not None and f["triangles"] != g["triangles"]:
                 rep.err(f"{f['path']}: triangles {g['triangles']} != declared {f['triangles']}")
-    # anchors must sit inside the lod-0 bounds (+ tolerance) when untransformed bounds are known
-    lod0 = roles.get("lod-0", [{}])[0].get("path")
-    b = measured.get(lod0, {}).get("bounds") if lod0 else None
+    # anchors must sit inside the world-space, index-referenced bounds of lod-0 (+ ground, where spawns often are)
+    scene_files = [x.get("path") for r in ("lod-0", "ground") for x in roles.get(r, [])]
+    got = [measured.get(p) for p in scene_files if p in measured]
+    b = union_bounds([g.get("world_bounds") for g in got]) if got and all(g.get("world_bounds") for g in got) else None
     tol = float(h.get("anchor_tolerance_m", 2.0))
     if b:
+        outside = 0
         for a in anchors:
             p = a.get("position") or []
             if len(p) == 3 and not all(b["min"][k] - tol <= p[k] <= b["max"][k] + tol for k in range(3)):
-                rep.err(f"anchor {a.get('id')}: outside lod-0 bounds by more than {tol} m")
-    elif lod0 in measured:
-        rep.notes.append("lod-0 has node transforms; anchor bounds check deferred to the application collision test")
+                rep.err(f"anchor {a.get('id')}: outside lod-0/ground world bounds by more than {tol} m")
+                outside += 1
+        rep.notes.append(f"anchors: {len(anchors) - outside}/{len(anchors)} inside world bounds "
+                         f"{[round(x, 3) for x in b['min']]}..{[round(x, 3) for x in b['max']]} at {tol} m")
+    elif got:
+        rep.err("anchors: lod-0 world bounds could not be measured (quantized/compressed positions); "
+                "hand off an uncompressed lod-0 or measure in the application collision test")
     rep.notes.append(f"measured {len(measured)} GLB(s): " + ", ".join(f"{k} {v['triangles']} tris" for k, v in measured.items()))
     return rep
 
@@ -296,7 +392,7 @@ def validate_receipt(r: dict, h: dict, artifacts: Path | None, evidence: Path | 
     if imp.get("status") not in {"succeeded", "failed"}:
         rep.err("import.status must be succeeded|failed")
     tests = {t.get("name"): t for t in r["tests"]}
-    for name in REQUIRED_TESTS:
+    for name in required_tests(h):
         if name not in tests:
             rep.err(f"tests: missing {name} (record not-run or blocked explicitly)")
     for t in r["tests"]:
@@ -320,13 +416,20 @@ def validate_receipt(r: dict, h: dict, artifacts: Path | None, evidence: Path | 
     if not isinstance(r["defects"], list):
         rep.err("defects must be a list (empty when none)")
     if r.get("overall") == "accepted":
-        if imp.get("status") != "succeeded" or any(tests.get(n, {}).get("status") != "passed" for n in REQUIRED_TESTS):
+        if imp.get("status") != "succeeded" or any(tests.get(n, {}).get("status") != "passed" for n in required_tests(h)):
             rep.err("overall accepted requires a successful import and every required test passed")
         if any(d.get("severity") == "blocking" for d in r["defects"]):
             rep.err("overall accepted with a blocking defect open")
         if not r["screenshots"]:
             rep.err("overall accepted without screenshots")
     return rep
+
+
+def required_tests(h: dict) -> list[str]:
+    """load/render/collision/navigation always; doors only when a door has a moving leaf.
+    An open threshold (door.leaf none) is a door anchor for arrival and routing but has nothing to swing."""
+    moving = any(a.get("kind") == "door" and (a.get("door") or {}).get("leaf", "unknown") != "none" for a in h.get("anchors", []))
+    return REQUIRED_TESTS + (["doors"] if moving else [])
 
 
 def _check_evidence(e, evidence: Path | None, where, rep, png=False):
@@ -369,7 +472,7 @@ def consume(h: dict, artifacts: Path, app: str, manifest: dict, mappings: dict) 
         "app": {"repo": f"SacredRebel/{app}", "commit": commit},
         "acceptance_level": "mocked",
         "import": {"status": "succeeded", "stage": "container", "detail": {k: {x: v[x] for x in ("triangles", "meshes", "materials")} for k, v in measured.items()}},
-        "tests": [{"name": n, "status": "not-run", "reason": "requires the application run; fill with evidence"} for n in REQUIRED_TESTS],
+        "tests": [{"name": n, "status": "not-run", "reason": "requires the application run; fill with evidence"} for n in required_tests(h)],
         "performance": [], "screenshots": [], "defects": [],
         "consumer": {"lane": "claude-application", "tool": "infra/lemuria handoff consume"},
         "overall": "incomplete",
@@ -377,36 +480,37 @@ def consume(h: dict, artifacts: Path, app: str, manifest: dict, mappings: dict) 
     return rep, receipt
 
 
-ROLE_FROM_MANIFEST = [("-ground-collision", "ground-collision"), ("-collision", "collision"), ("-mobile", "lod-1"), ("-ground", "ground")]
-
-
 def draft(identity: str, version: str, manifest: dict) -> dict:
     """Producer-side skeleton filled only from the bmprod manifest. Anchors, compatibility and the
-    artifact location are left for the producer to state; validate refuses the draft until they are."""
+    artifact location are left for the producer to state; validate refuses the draft until they are.
+    Roles come from classify_role; an unclassifiable runtime export stops the draft (fail closed)."""
     recs = [r for r in manifest.values() if r["identity"] == identity and r["version"] == version]
     if not recs:
         raise SystemExit(f"{identity}@{version} is not in the manifest")
-    files = []
+    files, problems = [], []
     for r in recs:
-        if r["category"] == "geometry-export" or r["category"] == "collision-export":
-            stem = Path(r["file"]).stem
-            role = next((ro for suf, ro in ROLE_FROM_MANIFEST if stem.endswith(suf)), "lod-0")
-        elif r["category"] == "navigation-metadata":
-            role = "navigation"
-        elif r["category"] == "blender-master":
-            role = "master"
-        else:
+        role, why = classify_role(r)
+        if role is None:
+            if r.get("category") in ("geometry-export", "collision-export"):
+                problems.append(f"{r['asset_id']}: {why}")
             continue
-        files.append({"role": role, "path": r["file"], "sha256": r["sha256"], "bytes": r["bytes"], "manifest_asset_id": r["asset_id"]})
+        files.append({"role": role, "path": r["file"], "sha256": r["sha256"], "bytes": r["bytes"],
+                      "manifest_asset_id": r["asset_id"], "role_reason": why})
+    if problems:
+        raise SystemExit("cannot classify runtime exports (rename, or set role explicitly in the handoff):\n  " + "\n  ".join(problems))
     runtime = {f["manifest_asset_id"] for f in files}
     commits = {r.get("source_commit") for r in recs if r["asset_id"] in runtime}
-    reviews = {r["review"]["status"] if isinstance(r["review"], dict) else r["review"] for r in recs if r["asset_id"] in runtime}
+    reviews = {_review_status(r) for r in recs if r["asset_id"] in runtime}
     return {"schema": HANDOFF_SCHEMA, "identity": identity, "version": version,
             "source": {"repo": "SacredRebel/black-mountain-spatial", "commit": commits.pop() if len(commits) == 1 else None},
             "units": {"length": "m", "up": "+Y", "forward": "+Z", "handedness": "right"},
-            "files": sorted(files, key=lambda f: f["role"]), "anchors": [],
+            "files": sorted(files, key=lambda f: (f["role"], f["path"])), "anchors": [], "anchor_frame": "gltf-scene",
             "review": {"status": reviews.pop() if len(reviews) == 1 else None},
             "compatibility": {}, "artifact_location": {}, "producer": {"lane": "codex-production"}}
+
+
+def _review_status(rec: dict):
+    return rec["review"]["status"] if isinstance(rec.get("review"), dict) else rec.get("review")
 
 
 def _load_mappings(path: Path | None) -> dict:

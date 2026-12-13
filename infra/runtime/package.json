@@ -1,0 +1,17 @@
+{
+  "name": "lemuria-infra-runtime",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Runtime load harness and asset benchmarks. Versions are exact and match what the apps pin (three 0.176.0 in playground-app and lemuria-worlds, 0.170.0 in the twin; meshoptimizer 0.18.1) and infra/tools.lock.json (glTF Transform 4.5.1).",
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "three": "0.176.0",
+    "three-0170": "npm:three@0.170.0",
+    "meshoptimizer": "0.18.1",
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@gltf-transform/cli": "4.5.1"
+  }
+}

@@ -19,3 +19,9 @@ description: Check, locate and preserve production assets with content hashes an
   - `bmprod-private-review-v36` is ON HOLD until Paul confirms external automation and names the receiver. Do not upload, tag or create a release.
   - Never move masters or restricted files to any other destination: no chat uploads, gists, public repos or CI artifacts used as storage.
 - Founder Drive folder deliveries follow the existing authorization in #33. This toolset has no Drive access.
+
+## Handoff roles, anchors and compatibility (V43-C)
+
+- Roles come from `classify_role` (see `infra/README.md`, "V43-C"). `draft` refuses an export it cannot classify; never hand-edit a role to silence it. Use `role_override {reason, approved_by}` only with an owner URL.
+- Anchors are glTF scene space (Y-up metres after node transforms) and are checked against the vertices lod-0 and ground actually index. Each door anchor states `door.leaf`: `none` for an open threshold, else `hinged`, `sliding` or `pocket` (adds a required `doors` receipt test).
+- `compatibility.apps` must list only apps that load GLBs and decode every extension the files use (`infra/lemuria capabilities show <app>`). For the twin that means no extensions and no embedded images.
