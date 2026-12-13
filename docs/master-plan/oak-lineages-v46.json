@@ -1,0 +1,44 @@
+{
+ "schema": "bm-lineage-comparison/1",
+ "revision": "V46-A",
+ "decision": "D1 (owner): choose the canonical Oak Sanctuary lineage. This file does NOT choose; it records what each lineage is, what was re-measured in this session, and what must survive whichever is chosen.",
+ "identity": "bm-estate/oak-sanctuary",
+ "measured_this_session": {
+  "environment": "Python 3, NumPy, no Blender; builds into /tmp, no binaries committed",
+  "v42": {"source": "v42/arch-oak 110622d5a1a676a4ed3112254cf9d4239731e698", "command": "python3 models/oak-sanctuary/v34/build_oak_v34.py OUT --obj",
+          "scene_bin_sha256": "7e65e400accecce53e777eaa2e9315251f6950b306e099ecee9a08e9577b4243 (matches the V42-A handoff)",
+          "enclosed_m2": {"ground": 692.18, "upper": 422.85, "total": 1115.03, "target": 1114.84},
+          "rooms": 29, "doors": 26, "door_normals_unit": 26, "components": 109, "materials": 50, "zero_area_triangles_removed": 3678,
+          "door_crossing": "qa/oak_door_crossing.py: blocked [] (0 of 26)", "connectivity": "qa/oak_connectivity.py plan_data.json: unreachable []",
+          "stair": {"risers": 20, "riser_m": 0.175, "going_m": 0.29, "width_m": 1.3, "2R+G_m": 0.64, "rise_total_m": 3.5},
+          "furniture_placement_warnings": []},
+  "v35c_86b8951": {"source": "v35/c-oak-organic 86b8951a9c5ccc32e9640dba566012282437474f", "command": "python3 -I models/oak-sanctuary/v35c/build_oak_v35c.py OUT --no-veg",
+          "enclosed_m2": {"ground": 689.28, "upper": 425.45, "total": 1114.73, "target": 1114.84},
+          "rooms": 18, "openings": 44, "components": 72, "materials": 58, "roof": "single field: shell eave + wing band, fascia 692 segments; south gallery soffit 7.40 m, top 7.90 m",
+          "furniture_check": "qa/furniture_check.py: 29 checked, 0 failing", "door_crossing": "not run: program.json carries openings in openings.json, not the V42 door schema"}
+ },
+ "lineages": [
+  {"id": "L-RECT", "source": "PR #12 fac0ef3 models/oak-sanctuary/build_oak.py (V18/V21)", "form": "36 x 18 m rectilinear, two storeys", "enclosed_m2": 1114.84, "role": "program origin (area target)", "status": "superseded as form; area target kept by every later lineage"},
+  {"id": "L-PILOT", "source": "v34/arch-oak-organic-pilot 301b7e2", "form": "crescent around a natural swimming pond, elliptical vaulted great room", "enclosed_m2": 1114.73, "role": "organic form origin", "known_defect": "south gallery slot 0.635 m vertical between shell eave and wing roof"},
+  {"id": "L-V42", "source": "e91e021 (V35 completion) -> 13dd765 (V41) -> 110622d (V42)", "author": "Claude architecture lane", "gallery_junction": "glulam colonnade + curved ring beam; wing roof runs into the vault shell with a bronze box gutter",
+   "program_depth": "27 named rooms + 2 residual, 26 doors with unit normals, furniture-aware door crossing 0 blocked, 109 components, bm-material-spec/1 (50)", "codex_status": "V42-B probes ran on V41; P1 rebuild of V42 pending"},
+  {"id": "L-V35C", "source": "86b8951 (v35/c-oak-organic)", "author": "Claude (separate V35-C session)", "gallery_junction": "one closed roof field (sedum top, cedar soffit, welded fascias, cricket to 1.7 % falls)",
+   "program_depth": "18 rooms, 44 openings, 72 components, 511 planting records, 0 sub-threshold faces, 0 non-manifold edges", "codex_status": "named by Codex V43 as the alternate to reconcile, not merge"},
+  {"id": "L-R10", "source": "Codex R10 73f23d7 (private)", "author": "Codex", "gallery_junction": "unknown here", "program_depth": "unknown here: P3 asks Codex for the decision list (stair, colonnade/ring beam, light slot, olives, plunge, west bench, sliders)",
+   "codex_status": "44 warning dispositions open (V43)", "note": "not readable in this session; nothing about it is asserted"}
+ ],
+ "difference_that_matters": "L-V42 and L-V35C resolve the same south-gallery roof defect in two incompatible ways (colonnade + ring beam + gutter vs one continuous roof field). L-V42 carries the deeper interior program (29 vs 18 rooms) and the door schema the consumers use; L-V35C carries the cleaner roof topology and the planting register. Whichever is chosen, the other's strength is a candidate port, not a merge.",
+ "preserve_whichever_is_chosen": [
+  "1,114.84 m2 enclosed target (measured within 0.2 m2), two storeys, 3.5 m floor-to-floor",
+  "crescent around the natural swimming pond; elliptical double-height great room 17 x 13 m with oculus",
+  "step-free guest suite 1 on the ground floor (62 m2 bedroom, 13 m2 bath, 7.5 m2 vestibule)",
+  "stair 20 risers x 0.175 m, going 0.29 m, 1.3 m wide",
+  "door schema with unit normals and the furniture-aware door crossing gate (0 blocked at 0.37 m and 0.27 m)",
+  "zero-area triangle removal at write time and remapped component ranges",
+  "component contract: one OBJ object per component; bm_component + props read by production/bmtk/docs.py",
+  "bm-material-spec/1 physical specifications (limestone coursing, cedar, bronze, travertine)",
+  "no parcel placement; synthetic site; binaries out of the public repository",
+  "closed, consistently wound roof assembly with no slot at the south gallery (L-V35C proves it is achievable)"
+ ],
+ "finding_v46": {"id": "OAK-V46-DOORW", "detail": "DOOR-G (entry hall / powder room) is 0.80 m clear, below the 0.815 m (32 in) accessible clear width; it serves the step-free ground floor. DOOR-G-5/G-6 (steam, sauna) and DOOR-U-6 (upper WC) are also 0.80 m. Proposed as conditional item OAK-C9 in oak-conditional-improvements-v46.json; not changed in the generator (A1 is gated on D1)."}
+}

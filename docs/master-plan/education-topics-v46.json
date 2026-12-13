@@ -1,0 +1,92 @@
+{
+ "schema": "bm-education-topics/1",
+ "revision": "V46-A",
+ "status": "architectural content for the existing Lemuria Worlds mission owners to adopt or reject; not a mission engine, award or scoring system",
+ "rules": [
+  "each anchor names a topic id below, a facility room or exterior point, and the architectural component that demonstrates it",
+  "facts are general and sourced to public guidance; site-specific figures (water supply, yields, energy output) are NOT claimed for Black Mountain",
+  "no culturally sensitive or archaeological content; Indigenous knowledge is presented only through content approved in tribal consultation (none exists yet)"
+ ],
+ "topics": [
+  {"id": "regenerative-farming",
+   "title": "Regenerative farming",
+   "summary": "Farming that rebuilds soil: keep the ground covered, keep living roots in it all year, disturb it as little as possible, grow diverse crops and return organic matter as compost.",
+   "facts": [
+    "Cover crops grown between cash crops protect bare soil from erosion and feed soil life through their roots.",
+    "Reduced tillage leaves soil structure and fungal networks intact, which helps the soil hold water.",
+    "Compost returns nutrients and organic matter to fields instead of sending crop residue to landfill."
+   ],
+   "components": ["market barn", "packing shed", "greenhouses", "compost yard", "hedgerows"],
+   "sources": ["USDA NRCS soil health principles"]},
+  {"id": "permaculture",
+   "title": "Permaculture design",
+   "summary": "Designing a place so that elements support each other: the things visited most sit closest to the home or work centre, and plantings are layered like a woodland edge.",
+   "facts": [
+    "Zones 0-5 place daily-use gardens beside buildings and leave the outermost zone wild.",
+    "A food forest stacks canopy trees, shrubs, herbs and ground cover in one planting.",
+    "Hedgerows of native shrubs shelter crops from wind and give pollinators food and nesting habitat."
+   ],
+   "components": ["courtyard gardens", "food forest", "hedgerows", "kitchen gardens"],
+   "sources": ["Mollison, Permaculture: A Designers' Manual (1988)"]},
+  {"id": "sustainable-construction",
+   "title": "Sustainable and fire-resilient construction",
+   "summary": "Low-carbon, durable materials that suit a hot, dry, wildfire-prone climate: heavy earthen walls, timber from managed sources, non-combustible roofs and protected openings.",
+   "facts": [
+    "Rammed earth and thick clay plaster walls store heat by day and release it at night, evening out indoor temperatures.",
+    "California's wildland-urban interface rules (Building Code Chapter 7A) require ignition-resistant roofs, vents and exterior materials in high fire hazard zones.",
+    "Class A roof coverings such as metal and tile give the highest rated resistance to burning embers."
+   ],
+   "components": ["rammed-earth walls", "clay plaster", "standing-seam metal roof", "timber frame", "stone plinth"],
+   "sources": ["California Building Code Chapter 7A", "CAL FIRE defensible space guidance"]},
+  {"id": "water-conservation",
+   "title": "Water conservation",
+   "summary": "Every drop counts on a ranch with limited groundwater: catch rain from roofs, irrigate by drip, plant natives that need little summer water and slow stormwater so it soaks in.",
+   "facts": [
+    "One inch of rain on 1,000 square feet of roof yields about 623 gallons.",
+    "Drip irrigation puts water at the root zone and loses far less to evaporation and runoff than overhead sprinklers.",
+    "Bioswales are shallow planted channels that slow and filter runoff from paths and parking."
+   ],
+   "components": ["roof gutters and cisterns", "drip-irrigated beds", "bioswale parking", "restored ponds"],
+   "sources": ["EPA WaterSense", "Ventura County stormwater guidance"]},
+  {"id": "renewable-energy",
+   "title": "Renewable energy and storage",
+   "summary": "Solar panels on roofs and low racks make electricity by day; batteries store it for evening and for outages; each cluster can keep running when the grid is down.",
+   "facts": [
+    "Photovoltaic panels convert sunlight directly into direct-current electricity; an inverter turns it into household alternating current.",
+    "Battery systems are kept in non-combustible enclosures with clearances from buildings for fire safety.",
+    "Agrivoltaics shares land between solar arrays and crops or grazing."
+   ],
+   "components": ["roof PV", "battery and inverter enclosure", "ground-mounted array"],
+   "sources": ["U.S. DOE Solar Energy Technologies Office", "NFPA 855 (stationary energy storage)"]},
+  {"id": "native-ecology",
+   "title": "Native ecology of the Upper Ojai",
+   "summary": "Oak woodland, chaparral and the Lion Canyon creek corridor are home to the ranch's wildlife; buildings work around old oaks and stay back from the creek.",
+   "facts": [
+    "Coast live oak (Quercus agrifolia) and valley oak (Quercus lobata) support hundreds of insect species that feed birds.",
+    "Chaparral shrubs such as toyon (Heteromeles arbutifolia) and coffeeberry (Frangula californica) are adapted to summer drought and fire.",
+    "Southern California steelhead (Oncorhynchus mykiss) are federally endangered; Lion Canyon creek is mapped critical habitat in the project's sources."
+   ],
+   "components": ["oak preservation zones", "native meadow", "riparian buffer", "wildlife-permeable fencing"],
+   "sources": ["Ventura County Tree Protection Ordinance", "NOAA Fisheries southern California steelhead", "docs/land-and-program-framework.md"]},
+  {"id": "community-stewardship",
+   "title": "Community stewardship",
+   "summary": "Living with fire, water and land as neighbours: shared defensible space, dark skies, quiet trails and agreements that keep most of the ranch open.",
+   "facts": [
+    "California defensible space has three zones around a building: Zone 0 (0-5 ft, ember-resistant), Zone 1 (5-30 ft, lean, clean and green), Zone 2 (30-100 ft, reduced fuel).",
+    "Fully shielded outdoor lights aimed down, at warm colour temperatures, protect night skies and nocturnal wildlife.",
+    "Conservation of the steep land as trails and habitat keeps the ranch's highest-value ecology intact."
+   ],
+   "components": ["defensible space rings", "Dark Sky fixtures", "trail stations", "fire-water tanks"],
+   "sources": ["CAL FIRE defensible space zones", "DarkSky International lighting principles"]},
+  {"id": "creative-production",
+   "title": "Creative production",
+   "summary": "How films and immersive media are made on a working ranch: stages, LED volumes, edit suites and the people who run them, alongside farms and open land.",
+   "facts": [
+    "An LED volume surrounds actors with large LED walls that show real-time rendered backgrounds, lighting the scene and replacing many location shoots.",
+    "Sound stages are acoustically isolated boxes so outdoor noise does not reach the recording.",
+    "Editing, colour and sound mixing happen in quiet, controlled-light suites near the stage."
+   ],
+   "components": ["soundstage", "LED volume", "edit and review suite", "control room"],
+   "sources": ["Majestic Studios production study (models/majestic-studios)"]}
+ ]
+}

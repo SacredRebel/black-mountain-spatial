@@ -1,0 +1,6696 @@
+{
+ "schema": "bm-phase-massing/1",
+ "revision": "V46-A",
+ "phase": 1,
+ "source": "docs/master-plan/phase1-designs-v42.json (V42-A)",
+ "status": "concept plans and massing for internal review; not placed, engineered or entitled; code objectives need professional validation",
+ "checks": {
+  "area_tolerance": 0.03,
+  "min_room_dimension_m": 1.525,
+  "door_approach_m": 1.5,
+  "hay_barn_separation_m": 15.01,
+  "farmworker_units": 4
+ },
+ "consumers": {
+  "codex": "rebuild each building from rooms[].rect_m, exterior_m, roof and doors[]; OBJ is a reference, not a production asset",
+  "worlds": "experience.* are hints for the existing Worlds owners; no game identity or mission record is created here"
+ },
+ "packages": [
+  {
+   "id": "bm-program/l-farm-stand",
+   "v42_packages": [
+    "bm-program/l-farm-stand"
+   ],
+   "element": "L",
+   "permit_path": [
+    "ZC (small ag sales facility <= 400 sf)"
+   ],
+   "totals": [
+    {
+     "package": "bm-program/l-farm-stand",
+     "v42_enclosed_m2": 33.0,
+     "plan_enclosed_m2": 33.0,
+     "ok": true,
+     "threshold_recheck": {
+      "limit": "small_ag_sales_m2",
+      "limit_m2": 37.2,
+      "plan_m2": [
+       33.0
+      ],
+      "ok": true
+     }
+    }
+   ],
+   "buildings": [
+    {
+     "id": "bm-program/l-farm-stand/stand",
+     "name": "Farm stand",
+     "use": "small agricultural sales",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 7.5,
+      "depth_D": 4.4,
+      "eave": 3.2,
+      "ridge": 4.12,
+      "floor_to_floor": 3.4
+     },
+     "roof": "gable",
+     "glazing": "punched",
+     "materials": [
+      "oak",
+      "limestone plinth",
+      "zinc",
+      "glass"
+     ],
+     "rooms": [
+      {
+       "id": "FS-01",
+       "name": "Sales room",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 26.0,
+       "rect_m": [
+        -3.75,
+        -2.2,
+        2.159,
+        2.2
+       ],
+       "plan_area_m2": 26.0,
+       "note": "north-lit; produce tables on the arrival side"
+      },
+      {
+       "id": "FS-02",
+       "name": "Cold display and store",
+       "kind": "cold",
+       "level": 0,
+       "area_m2": 7.0,
+       "rect_m": [
+        2.159,
+        -2.2,
+        3.75,
+        2.2
+       ],
+       "plan_area_m2": 7.0,
+       "note": "walk-in cooler"
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/l-farm-stand/stand:D01",
+       "between": [
+        "FS-01",
+        "ext:front"
+       ],
+       "class": "public",
+       "leaf": "pair",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -0.795,
+        -2.2
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "main entrance under the porch"
+      },
+      {
+       "id": "bm-program/l-farm-stand/stand:D02",
+       "between": [
+        "FS-01",
+        "FS-02"
+       ],
+       "class": "standard",
+       "leaf": "insulated",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        2.159,
+        0.0
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": "cooler door"
+      },
+      {
+       "id": "bm-program/l-farm-stand/stand:D03",
+       "between": [
+        "FS-02",
+        "ext:back"
+       ],
+       "class": "standard",
+       "leaf": "insulated",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        2.955,
+        2.2
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "delivery door"
+      }
+     ],
+     "windows": [
+      {
+       "room": "FS-01",
+       "facade": "front",
+       "centre": -0.8,
+       "width_m": 2.36,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "FS-01",
+       "facade": "back",
+       "centre": -0.8,
+       "width_m": 2.36,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "FS-01",
+       "facade": "left",
+       "centre": 0.0,
+       "width_m": 1.76,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      }
+     ],
+     "covered_not_enclosed": [
+      {
+       "side": "front",
+       "length_m": 8.0,
+       "depth_m": 3.0,
+       "area_m2": 24.0,
+       "note": "oak porch, 24 m2 covered, not enclosed"
+      }
+     ],
+     "footprint_package_xy": [
+      [
+       -3.75,
+       -5.2
+      ],
+      [
+       3.75,
+       -5.2
+      ],
+      [
+       3.75,
+       2.2
+      ],
+      [
+       -3.75,
+       2.2
+      ]
+     ],
+     "checks": {
+      "W_m": 7.5,
+      "D_m": 4.4,
+      "levels": 1,
+      "gross_m2_by_level": [
+       33.0
+      ],
+      "schedule_m2_by_level": [
+       33.0
+      ],
+      "exterior_doors": 2,
+      "doors": 3,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    }
+   ],
+   "experience": {
+    "frame": "package local, m, Z up",
+    "arrival_sequence": [
+     "SR-150 turn-in",
+     "valley-oak allée",
+     "bioswale parking for 20",
+     "porch steps-free ramp at 1:20",
+     "sales room"
+    ],
+    "arrival_point": [
+     0,
+     -30
+    ],
+    "entrances": [
+     {
+      "building": "bm-program/l-farm-stand/stand",
+      "door": "bm-program/l-farm-stand/stand:D01",
+      "at": [
+       -0.8,
+       -2.2
+      ],
+      "outward_normal": [
+       0.0,
+       -1.0
+      ],
+      "accessible": true
+     }
+    ],
+    "routes": [
+     {
+      "id": "route:stand",
+      "from": "arrival",
+      "points": [
+       [
+        0,
+        -30
+       ],
+       [
+        -0.8,
+        -8.2
+       ],
+       [
+        -0.8,
+        -2.2
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     }
+    ],
+    "room_connections": [
+     [
+      "FS-01",
+      "ext:front",
+      "bm-program/l-farm-stand/stand:D01"
+     ],
+     [
+      "FS-01",
+      "FS-02",
+      "bm-program/l-farm-stand/stand:D02"
+     ],
+     [
+      "FS-02",
+      "ext:back",
+      "bm-program/l-farm-stand/stand:D03"
+     ]
+    ],
+    "stairs_and_lifts": [],
+    "cameras": [
+     {
+      "id": "cam:stand:approach",
+      "pos": [
+       -0.8,
+       -24.2,
+       1.7
+      ],
+      "target": [
+       -0.8,
+       -2.2,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": "approach from SR-150"
+     },
+     {
+      "id": "cam:stand:FS-01",
+      "pos": [
+       -0.8,
+       -1.4,
+       1.6
+      ],
+      "target": [
+       -0.8,
+       0.0,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": "sales room interior"
+     }
+    ],
+    "landmarks": [
+     "valley-oak allée",
+     "porch with produce crates",
+     "farm fields behind"
+    ],
+    "interaction_opportunities": [
+     {
+      "target": "FS-01",
+      "kind": "browse",
+      "description": "produce tables with seasonal crops and their farm origin",
+      "anchor": [
+       -0.8,
+       0.0,
+       0.9
+      ]
+     },
+     {
+      "target": "exterior",
+      "kind": "sit",
+      "description": "porch bench in the shade",
+      "anchor": [
+       0,
+       -7.0,
+       0.9
+      ]
+     }
+    ],
+    "education": [
+     {
+      "topic": "regenerative-farming",
+      "target": "FS-01",
+      "component": "produce tables",
+      "point_of_interest": "What is in season and how it was grown on the market farm",
+      "anchor": [
+       -0.8,
+       0.0,
+       0.9
+      ]
+     },
+     {
+      "topic": "water-conservation",
+      "target": "exterior",
+      "component": "bioswale parking",
+      "point_of_interest": "The planted swale beside the parking that slows and cleans runoff",
+      "anchor": [
+       0,
+       -9.0,
+       0.9
+      ]
+     }
+    ],
+    "storytelling": "A small oak-and-stone building on the highway that says 'working farm' before anything else.",
+    "lighting": "porch: shielded downlights <= 3000 K; interior north light by day",
+    "identity_rule": "architectural ids only; no worlds-residence/* or game identity crosswalk"
+   },
+   "placement": {
+    "frame": "package local, m, Z up; NOT georeferenced",
+    "footprint_bbox_m": [
+     -3.8,
+     -5.2,
+     3.8,
+     2.2
+    ],
+    "pad_bbox_m": [
+     -6.8,
+     -8.2,
+     6.8,
+     5.2
+    ],
+    "building_footprint_m2": 33.0,
+    "defensible_space": "Zone 0 0-1.5 m non-combustible, Zone 1 to 9 m, Zone 2 to 30.5 m (100 ft) from each structure",
+    "fire_ring_bbox_m": [
+     -34.3,
+     -35.7,
+     34.3,
+     32.7
+    ],
+    "ground_contact": "slab on grade on a stone plinth, finished floor 0.15 m above grade with a 1:20 approach",
+    "max_pad_slope_pct": 5.0,
+    "accessible_route_max_running_slope_pct": 5.0,
+    "ramp_max_slope_pct": 8.33,
+    "access": "SR-150 frontage; parking and turn-in to Caltrans encroachment standards",
+    "outdoor_circulation": "accessible route from parking to every entrance; see experience.routes",
+    "landscape_assumptions": "valley-oak allée, bioswale parking, native meadow",
+    "placement_restrictions": [
+     "Caltrans scenic highway setback",
+     "OS-20 lot only per framework",
+     "enclosed area <= 400 sf (ZC)"
+    ],
+    "status": "no site placement; parcel, acreage, water, wildfire, geotechnical and entitlement items remain open"
+   },
+   "massing_obj": "OUTDIR/l-farm-stand.obj"
+  },
+  {
+   "id": "bm-program/l-trailhead",
+   "v42_packages": [
+    "bm-program/l-trailhead"
+   ],
+   "element": "L",
+   "permit_path": [
+    "ZC (natural park / trails) — restroom and septic subject to county EH"
+   ],
+   "totals": [
+    {
+     "package": "bm-program/l-trailhead",
+     "v42_enclosed_m2": 14.0,
+     "plan_enclosed_m2": 14.0,
+     "ok": true,
+     "threshold_recheck": null
+    }
+   ],
+   "buildings": [
+    {
+     "id": "bm-program/l-trailhead/restroom",
+     "name": "Trailhead restroom",
+     "use": "trailhead restroom",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 4.67,
+      "depth_D": 3.0,
+      "eave": 2.8,
+      "ridge": 3.55,
+      "floor_to_floor": 3.0
+     },
+     "roof": "shed",
+     "glazing": "clerestory",
+     "materials": [
+      "rammed earth",
+      "oak",
+      "corten"
+     ],
+     "rooms": [
+      {
+       "id": "TH-01",
+       "name": "Restroom A (single-user, accessible)",
+       "kind": "wet",
+       "level": 0,
+       "area_m2": 7.0,
+       "rect_m": [
+        -2.333,
+        -1.5,
+        0.0,
+        1.5
+       ],
+       "plan_area_m2": 7.0,
+       "note": ""
+      },
+      {
+       "id": "TH-02",
+       "name": "Restroom B (single-user, accessible)",
+       "kind": "wet",
+       "level": 0,
+       "area_m2": 7.0,
+       "rect_m": [
+        0.0,
+        -1.5,
+        2.333,
+        1.5
+       ],
+       "plan_area_m2": 7.0,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/l-trailhead/restroom:D01",
+       "between": [
+        "TH-01",
+        "ext:front"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -1.167,
+        -1.5
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/l-trailhead/restroom:D02",
+       "between": [
+        "TH-02",
+        "ext:front"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.167,
+        -1.5
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": ""
+      }
+     ],
+     "windows": [],
+     "covered_not_enclosed": [
+      {
+       "name": "Shade shelter",
+       "w_m": 6.0,
+       "d_m": 6.0,
+       "at": [
+        0.0,
+        -8.0
+       ],
+       "area_m2": 36.0,
+       "note": "36 m2 open steel-and-oak roof, not enclosed"
+      }
+     ],
+     "footprint_package_xy": [
+      [
+       -2.33,
+       -1.5
+      ],
+      [
+       2.33,
+       -1.5
+      ],
+      [
+       2.33,
+       1.5
+      ],
+      [
+       -2.33,
+       1.5
+      ]
+     ],
+     "checks": {
+      "W_m": 4.67,
+      "D_m": 3.0,
+      "levels": 1,
+      "gross_m2_by_level": [
+       14.0
+      ],
+      "schedule_m2_by_level": [
+       14.0
+      ],
+      "exterior_doors": 2,
+      "doors": 2,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    }
+   ],
+   "experience": {
+    "frame": "package local, m, Z up",
+    "arrival_sequence": [
+     "parking",
+     "trail map wall",
+     "shade shelter",
+     "restrooms",
+     "trail start"
+    ],
+    "arrival_point": [
+     0,
+     -30
+    ],
+    "entrances": [
+     {
+      "building": "bm-program/l-trailhead/restroom",
+      "door": "bm-program/l-trailhead/restroom:D01",
+      "at": [
+       -1.17,
+       -1.5
+      ],
+      "outward_normal": [
+       0.0,
+       -1.0
+      ],
+      "accessible": true
+     }
+    ],
+    "routes": [
+     {
+      "id": "route:restroom",
+      "from": "arrival",
+      "points": [
+       [
+        0,
+        -30
+       ],
+       [
+        -1.17,
+        -7.5
+       ],
+       [
+        -1.17,
+        -1.5
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     }
+    ],
+    "room_connections": [
+     [
+      "TH-01",
+      "ext:front",
+      "bm-program/l-trailhead/restroom:D01"
+     ],
+     [
+      "TH-02",
+      "ext:front",
+      "bm-program/l-trailhead/restroom:D02"
+     ]
+    ],
+    "stairs_and_lifts": [],
+    "cameras": [
+     {
+      "id": "cam:restroom:approach",
+      "pos": [
+       -1.17,
+       -23.5,
+       1.7
+      ],
+      "target": [
+       -1.17,
+       -1.5,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": "trailhead at morning"
+     }
+    ],
+    "landmarks": [
+     "trail map wall",
+     "steel-and-oak shade roof",
+     "bike racks and water station"
+    ],
+    "interaction_opportunities": [
+     {
+      "target": "exterior",
+      "kind": "read",
+      "description": "trail map wall with routes, distances and fire-season closures",
+      "anchor": [
+       0,
+       -8.0,
+       1.4
+      ]
+     },
+     {
+      "target": "exterior",
+      "kind": "refill",
+      "description": "water station",
+      "anchor": [
+       2.5,
+       -8.0,
+       0.9
+      ]
+     }
+    ],
+    "education": [
+     {
+      "topic": "native-ecology",
+      "target": "exterior",
+      "component": "trail map wall",
+      "point_of_interest": "The habitats along each trail: oak woodland, chaparral, creek corridor",
+      "anchor": [
+       0,
+       -8.0,
+       0.9
+      ]
+     },
+     {
+      "topic": "community-stewardship",
+      "target": "exterior",
+      "component": "fire-season notice",
+      "point_of_interest": "Defensible space and fire-season trail closures",
+      "anchor": [
+       0,
+       -8.0,
+       0.9
+      ]
+     }
+    ],
+    "storytelling": "Rammed-earth walls show their layers: the building is made from the ground the trails cross.",
+    "lighting": "no exterior light after dusk except shielded step lights",
+    "identity_rule": "architectural ids only; no worlds-residence/* or game identity crosswalk"
+   },
+   "placement": {
+    "frame": "package local, m, Z up; NOT georeferenced",
+    "footprint_bbox_m": [
+     -2.3,
+     -1.5,
+     2.3,
+     1.5
+    ],
+    "pad_bbox_m": [
+     -5.3,
+     -4.5,
+     5.3,
+     4.5
+    ],
+    "building_footprint_m2": 14.0,
+    "defensible_space": "Zone 0 0-1.5 m non-combustible, Zone 1 to 9 m, Zone 2 to 30.5 m (100 ft) from each structure",
+    "fire_ring_bbox_m": [
+     -32.8,
+     -32.0,
+     32.8,
+     32.0
+    ],
+    "ground_contact": "rammed earth on a concrete footing; restroom floor at grade",
+    "max_pad_slope_pct": 8.0,
+    "accessible_route_max_running_slope_pct": 5.0,
+    "ramp_max_slope_pct": 8.33,
+    "access": "public arrival road; on-site wastewater (county EH)",
+    "outdoor_circulation": "accessible route from parking to every entrance; see experience.routes",
+    "landscape_assumptions": "oak shade, bike racks, water station",
+    "placement_restrictions": [
+     "septic siting per county EH",
+     "Dark Sky"
+    ],
+    "status": "no site placement; parcel, acreage, water, wildfire, geotechnical and entitlement items remain open"
+   },
+   "massing_obj": "OUTDIR/l-trailhead.obj"
+  },
+  {
+   "id": "bm-program/h-market-farm",
+   "v42_packages": [
+    "bm-program/h-market-barn",
+    "bm-program/h-packing",
+    "bm-program/h-greenhouses"
+   ],
+   "element": "H",
+   "permit_path": [
+    "ZC (ag structure <= 20,000 sf)",
+    "ZC (processing of locally grown food <= 20,000 sf)",
+    "ZC (ag structures <= 20,000 sf)"
+   ],
+   "totals": [
+    {
+     "package": "bm-program/h-market-barn",
+     "v42_enclosed_m2": 530.0,
+     "plan_enclosed_m2": 530.0,
+     "ok": true,
+     "threshold_recheck": {
+      "limit": "ag_structure_m2",
+      "limit_m2": 1858.1,
+      "plan_m2": [
+       530.0
+      ],
+      "ok": true
+     }
+    },
+    {
+     "package": "bm-program/h-packing",
+     "v42_enclosed_m2": 280.0,
+     "plan_enclosed_m2": 280.0,
+     "ok": true,
+     "threshold_recheck": {
+      "limit": "food_processing_m2",
+      "limit_m2": 1858.1,
+      "plan_m2": [
+       280.0
+      ],
+      "ok": true
+     }
+    },
+    {
+     "package": "bm-program/h-greenhouses",
+     "v42_enclosed_m2": 900.0,
+     "plan_enclosed_m2": 900.0,
+     "ok": true,
+     "threshold_recheck": {
+      "limit": "ag_structure_m2",
+      "limit_m2": 1858.1,
+      "plan_m2": [
+       300.0,
+       300.0,
+       300.0
+      ],
+      "ok": true
+     }
+    }
+   ],
+   "buildings": [
+    {
+     "id": "bm-program/h-market-barn/barn",
+     "name": "Market farm barn",
+     "use": "agricultural structure",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 29.44,
+      "depth_D": 18.0,
+      "eave": 5.8,
+      "ridge": 9.6,
+      "floor_to_floor": 6.0
+     },
+     "roof": "gable",
+     "glazing": "punched",
+     "materials": [
+      "glulam oak",
+      "zinc standing seam with PV",
+      "corten",
+      "glass"
+     ],
+     "rooms": [
+      {
+       "id": "MB-01",
+       "name": "Equipment bay (3 drive-through bays)",
+       "kind": "service",
+       "level": 0,
+       "area_m2": 320.0,
+       "rect_m": [
+        -14.722,
+        -9.0,
+        3.056,
+        9.0
+       ],
+       "plan_area_m2": 320.0,
+       "note": ""
+      },
+      {
+       "id": "MB-02",
+       "name": "Workshop",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 80.0,
+       "rect_m": [
+        3.056,
+        -9.0,
+        14.722,
+        -2.143
+       ],
+       "plan_area_m2": 80.0,
+       "note": ""
+      },
+      {
+       "id": "MB-03",
+       "name": "Seed and dry store",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 60.0,
+       "rect_m": [
+        3.056,
+        -2.143,
+        14.722,
+        3.0
+       ],
+       "plan_area_m2": 60.0,
+       "note": ""
+      },
+      {
+       "id": "MB-04",
+       "name": "Farm office and crew room",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 45.0,
+       "rect_m": [
+        3.056,
+        3.0,
+        14.722,
+        6.857
+       ],
+       "plan_area_m2": 45.0,
+       "note": ""
+      },
+      {
+       "id": "MB-05",
+       "name": "Restrooms and showers",
+       "kind": "wet",
+       "level": 0,
+       "area_m2": 25.0,
+       "rect_m": [
+        3.056,
+        6.857,
+        14.722,
+        9.0
+       ],
+       "plan_area_m2": 25.0,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/h-market-barn/barn:D01",
+       "between": [
+        "MB-01",
+        "ext:front"
+       ],
+       "class": "barn",
+       "leaf": "sliding",
+       "clear_width_m": 4.5,
+       "clear_height_m": 4.3,
+       "at_xy": [
+        -11.7,
+        -9.0
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "bay 1"
+      },
+      {
+       "id": "bm-program/h-market-barn/barn:D02",
+       "between": [
+        "MB-01",
+        "ext:front"
+       ],
+       "class": "barn",
+       "leaf": "sliding",
+       "clear_width_m": 4.5,
+       "clear_height_m": 4.3,
+       "at_xy": [
+        -5.833,
+        -9.0
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "bay 2"
+      },
+      {
+       "id": "bm-program/h-market-barn/barn:D03",
+       "between": [
+        "MB-01",
+        "ext:front"
+       ],
+       "class": "barn",
+       "leaf": "sliding",
+       "clear_width_m": 4.5,
+       "clear_height_m": 4.3,
+       "at_xy": [
+        0.033,
+        -9.0
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "bay 3"
+      },
+      {
+       "id": "bm-program/h-market-barn/barn:D04",
+       "between": [
+        "MB-01",
+        "ext:back"
+       ],
+       "class": "barn",
+       "leaf": "sliding",
+       "clear_width_m": 4.5,
+       "clear_height_m": 4.3,
+       "at_xy": [
+        -11.7,
+        9.0
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "bay 1 through"
+      },
+      {
+       "id": "bm-program/h-market-barn/barn:D05",
+       "between": [
+        "MB-01",
+        "ext:back"
+       ],
+       "class": "barn",
+       "leaf": "sliding",
+       "clear_width_m": 4.5,
+       "clear_height_m": 4.3,
+       "at_xy": [
+        -5.833,
+        9.0
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "bay 2 through"
+      },
+      {
+       "id": "bm-program/h-market-barn/barn:D06",
+       "between": [
+        "MB-01",
+        "ext:back"
+       ],
+       "class": "barn",
+       "leaf": "sliding",
+       "clear_width_m": 4.5,
+       "clear_height_m": 4.3,
+       "at_xy": [
+        0.033,
+        9.0
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "bay 3 through"
+      },
+      {
+       "id": "bm-program/h-market-barn/barn:D07",
+       "between": [
+        "MB-02",
+        "ext:front"
+       ],
+       "class": "vehicle",
+       "leaf": "roller",
+       "clear_width_m": 3.6,
+       "clear_height_m": 4.3,
+       "at_xy": [
+        8.889,
+        -9.0
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "workshop yard door"
+      },
+      {
+       "id": "bm-program/h-market-barn/barn:D08",
+       "between": [
+        "MB-02",
+        "MB-01"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        3.056,
+        -5.571
+       ],
+       "normal": [
+        -1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/h-market-barn/barn:D09",
+       "between": [
+        "MB-03",
+        "MB-02"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        8.889,
+        -2.143
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/h-market-barn/barn:D10",
+       "between": [
+        "MB-03",
+        "ext:right"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        14.722,
+        0.429
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": "seed delivery"
+      },
+      {
+       "id": "bm-program/h-market-barn/barn:D11",
+       "between": [
+        "MB-04",
+        "ext:right"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        14.722,
+        4.929
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": "crew and visitor entrance"
+      },
+      {
+       "id": "bm-program/h-market-barn/barn:D12",
+       "between": [
+        "MB-04",
+        "MB-05"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        8.889,
+        6.857
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/h-market-barn/barn:D13",
+       "between": [
+        "MB-05",
+        "ext:back"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        8.889,
+        9.0
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "field crew entrance"
+      }
+     ],
+     "windows": [
+      {
+       "room": "MB-02",
+       "facade": "front",
+       "centre": 8.89,
+       "width_m": 2.4,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "MB-02",
+       "facade": "right",
+       "centre": -5.57,
+       "width_m": 2.4,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "MB-03",
+       "facade": "right",
+       "centre": 0.43,
+       "width_m": 2.06,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "MB-04",
+       "facade": "right",
+       "centre": 4.93,
+       "width_m": 1.54,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      }
+     ],
+     "covered_not_enclosed": [],
+     "footprint_package_xy": [
+      [
+       -14.72,
+       -9.0
+      ],
+      [
+       14.72,
+       -9.0
+      ],
+      [
+       14.72,
+       9.0
+      ],
+      [
+       -14.72,
+       9.0
+      ]
+     ],
+     "checks": {
+      "W_m": 29.44,
+      "D_m": 18.0,
+      "levels": 1,
+      "gross_m2_by_level": [
+       530.0
+      ],
+      "schedule_m2_by_level": [
+       530.0
+      ],
+      "exterior_doors": 10,
+      "doors": 13,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    },
+    {
+     "id": "bm-program/h-packing/shed",
+     "name": "Packing and processing shed",
+     "use": "food processing",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 40.0,
+      "y": 0.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 23.33,
+      "depth_D": 12.0,
+      "eave": 4.8,
+      "ridge": 7.8,
+      "floor_to_floor": 5.0
+     },
+     "roof": "shed",
+     "glazing": "clerestory",
+     "materials": [
+      "cedar board-and-batten",
+      "insulated steel frame",
+      "zinc",
+      "glass"
+     ],
+     "rooms": [
+      {
+       "id": "PK-03",
+       "name": "Dispatch dock (covered loading)",
+       "kind": "service",
+       "level": 0,
+       "area_m2": 40.0,
+       "rect_m": [
+        -11.667,
+        -6.0,
+        -8.333,
+        6.0
+       ],
+       "plan_area_m2": 40.0,
+       "note": ""
+      },
+      {
+       "id": "PK-01",
+       "name": "Wash and pack line",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 180.0,
+       "rect_m": [
+        -8.333,
+        -6.0,
+        6.667,
+        6.0
+       ],
+       "plan_area_m2": 180.0,
+       "note": "food-safe finishes, floor drains"
+      },
+      {
+       "id": "PK-04",
+       "name": "Cold room 1",
+       "kind": "cold",
+       "level": 0,
+       "area_m2": 20.0,
+       "rect_m": [
+        6.667,
+        -6.0,
+        11.667,
+        -2.0
+       ],
+       "plan_area_m2": 20.0,
+       "note": ""
+      },
+      {
+       "id": "PK-05",
+       "name": "Cold room 2",
+       "kind": "cold",
+       "level": 0,
+       "area_m2": 20.0,
+       "rect_m": [
+        6.667,
+        -2.0,
+        11.667,
+        2.0
+       ],
+       "plan_area_m2": 20.0,
+       "note": ""
+      },
+      {
+       "id": "PK-06",
+       "name": "Cold room 3",
+       "kind": "cold",
+       "level": 0,
+       "area_m2": 20.0,
+       "rect_m": [
+        6.667,
+        2.0,
+        11.667,
+        6.0
+       ],
+       "plan_area_m2": 20.0,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/h-packing/shed:D01",
+       "between": [
+        "PK-01",
+        "ext:front"
+       ],
+       "class": "double",
+       "leaf": "hinged",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -0.833,
+        -6.0
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "crew entrance"
+      },
+      {
+       "id": "bm-program/h-packing/shed:D02",
+       "between": [
+        "PK-01",
+        "PK-03"
+       ],
+       "class": "double",
+       "leaf": "strip curtain",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -8.333,
+        0.0
+       ],
+       "normal": [
+        -1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/h-packing/shed:D03",
+       "between": [
+        "PK-03",
+        "ext:left"
+       ],
+       "class": "vehicle",
+       "leaf": "roller",
+       "clear_width_m": 3.6,
+       "clear_height_m": 4.3,
+       "at_xy": [
+        -11.667,
+        0.0
+       ],
+       "normal": [
+        -1,
+        0
+       ],
+       "level": 0,
+       "note": "truck dock"
+      },
+      {
+       "id": "bm-program/h-packing/shed:D04",
+       "between": [
+        "PK-01",
+        "PK-04"
+       ],
+       "class": "standard",
+       "leaf": "insulated",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        6.667,
+        -4.0
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/h-packing/shed:D05",
+       "between": [
+        "PK-01",
+        "PK-05"
+       ],
+       "class": "standard",
+       "leaf": "insulated",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        6.667,
+        0.0
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/h-packing/shed:D06",
+       "between": [
+        "PK-01",
+        "PK-06"
+       ],
+       "class": "standard",
+       "leaf": "insulated",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        6.667,
+        4.0
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      }
+     ],
+     "windows": [
+      {
+       "room": "PK-01",
+       "facade": "front",
+       "centre": -0.83,
+       "width_m": 6.0,
+       "sill_m": 2.4,
+       "head_m": 3.2
+      },
+      {
+       "room": "PK-01",
+       "facade": "back",
+       "centre": -0.83,
+       "width_m": 6.0,
+       "sill_m": 2.4,
+       "head_m": 3.2
+      }
+     ],
+     "covered_not_enclosed": [],
+     "footprint_package_xy": [
+      [
+       28.33,
+       -6.0
+      ],
+      [
+       51.67,
+       -6.0
+      ],
+      [
+       51.67,
+       6.0
+      ],
+      [
+       28.33,
+       6.0
+      ]
+     ],
+     "checks": {
+      "W_m": 23.33,
+      "D_m": 12.0,
+      "levels": 1,
+      "gross_m2_by_level": [
+       280.0
+      ],
+      "schedule_m2_by_level": [
+       280.0
+      ],
+      "exterior_doors": 2,
+      "doors": 6,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    },
+    {
+     "id": "bm-program/h-greenhouses/gh1",
+     "name": "Greenhouse 1",
+     "use": "agricultural structure",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 0.0,
+      "y": 34.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 31.25,
+      "depth_D": 9.6,
+      "eave": 2.6,
+      "ridge": 4.6,
+      "floor_to_floor": 3.2
+     },
+     "roof": "vault",
+     "glazing": "full",
+     "materials": [
+      "galvanised steel hoops",
+      "polycarbonate (Class A covering TBC)"
+     ],
+     "rooms": [
+      {
+       "id": "GH-01",
+       "name": "Greenhouse 1",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 300.0,
+       "rect_m": [
+        -15.625,
+        -4.8,
+        15.625,
+        4.8
+       ],
+       "plan_area_m2": 300.0,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/h-greenhouses/gh1:D01",
+       "between": [
+        "GH-01",
+        "ext:left"
+       ],
+       "class": "double",
+       "leaf": "sliding",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -15.625,
+        0.0
+       ],
+       "normal": [
+        -1,
+        0
+       ],
+       "level": 0,
+       "note": "headhouse end"
+      },
+      {
+       "id": "bm-program/h-greenhouses/gh1:D02",
+       "between": [
+        "GH-01",
+        "ext:right"
+       ],
+       "class": "double",
+       "leaf": "sliding",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        15.625,
+        0.0
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": "field end"
+      }
+     ],
+     "windows": [
+      {
+       "room": "GH-01",
+       "facade": "front",
+       "centre": 0.0,
+       "width_m": 30.85,
+       "sill_m": 0.0,
+       "head_m": 2.3
+      },
+      {
+       "room": "GH-01",
+       "facade": "back",
+       "centre": 0.0,
+       "width_m": 30.85,
+       "sill_m": 0.0,
+       "head_m": 2.3
+      },
+      {
+       "room": "GH-01",
+       "facade": "left",
+       "centre": 0.0,
+       "width_m": 9.2,
+       "sill_m": 0.0,
+       "head_m": 2.3
+      },
+      {
+       "room": "GH-01",
+       "facade": "right",
+       "centre": 0.0,
+       "width_m": 9.2,
+       "sill_m": 0.0,
+       "head_m": 2.3
+      }
+     ],
+     "covered_not_enclosed": [],
+     "footprint_package_xy": [
+      [
+       -15.62,
+       29.2
+      ],
+      [
+       15.62,
+       29.2
+      ],
+      [
+       15.62,
+       38.8
+      ],
+      [
+       -15.62,
+       38.8
+      ]
+     ],
+     "checks": {
+      "W_m": 31.25,
+      "D_m": 9.6,
+      "levels": 1,
+      "gross_m2_by_level": [
+       300.0
+      ],
+      "schedule_m2_by_level": [
+       300.0
+      ],
+      "exterior_doors": 2,
+      "doors": 2,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    },
+    {
+     "id": "bm-program/h-greenhouses/gh2",
+     "name": "Greenhouse 2",
+     "use": "agricultural structure",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 0.0,
+      "y": 46.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 31.25,
+      "depth_D": 9.6,
+      "eave": 2.6,
+      "ridge": 4.6,
+      "floor_to_floor": 3.2
+     },
+     "roof": "vault",
+     "glazing": "full",
+     "materials": [
+      "galvanised steel hoops",
+      "polycarbonate (Class A covering TBC)"
+     ],
+     "rooms": [
+      {
+       "id": "GH-02",
+       "name": "Greenhouse 2",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 300.0,
+       "rect_m": [
+        -15.625,
+        -4.8,
+        15.625,
+        4.8
+       ],
+       "plan_area_m2": 300.0,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/h-greenhouses/gh2:D01",
+       "between": [
+        "GH-02",
+        "ext:left"
+       ],
+       "class": "double",
+       "leaf": "sliding",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -15.625,
+        0.0
+       ],
+       "normal": [
+        -1,
+        0
+       ],
+       "level": 0,
+       "note": "headhouse end"
+      },
+      {
+       "id": "bm-program/h-greenhouses/gh2:D02",
+       "between": [
+        "GH-02",
+        "ext:right"
+       ],
+       "class": "double",
+       "leaf": "sliding",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        15.625,
+        0.0
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": "field end"
+      }
+     ],
+     "windows": [
+      {
+       "room": "GH-02",
+       "facade": "front",
+       "centre": 0.0,
+       "width_m": 30.85,
+       "sill_m": 0.0,
+       "head_m": 2.3
+      },
+      {
+       "room": "GH-02",
+       "facade": "back",
+       "centre": 0.0,
+       "width_m": 30.85,
+       "sill_m": 0.0,
+       "head_m": 2.3
+      },
+      {
+       "room": "GH-02",
+       "facade": "left",
+       "centre": 0.0,
+       "width_m": 9.2,
+       "sill_m": 0.0,
+       "head_m": 2.3
+      },
+      {
+       "room": "GH-02",
+       "facade": "right",
+       "centre": 0.0,
+       "width_m": 9.2,
+       "sill_m": 0.0,
+       "head_m": 2.3
+      }
+     ],
+     "covered_not_enclosed": [],
+     "footprint_package_xy": [
+      [
+       -15.62,
+       41.2
+      ],
+      [
+       15.62,
+       41.2
+      ],
+      [
+       15.62,
+       50.8
+      ],
+      [
+       -15.62,
+       50.8
+      ]
+     ],
+     "checks": {
+      "W_m": 31.25,
+      "D_m": 9.6,
+      "levels": 1,
+      "gross_m2_by_level": [
+       300.0
+      ],
+      "schedule_m2_by_level": [
+       300.0
+      ],
+      "exterior_doors": 2,
+      "doors": 2,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    },
+    {
+     "id": "bm-program/h-greenhouses/gh3",
+     "name": "Greenhouse 3",
+     "use": "agricultural structure",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 0.0,
+      "y": 58.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 31.25,
+      "depth_D": 9.6,
+      "eave": 2.6,
+      "ridge": 4.6,
+      "floor_to_floor": 3.2
+     },
+     "roof": "vault",
+     "glazing": "full",
+     "materials": [
+      "galvanised steel hoops",
+      "polycarbonate (Class A covering TBC)"
+     ],
+     "rooms": [
+      {
+       "id": "GH-03",
+       "name": "Greenhouse 3",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 300.0,
+       "rect_m": [
+        -15.625,
+        -4.8,
+        15.625,
+        4.8
+       ],
+       "plan_area_m2": 300.0,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/h-greenhouses/gh3:D01",
+       "between": [
+        "GH-03",
+        "ext:left"
+       ],
+       "class": "double",
+       "leaf": "sliding",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -15.625,
+        0.0
+       ],
+       "normal": [
+        -1,
+        0
+       ],
+       "level": 0,
+       "note": "headhouse end"
+      },
+      {
+       "id": "bm-program/h-greenhouses/gh3:D02",
+       "between": [
+        "GH-03",
+        "ext:right"
+       ],
+       "class": "double",
+       "leaf": "sliding",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        15.625,
+        0.0
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": "field end"
+      }
+     ],
+     "windows": [
+      {
+       "room": "GH-03",
+       "facade": "front",
+       "centre": 0.0,
+       "width_m": 30.85,
+       "sill_m": 0.0,
+       "head_m": 2.3
+      },
+      {
+       "room": "GH-03",
+       "facade": "back",
+       "centre": 0.0,
+       "width_m": 30.85,
+       "sill_m": 0.0,
+       "head_m": 2.3
+      },
+      {
+       "room": "GH-03",
+       "facade": "left",
+       "centre": 0.0,
+       "width_m": 9.2,
+       "sill_m": 0.0,
+       "head_m": 2.3
+      },
+      {
+       "room": "GH-03",
+       "facade": "right",
+       "centre": 0.0,
+       "width_m": 9.2,
+       "sill_m": 0.0,
+       "head_m": 2.3
+      }
+     ],
+     "covered_not_enclosed": [],
+     "footprint_package_xy": [
+      [
+       -15.62,
+       53.2
+      ],
+      [
+       15.62,
+       53.2
+      ],
+      [
+       15.62,
+       62.8
+      ],
+      [
+       -15.62,
+       62.8
+      ]
+     ],
+     "checks": {
+      "W_m": 31.25,
+      "D_m": 9.6,
+      "levels": 1,
+      "gross_m2_by_level": [
+       300.0
+      ],
+      "schedule_m2_by_level": [
+       300.0
+      ],
+      "exterior_doors": 2,
+      "doors": 2,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    }
+   ],
+   "experience": {
+    "frame": "package local, m, Z up",
+    "arrival_sequence": [
+     "SR-150 farm gate",
+     "gravel yard",
+     "barn crew entrance",
+     "packing shed",
+     "greenhouse row",
+     "fields"
+    ],
+    "arrival_point": [
+     -30,
+     -30
+    ],
+    "entrances": [
+     {
+      "building": "bm-program/h-market-barn/barn",
+      "door": "bm-program/h-market-barn/barn:D01",
+      "at": [
+       -11.7,
+       -9.0
+      ],
+      "outward_normal": [
+       0.0,
+       -1.0
+      ],
+      "accessible": true
+     },
+     {
+      "building": "bm-program/h-packing/shed",
+      "door": "bm-program/h-packing/shed:D01",
+      "at": [
+       39.17,
+       -6.0
+      ],
+      "outward_normal": [
+       0.0,
+       -1.0
+      ],
+      "accessible": true
+     },
+     {
+      "building": "bm-program/h-greenhouses/gh1",
+      "door": "bm-program/h-greenhouses/gh1:D01",
+      "at": [
+       -15.62,
+       34.0
+      ],
+      "outward_normal": [
+       -1.0,
+       0.0
+      ],
+      "accessible": true
+     },
+     {
+      "building": "bm-program/h-greenhouses/gh2",
+      "door": "bm-program/h-greenhouses/gh2:D01",
+      "at": [
+       -15.62,
+       46.0
+      ],
+      "outward_normal": [
+       -1.0,
+       0.0
+      ],
+      "accessible": true
+     },
+     {
+      "building": "bm-program/h-greenhouses/gh3",
+      "door": "bm-program/h-greenhouses/gh3:D01",
+      "at": [
+       -15.62,
+       58.0
+      ],
+      "outward_normal": [
+       -1.0,
+       0.0
+      ],
+      "accessible": true
+     }
+    ],
+    "routes": [
+     {
+      "id": "route:barn",
+      "from": "arrival",
+      "points": [
+       [
+        -30,
+        -30
+       ],
+       [
+        -11.7,
+        -15.0
+       ],
+       [
+        -11.7,
+        -9.0
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     },
+     {
+      "id": "route:shed",
+      "from": "arrival",
+      "points": [
+       [
+        -30,
+        -30
+       ],
+       [
+        39.17,
+        -12.0
+       ],
+       [
+        39.17,
+        -6.0
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     },
+     {
+      "id": "route:gh1",
+      "from": "arrival",
+      "points": [
+       [
+        -30,
+        -30
+       ],
+       [
+        -21.62,
+        34.0
+       ],
+       [
+        -15.62,
+        34.0
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     },
+     {
+      "id": "route:gh2",
+      "from": "arrival",
+      "points": [
+       [
+        -30,
+        -30
+       ],
+       [
+        -21.62,
+        46.0
+       ],
+       [
+        -15.62,
+        46.0
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     },
+     {
+      "id": "route:gh3",
+      "from": "arrival",
+      "points": [
+       [
+        -30,
+        -30
+       ],
+       [
+        -21.62,
+        58.0
+       ],
+       [
+        -15.62,
+        58.0
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     }
+    ],
+    "room_connections": [
+     [
+      "MB-01",
+      "ext:front",
+      "bm-program/h-market-barn/barn:D01"
+     ],
+     [
+      "MB-01",
+      "ext:front",
+      "bm-program/h-market-barn/barn:D02"
+     ],
+     [
+      "MB-01",
+      "ext:front",
+      "bm-program/h-market-barn/barn:D03"
+     ],
+     [
+      "MB-01",
+      "ext:back",
+      "bm-program/h-market-barn/barn:D04"
+     ],
+     [
+      "MB-01",
+      "ext:back",
+      "bm-program/h-market-barn/barn:D05"
+     ],
+     [
+      "MB-01",
+      "ext:back",
+      "bm-program/h-market-barn/barn:D06"
+     ],
+     [
+      "MB-02",
+      "ext:front",
+      "bm-program/h-market-barn/barn:D07"
+     ],
+     [
+      "MB-02",
+      "MB-01",
+      "bm-program/h-market-barn/barn:D08"
+     ],
+     [
+      "MB-03",
+      "MB-02",
+      "bm-program/h-market-barn/barn:D09"
+     ],
+     [
+      "MB-03",
+      "ext:right",
+      "bm-program/h-market-barn/barn:D10"
+     ],
+     [
+      "MB-04",
+      "ext:right",
+      "bm-program/h-market-barn/barn:D11"
+     ],
+     [
+      "MB-04",
+      "MB-05",
+      "bm-program/h-market-barn/barn:D12"
+     ],
+     [
+      "MB-05",
+      "ext:back",
+      "bm-program/h-market-barn/barn:D13"
+     ],
+     [
+      "PK-01",
+      "ext:front",
+      "bm-program/h-packing/shed:D01"
+     ],
+     [
+      "PK-01",
+      "PK-03",
+      "bm-program/h-packing/shed:D02"
+     ],
+     [
+      "PK-03",
+      "ext:left",
+      "bm-program/h-packing/shed:D03"
+     ],
+     [
+      "PK-01",
+      "PK-04",
+      "bm-program/h-packing/shed:D04"
+     ],
+     [
+      "PK-01",
+      "PK-05",
+      "bm-program/h-packing/shed:D05"
+     ],
+     [
+      "PK-01",
+      "PK-06",
+      "bm-program/h-packing/shed:D06"
+     ],
+     [
+      "GH-01",
+      "ext:left",
+      "bm-program/h-greenhouses/gh1:D01"
+     ],
+     [
+      "GH-01",
+      "ext:right",
+      "bm-program/h-greenhouses/gh1:D02"
+     ],
+     [
+      "GH-02",
+      "ext:left",
+      "bm-program/h-greenhouses/gh2:D01"
+     ],
+     [
+      "GH-02",
+      "ext:right",
+      "bm-program/h-greenhouses/gh2:D02"
+     ],
+     [
+      "GH-03",
+      "ext:left",
+      "bm-program/h-greenhouses/gh3:D01"
+     ],
+     [
+      "GH-03",
+      "ext:right",
+      "bm-program/h-greenhouses/gh3:D02"
+     ]
+    ],
+    "stairs_and_lifts": [],
+    "cameras": [
+     {
+      "id": "cam:barn:approach",
+      "pos": [
+       -11.7,
+       -31.0,
+       1.7
+      ],
+      "target": [
+       -11.7,
+       -9.0,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": "barn and fields from the highway"
+     },
+     {
+      "id": "cam:barn:MB-02",
+      "pos": [
+       8.89,
+       -8.2,
+       1.6
+      ],
+      "target": [
+       8.89,
+       -5.57,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": "barn: equipment bay interior"
+     },
+     {
+      "id": "cam:barn:MB-03",
+      "pos": [
+       8.89,
+       -1.34,
+       1.6
+      ],
+      "target": [
+       8.89,
+       0.43,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": "barn: workshop"
+     },
+     {
+      "id": "cam:shed:approach",
+      "pos": [
+       39.17,
+       -28.0,
+       1.7
+      ],
+      "target": [
+       39.17,
+       -6.0,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": "packing shed approach"
+     },
+     {
+      "id": "cam:shed:PK-01",
+      "pos": [
+       39.17,
+       -5.2,
+       1.6
+      ],
+      "target": [
+       39.17,
+       0.0,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": "packing: wash line"
+     },
+     {
+      "id": "cam:gh1:approach",
+      "pos": [
+       -37.62,
+       34.0,
+       1.7
+      ],
+      "target": [
+       -15.62,
+       34.0,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": "packing: cold room"
+     },
+     {
+      "id": "cam:gh1:GH-01",
+      "pos": [
+       -14.82,
+       34.0,
+       1.6
+      ],
+      "target": [
+       0.0,
+       34.0,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": "greenhouse 1 approach"
+     },
+     {
+      "id": "cam:gh2:approach",
+      "pos": [
+       -37.62,
+       46.0,
+       1.7
+      ],
+      "target": [
+       -15.62,
+       46.0,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": "greenhouse 1 interior"
+     },
+     {
+      "id": "cam:gh2:GH-02",
+      "pos": [
+       -14.82,
+       46.0,
+       1.6
+      ],
+      "target": [
+       0.0,
+       46.0,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": null
+     },
+     {
+      "id": "cam:gh3:approach",
+      "pos": [
+       -37.62,
+       58.0,
+       1.7
+      ],
+      "target": [
+       -15.62,
+       58.0,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": null
+     },
+     {
+      "id": "cam:gh3:GH-03",
+      "pos": [
+       -14.82,
+       58.0,
+       1.6
+      ],
+      "target": [
+       0.0,
+       58.0,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": null
+     }
+    ],
+    "landmarks": [
+     "barn gable with PV roof seen from the highway",
+     "greenhouse row",
+     "hedgerows"
+    ],
+    "interaction_opportunities": [
+     {
+      "target": "MB-01",
+      "kind": "inspect",
+      "description": "tractor and implements in the equipment bay",
+      "anchor": [
+       -5.83,
+       0.0,
+       0.9
+      ]
+     },
+     {
+      "target": "PK-01",
+      "kind": "work",
+      "description": "wash-and-pack line: from field crate to market box",
+      "anchor": [
+       39.17,
+       0.0,
+       0.9
+      ]
+     },
+     {
+      "target": "GH-01",
+      "kind": "propagate",
+      "description": "seed trays in the propagation house",
+      "anchor": [
+       0.0,
+       34.0,
+       0.9
+      ]
+     },
+     {
+      "target": "exterior",
+      "kind": "compost",
+      "description": "compost yard turning bays",
+      "anchor": [
+       20.0,
+       20.0,
+       0.9
+      ]
+     }
+    ],
+    "education": [
+     {
+      "topic": "regenerative-farming",
+      "target": "exterior",
+      "component": "compost yard",
+      "point_of_interest": "Compost returns crop residue to the fields",
+      "anchor": [
+       20.0,
+       20.0,
+       0.9
+      ]
+     },
+     {
+      "topic": "regenerative-farming",
+      "target": "GH-01",
+      "component": "propagation house",
+      "point_of_interest": "Starting transplants under cover extends the season",
+      "anchor": [
+       0.0,
+       34.0,
+       0.9
+      ]
+     },
+     {
+      "topic": "permaculture",
+      "target": "exterior",
+      "component": "hedgerow",
+      "point_of_interest": "Native hedgerow of toyon and coffeeberry as windbreak and pollinator habitat",
+      "anchor": [
+       -25.0,
+       0.0,
+       0.9
+      ]
+     },
+     {
+      "topic": "water-conservation",
+      "target": "GH-02",
+      "component": "drip-irrigated beds",
+      "point_of_interest": "Drip lines feed each plant at the root",
+      "anchor": [
+       0.0,
+       46.0,
+       0.9
+      ]
+     },
+     {
+      "topic": "renewable-energy",
+      "target": "MB-01",
+      "component": "barn roof PV",
+      "point_of_interest": "The barn roof carries the farm's solar array",
+      "anchor": [
+       -5.83,
+       0.0,
+       0.9
+      ]
+     },
+     {
+      "topic": "water-conservation",
+      "target": "PK-01",
+      "component": "rainwater to cistern",
+      "point_of_interest": "Roof water from the shed is stored for wash-down",
+      "anchor": [
+       39.17,
+       0.0,
+       0.9
+      ]
+     }
+    ],
+    "storytelling": "Big timber, plain metal and working light: the farm buildings show how food is grown and handled.",
+    "lighting": "yard: fully shielded pole lights on motion sensors, <= 3000 K; greenhouses unlit at night (Dark Sky)",
+    "identity_rule": "architectural ids only; no worlds-residence/* or game identity crosswalk"
+   },
+   "placement": {
+    "frame": "package local, m, Z up; NOT georeferenced",
+    "footprint_bbox_m": [
+     -15.6,
+     -9.0,
+     51.7,
+     62.8
+    ],
+    "pad_bbox_m": [
+     -18.6,
+     -12.0,
+     54.7,
+     65.8
+    ],
+    "building_footprint_m2": 1710.0,
+    "defensible_space": "Zone 0 0-1.5 m non-combustible, Zone 1 to 9 m, Zone 2 to 30.5 m (100 ft) from each structure",
+    "fire_ring_bbox_m": [
+     -46.1,
+     -39.5,
+     82.2,
+     93.3
+    ],
+    "ground_contact": "slabs on grade; greenhouses on pier footings; finished floors 0.15 m above yard, flush thresholds at barn bays",
+    "max_pad_slope_pct": 3.0,
+    "accessible_route_max_running_slope_pct": 5.0,
+    "ramp_max_slope_pct": 8.33,
+    "access": "SR-150 farm gate; truck turning in yard; fire apparatus access to every building",
+    "outdoor_circulation": "accessible route from parking to every entrance; see experience.routes",
+    "landscape_assumptions": "hedgerows, windbreak, gravel yard, compost yard",
+    "placement_restrictions": [
+     "FEMA floodplain on the highway strip: confirm finished-floor elevations",
+     "ag structure / processing thresholds per framework (reading of 'up to 20,000 sf' open)",
+     "active well setback"
+    ],
+    "status": "no site placement; parcel, acreage, water, wildfire, geotechnical and entitlement items remain open"
+   },
+   "massing_obj": "OUTDIR/h-market-farm.obj"
+  },
+  {
+   "id": "bm-program/i-farmworker-homes",
+   "v42_packages": [
+    "bm-program/i-farmworker-homes"
+   ],
+   "element": "I",
+   "permit_path": [
+    "ZC (up to 4 farmworker units per lot, bona-fide agriculture)"
+   ],
+   "totals": [
+    {
+     "package": "bm-program/i-farmworker-homes",
+     "v42_enclosed_m2": 424.0,
+     "plan_enclosed_m2": 424.0,
+     "ok": true,
+     "threshold_recheck": null
+    }
+   ],
+   "buildings": [
+    {
+     "id": "bm-program/i-farmworker-homes/home1",
+     "name": "Home 1 (2 bed)",
+     "use": "farmworker dwelling",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": -7.0,
+      "y": 13.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 11.0,
+      "depth_D": 8.0,
+      "eave": 2.8,
+      "ridge": 4.48,
+      "floor_to_floor": 3.0
+     },
+     "roof": "gable",
+     "glazing": "punched",
+     "materials": [
+      "clay plaster over timber frame",
+      "oak",
+      "zinc",
+      "terracotta"
+     ],
+     "rooms": [
+      {
+       "id": "H1-01",
+       "name": "Living, kitchen and dining",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 41.6,
+       "rect_m": [
+        -5.5,
+        -4.0,
+        -0.3,
+        4.0
+       ],
+       "plan_area_m2": 41.6,
+       "note": ""
+      },
+      {
+       "id": "H1-02",
+       "name": "Hall",
+       "kind": "circulation",
+       "level": 0,
+       "area_m2": 14.4,
+       "rect_m": [
+        -0.3,
+        -4.0,
+        1.5,
+        4.0
+       ],
+       "plan_area_m2": 14.4,
+       "note": ""
+      },
+      {
+       "id": "H1-03",
+       "name": "Bedroom 1",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 14.4,
+       "rect_m": [
+        1.5,
+        -4.0,
+        5.5,
+        -0.4
+       ],
+       "plan_area_m2": 14.4,
+       "note": ""
+      },
+      {
+       "id": "H1-04",
+       "name": "Bathroom (step-free)",
+       "kind": "wet",
+       "level": 0,
+       "area_m2": 8.0,
+       "rect_m": [
+        1.5,
+        -0.4,
+        5.5,
+        1.6
+       ],
+       "plan_area_m2": 8.0,
+       "note": ""
+      },
+      {
+       "id": "H1-05",
+       "name": "Bedroom 2",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 9.6,
+       "rect_m": [
+        1.5,
+        1.6,
+        5.5,
+        4.0
+       ],
+       "plan_area_m2": 9.6,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/i-farmworker-homes/home1:D01",
+       "between": [
+        "H1-01",
+        "ext:front"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -2.9,
+        -4.0
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "front door to the courtyard"
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home1:D02",
+       "between": [
+        "H1-01",
+        "H1-02"
+       ],
+       "class": "open",
+       "leaf": "none",
+       "clear_width_m": 1.2,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -0.3,
+        0.0
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home1:D03",
+       "between": [
+        "H1-02",
+        "H1-03"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.5,
+        -2.2
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home1:D04",
+       "between": [
+        "H1-02",
+        "H1-04"
+       ],
+       "class": "accessible",
+       "leaf": "pocket",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.5,
+        0.6
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home1:D05",
+       "between": [
+        "H1-02",
+        "H1-05"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.5,
+        2.8
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home1:D06",
+       "between": [
+        "H1-02",
+        "ext:back"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        0.6,
+        4.0
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "garden door"
+      }
+     ],
+     "windows": [
+      {
+       "room": "H1-01",
+       "facade": "front",
+       "centre": -2.9,
+       "width_m": 2.08,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H1-01",
+       "facade": "back",
+       "centre": -2.9,
+       "width_m": 2.08,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H1-01",
+       "facade": "left",
+       "centre": 0.0,
+       "width_m": 2.4,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H1-02",
+       "facade": "front",
+       "centre": 0.6,
+       "width_m": 0.72,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H1-02",
+       "facade": "back",
+       "centre": 0.6,
+       "width_m": 0.72,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H1-03",
+       "facade": "front",
+       "centre": 3.5,
+       "width_m": 1.6,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H1-03",
+       "facade": "right",
+       "centre": -2.2,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H1-05",
+       "facade": "back",
+       "centre": 3.5,
+       "width_m": 1.6,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H1-05",
+       "facade": "right",
+       "centre": 2.8,
+       "width_m": 0.96,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      }
+     ],
+     "covered_not_enclosed": [
+      {
+       "side": "front",
+       "length_m": 6.0,
+       "depth_m": 2.4,
+       "area_m2": 14.4,
+       "note": "deep porch"
+      }
+     ],
+     "footprint_package_xy": [
+      [
+       -12.5,
+       6.6
+      ],
+      [
+       -1.5,
+       6.6
+      ],
+      [
+       -1.5,
+       17.0
+      ],
+      [
+       -12.5,
+       17.0
+      ]
+     ],
+     "checks": {
+      "W_m": 11.0,
+      "D_m": 8.0,
+      "levels": 1,
+      "gross_m2_by_level": [
+       88.0
+      ],
+      "schedule_m2_by_level": [
+       88.0
+      ],
+      "exterior_doors": 2,
+      "doors": 6,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    },
+    {
+     "id": "bm-program/i-farmworker-homes/home2",
+     "name": "Home 2 (2 bed)",
+     "use": "farmworker dwelling",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 7.0,
+      "y": 13.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 11.0,
+      "depth_D": 8.0,
+      "eave": 2.8,
+      "ridge": 4.48,
+      "floor_to_floor": 3.0
+     },
+     "roof": "gable",
+     "glazing": "punched",
+     "materials": [
+      "clay plaster over timber frame",
+      "oak",
+      "zinc",
+      "terracotta"
+     ],
+     "rooms": [
+      {
+       "id": "H2-01",
+       "name": "Living, kitchen and dining",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 41.6,
+       "rect_m": [
+        -5.5,
+        -4.0,
+        -0.3,
+        4.0
+       ],
+       "plan_area_m2": 41.6,
+       "note": ""
+      },
+      {
+       "id": "H2-02",
+       "name": "Hall",
+       "kind": "circulation",
+       "level": 0,
+       "area_m2": 14.4,
+       "rect_m": [
+        -0.3,
+        -4.0,
+        1.5,
+        4.0
+       ],
+       "plan_area_m2": 14.4,
+       "note": ""
+      },
+      {
+       "id": "H2-03",
+       "name": "Bedroom 1",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 14.4,
+       "rect_m": [
+        1.5,
+        -4.0,
+        5.5,
+        -0.4
+       ],
+       "plan_area_m2": 14.4,
+       "note": ""
+      },
+      {
+       "id": "H2-04",
+       "name": "Bathroom (step-free)",
+       "kind": "wet",
+       "level": 0,
+       "area_m2": 8.0,
+       "rect_m": [
+        1.5,
+        -0.4,
+        5.5,
+        1.6
+       ],
+       "plan_area_m2": 8.0,
+       "note": ""
+      },
+      {
+       "id": "H2-05",
+       "name": "Bedroom 2",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 9.6,
+       "rect_m": [
+        1.5,
+        1.6,
+        5.5,
+        4.0
+       ],
+       "plan_area_m2": 9.6,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/i-farmworker-homes/home2:D01",
+       "between": [
+        "H2-01",
+        "ext:front"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -2.9,
+        -4.0
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "front door to the courtyard"
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home2:D02",
+       "between": [
+        "H2-01",
+        "H2-02"
+       ],
+       "class": "open",
+       "leaf": "none",
+       "clear_width_m": 1.2,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -0.3,
+        0.0
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home2:D03",
+       "between": [
+        "H2-02",
+        "H2-03"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.5,
+        -2.2
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home2:D04",
+       "between": [
+        "H2-02",
+        "H2-04"
+       ],
+       "class": "accessible",
+       "leaf": "pocket",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.5,
+        0.6
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home2:D05",
+       "between": [
+        "H2-02",
+        "H2-05"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.5,
+        2.8
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home2:D06",
+       "between": [
+        "H2-02",
+        "ext:back"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        0.6,
+        4.0
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "garden door"
+      }
+     ],
+     "windows": [
+      {
+       "room": "H2-01",
+       "facade": "front",
+       "centre": -2.9,
+       "width_m": 2.08,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H2-01",
+       "facade": "back",
+       "centre": -2.9,
+       "width_m": 2.08,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H2-01",
+       "facade": "left",
+       "centre": 0.0,
+       "width_m": 2.4,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H2-02",
+       "facade": "front",
+       "centre": 0.6,
+       "width_m": 0.72,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H2-02",
+       "facade": "back",
+       "centre": 0.6,
+       "width_m": 0.72,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H2-03",
+       "facade": "front",
+       "centre": 3.5,
+       "width_m": 1.6,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H2-03",
+       "facade": "right",
+       "centre": -2.2,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H2-05",
+       "facade": "back",
+       "centre": 3.5,
+       "width_m": 1.6,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H2-05",
+       "facade": "right",
+       "centre": 2.8,
+       "width_m": 0.96,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      }
+     ],
+     "covered_not_enclosed": [
+      {
+       "side": "front",
+       "length_m": 6.0,
+       "depth_m": 2.4,
+       "area_m2": 14.4,
+       "note": "deep porch"
+      }
+     ],
+     "footprint_package_xy": [
+      [
+       1.5,
+       6.6
+      ],
+      [
+       12.5,
+       6.6
+      ],
+      [
+       12.5,
+       17.0
+      ],
+      [
+       1.5,
+       17.0
+      ]
+     ],
+     "checks": {
+      "W_m": 11.0,
+      "D_m": 8.0,
+      "levels": 1,
+      "gross_m2_by_level": [
+       88.0
+      ],
+      "schedule_m2_by_level": [
+       88.0
+      ],
+      "exterior_doors": 2,
+      "doors": 6,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    },
+    {
+     "id": "bm-program/i-farmworker-homes/home3",
+     "name": "Home 3 (3 bed)",
+     "use": "farmworker dwelling",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": -7.0,
+      "y": -13.5,
+      "rot_deg": 180
+     },
+     "exterior_m": {
+      "length_W": 11.56,
+      "depth_D": 9.0,
+      "eave": 2.8,
+      "ridge": 4.69,
+      "floor_to_floor": 3.0
+     },
+     "roof": "gable",
+     "glazing": "punched",
+     "materials": [
+      "clay plaster over timber frame",
+      "oak",
+      "zinc",
+      "terracotta"
+     ],
+     "rooms": [
+      {
+       "id": "H3-01",
+       "name": "Living, kitchen and dining",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 30.95,
+       "rect_m": [
+        -5.778,
+        -4.5,
+        -0.622,
+        1.503
+       ],
+       "plan_area_m2": 30.95,
+       "note": ""
+      },
+      {
+       "id": "H3-06",
+       "name": "Bedroom 3",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 15.45,
+       "rect_m": [
+        -5.778,
+        1.503,
+        -0.622,
+        4.5
+       ],
+       "plan_area_m2": 15.45,
+       "note": ""
+      },
+      {
+       "id": "H3-02",
+       "name": "Hall",
+       "kind": "circulation",
+       "level": 0,
+       "area_m2": 18.0,
+       "rect_m": [
+        -0.622,
+        -4.5,
+        1.378,
+        4.5
+       ],
+       "plan_area_m2": 18.0,
+       "note": ""
+      },
+      {
+       "id": "H3-03",
+       "name": "Bedroom 1",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 15.0,
+       "rect_m": [
+        1.378,
+        -4.5,
+        5.778,
+        -1.091
+       ],
+       "plan_area_m2": 15.0,
+       "note": ""
+      },
+      {
+       "id": "H3-04",
+       "name": "Bathroom (step-free)",
+       "kind": "wet",
+       "level": 0,
+       "area_m2": 8.8,
+       "rect_m": [
+        1.378,
+        -1.091,
+        5.778,
+        0.909
+       ],
+       "plan_area_m2": 8.8,
+       "note": ""
+      },
+      {
+       "id": "H3-05",
+       "name": "Bedroom 2",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 15.8,
+       "rect_m": [
+        1.378,
+        0.909,
+        5.778,
+        4.5
+       ],
+       "plan_area_m2": 15.8,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/i-farmworker-homes/home3:D01",
+       "between": [
+        "H3-01",
+        "ext:front"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -3.2,
+        -4.5
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "front door to the courtyard"
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home3:D02",
+       "between": [
+        "H3-01",
+        "H3-02"
+       ],
+       "class": "open",
+       "leaf": "none",
+       "clear_width_m": 1.2,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -0.622,
+        -2.699
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home3:D03",
+       "between": [
+        "H3-02",
+        "H3-06"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -0.622,
+        3.002
+       ],
+       "normal": [
+        -1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home3:D04",
+       "between": [
+        "H3-02",
+        "H3-03"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.378,
+        -2.795
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home3:D05",
+       "between": [
+        "H3-02",
+        "H3-04"
+       ],
+       "class": "accessible",
+       "leaf": "pocket",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.378,
+        -0.091
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home3:D06",
+       "between": [
+        "H3-02",
+        "H3-05"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.378,
+        2.705
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home3:D07",
+       "between": [
+        "H3-02",
+        "ext:back"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        0.378,
+        4.5
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "garden door"
+      }
+     ],
+     "windows": [
+      {
+       "room": "H3-01",
+       "facade": "front",
+       "centre": -3.2,
+       "width_m": 2.06,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H3-01",
+       "facade": "left",
+       "centre": -1.5,
+       "width_m": 2.4,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H3-06",
+       "facade": "back",
+       "centre": -3.2,
+       "width_m": 2.06,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H3-06",
+       "facade": "left",
+       "centre": 3.0,
+       "width_m": 1.2,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H3-02",
+       "facade": "front",
+       "centre": 0.38,
+       "width_m": 0.8,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H3-02",
+       "facade": "back",
+       "centre": 0.38,
+       "width_m": 0.8,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H3-03",
+       "facade": "front",
+       "centre": 3.58,
+       "width_m": 1.76,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H3-03",
+       "facade": "right",
+       "centre": -2.8,
+       "width_m": 1.36,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H3-05",
+       "facade": "back",
+       "centre": 3.58,
+       "width_m": 1.76,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H3-05",
+       "facade": "right",
+       "centre": 2.7,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      }
+     ],
+     "covered_not_enclosed": [
+      {
+       "side": "front",
+       "length_m": 6.0,
+       "depth_m": 2.4,
+       "area_m2": 14.4,
+       "note": "deep porch"
+      }
+     ],
+     "footprint_package_xy": [
+      [
+       -1.22,
+       -6.6
+      ],
+      [
+       -12.78,
+       -6.6
+      ],
+      [
+       -12.78,
+       -18.0
+      ],
+      [
+       -1.22,
+       -18.0
+      ]
+     ],
+     "checks": {
+      "W_m": 11.56,
+      "D_m": 9.0,
+      "levels": 1,
+      "gross_m2_by_level": [
+       104.0
+      ],
+      "schedule_m2_by_level": [
+       104.0
+      ],
+      "exterior_doors": 2,
+      "doors": 7,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    },
+    {
+     "id": "bm-program/i-farmworker-homes/home4",
+     "name": "Home 4 (3 bed)",
+     "use": "farmworker dwelling",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 7.0,
+      "y": -13.5,
+      "rot_deg": 180
+     },
+     "exterior_m": {
+      "length_W": 11.56,
+      "depth_D": 9.0,
+      "eave": 2.8,
+      "ridge": 4.69,
+      "floor_to_floor": 3.0
+     },
+     "roof": "gable",
+     "glazing": "punched",
+     "materials": [
+      "clay plaster over timber frame",
+      "oak",
+      "zinc",
+      "terracotta"
+     ],
+     "rooms": [
+      {
+       "id": "H4-01",
+       "name": "Living, kitchen and dining",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 30.95,
+       "rect_m": [
+        -5.778,
+        -4.5,
+        -0.622,
+        1.503
+       ],
+       "plan_area_m2": 30.95,
+       "note": ""
+      },
+      {
+       "id": "H4-06",
+       "name": "Bedroom 3",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 15.45,
+       "rect_m": [
+        -5.778,
+        1.503,
+        -0.622,
+        4.5
+       ],
+       "plan_area_m2": 15.45,
+       "note": ""
+      },
+      {
+       "id": "H4-02",
+       "name": "Hall",
+       "kind": "circulation",
+       "level": 0,
+       "area_m2": 18.0,
+       "rect_m": [
+        -0.622,
+        -4.5,
+        1.378,
+        4.5
+       ],
+       "plan_area_m2": 18.0,
+       "note": ""
+      },
+      {
+       "id": "H4-03",
+       "name": "Bedroom 1",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 15.0,
+       "rect_m": [
+        1.378,
+        -4.5,
+        5.778,
+        -1.091
+       ],
+       "plan_area_m2": 15.0,
+       "note": ""
+      },
+      {
+       "id": "H4-04",
+       "name": "Bathroom (step-free)",
+       "kind": "wet",
+       "level": 0,
+       "area_m2": 8.8,
+       "rect_m": [
+        1.378,
+        -1.091,
+        5.778,
+        0.909
+       ],
+       "plan_area_m2": 8.8,
+       "note": ""
+      },
+      {
+       "id": "H4-05",
+       "name": "Bedroom 2",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 15.8,
+       "rect_m": [
+        1.378,
+        0.909,
+        5.778,
+        4.5
+       ],
+       "plan_area_m2": 15.8,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/i-farmworker-homes/home4:D01",
+       "between": [
+        "H4-01",
+        "ext:front"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -3.2,
+        -4.5
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "front door to the courtyard"
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home4:D02",
+       "between": [
+        "H4-01",
+        "H4-02"
+       ],
+       "class": "open",
+       "leaf": "none",
+       "clear_width_m": 1.2,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -0.622,
+        -2.699
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home4:D03",
+       "between": [
+        "H4-02",
+        "H4-06"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -0.622,
+        3.002
+       ],
+       "normal": [
+        -1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home4:D04",
+       "between": [
+        "H4-02",
+        "H4-03"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.378,
+        -2.795
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home4:D05",
+       "between": [
+        "H4-02",
+        "H4-04"
+       ],
+       "class": "accessible",
+       "leaf": "pocket",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.378,
+        -0.091
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home4:D06",
+       "between": [
+        "H4-02",
+        "H4-05"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.378,
+        2.705
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/home4:D07",
+       "between": [
+        "H4-02",
+        "ext:back"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        0.378,
+        4.5
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "garden door"
+      }
+     ],
+     "windows": [
+      {
+       "room": "H4-01",
+       "facade": "front",
+       "centre": -3.2,
+       "width_m": 2.06,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H4-01",
+       "facade": "left",
+       "centre": -1.5,
+       "width_m": 2.4,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H4-06",
+       "facade": "back",
+       "centre": -3.2,
+       "width_m": 2.06,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H4-06",
+       "facade": "left",
+       "centre": 3.0,
+       "width_m": 1.2,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H4-02",
+       "facade": "front",
+       "centre": 0.38,
+       "width_m": 0.8,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H4-02",
+       "facade": "back",
+       "centre": 0.38,
+       "width_m": 0.8,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H4-03",
+       "facade": "front",
+       "centre": 3.58,
+       "width_m": 1.76,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H4-03",
+       "facade": "right",
+       "centre": -2.8,
+       "width_m": 1.36,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H4-05",
+       "facade": "back",
+       "centre": 3.58,
+       "width_m": 1.76,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "H4-05",
+       "facade": "right",
+       "centre": 2.7,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      }
+     ],
+     "covered_not_enclosed": [
+      {
+       "side": "front",
+       "length_m": 6.0,
+       "depth_m": 2.4,
+       "area_m2": 14.4,
+       "note": "deep porch"
+      }
+     ],
+     "footprint_package_xy": [
+      [
+       12.78,
+       -6.6
+      ],
+      [
+       1.22,
+       -6.6
+      ],
+      [
+       1.22,
+       -18.0
+      ],
+      [
+       12.78,
+       -18.0
+      ]
+     ],
+     "checks": {
+      "W_m": 11.56,
+      "D_m": 9.0,
+      "levels": 1,
+      "gross_m2_by_level": [
+       104.0
+      ],
+      "schedule_m2_by_level": [
+       104.0
+      ],
+      "exterior_doors": 2,
+      "doors": 7,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    },
+    {
+     "id": "bm-program/i-farmworker-homes/shared",
+     "name": "Shared laundry and gathering room",
+     "use": "farmworker shared room",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 19.0,
+      "y": 0.0,
+      "rot_deg": 270
+     },
+     "exterior_m": {
+      "length_W": 8.0,
+      "depth_D": 5.0,
+      "eave": 2.8,
+      "ridge": 3.85,
+      "floor_to_floor": 3.0
+     },
+     "roof": "gable",
+     "glazing": "punched",
+     "materials": [
+      "clay plaster",
+      "oak",
+      "zinc"
+     ],
+     "rooms": [
+      {
+       "id": "SH-01",
+       "name": "Gathering room",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 28.0,
+       "rect_m": [
+        -4.0,
+        -2.5,
+        1.6,
+        2.5
+       ],
+       "plan_area_m2": 28.0,
+       "note": ""
+      },
+      {
+       "id": "SH-02",
+       "name": "Laundry",
+       "kind": "service",
+       "level": 0,
+       "area_m2": 12.0,
+       "rect_m": [
+        1.6,
+        -2.5,
+        4.0,
+        2.5
+       ],
+       "plan_area_m2": 12.0,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/i-farmworker-homes/shared:D01",
+       "between": [
+        "SH-01",
+        "ext:front"
+       ],
+       "class": "double",
+       "leaf": "hinged",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -1.2,
+        -2.5
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "to the courtyard"
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/shared:D02",
+       "between": [
+        "SH-01",
+        "SH-02"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        1.6,
+        0.0
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/i-farmworker-homes/shared:D03",
+       "between": [
+        "SH-02",
+        "ext:back"
+       ],
+       "class": "standard",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        2.8,
+        2.5
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "drying yard"
+      }
+     ],
+     "windows": [
+      {
+       "room": "SH-01",
+       "facade": "front",
+       "centre": -1.2,
+       "width_m": 2.24,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "SH-01",
+       "facade": "back",
+       "centre": -1.2,
+       "width_m": 2.24,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "SH-01",
+       "facade": "left",
+       "centre": 0.0,
+       "width_m": 2.0,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      }
+     ],
+     "covered_not_enclosed": [],
+     "footprint_package_xy": [
+      [
+       16.5,
+       4.0
+      ],
+      [
+       16.5,
+       -4.0
+      ],
+      [
+       21.5,
+       -4.0
+      ],
+      [
+       21.5,
+       4.0
+      ]
+     ],
+     "checks": {
+      "W_m": 8.0,
+      "D_m": 5.0,
+      "levels": 1,
+      "gross_m2_by_level": [
+       40.0
+      ],
+      "schedule_m2_by_level": [
+       40.0
+      ],
+      "exterior_doors": 2,
+      "doors": 3,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    }
+   ],
+   "experience": {
+    "frame": "package local, m, Z up",
+    "arrival_sequence": [
+     "farm road",
+     "shared parking under oaks",
+     "courtyard gate",
+     "courtyard garden and shade tree",
+     "home porches"
+    ],
+    "arrival_point": [
+     -26,
+     0
+    ],
+    "entrances": [
+     {
+      "building": "bm-program/i-farmworker-homes/home1",
+      "door": "bm-program/i-farmworker-homes/home1:D01",
+      "at": [
+       -9.9,
+       9.0
+      ],
+      "outward_normal": [
+       0.0,
+       -1.0
+      ],
+      "accessible": true
+     },
+     {
+      "building": "bm-program/i-farmworker-homes/home2",
+      "door": "bm-program/i-farmworker-homes/home2:D01",
+      "at": [
+       4.1,
+       9.0
+      ],
+      "outward_normal": [
+       0.0,
+       -1.0
+      ],
+      "accessible": true
+     },
+     {
+      "building": "bm-program/i-farmworker-homes/home3",
+      "door": "bm-program/i-farmworker-homes/home3:D01",
+      "at": [
+       -3.8,
+       -9.0
+      ],
+      "outward_normal": [
+       0.0,
+       1.0
+      ],
+      "accessible": true
+     },
+     {
+      "building": "bm-program/i-farmworker-homes/home4",
+      "door": "bm-program/i-farmworker-homes/home4:D01",
+      "at": [
+       10.2,
+       -9.0
+      ],
+      "outward_normal": [
+       0.0,
+       1.0
+      ],
+      "accessible": true
+     },
+     {
+      "building": "bm-program/i-farmworker-homes/shared",
+      "door": "bm-program/i-farmworker-homes/shared:D01",
+      "at": [
+       16.5,
+       1.2
+      ],
+      "outward_normal": [
+       -1.0,
+       0.0
+      ],
+      "accessible": true
+     }
+    ],
+    "routes": [
+     {
+      "id": "route:home1",
+      "from": "arrival",
+      "points": [
+       [
+        -26,
+        0
+       ],
+       [
+        -9.9,
+        3.0
+       ],
+       [
+        -9.9,
+        9.0
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     },
+     {
+      "id": "route:home2",
+      "from": "arrival",
+      "points": [
+       [
+        -26,
+        0
+       ],
+       [
+        4.1,
+        3.0
+       ],
+       [
+        4.1,
+        9.0
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     },
+     {
+      "id": "route:home3",
+      "from": "arrival",
+      "points": [
+       [
+        -26,
+        0
+       ],
+       [
+        -3.8,
+        -3.0
+       ],
+       [
+        -3.8,
+        -9.0
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     },
+     {
+      "id": "route:home4",
+      "from": "arrival",
+      "points": [
+       [
+        -26,
+        0
+       ],
+       [
+        10.2,
+        -3.0
+       ],
+       [
+        10.2,
+        -9.0
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     },
+     {
+      "id": "route:shared",
+      "from": "arrival",
+      "points": [
+       [
+        -26,
+        0
+       ],
+       [
+        10.5,
+        1.2
+       ],
+       [
+        16.5,
+        1.2
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     }
+    ],
+    "room_connections": [
+     [
+      "H1-01",
+      "ext:front",
+      "bm-program/i-farmworker-homes/home1:D01"
+     ],
+     [
+      "H1-01",
+      "H1-02",
+      "bm-program/i-farmworker-homes/home1:D02"
+     ],
+     [
+      "H1-02",
+      "H1-03",
+      "bm-program/i-farmworker-homes/home1:D03"
+     ],
+     [
+      "H1-02",
+      "H1-04",
+      "bm-program/i-farmworker-homes/home1:D04"
+     ],
+     [
+      "H1-02",
+      "H1-05",
+      "bm-program/i-farmworker-homes/home1:D05"
+     ],
+     [
+      "H1-02",
+      "ext:back",
+      "bm-program/i-farmworker-homes/home1:D06"
+     ],
+     [
+      "H2-01",
+      "ext:front",
+      "bm-program/i-farmworker-homes/home2:D01"
+     ],
+     [
+      "H2-01",
+      "H2-02",
+      "bm-program/i-farmworker-homes/home2:D02"
+     ],
+     [
+      "H2-02",
+      "H2-03",
+      "bm-program/i-farmworker-homes/home2:D03"
+     ],
+     [
+      "H2-02",
+      "H2-04",
+      "bm-program/i-farmworker-homes/home2:D04"
+     ],
+     [
+      "H2-02",
+      "H2-05",
+      "bm-program/i-farmworker-homes/home2:D05"
+     ],
+     [
+      "H2-02",
+      "ext:back",
+      "bm-program/i-farmworker-homes/home2:D06"
+     ],
+     [
+      "H3-01",
+      "ext:front",
+      "bm-program/i-farmworker-homes/home3:D01"
+     ],
+     [
+      "H3-01",
+      "H3-02",
+      "bm-program/i-farmworker-homes/home3:D02"
+     ],
+     [
+      "H3-02",
+      "H3-06",
+      "bm-program/i-farmworker-homes/home3:D03"
+     ],
+     [
+      "H3-02",
+      "H3-03",
+      "bm-program/i-farmworker-homes/home3:D04"
+     ],
+     [
+      "H3-02",
+      "H3-04",
+      "bm-program/i-farmworker-homes/home3:D05"
+     ],
+     [
+      "H3-02",
+      "H3-05",
+      "bm-program/i-farmworker-homes/home3:D06"
+     ],
+     [
+      "H3-02",
+      "ext:back",
+      "bm-program/i-farmworker-homes/home3:D07"
+     ],
+     [
+      "H4-01",
+      "ext:front",
+      "bm-program/i-farmworker-homes/home4:D01"
+     ],
+     [
+      "H4-01",
+      "H4-02",
+      "bm-program/i-farmworker-homes/home4:D02"
+     ],
+     [
+      "H4-02",
+      "H4-06",
+      "bm-program/i-farmworker-homes/home4:D03"
+     ],
+     [
+      "H4-02",
+      "H4-03",
+      "bm-program/i-farmworker-homes/home4:D04"
+     ],
+     [
+      "H4-02",
+      "H4-04",
+      "bm-program/i-farmworker-homes/home4:D05"
+     ],
+     [
+      "H4-02",
+      "H4-05",
+      "bm-program/i-farmworker-homes/home4:D06"
+     ],
+     [
+      "H4-02",
+      "ext:back",
+      "bm-program/i-farmworker-homes/home4:D07"
+     ],
+     [
+      "SH-01",
+      "ext:front",
+      "bm-program/i-farmworker-homes/shared:D01"
+     ],
+     [
+      "SH-01",
+      "SH-02",
+      "bm-program/i-farmworker-homes/shared:D02"
+     ],
+     [
+      "SH-02",
+      "ext:back",
+      "bm-program/i-farmworker-homes/shared:D03"
+     ]
+    ],
+    "stairs_and_lifts": [],
+    "cameras": [
+     {
+      "id": "cam:home1:approach",
+      "pos": [
+       -9.9,
+       -13.0,
+       1.7
+      ],
+      "target": [
+       -9.9,
+       9.0,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": "courtyard at evening"
+     },
+     {
+      "id": "cam:home1:H1-01",
+      "pos": [
+       -9.9,
+       9.8,
+       1.6
+      ],
+      "target": [
+       -9.9,
+       13.0,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": "home 1 living"
+     },
+     {
+      "id": "cam:home1:H1-03",
+      "pos": [
+       -4.7,
+       10.8,
+       1.6
+      ],
+      "target": [
+       -3.5,
+       10.8,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": "home 1 bedroom 1"
+     },
+     {
+      "id": "cam:home2:approach",
+      "pos": [
+       4.1,
+       -13.0,
+       1.7
+      ],
+      "target": [
+       4.1,
+       9.0,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": null
+     },
+     {
+      "id": "cam:home2:H2-01",
+      "pos": [
+       4.1,
+       9.8,
+       1.6
+      ],
+      "target": [
+       4.1,
+       13.0,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": null
+     },
+     {
+      "id": "cam:home2:H2-03",
+      "pos": [
+       9.3,
+       10.8,
+       1.6
+      ],
+      "target": [
+       10.5,
+       10.8,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": null
+     },
+     {
+      "id": "cam:home3:approach",
+      "pos": [
+       -3.8,
+       13.0,
+       1.7
+      ],
+      "target": [
+       -3.8,
+       -9.0,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": null
+     },
+     {
+      "id": "cam:home3:H3-01",
+      "pos": [
+       -3.8,
+       -9.8,
+       1.6
+      ],
+      "target": [
+       -3.8,
+       -12.0,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": null
+     },
+     {
+      "id": "cam:home3:H3-05",
+      "pos": [
+       -9.18,
+       -16.2,
+       1.6
+      ],
+      "target": [
+       -10.58,
+       -16.2,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": null
+     },
+     {
+      "id": "cam:home4:approach",
+      "pos": [
+       10.2,
+       13.0,
+       1.7
+      ],
+      "target": [
+       10.2,
+       -9.0,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": null
+     },
+     {
+      "id": "cam:home4:H4-01",
+      "pos": [
+       10.2,
+       -9.8,
+       1.6
+      ],
+      "target": [
+       10.2,
+       -12.0,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": null
+     },
+     {
+      "id": "cam:home4:H4-05",
+      "pos": [
+       4.82,
+       -16.2,
+       1.6
+      ],
+      "target": [
+       3.42,
+       -16.2,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": null
+     },
+     {
+      "id": "cam:shared:approach",
+      "pos": [
+       -5.5,
+       1.2,
+       1.7
+      ],
+      "target": [
+       16.5,
+       1.2,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": null
+     },
+     {
+      "id": "cam:shared:SH-01",
+      "pos": [
+       17.3,
+       1.2,
+       1.6
+      ],
+      "target": [
+       19.0,
+       1.2,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": null
+     }
+    ],
+    "landmarks": [
+     "courtyard shade tree",
+     "porches facing the courtyard",
+     "Lion Canyon creek buffer beyond"
+    ],
+    "interaction_opportunities": [
+     {
+      "target": "SH-01",
+      "kind": "gather",
+      "description": "shared table for meals and meetings",
+      "anchor": [
+       19.0,
+       1.2,
+       0.9
+      ]
+     },
+     {
+      "target": "exterior",
+      "kind": "tend",
+      "description": "courtyard kitchen garden beds",
+      "anchor": [
+       0,
+       0,
+       0.9
+      ]
+     }
+    ],
+    "education": [
+     {
+      "topic": "permaculture",
+      "target": "exterior",
+      "component": "courtyard kitchen garden",
+      "point_of_interest": "Zone 1 garden: herbs and vegetables a step from every door",
+      "anchor": [
+       0,
+       0,
+       0.9
+      ]
+     },
+     {
+      "topic": "sustainable-construction",
+      "target": "H1-01",
+      "component": "clay plaster walls",
+      "point_of_interest": "Thick clay plaster evens out temperature and humidity",
+      "anchor": [
+       -9.9,
+       13.0,
+       0.9
+      ]
+     },
+     {
+      "topic": "native-ecology",
+      "target": "exterior",
+      "component": "riparian buffer",
+      "point_of_interest": "The homes stay back from the creek so steelhead habitat stays shaded and clean",
+      "anchor": [
+       -26,
+       20,
+       0.9
+      ]
+     }
+    ],
+    "storytelling": "Farmworker homes at the same material standard as the estates: dignity is part of the design brief.",
+    "lighting": "porch lights shielded, 2700 K; courtyard path lights at knee height",
+    "identity_rule": "architectural ids only; no worlds-residence/* or game identity crosswalk"
+   },
+   "placement": {
+    "frame": "package local, m, Z up; NOT georeferenced",
+    "footprint_bbox_m": [
+     -12.8,
+     -18.0,
+     21.5,
+     17.0
+    ],
+    "pad_bbox_m": [
+     -15.8,
+     -21.0,
+     24.5,
+     20.0
+    ],
+    "building_footprint_m2": 424.0,
+    "defensible_space": "Zone 0 0-1.5 m non-combustible, Zone 1 to 9 m, Zone 2 to 30.5 m (100 ft) from each structure",
+    "fire_ring_bbox_m": [
+     -43.3,
+     -48.5,
+     52.0,
+     47.5
+    ],
+    "ground_contact": "slab on grade, step-free thresholds (<= 13 mm)",
+    "max_pad_slope_pct": 10.0,
+    "accessible_route_max_running_slope_pct": 5.0,
+    "ramp_max_slope_pct": 8.33,
+    "access": "farm road to 030-235; fire apparatus within 45 m of every door",
+    "outdoor_circulation": "accessible route from parking to every entrance; see experience.routes",
+    "landscape_assumptions": "courtyard garden, shade tree, riparian buffer restoration",
+    "placement_restrictions": [
+     "build back from the FEMA Zone A creek strip and steelhead critical habitat",
+     "max 4 farmworker units per lot (ZC); a 5th unit or complex needs a PD permit",
+     "bona-fide agriculture on the same lot (RV-P1-FARMWORKER-LOT)"
+    ],
+    "status": "no site placement; parcel, acreage, water, wildfire, geotechnical and entitlement items remain open"
+   },
+   "massing_obj": "OUTDIR/i-farmworker-homes.obj"
+  },
+  {
+   "id": "bm-program/n-private-stable",
+   "v42_packages": [
+    "bm-program/n-private-stable"
+   ],
+   "element": "N",
+   "permit_path": [
+    "Exempt (horses per Art. 7 limits); public equestrian centre = CUP (Tier 2)"
+   ],
+   "totals": [
+    {
+     "package": "bm-program/n-private-stable",
+     "v42_enclosed_m2": 260.0,
+     "plan_enclosed_m2": 260.0,
+     "ok": true,
+     "threshold_recheck": null
+    }
+   ],
+   "buildings": [
+    {
+     "id": "bm-program/n-private-stable/stable",
+     "name": "Private stable",
+     "use": "private animal keeping",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 18.06,
+      "depth_D": 14.4,
+      "eave": 4.0,
+      "ridge": 7.02,
+      "floor_to_floor": 4.2
+     },
+     "roof": "gable",
+     "glazing": "punched",
+     "materials": [
+      "oak frame",
+      "cedar board-and-batten",
+      "zinc"
+     ],
+     "rooms": [
+      {
+       "id": "ST-L1",
+       "name": "Stall L1",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 12.96,
+       "rect_m": [
+        -9.028,
+        -7.2,
+        -5.428,
+        -3.6
+       ],
+       "plan_area_m2": 12.96,
+       "note": ""
+      },
+      {
+       "id": "ST-L2",
+       "name": "Stall L2",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 12.96,
+       "rect_m": [
+        -9.028,
+        -3.6,
+        -5.428,
+        0.0
+       ],
+       "plan_area_m2": 12.96,
+       "note": ""
+      },
+      {
+       "id": "ST-L3",
+       "name": "Stall L3",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 12.96,
+       "rect_m": [
+        -9.028,
+        0.0,
+        -5.428,
+        3.6
+       ],
+       "plan_area_m2": 12.96,
+       "note": ""
+      },
+      {
+       "id": "ST-L4",
+       "name": "Stall L4",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 12.96,
+       "rect_m": [
+        -9.028,
+        3.6,
+        -5.428,
+        7.2
+       ],
+       "plan_area_m2": 12.96,
+       "note": ""
+      },
+      {
+       "id": "ST-A",
+       "name": "Aisle",
+       "kind": "circulation",
+       "level": 0,
+       "area_m2": 51.84,
+       "rect_m": [
+        -5.428,
+        -7.2,
+        -1.828,
+        7.2
+       ],
+       "plan_area_m2": 51.84,
+       "note": ""
+      },
+      {
+       "id": "ST-R1",
+       "name": "Stall R1",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 12.96,
+       "rect_m": [
+        -1.828,
+        -7.2,
+        1.772,
+        -3.6
+       ],
+       "plan_area_m2": 12.96,
+       "note": ""
+      },
+      {
+       "id": "ST-R2",
+       "name": "Stall R2",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 12.96,
+       "rect_m": [
+        -1.828,
+        -3.6,
+        1.772,
+        0.0
+       ],
+       "plan_area_m2": 12.96,
+       "note": ""
+      },
+      {
+       "id": "ST-R3",
+       "name": "Stall R3",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 12.96,
+       "rect_m": [
+        -1.828,
+        0.0,
+        1.772,
+        3.6
+       ],
+       "plan_area_m2": 12.96,
+       "note": ""
+      },
+      {
+       "id": "ST-R4",
+       "name": "Stall R4",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 12.96,
+       "rect_m": [
+        -1.828,
+        3.6,
+        1.772,
+        7.2
+       ],
+       "plan_area_m2": 12.96,
+       "note": ""
+      },
+      {
+       "id": "ST-G",
+       "name": "Grooming, wash-down and first-aid bay",
+       "kind": "room",
+       "level": 0,
+       "area_m2": 74.48,
+       "rect_m": [
+        1.772,
+        -7.2,
+        6.944,
+        7.2
+       ],
+       "plan_area_m2": 74.48,
+       "note": "part of the V42 stable area"
+      },
+      {
+       "id": "ST-T",
+       "name": "Tack and feed room",
+       "kind": "service",
+       "level": 0,
+       "area_m2": 30.0,
+       "rect_m": [
+        6.944,
+        -7.2,
+        9.028,
+        7.2
+       ],
+       "plan_area_m2": 30.0,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/n-private-stable/stable:D01",
+       "between": [
+        "ST-A",
+        "ext:front"
+       ],
+       "class": "aisle",
+       "leaf": "sliding",
+       "clear_width_m": 3.0,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -3.628,
+        -7.2
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "aisle door"
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D02",
+       "between": [
+        "ST-A",
+        "ext:back"
+       ],
+       "class": "aisle",
+       "leaf": "sliding",
+       "clear_width_m": 3.0,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -3.628,
+        7.2
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "paddock end"
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D03",
+       "between": [
+        "ST-L1",
+        "ST-A"
+       ],
+       "class": "stall",
+       "leaf": "sliding",
+       "clear_width_m": 1.22,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -5.428,
+        -5.4
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D04",
+       "between": [
+        "ST-L2",
+        "ST-A"
+       ],
+       "class": "stall",
+       "leaf": "sliding",
+       "clear_width_m": 1.22,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -5.428,
+        -1.8
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D05",
+       "between": [
+        "ST-L3",
+        "ST-A"
+       ],
+       "class": "stall",
+       "leaf": "sliding",
+       "clear_width_m": 1.22,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -5.428,
+        1.8
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D06",
+       "between": [
+        "ST-L4",
+        "ST-A"
+       ],
+       "class": "stall",
+       "leaf": "sliding",
+       "clear_width_m": 1.22,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -5.428,
+        5.4
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D07",
+       "between": [
+        "ST-A",
+        "ST-R1"
+       ],
+       "class": "stall",
+       "leaf": "sliding",
+       "clear_width_m": 1.22,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -1.828,
+        -5.4
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D08",
+       "between": [
+        "ST-A",
+        "ST-R2"
+       ],
+       "class": "stall",
+       "leaf": "sliding",
+       "clear_width_m": 1.22,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -1.828,
+        -1.8
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D09",
+       "between": [
+        "ST-A",
+        "ST-R3"
+       ],
+       "class": "stall",
+       "leaf": "sliding",
+       "clear_width_m": 1.22,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -1.828,
+        1.8
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D10",
+       "between": [
+        "ST-A",
+        "ST-R4"
+       ],
+       "class": "stall",
+       "leaf": "sliding",
+       "clear_width_m": 1.22,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        -1.828,
+        5.4
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D11",
+       "between": [
+        "ST-G",
+        "ext:front"
+       ],
+       "class": "double",
+       "leaf": "sliding",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        4.358,
+        -7.2
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "yard"
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D12",
+       "between": [
+        "ST-G",
+        "ext:back"
+       ],
+       "class": "double",
+       "leaf": "sliding",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        4.358,
+        7.2
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "paddock"
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D13",
+       "between": [
+        "ST-G",
+        "ST-T"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        6.944,
+        0.0
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": ""
+      },
+      {
+       "id": "bm-program/n-private-stable/stable:D14",
+       "between": [
+        "ST-T",
+        "ext:right"
+       ],
+       "class": "accessible",
+       "leaf": "hinged",
+       "clear_width_m": 0.915,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        9.028,
+        0.0
+       ],
+       "normal": [
+        1,
+        0
+       ],
+       "level": 0,
+       "note": "feed delivery"
+      }
+     ],
+     "windows": [
+      {
+       "room": "ST-L1",
+       "facade": "front",
+       "centre": -7.23,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "ST-L1",
+       "facade": "left",
+       "centre": -5.4,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "ST-L2",
+       "facade": "left",
+       "centre": -1.8,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "ST-L3",
+       "facade": "left",
+       "centre": 1.8,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "ST-L4",
+       "facade": "back",
+       "centre": -7.23,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "ST-L4",
+       "facade": "left",
+       "centre": 5.4,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "ST-A",
+       "facade": "front",
+       "centre": -3.63,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "ST-A",
+       "facade": "back",
+       "centre": -3.63,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "ST-R1",
+       "facade": "front",
+       "centre": -0.03,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "ST-R4",
+       "facade": "back",
+       "centre": -0.03,
+       "width_m": 1.44,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "ST-G",
+       "facade": "front",
+       "centre": 4.36,
+       "width_m": 2.07,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      },
+      {
+       "room": "ST-G",
+       "facade": "back",
+       "centre": 4.36,
+       "width_m": 2.07,
+       "sill_m": 0.9,
+       "head_m": 2.4
+      }
+     ],
+     "covered_not_enclosed": [
+      {
+       "name": "Covered wash rack",
+       "w_m": 4.0,
+       "d_m": 4.0,
+       "at": [
+        4.0,
+        -10.2
+       ],
+       "area_m2": 16.0,
+       "note": "covered, not enclosed"
+      }
+     ],
+     "footprint_package_xy": [
+      [
+       -9.03,
+       -7.2
+      ],
+      [
+       9.03,
+       -7.2
+      ],
+      [
+       9.03,
+       7.2
+      ],
+      [
+       -9.03,
+       7.2
+      ]
+     ],
+     "checks": {
+      "W_m": 18.06,
+      "D_m": 14.4,
+      "levels": 1,
+      "gross_m2_by_level": [
+       260.0
+      ],
+      "schedule_m2_by_level": [
+       260.0
+      ],
+      "exterior_doors": 5,
+      "doors": 14,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    },
+    {
+     "id": "bm-program/n-private-stable/hay-barn",
+     "name": "Hay barn (open sides)",
+     "use": "hay storage",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 31.53777777777778,
+      "y": 0.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 15.0,
+      "depth_D": 10.0,
+      "eave": 4.8,
+      "ridge": 6.9,
+      "floor_to_floor": 5.0
+     },
+     "roof": "gable",
+     "glazing": "none",
+     "materials": [
+      "steel frame",
+      "zinc"
+     ],
+     "rooms": [
+      {
+       "id": "HB-01",
+       "name": "Hay storage (open sides)",
+       "kind": "open",
+       "level": 0,
+       "area_m2": 150.0,
+       "rect_m": [
+        -7.5,
+        -5.0,
+        7.5,
+        5.0
+       ],
+       "plan_area_m2": 150.0,
+       "note": ""
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/n-private-stable/hay-barn:D01",
+       "between": [
+        "HB-01",
+        "ext:front"
+       ],
+       "class": "open",
+       "leaf": "none",
+       "clear_width_m": 1.2,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        0.0,
+        -5.0
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "open side"
+      }
+     ],
+     "windows": [],
+     "covered_not_enclosed": [],
+     "footprint_package_xy": [
+      [
+       24.04,
+       -5.0
+      ],
+      [
+       39.04,
+       -5.0
+      ],
+      [
+       39.04,
+       5.0
+      ],
+      [
+       24.04,
+       5.0
+      ]
+     ],
+     "checks": {
+      "W_m": 15.0,
+      "D_m": 10.0,
+      "levels": 1,
+      "gross_m2_by_level": [
+       150.0
+      ],
+      "schedule_m2_by_level": [
+       150.0
+      ],
+      "exterior_doors": 1,
+      "doors": 1,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    }
+   ],
+   "experience": {
+    "frame": "package local, m, Z up",
+    "arrival_sequence": [
+     "Sulphur Mountain Rd gate",
+     "stable yard",
+     "aisle door",
+     "paddocks",
+     "pond trail"
+    ],
+    "arrival_point": [
+     0,
+     -28
+    ],
+    "entrances": [
+     {
+      "building": "bm-program/n-private-stable/stable",
+      "door": "bm-program/n-private-stable/stable:D01",
+      "at": [
+       -3.63,
+       -7.2
+      ],
+      "outward_normal": [
+       0.0,
+       -1.0
+      ],
+      "accessible": true
+     },
+     {
+      "building": "bm-program/n-private-stable/hay-barn",
+      "door": "bm-program/n-private-stable/hay-barn:D01",
+      "at": [
+       31.54,
+       -5.0
+      ],
+      "outward_normal": [
+       0.0,
+       -1.0
+      ],
+      "accessible": true
+     }
+    ],
+    "routes": [
+     {
+      "id": "route:stable",
+      "from": "arrival",
+      "points": [
+       [
+        0,
+        -28
+       ],
+       [
+        -3.63,
+        -13.2
+       ],
+       [
+        -3.63,
+        -7.2
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     },
+     {
+      "id": "route:hay-barn",
+      "from": "arrival",
+      "points": [
+       [
+        0,
+        -28
+       ],
+       [
+        31.54,
+        -11.0
+       ],
+       [
+        31.54,
+        -5.0
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     }
+    ],
+    "room_connections": [
+     [
+      "ST-A",
+      "ext:front",
+      "bm-program/n-private-stable/stable:D01"
+     ],
+     [
+      "ST-A",
+      "ext:back",
+      "bm-program/n-private-stable/stable:D02"
+     ],
+     [
+      "ST-L1",
+      "ST-A",
+      "bm-program/n-private-stable/stable:D03"
+     ],
+     [
+      "ST-L2",
+      "ST-A",
+      "bm-program/n-private-stable/stable:D04"
+     ],
+     [
+      "ST-L3",
+      "ST-A",
+      "bm-program/n-private-stable/stable:D05"
+     ],
+     [
+      "ST-L4",
+      "ST-A",
+      "bm-program/n-private-stable/stable:D06"
+     ],
+     [
+      "ST-A",
+      "ST-R1",
+      "bm-program/n-private-stable/stable:D07"
+     ],
+     [
+      "ST-A",
+      "ST-R2",
+      "bm-program/n-private-stable/stable:D08"
+     ],
+     [
+      "ST-A",
+      "ST-R3",
+      "bm-program/n-private-stable/stable:D09"
+     ],
+     [
+      "ST-A",
+      "ST-R4",
+      "bm-program/n-private-stable/stable:D10"
+     ],
+     [
+      "ST-G",
+      "ext:front",
+      "bm-program/n-private-stable/stable:D11"
+     ],
+     [
+      "ST-G",
+      "ext:back",
+      "bm-program/n-private-stable/stable:D12"
+     ],
+     [
+      "ST-G",
+      "ST-T",
+      "bm-program/n-private-stable/stable:D13"
+     ],
+     [
+      "ST-T",
+      "ext:right",
+      "bm-program/n-private-stable/stable:D14"
+     ],
+     [
+      "HB-01",
+      "ext:front",
+      "bm-program/n-private-stable/hay-barn:D01"
+     ]
+    ],
+    "stairs_and_lifts": [],
+    "cameras": [
+     {
+      "id": "cam:stable:approach",
+      "pos": [
+       -3.63,
+       -29.2,
+       1.7
+      ],
+      "target": [
+       -3.63,
+       -7.2,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": "stable aisle"
+     },
+     {
+      "id": "cam:stable:ST-G",
+      "pos": [
+       4.36,
+       -6.4,
+       1.6
+      ],
+      "target": [
+       4.36,
+       0.0,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": "paddocks to the pond"
+     },
+     {
+      "id": "cam:stable:ST-L1",
+      "pos": [
+       -6.23,
+       -5.4,
+       1.6
+      ],
+      "target": [
+       -7.23,
+       -5.4,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": "grooming bay"
+     },
+     {
+      "id": "cam:hay-barn:approach",
+      "pos": [
+       31.54,
+       -27.0,
+       1.7
+      ],
+      "target": [
+       31.54,
+       -5.0,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": null
+     },
+     {
+      "id": "cam:hay-barn:HB-01",
+      "pos": [
+       31.54,
+       -4.2,
+       1.6
+      ],
+      "target": [
+       31.54,
+       0.0,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": null
+     }
+    ],
+    "landmarks": [
+     "stable gable and cupola",
+     "paddocks on the grassland",
+     "restored 0.8-ac pond"
+    ],
+    "interaction_opportunities": [
+     {
+      "target": "ST-G",
+      "kind": "groom",
+      "description": "grooming and wash-down bay",
+      "anchor": [
+       4.36,
+       0.0,
+       0.9
+      ]
+     },
+     {
+      "target": "ST-L1",
+      "kind": "visit",
+      "description": "stall door with horse name board",
+      "anchor": [
+       -7.23,
+       -5.4,
+       0.9
+      ]
+     },
+     {
+      "target": "ST-T",
+      "kind": "prepare",
+      "description": "tack and feed room",
+      "anchor": [
+       7.99,
+       0.0,
+       0.9
+      ]
+     }
+    ],
+    "education": [
+     {
+      "topic": "community-stewardship",
+      "target": "ST-T",
+      "component": "hay stored away from the stable",
+      "point_of_interest": "Why hay is kept 15 m from the horses: fire separation",
+      "anchor": [
+       7.99,
+       0.0,
+       0.9
+      ]
+     },
+     {
+      "topic": "native-ecology",
+      "target": "exterior",
+      "component": "restored pond",
+      "point_of_interest": "The 0.8-ac pond restored for wildlife and the paddock water cycle",
+      "anchor": [
+       0,
+       40,
+       0.9
+      ]
+     }
+    ],
+    "storytelling": "Working-ranch vernacular: board-and-batten, metal roofs, deep shade.",
+    "lighting": "aisle lights on timers, shielded, 3000 K; no yard floodlights",
+    "identity_rule": "architectural ids only; no worlds-residence/* or game identity crosswalk"
+   },
+   "placement": {
+    "frame": "package local, m, Z up; NOT georeferenced",
+    "footprint_bbox_m": [
+     -9.0,
+     -7.2,
+     39.0,
+     7.2
+    ],
+    "pad_bbox_m": [
+     -12.0,
+     -10.2,
+     42.0,
+     10.2
+    ],
+    "building_footprint_m2": 410.0,
+    "defensible_space": "Zone 0 0-1.5 m non-combustible, Zone 1 to 9 m, Zone 2 to 30.5 m (100 ft) from each structure",
+    "fire_ring_bbox_m": [
+     -39.5,
+     -37.7,
+     69.5,
+     37.7
+    ],
+    "ground_contact": "slab on grade with stall mats; aisle level with the yard",
+    "max_pad_slope_pct": 5.0,
+    "accessible_route_max_running_slope_pct": 5.0,
+    "ramp_max_slope_pct": 8.33,
+    "access": "Sulphur Mountain Rd; truck and trailer turning in the yard",
+    "outdoor_circulation": "accessible route from parking to every entrance; see experience.routes",
+    "landscape_assumptions": "paddocks on grassland, round pen, 40 x 60 m open-air private arena, pond restoration",
+    "placement_restrictions": [
+     "horse numbers per Art. 7 limits (animal units per lot)",
+     "public equestrian centre = CUP (Phase 2)",
+     "landslide mapping on N (structures.geojson flag)"
+    ],
+    "status": "no site placement; parcel, acreage, water, wildfire, geotechnical and entitlement items remain open"
+   },
+   "massing_obj": "OUTDIR/n-private-stable.obj"
+  },
+  {
+   "id": "bm-program/k-accessory-energy",
+   "v42_packages": [
+    "bm-program/k-accessory-energy"
+   ],
+   "element": "K",
+   "permit_path": [
+    "Exempt / ZC (accessory solar + backup batteries)"
+   ],
+   "totals": [
+    {
+     "package": "bm-program/k-accessory-energy",
+     "v42_enclosed_m2": 18.0,
+     "plan_enclosed_m2": 18.0,
+     "ok": true,
+     "threshold_recheck": null
+    }
+   ],
+   "buildings": [
+    {
+     "id": "bm-program/k-accessory-energy/enclosure",
+     "name": "Battery and inverter enclosure (per cluster)",
+     "use": "accessory energy",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 6.0,
+      "depth_D": 3.0,
+      "eave": 2.8,
+      "ridge": 3.2,
+      "floor_to_floor": 3.0
+     },
+     "roof": "flat",
+     "glazing": "none",
+     "materials": [
+      "concrete",
+      "corten louvres",
+      "zinc"
+     ],
+     "rooms": [
+      {
+       "id": "KE-01",
+       "name": "Battery and inverter room",
+       "kind": "service",
+       "level": 0,
+       "area_m2": 18.0,
+       "rect_m": [
+        -3.0,
+        -1.5,
+        3.0,
+        1.5
+       ],
+       "plan_area_m2": 18.0,
+       "note": "non-combustible"
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/k-accessory-energy/enclosure:D01",
+       "between": [
+        "KE-01",
+        "ext:front"
+       ],
+       "class": "double",
+       "leaf": "hinged",
+       "clear_width_m": 1.83,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        0.0,
+        -1.5
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "service doors, outward opening"
+      }
+     ],
+     "windows": [],
+     "covered_not_enclosed": [
+      {
+       "name": "Ground-mounted array (where roofs are short)",
+       "w_m": 20.0,
+       "d_m": 6.0,
+       "at": [
+        0.0,
+        -12.0
+       ],
+       "area_m2": 120.0,
+       "note": "low racks; >= 3 m clear of the enclosure"
+      }
+     ],
+     "footprint_package_xy": [
+      [
+       -3.0,
+       -1.5
+      ],
+      [
+       3.0,
+       -1.5
+      ],
+      [
+       3.0,
+       1.5
+      ],
+      [
+       -3.0,
+       1.5
+      ]
+     ],
+     "checks": {
+      "W_m": 6.0,
+      "D_m": 3.0,
+      "levels": 1,
+      "gross_m2_by_level": [
+       18.0
+      ],
+      "schedule_m2_by_level": [
+       18.0
+      ],
+      "exterior_doors": 1,
+      "doors": 1,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    }
+   ],
+   "experience": {
+    "frame": "package local, m, Z up",
+    "arrival_sequence": [
+     "service track",
+     "gravel apron",
+     "enclosure doors"
+    ],
+    "arrival_point": [
+     0,
+     -25
+    ],
+    "entrances": [
+     {
+      "building": "bm-program/k-accessory-energy/enclosure",
+      "door": "bm-program/k-accessory-energy/enclosure:D01",
+      "at": [
+       0.0,
+       -1.5
+      ],
+      "outward_normal": [
+       0.0,
+       -1.0
+      ],
+      "accessible": true
+     }
+    ],
+    "routes": [
+     {
+      "id": "route:enclosure",
+      "from": "arrival",
+      "points": [
+       [
+        0,
+        -25
+       ],
+       [
+        0.0,
+        -7.5
+       ],
+       [
+        0.0,
+        -1.5
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     }
+    ],
+    "room_connections": [
+     [
+      "KE-01",
+      "ext:front",
+      "bm-program/k-accessory-energy/enclosure:D01"
+     ]
+    ],
+    "stairs_and_lifts": [],
+    "cameras": [
+     {
+      "id": "cam:enclosure:approach",
+      "pos": [
+       0.0,
+       -23.5,
+       1.7
+      ],
+      "target": [
+       0.0,
+       -1.5,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": "enclosure approach"
+     }
+    ],
+    "landmarks": [
+     "louvred corten enclosure",
+     "low array"
+    ],
+    "interaction_opportunities": [
+     {
+      "target": "KE-01",
+      "kind": "read",
+      "description": "system display: PV output, battery state, outage mode",
+      "anchor": [
+       0.0,
+       0.0,
+       0.9
+      ]
+     }
+    ],
+    "education": [
+     {
+      "topic": "renewable-energy",
+      "target": "KE-01",
+      "component": "battery and inverter enclosure",
+      "point_of_interest": "How the cluster stores midday sun for the evening",
+      "anchor": [
+       0.0,
+       0.0,
+       0.9
+      ]
+     },
+     {
+      "topic": "renewable-energy",
+      "target": "exterior",
+      "component": "ground array",
+      "point_of_interest": "Panels on low racks where roofs are not enough",
+      "anchor": [
+       0,
+       -12,
+       0.9
+      ]
+     }
+    ],
+    "storytelling": "Honest infrastructure: small, screened and readable.",
+    "lighting": "none at night except a shielded service light",
+    "identity_rule": "architectural ids only; no worlds-residence/* or game identity crosswalk"
+   },
+   "placement": {
+    "frame": "package local, m, Z up; NOT georeferenced",
+    "footprint_bbox_m": [
+     -3.0,
+     -1.5,
+     3.0,
+     1.5
+    ],
+    "pad_bbox_m": [
+     -6.0,
+     -4.5,
+     6.0,
+     4.5
+    ],
+    "building_footprint_m2": 18.0,
+    "defensible_space": "Zone 0 0-1.5 m non-combustible, Zone 1 to 9 m, Zone 2 to 30.5 m (100 ft) from each structure",
+    "fire_ring_bbox_m": [
+     -33.5,
+     -32.0,
+     33.5,
+     32.0
+    ],
+    "ground_contact": "concrete slab with containment curb",
+    "max_pad_slope_pct": 10.0,
+    "accessible_route_max_running_slope_pct": 5.0,
+    "ramp_max_slope_pct": 8.33,
+    "access": "service track; fire apparatus access",
+    "outdoor_circulation": "accessible route from parking to every entrance; see experience.routes",
+    "landscape_assumptions": "gravel apron, wildlife-permeable fence",
+    "placement_restrictions": [
+     "NFPA 855 / fire-code separations (3 m to buildings assumed)",
+     "the 350-055 microgrid hub is Tier 2 (CUP), not this package"
+    ],
+    "status": "no site placement; parcel, acreage, water, wildfire, geotechnical and entitlement items remain open"
+   },
+   "massing_obj": "OUTDIR/k-accessory-energy.obj"
+  },
+  {
+   "id": "bm-program/r-trails-and-stations",
+   "v42_packages": [
+    "bm-program/r-trails-and-stations"
+   ],
+   "element": "R",
+   "permit_path": [
+    "ZC (natural park / trails); fire vegetation management Exempt"
+   ],
+   "totals": [
+    {
+     "package": "bm-program/r-trails-and-stations",
+     "v42_enclosed_m2": 0.0,
+     "plan_enclosed_m2": 0,
+     "ok": true,
+     "threshold_recheck": null
+    }
+   ],
+   "buildings": [
+    {
+     "id": "bm-program/r-trails-and-stations/station",
+     "name": "Meditation station (one of five)",
+     "use": "natural park shelter",
+     "frame": "building local: m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+     "package_position": {
+      "x": 0.0,
+      "y": 0.0,
+      "rot_deg": 0
+     },
+     "exterior_m": {
+      "length_W": 3.0,
+      "depth_D": 3.0,
+      "eave": 2.6,
+      "ridge": 3.35,
+      "floor_to_floor": 2.8
+     },
+     "roof": "shed",
+     "glazing": "none",
+     "materials": [
+      "dry-stone seat",
+      "oak roof",
+      "limestone"
+     ],
+     "rooms": [
+      {
+       "id": "MS-01",
+       "name": "Station platform (open)",
+       "kind": "open",
+       "level": 0,
+       "area_m2": 9.0,
+       "rect_m": [
+        -1.5,
+        -1.5,
+        1.5,
+        1.5
+       ],
+       "plan_area_m2": 9.0,
+       "note": "stone bench, no walls"
+      }
+     ],
+     "doors": [
+      {
+       "id": "bm-program/r-trails-and-stations/station:D01",
+       "between": [
+        "MS-01",
+        "ext:front"
+       ],
+       "class": "open",
+       "leaf": "none",
+       "clear_width_m": 1.2,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        0.0,
+        -1.5
+       ],
+       "normal": [
+        0,
+        -1
+       ],
+       "level": 0,
+       "note": "trail side"
+      },
+      {
+       "id": "bm-program/r-trails-and-stations/station:D02",
+       "between": [
+        "MS-01",
+        "ext:back"
+       ],
+       "class": "open",
+       "leaf": "none",
+       "clear_width_m": 1.2,
+       "clear_height_m": 2.1,
+       "at_xy": [
+        0.0,
+        1.5
+       ],
+       "normal": [
+        0,
+        1
+       ],
+       "level": 0,
+       "note": "view side"
+      }
+     ],
+     "windows": [],
+     "covered_not_enclosed": [],
+     "footprint_package_xy": [
+      [
+       -1.5,
+       -1.5
+      ],
+      [
+       1.5,
+       -1.5
+      ],
+      [
+       1.5,
+       1.5
+      ],
+      [
+       -1.5,
+       1.5
+      ]
+     ],
+     "checks": {
+      "W_m": 3.0,
+      "D_m": 3.0,
+      "levels": 1,
+      "gross_m2_by_level": [
+       9.0
+      ],
+      "schedule_m2_by_level": [
+       9.0
+      ],
+      "exterior_doors": 2,
+      "doors": 2,
+      "unreachable": [],
+      "ground_step_free": true,
+      "upper_step_free_rooms": [],
+      "ok": true
+     }
+    }
+   ],
+   "experience": {
+    "frame": "package local, m, Z up",
+    "arrival_sequence": [
+     "trailhead",
+     "trail through oak woodland",
+     "station on a knoll",
+     "view"
+    ],
+    "arrival_point": [
+     0,
+     -40
+    ],
+    "entrances": [
+     {
+      "building": "bm-program/r-trails-and-stations/station",
+      "door": "bm-program/r-trails-and-stations/station:D01",
+      "at": [
+       0.0,
+       -1.5
+      ],
+      "outward_normal": [
+       0.0,
+       -1.0
+      ],
+      "accessible": true
+     }
+    ],
+    "routes": [
+     {
+      "id": "route:station",
+      "from": "arrival",
+      "points": [
+       [
+        0,
+        -40
+       ],
+       [
+        0.0,
+        -7.5
+       ],
+       [
+        0.0,
+        -1.5
+       ]
+      ],
+      "objective": "accessible route, <= 5 % running slope, <= 2 % cross slope, 1.5 m wide min"
+     }
+    ],
+    "room_connections": [
+     [
+      "MS-01",
+      "ext:front",
+      "bm-program/r-trails-and-stations/station:D01"
+     ],
+     [
+      "MS-01",
+      "ext:back",
+      "bm-program/r-trails-and-stations/station:D02"
+     ]
+    ],
+    "stairs_and_lifts": [],
+    "cameras": [
+     {
+      "id": "cam:station:approach",
+      "pos": [
+       0.0,
+       -23.5,
+       1.7
+      ],
+      "target": [
+       0.0,
+       -1.5,
+       1.8
+      ],
+      "fov_deg": 50,
+      "label": "station at sunrise"
+     },
+     {
+      "id": "cam:station:MS-01",
+      "pos": [
+       0.0,
+       -0.7,
+       1.6
+      ],
+      "target": [
+       0.0,
+       0.0,
+       1.4
+      ],
+      "fov_deg": 70,
+      "label": "trail through oak woodland"
+     }
+    ],
+    "landmarks": [
+     "oak roof on the skyline below the ridge",
+     "stone bench"
+    ],
+    "interaction_opportunities": [
+     {
+      "target": "MS-01",
+      "kind": "rest",
+      "description": "sit and look out; the bench faces the long view",
+      "anchor": [
+       0.0,
+       0.0,
+       0.9
+      ]
+     }
+    ],
+    "education": [
+     {
+      "topic": "native-ecology",
+      "target": "MS-01",
+      "component": "view interpretation",
+      "point_of_interest": "What you see from here: woodland, chaparral, creek corridor",
+      "anchor": [
+       0.0,
+       0.0,
+       0.9
+      ]
+     },
+     {
+      "topic": "community-stewardship",
+      "target": "exterior",
+      "component": "trail marker",
+      "point_of_interest": "Stay on trail: protecting wetlands, steelhead habitat and dark skies",
+      "anchor": [
+       0,
+       -6,
+       0.9
+      ]
+     }
+    ],
+    "storytelling": "Five quiet stations; each is a roof, a bench and a view.",
+    "lighting": "unlit (Dark Sky)",
+    "identity_rule": "architectural ids only; no worlds-residence/* or game identity crosswalk"
+   },
+   "placement": {
+    "frame": "package local, m, Z up; NOT georeferenced",
+    "footprint_bbox_m": [
+     -1.5,
+     -1.5,
+     1.5,
+     1.5
+    ],
+    "pad_bbox_m": [
+     -4.5,
+     -4.5,
+     4.5,
+     4.5
+    ],
+    "building_footprint_m2": 9.0,
+    "defensible_space": "Zone 0 0-1.5 m non-combustible, Zone 1 to 9 m, Zone 2 to 30.5 m (100 ft) from each structure",
+    "fire_ring_bbox_m": [
+     -32.0,
+     -32.0,
+     32.0,
+     32.0
+    ],
+    "ground_contact": "four pin footings; no grading beyond the platform",
+    "max_pad_slope_pct": 20.0,
+    "accessible_route_max_running_slope_pct": 5.0,
+    "ramp_max_slope_pct": 8.33,
+    "access": "trail only; no vehicle access",
+    "outdoor_circulation": "accessible route from parking to every entrance; see experience.routes",
+    "landscape_assumptions": "trail corridor, native planting restored after footings",
+    "placement_restrictions": [
+     "avoid wetlands and steelhead habitat",
+     "below the ridgeline",
+     "no structure in mapped sensitive resource areas (protected; not published here)"
+    ],
+    "status": "no site placement; parcel, acreage, water, wildfire, geotechnical and entitlement items remain open"
+   },
+   "massing_obj": "OUTDIR/r-trails-and-stations.obj"
+  }
+ ],
+ "review_items_carried": [
+  "RV-P1-AG-AGGREGATE",
+  "RV-P1-VISITOR-CENTRE",
+  "RV-P1-ENERGY-HUB",
+  "RV-P1-FARMWORKER-LOT"
+ ]
+}
