@@ -189,7 +189,8 @@ for line in streams:
     ha = float(acc[line[-1]] * STEP * STEP / 1e4)
     sp = simp(pts, 6)
     order_cls = 3 if ha >= 200 else 2 if ha >= 40 else 1
-    twin_streams.append({'p': sp, 'ha': round(ha, 1), 'o': order_cls})
+    twin_streams.append({'p': sp, 'ha': round(ha, 1), 'o': order_cls,
+                         'hydrology_class': 'derived_drainage', 'flow_regime': 'unknown'})
     drainage_feats.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': [to_ll(x, y) for x, y in sp]},
         'properties': {'layer': 'stream', 'upslope_ha': round(ha, 1), 'class': order_cls, 'rule': 'D8 on priority-flooded 10 m DEM, upslope >= 5 ha',
                        'authority': 'derived', 'evidence': 'modelled', 'units': 'ha',
@@ -283,10 +284,10 @@ TYPES = {
 # Scenario programme: (territory, type, count, spacing m). Each scenario adds to the one before it.
 SCEN = [
  dict(id='existing', name='Today', title='The land as recorded', tier=0,
-      blurb='The county record and the ground: 63 parcels, roads, wells, ponds, the 66 kV line, oak woodland and Lion Canyon. No structures are drawn: existing buildings are not in the record yet (B7 survey).',
+      blurb='The county record and the ground: 63 parcels, roads, wells, ponds, the 66 kV line, oak woodland and Lion Canyon. No existing structures are drawn: the inventory is incomplete (B7 survey); zero modeled structures does not mean an empty ranch.',
       adds=[]),
- dict(id='phase1', name='Phase 1 · Foundation', title='Buildable now (Tier 1, by right)', tier=1,
-      blurb='The first ten estate residences, ADUs, the market farm and farm headquarters, farmworker dwellings, accessory solar and storage, water tanks, a stable. Zoning Clearance or exempt uses only.',
+ dict(id='phase1', name='Phase 1 · Foundation', title='Foundation proposal (Tier 1 assumptions; legal lots unresolved)', tier=1,
+      blurb='The first ten estate residences, ADUs, the market farm and farm headquarters, farmworker dwellings, accessory solar and storage, water tanks, a stable. The ten-estate assumption is subject to legal-lot verification and any necessary subdivision and approvals; scenario tier is a planning category, not permission to build.',
       adds=[('A', 'estate_home', 10, 75), ('A', 'adu', 4, 45), ('A', 'tank', 1, 30),
             ('H', 'barn', 1, 40), ('H', 'greenhouse', 3, 18), ('H', 'farmworker', 2, 25), ('H', 'tank', 1, 30),
             ('I', 'barn', 1, 40), ('I', 'farmworker', 4, 22), ('I', 'tank', 1, 30),
@@ -455,11 +456,28 @@ circulation['route_note'] = 'Least-cost paths on the 10 m grid, so switchbacks t
 # conceptual utilities: water from wells on ranch parcels; power from the phase 1 microgrid hub
 ranch_m = mask_polys([p for f in parcels for p in rings_of(f['geometry'])])
 wells_ranch = []
+parcel_polys = [p for f in parcels for p in rings_of(f['geometry'])]
+well_status_counts = {}
+active_exact = active_point_only = active_grid_only = 0
 for f in water:
-    if f['properties']['layer'] == 'water_well' and f['properties'].get('status') == 'Active':
-        x, y = to_f(*f['geometry']['coordinates'][:2]); i, j = xy_node(x, y)
-        if inb(i, j) and ranch_m[i, j]: wells_ranch.append((x, y, f['properties'].get('swn')))
-print('active wells on ranch parcels', len(wells_ranch))
+    if f['properties']['layer'] != 'water_well': continue
+    x, y = to_f(*f['geometry']['coordinates'][:2]); i, j = xy_node(x, y)
+    exact = any(pip(p, x, y) for p in parcel_polys)
+    on_grid = bool(inb(i, j) and ranch_m[i, j])
+    status = f['properties'].get('status') or 'Unknown'
+    if exact: well_status_counts[status] = well_status_counts.get(status, 0) + 1
+    if status == 'Active':
+        active_exact += int(exact)
+        active_point_only += int(exact and not on_grid)
+        active_grid_only += int(on_grid and not exact)
+        if on_grid: wells_ranch.append((x, y, f['properties'].get('swn')))
+well_inventory = dict(registry_points_on_mapped_parcels=sum(well_status_counts.values()),
+                      registry_status_counts=dict(sorted(well_status_counts.items())),
+                      active_registry_points_on_mapped_parcels=active_exact,
+                      active_grid_mask_points=len(wells_ranch), active_point_only=active_point_only,
+                      active_grid_only=active_grid_only, grid_step_m=STEP,
+                      note='Registered status is not operational condition, yield or water rights. Grid-mask count is for modelled routing only.')
+print('active registry points / grid-mask routing candidates', active_exact, len(wells_ranch))
 hub = next((b for b in buildings if b['type'] == 'battery'), None)
 utilities, uncertain = [], []
 grid_net = np.zeros((NY, NX), bool)
@@ -550,8 +568,15 @@ def metrics(sid):
     return m
 scen_out = []
 for s in SCEN:
+    placed_counts = {}
+    for b in buildings:
+        if b['scenario'] == s['id']:
+            key = (b['territory'], b['type'])
+            placed_counts[key] = placed_counts.get(key, 0) + 1
     scen_out.append(dict(id=s['id'], name=s['name'], title=s['title'], tier=s['tier'], blurb=s['blurb'],
-                         adds=[dict(territory=L, type=t, count=c) for L, t, c, _ in s['adds']], metrics=metrics(s['id'])))
+                         adds=[dict(territory=L, type=t, count=c) for L, t, c, _ in s['adds']],
+                         placed_adds=[dict(territory=L, type=t, count=c) for (L, t), c in sorted(placed_counts.items())],
+                         metrics=metrics(s['id'])))
     print(s['id'], scen_out[-1]['metrics'])
 
 # ---------------------------------------------------------------- write pack layers
@@ -619,7 +644,7 @@ sfeats = [bfeat(b) for b in buildings] + [{'type': 'Feature', 'geometry': {'type
 dump('structures.geojson', fc(sfeats))
 json.dump(dict(schema=1, generated=TODAY, generator='scripts/build_twin.py', authority='proposal', evidence='conceptual massing',
                note='Conceptual scenarios for discussion. Not surveyed, not engineered, not entitled. Each scenario includes the one before it.',
-               assumptions=ASSUME, assumptions_note=ASSUME_NOTES, scenarios=scen_out, walk_route={k: v for k, v in walk_route.items() if k != 'p'},
+               assumptions=ASSUME, assumptions_note=ASSUME_NOTES, scenarios=scen_out, well_inventory=well_inventory, walk_route={k: v for k, v in walk_route.items() if k != 'p'},
                circulation=circulation, uncertain=uncertain, frame_check=frame_check),
           open(J('scenarios.json'), 'w'), indent=1)
 
@@ -738,7 +763,7 @@ twin = dict(schema=1, id='black-mountain', name=pack['name'], situs=pack['situs'
                                   file10='terrain10.png', file20='terrain20.png', nx20=dem20.shape[1], ny20=dem20.shape[0], x020=7.5, ytop20=(NR5 - 1.5) * 5.0, step20=20.0,
                                   width=NC5 * 5.0, height=NR5 * 5.0, drape='drape.jpg', encoding='RGB PNG, row 0 = north; v = R*256 + G; z = zmin + v/65535*(zmax-zmin)'),
             spawn=dict(x=round(sx, 1), y=round(sy, 1), heading=pack['spawn']['heading']),
-            layers=layers, streams=streams_out, vision=vision_out, scenarios=scen_out, assumptions=ASSUME, assumptions_note=ASSUME_NOTES,
+            layers=layers, streams=streams_out, vision=vision_out, scenarios=scen_out, well_inventory=well_inventory, assumptions=ASSUME, assumptions_note=ASSUME_NOTES,
             buildings=buildings, drives=drives, walk_route=walk_route, tours=tours,
             grades=[{k: v for k, v in g.items() if k != 'len'} for g in grades], utilities=utilities, uncertain=uncertain, circulation=circulation,
             route_tests=[t for t in acc_tests if t['found']], frame_check=frame_check,
