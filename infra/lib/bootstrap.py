@@ -173,6 +173,21 @@ def npm_ci(names: list[str]):
         say(app["name"], "npm ci ok")
 
 
+def runtime_harness():
+    """infra/runtime: the load harness and asset benchmark, installed with npm ci from its own lockfile."""
+    cwd = INFRA / "runtime"
+    lock, stamp = cwd / "package-lock.json", cwd / "node_modules" / ".lemuria-lock-sha256"
+    if stamp.exists() and stamp.read_text().strip() == sha256_file(lock):
+        say("infra-runtime", "node_modules match package-lock.json")
+        return
+    cp = subprocess.run(["npm", "ci", "--no-audit", "--no-fund", "--ignore-scripts"], cwd=cwd, capture_output=True, text=True)
+    if cp.returncode != 0:
+        say("infra-runtime", "npm ci FAILED: " + cp.stderr.strip()[-400:])
+        return
+    stamp.write_text(sha256_file(lock))
+    say("infra-runtime", "npm ci ok (three 0.176.0 + 0.170.0, glTF Transform 4.5.1, meshoptimizer 0.18.1)")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="lemuria bootstrap")
     ap.add_argument("--system", action="store_true", help="also apt-install Mesa EGL and start dockerd (root only)")
@@ -183,7 +198,7 @@ def main(argv=None):
     th = tools_home()
     th.mkdir(parents=True, exist_ok=True)
     steps = {"venvs": lambda: venvs(th), "node24": lambda: node24(th), "supabase": lambda: supabase(th),
-             "bpy": bpy_venv, "ktx": lambda: ktx(th), "gltf-transform": lambda: gltf_transform(th)}
+             "bpy": bpy_venv, "ktx": lambda: ktx(th), "gltf-transform": lambda: gltf_transform(th), "runtime": runtime_harness}
     for name, fn in steps.items():
         if name not in a.skip:
             fn()

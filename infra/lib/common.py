@@ -119,3 +119,42 @@ def redact(text: str) -> str:
 
 def contains_secret(text: str) -> bool:
     return any(p.search(text) for p in SECRET_PATTERNS)
+
+
+# ---------------------------------------------------------------- observability (V43-C)
+# One trace id per workflow, inherited by every child command through LEMURIA_TRACE_ID, written into
+# receipts and into the private event log ~/.lemuria-infra/events.jsonl (one JSON object per line).
+# Errors that cross a command boundary use one shape: {"code", "message", "component", "hint", "trace_id"}.
+def trace_id() -> str:
+    tid = os.environ.get("LEMURIA_TRACE_ID")
+    if not tid or not re.fullmatch(r"[0-9a-f]{16,32}", tid):
+        tid = hashlib.sha256(f"{os.getpid()}-{time.time_ns()}".encode()).hexdigest()[:16]
+        os.environ["LEMURIA_TRACE_ID"] = tid
+    return tid
+
+
+def event(component: str, name: str, status: str, **detail) -> dict:
+    """Append one structured event. status: start|ok|fail|blocked|skip. Never raises."""
+    rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "trace_id": trace_id(),
+           "component": component, "event": name, "status": status, **detail}
+    try:
+        line = json.dumps(rec, default=str)
+        for pat in (r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]+", r"sb_(secret|publishable)_[A-Za-z0-9_-]+",
+                    r"gh[pousr]_[A-Za-z0-9]{20,}"):
+            line = re.sub(pat, "[redacted]", line)
+        with open(infra_home() / "events.jsonl", "a", encoding="utf-8") as fh:
+            fh.write(line + "\n")
+    except OSError:
+        pass
+    return rec
+
+
+class InfraError(Exception):
+    """Structured, user-facing failure. code is stable (kebab-case) so other tools can match on it."""
+
+    def __init__(self, code: str, message: str, component: str, hint: str | None = None):
+        super().__init__(message)
+        self.code, self.component, self.hint = code, component, hint
+
+    def as_dict(self) -> dict:
+        return {"code": self.code, "message": str(self), "component": self.component, "hint": self.hint, "trace_id": trace_id()}

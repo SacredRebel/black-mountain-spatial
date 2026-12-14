@@ -99,6 +99,27 @@
      },
      "triangles": {
       "type": "integer"
+     },
+     "role_reason": {
+      "type": "string",
+      "description": "Why draft chose this role (classify_role)."
+     },
+     "role_override": {
+      "type": "object",
+      "required": [
+       "reason",
+       "approved_by"
+      ],
+      "properties": {
+       "reason": {
+        "type": "string"
+       },
+       "approved_by": {
+        "type": "string",
+        "pattern": "^https://github\\.com/SacredRebel/"
+       }
+      },
+      "description": "Only when the role must differ from classify_role on the manifest record. Canonical roles: lod-0 desktop/full, lod-1 mobile/VR, lod-2 far; twin integer LOD level = N."
      }
     }
    }
@@ -139,6 +160,27 @@
      },
      "label": {
       "type": "string"
+     },
+     "door": {
+      "type": "object",
+      "required": [
+       "leaf"
+      ],
+      "description": "Door semantics. leaf none = open threshold (passable opening, nothing moves): counts as the door anchor for arrival and routing, and the receipt needs no dynamic doors test for it. hinged/sliding/pocket = moving leaf: the receipt must carry a doors test. Required for --purpose production.",
+      "properties": {
+       "leaf": {
+        "enum": [
+         "hinged",
+         "sliding",
+         "pocket",
+         "none"
+        ]
+       },
+       "opening_id": {
+        "type": "string",
+        "description": "id in the producer's openings.json / navigation.json"
+       }
+      }
      }
     }
    }
@@ -203,7 +245,8 @@
     "max_texture_px": {
      "type": "integer"
     }
-   }
+   },
+   "description": "apps are checked against infra/contracts/capabilities.json: every extension a GLB uses must be decodable by every listed app with code it ships; file bytes, embedded images and texture sizes must fit each app's limits."
   },
   "artifact_location": {
    "type": "object",
@@ -230,6 +273,13 @@
    "required": [
     "lane"
    ]
+  },
+  "anchor_frame": {
+   "enum": [
+    "gltf-scene"
+   ],
+   "default": "gltf-scene",
+   "description": "Anchors are glTF scene space of lod-0: Y-up metres after node transforms. They are checked against the index-referenced, node-transformed bounds of lod-0 plus ground."
   }
  }
 }

@@ -1,0 +1,31 @@
+{
+ "schema": "lemuria-release-gates/1",
+ "comment": "Mandatory acceptance gates per repository, checked at the exact commit being released. A gate passes only with conclusion success. Missing, pending, skipped, neutral, cancelled or failed is not a pass. There is no override flag: a waiver must be listed here with the exact commit, an owner approval URL and an expiry, and every use is printed and recorded. Check names are GitHub check-run names as the repositories' own workflows produce them today.",
+ "repos": {
+  "playground-app": {
+   "owner_approval": "Paul (release), Mark's GPT agent (platform)",
+   "github_checks": ["verify", "local (fresh)", "local (upgrade)", "rust"],
+   "deploy_check": "deploy",
+   "local_receipts": ["capabilities-check"]
+  },
+  "lemuria-life": {
+   "owner_approval": "Paul",
+   "github_checks": ["Validate the website and downloads"],
+   "deploy_check": "Publish to lemuria.life",
+   "local_receipts": ["capabilities-check"]
+  },
+  "lemuria-worlds": {
+   "owner_approval": "Mark's Claude (worlds), Paul (release)",
+   "github_checks": ["ci"],
+   "deploy_check": "production",
+   "local_receipts": ["capabilities-check", "compat-matrix"]
+  },
+  "black-mountain-spatial": {
+   "owner_approval": "Paul",
+   "github_checks": ["source-and-pack"],
+   "deploy_check": null,
+   "local_receipts": ["capabilities-check", "compat-matrix"]
+  }
+ },
+ "waivers": []
+}

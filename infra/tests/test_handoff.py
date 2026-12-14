@@ -23,11 +23,12 @@ COMMIT = "a" * 40
 
 
 def glb(path: Path, size=10.0, uri=None, ext_required=()):
-    pos = struct.pack("<9f", 0, 0, 0, size, 0, 0, 0, size, size)
+    pos = struct.pack("<9f", 0, 0, 0, size, size, 0, 0, size, size)  # front face toward +X+Y+Z
     g = {"asset": {"version": "2.0"}, "buffers": [{"byteLength": len(pos)}],
          "bufferViews": [{"buffer": 0, "byteLength": len(pos)}],
          "accessors": [{"bufferView": 0, "componentType": 5126, "count": 3, "type": "VEC3", "min": [0, 0, 0], "max": [size, size, size]}],
-         "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}], "nodes": [{"mesh": 0}]}
+         "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}], "nodes": [{"mesh": 0}],
+         "scene": 0, "scenes": [{"nodes": [0]}]}
     if uri:
         g["images"] = [{"uri": uri}]
     if ext_required:
@@ -52,13 +53,13 @@ def setup(tmp_path):
         p = glb(art / name)
         mid = f"bm-estate/fixture#export/{name}@v1"
         manifest[mid] = {"asset_id": mid, "identity": "bm-estate/fixture", "version": "v1", "sha256": sha(p),
-                         "bytes": p.stat().st_size, "source_commit": COMMIT, "review": "pending", "category": "geometry-export", "file": name}
+                         "bytes": p.stat().st_size, "source_commit": COMMIT, "review": "pending", "category": "collision-export" if role == "collision" else "geometry-export", "file": name}
         files.append({"role": role, "path": name, "sha256": sha(p), "bytes": p.stat().st_size, "manifest_asset_id": mid, "triangles": 1})
     h = {"schema": H.HANDOFF_SCHEMA, "identity": "bm-estate/fixture", "version": "v1",
          "source": {"repo": "SacredRebel/black-mountain-spatial", "commit": COMMIT},
          "units": {"length": "m", "up": "+Y", "forward": "+Z", "handedness": "right"},
          "files": files,
-         "anchors": [{"id": "arrive", "kind": "spawn", "position": [1, 0, 1]}, {"id": "front-door", "kind": "door", "position": [5, 0, 5]}],
+         "anchors": [{"id": "arrive", "kind": "spawn", "position": [1, 0, 1]}, {"id": "front-door", "kind": "door", "position": [5, 0, 5], "door": {"leaf": "none", "opening_id": "O-1"}}],
          "review": {"status": "pending"},
          "compatibility": {"apps": ["lemuria-worlds"], "gltf": {"extensions_allowed": []}, "max_texture_px": 2048},
          "artifact_location": {"kind": "local-only", "authorized_by": "https://github.com/SacredRebel/lemuria-life/issues/33"},
@@ -80,7 +81,7 @@ def test_valid_handoff(tmp_path):
     (lambda h, a: h["source"].update(commit="b" * 40), "source_commit"),
     (lambda h, a: h.update(app_identity="worlds-residence/residence-01-oak-court"), "no owner approval"),
     (lambda h, a: h["anchors"].pop(1), "door"),
-    (lambda h, a: h["anchors"][0].update(position=[500, 0, 0]), "outside lod-0 bounds"),
+    (lambda h, a: h["anchors"][0].update(position=[500, 0, 0]), "outside lod-0/ground world bounds"),
     (lambda h, a: h["units"].update(up="+Z"), "units"),
     (lambda h, a: h["files"].pop(2), "collision"),
     (lambda h, a: h["review"].update(status="superseded"), "not consumable"),
@@ -108,8 +109,8 @@ def test_missing_and_undeclared_dependency(tmp_path):
     assert any("not declared" in e for e in H.validate_handoff(h, art, man, {}).errors)
     (art / "tex").mkdir()
     t = art / "tex" / "albedo.ktx2"
-    t.write_bytes(b"ktx")
-    h["files"].append({"role": "texture", "path": "tex/albedo.ktx2", "sha256": sha(t), "bytes": 3})
+    t.write_bytes(b"\xabKTX 20\xbb\r\n\x1a\n" + struct.pack("<IIII", 37, 1, 512, 512) + bytes(56))  # KTX2 header, 512x512
+    h["files"].append({"role": "texture", "path": "tex/albedo.ktx2", "sha256": sha(t), "bytes": t.stat().st_size})
     assert H.validate_handoff(h, art, man, {}).ok()
     t.unlink()
     assert not H.validate_handoff(h, art, man, {}).ok()
@@ -122,7 +123,9 @@ def test_required_extension_must_be_allowed(tmp_path):
     man[h["files"][0]["manifest_asset_id"]].update(sha256=sha(p), bytes=p.stat().st_size)
     assert any("extensions" in e for e in H.validate_handoff(h, art, man, {}).errors)
     h["compatibility"]["gltf"]["extensions_allowed"] = ["KHR_texture_basisu"]
-    assert H.validate_handoff(h, art, man, {}).ok()
+    assert H.validate_handoff(h, art, man, {}, caps={}).ok()
+    # With the committed capability contract: lemuria-worlds registers no KTX2Loader, so KTX2 is refused there.
+    assert any("not decodable by every target app" in e for e in H.validate_handoff(h, art, man, {}).errors)
 
 
 def test_approved_identity_mapping(tmp_path):

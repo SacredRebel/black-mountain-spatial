@@ -76,11 +76,13 @@
   "acceptance_level": {
    "enum": [
     "mocked",
+    "harness",
     "origin-mapped",
     "local-authenticated",
     "real-device",
     "production"
-   ]
+   ],
+   "description": "harness = the app's pinned three.js loader in a real browser on the real bytes, outside the app UI."
   },
   "import": {
    "type": "object",
@@ -141,7 +143,7 @@
      }
     }
    },
-   "description": "Must include load, render, collision and navigation."
+   "description": "Must include load, render, collision and navigation; also doors when any door anchor has a moving leaf (hinged, sliding, pocket)."
   },
   "performance": {
    "type": "array",

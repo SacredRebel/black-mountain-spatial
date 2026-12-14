@@ -124,6 +124,37 @@ def main(argv=None):
                      f"({esc(b['reference'].get('render_s'))} s). {esc(b.get('gpu_note', ''))}</p><table><tr><th>config</th><th>spp</th><th>denoiser</th><th>threads</th>"
                      f"<th>render s</th><th>peak MiB</th><th>PSNR dB</th><th>SSIM</th></tr>{rows}</table>")
 
+    gates, seen = latest("gates/*.json", home), set()
+    if gates:
+        rows = ""
+        for p in gates:
+            g = json.loads(p.read_text())
+            if g["repo"] in seen:
+                continue
+            seen.add(g["repo"])
+            rows += (f"<tr><td>{esc(g['repo'])}</td><td><code>{esc(g['sha'][:12])}</code></td><td class='{'ok' if g['releasable'] else 'bad'}'>"
+                     f"{'releasable' if g['releasable'] else 'NOT releasable'}</td><td>{esc(', '.join(g['blocking']) or '-')}</td>"
+                     f"<td>{esc(', '.join(g['waived']) or '-')}</td><td>{esc('; '.join(f['detail'] for f in g['findings']) or '-')}</td><td>{esc(g['checked_at'])}</td></tr>")
+        parts.append("<h2>Release gates (exact commits)</h2><table><tr><th>repo</th><th>commit</th><th>verdict</th><th>blocking gates</th><th>waived</th>"
+                     f"<th>findings</th><th>checked</th></tr>{rows}</table><p>From <code>infra/lemuria gate</code>. A waiver needs the exact commit, an owner URL and an expiry.</p>")
+    cm = latest("pipeline/*/compat.json", home)
+    if cm:
+        c = json.loads(cm[0].read_text())
+        bad = [r for r in c["rows"] if not r["agrees"] or not r["observed_ok"]]
+        rows = "".join(f"<tr><td>{esc(r['app'])}</td><td>{esc(Path(r['glb']).name)}</td><td>{'yes' if r['predicted_loadable'] else 'no'} ({esc(r['prediction_reason'])})</td>"
+                       f"<td class='{'ok' if r['agrees'] else 'bad'}'>{'loads' if r['observed_ok'] else esc(r['observed_error'])}</td></tr>" for r in bad)
+        parts.append(f"<h2>Cross-app compatibility on real GLBs <small>trace {esc(c['trace_id'])}</small></h2><p>{c['loads']} loads over {c['files']} files and "
+                     f"{len(c['apps'])} app loader paths: {c['observed_ok']} loaded, {c['expected_refusals']} refused as the capability contract predicts, "
+                     f"<b class='{'ok' if c['ok'] else 'bad'}'>{c['mismatches']} disagreements</b>. Refusals and disagreements:</p>"
+                     f"<table><tr><th>app</th><th>file</th><th>contract predicts loadable</th><th>observed</th></tr>{rows}</table>")
+    hp = latest("pipeline/*/pipeline.json", home)
+    if hp:
+        d = json.loads(hp[0].read_text())
+        rows = "".join(f"<tr><td>{esc(h['asset'])}</td><td class='{'ok' if h['validate']['ok'] else 'bad'}'>{'valid' if h['validate']['ok'] else esc('; '.join(h['validate']['errors'])[:300])}</td>"
+                       f"<td>{esc('; '.join(r['app'] + ': ' + json.dumps(r.get('tests', {})) for r in h['receipts']))}</td></tr>" for h in d["handoffs"])
+        parts.append(f"<h2>Producer handoffs <small>trace {esc(d['trace_id'])}</small></h2><table><tr><th>asset</th><th>handoff</th><th>consumer receipts (tests)</th></tr>{rows}</table>"
+                     "<p>Load and render come from the app's loader path in a browser (acceptance level <b>harness</b>). Collision, navigation and doors need the app itself.</p>")
+
     arch = Path(os.environ.get("BMPROD_HOME", Path.home() / "bm-production")) / "reports" / "architectural-review.html"
     parts.append("<h2>Architectural renders, films and drawings</h2>" +
                  (f"<p>The production engine's own review page: <a href='file://{esc(arch)}'>{esc(arch)}</a> "

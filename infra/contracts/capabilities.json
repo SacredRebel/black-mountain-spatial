@@ -1,0 +1,334 @@
+{
+  "schema": "lemuria-capabilities/1",
+  "derived_from": {
+    "lemuria-life": "d76ae9c2266a8df0e862cc8402ad79a0000f5340",
+    "playground-app": "074dc47ebea61ca8891d9236293b0dbf8bfe2069",
+    "lemuria-worlds": "a49add206ae734a339381e6671eafd38c0f32720",
+    "black-mountain-spatial": "9cfca851752280e326ecf7c53c7b13f25c0f5e31"
+  },
+  "policy": {
+    "third_party_runtime_fetch": "forbidden",
+    "note": "Extensions are allowed in a handoff only when every target app decodes them with code it ships. A decoder fetched from a third-party CDN at runtime (drei useGLTF Draco -> www.gstatic.com) does not count.",
+    "loopback_origins": [
+      "http://127.0.0.1:{port}",
+      "http://localhost:{port}"
+    ],
+    "loopback_rule": "Accepted only in development builds (import.meta.env.DEV or VITE_APP_ENV=development). Production builds keep https-only, exact-origin checks; a loopback value there falls back to the production origin.",
+    "session_rule": "Sessions are per origin. Identity continuity means the same backend project and user id, re-established by each app's own sign-in (PKCE); tokens never travel in URLs, postMessage or query strings."
+  },
+  "apps": {
+    "playground-app": {
+      "runtime_3d": {
+        "consumes_glb": true,
+        "entry": "src/lib/playground/world-asset.ts importWorldAsset",
+        "three": "0.176.0",
+        "loader": "three GLTFLoader (no decoders registered)",
+        "loader_extensions": [
+          "EXT_materials_bump",
+          "EXT_mesh_gpu_instancing",
+          "EXT_meshopt_compression",
+          "EXT_texture_avif",
+          "EXT_texture_webp",
+          "KHR_draco_mesh_compression",
+          "KHR_lights_punctual",
+          "KHR_materials_anisotropy",
+          "KHR_materials_clearcoat",
+          "KHR_materials_dispersion",
+          "KHR_materials_emissive_strength",
+          "KHR_materials_ior",
+          "KHR_materials_iridescence",
+          "KHR_materials_sheen",
+          "KHR_materials_specular",
+          "KHR_materials_transmission",
+          "KHR_materials_unlit",
+          "KHR_materials_volume",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu",
+          "KHR_texture_transform"
+        ],
+        "decoders": {
+          "draco": "absent",
+          "meshopt": "absent",
+          "ktx2": "absent"
+        },
+        "extensions_decodable": [
+          "EXT_materials_bump",
+          "EXT_mesh_gpu_instancing",
+          "EXT_texture_avif",
+          "EXT_texture_webp",
+          "KHR_lights_punctual",
+          "KHR_materials_anisotropy",
+          "KHR_materials_clearcoat",
+          "KHR_materials_dispersion",
+          "KHR_materials_emissive_strength",
+          "KHR_materials_ior",
+          "KHR_materials_iridescence",
+          "KHR_materials_sheen",
+          "KHR_materials_specular",
+          "KHR_materials_transmission",
+          "KHR_materials_unlit",
+          "KHR_materials_volume",
+          "KHR_mesh_quantization",
+          "KHR_texture_transform"
+        ],
+        "max_file_bytes": 20971520,
+        "max_texture_px": 4096,
+        "skinned_meshes": "rejected for world assets",
+        "external_resources": "rejected",
+        "evidence": [
+          "node_modules/three/examples/jsm/loaders/GLTFLoader.js:600",
+          "src/character/avatar-glb.ts:1",
+          "src/lib/playground/world-asset.ts:12",
+          "src/lib/playground/world-asset.ts:12",
+          "src/lib/playground/world-asset.ts:10"
+        ]
+      },
+      "identity": {
+        "role": "identity provider (Playground account, Supabase Auth)",
+        "backend": "supabase",
+        "supabase_js": "2.49.5",
+        "evidence": [
+          "src/lib/playground/client.ts:3"
+        ]
+      }
+    },
+    "lemuria-worlds": {
+      "runtime_3d": {
+        "consumes_glb": true,
+        "entry": "drei useGLTF (app/src/worlds/sanctuary/SanctuaryAssetScene.tsx:24, app/src/worlds/sanctuary/SanctuaryJourney.tsx:41, app/src/worlds/seven-worlds/RichWorldModel.tsx:69 ...)",
+        "three": "0.176.0",
+        "loader": "drei useGLTF (three GLTFLoader + drei decoders)",
+        "loader_extensions": [
+          "EXT_materials_bump",
+          "EXT_mesh_gpu_instancing",
+          "EXT_meshopt_compression",
+          "EXT_texture_avif",
+          "EXT_texture_webp",
+          "KHR_draco_mesh_compression",
+          "KHR_lights_punctual",
+          "KHR_materials_anisotropy",
+          "KHR_materials_clearcoat",
+          "KHR_materials_dispersion",
+          "KHR_materials_emissive_strength",
+          "KHR_materials_ior",
+          "KHR_materials_iridescence",
+          "KHR_materials_sheen",
+          "KHR_materials_specular",
+          "KHR_materials_transmission",
+          "KHR_materials_unlit",
+          "KHR_materials_volume",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu",
+          "KHR_texture_transform"
+        ],
+        "decoders": {
+          "draco": "third-party fetch (https://www.gstatic.com/draco/versioned/decoders/1.5.5/)",
+          "meshopt": "bundled",
+          "ktx2": "absent"
+        },
+        "extensions_decodable": [
+          "EXT_materials_bump",
+          "EXT_mesh_gpu_instancing",
+          "EXT_meshopt_compression",
+          "EXT_texture_avif",
+          "EXT_texture_webp",
+          "KHR_lights_punctual",
+          "KHR_materials_anisotropy",
+          "KHR_materials_clearcoat",
+          "KHR_materials_dispersion",
+          "KHR_materials_emissive_strength",
+          "KHR_materials_ior",
+          "KHR_materials_iridescence",
+          "KHR_materials_sheen",
+          "KHR_materials_specular",
+          "KHR_materials_transmission",
+          "KHR_materials_unlit",
+          "KHR_materials_volume",
+          "KHR_mesh_quantization",
+          "KHR_texture_transform"
+        ],
+        "max_file_bytes": null,
+        "max_texture_px": null,
+        "skinned_meshes": "allowed (avatars)",
+        "external_resources": "loader default (same-origin URLs)",
+        "evidence": [
+          "app/node_modules/three/examples/jsm/loaders/GLTFLoader.js:600",
+          "app/node_modules/@react-three/drei/core/useGLTF.js:5"
+        ]
+      },
+      "identity": {
+        "role": "relying app: Sign in with Playground",
+        "backend": "supabase",
+        "approved_project_refs": [
+          "prxxjicrzhfosqggqtup"
+        ],
+        "flow": "pkce",
+        "loopback_backend": "http://127.0.0.1:54321 only when VITE_APP_ENV=development",
+        "supabase_js": "2.49.5",
+        "evidence": [
+          "app/src/plugs/auth-rules.ts:8",
+          "app/src/plugs/playground-auth.ts:27",
+          "app/src/plugs/auth-rules.ts:31"
+        ]
+      }
+    },
+    "black-mountain-spatial": {
+      "runtime_3d": {
+        "consumes_glb": true,
+        "entry": "twin/asset-preflight.mjs preflightGLB + fetchVerifiedGLB",
+        "three": "0.170.0",
+        "loader": "three GLTFLoader behind a strict preflight",
+        "loader_extensions": [],
+        "decoders": {
+          "draco": "absent",
+          "meshopt": "absent",
+          "ktx2": "absent"
+        },
+        "extensions_decodable": [],
+        "max_file_bytes": 33554432,
+        "max_texture_px": 0,
+        "embedded_images": "rejected (separate decoded-memory review)",
+        "lod_levels": "0..3 (integer level = handoff lod-N)",
+        "skinned_meshes": "not reviewed",
+        "external_resources": "rejected",
+        "evidence": [
+          "twin/index.html:201",
+          "twin/asset-preflight.mjs:53",
+          "twin/asset-preflight.mjs:57",
+          "twin/asset-preflight.mjs:43",
+          "twin/asset-preflight.mjs:24"
+        ]
+      },
+      "identity": {
+        "role": "none (public twin, no sign-in)"
+      }
+    },
+    "lemuria-life": {
+      "runtime_3d": {
+        "consumes_glb": false,
+        "three": null,
+        "note": "links to and embeds the other apps; loads no runtime GLB"
+      },
+      "identity": {
+        "role": "separate member session for the website (not Playground identity)",
+        "backend": "supabase",
+        "project_ref": "rusmvnxbliltnqdsvdyp",
+        "session": "sessionStorage access token (src/pages/Checkout.tsx)",
+        "continuity_with_playground": "none today: different project and session; owner decision required",
+        "evidence": [
+          "src/pages/Member.tsx:4"
+        ]
+      },
+      "navigation": {
+        "override_rule": "VITE_* app URL overrides accepted only over https",
+        "evidence": [
+          "src/lib/playground.ts:4"
+        ]
+      }
+    }
+  },
+  "navigation": {
+    "lemuria-life": {
+      "links": {
+        "https://black-mountain-spatial.vercel.app": [
+          "src/lib/playground.ts:12"
+        ],
+        "https://lemuria-worlds.vercel.app": [
+          "src/lib/playground.ts:9"
+        ],
+        "https://playground-app-main.vercel.app": [
+          "src/lib/playground.ts:8"
+        ]
+      },
+      "unknown_app_origins": []
+    },
+    "playground-app": {
+      "links": {
+        "https://black-mountain-spatial.vercel.app": [
+          "src/data/communities.ts:10"
+        ],
+        "https://lemuria-worlds.vercel.app": [
+          "src/data/communities.ts:7",
+          "src/pages/Worlds.tsx:40"
+        ],
+        "https://lemuria.life": [
+          "src/data/communities.ts:8",
+          "src/pages/Worlds.tsx:31"
+        ],
+        "https://sulphurmountainroad.vercel.app": [
+          "src/data/communities.ts:30",
+          "src/pages/Worlds.tsx:66"
+        ]
+      },
+      "unknown_app_origins": []
+    },
+    "lemuria-worlds": {
+      "links": {
+        "https://black-mountain-spatial.vercel.app": [
+          "app/src/worlds/black-mountain/BmrTwinPanel.tsx:20"
+        ],
+        "https://lemuria.life": [
+          "app/src/plugs/community-card.ts:9",
+          "app/src/shared/hooks/useNodes.ts:5",
+          "app/src/worlds/Worlds.tsx:34",
+          "app/src/worlds/black-mountain/BmrTwinPanel.tsx:21"
+        ],
+        "https://playground-app-kappa-orpin.vercel.app": [
+          "app/src/plugs/missions.ts:7"
+        ],
+        "https://sulphurmountainroad.vercel.app": [
+          "app/src/worlds/Worlds.tsx:60"
+        ]
+      },
+      "unknown_app_origins": [
+        "https://playground-app-kappa-orpin.vercel.app"
+      ]
+    },
+    "black-mountain-spatial": {
+      "links": {},
+      "unknown_app_origins": []
+    }
+  },
+  "backend_refs": {
+    "lemuria-life": {
+      "rusmvnxbliltnqdsvdyp": [
+        "src/pages/Checkout.tsx",
+        "src/pages/Member.tsx",
+        "supabase/functions/offering-preflight/index.ts",
+        "supabase/functions/treasury-operator/index.ts"
+      ],
+      "xthezczpurprcvcdmqbl": [
+        "supabase/functions/treasury-operator/index.ts",
+        "supabase/qa/functions/accept-terms/index.ts",
+        "supabase/qa/functions/qa-delivery-refund-test/index.ts",
+        "supabase/qa/functions/qa-founder-signing-test/index.ts",
+        "supabase/qa/functions/qa-purchase-smoke/index.ts",
+        "supabase/qa/functions/qa-streamflow-test/index.ts"
+      ]
+    },
+    "playground-app": {
+      "prxxjicrzhfosqggqtup": [
+        "scripts/compare-hosted-migration-inventory.mjs",
+        "scripts/migration-inventory.mjs",
+        "scripts/test-hosted-migration-inventory.mjs",
+        "scripts/test-local-v10-release-gate.mjs",
+        "scripts/test-v11-release-inventory.mjs"
+      ],
+      "rusmvnxbliltnqdsvdyp": [
+        "scripts/migration-inventory.mjs"
+      ],
+      "xthezczpurprcvcdmqbl": [
+        "scripts/migration-inventory.mjs"
+      ]
+    },
+    "lemuria-worlds": {
+      "prxxjicrzhfosqggqtup": [
+        "app/src/plugs/auth-rules.ts"
+      ]
+    },
+    "black-mountain-spatial": {}
+  },
+  "errors": [
+    "lemuria-worlds: links to https://playground-app-kappa-orpin.vercel.app, which is not the production origin ecosystem.json lists for that app (app/src/plugs/missions.ts:7)"
+  ]
+}
