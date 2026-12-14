@@ -9,7 +9,7 @@ This folder is the shared engineering foundation for the Claude, Codex and ChatG
 ## Lanes (who may change what)
 | Area | Owner | Rule |
 |---|---|---|
-| `lemuria-life` | Paul's Claude (website); Paul integrates and releases | Open PRs only, never self-merge. `main` is the live site. |
+| `lemuria-life` | the owner's Claude (website); the owner integrates and releases | Open PRs only, never self-merge. `main` is the live site. |
 | `playground-app` | Mark's GPT agent (platform) | Its gates (`phase-gate`, `local-supabase`) are authoritative for the backend. |
 | `lemuria-worlds` | Mark's Claude (worlds and Blender) | Public repo. Runtime GLBs are generated, never committed (W-01). |
 | `black-mountain-spatial/production/**` | Claude V34-B (production engine); Codex is the storage lead | Additive changes only; coordinate in #33. |
@@ -31,7 +31,7 @@ This folder is the shared engineering foundation for the Claude, Codex and ChatG
 
 ## Hard limits (no tool here can do these; do not add one)
 - No deploys, releases, tags, `git push` from CI replays, npm publish, or hosted Supabase changes (`link`, `db push`, `functions deploy`, `secrets set`). `ci_local` refuses such jobs and steps, and jobs that read `secrets.*`.
-- `bmprod-private-review-v36` stays on hold until Paul confirms that external automation is safe and names the receiver. Nothing here uploads to it.
+- `bmprod-private-review-v36` stays on hold until the owner confirms that external automation is safe and names the receiver. Nothing here uploads to it.
 - Only synthetic data, loopback-only services, and no paid services. No new accounts, billing or hosted activation.
 - No credentials in files, URLs, receipts or comments. Receipts are redacted for token patterns; still check before posting.
 - Never claim GPU acceleration, photorealism, human acceptance or completion percentages that a receipt does not show.
