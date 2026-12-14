@@ -42,7 +42,7 @@ def box(n,x,y,z,w,d,h,m,g='Architecture',bevel=0):
     for v in o.data.vertices: v.co.x*=w;v.co.y*=d;v.co.z*=h
     o.data.materials.append(m);move(o,g)
     if bevel:
-        b=o.modifiers.new('Softened edges','BEVEL');b.width=bevel;b.segments=2
+        b=o.modifiers.new('Softened edges','BEVEL');b.width=min(bevel,.45*min(w,d,h));b.segments=2  # V35-C: clamp so thin pieces (throw, mat, rug, mirror) never collapse
         o.modifiers.new('Weighted normals','WEIGHTED_NORMAL')
     return o
 floor_pieces=[]

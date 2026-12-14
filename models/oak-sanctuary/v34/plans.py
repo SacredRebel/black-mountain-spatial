@@ -33,28 +33,26 @@ def contours(F):
         out.append(np.stack([xs[0] + c[:, 0] * step, ys[0] + c[:, 1] * step], -1))
     return out
 
-# room classification (sector partitions match the modelled radial walls)
-w_g = (-math.pi / 2 - .62, -math.pi / 2 + .66); w_u = (-math.pi / 2 - .55, -math.pi / 2 + .55)
-ground = f_ground(XY) > 0; upper = f_upper(XY) > 0; ell = ell_s(XY) <= 1
-rooms = []
-def room(name, level, mask):
-    rooms.append({"room": name, "level": level, "area_m2": round(float(mask.sum() * A), 1)})
-    return mask
-gr = room("Great room (double height, vaulted)", "ground", ground & ell)
-room("Wellness sanctuary", "ground", ground & ~ell & (TH < w_g[0]))
-room("Library and creative studio", "ground", ground & ~ell & (TH >= w_g[0]) & (TH < -math.pi / 2))
-room("Entry, kitchen and dining", "ground", ground & ~ell & (TH >= -math.pi / 2) & (TH < w_g[1]))
-room("Guest suite 1", "ground", ground & ~ell & (TH >= w_g[1]))
-room("Primary suite", "upper", upper & (TH < w_u[0]))
-room("Gallery and landing", "upper", upper & (TH >= w_u[0]) & (TH < w_u[1]))
-room("Guest suites 2-3 and media", "upper", upper & (TH >= w_u[1]))
-terr = (f_terrace(XY) > 0) & ~upper
-room("Cantilevered upper terraces (open, not enclosed)", "upper", terr)
+PLAN = G["PLAN"]; ROOM_AREAS = G["ROOM_AREAS"]; mesh = G["mesh"]; COMPONENTS = G["COMPONENTS"]
+from matplotlib.collections import PolyCollection
+MP = np.array(mesh.P)
+def furniture_polys(level):
+    """Plan footprints of interior components (furniture, joinery, fittings) cut between floor and 2.6 m."""
+    z0, z1 = (0.03, 2.6) if level == "ground" else (G["FTF"] + .03, G["FTF"] + 2.6)
+    ends = [c["tri_start"] for c in COMPONENTS[1:]] + [len(mesh.T)]
+    polys = []
+    for c, e in zip(COMPONENTS, ends):
+        if c["collection"] not in ("Interiors",) or c["bm_component"] in ("ceiling",): continue
+        T = np.array([t[:3] for t in mesh.T[c["tri_start"]:e]])
+        if not len(T): continue
+        P3 = MP[T]; zc = P3[..., 2].mean(1)
+        keep = (zc > z0) & (zc < z1)
+        if keep.any(): polys.extend(P3[keep][..., :2])
+    return polys
 
 def frame(ax, title):
     ax.set_aspect("equal"); ax.set_xlim(-40, 40); ax.set_ylim(-12, 22); ax.axis("off")
     ax.set_title(title, fontsize=13, loc="left", fontweight="bold")
-    # scale bar and north
     ax.plot([-38, -28], [-10.5, -10.5], "k-", lw=3); ax.text(-33, -10, "10 m", ha="center", fontsize=8)
     ax.annotate("", xy=(37, 20), xytext=(37, 17), arrowprops=dict(arrowstyle="-|>", color="k"))
     ax.text(37, 20.6, "N (asset-local)", ha="center", fontsize=7)
@@ -63,55 +61,49 @@ def dim(ax, p0, p1, text, off=(0, 0), fs=8):
     ax.annotate("", xy=p1, xytext=p0, arrowprops=dict(arrowstyle="<->", lw=.8, color="#444"))
     ax.text((p0[0] + p1[0]) / 2 + off[0], (p0[1] + p1[1]) / 2 + off[1], text, ha="center", va="center", fontsize=fs,
             bbox=dict(fc="white", ec="none", pad=.6))
+ell = ell_s(XY) <= 1
 
 def plan(level):
-    fig, ax = plt.subplots(figsize=(16.5, 7.6), dpi=150)
+    fig, ax = plt.subplots(figsize=(16.5, 7.6), dpi=170)
     if level == "ground":
-        F = f_ground(XY); frame(ax, "Oak Sanctuary V34 pilot - Ground floor plan (concept, not for construction)")
+        F = f_ground(XY); frame(ax, "Oak Sanctuary %s - Ground floor plan (concept, not for construction)" % prog["revision"])
         ax.contourf(X, Y, (f_pond(XY) > 0).astype(float), levels=[.5, 1.5], colors=["#cfe3e6"])
         ax.contourf(X, Y, F, levels=[0, 99], colors=["#f3ede2"])
         ax.contourf(X, Y, ell.astype(float) * (F > 0), levels=[.5, 1.5], colors=["#efe3cf"])
-        for c in contours(F): ax.plot(c[:, 0], c[:, 1], color="#5b4a3a", lw=2.2)
-        for c in contours(f_ell(XY)): ax.plot(c[:, 0], c[:, 1], color="#3d7fa6", lw=1.2, ls="--")
-        for c in contours(F):  # pond-side curved glazing in blue
+        for c in contours(F): ax.plot(c[:, 0], c[:, 1], color="#5b4a3a", lw=2.4)
+        for c in contours(f_ell(XY)): ax.plot(c[:, 0], c[:, 1], color="#3d7fa6", lw=.9, ls="--")
+        for c in contours(F):
             sd = G["band_side"](c, SPAN_G, 0, 0); g = ((sd < 0) & (ell_s(c) > 1)) | (np.abs(ell_s(c) - 1) < .02)
             cc = c.copy(); cc[~g] = np.nan; ax.plot(cc[:, 0], cc[:, 1], color="#3d7fa6", lw=3.2)
-        walls = w_g
+        ax.add_patch(plt.Circle((0, -.6), 1.0, fc="#cbb89a", ec="#5b4a3a")); ax.text(0, -.6, "fire", ha="center", va="center", fontsize=6)
+        dim(ax, (-G_A, G_C[1] + G_B + 1.0), (G_A, G_C[1] + G_B + 1.0), "great room %.1f m" % (2 * G_A), off=(0, .7))
+        ax.text(0, 6.6, "Great room\n%.0f m²" % [r for r in ROOM_AREAS if r["id"] == "G-GREAT"][0]["area_m2"], ha="center", fontsize=9, fontweight="bold")
     else:
-        F = f_upper(XY); frame(ax, "Oak Sanctuary V34 pilot - Upper floor plan (concept, not for construction)")
+        F = f_upper(XY); frame(ax, "Oak Sanctuary %s - Upper floor plan (concept, not for construction)" % prog["revision"])
         ax.contourf(X, Y, (f_terrace(XY) > 0).astype(float), levels=[.5, 1.5], colors=["#e8e4dc"])
         ax.contourf(X, Y, F, levels=[0, 99], colors=["#f3ede2"])
-        for c in contours(f_terrace(XY)): ax.plot(c[:, 0], c[:, 1], color="#3d7fa6", lw=1.0)
-        for c in contours(F): ax.plot(c[:, 0], c[:, 1], color="#5b4a3a", lw=2.2)
+        for c in contours(f_terrace(XY)): ax.plot(c[:, 0], c[:, 1], color="#3d7fa6", lw=.9)
+        for c in contours(F): ax.plot(c[:, 0], c[:, 1], color="#5b4a3a", lw=2.4)
         for c in contours(f_ell(XY)): ax.plot(c[:, 0], c[:, 1], color="#999", lw=.8, ls=":")
-        ax.text(G_C[0], G_C[1], "open to great room\nbelow (vault + oculus)", ha="center", fontsize=8, color="#666")
-        walls = w_u
-    for th in walls:
-        rr = np.linspace(17, 32, 50); p = C + np.stack([np.cos(th) * rr, np.sin(th) * rr], -1)
-        m = F[np.clip(((p[:, 0] - xs[0]) / step).astype(int), 0, len(xs) - 1), np.clip(((p[:, 1] - ys[0]) / step).astype(int), 0, len(ys) - 1)] > .3
-        ax.plot(p[m, 0], p[m, 1], color="#5b4a3a", lw=1.2)
-    if level == "ground":
-        # stair
-        st_c = np.array([7.8, -.6]); a = np.radians(np.linspace(200, 344, 30))
-        for rr_ in (2.2, 3.55): ax.plot(st_c[0] + np.cos(a) * rr_, st_c[1] + np.sin(a) * rr_, color="#7a5c3e", lw=.9)
-        for k in range(21):
-            aa = math.radians(200 + k * 7.2); ax.plot(st_c[0] + np.cos(aa) * np.array([2.2, 3.55]), st_c[1] + np.sin(aa) * np.array([2.2, 3.55]), color="#7a5c3e", lw=.4)
-        ax.text(st_c[0] + .3, st_c[1] - 1.9, "UP 20R", fontsize=7)
-        ax.add_patch(plt.Circle((0, -.6), 1.6, fc="#cbb89a", ec="#5b4a3a")); ax.text(0, -.6, "fireplace", ha="center", va="center", fontsize=7)
-        labels = [("Great room\n%.0f m²" % rooms[0]["area_m2"], (0, 6.5)), ("Wellness\nsanctuary", (-21, 2)), ("Library /\nstudio", (-11.5, 0.5)),
-                  ("Kitchen + dining", (14.5, 1.2)), ("Guest suite 1", (22, 3.8)), ("Entry", (-3.2, -4.0)), ("Natural swimming pond", (1, 22))]
-        dim(ax, (-G_A, G_C[1] + G_B + 1.0), (G_A, G_C[1] + G_B + 1.0), "great room %.1f m" % (2 * G_A), off=(0, .7))
-        dim(ax, (G_A + 1.2, G_C[1] - G_B), (G_A + 1.2, G_C[1] + G_B), "%.1f m" % (2 * G_B), off=(1.6, 0))
-    else:
-        labels = [("Primary suite", (-20, 2.6)), ("Gallery /\nlanding", (0, -3.4)), ("Guest suites 2-3\n+ media", (19.5, 2.6)), ("terrace (3.0 m cantilever)", (-12.5, 9.8))]
-    for t, p in labels: ax.text(p[0], p[1], t, ha="center", va="center", fontsize=9)
-    # overall extents
-    xx = X[F > 0]; yy = Y[F > 0]
+        ax.text(G_C[0], G_C[1] + 1.5, "open to great room below\n(vault, oculus, light slot)", ha="center", fontsize=8, color="#666")
+    pc = PolyCollection(furniture_polys(level), facecolors="#d9cdb8", edgecolors="none", alpha=.9)
+    ax.add_collection(pc)
+    for w in PLAN["walls"][level]:
+        w = np.array(w); ax.plot(w[:, 0], w[:, 1], color="#5b4a3a", lw=1.5, solid_capstyle="butt")
+    for d in PLAN["doors"][level]:
+        ax.plot(*d["at"], marker="o", ms=2.6, color="#b36b2e")
+    for name, p in PLAN["labels"][level]:
+        a = [r for r in ROOM_AREAS if r["name"] == name]
+        txt = name + ("\n%.0f m²" % a[0]["area_m2"] if a else "")
+        ax.text(p[0], p[1], txt, ha="center", va="center", fontsize=6.4, color="#222",
+                bbox=dict(fc=(1, 1, 1, .6), ec="none", pad=.4))
+    xx = X[F > 0]
     dim(ax, (xx.min(), -9), (xx.max(), -9), "overall %.1f m" % (xx.max() - xx.min()), off=(0, -.6))
-    ax.text(-39.5, 21, "Enclosed area this level (measured from model triangles): %.1f m²   |   total both levels %.1f m² (%.0f ft²)\n"
-            "Units metres. Synthetic study, no parcel placement, no survey. Generated by plans.py from build_oak_v34.py (V34-ARCH pilot 0.1)." % (
+    ax.text(-39.5, 21, "Enclosed area this level (measured from model triangles): %.1f m²   |   total both levels %.1f m² (%.0f ft²); target 1,114.84 m²\n"
+            "Walls, doors (orange dots) and furniture footprints are drawn from the same generator data as the 3D model. Units metres.\n"
+            "Synthetic study, no parcel placement, no survey. Generated by plans.py from build_oak_v34.py (%s)." % (
                 prog["enclosed_area_m2"]["ground_measured_from_triangles" if level == "ground" else "upper_measured_from_triangles"],
-                prog["enclosed_area_m2"]["total"], prog["enclosed_area_m2"]["total_ft2"]), fontsize=7.5, va="top")
+                prog["enclosed_area_m2"]["total"], prog["enclosed_area_m2"]["total_ft2"], prog["revision"]), fontsize=7.5, va="top")
     fig.tight_layout(); fig.savefig(OUT / f"plan_{level}.png"); fig.savefig(OUT / f"plan_{level}.svg"); plt.close(fig)
 
 plan("ground"); plan("upper")
@@ -127,18 +119,25 @@ pond = tz < WATER_Z
 ax.fill_between(yy, np.where(pond, tz, WATER_Z), WATER_Z, where=pond, color="#9cc7cc")
 ax.fill_between(yy, -.45, 0, where=gr_, color="#8a7b68")
 ax.fill_between(yy, FTF - .3, FTF, where=up_ | (f_terrace(pts) > 0), color="#8a7b68")
+ax.fill_between(yy, 2 * FTF - .12, 2 * FTF - .1, where=up_, color="#8a7b68")
 vz = np.array([vault_z(0., y) for y in yy]); rz = np.array([roof_z(0., y) for y in yy])
-oc = ell_s(pts) > G["OC_S"]
-ax.fill_between(yy, vz, rz, where=el_ & oc, color="#b98a5a")
-ax.plot(yy[el_ & oc], vz[el_ & oc], color="#6b4a2a", lw=1)
+oc = ell_s(pts) > G["OC_S"]; sh = G["f_shell"](pts) > 0
+ax.fill_between(yy, vz, rz, where=sh & oc, color="#b98a5a")
+ax.plot(yy[sh & oc], vz[sh & oc], color="#6b4a2a", lw=1)
 ell_edge = G_C[1] + G_B
 ax.plot([ell_edge, ell_edge], [0, vault_z(0, ell_edge)], color="#3d7fa6", lw=2.5)
 ax.text(ell_edge + .3, 3.2, "curved glazing\n%.2f m clear" % (vault_z(0, ell_edge) - .07), fontsize=8, color="#3d7fa6")
 ax.annotate("oculus %.1f x %.1f m" % (2 * G_A * G["OC_S"], 2 * G_B * G["OC_S"]), xy=(G_C[1], rz.max() + .1), xytext=(G_C[1] + 5, rz.max() + 1.2), fontsize=8, arrowprops=dict(arrowstyle="->"))
-ax.annotate("vault crown %.2f m" % vz[el_ & oc].max(), xy=(G_C[1] - 2.5, vault_z(0, G_C[1] - 2.5)), xytext=(-8, 10.2), fontsize=8, arrowprops=dict(arrowstyle="->"))
+ax.annotate("vault crown %.2f m" % vz[el_ & oc & (ell_s(pts) < 1)].max(), xy=(G_C[1] - 2.5, vault_z(0, G_C[1] - 2.5)), xytext=(-8, 10.2), fontsize=8, arrowprops=dict(arrowstyle="->"))
 ax.annotate("spring %.2f m" % G["ELL_SPRING"], xy=(G_C[1] + G_B, G["ELL_SPRING"]), xytext=(15, 8.8), fontsize=8, arrowprops=dict(arrowstyle="->"))
-ax.text(-3.5, 1.2, "fireplace", fontsize=8); ax.add_patch(plt.Rectangle((-2.2, 0), 2.2, 8.7, fc="#cbb89a", ec="#5b4a3a"))
-ax.text(-4.6, FTF + .4, "gallery", fontsize=8)
+ax.text(-3.5, 1.2, "fireplace", fontsize=8); ax.add_patch(plt.Rectangle((-2.2, 0), 1.65, 9.4, fc="#cbb89a", ec="#5b4a3a"))
+ax.text(-4.4, FTF + .4, "gallery", fontsize=8)
+rb = G["RING_BEAM"]; ye = G_C[1] - G_B
+ax.add_patch(plt.Rectangle((ye - .18, rb[0]), .36, rb[1] - rb[0], fc="#c9a06a", ec="#5b4a3a"))
+ax.plot([ye, ye], [0, rb[0]], color="#c9a06a", lw=3)
+ax.annotate("junction resolved: wing roof runs into the vault shell\nover the ring beam; bronze box gutter", xy=(ye, roof_z(0, ye + .01)), xytext=(-11.5, 11.2), fontsize=8,
+            arrowprops=dict(arrowstyle="->"))
+ax.annotate("glulam colonnade + ring beam\n(1.2 m light slot to gallery)", xy=(ye, 4.5), xytext=(1.2, 3.2), fontsize=7.5, arrowprops=dict(arrowstyle="->"))
 yo = C[1] - float(G["band_outer"](-math.pi / 2))
 ax.add_patch(plt.Rectangle((yo, 0), .5, FTF, fc="#a99880", ec="#5b4a3a"))
 ax.add_patch(plt.Rectangle((yo + .5, FTF), .45, FTF - .1, fc="#a99880", ec="#5b4a3a"))
@@ -150,22 +149,26 @@ for z, lab in [(0, "FFL ground +0.00"), (FTF, "FFL upper +3.50"), (WATER_Z, "pon
     ax.axhline(z, color="#999", lw=.5, ls="--"); ax.text(35.5, z + .1, lab, fontsize=7, ha="right")
 ax.set_xlim(-12, 36); ax.set_ylim(-3, 12); ax.set_aspect("equal")
 ax.set_xlabel("Y (m, asset-local; arrival at left, pond at right)"); ax.set_ylabel("Z (m)")
-ax.set_title("Section A-A at X = 0 through entry, fireplace, great room, terrace and natural pond (concept)", loc="left", fontweight="bold")
+ax.set_title("Section A-A at X = 0 through entry, gallery, fireplace, great room, terrace and natural pond (%s, concept)" % prog["revision"], loc="left", fontweight="bold")
 fig.tight_layout(); fig.savefig(OUT / "section_AA.png"); fig.savefig(OUT / "section_AA.svg"); plt.close(fig)
 
 sched = {
-    "source": "build_oak_v34.py V34-ARCH pilot 0.1 (same fields as the rendered model)",
+    "source": "build_oak_v34.py %s (same fields as the rendered model)" % prog["revision"],
     "enclosed_area_m2": prog["enclosed_area_m2"],
-    "rooms": rooms,
-    "openings_and_stair": {"great_room_glazing_clear_height_m": round(vault_z(0, ell_edge) - .07, 2), "wing_glazing_clear_height_m": round(FTF - .3 - .07, 2),
-                           "upper_glazing_clear_height_m": round(FTF - .35 - .07, 2), "stair": "20 risers x 0.175 m, curved, 1.30 m tread width, R 3.0 m",
-                           "terrace_balustrade_m": 1.1, "terrace_cantilever_m": 3.0},
-    "structure_concepts_unverified": ["great-room vault: radial glulam ribs (28) springing from a perimeter ring beam at +6.80 m onto stone piers; oculus compression ring",
+    "rooms": ROOM_AREAS,
+    "doors": PLAN["doors"],
+    "openings_and_stair": {"great_room_glazing_clear_height_m": round(vault_z(0, ell_edge) - .07, 2), "wing_glazing_clear_height_m": round(FTF - .3 - .09, 2),
+                           "upper_glazing_clear_height_m": round(FTF - .35 - .09, 2), "entry_door_m": [G["ENTRY_DOOR_W"], G["ENTRY_DOOR_H"]],
+                           "stair": prog["parameters"]["stair"], "terrace_balustrade_m": 1.1, "terrace_cantilever_m": 3.0},
+    "structure_concepts_unverified": ["great-room vault: 28 radial glulam ribs onto a curved glulam ring beam at +6.38/+6.84 m, carried by glulam columns at 3.4 m and stone piers; oculus compression ring",
+                                      "gallery junction: wing roof structure bears on the ring beam line; shell and wing roof share one waterproofing plane with a bronze box gutter",
                                       "wing roofs: thin cantilevered shells, 3.6-4.2 m overhang on slender bronze-clad posts at the terrace edge",
+                                      "stair: oak treads cantilevered from steel brackets cast into the arrival wall",
                                       "upper terraces: 3.0 m back-span cantilever slabs - requires structural engineering"],
     "materials": prog["materials"],
     "dependencies_not_addressed": ["licensed architect", "structural engineer", "geotechnical investigation", "civil/grading and drainage",
-                                   "fire-safety (WUI / chaparral exposure)", "pond water-quality engineering", "permitting and entitlement", "survey and siting"],
+                                   "fire-safety (WUI / chaparral exposure)", "pond water-quality engineering", "MEP and energy", "accessibility review",
+                                   "permitting and entitlement", "survey and siting"],
 }
 (OUT / "schedules.json").write_text(json.dumps(sched, indent=2) + "\n")
-print(json.dumps(rooms, indent=1))
+print(json.dumps(ROOM_AREAS, indent=1))
