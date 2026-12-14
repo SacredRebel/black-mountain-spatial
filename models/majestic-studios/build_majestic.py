@@ -280,7 +280,10 @@ for y in (-14.57, -12.21, -9.85, -7.49, -5.13, -2.77, -.41, 1.95, 4.31, 6.67, 9.
 
 # Walkable lobby, corridor, production and control rooms.
 wall_y("Production corridor wall A", 12, -5.7, 3.8, 3.2, oak, .18, production)
-wall_y("Production corridor wall B", 12, 5.8, 15, 3.2, oak, .18, production)
+# V41: the north suite (x 7.2-12, y 9-15) had no opening at all; a 1.0 m doorway from the corridor.
+wall_y("Production corridor wall B", 12, 5.8, 10.6, 3.2, oak, .18, production)
+wall_y("Production corridor wall B north", 12, 11.6, 15, 3.2, oak, .18, production)
+cube("Edit suite door header", (12, 11.1, 2.85), (.18, 1.0, .70), oak, production, .02)
 wall_y("Control room corridor wall A", 17, -5.7, -1.1, 3.2, oak, .18, production)
 wall_y("Control room corridor wall B", 17, 1.1, 8, 3.2, oak, .18, production)
 wall_x("Production suite separation", 7.2, 12, -5.7, 3.2, oak, .18, production)
@@ -525,6 +528,62 @@ SCENE.render.resolution_y = 2160
 SCENE.render.resolution_percentage = 100
 SCENE.render.engine = "BLENDER_EEVEE_NEXT"
 SCENE.eevee.taa_render_samples = 12
+
+# V41: enclosed floors, named rooms and openings. One upward plane per room at the finished
+# floor, in its own hidden collection (not exported, not rendered), so the engine's floor_areas()
+# measures area from geometry instead of the waiver. Room bounds are the interior wall faces.
+floors = collection("Enclosed floors")
+ROOMS = [
+    ("MS-G01", "Soundstage and LED volume", (-21.82, -14.82, 6.82, 14.82), 9.95,
+     "sound stage with curved LED volume, rigging grid, camera dolly; acoustic portal to the production wing"),
+    ("MS-G02", "Lobby and reception", (7.18, -14.82, 21.82, -5.79), 4.67,
+     "arrival, reception desk, waiting lounge; glazed street front"),
+    ("MS-G03", "Staff corridor", (12.09, -5.79, 16.91, 14.82), 3.52,
+     "spine between lobby, stage portal, production studio, edit suite and control room"),
+    ("MS-G04", "Production studio", (7.18, -5.61, 11.91, 8.91), 4.67,
+     "production office and conference table for 6"),
+    ("MS-G05", "Edit and review suite", (7.18, 9.09, 11.91, 14.82), 4.67,
+     "editorial / review room (use proposed; the space existed without an opening before V41)"),
+    ("MS-G06", "Control room", (17.09, -5.61, 21.82, 7.91), 4.67,
+     "volume control: two desks of three calibrated displays"),
+    ("MS-G07", "Talent and green room", (17.09, 8.09, 21.82, 14.82), 4.67,
+     "support room open to the corridor (use proposed; unnamed in the source before V41)"),
+]
+for rid, name, (x0, y0, x1, y1), ceiling, use in ROOMS:
+    plane = bpy.data.meshes.new("FLOOR " + rid)
+    plane.from_pydata([(x0, y0, .001), (x1, y0, .001), (x1, y1, .001), (x0, y1, .001)], [], [(0, 1, 2, 3)])
+    plane.update()
+    floor_obj = bpy.data.objects.new(f"FLOOR | {rid} | {name}", plane)
+    floors.objects.link(floor_obj)
+floors.hide_render = True
+floors.hide_viewport = True
+OPENINGS = [
+    ("MS-O01", "open entrance", "forecourt / lobby", (14.5, -15.0), 2.90, 3.30),
+    ("MS-O02", "acoustic portal", "lobby-corridor / soundstage", (7.0, -8.0), 3.00, 2.80),
+    ("MS-O03", "doorway", "corridor / production studio", (12.0, 4.8), 2.00, 3.20),
+    ("MS-O04", "doorway", "corridor / control room", (17.0, 0.0), 2.20, 3.20),
+    ("MS-O05", "doorway", "corridor / edit and review suite", (12.0, 11.1), 1.00, 2.50),
+    ("MS-O06", "open side", "corridor / talent and green room", (17.0, 11.45), 6.73, 3.20),
+    ("MS-W01", "fixed structural glazing", "lobby / forecourt", (11.925, -15.0), 2.25, 3.30),
+    ("MS-W02", "fixed structural glazing", "lobby / forecourt", (17.075, -15.0), 2.25, 3.30),
+]
+program = {
+    "schema": "bm-room-program/1", "asset": "bm-estate/majestic-studios", "revision": "V41-A",
+    "authority": "synthetic architectural study; no parcel placement; not for construction",
+    "units": "m", "axes": "Blender Z-up (east, north, up)",
+    "rooms": [{"id": rid, "name": name, "level": "ground", "finished_floor_m": 0.0,
+               "bounds_xy": [x0, y0, x1, y1], "area_m2": round((x1 - x0) * (y1 - y0), 2),
+               "clear_height_m": round(ceiling, 2), "clear_height_basis": "to roof underside; production-wing partitions are 3.2 m and open above, corridor has baffles at 3.52 m",
+               "use": use, "floor_object": f"FLOOR | {rid} | {name}"}
+              for rid, name, (x0, y0, x1, y1), ceiling, use in ROOMS],
+    "openings": [{"id": oid, "type": kind, "between": between, "at_xy": list(at), "clear_width_m": w, "clear_height_m": h}
+                 for oid, kind, between, at, w, h in OPENINGS],
+    "not_in_this_revision": ["toilets, showers and dressing rooms", "loading dock and scene dock door",
+                             "mechanical / electrical rooms and stage power distribution",
+                             "fire separation, exits and occupant load", "acoustic isolation design"],
+}
+program["enclosed_area_m2"] = round(sum(r["area_m2"] for r in program["rooms"]), 2)
+(OUT / "majestic-studios.program.json").write_text(json.dumps(program, indent=1) + "\n")
 
 collision_material = material("Collision preview", (.72, .18, .1))
 cube("walkable_ground", (0, 0, -.18), (48, 36, .36), collision_material, collisions)

@@ -1,0 +1,1291 @@
+{
+ "schema": "bm-master-program/1",
+ "revision": "V41-A",
+ "authority": "proposal",
+ "evidence": "derived from pack sources + architectural brief",
+ "sources": {
+  "allocation": "docs/program.json (v0.1, for discussion)",
+  "parcels": "parcels.csv",
+  "phases": "structures.geojson + scenarios.json (twin conceptual phases)",
+  "sites": "sites.geojson"
+ },
+ "ranch": {
+  "parcels": 63,
+  "roll_acres": 3380.2,
+  "mapped_acres": 3365.6,
+  "parcels_assigned_once": true
+ },
+ "phases": {
+  "1": "Tier 1 — ministerial (by right)",
+  "2": "Tier 2 — conditional use permits (master CUP + programmatic EIR suggested by the framework)",
+  "3": "Tier 3 — General Plan amendment, rezone and SOAR vote (long-range option, not plan of record)"
+ },
+ "phase_metrics_from_twin": {
+  "1": {
+   "name": "Phase 1 · Foundation",
+   "title": "Buildable now (Tier 1, by right)",
+   "tier": 1,
+   "buildings": 41,
+   "dwelling_units": 20,
+   "lodging_keys": 0,
+   "floor_area_sf": 115367,
+   "water_gpd": 8400.0,
+   "energy_kwh_day": 564,
+   "solar_kw": 613,
+   "daily_trips": 189,
+   "fuel_mod_ac": 34.1,
+   "oak_in_fuel_mod_ac": 0.7,
+   "open_land_pct": 98.8
+  },
+  "2": {
+   "name": "Phase 2 · Expansion",
+   "title": "By conditional use permit (Tier 2)",
+   "tier": 2,
+   "buildings": 112,
+   "dwelling_units": 35,
+   "lodging_keys": 42,
+   "floor_area_sf": 352453,
+   "water_gpd": 27700.0,
+   "energy_kwh_day": 3123,
+   "solar_kw": 2148,
+   "daily_trips": 924,
+   "fuel_mod_ac": 121.2,
+   "oak_in_fuel_mod_ac": 8.2,
+   "open_land_pct": 95.7
+  },
+  "3": {
+   "name": "Phase 3 · Full vision",
+   "title": "Long-range option (Tier 3: General Plan amendment + SOAR vote)",
+   "tier": 3,
+   "buildings": 199,
+   "dwelling_units": 99,
+   "lodging_keys": 142,
+   "floor_area_sf": 727123,
+   "water_gpd": 65400.0,
+   "energy_kwh_day": 7612,
+   "solar_kw": 3979,
+   "daily_trips": 2542,
+   "fuel_mod_ac": 193.5,
+   "oak_in_fuel_mod_ac": 10.9,
+   "open_land_pct": 93.4
+  }
+ },
+ "elements": [
+  {
+   "letter": "A",
+   "id": "bm-program/founders-estates",
+   "name": "Founders Estates",
+   "concept_lots": "01–10",
+   "parcels": [
+    "035-0-030-335",
+    "035-0-030-215",
+    "035-0-030-125",
+    "035-0-030-225"
+   ],
+   "acres": {
+    "stated": 401,
+    "roll": 400.68,
+    "mapped": 387.8
+   },
+   "gentle_ground_ac": 138.8,
+   "largest_bench_ac": 75.4,
+   "fire_hazard": [
+    "Very High (SRA) 267.7 ac",
+    "Very High (SRA) 40.0 ac",
+    "Very High (SRA) 40.1 ac"
+   ],
+   "permit_path": "1 single-family dwelling per legal lot: Zoning Clearance. ADU/JADU ministerial. Additional lots only via tentative map (40-ac minimum).",
+   "first_phase": 1,
+   "phases_from_twin": {
+    "1": {
+     "structures": 15,
+     "types": {
+      "estate_home": 10,
+      "adu": 4,
+      "tank": 1
+     },
+     "footprint_m2": 4064,
+     "conceptual_floor_area_m2": 7664
+    },
+    "3": {
+     "structures": 40,
+     "types": {
+      "cluster_home": 40
+     },
+     "footprint_m2": 4800,
+     "conceptual_floor_area_m2": 9600
+    }
+   },
+   "architecture": {
+    "language": "Ten individually designed founding residences, each a distinct organic / adobe-inspired family (see models/estate-grammar/estate_designs_v41.json); low, earth-coloured, set into benches below the skyline, oak woodland preserved around every pad.",
+    "buildings": [
+     "ten founding residences (Oak Sanctuary + nine families)",
+     "ADU / JADU per legal lot",
+     "shared estate gatehouse and fire-water tank"
+    ],
+    "landscape": "oak woodland retained; 100 ft defensible space rings (Zone 0 non-combustible, Zone 1 lean-clean-green, Zone 2 reduced fuel) per pad; native meadow between estates.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [
+    "bm-estate/oak-sanctuary",
+    "bm-estate/<nine family slugs, unassigned>"
+   ],
+   "site_anchor": {
+    "anchor": [
+     -119.1845345,
+     34.4312865
+    ],
+    "anchor_elev_m": 394.0,
+    "anchor_slope_pct": 6.2,
+    "bench_ac": 781.8
+   }
+  },
+  {
+   "letter": "B",
+   "id": "bm-program/earth-village-pods",
+   "name": "Earth Village Pods",
+   "concept_lots": "11–22",
+   "parcels": [
+    "035-0-350-065",
+    "035-0-350-075",
+    "035-0-350-085",
+    "035-0-350-095",
+    "035-0-350-105",
+    "035-0-350-135",
+    "035-0-350-145",
+    "035-0-350-155",
+    "035-0-350-185",
+    "035-0-350-205",
+    "035-0-350-215",
+    "035-0-350-255"
+   ],
+   "acres": {
+    "stated": 493,
+    "roll": 493.43,
+    "mapped": 494.7
+   },
+   "gentle_ground_ac": 73.8,
+   "largest_bench_ac": 8.7,
+   "fire_hazard": [
+    "Very High (SRA) 40.0 ac",
+    "Very High (SRA) 40.1 ac",
+    "Very High (SRA) 40.2 ac",
+    "Very High (SRA) 40.3 ac",
+    "Very High (SRA) 40.4 ac",
+    "Very High (SRA) 40.5 ac",
+    "Very High (SRA) 52.0 ac"
+   ],
+   "permit_path": "Per lot by right: 1 dwelling (ZC) + ADU + JADU + up to 4 farmworker/animal-caretaker units (ZC, bona-fide agriculture) ≈ up to 7 units per pod.",
+   "first_phase": 2,
+   "phases_from_twin": {
+    "2": {
+     "structures": 12,
+     "types": {
+      "pod_home": 12
+     },
+     "footprint_m2": 2700,
+     "conceptual_floor_area_m2": 2700
+    }
+   },
+   "architecture": {
+    "language": "Earth-sheltered pods on small benches: rammed earth and planted roofs facing south, each pod a home + ADU + JADU + up to four caretaker units grouped around a shared garden.",
+    "buildings": [
+     "12 pod clusters (1 dwelling + ADU + JADU + caretaker units each, by right)"
+    ],
+    "landscape": "contour swales, chaparral left wild beyond the defensible ring, shared kitchen gardens.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.2196638,
+     34.413257
+    ],
+    "anchor_elev_m": 496.8,
+    "anchor_slope_pct": 10.8,
+    "bench_ac": 4.2
+   }
+  },
+  {
+   "letter": "C",
+   "id": "bm-program/wellness-resort",
+   "name": "Lemuria World Resort & Wellness",
+   "concept_lots": "23–25",
+   "parcels": [
+    "035-0-030-095",
+    "035-0-030-085"
+   ],
+   "acres": {
+    "stated": 80,
+    "roll": 80.0,
+    "mapped": 80.1
+   },
+   "gentle_ground_ac": 38.4,
+   "largest_bench_ac": 21.0,
+   "fire_hazard": [
+    "Very High (SRA) 40.0 ac",
+    "Very High (SRA) 40.1 ac"
+   ],
+   "permit_path": "Retreat (with sleeping facilities), B&B inn, geothermal/mineral spa: Conditional Use Permit. Hotel/resort: not a permitted OS use — requires General Plan amendment, rezone and SOAR vote.",
+   "first_phase": 2,
+   "phases_from_twin": {
+    "2": {
+     "structures": 16,
+     "types": {
+      "lodge": 1,
+      "spa": 1,
+      "pool": 1,
+      "cabin": 12,
+      "tank": 1
+     },
+     "footprint_m2": 2536,
+     "conceptual_floor_area_m2": 3400
+    },
+    "3": {
+     "structures": 2,
+     "types": {
+      "hotel_wing": 2
+     },
+     "footprint_m2": 2880,
+     "conceptual_floor_area_m2": 8640
+    }
+   },
+   "architecture": {
+    "language": "Retreat lodge with sleeping facilities, spa and cabins in coastal oak woodland: clay plaster, oak and stone, low courtyard lodge with a bathing garden; cabins on piers between oaks.",
+    "buildings": [
+     "retreat lodge (reception, dining, lounges)",
+     "spa and bathing garden",
+     "12 retreat cabins",
+     "staff and service court"
+    ],
+    "landscape": "oak canopy kept; bathing garden with native sedge and fern planting; quiet paths to G.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.193344,
+     34.4306554
+    ],
+    "anchor_elev_m": 388.3,
+    "anchor_slope_pct": 3.4,
+    "bench_ac": 781.8
+   }
+  },
+  {
+   "letter": "D",
+   "id": "bm-program/international-healing-center",
+   "name": "Healing Campus",
+   "concept_lots": "26–27",
+   "parcels": [
+    "035-0-030-105"
+   ],
+   "acres": {
+    "stated": 40,
+    "roll": 40.0,
+    "mapped": 40.0
+   },
+   "gentle_ground_ac": 18.4,
+   "largest_bench_ac": 18.0,
+   "fire_hazard": [
+    "Very High (SRA) 40.0 ac"
+   ],
+   "permit_path": "Retreat / camp uses: CUP. Medical clinic or residential care of 7+: not permitted in OS.",
+   "first_phase": 2,
+   "phases_from_twin": {
+    "2": {
+     "structures": 5,
+     "types": {
+      "garden": 1,
+      "pavilion": 3,
+      "kitchen_hall": 1
+     },
+     "footprint_m2": 1888,
+     "conceptual_floor_area_m2": 1888
+    }
+   },
+   "architecture": {
+    "language": "Healing campus of treatment pavilions around therapeutic gardens and a farm-to-table kitchen hall; single-storey, daylight-led, step-free throughout.",
+    "buildings": [
+     "kitchen and gathering hall",
+     "3 treatment pavilions",
+     "therapeutic gardens"
+    ],
+    "landscape": "former cropland turned into therapeutic, sensory and kitchen gardens; shade groves.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.1989995,
+     34.4286722
+    ],
+    "anchor_elev_m": 380.4,
+    "anchor_slope_pct": 5.0,
+    "bench_ac": 781.8
+   }
+  },
+  {
+   "letter": "E",
+   "id": "bm-program/retreat-center",
+   "name": "Retreat Center",
+   "concept_lots": "28–29",
+   "parcels": [
+    "035-0-030-135",
+    "035-0-030-185"
+   ],
+   "acres": {
+    "stated": 80,
+    "roll": 80.3,
+    "mapped": 80.3
+   },
+   "gentle_ground_ac": 12.5,
+   "largest_bench_ac": 2.6,
+   "fire_hazard": [
+    "Very High (SRA) 40.0 ac",
+    "Very High (SRA) 40.3 ac"
+   ],
+   "permit_path": "Retreats, camps, campgrounds: CUP.",
+   "first_phase": 2,
+   "phases_from_twin": {
+    "2": {
+     "structures": 7,
+     "types": {
+      "retreat_hall": 1,
+      "cabin": 6
+     },
+     "footprint_m2": 716,
+     "conceptual_floor_area_m2": 716
+    }
+   },
+   "architecture": {
+    "language": "Two contrasting retreat settings: an oak-hollow hall for silence and a ridge-top sanctuary for views, both small-footprint and below the ridgeline.",
+    "buildings": [
+     "retreat hall",
+     "6 retreat cabins"
+    ],
+    "landscape": "ridge: dark-sky compliant, low chaparral; hollow: oak glade restoration.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.1982382,
+     34.41506
+    ],
+    "anchor_elev_m": 703.0,
+    "anchor_slope_pct": 7.7,
+    "bench_ac": 3.5
+   }
+  },
+  {
+   "letter": "F",
+   "id": "bm-program/majestic-studios",
+   "name": "Majestic Studios",
+   "concept_lots": "30–33",
+   "parcels": [
+    "035-0-030-055"
+   ],
+   "acres": {
+    "stated": 40,
+    "roll": 40.0,
+    "mapped": 40.0
+   },
+   "gentle_ground_ac": 39.3,
+   "largest_bench_ac": 39.2,
+   "fire_hazard": [
+    "Very High (SRA) 40.0 ac"
+   ],
+   "permit_path": "Temporary / occasional filming: ZC–CUP. Permanent filming facility: CUP. Studio complex with stages/backlot: requires rezone + SOAR vote (Phase 3).",
+   "first_phase": 2,
+   "phases_from_twin": {
+    "2": {
+     "structures": 4,
+     "types": {
+      "stage": 2,
+      "studio_support": 1,
+      "tank": 1
+     },
+     "footprint_m2": 3436,
+     "conceptual_floor_area_m2": 3912
+    },
+    "3": {
+     "structures": 6,
+     "types": {
+      "backlot": 1,
+      "stage": 4,
+      "studio_support": 1
+     },
+     "footprint_m2": 9258,
+     "conceptual_floor_area_m2": 9734
+    }
+   },
+   "architecture": {
+    "language": "Farm-integrated production campus: soundstage with LED volume, production wing, edit and control suites; limestone and dark metal, screened from SR-150.",
+    "buildings": [
+     "soundstage + LED volume",
+     "production wing (lobby, production studio, edit suite, control room, talent room)",
+     "support"
+    ],
+    "landscape": "forecourt planters, tree curbs, cropland edge kept productive.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [
+    "bm-estate/majestic-studios (synthetic study; parcel placement not approved)"
+   ],
+   "site_anchor": {
+    "anchor": [
+     -119.1983469,
+     34.4314668
+    ],
+    "anchor_elev_m": 376.6,
+    "anchor_slope_pct": 2.3,
+    "bench_ac": 781.8
+   }
+  },
+  {
+   "letter": "G",
+   "id": "bm-program/temple-of-the-white-buffalo-and-indigenous-wisdom-center",
+   "name": "White Buffalo Temple & Indigenous Wisdom Center",
+   "concept_lots": "34–35",
+   "parcels": [
+    "035-0-030-115"
+   ],
+   "acres": {
+    "stated": 40,
+    "roll": 40.0,
+    "mapped": 40.0
+   },
+   "gentle_ground_ac": 18.3,
+   "largest_bench_ac": 14.6,
+   "fire_hazard": [
+    "Very High (SRA) 40.0 ac"
+   ],
+   "permit_path": "Interpretive center: CUP. Assembly uses (place of worship) are not a listed OS use — frame the temple as accessory to the retreat CUP or as a private structure.",
+   "first_phase": 2,
+   "phases_from_twin": {
+    "2": {
+     "structures": 2,
+     "types": {
+      "temple": 1,
+      "wisdom": 1
+     },
+     "footprint_m2": 1504,
+     "conceptual_floor_area_m2": 1504
+    }
+   },
+   "architecture": {
+    "language": "Ceremonial heart of the ranch. Form, materials, orientation and use are NOT designed here: they are to be developed with Barbareño/Ventureño Chumash representatives and AB 52 consultation from the first sketch. This package fixes only the site logic, access, capacity questions and the review process.",
+    "buildings": [
+     "ceremonial / temple structure (design by consultation)",
+     "Indigenous Wisdom Center (interpretive and teaching use)"
+    ],
+    "landscape": "14.6-ac bench kept open; native grassland and oak restoration by tribal guidance; on-foot approach from estates, resort and pods.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.1993257,
+     34.4234437
+    ],
+    "anchor_elev_m": 514.7,
+    "anchor_slope_pct": 12.5,
+    "bench_ac": 53.2
+   }
+  },
+  {
+   "letter": "H",
+   "id": "bm-program/regenerative-agriculture",
+   "name": "Regenerative Agriculture",
+   "concept_lots": "36–39",
+   "parcels": [
+    "035-0-030-065",
+    "035-0-030-245"
+   ],
+   "acres": {
+    "stated": 80,
+    "roll": 80.02,
+    "mapped": 80.2
+   },
+   "gentle_ground_ac": 67.0,
+   "largest_bench_ac": 40.4,
+   "fire_hazard": [
+    "Very High (SRA) 40.0 ac",
+    "Very High (SRA) 40.2 ac"
+   ],
+   "permit_path": "Crops, orchards, apiculture: Exempt. Ag structures ≤20,000 sf: ZC. Winery ≤2,000 sf: ZC. Processing of locally grown food ≤20,000 sf: ZC. Ag promotional uses/tasting: CUP.",
+   "first_phase": 1,
+   "phases_from_twin": {
+    "1": {
+     "structures": 12,
+     "types": {
+      "barn": 1,
+      "greenhouse": 3,
+      "farmworker": 2,
+      "tank": 1,
+      "field": 4,
+      "orchard": 1
+     },
+     "footprint_m2": 15714,
+     "conceptual_floor_area_m2": 15714
+    },
+    "2": {
+     "structures": 5,
+     "types": {
+      "solar": 5
+     },
+     "footprint_m2": 5400,
+     "conceptual_floor_area_m2": 5400
+    },
+    "3": {
+     "structures": 6,
+     "types": {
+      "solar": 6
+     },
+     "footprint_m2": 6480,
+     "conceptual_floor_area_m2": 6480
+    }
+   },
+   "architecture": {
+    "language": "Working farm architecture: timber-frame barn, greenhouses, packing and processing under the 20,000 sf ZC threshold; agrivoltaic solar on later phases.",
+    "buildings": [
+     "barn",
+     "3 greenhouses",
+     "farmworker dwellings",
+     "orchards and food forest",
+     "agrivoltaic arrays (phase 2-3)"
+    ],
+    "landscape": "market farm fields, hedgerows for pollinators, windbreaks, food forest on the 245 bench.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.1959542,
+     34.4315569
+    ],
+    "anchor_elev_m": 381.1,
+    "anchor_slope_pct": 1.5,
+    "bench_ac": 781.8
+   }
+  },
+  {
+   "letter": "I",
+   "id": "bm-program/farm-community",
+   "name": "Farm Community",
+   "concept_lots": "40–41",
+   "parcels": [
+    "035-0-030-235"
+   ],
+   "acres": {
+    "stated": 40,
+    "roll": 40.0,
+    "mapped": 40.0
+   },
+   "gentle_ground_ac": 28.2,
+   "largest_bench_ac": 26.6,
+   "fire_hazard": [
+    "Very High (SRA) 40.0 ac"
+   ],
+   "permit_path": "Farmworker dwelling units ≤4: ZC; farmworker housing complex: PD permit.",
+   "first_phase": 1,
+   "phases_from_twin": {
+    "1": {
+     "structures": 9,
+     "types": {
+      "barn": 1,
+      "farmworker": 4,
+      "tank": 1,
+      "field": 2,
+      "orchard": 1
+     },
+     "footprint_m2": 9336,
+     "conceptual_floor_area_m2": 9336
+    }
+   },
+   "architecture": {
+    "language": "Farm headquarters and farmworker housing as a dignified courtyard hamlet, set back from the FEMA Zone A creek strip and steelhead habitat.",
+    "buildings": [
+     "farm HQ and packing barn",
+     "4 farmworker dwellings (ZC) / complex (PD)"
+    ],
+    "landscape": "riparian buffer restoration along Lion Canyon creek; shared courtyard garden.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.2043287,
+     34.4275003
+    ],
+    "anchor_elev_m": 387.9,
+    "anchor_slope_pct": 10.1,
+    "bench_ac": 781.8
+   }
+  },
+  {
+   "letter": "J",
+   "id": "bm-program/strategic-partner-campuses",
+   "name": "Partner Campuses",
+   "concept_lots": "42–45",
+   "parcels": [
+    "035-0-030-285",
+    "035-0-030-295",
+    "035-0-030-305",
+    "035-0-350-125"
+   ],
+   "acres": {
+    "stated": 167,
+    "roll": 167.05,
+    "mapped": 167.0
+   },
+   "gentle_ground_ac": 46.6,
+   "largest_bench_ac": 13.5,
+   "fire_hazard": [
+    "Very High (SRA) 40.0 ac",
+    "Very High (SRA) 41.0 ac",
+    "Very High (SRA) 42.3 ac",
+    "Very High (SRA) 43.7 ac"
+   ],
+   "permit_path": "Retreat / interpretive-center type uses: CUP. Schools, colleges: not permitted in OS.",
+   "first_phase": 2,
+   "phases_from_twin": {
+    "2": {
+     "structures": 4,
+     "types": {
+      "partner_hall": 4
+     },
+     "footprint_m2": 2176,
+     "conceptual_floor_area_m2": 4352
+    },
+    "3": {
+     "structures": 24,
+     "types": {
+      "cluster_home": 24
+     },
+     "footprint_m2": 2880,
+     "conceptual_floor_area_m2": 5760
+    }
+   },
+   "architecture": {
+    "language": "Four small campuses for allied organisations, retreat / interpretive type uses only under OS zoning; one shared design code (roof forms, materials, parking under oaks).",
+    "buildings": [
+     "4 partner halls",
+     "phase 3 cluster homes (rezone + SOAR)"
+    ],
+    "landscape": "open grassland kept on 350-125; oak edges.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.2102017,
+     34.4250663
+    ],
+    "anchor_elev_m": 365.6,
+    "anchor_slope_pct": 7.4,
+    "bench_ac": 21.7
+   }
+  },
+  {
+   "letter": "K",
+   "id": "bm-program/energy-and-data-infrastructure",
+   "name": "Energy & Tech Infrastructure",
+   "concept_lots": "46–47",
+   "parcels": [
+    "035-0-350-055",
+    "035-0-350-335",
+    "035-0-350-045"
+   ],
+   "acres": {
+    "stated": 84,
+    "roll": 83.67,
+    "mapped": 84.0
+   },
+   "gentle_ground_ac": 21.9,
+   "largest_bench_ac": 6.5,
+   "fire_hazard": [
+    "Very High (SRA) 2.4 ac",
+    "Very High (SRA) 40.1 ac",
+    "Very High (SRA) 41.5 ac"
+   ],
+   "permit_path": "Accessory solar + backup batteries: Exempt/ZC. Renewable energy production and energy storage facilities: CUP.",
+   "first_phase": 1,
+   "phases_from_twin": {
+    "1": {
+     "structures": 3,
+     "types": {
+      "solar": 2,
+      "battery": 1
+     },
+     "footprint_m2": 2380,
+     "conceptual_floor_area_m2": 2380
+    },
+    "2": {
+     "structures": 2,
+     "types": {
+      "solar": 1,
+      "battery": 1
+     },
+     "footprint_m2": 1300,
+     "conceptual_floor_area_m2": 1300
+    },
+    "3": {
+     "structures": 1,
+     "types": {
+      "battery": 1
+     },
+     "footprint_m2": 220,
+     "conceptual_floor_area_m2": 220
+    }
+   },
+   "architecture": {
+    "language": "Interconnection, battery and microgrid hub beside the SCE 66 kV line; utilitarian but screened; rooftop and ground solar at every cluster.",
+    "buildings": [
+     "solar arrays",
+     "battery / microgrid enclosures"
+    ],
+    "landscape": "screen planting, fire-safe gravel apron, wildlife-permeable fencing.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.2405456,
+     34.4220914
+    ],
+    "anchor_elev_m": 306.7,
+    "anchor_slope_pct": 11.9,
+    "bench_ac": 22.4
+   }
+  },
+  {
+   "letter": "L",
+   "id": "bm-program/lemuria-village-and-arrival",
+   "name": "Lemuria Village (arrival)",
+   "concept_lots": "48–50",
+   "parcels": [
+    "035-0-030-325",
+    "035-0-030-345",
+    "035-0-030-075"
+   ],
+   "acres": {
+    "stated": 59,
+    "roll": 59.39,
+    "mapped": 59.4
+   },
+   "gentle_ground_ac": 51.0,
+   "largest_bench_ac": 28.0,
+   "fire_hazard": [
+    "Very High (SRA) 11.5 ac",
+    "Very High (SRA) 39.9 ac",
+    "Very High (SRA) 8.0 ac"
+   ],
+   "permit_path": "Small ag sales facility ≤400 sf: ZC; larger: CUP. Shops/dining/galleries as a commercial village: not permitted in OS (Phase 3, rezone).",
+   "first_phase": 1,
+   "phases_from_twin": {
+    "1": {
+     "structures": 1,
+     "types": {
+      "farm_stand": 1
+     },
+     "footprint_m2": 36,
+     "conceptual_floor_area_m2": 36
+    },
+    "2": {
+     "structures": 2,
+     "types": {
+      "plaza": 1,
+      "visitor": 1
+     },
+     "footprint_m2": 1632,
+     "conceptual_floor_area_m2": 1632
+    },
+    "3": {
+     "structures": 8,
+     "types": {
+      "village_shop": 8
+     },
+     "footprint_m2": 2112,
+     "conceptual_floor_area_m2": 4224
+    }
+   },
+   "architecture": {
+    "language": "Arrival on SR-150: visitor centre, farm stand and commons on the OS-20 frontage; agrihood and resort arrival on -075. A commercial village is Tier 3 only.",
+    "buildings": [
+     "farm stand (<= 400 sf ZC)",
+     "arrival plaza / commons",
+     "phase 3 village shops (rezone)"
+    ],
+    "landscape": "entry allée of valley oaks, bioswale parking, farm frontage kept productive.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.1916038,
+     34.431016
+    ],
+    "anchor_elev_m": 388.0,
+    "anchor_slope_pct": 2.4,
+    "bench_ac": 781.8
+   }
+  },
+  {
+   "letter": "M",
+   "id": "bm-program/chalets-ridge-retreat",
+   "name": "Chalets / Ridge Retreat",
+   "concept_lots": "51–53",
+   "parcels": [
+    "035-0-030-145",
+    "035-0-030-155",
+    "035-0-030-165"
+   ],
+   "acres": {
+    "stated": 120,
+    "roll": 120.2,
+    "mapped": 120.2
+   },
+   "gentle_ground_ac": 5.4,
+   "largest_bench_ac": 1.4,
+   "fire_hazard": [
+    "Very High (SRA) 40.0 ac",
+    "Very High (SRA) 40.2 ac"
+   ],
+   "permit_path": "1 dwelling per lot: ZC. Ridgeline/scenic and Dark Sky standards apply.",
+   "first_phase": 2,
+   "phases_from_twin": {
+    "2": {
+     "structures": 3,
+     "types": {
+      "chalet": 3
+     },
+     "footprint_m2": 420,
+     "conceptual_floor_area_m2": 840
+    }
+   },
+   "architecture": {
+    "language": "Three view chalets tucked below the ridgeline: low, dark, earth-sheltered on the uphill side; Dark Sky lighting.",
+    "buildings": [
+     "3 chalets"
+    ],
+    "landscape": "ridge chaparral; strict defensible space; no skyline breaks.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.1908425,
+     34.4182151
+    ],
+    "anchor_elev_m": 615.1,
+    "anchor_slope_pct": 8.7,
+    "bench_ac": null
+   }
+  },
+  {
+   "letter": "N",
+   "id": "bm-program/equestrian-and-ranch-life",
+   "name": "Equestrian & Ranch Life",
+   "concept_lots": "54–55",
+   "parcels": [
+    "035-0-030-175",
+    "035-0-030-195"
+   ],
+   "acres": {
+    "stated": 80,
+    "roll": 80.25,
+    "mapped": 80.3
+   },
+   "gentle_ground_ac": 24.1,
+   "largest_bench_ac": 10.9,
+   "fire_hazard": [
+    "Very High (SRA) 40.0 ac",
+    "Very High (SRA) 40.3 ac"
+   ],
+   "permit_path": "Horses (Art. 7 limits): Exempt. Equestrian center: CUP.",
+   "first_phase": 1,
+   "phases_from_twin": {
+    "1": {
+     "structures": 1,
+     "types": {
+      "stable": 1
+     },
+     "footprint_m2": 480,
+     "conceptual_floor_area_m2": 480
+    },
+    "2": {
+     "structures": 1,
+     "types": {
+      "arena": 1
+     },
+     "footprint_m2": 1920,
+     "conceptual_floor_area_m2": 1920
+    }
+   },
+   "architecture": {
+    "language": "Stable and arena with a working-ranch vernacular: board-and-batten, corrugated metal, deep shade porches.",
+    "buildings": [
+     "stable",
+     "arena (phase 2, CUP for a public centre)"
+    ],
+    "landscape": "paddocks on grassland, 0.8-ac pond restored, trail hub.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.1976944,
+     34.4238042
+    ],
+    "anchor_elev_m": 498.9,
+    "anchor_slope_pct": 12.3,
+    "bench_ac": 53.2
+   }
+  },
+  {
+   "letter": "O",
+   "id": "bm-program/water-and-recreation",
+   "name": "Water & Recreation",
+   "concept_lots": "56",
+   "parcels": [
+    "035-0-030-205"
+   ],
+   "acres": {
+    "stated": 40,
+    "roll": 40.0,
+    "mapped": 40.1
+   },
+   "gentle_ground_ac": 18.6,
+   "largest_bench_ac": 8.3,
+   "fire_hazard": [
+    "Very High (SRA) 40.1 ac"
+   ],
+   "permit_path": "Natural parks: ZC. Pond enlargement: grading permit + CDFW/Army Corps if it touches a stream.",
+   "first_phase": 2,
+   "phases_from_twin": {
+    "2": {
+     "structures": 1,
+     "types": {
+      "boathouse": 1
+     },
+     "footprint_m2": 162,
+     "conceptual_floor_area_m2": 162
+    }
+   },
+   "architecture": {
+    "language": "Restore and modestly enlarge the existing 3.1-ac pond; boathouse, swimming and event lawn. No new central lake.",
+    "buildings": [
+     "boathouse",
+     "swim deck",
+     "event lawn"
+    ],
+    "landscape": "littoral planting, regeneration zone, shade groves.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [
+    "bm-estate/living-water (synthetic study; NOT mapped to O — needs owner approval)"
+   ],
+   "site_anchor": {
+    "anchor": [
+     -119.2022623,
+     34.4203787
+    ],
+    "anchor_elev_m": 544.0,
+    "anchor_slope_pct": 8.3,
+    "bench_ac": 8.8
+   }
+  },
+  {
+   "letter": "P",
+   "id": "bm-program/healing-gardens",
+   "name": "Healing Gardens",
+   "concept_lots": "57–58",
+   "parcels": [
+    "035-0-030-255",
+    "035-0-030-265"
+   ],
+   "acres": {
+    "stated": 89,
+    "roll": 89.33,
+    "mapped": 89.2
+   },
+   "gentle_ground_ac": 9.7,
+   "largest_bench_ac": 5.0,
+   "fire_hazard": [
+    "Very High (SRA) 40.1 ac",
+    "Very High (SRA) 49.1 ac"
+   ],
+   "permit_path": "Botanic gardens and arboreta: CUP. Riparian work: CDFW streambed agreement.",
+   "first_phase": 2,
+   "phases_from_twin": {
+    "2": {
+     "structures": 5,
+     "types": {
+      "garden": 2,
+      "greenhouse": 2,
+      "pavilion": 1
+     },
+     "footprint_m2": 2048,
+     "conceptual_floor_area_m2": 2048
+    }
+   },
+   "architecture": {
+    "language": "Riparian botanical and healing gardens with boardwalks and a garden pavilion along Lion Canyon creek.",
+    "buildings": [
+     "garden pavilion",
+     "2 greenhouses"
+    ],
+    "landscape": "riparian restoration, boardwalk above the floodplain, CDFW agreement for any streambed work.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.2074827,
+     34.4295737
+    ],
+    "anchor_elev_m": 375.8,
+    "anchor_slope_pct": 10.8,
+    "bench_ac": 781.8
+   }
+  },
+  {
+   "letter": "Q",
+   "id": "bm-program/research-and-demonstration",
+   "name": "Research & Demonstration",
+   "concept_lots": "59–60",
+   "parcels": [
+    "035-0-350-035",
+    "035-0-350-015"
+   ],
+   "acres": {
+    "stated": 80,
+    "roll": 80.24,
+    "mapped": 80.7
+   },
+   "gentle_ground_ac": 9.7,
+   "largest_bench_ac": 3.3,
+   "fire_hazard": [
+    "Very High (SRA) 40.2 ac",
+    "Very High (SRA) 40.5 ac"
+   ],
+   "permit_path": "Agricultural uses: Exempt/ZC. Laboratories/offices: not permitted in OS.",
+   "first_phase": 2,
+   "phases_from_twin": {
+    "2": {
+     "structures": 2,
+     "types": {
+      "research": 2
+     },
+     "footprint_m2": 400,
+     "conceptual_floor_area_m2": 400
+    }
+   },
+   "architecture": {
+    "language": "Light research structures for agroforestry, soil and water plots.",
+    "buildings": [
+     "2 research shelters"
+    ],
+    "landscape": "demonstration agroforestry plots.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.2269506,
+     34.4220914
+    ],
+    "anchor_elev_m": 292.5,
+    "anchor_slope_pct": 16.8,
+    "bench_ac": 12.1
+   }
+  },
+  {
+   "letter": "R",
+   "id": "bm-program/conservation-sanctuary-and-trails",
+   "name": "Conservation Sanctuary",
+   "concept_lots": "61–63",
+   "parcels": [
+    "035-0-020-010",
+    "035-0-030-275",
+    "035-0-350-025",
+    "035-0-350-115",
+    "035-0-350-165",
+    "035-0-350-175",
+    "035-0-350-195",
+    "035-0-350-225",
+    "035-0-350-235",
+    "035-0-350-245",
+    "035-0-350-265",
+    "035-0-350-275",
+    "035-0-350-285",
+    "035-0-350-295",
+    "035-0-350-305",
+    "035-0-350-315",
+    "035-0-350-325"
+   ],
+   "acres": {
+    "stated": 1366,
+    "roll": 1365.61,
+    "mapped": 1361.6
+   },
+   "gentle_ground_ac": 72.4,
+   "largest_bench_ac": 2.9,
+   "fire_hazard": [
+    "Very High (SRA) 40.1 ac",
+    "Very High (SRA) 40.2 ac",
+    "Very High (SRA) 40.3 ac",
+    "Very High (SRA) 40.4 ac",
+    "Very High (SRA) 41.0 ac",
+    "Very High (SRA) 41.4 ac",
+    "Very High (SRA) 41.5 ac",
+    "Very High (SRA) 43.2 ac",
+    "Very High (SRA) 43.7 ac",
+    "Very High (SRA) 46.8 ac",
+    "Very High (SRA) 54.0 ac",
+    "Very High (SRA) 54.6 ac",
+    "Very High (SRA) 59.6 ac",
+    "Very High (SRA) 606.5 ac",
+    "Very High (SRA) 88.1 ac"
+   ],
+   "permit_path": "Natural park / trails: ZC. Vegetation management for fire: Exempt.",
+   "first_phase": 1,
+   "phases_from_twin": {},
+   "architecture": {
+    "language": "~1,300 ac of trails, wildlife corridor, sacred and meditation stations; no buildings beyond trailheads and shelters.",
+    "buildings": [
+     "trailheads",
+     "meditation stations",
+     "fire-management roads"
+    ],
+    "landscape": "chaparral and oak woodland conservation; carbon / habitat credit monitoring plots.",
+    "status": "proposal for internal review; not designed, surveyed, engineered or entitled"
+   },
+   "pipeline_identities": [],
+   "site_anchor": {
+    "anchor": [
+     -119.2037849,
+     34.4329091
+    ],
+    "anchor_elev_m": 381.2,
+    "anchor_slope_pct": 7.2,
+    "bench_ac": 781.8
+   }
+  }
+ ],
+ "unallocated_elements": [
+  {
+   "slug": "lemuria-headquarters",
+   "name": "Lemuria headquarters",
+   "note": "No allocation in program v0.1. Offices are not a permitted OS use. Candidates to discuss (not proposed here): within L (-075 arrival) as accessory to the retreat CUP, or within J. Owner decision."
+  },
+  {
+   "slug": "sacred-gathering-and-meditation-spaces",
+   "name": "Sacred gathering and meditation spaces",
+   "note": "Distributed: G (ceremonial heart), E (retreat), R (trail meditation stations), C (resort). Outdoor events beyond by-right thresholds need a CUP (Sec. 8107-46.3)."
+  },
+  {
+   "slug": "future-residences",
+   "name": "Future residences beyond the founding ten",
+   "note": "Phase 3 cluster homes in A (40) and J (24) in structures.geojson require a General Plan amendment, rezone and SOAR vote (Tier 3)."
+  },
+  {
+   "slug": "data-facilities",
+   "name": "Data facilities",
+   "note": "Not a listed OS use in the land framework; only accessory energy and storage are by right. Any data facility beyond accessory IT needs a land-use determination."
+  },
+  {
+   "slug": "living-water-systems",
+   "name": "Living Water systems (ranch-wide)",
+   "note": "Water supply (13 wells, 10 active; Casitas MWD will-serve not automatic), storage for fire flow, on-site wastewater (no sewer district), stormwater and pond restoration. The synthetic Living Water pavilion study is not this system."
+  }
+ ],
+ "review_items": [
+  {
+   "id": "RV-ACRES-A",
+   "element": "A",
+   "kind": "acreage",
+   "detail": "roll 400.68 ac vs mapped 387.8 ac (-12.9 ac); a boundary survey decides."
+  },
+  {
+   "id": "RV-BENCH-2353",
+   "element": "A,C,D,F,H,I,L,P",
+   "kind": "spatial-contract",
+   "detail": "sites.geojson reports bench 2353 = 781.8 ac for A (401 ac), C (80 ac), D (40 ac), F (40 ac), H (80 ac), I (40 ac), L (59 ac), P (89 ac): the bench is one contiguous <15 % patch running across territories, so bench_ac is not the territory's buildable area. Use program.json bench_max (<20 %, per territory) for siting until the sites layer clips benches to territories."
+  },
+  {
+   "id": "RV-BENCH-1840",
+   "element": "G",
+   "kind": "spatial-contract",
+   "detail": "sites.geojson reports bench 1840 = 53.2 ac for G (40 ac): the bench is one contiguous <15 % patch running across territories, so bench_ac is not the territory's buildable area. Use program.json bench_max (<20 %, per territory) for siting until the sites layer clips benches to territories."
+  },
+  {
+   "id": "RV-FOUNDERS-COUNT",
+   "element": "A",
+   "kind": "entitlement / capacity",
+   "detail": "structures.geojson and scenarios.json phase 1 place 10 estate homes in A as 'Tier 1, by right'. The land framework allows one dwelling per legal lot: A has 4 legal lots today. Lots 01-07 need a tentative map of 035-0-030-335 (discretionary). Roll 280.59 ac / 40 = 7.01 lots; mapped 267.7 ac / 40 = 6.69, i.e. 6 lots if mapped acreage governs, which gives 9 founding estates, not 10."
+  },
+  {
+   "id": "RV-FOUNDERS-SIZE",
+   "element": "A",
+   "kind": "massing",
+   "detail": "Twin estate_home massing is 24 x 15 m, 2 storeys (720 m2 conceptual). Oak Sanctuary is 1,114.84 m2 enclosed on a 66 x 34 m crescent. Twin massing needs updating once estate sizes are approved; not changed here."
+  },
+  {
+   "id": "RV-WATER",
+   "element": "ranch",
+   "kind": "water",
+   "detail": "Supply is unproven beyond the 559 ac over the Upper Ojai basin; Casitas MWD allocation-limited; fire-flow storage and on-site wastewater for every cluster. scenarios.json demand factors (300 gpd/unit, 120 gpd/key) are placeholders."
+  },
+  {
+   "id": "RV-RESORT-CAPACITY",
+   "element": "C",
+   "kind": "capacity",
+   "detail": "Concept boards: 300 rooms; framework: retreat with sleeping facilities + B&B + spa by CUP; twin: lodge + 12 cabins (phase 2) and hotel wings (phase 3, SOAR). Capacity is an owner decision after the county's interpretation of 'retreat'."
+  },
+  {
+   "id": "RV-STUDIOS-SCALE",
+   "element": "F",
+   "kind": "entitlement",
+   "detail": "Concept: 100 ac / 10 stages. Parcel 055 is 40 ac; twin shows 2 stages in phase 2 and 4 more in phase 3. A studio complex with stages needs rezone + SOAR; a permanent filming facility needs a CUP. One Cultural Heritage Site of Merit point falls on 055."
+  },
+  {
+   "id": "RV-TEMPLE-USE",
+   "element": "G",
+   "kind": "entitlement / consultation",
+   "detail": "Place of worship is not a listed OS use; framework suggests accessory-to-retreat CUP or private structure. Design and naming require tribal consultation; nothing in this package is a design for the temple."
+  },
+  {
+   "id": "RV-PHASE-B-M",
+   "element": "B,M",
+   "kind": "phasing",
+   "detail": "Land framework Tier 1 (by right) includes one home per lot on the pod (B) and chalet (M) parcels; the twin places pods and chalets in phase 2. Phase shown here follows the twin; owner to confirm."
+  },
+  {
+   "id": "RV-HQ",
+   "element": "-",
+   "kind": "missing allocation",
+   "detail": "Headquarters has no allocation (see unallocated_elements)."
+  },
+  {
+   "id": "RV-LIVING-WATER-ID",
+   "element": "O",
+   "kind": "identity mapping",
+   "detail": "bm-estate/living-water is a synthetic pavilion study with geographicPlacement null. No approved mapping to territory O or any parcel."
+  },
+  {
+   "id": "RV-DATA",
+   "element": "K",
+   "kind": "entitlement",
+   "detail": "Data facilities are not a listed OS use."
+  }
+ ],
+ "not_done": [
+  "survey, geotechnical, fire-access and water studies (framework section 11 next steps)",
+  "any parcel-level siting of the ten estates",
+  "tribal consultation",
+  "professional architectural, structural, MEP and code review"
+ ]
+}

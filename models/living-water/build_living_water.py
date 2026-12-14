@@ -99,6 +99,10 @@ for mat in (oak, oak_light):
     links.new(coords.outputs["Object"],grain.inputs[0])
     links.new(grain.outputs["Vector"],nodes.get("Noise Texture").inputs["Vector"])
 water_rt = material("Turquoise lagoon | realtime", (.02, .24, .21), .19)
+# V41: laminated low-iron glass for the promenade and bridge guards (was open cable / 2 m baluster bays).
+guard_glass = material("Laminated low-iron glass guard", (.78, .86, .84), .04)
+guard_glass.node_tree.nodes.get("Principled BSDF").inputs["Transmission Weight"].default_value = 1
+guard_glass.node_tree.nodes.get("Principled BSDF").inputs["IOR"].default_value = 1.52
 water_rt.node_tree.nodes.get("Principled BSDF").inputs["Metallic"].default_value = .22
 
 def mesh_obj(name, vertices, faces, mat, group):
@@ -172,9 +176,32 @@ def span(name, p1, p2, radius, material_slot, group=architecture, resolution=10)
 def turf_edge(theta):
     return 1 + .07 * math.sin(3 * theta + .7) + .036 * math.sin(7 * theta - .9)
 
-# Ground mesh wraps an irregular basin. Separate review-only collision is below.
-basin_rings = [(1, -1.22), (19, -1.10), (23.8, -.65), (26.5, -.13), (29, 0),
+BASIN_RINGS = [(1, -1.22), (19, -1.10), (23.8, -.65), (26.5, -.13), (29, 0),
                (33.5, .05), (37.0, .12), (45, .42), (51, .60)]
+
+def grade(x, y):
+    """V41: elevation of the graded basin mesh at (x, y), from the same rings, ripple and
+    path cut that build it (linear between rings; chord error of the 128-gon is < 2 mm here)."""
+    theta = math.atan2(y / .85, x)
+    rho = math.hypot(x, y / .85) / turf_edge(theta)
+    rings = BASIN_RINGS
+    if rho <= rings[0][0]:
+        base = rings[0][1]
+    elif rho >= rings[-1][0]:
+        base = rings[-1][1]
+    else:
+        k = next(i for i in range(len(rings) - 1) if rings[i + 1][0] >= rho)
+        (r0, e0), (r1, e1) = rings[k], rings[k + 1]
+        f = (rho - r0) / (r1 - r0)
+        ripple = lambda r: (.08 * math.sin(theta * 8 - .8) + .05 * math.cos(theta * 11)) * min(r / 34, 1)
+        h0, h1 = e0 + ripple(r0), e1 + ripple(r1)
+        if (abs(x) < 4.0 and y < -27) or (abs(y) < 4.0 and x > 32):
+            h0, h1 = min(h0, .21), min(h1, .21)
+        return h0 + f * (h1 - h0)
+    return base
+
+# Ground mesh wraps an irregular basin. Separate review-only collision is below.
+basin_rings = BASIN_RINGS
 vertices = []
 segments = 128
 for radius, elevation in basin_rings:
@@ -234,8 +261,10 @@ for mat in (water, water_rt):
 
 # High-detail continuous roof and clear, human-scaled covered circulation.
 cylinder("Limestone island foundation", (0, 0, -.33), 11.0, 1.1, dark_stone, site, 96)
-cylinder("Public promenade | finished floor 0.35m", (0, 0, .21), 10.85, .28, cut_stone, architecture, 96)
-annulus("Plinth edge", [(10.83,.08),(11.03,.08),(11.03,.22),(10.83,.22)], stone)
+# V41: slab bears on the foundation top (+0.22); finished floor stays +0.35.
+cylinder("Public promenade | finished floor 0.35m", (0, 0, .285), 10.85, .13, cut_stone, architecture, 96)
+# V41: coping on the foundation top, flush with the floor (was sunk into the foundation).
+annulus("Plinth edge", [(10.85,.22),(11.03,.22),(11.03,.35),(10.85,.35)], stone)
 annulus("Roof | curved limestone parapet", [(3.22,5.13),(7.05,4.63),(8.88,4.41),(9.12,4.48),(9.23,4.74),(9.03,4.84),(7.12,4.97),(3.22,5.46)], stone)
 annulus("Oculus | bronze rain lip", [(3.14,5.09),(3.27,5.08),(3.27,5.47),(3.15,5.49)], metal)
 annulus("Roof | continuous oak soffit", [(3.24,5.105),(7.04,4.605),(8.88,4.385),(8.87,4.425),(7.03,4.65),(3.24,5.15)], oak_light)
@@ -245,23 +274,29 @@ cylinder("Central court planting soil", (0,0,.56), 1.74, .10, mud)
 for i in range(48):
     theta = i * math.tau / 48
     start, end = polar(3.26, theta, 5.06), polar(8.86, theta, 4.30)
-    beam = box("Radial oak rafter", (Vector(start) + Vector(end)) / 2,
+    beam = box("Roof | radial oak rafter", (Vector(start) + Vector(end)) / 2,
                ((Vector(end) - Vector(start)).length, .086, .14), oak, angle=theta, eased=.011)
     beam.rotation_euler.y = .13
 
+# V41: curved glulam ring beam on the 12 columns; every rafter bears on it (birdsmouth seat).
+annulus("Roof | glulam ring beam", [(7.24,4.13),(7.54,4.13),(7.54,4.43),(7.24,4.43)], oak_light)
 for i in range(12):
     theta = (i + .5) * math.tau / 12
     x, y, _ = polar(7.64, theta, 0)
     cylinder("Socket | bronze column base", (x,y,.51), .235, .30, metal, resolution=20)
-    span("Solid oak column", (x,y,.56), polar(7.39,theta,4.71), .169, oak, resolution=16)
+    # V41: column bears on the shoe top (+0.66) instead of being sunk 0.1 m into it.
+    # V41: the column stops under a glulam ring beam (+4.13) instead of passing through a rafter
+    # and the soffit into the parapet; 36 of the 48 rafters previously had no bearing at the
+    # column line at all.
+    span("Solid oak column", (x,y,.66), polar(7.39,theta,4.13), .169, oak, resolution=16)
     cylinder("COL_BLOCK_Column_%02d" % i, (x,y,2.55), .249, 4.4, None, collision, 12)
 
 for theta in [math.tau * f for f in (.085, .17, .42, .60, .84, .92)]:
     x, y, _ = polar(6.47, theta, 0)
     box("Contemplation bench | limestone base", (x,y,.53), (.86,2.36,.36), stone, angle=theta, eased=.055)
-    box("Bench | oak seat", (x,y,.753), (.92,2.47,.12), oak, angle=theta, eased=.04)
+    box("Bench | oak seat", (x,y,.77), (.92,2.47,.12), oak, angle=theta, eased=.04)   # V41: on the base top (+0.71)
     for offset in (-.67, .67):
-        box("Bench | flax cushion", (x-math.sin(theta)*offset,y+math.cos(theta)*offset,.845),
+        box("Bench | flax cushion", (x-math.sin(theta)*offset,y+math.cos(theta)*offset,.8675),
             (.66,.68,.075), linen, detail, angle=theta, eased=.04)
     box("COL_BLOCK_Bench", (x,y,.604), (.92,2.47,.54), None, collision, angle=theta)
 
@@ -281,36 +316,70 @@ for side, theta, far, outer in [("South", -math.pi/2, 29.0, 43.0), ("East", 0, 3
     oriented_box(side+" garden walk", (outer + far) / 2, 0, .157, (outer + .5 - far,3.42,.386),cut_stone,theta)
     oriented_box("COL_WALK_"+side+"Garden",(outer + far) / 2,0,.295,(outer+.5-far,3.42,.11),None,theta,collision)
     for lateral in (-1.51, 1.51):
-        for i in range(2, int(span_len * 2) - 1, 4):
+        posts = list(range(2, int(span_len * 2) - 1, 4))
+        for i in posts:
             distance = begin + i / 2
-            oriented_box(side+" bridge | bronze baluster",distance,lateral,.91,(.093,.093,1.09),metal,theta)
-        oriented_box(side+" bridge | oak handrail",middle,lateral,1.39,(span_len-.35,.128,.12),oak,theta,eased=.025)
-        oriented_box("COL_BLOCK_"+side+"Guard",middle,lateral,.90,(span_len-.35,.17,1.10),None,theta,collision)
+            # V41: post from deck top (+0.34) to handrail underside (+1.33); was 5 mm proud of the rail.
+            oriented_box(side+" bridge | bronze baluster",distance,lateral,.835,(.093,.093,.99),metal,theta)
+        # V41: the 2 m bays were open between posts. Glass infill, deck top to rail underside,
+        # inboard of the posts, one pane per bay (concept guard: 1.11 m above deck, 0 mm openings).
+        stops = [begin + .95] + [begin + i / 2 for i in posts] + [begin + span_len - .25]
+        for a, b in zip(stops[:-1], stops[1:]):
+            inner = lateral - math.copysign(.075, lateral)
+            # 5 mm setting blocks below and gasket above
+            oriented_box(side+" bridge | glass guard panel",(a + b) / 2,inner,.835,(b - a - .02,.021,.98),guard_glass,theta)
+        # V41: the rail starts clear of the promenade guard post at the threshold (it ran into it).
+        oriented_box(side+" bridge | oak handrail",(begin + .65 + far - .175) / 2,lateral,1.39,(span_len-.825,.128,.12),oak,theta,eased=.025)
+        oriented_box("COL_BLOCK_"+side+"Guard",middle,lateral,.90,(span_len-.35,.17,1.10),None,theta,collision)  # unchanged envelope
     for fraction in (.25, .60, .86):
         for lateral in (-1.03, 1.03):
-            oriented_box(side+" bridge | foundation pier", begin+span_len*fraction,lateral,-.48,(.78,.68,1.23),stone,theta)
+            # V41: pier stands on the pond bed and stops at the deck underside (+0.04);
+            # it was 1.23 m tall regardless of grade and ran 0.095 m up into the deck.
+            along = begin+span_len*fraction
+            px, py = along*math.cos(theta) - lateral*math.sin(theta), along*math.sin(theta) + lateral*math.cos(theta)
+            bed = max(grade(px + dx, py + dy) for dx in (-.39, 0, .39) for dy in (-.39, 0, .39))
+            oriented_box(side+" bridge | foundation pier", along,lateral,(bed + .04) / 2,(.78,.68,.04 - bed),stone,theta)
     for i in range(1,int(span_len)):
         oriented_box("Deck | narrow recessed joint",begin+i,0,.3404,(.013,2.87,.001),dark_stone,theta,detail)
-    for distance in (far+3.1, far+6.3):
+    # V41: seats sit on grade (they floated 0.09-0.19 m) and stay clear of the approach plaza
+    # (the east pair at far+6.3 ran into it).
+    for distance in (far + 1.6, far + 4.2):
         for lateral in (-2.7,2.7):
-            oriented_box("Garden | low limestone seat",distance,lateral,.48,(2.1,.8,.44),stone,theta,eased=.06)
+            sx, sy = distance*math.cos(theta) - lateral*math.sin(theta), distance*math.sin(theta) + lateral*math.cos(theta)
+            ground = max(grade(sx + u*math.cos(theta) - v*math.sin(theta), sy + u*math.sin(theta) + v*math.cos(theta))
+                         for u in (-.84, 0, .84) for v in (-.32, 0, .32))
+            oriented_box("Garden | low limestone seat",distance,lateral,ground + .22,(2.1,.8,.44),stone,theta,eased=.06)
     oriented_box("Approach plaza", outer-1.0,0,.188,(4.0,6.4,.304),cut_stone,theta,eased=.04)
     oriented_box("COL_WALK_"+side+"Plaza",outer-1.0,0,.295,(4.0,6.4,.11),None,theta,collision)
 
 cylinder("COL_WALK_Promenade", (0,0,.30),10.855,.10,None,collision,96)
 cylinder("COL_BLOCK_OculusSeat", (0,0,.56),2.51,.45,None,collision,40)
 # Discrete chord guards leave only the two intended apertures to the bridge decks.
-for i in range(64):
+# V41: the guard was 1.08 m cable segments centred on each chord, overlapping their neighbours,
+# with a bollard at every second chord only: half the cables hung in the air, and the top cable
+# sat 0.88 m above the +0.35 finished floor with 0.32 m openings. Now: a bronze post at every
+# chord vertex, a laminated glass panel and an oak cap per chord, cap top +1.42 (1.07 m above
+# the floor). Concept criteria only; a licensed engineer must confirm guard loads and code.
+GUARD_R, FFL, CAP_TOP = 10.78, .35, 1.42
+def guard_chord(i):
     a = i * math.tau / 64
-    angular_distance = min(abs(math.atan2(math.sin(a-t), math.cos(a-t))) for t in (0, -math.pi/2))
-    if angular_distance < .18:
+    return min(abs(math.atan2(math.sin(a-t), math.cos(a-t))) for t in (0, -math.pi/2)) >= .18
+posts = set()
+for i in range(64):
+    if not guard_chord(i):
         continue
-    x,y,_ = polar(10.78,a,0)
-    box("COL_BLOCK_PromenadeEdge_%02d" % i,(x,y,.82),(1.11,.15,.94),None,collision,angle=a+math.pi/2)
-    if i % 2 == 0:
-        cylinder("Promenade | protective bronze bollard", (x,y,.81), .075, .92, metal, resolution=10)
-    for h in (.59,.91,1.23):
-        box("Promenade | bronze cable", (x,y,h), (1.08,.023,.028),metal,angle=a+math.pi/2)
+    a = i * math.tau / 64
+    x,y,_ = polar(GUARD_R*math.cos(math.pi/64),a,0)
+    box("COL_BLOCK_PromenadeEdge_%02d" % i,(x,y,.90),(1.11,.15,1.10),None,collision,angle=a+math.pi/2)
+    chord = 2 * GUARD_R * math.sin(math.pi / 64)
+    box("Promenade | glass guard panel", (x,y,(FFL + CAP_TOP - .065) / 2), (chord - .10,.021,CAP_TOP - .065 - FFL),
+        guard_glass, angle=a+math.pi/2)
+    box("Promenade | oak guard cap", (x,y,CAP_TOP - .03), (chord - .01,.09,.06), oak, angle=a+math.pi/2, eased=.012)
+    posts.update((i, i + 1))
+for k in sorted(posts):
+    a = (k - .5) * math.tau / 64
+    x,y,_ = polar(GUARD_R,a,0)
+    cylinder("Promenade | bronze guard post", (x,y,(FFL + CAP_TOP - .06) / 2), .04, CAP_TOP - .06 - FFL, metal, resolution=12)
 
 ico_prototypes = {}
 
