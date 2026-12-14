@@ -5,8 +5,8 @@ this pack. You can fly over the 3,380 acres, walk them at eye height, switch bet
 recorded and three future scenarios, walk into every proposed building, read what governs any spot
 of ground, and leave notes for the community on the place they are about.
 
-Everything under your feet is real (USGS 3DEP 5 m ground, the county record, FEMA, CGS, CAL FIRE,
-DWR, NWI, CalGEM, NOAA). Everything standing on it is a concept: `authority: proposal`, placed by
+The mapped ground and record are derived from real sources (USGS 3DEP 5 m ground, the county record, FEMA, CGS, CAL FIRE,
+DWR, NWI, CalGEM, NOAA). Every displayed structure is a concept; existing buildings are not inventoried in the model: `authority: proposal`, placed by
 script, not surveyed, not engineered, not entitled.
 
 ## Run it
@@ -16,7 +16,7 @@ script, not surveyed, not engineered, not entitled.
     python scripts/check_pack.py        # green
     python -m http.server 8000          # then open http://localhost:8000/twin/
 
-three.js 0.170.0 loads from jsDelivr; nothing else leaves the page. The page needs WebGL.
+three.js 0.170.0 loads from jsDelivr and the font loads from Google Fonts. The standalone viewer stores notes locally; the optional Claude artifact integration is a separate environment. The page needs WebGL.
 
 ## What you can do
 
@@ -37,12 +37,12 @@ three.js 0.170.0 loads from jsDelivr; nothing else leaves the page. The page nee
 
 ## The four scenarios
 
-| | name | permit tier | what stands | buildings | units / keys | floor area |
+| | name | permit tier | what stands | modeled structures | units / keys | floor area |
 |---|---|---|---|---|---|---|
 | Today | the land as recorded | — | nothing drawn (existing structures are not in the record: B7) | 0 | 0 / 0 | 0 |
-| Phase 1 · Foundation | proposal; legal lots unresolved | Tier 1 assumptions | ten estate residences + ADUs, market farm and farm HQ, farmworker dwellings, tanks, accessory solar + storage, a stable, the farm stand | 33 | 20 / 0 | 115,367 sf |
-| Phase 2 · Expansion | conditional use permit | Tier 2 (+ Tier 1) | earth-village pods, ridge chalets, retreat lodge + spa + cabins, healing campus, ceremonial dome + wisdom centre, filming facility, partner campuses, energy hub, equestrian centre, boathouse, healing gardens, research sheds | 99 | 35 / 42 | 352,453 sf |
-| Phase 3 · Full vision | GPA + SOAR vote | Tier 3 | resort hotel wings, commercial village, studio complex, 64 cluster homes | 185 | 99 / 142 | 727,123 sf |
+| Phase 1 · Foundation | proposal; legal lots unresolved | Tier 1 assumptions | ten estate residences + ADUs, market farm and farm HQ, farmworker dwellings, tanks, accessory solar + storage, a stable, the farm stand | 41 | 20 / 0 | 115,367 sf |
+| Phase 2 · Expansion | conditional use permit | Tier 2 (+ Tier 1) | earth-village pods, ridge chalets, retreat lodge + spa + cabins, healing campus, ceremonial dome + wisdom centre, filming facility, partner campuses, energy hub, equestrian centre, boathouse, healing gardens, research sheds | 112 | 35 / 42 | 352,453 sf |
+| Phase 3 · Full vision | GPA + SOAR vote | Tier 3 | resort hotel wings, commercial village, studio complex, 64 cluster homes | 199 | 99 / 142 | 727,123 sf |
 
 The phase names follow the Lemuria masterplan (Foundation, Expansion, mature ecosystem); the tiers follow
 `docs/entitlement-ladder.md`. Metrics per scenario — impervious acres, fuel-modification acres and the oak
@@ -79,3 +79,5 @@ each tier of the vision would put where, and what it would cost the land.
 ### Reading scenario and water counts
 
 `scenarios[].adds` is the requested programme; `placed_adds` is the actual grouping of modelled structures, including any solar placement fallback. Neither is approved siting. Phase 1's ten-estate ambition does not establish ten legal building lots. Today counts only modelled features; missing existing buildings are not zero real buildings. `well_inventory` separates point-in-parcel registry counts from the 10 m grid-mask candidates used by modelled routing. Active registry status does not establish an operational well, yield, or water rights. Derived drainage has unknown flow regime; it is not a permanent stream inventory. The `sites.geojson` bench acreage is a parent-patch attribute, not the usable acreage of a territory.
+
+The viewer opens on Today for a first-time visitor; a saved phase selection is retained. Counts in the Scenario panel are cumulative modeled structures (including infrastructure), not actual ranch buildings. Requested and modeled incremental placement differences are shown separately, and the Data panel distinguishes registered well points from modelled routing candidates. Switching to an earlier phase exits an interior that is no longer visible. Touch cancellation and loss of focus clear movement input.
