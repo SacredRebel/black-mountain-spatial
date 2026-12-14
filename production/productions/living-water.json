@@ -1,0 +1,450 @@
+{
+  "id": "bm-estate/living-water",
+  "name": "Living Water Sanctuary",
+  "version": "v20-r1",
+  "description": "Synthetic, metric limestone-and-oak pavilion on a lagoon, regenerated from models/living-water/build_living_water.py. Not georeferenced; no placement approval.",
+  "model_dir": "models/living-water",
+  "agent": "Claude (V34-B production automation)",
+  "identity_meta": {
+    "distinct_from": [],
+    "note": "No compact Worlds residence identity is mapped; a crosswalk needs owner approval."
+  },
+  "open_tasks": [
+    "Owner: name an approved private storage destination (records are local-only).",
+    "Human visual acceptance of every render and film.",
+    "Architecture session: the generator has no enclosed-floor collection, named rooms or opening data, so floor area and room schedules cannot be measured.",
+    "Original Blender 4.3 bytes unrecovered; regenerated under Blender 5.3.1."
+  ],
+  "waivers": [
+    {
+      "check": "missing-floor-definitions",
+      "object": "^scene$",
+      "reason": "build_living_water.py does not group enclosed floors; area is not measured rather than invented.",
+      "owner": "architecture session (models/living-water/build_living_water.py)"
+    }
+  ],
+  "stages": [
+    {
+      "id": "master",
+      "kind": "blender-script",
+      "label": "Regenerate the Living Water master and runtime exports",
+      "script": "build_living_water.py",
+      "workspace": "living-water",
+      "outputs": [
+        "living-water.blend",
+        "*.glb",
+        "navigation.json"
+      ]
+    },
+    {
+      "id": "validate-geometry",
+      "kind": "toolkit",
+      "tool": "inspect_master",
+      "label": "Geometry, scale, routes, cameras, collision",
+      "after": [
+        "master"
+      ],
+      "open": "{ws:living-water}/living-water.blend",
+      "gate": "blocking",
+      "params": {
+        "architecture": [
+          "01 | Limestone and oak pavilion"
+        ],
+        "integrity_collections": [
+          "01 | Limestone and oak pavilion"
+        ],
+        "routes_file": "{ws:living-water}/navigation.json",
+        "route_obstacles": [
+          "01 | Limestone and oak pavilion"
+        ],
+        "require_collision": [
+          "06 | Hidden collision study"
+        ],
+        "floating": {
+          "collections": [
+            "01 | Limestone and oak pavilion"
+          ],
+          "tolerance": 0.05,
+          "allow": [
+            "(?i)roof|canopy|oculus|ring|beam|lintel|fascia|soffit|light|lamp|luminaire|rail|guard|baluster|glass|glazing"
+          ]
+        },
+        "intersections": {
+          "collections": [
+            "01 | Limestone and oak pavilion"
+          ],
+          "max_report": 25
+        }
+      }
+    },
+    {
+      "id": "validate-materials",
+      "kind": "toolkit",
+      "tool": "qa_materials",
+      "label": "Materials and texture dependencies",
+      "after": [
+        "master"
+      ],
+      "open": "{ws:living-water}/living-water.blend",
+      "gate": "blocking",
+      "params": {
+        "exclude_collections": [
+          "06 | Hidden collision study"
+        ]
+      }
+    },
+    {
+      "id": "validate-exports",
+      "kind": "host",
+      "tool": "glb.stage_validate",
+      "label": "GLB integrity and world bounds",
+      "after": [
+        "master"
+      ],
+      "gate": "blocking",
+      "params": {
+        "files": [
+          "{ws:living-water}/living-water.glb",
+          "{ws:living-water}/living-water-mobile.glb",
+          "{ws:living-water}/living-water-collision.glb"
+        ],
+        "tolerance_m": 0.02
+      }
+    },
+    {
+      "id": "render-preview",
+      "kind": "toolkit",
+      "tool": "render",
+      "keep_outputs": true,
+      "label": "Q1 previews, clay, wireframe, cutaways",
+      "after": [
+        "validate-geometry"
+      ],
+      "open": "{ws:living-water}/living-water.blend",
+      "gate": "blocking",
+      "params": {
+        "prefix": "living-water",
+        "source": {
+          "production": "bm-estate/living-water"
+        },
+        "cameras": [
+          "Hero | pavilion across water",
+          "Interior | covered oculus court"
+        ],
+        "renders": [
+          {
+            "preset": "exterior",
+            "level": 1,
+            "cameras": [
+              "Hero | pavilion across water"
+            ]
+          },
+          {
+            "preset": "interior",
+            "level": 1,
+            "cameras": [
+              "Interior | covered oculus court"
+            ]
+          },
+          {
+            "preset": "clay",
+            "level": 1
+          },
+          {
+            "preset": "wireframe",
+            "level": 1,
+            "cameras": [
+              "Hero | pavilion across water"
+            ]
+          },
+          {
+            "preset": "cutaway-plan",
+            "level": 1,
+            "cut_height_m": 1.55
+          },
+          {
+            "preset": "aerial",
+            "level": 1,
+            "aerial_count": 1
+          }
+        ],
+        "focus_collections": [
+          "01 | Limestone and oak pavilion"
+        ]
+      }
+    },
+    {
+      "id": "render-final",
+      "kind": "toolkit",
+      "tool": "render",
+      "keep_outputs": true,
+      "label": "Q3 Cycles renders from the same master",
+      "after": [
+        "render-preview"
+      ],
+      "open": "{ws:living-water}/living-water.blend",
+      "gate": "blocking",
+      "timeout": 14400,
+      "params": {
+        "prefix": "living-water",
+        "source": {
+          "production": "bm-estate/living-water"
+        },
+        "quality_overrides": {
+          "3": {
+            "samples": 64,
+            "resolution": [
+              1280,
+              720
+            ]
+          }
+        },
+        "renders": [
+          {
+            "preset": "water",
+            "level": 3,
+            "cameras": [
+              "Hero | pavilion across water"
+            ]
+          },
+          {
+            "preset": "interior",
+            "level": 3,
+            "cameras": [
+              "Interior | covered oculus court"
+            ]
+          }
+        ],
+        "focus_collections": [
+          "01 | Limestone and oak pavilion"
+        ]
+      }
+    },
+    {
+      "id": "walkthrough",
+      "kind": "toolkit",
+      "tool": "walkthrough",
+      "label": "Eye-level promenade along the generator's recorded route",
+      "after": [
+        "validate-geometry"
+      ],
+      "open": "{ws:living-water}/living-water.blend",
+      "gate": "blocking",
+      "timeout": 14400,
+      "params": {
+        "routes_file": "{ws:living-water}/navigation.json",
+        "fps": 24,
+        "lens": 20,
+        "every": 3,
+        "render_level": 1,
+        "quality_overrides": {
+          "resolution": [
+            960,
+            540
+          ]
+        },
+        "obstacles": [
+          "01 | Limestone and oak pavilion"
+        ],
+        "shots": [
+          {
+            "name": "promenade",
+            "route": "route",
+            "check_floor": false,
+            "clearance": 0.2
+          }
+        ]
+      },
+      "keep_outputs": true
+    },
+    {
+      "id": "films",
+      "kind": "host",
+      "tool": "video.stage_films",
+      "label": "Films, stills and contact sheets",
+      "after": [
+        "walkthrough"
+      ],
+      "params": {
+        "walkthrough_result": "{stage:walkthrough}/result.json",
+        "prefix": "living-water-walkthrough"
+      }
+    },
+    {
+      "id": "documentation",
+      "kind": "toolkit",
+      "tool": "documentation",
+      "label": "Plans, sections, elevations, schedules",
+      "after": [
+        "validate-geometry"
+      ],
+      "open": "{ws:living-water}/living-water.blend",
+      "gate": "blocking",
+      "params": {
+        "title": "Living Water Sanctuary",
+        "scale": 200,
+        "architecture": [
+          "01 | Limestone and oak pavilion"
+        ],
+        "drawn_collections": [
+          "01 | Limestone and oak pavilion"
+        ],
+        "plan_levels": [
+          {
+            "name": "Pavilion level",
+            "cut_z": 1.55
+          }
+        ],
+        "sections": [
+          {
+            "name": "A",
+            "axis": "y",
+            "at": 0.0
+          },
+          {
+            "name": "B",
+            "axis": "x",
+            "at": 0.0
+          }
+        ],
+        "elevations": [
+          "south",
+          "east"
+        ],
+        "elevation_level": 1,
+        "elevation_resolution": [
+          1600,
+          700
+        ]
+      }
+    },
+    {
+      "id": "image-qa",
+      "kind": "host",
+      "tool": "imageqa.stage_check",
+      "label": "Blank, corrupt, size, clipping and stale-render checks",
+      "after": [
+        "render-preview",
+        "render-final",
+        "films",
+        "documentation"
+      ],
+      "gate": "blocking",
+      "params": {
+        "dirs": [
+          "{stage:render-preview}",
+          "{stage:render-final}",
+          "{stage:documentation}"
+        ],
+        "master": "{ws:living-water}/living-water.blend",
+        "contact_sheets": [
+          {
+            "name": "living-water-renders-contact.jpg",
+            "dirs": [
+              "{stage:render-preview}",
+              "{stage:render-final}"
+            ],
+            "title": "Living Water Sanctuary - preview and Q3 renders (pending human review)",
+            "columns": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "register",
+      "kind": "host",
+      "tool": "registry.register_run",
+      "label": "Register every output in the private inventory",
+      "after": [
+        "image-qa",
+        "validate-exports",
+        "validate-materials"
+      ],
+      "params": {
+        "identity": "bm-estate/living-water",
+        "name": "Living Water Sanctuary",
+        "version": "v20-r1",
+        "agent": "Claude (V34-B production automation)",
+        "identity_meta": {
+          "description": "Synthetic lagoon pavilion study; detailed estate namespace, no Worlds crosswalk."
+        },
+        "rules": [
+          {
+            "glob": "ws/living-water/living-water.blend",
+            "category": "blender-master",
+            "role": "master/living-water",
+            "primary": true,
+            "required": true,
+            "generator": "models/living-water/build_living_water.py"
+          },
+          {
+            "glob": "ws/living-water/*collision*.glb",
+            "category": "collision-export",
+            "role": "export/{stem}"
+          },
+          {
+            "glob": "ws/living-water/*.glb",
+            "category": "geometry-export",
+            "role": "export/{stem}",
+            "required": true
+          },
+          {
+            "glob": "ws/living-water/*navigation.json",
+            "category": "navigation-metadata",
+            "role": "export/navigation"
+          },
+          {
+            "glob": "stages/render-*/*.png",
+            "category": "from-sidecar",
+            "role": "render/{stem}"
+          },
+          {
+            "glob": "stages/films/*.mp4",
+            "category": "walkthrough-film",
+            "role": "film/{stem}"
+          },
+          {
+            "glob": "stages/films/*--still-*.png",
+            "category": "walkthrough-still",
+            "role": "film-still/{stem}"
+          },
+          {
+            "glob": "stages/films/*.jpg",
+            "category": "contact-sheet",
+            "role": "contact/{stem}"
+          },
+          {
+            "glob": "stages/image-qa/*.jpg",
+            "category": "contact-sheet",
+            "role": "contact/{stem}"
+          },
+          {
+            "glob": "stages/documentation/*.svg",
+            "category": "documentation",
+            "role": "drawing/{stem}"
+          },
+          {
+            "glob": "stages/documentation/elevation-*.png",
+            "category": "documentation",
+            "role": "drawing/{stem}"
+          },
+          {
+            "glob": "stages/documentation/schedules.*",
+            "category": "schedule",
+            "role": "schedule/{name}"
+          },
+          {
+            "glob": "stages/validate-*/result.json",
+            "category": "qa-report",
+            "role": "qa/{parent}"
+          },
+          {
+            "glob": "stages/image-qa/result.json",
+            "category": "qa-report",
+            "role": "qa/image-qa"
+          }
+        ]
+      }
+    }
+  ]
+}

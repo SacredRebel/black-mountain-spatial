@@ -140,6 +140,9 @@ def cube(name, xyz, size, mat, group, bevel=0):
     obj.location = xyz
     if mat:
         mesh.materials.append(mat)
+    # V40: never bevel more than 45% of the thinnest dimension; wider bevels collapse thin
+    # displays and markers into degenerate faces (same clamp as V35-C build_oak.py).
+    bevel = min(bevel, .45 * min(size)) if bevel else 0
     if bevel:
         mod = obj.modifiers.new("Edge radius", "BEVEL")
         mod.width = bevel

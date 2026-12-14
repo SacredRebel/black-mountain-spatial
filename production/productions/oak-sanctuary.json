@@ -5,8 +5,13 @@
   "description": "Two-storey Founders Estate concept on a synthetic 40-acre study ground (V18 house, V21-B estate, V21-C refinement). Unassigned: no approved parcel, survey or entitlement. Distinct from the compact Worlds residence 'residence-01-oak-court'.",
   "model_dir": "models/oak-sanctuary",
   "agent": "Claude (V34-B production automation)",
-  "identity_meta": {"distinct_from": ["worlds-residence/residence-01-oak-court"], "program_target_m2": 1114.84,
-                    "program_source": "models/oak-sanctuary/oak-sanctuary.json"},
+  "identity_meta": {
+    "distinct_from": [
+      "worlds-residence/residence-01-oak-court"
+    ],
+    "program_target_m2": 1114.84,
+    "program_source": "models/oak-sanctuary/oak-sanctuary.json"
+  },
   "open_tasks": [
     "Owner: name an approved private storage destination so masters, renders and films become durable (currently local-only).",
     "Human visual acceptance of every render and film (composition, materials, realism).",
@@ -14,112 +19,586 @@
     "Original V21-B/C review package (Blender 4.3 bytes) still unrecovered; regenerated masters differ byte-wise."
   ],
   "waivers": [
-    {"check": "degenerate-faces", "object": "^(Textile throw|Wellness mat|Woven suite rug|Bronze vanity mirror frame|Vanity mirror)(\\.\\d+)?$",
-     "reason": "build_oak.py furnishing() applies a 0.035 m bevel to every furnishing; items thinner than 0.07 m collapse into zero-area faces. Fix belongs in the generator (architecture lane); renders are unaffected.",
-     "owner": "architecture session (models/oak-sanctuary/build_oak.py:116)"}
+    {
+      "check": "degenerate-faces",
+      "object": "^(Textile throw|Wellness mat|Woven suite rug|Bronze vanity mirror frame|Vanity mirror)(\\.\\d+)?$",
+      "reason": "build_oak.py furnishing() applies a 0.035 m bevel to every furnishing; items thinner than 0.07 m collapse into zero-area faces. Fix belongs in the generator (architecture lane); renders are unaffected.",
+      "owner": "architecture session (models/oak-sanctuary/build_oak.py:116)"
+    }
   ],
   "stages": [
-    {"id": "v18-base", "kind": "blender-script", "label": "Recover V18 house master from source", "script": "build_oak.py",
-     "workspace": "v18", "env": {"V18_OUTPUT": "{ws:v18}"},
-     "outputs": ["oak-sanctuary.blend", "*.glb"]},
-    {"id": "v21b-estate", "kind": "blender-script", "label": "Recover V21-B estate master and runtime exports", "script": "build_oak_estate.py",
-     "workspace": "v21b", "outputs": ["oak-sanctuary.blend", "*.glb", "navigation.json"]},
-    {"id": "v21c-refine", "kind": "blender-script", "label": "V21-C material and landscape refinement", "script": "refine_oak.py",
-     "workspace": "v21c", "after": ["v21b-estate"], "open": "{ws:v21b}/oak-sanctuary.blend", "env": {"OAK_BASE": "{ws:v21b}"},
-     "outputs": ["oak-sanctuary-v21c.blend"]},
-    {"id": "v21c-export", "kind": "blender-script", "label": "V21-C runtime GLB exports", "script": "export_oak.py",
-     "workspace": "v21c", "after": ["v21c-refine"], "open": "{ws:v21c}/oak-sanctuary-v21c.blend", "env": {"OAK_BASE": "{ws:v21b}"},
-     "outputs": ["*.glb", "navigation.json"]},
-    {"id": "validate-geometry", "kind": "toolkit", "tool": "inspect_master", "label": "Geometry, scale, area, routes, cameras",
-     "after": ["v21c-refine", "v21c-export"], "open": "{ws:v21c}/oak-sanctuary-v21c.blend", "gate": "blocking",
-     "params": {
-       "expected": {"enclosed_area_m2": [1110, 1120]},
-       "routes_file": "{ws:v21c}/navigation.json",
-       "require_collision": ["Blocking geometry"],
-       "floating": {"collections": ["Architecture", "Interiors"], "tolerance": 0.05,
-                    "allow": ["(?i)luminaire|pendant|light|lamp", "(?i)roof|fascia|lintel|header|soffit|canopy|pergola|slat|bracket|beam",
-                              "(?i)mirror|shelving|cabinet|glazing|mullion|sill|baluster|guard|rail", "(?i)upper|terrace"]},
-       "intersections": {"collections": ["Architecture"], "max_report": 25}
-     }},
-    {"id": "validate-materials", "kind": "toolkit", "tool": "qa_materials", "label": "Materials and texture dependencies",
-     "after": ["v21c-refine"], "open": "{ws:v21c}/oak-sanctuary-v21c.blend", "gate": "blocking"},
-    {"id": "validate-exports", "kind": "host", "tool": "glb.stage_validate", "label": "GLB integrity and scale vs. recorded references",
-     "after": ["v18-base", "v21c-export"], "gate": "blocking",
-     "params": {"files": ["{ws:v18}/oak-sanctuary.glb", "{ws:v18}/oak-sanctuary-mobile.glb", "{ws:v18}/oak-sanctuary-collision.glb",
-                          "{ws:v21c}/oak-sanctuary.glb", "{ws:v21c}/oak-sanctuary-mobile.glb", "{ws:v21c}/oak-sanctuary-collision.glb",
-                          "{ws:v21c}/oak-estate-study-ground.glb", "{ws:v21c}/oak-estate-study-ground-collision.glb"],
-                "references": {"{ws:v18}": "{repo}/models/oak-sanctuary/validation.json", "{ws:v21c}": "{ws:v21c}/navigation.json"}, "tolerance_m": 0.02}},
-    {"id": "render-preview", "kind": "toolkit", "tool": "render", "keep_outputs": true, "label": "Q1 fast geometry previews, clay, wireframe, cutaways",
-     "after": ["validate-geometry"], "open": "{ws:v21c}/oak-sanctuary-v21c.blend", "gate": "blocking",
-     "params": {"prefix": "oak", "source": {"production": "bm-estate/oak-sanctuary"},
-                "cameras": ["V21-C | Arrival at golden hour", "V21-C | Pool garden", "V21-C | Great room"],
-                "renders": [{"preset": "exterior", "level": 1}, {"preset": "clay", "level": 1}, {"preset": "wireframe", "level": 1},
-                            {"preset": "cutaway-plan", "level": 1, "cut_height_m": 1.2},
-                            {"preset": "cutaway-section", "level": 1, "section_y_m": 0.0},
-                            {"preset": "aerial", "level": 1, "aerial_count": 2}]}},
-    {"id": "render-final", "kind": "toolkit", "tool": "render", "keep_outputs": true, "label": "Q3 Cycles architectural renders from the same master",
-     "after": ["render-preview"], "open": "{ws:v21c}/oak-sanctuary-v21c.blend", "gate": "blocking", "timeout": 14400,
-     "params": {"prefix": "oak", "source": {"production": "bm-estate/oak-sanctuary"},
-                "cameras": ["V21-C | Arrival at golden hour", "V21-C | Pool garden", "V21-C | Great room"],
-                "quality_overrides": {"3": {"samples": 96, "resolution": [1600, 900]}},
-                "renders": [{"preset": "exterior", "level": 3, "cameras": ["V21-C | Arrival at golden hour", "V21-C | Pool garden"]},
-                            {"preset": "interior", "level": 3, "cameras": ["V21-C | Great room"]}]}},
-    {"id": "render-variants", "kind": "toolkit", "tool": "render", "keep_outputs": true, "label": "Q3 lighting variants (golden hour, night, aerial, close-up)",
-     "after": ["render-final"], "open": "{ws:v21c}/oak-sanctuary-v21c.blend", "optional": true, "timeout": 14400,
-     "params": {"prefix": "oak", "cameras": ["V21-C | Arrival at golden hour"],
-                "quality_overrides": {"3": {"samples": 64, "resolution": [1280, 720]}},
-                "renders": [{"preset": "golden-hour", "level": 3}, {"preset": "night", "level": 3},
-                            {"preset": "aerial", "level": 3, "aerial_count": 1},
-                            {"preset": "material-closeup", "level": 3, "closeup_object": "Limestone facade pier"}]}},
-    {"id": "render-hero-4k", "kind": "toolkit", "tool": "render", "keep_outputs": true, "label": "Q4 4K hero (long CPU job; run deliberately)",
-     "after": ["render-final"], "open": "{ws:v21c}/oak-sanctuary-v21c.blend", "optional": true, "timeout": 43200,
-     "params": {"prefix": "oak", "cameras": ["V21-C | Arrival at golden hour"], "renders": [{"preset": "exterior", "level": 4}]}},
-    {"id": "walkthrough", "kind": "toolkit", "tool": "walkthrough", "label": "Eye-level camera paths on recorded routes, validated and rendered",
-     "after": ["validate-geometry"], "open": "{ws:v21c}/oak-sanctuary-v21c.blend", "gate": "blocking", "timeout": 14400,
-     "params": {"routes_file": "{ws:v21c}/navigation.json", "fps": 24, "lens": 20, "every": 3, "render_level": 1,
-                "quality_overrides": {"resolution": [960, 540]},
-                "obstacles": ["Architecture"], "floors": ["Enclosed floors"],
-                "shots": [{"name": "arrival-to-gallery", "route": "entry", "check_floor": false, "clearance": 0.2},
-                          {"name": "gallery-to-great-room", "route": "great-room", "clearance": 0.2},
-                          {"name": "gallery-to-pool-court", "route": "rear-court", "check_floor": false, "clearance": 0.2}]}},
-    {"id": "films", "kind": "host", "tool": "video.stage_films", "label": "Assemble walkthrough films, stills and contact sheets",
-     "after": ["walkthrough"], "params": {"walkthrough_result": "{stage:walkthrough}/result.json", "prefix": "oak-walkthrough"}},
-    {"id": "documentation", "kind": "toolkit", "tool": "documentation", "label": "Plans, sections, elevations, schedules",
-     "after": ["validate-geometry"], "open": "{ws:v21c}/oak-sanctuary-v21c.blend", "gate": "blocking",
-     "params": {"title": "Oak Sanctuary Estate", "scale": 200,
-                "plan_levels": [{"name": "Ground floor", "cut_z": 1.2}, {"name": "Upper floor", "cut_z": 4.7}],
-                "sections": [{"name": "A", "axis": "y", "at": 0.0}, {"name": "B", "axis": "x", "at": 2.0}],
-                "elevations": ["south", "east"], "elevation_level": 1, "elevation_resolution": [1600, 700]}},
-    {"id": "image-qa", "kind": "host", "tool": "imageqa.stage_check", "label": "Blank, corrupt, size, clipping and stale-render checks",
-     "after": ["render-preview", "render-final", "films", "documentation"], "gate": "blocking",
-     "params": {"dirs": ["{stage:render-preview}", "{stage:render-final}", "{stage:documentation}"],
-                "master": "{ws:v21c}/oak-sanctuary-v21c.blend",
-                "contact_sheets": [{"name": "oak-renders-contact.jpg", "dirs": ["{stage:render-preview}", "{stage:render-final}"],
-                                    "title": "Oak Sanctuary - preview and Q3 renders (pending human review)", "columns": 4}]}},
-    {"id": "register", "kind": "host", "tool": "registry.register_run", "label": "Register every output in the private inventory",
-     "after": ["image-qa", "validate-exports", "validate-materials"],
-     "params": {"identity": "bm-estate/oak-sanctuary", "name": "Oak Sanctuary Estate", "version": "v21c-r1",
-                "agent": "Claude (V34-B production automation)",
-                "identity_meta": {"description": "Synthetic-site Founders Estate concept; detailed estate, not a Worlds residence.",
-                                  "distinct_from": ["worlds-residence/residence-01-oak-court"]},
-                "rules": [
-                  {"glob": "ws/v21c/oak-sanctuary-v21c.blend", "category": "blender-master", "role": "master/v21c", "primary": true, "required": true,
-                   "generator": "models/oak-sanctuary/refine_oak.py"},
-                  {"glob": "ws/v21b/oak-sanctuary.blend", "category": "blender-master", "role": "master/v21b", "generator": "models/oak-sanctuary/build_oak_estate.py"},
-                  {"glob": "ws/v18/oak-sanctuary.blend", "category": "blender-master", "role": "master/v18", "generator": "models/oak-sanctuary/build_oak.py"},
-                  {"glob": "ws/v21c/*collision*.glb", "category": "collision-export", "role": "export/{stem}"},
-                  {"glob": "ws/v21c/*.glb", "category": "geometry-export", "role": "export/{stem}", "required": true},
-                  {"glob": "ws/v21c/navigation.json", "category": "navigation-metadata", "role": "export/navigation"},
-                  {"glob": "stages/render-*/*.png", "category": "from-sidecar", "role": "render/{stem}"},
-                  {"glob": "stages/films/*.mp4", "category": "walkthrough-film", "role": "film/{stem}"},
-                  {"glob": "stages/films/*--still-*.png", "category": "walkthrough-still", "role": "film-still/{stem}"},
-                  {"glob": "stages/films/*.jpg", "category": "contact-sheet", "role": "contact/{stem}"},
-                  {"glob": "stages/image-qa/*.jpg", "category": "contact-sheet", "role": "contact/{stem}"},
-                  {"glob": "stages/documentation/*.svg", "category": "documentation", "role": "drawing/{stem}"},
-                  {"glob": "stages/documentation/elevation-*.png", "category": "documentation", "role": "drawing/{stem}"},
-                  {"glob": "stages/documentation/schedules.*", "category": "schedule", "role": "schedule/{name}"},
-                  {"glob": "stages/validate-*/result.json", "category": "qa-report", "role": "qa/{parent}"},
-                  {"glob": "stages/image-qa/result.json", "category": "qa-report", "role": "qa/image-qa"}
-                ]}}
+    {
+      "id": "v18-base",
+      "kind": "blender-script",
+      "label": "Recover V18 house master from source",
+      "script": "build_oak.py",
+      "workspace": "v18",
+      "env": {
+        "V18_OUTPUT": "{ws:v18}"
+      },
+      "outputs": [
+        "oak-sanctuary.blend",
+        "*.glb"
+      ]
+    },
+    {
+      "id": "v21b-estate",
+      "kind": "blender-script",
+      "label": "Recover V21-B estate master and runtime exports",
+      "script": "build_oak_estate.py",
+      "workspace": "v21b",
+      "outputs": [
+        "oak-sanctuary.blend",
+        "*.glb",
+        "navigation.json"
+      ]
+    },
+    {
+      "id": "v21c-refine",
+      "kind": "blender-script",
+      "label": "V21-C material and landscape refinement",
+      "script": "refine_oak.py",
+      "workspace": "v21c",
+      "after": [
+        "v21b-estate"
+      ],
+      "open": "{ws:v21b}/oak-sanctuary.blend",
+      "env": {
+        "OAK_BASE": "{ws:v21b}"
+      },
+      "outputs": [
+        "oak-sanctuary-v21c.blend"
+      ]
+    },
+    {
+      "id": "v21c-export",
+      "kind": "blender-script",
+      "label": "V21-C runtime GLB exports",
+      "script": "export_oak.py",
+      "workspace": "v21c",
+      "after": [
+        "v21c-refine"
+      ],
+      "open": "{ws:v21c}/oak-sanctuary-v21c.blend",
+      "env": {
+        "OAK_BASE": "{ws:v21b}"
+      },
+      "outputs": [
+        "*.glb",
+        "navigation.json"
+      ]
+    },
+    {
+      "id": "validate-geometry",
+      "kind": "toolkit",
+      "tool": "inspect_master",
+      "label": "Geometry, scale, area, routes, cameras",
+      "after": [
+        "v21c-refine",
+        "v21c-export"
+      ],
+      "open": "{ws:v21c}/oak-sanctuary-v21c.blend",
+      "gate": "blocking",
+      "params": {
+        "expected": {
+          "enclosed_area_m2": [
+            1110,
+            1120
+          ]
+        },
+        "routes_file": "{ws:v21c}/navigation.json",
+        "require_collision": [
+          "Blocking geometry"
+        ],
+        "floating": {
+          "collections": [
+            "Architecture",
+            "Interiors"
+          ],
+          "tolerance": 0.05,
+          "allow": [
+            "(?i)luminaire|pendant|light|lamp",
+            "(?i)roof|fascia|lintel|header|soffit|canopy|pergola|slat|bracket|beam",
+            "(?i)mirror|shelving|cabinet|glazing|mullion|sill|baluster|guard|rail",
+            "(?i)upper|terrace"
+          ]
+        },
+        "intersections": {
+          "collections": [
+            "Architecture"
+          ],
+          "max_report": 25
+        }
+      }
+    },
+    {
+      "id": "validate-materials",
+      "kind": "toolkit",
+      "tool": "qa_materials",
+      "label": "Materials and texture dependencies",
+      "after": [
+        "v21c-refine"
+      ],
+      "open": "{ws:v21c}/oak-sanctuary-v21c.blend",
+      "gate": "blocking"
+    },
+    {
+      "id": "validate-exports",
+      "kind": "host",
+      "tool": "glb.stage_validate",
+      "label": "GLB integrity and scale vs. recorded references",
+      "after": [
+        "v18-base",
+        "v21c-export"
+      ],
+      "gate": "blocking",
+      "params": {
+        "files": [
+          "{ws:v18}/oak-sanctuary.glb",
+          "{ws:v18}/oak-sanctuary-mobile.glb",
+          "{ws:v18}/oak-sanctuary-collision.glb",
+          "{ws:v21c}/oak-sanctuary.glb",
+          "{ws:v21c}/oak-sanctuary-mobile.glb",
+          "{ws:v21c}/oak-sanctuary-collision.glb",
+          "{ws:v21c}/oak-estate-study-ground.glb",
+          "{ws:v21c}/oak-estate-study-ground-collision.glb"
+        ],
+        "references": {
+          "{ws:v18}": "{repo}/models/oak-sanctuary/validation.json",
+          "{ws:v21c}": "{ws:v21c}/navigation.json"
+        },
+        "tolerance_m": 0.02
+      }
+    },
+    {
+      "id": "render-preview",
+      "kind": "toolkit",
+      "tool": "render",
+      "keep_outputs": true,
+      "label": "Q1 fast geometry previews, clay, wireframe, cutaways",
+      "after": [
+        "validate-geometry"
+      ],
+      "open": "{ws:v21c}/oak-sanctuary-v21c.blend",
+      "gate": "blocking",
+      "params": {
+        "prefix": "oak",
+        "source": {
+          "production": "bm-estate/oak-sanctuary"
+        },
+        "cameras": [
+          "V21-C | Arrival at golden hour",
+          "V21-C | Pool garden",
+          "V21-C | Great room"
+        ],
+        "renders": [
+          {
+            "preset": "exterior",
+            "level": 1
+          },
+          {
+            "preset": "clay",
+            "level": 1
+          },
+          {
+            "preset": "wireframe",
+            "level": 1
+          },
+          {
+            "preset": "cutaway-plan",
+            "level": 1,
+            "cut_height_m": 1.2
+          },
+          {
+            "preset": "cutaway-section",
+            "level": 1,
+            "section_y_m": 0.0
+          },
+          {
+            "preset": "aerial",
+            "level": 1,
+            "aerial_count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "render-final",
+      "kind": "toolkit",
+      "tool": "render",
+      "keep_outputs": true,
+      "label": "Q3 Cycles architectural renders from the same master",
+      "after": [
+        "render-preview"
+      ],
+      "open": "{ws:v21c}/oak-sanctuary-v21c.blend",
+      "gate": "blocking",
+      "timeout": 14400,
+      "params": {
+        "prefix": "oak",
+        "source": {
+          "production": "bm-estate/oak-sanctuary"
+        },
+        "cameras": [
+          "V21-C | Arrival at golden hour",
+          "V21-C | Pool garden",
+          "V21-C | Great room"
+        ],
+        "quality_overrides": {
+          "3": {
+            "samples": 96,
+            "resolution": [
+              1600,
+              900
+            ]
+          }
+        },
+        "renders": [
+          {
+            "preset": "exterior",
+            "level": 3,
+            "cameras": [
+              "V21-C | Arrival at golden hour",
+              "V21-C | Pool garden"
+            ]
+          },
+          {
+            "preset": "interior",
+            "level": 3,
+            "cameras": [
+              "V21-C | Great room"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "render-variants",
+      "kind": "toolkit",
+      "tool": "render",
+      "keep_outputs": true,
+      "label": "Q3 lighting variants (golden hour, night, aerial, close-up)",
+      "after": [
+        "render-final"
+      ],
+      "open": "{ws:v21c}/oak-sanctuary-v21c.blend",
+      "optional": true,
+      "timeout": 14400,
+      "params": {
+        "prefix": "oak",
+        "cameras": [
+          "V21-C | Arrival at golden hour"
+        ],
+        "quality_overrides": {
+          "3": {
+            "samples": 64,
+            "resolution": [
+              1280,
+              720
+            ]
+          }
+        },
+        "renders": [
+          {
+            "preset": "golden-hour",
+            "level": 3
+          },
+          {
+            "preset": "night",
+            "level": 3
+          },
+          {
+            "preset": "aerial",
+            "level": 3,
+            "aerial_count": 1
+          },
+          {
+            "preset": "material-closeup",
+            "level": 3,
+            "closeup_object": "Limestone facade pier"
+          }
+        ]
+      }
+    },
+    {
+      "id": "render-hero-4k",
+      "kind": "toolkit",
+      "tool": "render",
+      "keep_outputs": true,
+      "label": "Q4 4K hero (long CPU job; run deliberately)",
+      "after": [
+        "render-final"
+      ],
+      "open": "{ws:v21c}/oak-sanctuary-v21c.blend",
+      "optional": true,
+      "timeout": 43200,
+      "params": {
+        "prefix": "oak",
+        "cameras": [
+          "V21-C | Arrival at golden hour"
+        ],
+        "renders": [
+          {
+            "preset": "exterior",
+            "level": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "walkthrough",
+      "kind": "toolkit",
+      "tool": "walkthrough",
+      "label": "Eye-level camera paths on recorded routes, validated and rendered",
+      "after": [
+        "validate-geometry"
+      ],
+      "open": "{ws:v21c}/oak-sanctuary-v21c.blend",
+      "gate": "blocking",
+      "timeout": 14400,
+      "params": {
+        "routes_file": "{ws:v21c}/navigation.json",
+        "fps": 24,
+        "lens": 20,
+        "every": 3,
+        "render_level": 1,
+        "quality_overrides": {
+          "resolution": [
+            960,
+            540
+          ]
+        },
+        "obstacles": [
+          "Architecture"
+        ],
+        "floors": [
+          "Enclosed floors"
+        ],
+        "shots": [
+          {
+            "name": "arrival-to-gallery",
+            "route": "entry",
+            "check_floor": false,
+            "clearance": 0.2
+          },
+          {
+            "name": "gallery-to-great-room",
+            "route": "great-room",
+            "clearance": 0.2
+          },
+          {
+            "name": "gallery-to-pool-court",
+            "route": "rear-court",
+            "check_floor": false,
+            "clearance": 0.2
+          }
+        ]
+      },
+      "keep_outputs": true
+    },
+    {
+      "id": "films",
+      "kind": "host",
+      "tool": "video.stage_films",
+      "label": "Assemble walkthrough films, stills and contact sheets",
+      "after": [
+        "walkthrough"
+      ],
+      "params": {
+        "walkthrough_result": "{stage:walkthrough}/result.json",
+        "prefix": "oak-walkthrough"
+      }
+    },
+    {
+      "id": "documentation",
+      "kind": "toolkit",
+      "tool": "documentation",
+      "label": "Plans, sections, elevations, schedules",
+      "after": [
+        "validate-geometry"
+      ],
+      "open": "{ws:v21c}/oak-sanctuary-v21c.blend",
+      "gate": "blocking",
+      "params": {
+        "title": "Oak Sanctuary Estate",
+        "scale": 200,
+        "plan_levels": [
+          {
+            "name": "Ground floor",
+            "cut_z": 1.2
+          },
+          {
+            "name": "Upper floor",
+            "cut_z": 4.7
+          }
+        ],
+        "sections": [
+          {
+            "name": "A",
+            "axis": "y",
+            "at": 0.0
+          },
+          {
+            "name": "B",
+            "axis": "x",
+            "at": 2.0
+          }
+        ],
+        "elevations": [
+          "south",
+          "east"
+        ],
+        "elevation_level": 1,
+        "elevation_resolution": [
+          1600,
+          700
+        ]
+      }
+    },
+    {
+      "id": "image-qa",
+      "kind": "host",
+      "tool": "imageqa.stage_check",
+      "label": "Blank, corrupt, size, clipping and stale-render checks",
+      "after": [
+        "render-preview",
+        "render-final",
+        "films",
+        "documentation"
+      ],
+      "gate": "blocking",
+      "params": {
+        "dirs": [
+          "{stage:render-preview}",
+          "{stage:render-final}",
+          "{stage:render-variants}",
+          "{stage:render-hero-4k}",
+          "{stage:documentation}"
+        ],
+        "master": "{ws:v21c}/oak-sanctuary-v21c.blend",
+        "contact_sheets": [
+          {
+            "name": "oak-renders-contact.jpg",
+            "dirs": [
+              "{stage:render-preview}",
+              "{stage:render-final}"
+            ],
+            "title": "Oak Sanctuary - preview and Q3 renders (pending human review)",
+            "columns": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "register",
+      "kind": "host",
+      "tool": "registry.register_run",
+      "label": "Register every output in the private inventory",
+      "after": [
+        "image-qa",
+        "validate-exports",
+        "validate-materials"
+      ],
+      "params": {
+        "identity": "bm-estate/oak-sanctuary",
+        "name": "Oak Sanctuary Estate",
+        "version": "v21c-r1",
+        "agent": "Claude (V34-B production automation)",
+        "identity_meta": {
+          "description": "Synthetic-site Founders Estate concept; detailed estate, not a Worlds residence.",
+          "distinct_from": [
+            "worlds-residence/residence-01-oak-court"
+          ]
+        },
+        "rules": [
+          {
+            "glob": "ws/v21c/oak-sanctuary-v21c.blend",
+            "category": "blender-master",
+            "role": "master/v21c",
+            "primary": true,
+            "required": true,
+            "generator": "models/oak-sanctuary/refine_oak.py"
+          },
+          {
+            "glob": "ws/v21b/oak-sanctuary.blend",
+            "category": "blender-master",
+            "role": "master/v21b",
+            "generator": "models/oak-sanctuary/build_oak_estate.py"
+          },
+          {
+            "glob": "ws/v18/oak-sanctuary.blend",
+            "category": "blender-master",
+            "role": "master/v18",
+            "generator": "models/oak-sanctuary/build_oak.py"
+          },
+          {
+            "glob": "ws/v21c/*collision*.glb",
+            "category": "collision-export",
+            "role": "export/{stem}"
+          },
+          {
+            "glob": "ws/v21c/*.glb",
+            "category": "geometry-export",
+            "role": "export/{stem}",
+            "required": true
+          },
+          {
+            "glob": "ws/v21c/navigation.json",
+            "category": "navigation-metadata",
+            "role": "export/navigation"
+          },
+          {
+            "glob": "stages/render-*/*.png",
+            "category": "from-sidecar",
+            "role": "render/{stem}"
+          },
+          {
+            "glob": "stages/films/*.mp4",
+            "category": "walkthrough-film",
+            "role": "film/{stem}"
+          },
+          {
+            "glob": "stages/films/*--still-*.png",
+            "category": "walkthrough-still",
+            "role": "film-still/{stem}"
+          },
+          {
+            "glob": "stages/films/*.jpg",
+            "category": "contact-sheet",
+            "role": "contact/{stem}"
+          },
+          {
+            "glob": "stages/image-qa/*.jpg",
+            "category": "contact-sheet",
+            "role": "contact/{stem}"
+          },
+          {
+            "glob": "stages/documentation/*.svg",
+            "category": "documentation",
+            "role": "drawing/{stem}"
+          },
+          {
+            "glob": "stages/documentation/elevation-*.png",
+            "category": "documentation",
+            "role": "drawing/{stem}"
+          },
+          {
+            "glob": "stages/documentation/schedules.*",
+            "category": "schedule",
+            "role": "schedule/{name}"
+          },
+          {
+            "glob": "stages/validate-*/result.json",
+            "category": "qa-report",
+            "role": "qa/{parent}"
+          },
+          {
+            "glob": "stages/image-qa/result.json",
+            "category": "qa-report",
+            "role": "qa/image-qa"
+          }
+        ]
+      }
+    }
   ]
 }

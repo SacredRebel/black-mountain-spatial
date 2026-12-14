@@ -15,6 +15,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import fnmatch
+
 from . import registry
 from .util import PRODUCTION_ROOT, production_home, read_json, utc_now, write_json
 
@@ -232,7 +234,181 @@ def render_markdown(data, buckets, agent):
     return "\n".join(md) + "\n"
 
 
+# -- cross-agent analysis: overlaps, stale assets, inaccessible outputs, dependencies ---------
+def _compare_files(gh, repo, base, head):
+    data = gh.get(f"repos/{repo}/compare/{base}...{head}")
+    return {"ahead_by": data.get("ahead_by"), "behind_by": data.get("behind_by"), "status": data.get("status"),
+            "files": [f["filename"] for f in data.get("files", [])], "truncated": len(data.get("files", [])) >= 300}
+
+
+def _pins(productions_dir=PRODUCTION_ROOT / "productions"):
+    """Every exact upstream source pin declared by a production definition."""
+    out = []
+    for path in sorted(Path(productions_dir).glob("*.json")):
+        cfg = json.loads(path.read_text())
+        for st in cfg.get("stages", []):
+            if st.get("tool") == "sources.stage_pinned":
+                prm = st["params"]
+                out.append({"production": cfg["id"], "file": f"production/productions/{path.name}", "stage": st["id"],
+                            "repository": prm.get("repository"), "branch": prm.get("branch"), "commit": prm["commit"],
+                            "paths": prm["paths"], "owner": prm.get("upstream")})
+    return out
+
+
+def _dependencies(productions_dir=PRODUCTION_ROOT / "productions"):
+    rows = []
+    for path in sorted(Path(productions_dir).glob("*.json")):
+        cfg = json.loads(path.read_text())
+        for st in cfg.get("stages", []):
+            needs = []
+            if st.get("kind") in ("blender-script", "toolkit"):
+                needs.append("Blender (bpy module or binary)")
+            if st.get("tool") == "organic.stage_pt_render":
+                needs.append("gcc + OpenMP")
+            if st.get("tool") == "sources.stage_pinned":
+                needs.append(f"{st['params'].get('repository')}@{st['params']['commit'][:12]}:{','.join(st['params']['paths'])}")
+            rows.append({"production": cfg["id"], "stage": st["id"], "after": st.get("after", []), "needs": needs,
+                         "optional": bool(st.get("optional"))})
+    return rows
+
+
+def analyze(config: dict, gh: GitHub, inventory: dict | None, data: dict | None = None) -> dict:
+    out = {"branches": [], "overlaps": [], "out_of_lane": [], "stale": [], "inaccessible": [], "dependencies": _dependencies(),
+           "assignments": config.get("assignments", []), "errors": []}
+    heads = {}
+    for b in config.get("branches", []):
+        try:
+            head = gh.get(f"repos/{b['repo']}/branches/{b['branch']}")["commit"]["sha"]
+            cmp = _compare_files(gh, b["repo"], b["base"], head)
+        except urllib.error.HTTPError as exc:
+            out["errors"].append({"branch": f"{b['repo']}:{b['branch']}", "status": exc.code})
+            continue
+        heads[(b["repo"], b["branch"])] = head
+        out["branches"].append({**b, "head": head, **cmp})
+    # 1. the same file changed on two tracked branches of one repository
+    for i, a in enumerate(out["branches"]):
+        for b in out["branches"][i + 1:]:
+            if a["repo"] != b["repo"]:
+                continue
+            both = sorted(set(a["files"]) & set(b["files"]))
+            if both:
+                out["overlaps"].append({"kind": "same-files-on-two-branches", "repo": a["repo"],
+                                        "branches": [a["branch"], b["branch"]], "lanes": [a.get("lane"), b.get("lane")],
+                                        "files": both[:40], "count": len(both)})
+    # 2. assignment globs that claim the same changed file
+    assignments = config.get("assignments", [])
+    for br in out["branches"]:
+        for f in br["files"]:
+            key = f"{br['repo']}:{f}"
+            owners = [a for a in assignments if any(fnmatch.fnmatch(key, g) for g in a.get("paths", []))]
+            if len(owners) > 1:
+                agents = [o["agent"] for o in owners]
+                hit = next((o for o in out["overlaps"] if o["kind"] == "file-claimed-by-two-assignments"
+                            and o["branch"] == br["branch"] and o["agents"] == agents), None)
+                if hit:
+                    hit["files"].append(key)
+                else:
+                    out["overlaps"].append({"kind": "file-claimed-by-two-assignments", "files": [key], "branch": br["branch"],
+                                            "agents": agents})
+            lane_owner = next((a for a in assignments if a.get("lane_id") == br.get("lane_id")), None)
+            if lane_owner and lane_owner.get("paths") and not any(fnmatch.fnmatch(key, g) for g in lane_owner["paths"]):
+                out["out_of_lane"].append({"branch": br["branch"], "lane": br.get("lane"), "file": key})
+    for a in assignments:
+        if not a.get("paths") or a.get("status", "").startswith("unconfirmed"):
+            out["overlaps"].append({"kind": "unverifiable-assignment", "agent": a["agent"], "lane": a.get("lane"),
+                                    "detail": a.get("status") or "no paths declared; overlap cannot be checked", "source": a.get("source")})
+    # 3. stale: production pins behind their branch heads, changed inside the pinned paths
+    for pin in _pins():
+        if not pin.get("repository") or not pin.get("branch"):
+            continue
+        head = heads.get((pin["repository"], pin["branch"]))
+        try:
+            head = head or gh.get(f"repos/{pin['repository']}/branches/{pin['branch']}")["commit"]["sha"]
+            cmp = _compare_files(gh, pin["repository"], pin["commit"], head) if head != pin["commit"] else {"files": [], "ahead_by": 0}
+        except urllib.error.HTTPError as exc:
+            out["errors"].append({"pin": pin["stage"], "status": exc.code})
+            continue
+        touched = [f for f in cmp["files"] if any(f == p or f.startswith(p.rstrip("/") + "/") for p in pin["paths"])]
+        pin.update(head=head, ahead_by=cmp.get("ahead_by"), changed_in_pinned_paths=touched, stale=bool(touched))
+        if touched:
+            out["stale"].append({"kind": "pinned-source-behind-branch", **pin})
+        out.setdefault("pins", []).append(pin)
+    if inventory:
+        for item in registry.stale(inventory):
+            out["stale"].append({"kind": "render-from-older-master", **item})
+    # 4. inaccessible outputs
+    if inventory:
+        for rep in (inventory.get("reported") or {}).values():
+            if rep.get("retrieval", {}).get("state") != "reproduced-here":
+                out["inaccessible"].append({"kind": "reported-not-retrievable", "item": f"{rep['identity']}@{rep['version']} {rep['name']}",
+                                            "bytes": rep["bytes"], "sha256": rep["sha256"][:16], "evidence": rep["evidence_url"]})
+        local = [r for r in inventory["assets"].values() if not r.get("identity", "").startswith("bm-fixture/")
+                 and r.get("retrieval", {}).get("state", "unverified") in ("local-only", "unverified")]
+        if local:
+            out["inaccessible"].append({"kind": "local-only-in-this-session", "count": len(local),
+                                        "bytes": sum(r["file"]["bytes"] for r in local),
+                                        "detail": "held only in this session's content store; other agents cannot retrieve them"})
+    for repo in (data or {}).get("repos", []):
+        live = [a for a in repo.get("artifacts", []) if not a["expired"]]
+        if live:
+            out["inaccessible"].append({"kind": "expiring-ci-artifact", "repo": repo["repo"], "count": len(live),
+                                        "names": sorted({a["name"] for a in live}),
+                                        "earliest_expiry": min(a["expires_at"] for a in live),
+                                        "heads": sorted({(a.get("head_sha") or "")[:12] for a in live})})
+    return out
+
+
+def render_analysis(an: dict) -> str:
+    md = ["", "### Tracked branches", "", "| Branch | Lane | Head | vs base | Files changed |", "|---|---|---|---|---:|"]
+    for b in an["branches"]:
+        md.append(f"| `{b['repo'].split('/')[1]}:{b['branch']}` | {b.get('lane', '')} | `{b['head'][:12]}` | "
+                  f"{b.get('status')} +{b.get('ahead_by')}/-{b.get('behind_by')} from `{b['base'][:12]}` | {len(b['files'])} |")
+    md += ["", "### Overlapping agent assignments", ""]
+    md += [f"- **{o['kind']}**: " + (f"`{o['repo']}` {o['branches']} ({o['lanes']}) share {o['count']} files: "
+                                    f"{', '.join('`%s`' % f for f in o['files'][:8])}" if o["kind"] == "same-files-on-two-branches" else
+                                    f"{len(o['files'])} file(s) on `{o['branch']}` match the declared paths of {' and '.join(o['agents'])}: "
+                                    f"{', '.join('`%s`' % f.split(':', 1)[1] for f in o['files'][:5])}{' …' if len(o['files']) > 5 else ''}"
+                                    if o["kind"] == "file-claimed-by-two-assignments" else
+                                    f"{o['agent']} ({o.get('lane')}): {o['detail']} — {o.get('source', '')}")
+           for o in an["overlaps"]] or ["- none found"]
+    if an["out_of_lane"]:
+        md += ["", "Out-of-lane edits (file changed on a branch outside its lane's declared paths):", ""]
+        md += [f"- `{x['file']}` on `{x['branch']}` ({x['lane']})" for x in an["out_of_lane"][:30]]
+    md += ["", "### Stale assets and pins", ""]
+    for s in an["stale"]:
+        if s["kind"] == "pinned-source-behind-branch":
+            md.append(f"- `{s['production']}` stage `{s['stage']}` pins `{s['branch']}` @ `{s['commit'][:12]}`; head `{s['head'][:12]}` "
+                      f"changed {len(s['changed_in_pinned_paths'])} pinned file(s): {', '.join('`%s`' % f for f in s['changed_in_pinned_paths'][:6])}")
+        else:
+            md.append(f"- `{s.get('asset_id')}` rendered from master `{s.get('rendered_from')}`, current `{s.get('current_sha')}`")
+    if not an["stale"]:
+        md.append("- none: every production pin matches its branch head in the pinned paths")
+    for pin in an.get("pins", []):
+        md.append(f"  - pin `{pin['production']}`/`{pin['stage']}`: `{pin['branch']}` @ `{pin['commit'][:12]}` (head `{pin['head'][:12]}`, "
+                  f"{'STALE' if pin['stale'] else 'current'} for {', '.join(pin['paths'])})")
+    md += ["", "### Inaccessible outputs", ""]
+    for x in an["inaccessible"]:
+        if x["kind"] == "reported-not-retrievable":
+            md.append(f"- reported, bytes not retrievable: {x['item']} ({x['bytes']:,} B, `{x['sha256']}`) — [evidence]({x['evidence']})")
+        elif x["kind"] == "local-only-in-this-session":
+            md.append(f"- {x['count']} registered outputs ({x['bytes'] / 1e6:.1f} MB) {x['detail']}")
+        else:
+            md.append(f"- {x['count']} CI artifacts in {x['repo']} ({', '.join('`%s`' % n for n in x['names'])}; heads "
+                      f"{', '.join('`%s`' % h for h in x['heads'][:6])}) expire from {x['earliest_expiry']}: evidence only, not durable storage")
+    if not an["inaccessible"]:
+        md.append("- none found")
+    md += ["", "### Exact dependencies (production stage graph)", "", "| Production | Stage | After | Needs |", "|---|---|---|---|"]
+    for d in an["dependencies"]:
+        md.append(f"| `{d['production']}` | `{d['stage']}`{' (optional)' if d['optional'] else ''} | {', '.join(d['after']) or '—'} | "
+                  f"{'; '.join(d['needs']) or '—'} |")
+    if an["errors"]:
+        md += ["", "Analysis read errors: " + ", ".join(json.dumps(e) for e in an["errors"])]
+    return "\n".join(md) + "\n"
+
+
 def run(publish=False, write=False, issue=None, config_path=None, agent="Claude (production automation)", token=None):
+    if publish and not write:
+        raise SystemExit("refusing to publish without --write (read-only by default)")
     config = json.loads(Path(config_path or PRODUCTION_ROOT / "coordination.json").read_text())
     gh = GitHub(token)
     data = collect(config, gh)
@@ -240,11 +416,12 @@ def run(publish=False, write=False, issue=None, config_path=None, agent="Claude 
     inventory = read_json(inv_path)
     claims = read_json(production_home() / "coordination-claims.json", [])
     buckets = classify(data, inventory, claims)
-    md = render_markdown(data, buckets, agent)
+    analysis = analyze(config, gh, inventory, data)
+    md = render_markdown(data, buckets, agent) + render_analysis(analysis)
     stamp = data["generated_at"].replace(":", "").replace("-", "")
     out_dir = production_home() / "reports"
     out_dir.mkdir(parents=True, exist_ok=True)
-    write_json(out_dir / f"coordination-{stamp}.json", {**data, "buckets": buckets, "api_calls": gh.calls})
+    write_json(out_dir / f"coordination-{stamp}.json", {**data, "buckets": buckets, "analysis": analysis, "api_calls": gh.calls})
     (out_dir / f"coordination-{stamp}.md").write_text(md)
     result = {"markdown": str(out_dir / f"coordination-{stamp}.md"), "json": str(out_dir / f"coordination-{stamp}.json"),
               "api_calls": gh.calls, "published": None}

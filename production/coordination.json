@@ -5,5 +5,29 @@
     {"repo": "SacredRebel/lemuria-worlds", "lane": "Worlds runtime residences", "prs": [31], "issues": []},
     {"repo": "SacredRebel/playground-app", "lane": "Playground platform", "prs": [121], "issues": [104]},
     {"repo": "SacredRebel/lemuria-life", "lane": "website and coordination", "prs": [32], "issues": [33]}
+  ],
+  "branches": [
+    {"repo": "SacredRebel/black-mountain-spatial", "branch": "v34/arch-oak-organic-pilot", "base": "fac0ef3b5b0288ebcadef0e6bab983e429444732",
+     "lane": "V34-ARCH architecture", "lane_id": "v34-arch"},
+    {"repo": "SacredRebel/black-mountain-spatial", "branch": "v34/production-engine", "base": "fac0ef3b5b0288ebcadef0e6bab983e429444732",
+     "lane": "V34-B production automation", "lane_id": "v34-b"},
+    {"repo": "SacredRebel/black-mountain-spatial", "branch": "v21/b-immersive-study-review", "base": "v20/combined-spatial-acceptance",
+     "lane": "PR #12 V21-B/C studies", "lane_id": "pr12"}
+  ],
+  "assignments": [
+    {"agent": "Claude (V34-ARCH, Mark's Claude cloud session)", "lane_id": "v34-arch", "lane": "architecture models",
+     "paths": ["SacredRebel/black-mountain-spatial:models/oak-sanctuary/v34/*", "SacredRebel/black-mountain-spatial:.gitignore"],
+     "source": "https://github.com/SacredRebel/lemuria-life/issues/33#issuecomment-7634770875"},
+    {"agent": "Claude (V34-B production automation)", "lane_id": "v34-b", "lane": "production engine",
+     "paths": ["SacredRebel/black-mountain-spatial:production/*"],
+     "source": "https://github.com/SacredRebel/lemuria-life/issues/33#issuecomment-7632934489"},
+    {"agent": "Codex / prior architectural session", "lane_id": "pr12", "lane": "V21-B/C editable studies (PR #12)",
+     "paths": ["SacredRebel/black-mountain-spatial:models/*", "SacredRebel/black-mountain-spatial:twin/*",
+               "SacredRebel/black-mountain-spatial:scripts/*"],
+     "status": "unconfirmed: PR #12 predates V34; no V34 Codex readback found in #33, Spatial #4 or PR #12",
+     "source": "https://github.com/SacredRebel/lemuria-life/issues/33#issuecomment-7632163871"},
+    {"agent": "Codex", "lane": "Blender modeling named in the V34 checkpoint ('existing Codex Blender models')", "paths": [],
+     "status": "unconfirmed: no V34 readback, branch or path claim by Codex found",
+     "source": "https://github.com/SacredRebel/lemuria-life/issues/33#issuecomment-7632163871"}
   ]
 }

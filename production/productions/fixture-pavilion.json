@@ -5,61 +5,363 @@
   "description": "Software test fixture only. Not a Black Mountain estate, residence or design proposal.",
   "model_dir": "production/fixtures/pavilion",
   "agent": "Claude (V34-B production automation)",
-  "open_tasks": ["Fixture only: proves the pipeline, not architecture."],
+  "open_tasks": [
+    "Fixture only: proves the pipeline, not architecture."
+  ],
   "waivers": [
-    {"check": "route-blocked", "object": "^Curved limestone wall$",
-     "reason": "deliberate negative-test route 'blocked-test' runs through the wall to prove route checks fire", "owner": "test suite"}
+    {
+      "check": "route-blocked",
+      "object": "^Curved limestone wall$",
+      "reason": "deliberate negative-test route 'blocked-test' runs through the wall to prove route checks fire",
+      "owner": "test suite"
+    }
   ],
   "stages": [
-    {"id": "build", "kind": "blender-script", "script": "build_pavilion.py", "workspace": "model",
-     "env": {"FIXTURE_OUTPUT": "{ws:model}"}, "outputs": ["fixture-pavilion.blend", "navigation.json"]},
-    {"id": "validate-geometry", "kind": "toolkit", "tool": "inspect_master", "after": ["build"],
-     "open": "{ws:model}/fixture-pavilion.blend",
-     "params": {"expected": {"enclosed_area_m2": [170, 175], "envelope_m": {"length_x_m": [19, 22], "height_z_m": [4.7, 5.3]}},
-                "routes_file": "{ws:model}/navigation.json", "rooms_severity": "info",
-                "floating": {"allow": ["(?i)roof|door|window"]}, "intersections": {"enabled": true}}},
-    {"id": "validate-materials", "kind": "toolkit", "tool": "qa_materials", "after": ["build"], "open": "{ws:model}/fixture-pavilion.blend"},
-    {"id": "export", "kind": "toolkit", "tool": "export_glb", "after": ["build"], "open": "{ws:model}/fixture-pavilion.blend",
-     "params": {"exports": [{"file": "fixture-pavilion.glb", "collections": ["Architecture", "Interiors"]}]},
-     "outputs": ["*.glb", "export-reference.json"]},
-    {"id": "validate-exports", "kind": "host", "tool": "glb.stage_validate", "after": ["export"],
-     "params": {"files": ["{stage:export}/fixture-pavilion.glb"], "references": {"{stage:export}": "{stage:export}/export-reference.json"}}},
-    {"id": "render-preview", "kind": "toolkit", "tool": "render", "keep_outputs": true, "after": ["validate-geometry"], "open": "{ws:model}/fixture-pavilion.blend",
-     "params": {"prefix": "fixture", "cameras": ["Fixture exterior", "Fixture interior"],
-                "quality_overrides": {"1": {"resolution": [480, 270]}},
-                "renders": [{"preset": "exterior", "level": 1}, {"preset": "clay", "level": 1}, {"preset": "wireframe", "level": 1},
-                            {"preset": "cutaway-plan", "level": 1}]}},
-    {"id": "render-cycles", "kind": "toolkit", "tool": "render", "keep_outputs": true, "after": ["render-preview"], "open": "{ws:model}/fixture-pavilion.blend",
-     "params": {"prefix": "fixture", "cameras": ["Fixture exterior"],
-                "quality_overrides": {"3": {"resolution": [480, 270], "samples": 16}},
-                "renders": [{"preset": "golden-hour", "level": 3}, {"preset": "night", "level": 3}]}},
-    {"id": "walkthrough", "kind": "toolkit", "tool": "walkthrough", "after": ["validate-geometry"], "open": "{ws:model}/fixture-pavilion.blend",
-     "params": {"routes_file": "{ws:model}/navigation.json", "fps": 24, "every": 4, "render_level": 1,
-                "quality_overrides": {"resolution": [480, 270]},
-                "shots": [{"name": "arrival", "route": "arrival", "check_floor": false}]}},
-    {"id": "films", "kind": "host", "tool": "video.stage_films", "after": ["walkthrough"],
-     "params": {"walkthrough_result": "{stage:walkthrough}/result.json", "prefix": "fixture-walkthrough"}},
-    {"id": "documentation", "kind": "toolkit", "tool": "documentation", "after": ["validate-geometry"], "open": "{ws:model}/fixture-pavilion.blend",
-     "params": {"title": "SYNTHETIC FIXTURE pavilion", "scale": 100, "plan_levels": [{"name": "Ground", "cut_z": 1.2}],
-                "sections": [{"name": "A", "axis": "y", "at": 0.0}], "elevations": ["south"], "elevation_level": 1,
-                "elevation_resolution": [640, 320]}},
-    {"id": "image-qa", "kind": "host", "tool": "imageqa.stage_check", "after": ["render-preview", "render-cycles", "documentation", "films"],
-     "params": {"dirs": ["{stage:render-preview}", "{stage:render-cycles}"], "master": "{ws:model}/fixture-pavilion.blend",
-                "contact_sheets": [{"name": "fixture-contact.jpg", "dirs": ["{stage:render-preview}", "{stage:render-cycles}"],
-                                    "title": "SYNTHETIC FIXTURE - not an estate", "columns": 3, "thumb_width": 320}]}},
-    {"id": "register", "kind": "host", "tool": "registry.register_run", "after": ["image-qa", "validate-exports", "validate-materials"],
-     "params": {"identity": "bm-fixture/pavilion", "name": "SYNTHETIC FIXTURE — curved pavilion", "version": "fixture-1",
-                "agent": "Claude (V34-B production automation)",
-                "identity_meta": {"description": "Software test fixture. Not an estate or residence."},
-                "rules": [
-                  {"glob": "ws/model/fixture-pavilion.blend", "category": "blender-master", "role": "master", "primary": true, "required": true},
-                  {"glob": "stages/export/*.glb", "category": "geometry-export", "role": "export/{stem}", "required": true},
-                  {"glob": "stages/render-*/*.png", "category": "from-sidecar", "role": "render/{stem}"},
-                  {"glob": "stages/films/*.mp4", "category": "walkthrough-film", "role": "film/{stem}"},
-                  {"glob": "stages/films/*--still-*.png", "category": "walkthrough-still", "role": "film-still/{stem}"},
-                  {"glob": "stages/image-qa/*.jpg", "category": "contact-sheet", "role": "contact/{stem}"},
-                  {"glob": "stages/documentation/*.svg", "category": "documentation", "role": "drawing/{stem}"},
-                  {"glob": "stages/documentation/schedules.*", "category": "schedule", "role": "schedule/{name}"}
-                ]}}
+    {
+      "id": "build",
+      "kind": "blender-script",
+      "script": "build_pavilion.py",
+      "workspace": "model",
+      "env": {
+        "FIXTURE_OUTPUT": "{ws:model}"
+      },
+      "outputs": [
+        "fixture-pavilion.blend",
+        "navigation.json"
+      ]
+    },
+    {
+      "id": "validate-geometry",
+      "kind": "toolkit",
+      "tool": "inspect_master",
+      "after": [
+        "build"
+      ],
+      "open": "{ws:model}/fixture-pavilion.blend",
+      "params": {
+        "expected": {
+          "enclosed_area_m2": [
+            170,
+            175
+          ],
+          "envelope_m": {
+            "length_x_m": [
+              19,
+              22
+            ],
+            "height_z_m": [
+              4.7,
+              5.3
+            ]
+          }
+        },
+        "routes_file": "{ws:model}/navigation.json",
+        "rooms_severity": "info",
+        "floating": {
+          "allow": [
+            "(?i)roof|door|window"
+          ]
+        },
+        "intersections": {
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "validate-materials",
+      "kind": "toolkit",
+      "tool": "qa_materials",
+      "after": [
+        "build"
+      ],
+      "open": "{ws:model}/fixture-pavilion.blend"
+    },
+    {
+      "id": "export",
+      "kind": "toolkit",
+      "tool": "export_glb",
+      "after": [
+        "build"
+      ],
+      "open": "{ws:model}/fixture-pavilion.blend",
+      "params": {
+        "exports": [
+          {
+            "file": "fixture-pavilion.glb",
+            "collections": [
+              "Architecture",
+              "Interiors"
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        "*.glb",
+        "export-reference.json"
+      ]
+    },
+    {
+      "id": "validate-exports",
+      "kind": "host",
+      "tool": "glb.stage_validate",
+      "after": [
+        "export"
+      ],
+      "params": {
+        "files": [
+          "{stage:export}/fixture-pavilion.glb"
+        ],
+        "references": {
+          "{stage:export}": "{stage:export}/export-reference.json"
+        }
+      }
+    },
+    {
+      "id": "render-preview",
+      "kind": "toolkit",
+      "tool": "render",
+      "keep_outputs": true,
+      "after": [
+        "validate-geometry"
+      ],
+      "open": "{ws:model}/fixture-pavilion.blend",
+      "params": {
+        "prefix": "fixture",
+        "cameras": [
+          "Fixture exterior",
+          "Fixture interior"
+        ],
+        "quality_overrides": {
+          "1": {
+            "resolution": [
+              480,
+              270
+            ]
+          }
+        },
+        "renders": [
+          {
+            "preset": "exterior",
+            "level": 1
+          },
+          {
+            "preset": "clay",
+            "level": 1
+          },
+          {
+            "preset": "wireframe",
+            "level": 1
+          },
+          {
+            "preset": "cutaway-plan",
+            "level": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "render-cycles",
+      "kind": "toolkit",
+      "tool": "render",
+      "keep_outputs": true,
+      "after": [
+        "render-preview"
+      ],
+      "open": "{ws:model}/fixture-pavilion.blend",
+      "params": {
+        "prefix": "fixture",
+        "cameras": [
+          "Fixture exterior"
+        ],
+        "quality_overrides": {
+          "3": {
+            "resolution": [
+              480,
+              270
+            ],
+            "samples": 16
+          }
+        },
+        "renders": [
+          {
+            "preset": "golden-hour",
+            "level": 3
+          },
+          {
+            "preset": "night",
+            "level": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "walkthrough",
+      "kind": "toolkit",
+      "tool": "walkthrough",
+      "after": [
+        "validate-geometry"
+      ],
+      "open": "{ws:model}/fixture-pavilion.blend",
+      "params": {
+        "routes_file": "{ws:model}/navigation.json",
+        "fps": 24,
+        "every": 4,
+        "render_level": 1,
+        "quality_overrides": {
+          "resolution": [
+            480,
+            270
+          ]
+        },
+        "shots": [
+          {
+            "name": "arrival",
+            "route": "arrival",
+            "check_floor": false
+          }
+        ]
+      },
+      "keep_outputs": true
+    },
+    {
+      "id": "films",
+      "kind": "host",
+      "tool": "video.stage_films",
+      "after": [
+        "walkthrough"
+      ],
+      "params": {
+        "walkthrough_result": "{stage:walkthrough}/result.json",
+        "prefix": "fixture-walkthrough"
+      }
+    },
+    {
+      "id": "documentation",
+      "kind": "toolkit",
+      "tool": "documentation",
+      "after": [
+        "validate-geometry"
+      ],
+      "open": "{ws:model}/fixture-pavilion.blend",
+      "params": {
+        "title": "SYNTHETIC FIXTURE pavilion",
+        "scale": 100,
+        "plan_levels": [
+          {
+            "name": "Ground",
+            "cut_z": 1.2
+          }
+        ],
+        "sections": [
+          {
+            "name": "A",
+            "axis": "y",
+            "at": 0.0
+          }
+        ],
+        "elevations": [
+          "south"
+        ],
+        "elevation_level": 1,
+        "elevation_resolution": [
+          640,
+          320
+        ]
+      }
+    },
+    {
+      "id": "image-qa",
+      "kind": "host",
+      "tool": "imageqa.stage_check",
+      "after": [
+        "render-preview",
+        "render-cycles",
+        "documentation",
+        "films"
+      ],
+      "params": {
+        "dirs": [
+          "{stage:render-preview}",
+          "{stage:render-cycles}"
+        ],
+        "master": "{ws:model}/fixture-pavilion.blend",
+        "contact_sheets": [
+          {
+            "name": "fixture-contact.jpg",
+            "dirs": [
+              "{stage:render-preview}",
+              "{stage:render-cycles}"
+            ],
+            "title": "SYNTHETIC FIXTURE - not an estate",
+            "columns": 3,
+            "thumb_width": 320
+          }
+        ]
+      }
+    },
+    {
+      "id": "register",
+      "kind": "host",
+      "tool": "registry.register_run",
+      "after": [
+        "image-qa",
+        "validate-exports",
+        "validate-materials"
+      ],
+      "params": {
+        "identity": "bm-fixture/pavilion",
+        "name": "SYNTHETIC FIXTURE — curved pavilion",
+        "version": "fixture-1",
+        "agent": "Claude (V34-B production automation)",
+        "identity_meta": {
+          "description": "Software test fixture. Not an estate or residence."
+        },
+        "rules": [
+          {
+            "glob": "ws/model/fixture-pavilion.blend",
+            "category": "blender-master",
+            "role": "master",
+            "primary": true,
+            "required": true
+          },
+          {
+            "glob": "stages/export/*.glb",
+            "category": "geometry-export",
+            "role": "export/{stem}",
+            "required": true
+          },
+          {
+            "glob": "stages/render-*/*.png",
+            "category": "from-sidecar",
+            "role": "render/{stem}"
+          },
+          {
+            "glob": "stages/films/*.mp4",
+            "category": "walkthrough-film",
+            "role": "film/{stem}"
+          },
+          {
+            "glob": "stages/films/*--still-*.png",
+            "category": "walkthrough-still",
+            "role": "film-still/{stem}"
+          },
+          {
+            "glob": "stages/image-qa/*.jpg",
+            "category": "contact-sheet",
+            "role": "contact/{stem}"
+          },
+          {
+            "glob": "stages/documentation/*.svg",
+            "category": "documentation",
+            "role": "drawing/{stem}"
+          },
+          {
+            "glob": "stages/documentation/schedules.*",
+            "category": "schedule",
+            "role": "schedule/{name}"
+          }
+        ]
+      }
+    }
   ]
 }

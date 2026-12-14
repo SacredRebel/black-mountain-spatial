@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import os
 import shutil
 import sys
@@ -55,11 +56,27 @@ def cmd_stages(args):
         print(f"{s['id']:<24} {s.get('kind'):<14} after={','.join(s.get('after', [])) or '-':<30} {s.get('label', '')}")
 
 
+def _interruptible():
+    """SIGTERM (and SIGINT, even when inherited as ignored by a background shell) become
+    KeyboardInterrupt, so the running stage is recorded as `interrupted`, child processes are
+    stopped by subprocess.run, and the next `bmprod run` resumes it."""
+    import signal
+
+    def handler(signum, frame):
+        raise KeyboardInterrupt(f"signal {signum}")
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(sig, handler)
+
+
 def cmd_run(args):
+    _interruptible()
     cfg = jobs.load_production(args.production)
     job = jobs.Job(cfg)
     print(f"{cfg['id']} -> {job.run_dir}")
     results = job.run(args.stage or None, args.until, tuple(args.force or ()), args.dry_run)
+    blocked = [s for s, status in results if status.startswith("blocked")]
+    if blocked:
+        print(f"blocked (resumable once the missing tool or upstream stage exists): {', '.join(blocked)}", file=sys.stderr)
     failed = [s for s, status in results if status == "failed"]
     if failed:
         print(f"failed: {', '.join(failed)}; fix and rerun the same command to resume", file=sys.stderr)
@@ -120,6 +137,21 @@ def _cmd_registry(args):
         path.write_text(md)
         (path.with_suffix(".json")).write_text(json.dumps(summary, indent=2))
         out = {"markdown": str(path), **{k: summary[k] for k in ("assets", "bytes", "retrieval", "review")}}
+    elif action == "import-handoff":
+        from .sync import GitHub
+        m = re.match(r"https://github.com/([^/]+/[^/]+)/(?:issues|pull)/\d+#issuecomment-(\d+)$", args.url or "")
+        if not m:
+            raise SystemExit("--url must be a GitHub issue comment permalink")
+        comment = GitHub().get(f"repos/{m.group(1)}/issues/comments/{m.group(2)}")
+        rows = registry.parse_handoff_tables(comment["body"])
+        out = {"imported": registry.import_reported(inv, rows=rows, identity=args.identity, version=args.version,
+                                                    agent=args.agent, evidence_url=args.url,
+                                                    reported_by=f"{comment['user']['login']} {comment['created_at']}",
+                                                    note=args.note or "")}
+        registry.save(inv)
+    elif action == "reported":
+        out = registry.reconcile_reported(inv)
+        registry.save(inv)
     elif action == "push":
         try:
             cfg = storage.approved_destination()
@@ -189,10 +221,10 @@ def main(argv=None):
     p.add_argument("--until"); p.add_argument("--force", action="append"); p.add_argument("--dry-run", action="store_true")
     p.set_defaults(func=cmd_run)
     p = sub.add_parser("status"); p.add_argument("production"); p.set_defaults(func=cmd_status)
-    p = sub.add_parser("registry"); p.add_argument("action", choices=["identity", "register", "review", "verify", "locate", "compare",
+    p = sub.add_parser("registry"); p.add_argument("action", choices=["identity", "register", "review", "verify", "locate", "compare", "import-handoff", "reported",
                                                                      "missing", "stale", "duplicates", "deps", "report", "push"])
     for flag in ("--identity", "--name", "--description", "--role", "--version", "--category", "--path", "--agent", "--master",
-                 "--asset", "--status", "--by", "--note", "--query", "--v1", "--v2"):
+                 "--asset", "--status", "--by", "--note", "--query", "--v1", "--v2", "--url"):
         p.add_argument(flag)
     p.add_argument("--depends", action="append"); p.add_argument("--issue", action="append")
     p.add_argument("--pattern", default="*"); p.add_argument("--local", action="store_true"); p.add_argument("--quiet", action="store_true")
