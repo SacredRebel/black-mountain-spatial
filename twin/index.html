@@ -43,7 +43,7 @@ h2{font-size:15px;margin:0 0 6px;font-weight:700}
 <header id="top" class="panel">
   <h1>Black Mountain Ranch · living twin</h1>
   <div class="small">3,380 acres · 63 parcels · Upper Ojai, Ventura County. Real ground (USGS 3DEP, county record); every building is a concept.</div>
-  <span class="tag">Proposal · not surveyed · not entitled</span>
+  <span class="tag">Proposal · not surveyed · not entitled</span><div><a style="color:var(--gold)" href="explore.html">Text-based explorer</a></div>
   <div class="small links">Part of Lemuria: <a href="https://lemuria.life/black-mountain">land plan</a> · <a href="https://playground-app-main.vercel.app/node/black-mountain-ranch">Playground globe</a> · <a href="https://lemuria-worlds.vercel.app/worlds/black-mountain">Lemuria Worlds</a></div>
 </header>
 <nav id="scen" class="panel" aria-label="Scenario"></nav>
@@ -124,7 +124,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 <div id="prompt" class="panel"></div>
 <div id="floor" class="panel"></div>
 <div id="joy"><i></i></div>
-<div id="loading" class="panel"><div><h1>Black Mountain Ranch</h1><div class="small" id="lmsg">Loading the ground…</div><div id="prog"><i></i></div></div></div>
+<div id="loading" class="panel"><div><h1>Black Mountain Ranch</h1><div class="small" id="lmsg">Loading the ground…</div><div id="prog"><i></i></div><p><a style="color:var(--gold)" href="explore.html">Use the text-based explorer instead</a></p></div></div>
 
 <style>
 #dlg{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.45);z-index:8}
@@ -153,7 +153,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt">
   <form class="panel" id="noteForm">
     <h2 id="dlgt">Add a note here</h2>
-    <div class="small" id="noteWhere"></div>
+    <div class="small" id="noteWhere"></div><p class="small">Notes may be shared in a collaborative artifact or stored in this browser. Do not enter confidential details here. For an unsubmitted local proposal use the <a style="color:var(--gold)" href="explore.html">text-based explorer</a>.</p>
     <label for="nkind">Kind</label>
     <select id="nkind"><option value="idea">Idea</option><option value="concern">Concern</option><option value="question">Question</option><option value="proposal">Proposed change</option><option value="ecology">Ecology observation</option></select>
     <label for="ntext">Note</label>
@@ -174,6 +174,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (n, d=0) => (n==null||isNaN(n)) ? '—' : Number(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
 const mobile = matchMedia('(max-width:760px), (pointer:coarse)').matches;
+const scenarioTitle = s => ({existing:'Recorded landscape (inventory incomplete)',phase1:'Potential lower-tier planning pathway — approvals not confirmed',phase2:'Potential discretionary review pathway — no permit confirmed',phase3:'Long-range planning option — approvals not confirmed'}[s.id] || 'Conceptual scenario');
 const SC_COL = {existing:'#9fb3a3', phase1:'#e6c04a', phase2:'#f08a3c', phase3:'#e0567a'};
 const prog = (f, m) => { $('prog').firstChild.style.width = Math.round(f*100)+'%'; if (m) $('lmsg').textContent = m; };
 
@@ -585,10 +586,10 @@ function applyScenario(i){
   for (const m of batchMeshes) m.visible = SCN.indexOf(m.userData.batch) <= scenIdx;
   for (const d of T.drives) d.mesh.visible = SCN.indexOf(d.scenario) <= scenIdx;
   document.querySelectorAll('#scen button').forEach((el,k)=>el.setAttribute('aria-pressed', k===i));
-  const s = T.scenarios[i]; $('scenDesc').innerHTML = `<b>${esc(s.title)}.</b> ${esc(s.blurb)}`;
+  const s = T.scenarios[i]; $('scenDesc').innerHTML = `<b>${esc(scenarioTitle(s))}.</b> ${i===0?'Existing buildings are not yet in the verified inventory.':'All displayed development is conceptual; siting and approvals are unconfirmed.'}`;
   placeTrees(); redrawOverlay(); renderMetrics(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
 }
-$('scen').innerHTML = T.scenarios.map((s,i)=>`<button aria-pressed="false" data-i="${i}" title="${esc(s.title)}"><i style="background:${SC_COL[s.id]}"></i>${esc(s.name)}</button>`).join('');
+$('scen').innerHTML = T.scenarios.map((s,i)=>`<button aria-pressed="false" data-i="${i}" title="${esc(scenarioTitle(s))}"><i style="background:${SC_COL[s.id]}"></i>${esc(s.name)}</button>`).join('');
 $('scen').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) applyScenario(+b.dataset.i); });
 
 // ------------------------------------------------------------------ metrics
@@ -598,7 +599,7 @@ function renderMetrics(){
     ['Habitable buildings in Very High fire zone','in_very_high_fire_zone'],['On mapped landslide deposits','on_mapped_landslide'],['Water demand (gal/day)','water_gpd'],['Energy use (kWh/day)','energy_kwh_day'],
     ['Cultivated: fields, orchards, gardens (ac)','cultivated_ac',1],['New drive length steeper than 10 % (%)','drive_over10_pct',1],['… steeper than 15 % (%)','drive_over15_pct',1],['… steeper than 20 % (%)','drive_over20_pct',1],['Water mains, wells → tanks (km)','water_main_km',2],['Clusters with no ranch well within 1.5 km','clusters_without_ranch_well'],['Microgrid feeders (km)','power_feeder_km',2],['Solar capacity (kW)','solar_kw'],['Solar yield (kWh/day)','solar_kwh_day'],['Daily vehicle trips','daily_trips'],['Ranch left open (%)','open_land_pct',1]];
   const s=T.scenarios[scenIdx], m=s.metrics, mx = T.scenarios[3].metrics;
-  $('b-met').innerHTML = `<h2>${esc(s.name)}</h2><p class="small" style="margin-top:0">${esc(s.title)}</p>
+  $('b-met').innerHTML = `<h2>${esc(s.name)}</h2><p class="small" style="margin-top:0">${esc(scenarioTitle(s))}</p>
    <div class="card"><div class="kv" style="margin:0"><dt>By right (Tier 1)</dt><dd>${m.by_tier['1']} buildings</dd><dt>CUP (Tier 2)</dt><dd>${m.by_tier['2']} buildings</dd><dt>GPA + SOAR (Tier 3)</dt><dd>${m.by_tier['3']} buildings</dd>
    <dt>Energy balance</dt><dd>${m.energy_kwh_day? fmt(m.solar_kwh_day/m.energy_kwh_day*100)+' % of daily use from solar':'—'}</dd></div></div>
    <table class="m"><thead><tr><th>Measure</th>${T.scenarios.map((x,i)=>`<th class="${i===scenIdx?'cur':''}">${esc(x.name.split(' · ')[0])}</th>`).join('')}</tr></thead><tbody>
@@ -919,7 +920,7 @@ function frame(now){
 }
 if (location.hash==='#perf'){ const d=document.createElement('div'); d.className='panel small'; d.style.cssText='right:12px;bottom:72px;padding:8px 10px;z-index:7;font-variant-numeric:tabular-nums'; document.body.append(d);
   let n=0, t0=performance.now(); const tick=()=>{ n++; const now=performance.now(); if (now-t0>1000){ const i=renderer.info; d.textContent=`${Math.round(n*1000/(now-t0))} fps · ${i.render.calls} draws · ${(i.render.triangles/1e6).toFixed(2)} M tris · ${i.memory.geometries} geos · ${i.memory.textures} tex · ready in ${Math.round(READY)} ms`; n=0; t0=now; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
-let si=2; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
+let si=0; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
 applyScenario(si); renderPins();
 $('loading').style.display='none'; const READY = performance.now();
 requestAnimationFrame(frame);
