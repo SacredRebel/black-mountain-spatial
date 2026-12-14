@@ -731,7 +731,8 @@ comp("ROOF-POST", "Bronze-clad posts at roof cantilever tips", "Architecture", "
 # slender bronze columns supporting roof cantilever tips
 for th in np.linspace(TH_U[0] + .05, TH_U[1] - .05, 16):
     p = C + np.array([math.cos(th), math.sin(th)]) * (float(band_inner(th)) - 3.6)
-    if ell_s(p) > 1.32:
+    # V41: carry the batch-2 guard (3da4ad7) onto this lane: a post only where the roof shell covers it
+    if ell_s(p) > 1.32 and f_wingroof(p[None])[0] > .3:
         cylinder(p[0], p[1], FTF, wing_roof_bot(*p), .06, .06, M_BRONZE, n=10, cap=False)
 
 # --- Great room interior
@@ -832,7 +833,7 @@ def _wall_runs(pts, lvl, doors_at):
     for (s0, w) in doors_at: gap |= np.abs(sacc - s0) < w / 2
     return keep, gap, sacc
 
-def partition(pts, lvl, doors_at=(), thick=.14, m=M_PLASTER, m_b=None, label=None, door_info=None):
+def partition(pts, lvl, doors_at=(), thick=.14, m=M_PLASTER, m_b=None, label=None, door_info=None, door_ids=None):
     """Interior wall along polyline pts, clipped to the level's floor. doors_at: [(arc position m, clear width)]."""
     pts = np.asarray(pts); z0, z1 = Z0(lvl), ZH(lvl)
     keep, gap, sacc = _wall_runs(pts, lvl, doors_at)
@@ -847,7 +848,7 @@ def partition(pts, lvl, doors_at=(), thick=.14, m=M_PLASTER, m_b=None, label=Non
             # oak leaf shown open 90 degrees, hinged at the first jamb; each door is its own tagged component
             host = COMPONENTS[-1]
             info = door_info[k] if door_info else None
-            comp("DOOR-%s" % ("G" if lvl == "ground" else "U"), "Oak door %s" % (info or ""), host["collection"], "door", room=host["room"], level=lvl,
+            comp(door_ids[k] if door_ids else "DOOR-%s" % ("G" if lvl == "ground" else "U"), "Oak door %s" % (info or ""), host["collection"], "door", room=host["room"], level=lvl,
                  clear_width_m=round(w, 2), clear_height_m=DOOR_H, sill_m=0.0, leaf="solid oak, 45 mm, concealed hinges", between=info)
             rot = ang + math.pi / 2
             p = a + (b - a) / (Lw + 1e-9) * .03
@@ -1094,7 +1095,10 @@ room("G-DIN", "Dining", G, 21.0, 29.5, 5.45, 99, use="dining for 10, open to gre
 room("G-KIT", "Kitchen", G, 29.5, 42.0, 5.45, 99, use="cooking, island, breakfast bar")
 room("G-WINE", "Wine room", G, 22.0, 27.0, 2.55, 5.4, use="glass-fronted wine store, 12-14 C")
 room("G-SCUL", "Scullery, pantry and laundry", G, 27.0, 42.0, 0, 5.4, use="prep, storage, laundry, service door")
-arc_wall(G, 2.55, 18.5, 27.0)
+# V41: the wine room had no opening at all (enclosure check; Codex R8 found the same).
+# Door from the ground gallery, centred on the room; racks move to the radial walls.
+arc_wall(G, 2.55, 18.5, 27.0, doors=[(24.5, .9)], between="gallery / wine room",
+         door_ids=["DOOR-G-WINE"])                     # explicit id keeps DOOR-G-8..12 stable
 arc_wall(G, 5.45, 27.0, 42.0, doors=[(28.4, .9)], between="kitchen / scullery")
 radial_wall2(G, 27.0, 2.55, 5.45)
 radial_wall2(G, 42.0, 0, doors=[(1.25, 1.0)], between="gallery / guest suite 1")
@@ -1103,8 +1107,9 @@ radial_wall2(G, 22.0, 2.55, 5.45)
 gl = arc_pts(G, 5.45, 22.0, 27.0)
 Pg = np.zeros((len(gl), 2, 3)); Pg[:, 0, :2] = gl; Pg[:, 1, :2] = gl; Pg[:, 1, 2] = H_G; add_grid(Pg, None, np.zeros((len(gl), 2, 2)), M_GLASS)
 PLAN["walls"][G].append(gl.tolist())
-for d in (2.9, 4.9):
-    sweep(arc_pts(G, d, 22.3, 26.7), 0, 2.5, .36, M_CLAY, M_CLAY)
+sweep(arc_pts(G, 4.9, 22.3, 26.7), 0, 2.5, .36, M_CLAY, M_CLAY)          # display rack seen through the dining glass
+for ph in (22.45, 26.55):                                              # side racks clear of the door swing
+    sweep(radial_pts(G, ph, 3.55, 4.6), 0, 2.5, .3, M_CLAY, M_CLAY)
 # gallery-side wall of scullery with door to gallery
 arc_wall(G, 2.55, 27.0, 42.0, doors=[(39.5, .9)], between="gallery / scullery")
 polar_patch(G, 27.1, 41.9, 2.6, 5.4, .006, M_BATH_STONE)
@@ -1622,7 +1627,7 @@ for c, end in zip(COMPONENTS, tri_ends):
         c["materials"] = sorted({MATS[t[3]]["name"] for t in mesh.T[c["tri_start"]:end]})
 
 # ---------------------------------------------------------------- write
-REVISION = "V35-C 0.2"
+REVISION = "V41-A 0.3"
 P = np.array(mesh.P, np.float32); N = np.array(mesh.N, np.float32); UV = np.array(mesh.UV, np.float32)
 T = np.array(mesh.T, np.int32)
 with open(OUT / "scene.bin", "wb") as f:
