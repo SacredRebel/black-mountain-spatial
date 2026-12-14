@@ -192,7 +192,8 @@ for line in streams:
     twin_streams.append({'p': sp, 'ha': round(ha, 1), 'o': order_cls})
     drainage_feats.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': [to_ll(x, y) for x, y in sp]},
         'properties': {'layer': 'stream', 'upslope_ha': round(ha, 1), 'class': order_cls, 'rule': 'D8 on priority-flooded 10 m DEM, upslope >= 5 ha',
-                       'authority': 'derived', 'evidence': 'modelled', 'units': 'ha'}})
+                       'authority': 'derived', 'evidence': 'modelled', 'units': 'ha',
+                       'hydrology_class': 'derived_drainage', 'flow_regime': 'unknown'}})
 stream_buf = ndimage.binary_dilation(stream, iterations=3)
 print('drainage', len(drainage_feats), 'streams')
 
@@ -595,7 +596,8 @@ for L, s_ in sites.items():
         g = {'type': 'Point', 'coordinates': to_ll(*s_['anchor'])}
     site_feats.append({'type': 'Feature', 'geometry': g, 'properties': {
         'letter': L, 'id': p['id'], 'name': p['name'], 'bench_id': s_['bench'][0]['bench_id'] if s_['bench'] else None,
-        'bench_ac': s_['bench'][0]['acres'] if s_['bench'] else None, 'anchor': to_ll(*s_['anchor']),
+        'bench_ac': s_['bench'][0]['acres'] if s_['bench'] else None,
+        'bench_ac_scope': 'parent_patch' if s_['bench'] else 'not_available', 'anchor': to_ll(*s_['anchor']),
         'anchor_elev_m': round(elev_at(*s_['anchor']), 1), 'anchor_slope_pct': round(float(slope[anchors[L]]), 1),
         'permit_path': p['permit_path'], 'rule': 'largest buildable patch in the territory (bench, < 15 % slope, outside the 100-yr floodplain, 30 m stream and wetland buffers); anchor = its most interior point',
         'authority': 'proposal', 'evidence': 'derived', 'units': 'acres, m, %'}})
