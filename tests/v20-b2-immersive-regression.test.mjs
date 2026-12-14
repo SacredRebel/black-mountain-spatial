@@ -16,6 +16,7 @@ function extract(name){
 const functions=['applyScenario','enterBuilding','resetInput','interruptWalk','clearDoor','startWalk'].map(extract).join('\n');
 const stubs=`
 let scenIdx=1, inside=null, floorN=0, nearDoor=null, drag={},down={},keys={KeyW:true},joy={id:9,x:1,y:1},mode='walk',guide=null,walkPos={},yaw=0,pitch=0;
+let studySession=null; const leaveStudy=()=>{studySession=null;};
 const SCN=['existing','phase1','phase2'];
 const b={scenario:'phase1',enterable:true,g:{visible:true,add(){}},det:{},rot:0,d:10,pad_z:0,x:0,y:0};
 const T={buildings:[b],drives:[],scenarios:SCN.map(name=>({name}))};

@@ -26,7 +26,7 @@ export function validateCatalog(c,packId){
   invariant(Array.isArray(a.navigation_anchors)&&a.navigation_anchors.length<=128,"Invalid navigation anchors");
   const names=new Set();const anchors=a.navigation_anchors.map(n=>{invariant(n&&identifier(n.id)&&!names.has(n.id)&&vec(n.position_m),"Invalid navigation anchor");names.add(n.id);return Object.freeze({id:n.id,position_m:Object.freeze([...n.position_m])});});
   invariant(a.collision===null||a.collision&&typeof a.collision==="object","Missing collision declaration");
-  return Object.freeze({id:a.id,version:a.version,source_sha256:a.source_sha256,authority:"proposal",placement:null,units:"m",axes:"gltf-y-up",lods:Object.freeze(lods),collision:a.collision===null?null:file(a.collision),material_refs:Object.freeze([...a.material_refs]),navigation_anchors:Object.freeze(anchors)});
+  return Object.freeze({id:a.id,version:a.version,source_sha256:a.source_sha256,authority:"proposal",placement:null,units:"m",axes:"gltf-y-up",lods:Object.freeze(lods),collision:a.collision===null?null:file(a.collision),study_ground:a.study_ground==null?null:Object.freeze({visual:file(a.study_ground.visual),collision:file(a.study_ground.collision)}),material_refs:Object.freeze([...a.material_refs]),navigation_anchors:Object.freeze(anchors)});
  }));
 }
 
@@ -79,13 +79,13 @@ export async function fetchVerifiedGLB(raw,packRoot,signal){
 }
 
 export function createAssetSlot(dispose){
- let generation=0,controller=null,current=null,state="fallback";
- function clear(){generation++;controller?.abort();controller=null;const old=current;current=null;state="fallback";if(old!==null)dispose(old);}
- return {get state(){return state;},get value(){return current;},clear,async load(load){
+ let generation=0,controller=null,current=null,state="fallback",error=null;
+ function clear(){generation++;controller?.abort();controller=null;const old=current;current=null;state="fallback";error=null;if(old!==null)dispose(old);}
+ return {get state(){return state;},get error(){return error;},get value(){return current;},clear,async load(load){
   clear();const ticket=generation;controller=new AbortController();const signal=controller.signal;state="loading";
   let result;
   try{result=await load(signal);invariant(result!=null,"Empty asset");}
-  catch(e){if(ticket===generation){state="failed";controller=null;}return false;}
+  catch(e){if(ticket===generation){state="failed";error=e;controller=null;}return false;}
   if(ticket!==generation){dispose(result);return false;}
   current=result;state="ready";controller=null;return true;
  }};
