@@ -40,7 +40,7 @@ three.js 0.170.0 loads from jsDelivr; nothing else leaves the page. The page nee
 | | name | permit tier | what stands | buildings | units / keys | floor area |
 |---|---|---|---|---|---|---|
 | Today | the land as recorded | — | nothing drawn (existing structures are not in the record: B7) | 0 | 0 / 0 | 0 |
-| Phase 1 · Foundation | buildable now | Tier 1, by right | ten estate residences + ADUs, market farm and farm HQ, farmworker dwellings, tanks, accessory solar + storage, a stable, the farm stand | 33 | 20 / 0 | 115,367 sf |
+| Phase 1 · Foundation | proposal; legal lots unresolved | Tier 1 assumptions | ten estate residences + ADUs, market farm and farm HQ, farmworker dwellings, tanks, accessory solar + storage, a stable, the farm stand | 33 | 20 / 0 | 115,367 sf |
 | Phase 2 · Expansion | conditional use permit | Tier 2 (+ Tier 1) | earth-village pods, ridge chalets, retreat lodge + spa + cabins, healing campus, ceremonial dome + wisdom centre, filming facility, partner campuses, energy hub, equestrian centre, boathouse, healing gardens, research sheds | 99 | 35 / 42 | 352,453 sf |
 | Phase 3 · Full vision | GPA + SOAR vote | Tier 3 | resort hotel wings, commercial village, studio complex, 64 cluster homes | 185 | 99 / 142 | 727,123 sf |
 
@@ -75,3 +75,7 @@ each tier of the vision would put where, and what it would cost the land.
 | `twin/data/drape.jpg` | derived cartography: WHR vegetation × hillshade, NWI wetlands, modelled drainage, ponds, roads. No imagery |
 | `drainage.geojson`, `walkable.geojson`, `sites.geojson`, `structures.geojson`, `scenarios.json` | the pack layers behind it (B4, B1, B6, B8 first passes) |
 | `scripts/build_twin.py`, `scripts/twin_manifest.py` | the generators |
+
+### Reading scenario and water counts
+
+`scenarios[].adds` is the requested programme; `placed_adds` is the actual grouping of modelled structures, including any solar placement fallback. Neither is approved siting. Phase 1's ten-estate ambition does not establish ten legal building lots. Today counts only modelled features; missing existing buildings are not zero real buildings. `well_inventory` separates point-in-parcel registry counts from the 10 m grid-mask candidates used by modelled routing. Active registry status does not establish an operational well, yield, or water rights. Derived drainage has unknown flow regime; it is not a permanent stream inventory. The `sites.geojson` bench acreage is a parent-patch attribute, not the usable acreage of a territory.
