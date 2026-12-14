@@ -624,7 +624,7 @@ for L, s_ in sites.items():
         'bench_ac': s_['bench'][0]['acres'] if s_['bench'] else None,
         'bench_ac_scope': 'parent_patch' if s_['bench'] else 'not_available', 'anchor': to_ll(*s_['anchor']),
         'anchor_elev_m': round(elev_at(*s_['anchor']), 1), 'anchor_slope_pct': round(float(slope[anchors[L]]), 1),
-        'permit_path': p['permit_path'], 'rule': 'largest buildable patch in the territory (bench, < 15 % slope, outside the 100-yr floodplain, 30 m stream and wetland buffers); anchor = its most interior point',
+        'permit_path': p['permit_path'], 'rule': 'Anchor from the largest connected candidate mask within the territory (terrain, floodplain, drainage, wetland and road screening). Published bench geometry and bench_ac are parent-patch references, not clipped usable capacity or siting approval.',
         'authority': 'proposal', 'evidence': 'derived', 'units': 'acres, m, %'}})
 dump('sites.geojson', fc(site_feats))
 def bfeat(b):
