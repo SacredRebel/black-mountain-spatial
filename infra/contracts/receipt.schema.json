@@ -1,0 +1,211 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "lemuria-receipt/1",
+ "title": "Application consumer receipt",
+ "description": "Shape only. infra/lib/handoff.py checks it against the handoff, the app commit and the evidence bytes; 'passed' without evidence and 'accepted' without every required test are refused.",
+ "type": "object",
+ "required": [
+  "schema",
+  "consumed",
+  "app",
+  "acceptance_level",
+  "import",
+  "tests",
+  "performance",
+  "screenshots",
+  "defects",
+  "consumer"
+ ],
+ "properties": {
+  "schema": {
+   "const": "lemuria-receipt/1"
+  },
+  "consumed": {
+   "type": "object",
+   "required": [
+    "identity",
+    "version",
+    "files"
+   ],
+   "properties": {
+    "identity": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "files": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "path",
+       "sha256"
+      ],
+      "properties": {
+       "path": {
+        "type": "string",
+        "pattern": "^(?!/)(?!.*\\.\\.)(?!.*://).+$"
+       },
+       "sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       }
+      }
+     }
+    }
+   }
+  },
+  "app": {
+   "type": "object",
+   "required": [
+    "repo",
+    "commit"
+   ],
+   "properties": {
+    "repo": {
+     "type": "string"
+    },
+    "commit": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    }
+   }
+  },
+  "acceptance_level": {
+   "enum": [
+    "mocked",
+    "origin-mapped",
+    "local-authenticated",
+    "real-device",
+    "production"
+   ]
+  },
+  "import": {
+   "type": "object",
+   "required": [
+    "status"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "succeeded",
+      "failed"
+     ]
+    }
+   }
+  },
+  "tests": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "status"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "passed",
+       "failed",
+       "not-run",
+       "blocked"
+      ]
+     },
+     "reason": {
+      "type": "string"
+     },
+     "evidence": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "path",
+        "sha256"
+       ],
+       "properties": {
+        "path": {
+         "type": "string",
+         "pattern": "^(?!/)(?!.*\\.\\.)(?!.*://).+$"
+        },
+        "sha256": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        }
+       }
+      }
+     }
+    }
+   },
+   "description": "Must include load, render, collision and navigation."
+  },
+  "performance": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "metric",
+     "value",
+     "unit",
+     "device"
+    ]
+   }
+  },
+  "screenshots": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "path",
+     "sha256"
+    ],
+    "properties": {
+     "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*://).+$"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  },
+  "defects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "summary",
+     "severity"
+    ],
+    "properties": {
+     "severity": {
+      "enum": [
+       "blocking",
+       "major",
+       "minor"
+      ]
+     }
+    }
+   }
+  },
+  "consumer": {
+   "type": "object",
+   "required": [
+    "lane"
+   ]
+  },
+  "overall": {
+   "enum": [
+    "incomplete",
+    "rejected",
+    "accepted"
+   ]
+  }
+ }
+}

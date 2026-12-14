@@ -1,0 +1,39 @@
+{
+  "schema": "lemuria-tools-lock/1",
+  "comment": "Versions are taken from what the repositories already pin (workflows, requirements, lockfiles). Nothing here upgrades a repository dependency. Tools install under LEMURIA_TOOLS (default ~/.lemuria-tools) except the bpy venv, which keeps the path production/README.md documents (~/.venv-bpy). sha256 values were verified against the publisher's checksum file on 2026-12-12.",
+  "tools": {
+    "node22": {"why": "every workflow except lemuria-life cinematic gates (setup-node 22)", "provided_by": "system", "check": ["node", "--version"], "expect_major": "22"},
+    "node24": {"why": "lemuria-life validate-cinematic-*.yml (setup-node 24)", "version": "24.24.0",
+               "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz",
+               "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
+               "checksums_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt", "dest": "node24"},
+    "supabase": {"why": "playground-app local-supabase.yml pins supabase/setup-cli 2.81.3", "version": "2.81.3",
+                 "url": "https://github.com/supabase/cli/releases/download/v2.81.3/supabase_linux_amd64.tar.gz",
+                 "sha256": "2938de97c4ee1d15de4affe9bfdac3dd665bc57d264f69101482133798f40e0a",
+                 "checksums_url": "https://github.com/supabase/cli/releases/download/v2.81.3/supabase_2.81.3_checksums.txt",
+                 "member": "supabase", "dest": "bin/supabase"},
+    "bpy": {"why": "production/requirements.txt (Blender 5.3.1 as a Python module)", "version": "5.3.1",
+            "requirements": "production/requirements.txt", "venv": "~/.venv-bpy", "python": "3.13"},
+    "ktx": {"why": "KTX2 / Basis Universal texture compression for runtime derivatives (benchmark only; no repository depends on it yet)",
+            "version": "4.4.2",
+            "url": "https://github.com/KhronosGroup/KTX-Software/releases/download/v4.4.2/KTX-Software-4.4.2-Linux-x86_64.tar.bz2",
+            "sha256": "a8781bad05f9624edbf910b7f258cd0a4ba7d3e63b49ecc0a0ab440bf6a0a245", "dest": "ktx"},
+    "gltf-transform": {"why": "GLB inspection, meshopt/Draco/KTX2 runtime derivatives (benchmark only; no repository depends on it yet)",
+                       "npm": "@gltf-transform/cli@4.5.1", "dest": "node"},
+    "uv": {"why": "provides the Python minor a workflow pins with setup-python (lemuria-worlds ci.yml: 3.12)", "pip": "uv==0.13.15"},
+    "pyyaml": {"why": "infra/lib/ci_local.py reads workflow files", "pip": "pyyaml"},
+    "spatial-venv": {"why": "black-mountain-spatial scripts/*.py imports (pyproj/PROJ, shapely, numpy, scipy, matplotlib, pillow, pypdf, reportlab); the repository has no requirements file, so versions are unpinned here and recorded by doctor",
+                     "pip": ["pyproj", "shapely", "numpy", "scipy", "matplotlib", "pillow", "pypdf", "reportlab"], "dest": "spatial-venv"},
+    "playwright": {"why": "workflows pin playwright@1.51.1 (Chromium revision 1161); the pinned browser download host is not reachable from cloud sessions, so ci_local maps the revision onto the preinstalled Chromium and records it as a deviation",
+                   "provided_by": "repository workflows (npm install --no-save) + /opt/pw-browsers"},
+    "docker": {"why": "supabase start (local backend)", "provided_by": "system", "check": ["docker", "info"]},
+    "ffmpeg": {"why": "bmprod films stage, video verification", "provided_by": "system (apt ffmpeg 6.1.1)", "check": ["ffmpeg", "-version"]},
+    "mesa-egl": {"why": "Workbench/EEVEE headless rendering without a GPU (production/README.md)", "apt": ["libegl1", "libgles2", "libgl1-mesa-dri"]}
+  },
+  "unavailable": {
+    "gpu": "No GPU device in cloud sessions; Cycles runs on CPU only. GPU paths stay untested here.",
+    "gdal": "No script in the four repositories imports GDAL/osgeo/rasterio (checked 2026-12-12); not installed. PROJ is provided by the pyproj wheel in spatial-venv.",
+    "pgTAP": "Not used by any repository test; the playground-app gate tests RLS through node scripts and supabase/tests/*.sql. Not installed.",
+    "podman": "Docker is available; podman not needed."
+  }
+}
