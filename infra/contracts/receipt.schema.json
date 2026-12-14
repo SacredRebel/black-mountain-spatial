@@ -25,7 +25,8 @@
    "required": [
     "identity",
     "version",
-    "files"
+    "files",
+    "content_digest"
    ],
    "properties": {
     "identity": {
@@ -54,6 +55,10 @@
        }
       }
      }
+    },
+    "content_digest": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
     }
    }
   },
@@ -143,7 +148,7 @@
      }
     }
    },
-   "description": "Must include load, render, collision and navigation; also doors when any door anchor has a moving leaf (hinged, sliding, pocket)."
+   "description": "Must include load, render, collision and navigation, each exactly once; also dynamic-doors when any door anchor has a moving leaf (hinged, sliding, pocket, or unspecified)."
   },
   "performance": {
    "type": "array",
@@ -200,7 +205,15 @@
    "type": "object",
    "required": [
     "lane"
-   ]
+   ],
+   "properties": {
+    "lane": {
+     "type": "string"
+    },
+    "login": {
+     "type": "string"
+    }
+   }
   },
   "overall": {
    "enum": [

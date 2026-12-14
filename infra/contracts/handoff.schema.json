@@ -120,6 +120,19 @@
        }
       },
       "description": "Only when the role must differ from classify_role on the manifest record. Canonical roles: lod-0 desktop/full, lod-1 mobile/VR, lod-2 far; twin integer LOD level = N."
+     },
+     "remote": {
+      "type": "object",
+      "required": [
+       "asset_id"
+      ],
+      "properties": {
+       "asset_id": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Immutable GitHub release-asset id. Tags and names are never used to locate bytes."
+       }
+      }
      }
     }
    }
@@ -166,7 +179,7 @@
       "required": [
        "leaf"
       ],
-      "description": "Door semantics. leaf none = open threshold (passable opening, nothing moves): counts as the door anchor for arrival and routing, and the receipt needs no dynamic doors test for it. hinged/sliding/pocket = moving leaf: the receipt must carry a doors test. Required for --purpose production.",
+      "description": "Door semantics. leaf none = open threshold (passable opening, nothing moves): counts as the door anchor for arrival and routing, and the receipt needs no dynamic doors test for it. hinged/sliding/pocket = moving leaf: the receipt must carry a dynamic-doors test. Required for --purpose production.",
       "properties": {
        "leaf": {
         "enum": [
@@ -181,6 +194,19 @@
         "description": "id in the producer's openings.json / navigation.json"
        }
       }
+     },
+     "dynamic": {
+      "type": "boolean",
+      "description": "door anchors: false declares an open threshold with no leaf to toggle (same meaning as door.leaf none)"
+     },
+     "normal": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "door passage direction (optional)"
      }
     }
    }
@@ -244,6 +270,16 @@
     },
     "max_texture_px": {
      "type": "integer"
+    },
+    "devices": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "desktop",
+       "mobile",
+       "xr"
+      ]
+     }
     }
    },
    "description": "apps are checked against infra/contracts/capabilities.json: every extension a GLB uses must be decodable by every listed app with code it ships; file bytes, embedded images and texture sizes must fit each app's limits."
@@ -264,7 +300,20 @@
     },
     "authorized_by": {
      "type": "string",
-     "pattern": "^https://github.com/SacredRebel/"
+     "pattern": "^https://github.com/SacredRebel/",
+     "description": "For consumption (infra/lemuria asset): a #33 comment URL whose body quotes this handoff's content digest."
+    },
+    "repo": {
+     "type": "string",
+     "pattern": "^SacredRebel/[A-Za-z0-9_.-]+$",
+     "description": "private-release: repository holding the release."
+    },
+    "receivers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "GitHub logins allowed to fetch; any other consumer is refused before a request is made."
     }
    }
   },
@@ -280,6 +329,30 @@
    ],
    "default": "gltf-scene",
    "description": "Anchors are glTF scene space of lod-0: Y-up metres after node transforms. They are checked against the index-referenced, node-transformed bounds of lod-0 plus ground."
+  },
+  "variants": {
+   "type": "object",
+   "additionalProperties": {
+    "enum": [
+     "lod-0",
+     "lod-1",
+     "lod-2"
+    ]
+   },
+   "description": "Optional explicit role per device (desktop|mobile|xr); otherwise device-profiles.json preference order."
+  },
+  "navigation_paths": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "walk": {
+   "type": "object",
+   "description": "Overrides for infra/lib/walk_accept.py DEFAULTS (metres)."
   }
  }
 }

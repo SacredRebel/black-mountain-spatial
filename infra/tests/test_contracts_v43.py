@@ -132,10 +132,10 @@ def test_anchor_checked_in_world_space(tmp_path):
 # ---------------------------------------------------------------- door semantics
 def test_open_threshold_needs_no_doors_test_but_moving_leaf_does():
     h = {"anchors": [{"kind": "door", "door": {"leaf": "none"}}]}
-    assert "doors" not in H.required_tests(h)
+    assert H.DOOR_TEST not in H.required_tests(h)
     h["anchors"].append({"kind": "door", "door": {"leaf": "hinged"}})
-    assert "doors" in H.required_tests(h)
-    assert "doors" in H.required_tests({"anchors": [{"kind": "door"}]})  # unspecified leaf: assume it moves
+    assert H.DOOR_TEST in H.required_tests(h)
+    assert H.DOOR_TEST in H.required_tests({"anchors": [{"kind": "door"}]})  # unspecified leaf: assume it moves
 
 
 def test_glb_without_default_scene_is_refused(tmp_path):

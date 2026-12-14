@@ -135,7 +135,7 @@ def run_handoff(hfile: Path, artifacts: Path, out: Path, manifest: dict, caps: d
                              "detail": "app loader path (three %s, decoders %s)" % (results[0]["three"], results[0]["decoders"])}
             tests["render"] = {"name": "render", "status": "passed" if render_ok else "failed", "evidence": evidence + shots,
                                "detail": "non-blank frame per runtime GLB (software WebGL)"}
-            for n in ("collision", "navigation", "doors"):
+            for n in ("collision", "navigation", H.DOOR_TEST):
                 if n in tests:
                     tests[n]["reason"] = "needs the application run (walk, door cycles, routes); harness does not test it"
             receipt["tests"] = list(tests.values())

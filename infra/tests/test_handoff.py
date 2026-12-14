@@ -141,8 +141,11 @@ def test_no_artifacts_is_not_valid(tmp_path):
 
 
 def receipt(h, **over):
-    r = {"schema": H.RECEIPT_SCHEMA, "consumed": {"identity": h["identity"], "version": h["version"], "files": [{"path": f["path"], "sha256": f["sha256"]} for f in h["files"]]},
-         "app": {"repo": "SacredRebel/lemuria-worlds", "commit": COMMIT}, "acceptance_level": "local-authenticated",
+    import assets
+    r = {"schema": H.RECEIPT_SCHEMA, "consumed": {"identity": h["identity"], "version": h["version"], "content_digest": assets.content_digest(h),
+                                                 "files": [{"path": f["path"], "sha256": f["sha256"]} for f in h["files"]]},
+         # mocked: an integrated level needs --app-repo (V44-C); test_receipt_commit_must_exist covers that path
+         "app": {"repo": "SacredRebel/lemuria-worlds", "commit": COMMIT}, "acceptance_level": "mocked",
          "import": {"status": "succeeded"},
          "tests": [{"name": n, "status": "not-run", "reason": "fixture"} for n in H.REQUIRED_TESTS],
          "performance": [{"metric": "first-frame", "value": 812, "unit": "ms", "device": "desktop-chromium"}],
