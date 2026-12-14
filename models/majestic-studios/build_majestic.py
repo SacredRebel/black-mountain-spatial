@@ -239,13 +239,20 @@ cube("Canopy light", (14.5, -16.65, 3.53), (7.6, .08, .025), amber, shell)
 for x in (10.66, 18.34):
     solid("Canopy pier", (x, -17.45, 1.78), (.15, .15, 3.56), metal)
 
+# V42: the 48 sun fins ran through the stone rainscreen panels and the signage frieze ran
+# through the fins (239 of 322 intersecting pairs), and the fins hung 2 m above grade on
+# nothing. The fins now stand 5 mm proud of the panel face on a cantilevered stone bearing
+# lintel, rise to the cap recess, and the frieze and its lettering sit in front of them.
+FIN_BACK, FIN_D = -15.237, .36
+cube("Fin bearing lintel", (-7.65, FIN_BACK - FIN_D / 2, 1.925), (29.0, FIN_D, .15), limestone, shell, .02)
 for i in range(48):
     x = -21.75 + i * .60
-    cube("Deep limestone façade fin", (x, -15.32, 5.8), (.19, .36, 7.6), limestone, shell, .045)
-cube("Bronze signage frieze", (-7.9, -15.53, 5.34), (22.7, .23, 2.05), black, shell, .055)
-label("MAJESTIC  STUDIOS", (-17.9, -15.68, 5.17), .91, white, shell)
+    cube("Deep limestone façade fin", (x, FIN_BACK - FIN_D / 2, (2.0 + 9.7135) / 2), (.19, FIN_D, 9.7135 - 2.0), limestone, shell, .045)
+FRIEZE_Y = FIN_BACK - FIN_D - .005 - .115
+cube("Bronze signage frieze", (-7.9, FRIEZE_Y, 5.34), (22.7, .23, 2.05), black, shell, .055)
+label("MAJESTIC  STUDIOS", (-17.9, FRIEZE_Y - .15, 5.17), .91, white, shell)
 label("S O U N D S T A G E   /   V I R T U A L   P R O D U C T I O N",
-      (-17.8, -15.69, 4.77), .23, metal, shell)
+      (-17.8, FRIEZE_Y - .16, 4.77), .23, metal, shell)
 label("PRODUCTION", (14.5, -15.27, 3.97), .35, white, shell, "CENTER")
 for i in range(18):
     y = -14.6 + i * 1.68
@@ -263,7 +270,7 @@ for row in range(5):
                  (right-left-.02,.05,slab_board-.013), random.choice(stone_shades), shell, .016)
         start += 1.93
 cube("Recess under façade cap", (-7.44,-15.334,9.76), (29.23,.13,.093), mortar, shell)
-cube("Bronze façade cap", (-7.44,-15.352,9.83), (29.35,.46,.073), metal, shell, .014)
+cube("Bronze façade cap", (-7.44,-15.352,9.8065 + .0365), (29.35,.46,.073), metal, shell, .014)   # V42: on the recess, not sunk 13 mm into it
 cube("Deep roof edge on studio front", (-7.44,-15.31,10.101), (29.8,.12,.36), black, shell, .021)
 cube("Production wing shadow reveal", (14.5,-15.21,4.56), (15.3,.081,.096), mortar, shell)
 for x in (11.48, 17.54):
@@ -298,17 +305,17 @@ for y in range(-13, 15, 2):
 for y in (-10.3, -3, 3.5, 10):
     area("Production ceiling bounce", (14.3, y, 3.45), (14.3, y, 0), 195, (1, .75, .52), 2.4)
 solid("Reception desk", (19.5, -11.8, .54), (3.0, 1.0, 1.08), oak, production, .08)
-cube("Reception stone top", (19.5, -11.8, 1.12), (3.12, 1.12, .105), travertine, production, .045)
+cube("Reception stone top", (19.5, -11.8, 1.08 + .0525), (3.12, 1.12, .105), travertine, production, .045)   # V42: on the desk
 label("MAJESTIC", (19.48, -12.33, .61), .19, amber, production, "CENTER")
 solid("Lobby sofa", (10.5, -11.4, .26), (2.0, .85, .52), cloth, production, .12)
-cube("Lobby sofa upholstered back", (10.5, -11.08, .63), (2.03, .24, .65), cloth, production, .09)
+cube("Lobby sofa upholstered back", (10.5, -11.08, .685), (2.03, .24, .33), cloth, production, .09)   # V42: on the seat (was sunk 0.215 m)
 solid("Lobby stone coffee table", (10.5, -12.6, .21), (1.08, .49, .42), travertine, production, .055)
 solid("Production conference table", (9.6, 1.2, .37), (1.25, 2.35, .74), oak, production, .06)
 for y in (.52, 1.16, 1.82):
     for x in (8.62, 10.58):
         solid("Meeting chair seat", (x, y, .43), (.49, .49, .12), red, production, .055)
         cube("Meeting chair base", (x, y, .22), (.34, .34, .37), black, production, .03)
-        cube("Meeting chair back", (x + (-.2 if x < 9 else .2), y, .68), (.10, .47, .48), red, production, .04)
+        cube("Meeting chair back", (x + (-.2 if x < 9 else .2), y, .73), (.10, .47, .48), red, production, .04)   # V42: on the seat top
 for y in (2, 5):
     solid("Control desk", (19.5, y, .38), (3.5, 1.03, .76), oak, production, .055)
     for x in (18.35, 19.5, 20.65):
@@ -533,6 +540,9 @@ SCENE.eevee.taa_render_samples = 12
 # floor, in its own hidden collection (not exported, not rendered), so the engine's floor_areas()
 # measures area from geometry instead of the waiver. Room bounds are the interior wall faces.
 floors = collection("Enclosed floors")
+# V42: the measurement planes carry a material so the visual material audit finds no empty
+# slots (V42-B reported 7 missing-slot errors and had to exclude the collection).
+floor_measure = material("Enclosed floor measurement plane", (.5, .5, .5), .9)
 ROOMS = [
     ("MS-G01", "Soundstage and LED volume", (-21.82, -14.82, 6.82, 14.82), 9.95,
      "sound stage with curved LED volume, rigging grid, camera dolly; acoustic portal to the production wing"),
@@ -553,6 +563,7 @@ for rid, name, (x0, y0, x1, y1), ceiling, use in ROOMS:
     plane = bpy.data.meshes.new("FLOOR " + rid)
     plane.from_pydata([(x0, y0, .001), (x1, y0, .001), (x1, y1, .001), (x0, y1, .001)], [], [(0, 1, 2, 3)])
     plane.update()
+    plane.materials.append(floor_measure)
     floor_obj = bpy.data.objects.new(f"FLOOR | {rid} | {name}", plane)
     floors.objects.link(floor_obj)
 floors.hide_render = True

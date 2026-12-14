@@ -33,3 +33,9 @@
 The rafters are now named `Roof | radial oak rafter`. They are still reported, as allow-list info.
 
 Routes are clear before and after.
+
+## V42-A
+
+Runtime glass is now a separate alpha-blended material (`Laminated low-iron glass guard | realtime`) with no transmission or IOR. That means the GLBs no longer need `KHR_materials_transmission` or `KHR_materials_ior`, which V42-B's strict preflight rejected. The archive `.blend` keeps the physically based glass. Geometry is unchanged from V41, so the findings above still hold.
+
+Blender V42-B reported 50 warnings and 360 pairs. That warning count includes checks other than floating objects, so reconciling the two needs the Blender report rows.

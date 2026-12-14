@@ -1,0 +1,547 @@
+{
+ "schema": "bm-phase-designs/1",
+ "revision": "V42-A",
+ "phase": 1,
+ "status": "concept proposals; not placed, engineered or entitled",
+ "limits_m2": {
+  "small_ag_sales_m2": 37.2,
+  "ag_structure_m2": 1858.1,
+  "food_processing_m2": 1858.1,
+  "winery_m2": 185.8,
+  "farmworker_units_per_lot": 4
+ },
+ "items": [
+  {
+   "id": "bm-program/l-farm-stand",
+   "element": "L",
+   "name": "Arrival farm stand",
+   "kind": "small agricultural sales",
+   "permit_path": "ZC (small ag sales facility <= 400 sf)",
+   "phase": 1,
+   "stories": 1,
+   "rooms": [
+    {
+     "name": "Sales room with produce tables",
+     "area_m2": 26.0,
+     "note": "north-lit, open on the arrival side"
+    },
+    {
+     "name": "Cold display and store",
+     "area_m2": 7.0,
+     "note": "walk-in cooler"
+    },
+    {
+     "name": "Covered porch (not enclosed)",
+     "area_m2": 0.0,
+     "note": "3 m deep oak porch, 24 m2 covered, not counted"
+    }
+   ],
+   "enclosed_or_covered_m2": 33.0,
+   "ceiling_m": 3.0,
+   "structure": "timber frame on a stone plinth; Class A metal roof",
+   "materials": [
+    "oak",
+    "limestone",
+    "zinc",
+    "glass"
+   ],
+   "landscape": "valley-oak allée from SR-150, bioswale parking for 20, native meadow, Dark Sky lighting",
+   "notes": [
+    "enclosed area kept under the 400 sf ZC threshold; anything larger is a CUP (Tier 2)"
+   ],
+   "pipeline": {
+    "collections": [
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "cameras": [
+     "approach from SR-150",
+     "porch at market time"
+    ]
+   },
+   "limit": [
+    "small_ag_sales_m2",
+    "enclosed"
+   ],
+   "units": null,
+   "threshold_check": {
+    "limit": "small_ag_sales_m2",
+    "limit_m2": 37.2,
+    "checked_m2": [
+     33.0
+    ],
+    "ok": true,
+    "source": "docs/land-and-program-framework.md"
+   }
+  },
+  {
+   "id": "bm-program/l-trailhead",
+   "element": "L",
+   "name": "Arrival trailhead and restroom",
+   "kind": "trailhead",
+   "permit_path": "ZC (natural park / trails) — restroom and septic subject to county EH",
+   "phase": 1,
+   "stories": 1,
+   "rooms": [
+    {
+     "name": "Restroom (2 accessible stalls)",
+     "area_m2": 14.0,
+     "note": "on-site wastewater"
+    },
+    {
+     "name": "Shade shelter (open)",
+     "area_m2": 0.0,
+     "note": "36 m2 open shelter, not enclosed"
+    }
+   ],
+   "enclosed_or_covered_m2": 14.0,
+   "ceiling_m": 3.0,
+   "structure": "rammed-earth restroom, steel-and-oak shade roof",
+   "materials": [
+    "rammed-earth",
+    "oak",
+    "corten"
+   ],
+   "landscape": "trail map wall, bike racks, water station, oak shade",
+   "notes": [],
+   "pipeline": {
+    "collections": [
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "cameras": [
+     "trailhead at morning"
+    ]
+   },
+   "limit": null,
+   "units": null
+  },
+  {
+   "id": "bm-program/h-market-barn",
+   "element": "H",
+   "name": "Market farm barn",
+   "kind": "agricultural structure",
+   "permit_path": "ZC (ag structure <= 20,000 sf)",
+   "phase": 1,
+   "stories": 1,
+   "rooms": [
+    {
+     "name": "Equipment bay",
+     "area_m2": 320.0,
+     "note": "3 drive-through bays"
+    },
+    {
+     "name": "Workshop",
+     "area_m2": 80.0,
+     "note": ""
+    },
+    {
+     "name": "Seed and dry store",
+     "area_m2": 60.0,
+     "note": ""
+    },
+    {
+     "name": "Farm office and crew room",
+     "area_m2": 45.0,
+     "note": "accessory to the farm"
+    },
+    {
+     "name": "Restrooms and showers",
+     "area_m2": 25.0,
+     "note": "crew"
+    }
+   ],
+   "enclosed_or_covered_m2": 530.0,
+   "ceiling_m": 3.0,
+   "structure": "glulam timber frame, 18 m clear span, Class A standing-seam roof with PV",
+   "materials": [
+    "oak",
+    "zinc",
+    "corten",
+    "glass"
+   ],
+   "landscape": "hedgerows of natives for pollinators, windbreak of toyon and coffeeberry, gravel yard",
+   "notes": [],
+   "pipeline": {
+    "collections": [
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "cameras": [
+     "barn and fields from the highway",
+     "equipment bay interior"
+    ]
+   },
+   "limit": [
+    "ag_structure_m2",
+    "each"
+   ],
+   "units": null,
+   "threshold_check": {
+    "limit": "ag_structure_m2",
+    "limit_m2": 1858.1,
+    "checked_m2": [
+     530.0
+    ],
+    "ok": true,
+    "source": "docs/land-and-program-framework.md"
+   }
+  },
+  {
+   "id": "bm-program/h-packing",
+   "element": "H",
+   "name": "Packing and processing shed",
+   "kind": "food processing",
+   "permit_path": "ZC (processing of locally grown food <= 20,000 sf)",
+   "phase": 1,
+   "stories": 1,
+   "rooms": [
+    {
+     "name": "Wash and pack line",
+     "area_m2": 180.0,
+     "note": "food-safe finishes, floor drains"
+    },
+    {
+     "name": "Cold rooms (3)",
+     "area_m2": 60.0,
+     "note": ""
+    },
+    {
+     "name": "Dispatch dock",
+     "area_m2": 40.0,
+     "note": "covered loading"
+    }
+   ],
+   "enclosed_or_covered_m2": 280.0,
+   "ceiling_m": 3.0,
+   "structure": "insulated steel frame clad in board-and-batten; north clerestory",
+   "materials": [
+    "cedar",
+    "zinc",
+    "glass"
+   ],
+   "landscape": "loading apron, rainwater to cistern",
+   "notes": [],
+   "pipeline": {
+    "collections": [
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "cameras": []
+   },
+   "limit": [
+    "food_processing_m2",
+    "each"
+   ],
+   "units": null,
+   "threshold_check": {
+    "limit": "food_processing_m2",
+    "limit_m2": 1858.1,
+    "checked_m2": [
+     280.0
+    ],
+    "ok": true,
+    "source": "docs/land-and-program-framework.md"
+   }
+  },
+  {
+   "id": "bm-program/h-greenhouses",
+   "element": "H",
+   "name": "Three production greenhouses",
+   "kind": "agricultural structure",
+   "permit_path": "ZC (ag structures <= 20,000 sf)",
+   "phase": 1,
+   "stories": 1,
+   "rooms": [
+    {
+     "name": "Greenhouse 1 (propagation)",
+     "area_m2": 300.0,
+     "note": "ventilated, shade cloth"
+    },
+    {
+     "name": "Greenhouse 2 (production)",
+     "area_m2": 300.0,
+     "note": ""
+    },
+    {
+     "name": "Greenhouse 3 (production)",
+     "area_m2": 300.0,
+     "note": ""
+    }
+   ],
+   "enclosed_or_covered_m2": 900.0,
+   "ceiling_m": 3.0,
+   "structure": "galvanised steel hoops with polycarbonate (Class A covering to confirm with VCFD)",
+   "materials": [
+    "glass",
+    "zinc"
+   ],
+   "landscape": "drip-irrigated beds, compost yard",
+   "notes": [],
+   "pipeline": {
+    "collections": [
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "cameras": []
+   },
+   "limit": [
+    "ag_structure_m2",
+    "each"
+   ],
+   "units": null,
+   "threshold_check": {
+    "limit": "ag_structure_m2",
+    "limit_m2": 1858.1,
+    "checked_m2": [
+     300.0,
+     300.0,
+     300.0
+    ],
+    "ok": true,
+    "source": "docs/land-and-program-framework.md"
+   }
+  },
+  {
+   "id": "bm-program/i-farmworker-homes",
+   "element": "I",
+   "name": "Farmworker homes (4) around a courtyard",
+   "kind": "farmworker dwellings",
+   "permit_path": "ZC (up to 4 farmworker units per lot, bona-fide agriculture)",
+   "phase": 1,
+   "stories": 1,
+   "rooms": [
+    {
+     "name": "Home 1 (2 bed)",
+     "area_m2": 88.0,
+     "note": "step-free"
+    },
+    {
+     "name": "Home 2 (2 bed)",
+     "area_m2": 88.0,
+     "note": ""
+    },
+    {
+     "name": "Home 3 (3 bed)",
+     "area_m2": 104.0,
+     "note": ""
+    },
+    {
+     "name": "Home 4 (3 bed)",
+     "area_m2": 104.0,
+     "note": ""
+    },
+    {
+     "name": "Shared laundry and gathering room",
+     "area_m2": 40.0,
+     "note": ""
+    }
+   ],
+   "enclosed_or_covered_m2": 424.0,
+   "ceiling_m": 3.0,
+   "structure": "single-storey clay-plaster over timber frame; deep porches; Class A metal roofs",
+   "materials": [
+    "clay-plaster",
+    "oak",
+    "zinc",
+    "terracotta"
+   ],
+   "landscape": "shared courtyard garden and shade tree; set back from the Lion Canyon creek strip (FEMA Zone A, steelhead habitat)",
+   "notes": [
+    "dignified, permanent housing at the same material standard as the estates",
+    "a 5th unit or a complex needs a PD permit"
+   ],
+   "pipeline": {
+    "collections": [
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "cameras": [
+     "courtyard at evening"
+    ]
+   },
+   "limit": null,
+   "units": 4
+  },
+  {
+   "id": "bm-program/n-private-stable",
+   "element": "N",
+   "name": "Private stable and hay barn",
+   "kind": "animal keeping",
+   "permit_path": "Exempt (horses per Art. 7 limits); public equestrian centre = CUP (Tier 2)",
+   "phase": 1,
+   "stories": 1,
+   "rooms": [
+    {
+     "name": "Stable (8 stalls 3.6 x 3.6 m, aisle 3.6 m)",
+     "area_m2": 230.0,
+     "note": ""
+    },
+    {
+     "name": "Tack and feed room",
+     "area_m2": 30.0,
+     "note": ""
+    },
+    {
+     "name": "Hay barn (open sides)",
+     "area_m2": 0.0,
+     "note": "150 m2 covered, non-enclosed; hay stored away from the stable for fire"
+    },
+    {
+     "name": "Wash rack (covered)",
+     "area_m2": 0.0,
+     "note": ""
+    }
+   ],
+   "enclosed_or_covered_m2": 260.0,
+   "ceiling_m": 3.0,
+   "structure": "timber frame, board-and-batten, Class A roof; hay barn separated >= 15 m from the stable",
+   "materials": [
+    "oak",
+    "cedar",
+    "zinc"
+   ],
+   "landscape": "paddocks on the 14-ac grassland, 0.8-ac pond restored, round pen, trail hub; arena 40 x 60 m open-air (private)",
+   "notes": [
+    "horse numbers per Art. 7 limits; check animal-unit count per lot"
+   ],
+   "pipeline": {
+    "collections": [
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "cameras": [
+     "stable aisle",
+     "paddocks to the pond"
+    ]
+   },
+   "limit": null,
+   "units": null
+  },
+  {
+   "id": "bm-program/k-accessory-energy",
+   "element": "K",
+   "name": "Accessory solar and storage, per cluster",
+   "kind": "accessory energy",
+   "permit_path": "Exempt / ZC (accessory solar + backup batteries)",
+   "phase": 1,
+   "stories": 1,
+   "rooms": [
+    {
+     "name": "Battery and inverter enclosure",
+     "area_m2": 18.0,
+     "note": "per cluster, non-combustible, 3 m from buildings"
+    },
+    {
+     "name": "Ground-mounted array (open)",
+     "area_m2": 0.0,
+     "note": "where roofs are insufficient"
+    }
+   ],
+   "enclosed_or_covered_m2": 18.0,
+   "ceiling_m": 3.0,
+   "structure": "steel-and-concrete enclosure, louvred; arrays on low racks",
+   "materials": [
+    "corten",
+    "zinc"
+   ],
+   "landscape": "gravel apron, wildlife-permeable fencing",
+   "notes": [
+    "the interconnection / microgrid hub on 350-055 is 'renewable energy production and storage facility' = CUP (Tier 2); moved out of Phase 1"
+   ],
+   "pipeline": {
+    "collections": [
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "cameras": []
+   },
+   "limit": null,
+   "units": null
+  },
+  {
+   "id": "bm-program/r-trails-and-stations",
+   "element": "R",
+   "name": "Trails, trailheads and five meditation stations",
+   "kind": "natural park",
+   "permit_path": "ZC (natural park / trails); fire vegetation management Exempt",
+   "phase": 1,
+   "stories": 1,
+   "rooms": [
+    {
+     "name": "Meditation station shelters (5 x 9 m2, open)",
+     "area_m2": 0.0,
+     "note": "stone bench, oak roof, no walls"
+    },
+    {
+     "name": "Ridge trailhead kiosk",
+     "area_m2": 0.0,
+     "note": ""
+    }
+   ],
+   "enclosed_or_covered_m2": 0.0,
+   "ceiling_m": 3.0,
+   "structure": "dry-stone seats and oak shade roofs on minimal footings",
+   "materials": [
+    "limestone",
+    "oak"
+   ],
+   "landscape": "trail corridors avoid wetlands and steelhead habitat; Dark Sky",
+   "notes": [],
+   "pipeline": {
+    "collections": [
+     "Architecture",
+     "Interiors",
+     "Landscape",
+     "Blocking geometry"
+    ],
+    "cameras": [
+     "station at sunrise",
+     "trail through oak woodland"
+    ]
+   },
+   "limit": null,
+   "units": null
+  }
+ ],
+ "review_items": [
+  {
+   "id": "RV-P1-AG-AGGREGATE",
+   "detail": "The framework states 'ag structures up to 20,000 sq ft' without saying per structure or per lot. The H barn, packing shed and greenhouses total 1710 m2 (18406 sf), under 20,000 sf, so this program fits under either reading. Confirm the reading with the county."
+  },
+  {
+   "id": "RV-P1-VISITOR-CENTRE",
+   "detail": "The arrival 'visitor centre' in the framework narrative has no Tier 1 path (an interpretive centre is a CUP). Phase 1 arrival is farm stand + trailhead only."
+  },
+  {
+   "id": "RV-P1-ENERGY-HUB",
+   "detail": "structures.geojson places K in phase 1; only accessory solar and batteries are Tier 1. The microgrid hub is Tier 2 (CUP)."
+  },
+  {
+   "id": "RV-P1-FARMWORKER-LOT",
+   "detail": "Farmworker units need a bona-fide agricultural operation on the same lot (030-235 for I). Confirm the farm operation is on that lot, not only on 030-065."
+  }
+ ],
+ "excluded_from_phase_1": [
+  "visitor centre (CUP)",
+  "equestrian centre open to the public (CUP)",
+  "microgrid / storage facility (CUP)",
+  "farm events and tastings (CUP)"
+ ]
+}

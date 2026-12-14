@@ -186,7 +186,7 @@ E["mountain-panorama"] = dict(
 E["sacred-geometry-estate"] = dict(
  typology="nine-square mandala", tagline="A square plan of nine bays around a stepped central meditation hall; proportions from the square and its diagonal, four gardens on the cardinal axes.",
  target_m2=1050, levels=1, ftf_m=None, ceiling_m=[3.2, 7.4],
- massing={"envelope_m": [32, 32], "parti": "3 x 3 grid of 9.8 m bays (with 0.6 m walls between); centre bay is the meditation hall rising in three stepped tiers to an oculus; corner bays are private, mid-side bays public; four walled gardens outside the square on the axes",
+ massing={"envelope_m": [30, 30], "parti": "3 x 3 grid of 9.1 m bays (with 0.6 m walls between); centre bay is the meditation hall rising in three stepped tiers to an oculus; corner bays are private, mid-side bays public; four walled gardens outside the square on the axes",
           "section": "tiered roofs step up 3.2 / 5.0 / 7.4 m toward the hall; bays proportioned 1 : sqrt2 in section",
           "structure": "limestone-faced reinforced masonry piers on the grid; concrete ring beams; oak coffered ceilings"},
  roof="stepped: three tiers of flat limestone-gravel roofs with bronze fascias; oculus 3.0 m over the hall", palette=["limestone", "bronze", "clay-plaster", "oak", "travertine"],
@@ -232,7 +232,7 @@ E["forest-sanctuary"] = dict(
 E["crystal-light-residence"] = dict(
  typology="light-court house", tagline="Two levels of limestone rooms wrapped around a glazed light court with a water mirror; clerestory roofs pull light deep into every room.",
  target_m2=880, levels=2, ftf_m=3.5, ceiling_m=[3.0, 7.0],
- massing={"envelope_m": [24, 24], "parti": "compact square block around a 9 x 9 m light court open to the sky above a shallow water mirror; gallery ring on the upper level overlooks the court",
+ massing={"envelope_m": [22, 22], "parti": "compact square block (about 21 m) around a 9 x 9 m light court open to the sky above a shallow water mirror; upper level on the north and east wings with a gallery overlooking the court",
           "section": "clerestory monitors on each wing; prism-glass stair in the court; double-height court 7.0 m",
           "structure": "reinforced concrete frame clad in limestone; bronze window walls to the court"},
  roof="flat with four clerestory monitors (north-facing glass), limestone-gravel ballast", palette=["limestone", "glass", "bronze", "oak", "travertine"],
@@ -255,7 +255,7 @@ E["crystal-light-residence"] = dict(
 E["regenerative-garden-estate"] = dict(
  typology="farmstead courtyard compound", tagline="Gabled clay-plaster wings around a productive courtyard, with the kitchen at the heart and the garden as the main room.",
  target_m2=820, levels=1, ftf_m=None, ceiling_m=[2.8, 5.2],
- massing={"envelope_m": [38, 34], "parti": "U of gabled wings (kitchen-living, sleeping, garden-work) around a 16 x 14 m kitchen-garden courtyard; open side faces the orchard; greenhouse closes one corner",
+ massing={"envelope_m": [34, 30], "parti": "U of gabled wings (kitchen-living, sleeping, garden-work) around a 16 x 14 m kitchen-garden courtyard; open side faces the orchard; greenhouse closes one corner",
           "section": "simple gables at 35 deg; kitchen wing open to the ridge at 5.2 m; deep porches on the court side",
           "structure": "timber frame with clay-plaster infill (ignition-resistant exterior plaster), stone plinths"},
  roof="gable, standing-seam metal (bronze tone), rainwater to two cisterns", palette=["clay-plaster", "oak", "limestone", "terracotta", "bronze", "glass"],

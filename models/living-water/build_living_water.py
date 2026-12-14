@@ -573,6 +573,14 @@ lagoon.data.materials.clear()
 lagoon.data.materials.append(water_rt)
 flat_materials = {mat.name: mat for mat in bpy.data.materials if not mat.use_nodes or
                   not mat.node_tree.nodes.get("Color Ramp")}
+# V42: runtime glass is alpha-blended with no transmission or IOR, so the GLBs need no
+# KHR_materials_transmission / KHR_materials_ior (V42-B strict preflight failed on V41 glass).
+glass_rt = material("Laminated low-iron glass guard | realtime", (.78, .86, .84), .05)
+glass_rt.node_tree.nodes.get("Principled BSDF").inputs["Alpha"].default_value = .28
+for attribute, value in (("blend_method", "BLEND"), ("surface_render_method", "BLENDED")):
+    if hasattr(glass_rt, attribute):
+        setattr(glass_rt, attribute, value)
+flat_materials[guard_glass.name] = glass_rt
 for group in (architecture, site, foliage, detail, water_group):
     materials = {}
     for obj in list(group.objects):
