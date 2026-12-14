@@ -42,7 +42,7 @@ h2{font-size:15px;margin:0 0 6px;font-weight:700}
 </style>
 <header id="top" class="panel">
   <h1>Black Mountain Ranch · living twin</h1>
-  <div class="small">3,380 acres · 63 parcels · Upper Ojai, Ventura County. Real ground (USGS 3DEP, county record); every building is a concept.</div>
+  <div class="small">3,380 acres · 63 parcels · Upper Ojai, Ventura County. Mapped ground (USGS 3DEP, county record); displayed structures are concepts. Existing building inventory incomplete.</div>
   <span class="tag">Proposal · not surveyed · not entitled</span>
   <div class="small links">Part of Lemuria: <a href="https://lemuria.life/black-mountain">land plan</a> · <a href="https://playground-app-main.vercel.app/node/black-mountain-ranch">Playground globe</a> · <a href="https://lemuria-worlds.vercel.app/worlds/black-mountain">Lemuria Worlds</a></div>
 </header>
@@ -279,9 +279,9 @@ const LAYERS = [
  {g:'Hazards', id:'floodplain', name:'FEMA 100-year floodplain', col:'#4fa3ff', on:false, draw:(f)=>poly(f,{fill:'rgba(79,163,255,.35)', stroke:'rgba(79,163,255,.9)', lw:1})},
  {g:'Hazards', id:'landslides', name:'Landslide & liquefaction zones', col:'#b07a4f', on:false, draw:(f)=>poly(f,{fill:'rgba(176,122,79,.25)', stroke:'rgba(176,122,79,.7)', lw:1, hatch:true})},
  {g:'Hazards', id:'faults', name:'Fault traces', col:'#ff3d7f', on:false, draw:(f)=>line(f,{stroke:'rgba(255,61,127,.9)', lw:1.6})},
- {g:'Water', id:'streams', name:'Drainage (modelled, 5 ha+)', col:'#5fc0e8', on:false, draw:(f)=>line({c:[f.p]},{stroke:'rgba(110,196,235,.9)', lw:f.o*0.9+.4})},
+ {g:'Water', id:'streams', name:'Derived drainage (flow unknown, 5 ha+)', col:'#5fc0e8', on:false, draw:(f)=>line({c:[f.p]},{stroke:'rgba(110,196,235,.9)', lw:f.o*0.9+.4})},
  {g:'Water', id:'wetlands', name:'Wetlands & ponds (NWI)', col:'#2fb6a0', on:false, draw:(f)=>poly(f,{fill:'rgba(47,182,160,.35)', stroke:'rgba(47,182,160,.9)', lw:1})},
- {g:'Water', id:'wells', name:'Water wells (DWR)', col:'#7fd3ff', on:false, draw:(f)=>dot(f,{fill:f.p.status==='Active'?'#7fd3ff':'#4d6f80', r:5})},
+ {g:'Water', id:'wells', name:'Registered well points (DWR)', col:'#7fd3ff', on:false, draw:(f)=>dot(f,{fill:f.p.status==='Active'?'#7fd3ff':'#4d6f80', r:5})},
  {g:'Water', id:'oil_gas', name:'Oil & gas wells (CalGEM)', col:'#2b2b2b', on:false, draw:(f)=>dot(f,{fill:'#262626', stroke:'#ddd', r:4})},
  {g:'Ecology', id:'vegetation', name:'Vegetation (WHR 2008)', col:'#3f6a2c', on:false, draw:(f)=>poly({c:f.c},{fill:hexA(VEG[f.v]||'#999',.5)})},
  {g:'Ecology', id:'critical_habitat', name:'Critical habitat (steelhead, red-legged frog)', col:'#00c2a8', on:false, draw:(f)=>poly(f,{fill:'rgba(0,194,168,.22)', stroke:'rgba(0,194,168,.95)', lw:1.8, dash:[4,4]})},
@@ -581,6 +581,9 @@ for (const v of T.vision){ if (v.x==null) continue; const [a,c]=S(v.x,v.y), z=hA
 
 function applyScenario(i){
   scenIdx = i;
+  if (inside && !inScen(inside)) exitBuilding();
+  if (nearDoor && !inScen(nearDoor)) { nearDoor=null; $('prompt').style.display='none'; }
+  if ($('b-enter')) { $('b-ins').innerHTML='<p class="small">Select a feature in the current scenario to inspect it.</p>'; }
   for (const b of T.buildings){ b.g.visible = inScen(b); if (b.gm) b.gm.visible = inScen(b); }
   for (const m of batchMeshes) m.visible = SCN.indexOf(m.userData.batch) <= scenIdx;
   for (const d of T.drives) d.mesh.visible = SCN.indexOf(d.scenario) <= scenIdx;
@@ -592,19 +595,26 @@ $('scen').innerHTML = T.scenarios.map((s,i)=>`<button aria-pressed="false" data-
 $('scen').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) applyScenario(+b.dataset.i); });
 
 // ------------------------------------------------------------------ metrics
+function placementRows(s){
+ const map=new Map();
+ for(const [kind,rows] of [['requested',s.adds||[]],['placed',s.placed_adds||[]]])for(const row of rows){const key=row.territory+'|'+row.type;const v=map.get(key)||{territory:row.territory,type:row.type,requested:0,placed:0};v[kind]=row.count;map.set(key,v);}
+ return [...map.values()].filter(v=>v.requested!==v.placed).sort((a,b)=>(a.territory+'|'+a.type).localeCompare(b.territory+'|'+b.type));
+}
 function renderMetrics(){
-  const rows = [['Buildings','buildings'],['Dwelling units','dwelling_units'],['Lodging keys','lodging_keys'],['Floor area (sf)','floor_area_sf'],['Building footprint (ac)','footprint_ac',2],
+  const rows = [['Modeled structures (including infrastructure)','buildings'],['Dwelling units','dwelling_units'],['Lodging keys','lodging_keys'],['Floor area (sf)','floor_area_sf'],['Building footprint (ac)','footprint_ac',2],
     ['New access drives (km)','new_drive_km',2],['New impervious (ac)','impervious_ac',1],['Fuel-modification zone (ac)','fuel_mod_ac',1],['Oak woodland inside fuel mod. (ac)','oak_in_fuel_mod_ac',1],
     ['Habitable buildings in Very High fire zone','in_very_high_fire_zone'],['On mapped landslide deposits','on_mapped_landslide'],['Water demand (gal/day)','water_gpd'],['Energy use (kWh/day)','energy_kwh_day'],
     ['Cultivated: fields, orchards, gardens (ac)','cultivated_ac',1],['New drive length steeper than 10 % (%)','drive_over10_pct',1],['… steeper than 15 % (%)','drive_over15_pct',1],['… steeper than 20 % (%)','drive_over20_pct',1],['Water mains, wells → tanks (km)','water_main_km',2],['Clusters with no ranch well within 1.5 km','clusters_without_ranch_well'],['Microgrid feeders (km)','power_feeder_km',2],['Solar capacity (kW)','solar_kw'],['Solar yield (kWh/day)','solar_kwh_day'],['Daily vehicle trips','daily_trips'],['Ranch left open (%)','open_land_pct',1]];
   const s=T.scenarios[scenIdx], m=s.metrics, mx = T.scenarios[3].metrics;
   $('b-met').innerHTML = `<h2>${esc(s.name)}</h2><p class="small" style="margin-top:0">${esc(s.title)}</p>
-   <div class="card"><div class="kv" style="margin:0"><dt>By right (Tier 1)</dt><dd>${m.by_tier['1']} buildings</dd><dt>CUP (Tier 2)</dt><dd>${m.by_tier['2']} buildings</dd><dt>GPA + SOAR (Tier 3)</dt><dd>${m.by_tier['3']} buildings</dd>
+   <p class="small">Cumulative modeled proposal counts only; Today does not inventory existing buildings. Planning tiers do not establish approvals.</p>
+   ${s.placed_adds?`<div class="card"><h3>Requested vs modeled placement (this phase)</h3>${placementRows(s).length?placementRows(s).map(r=>`<p class="small">${esc(r.territory)} · ${esc(r.type)}: requested ${fmt(r.requested)}, modeled ${fmt(r.placed)}</p>`).join(''):'<p class="small">Requested and modeled incremental counts match.</p>'}<p class="small">Differences reflect conceptual placement, not approved relocation.</p></div>`:''}
+   <div class="card"><div class="kv" style="margin:0"><dt>Tier 1 (assumed)</dt><dd>${m.by_tier['1']} buildings</dd><dt>CUP (Tier 2)</dt><dd>${m.by_tier['2']} buildings</dd><dt>GPA + SOAR (Tier 3)</dt><dd>${m.by_tier['3']} buildings</dd>
    <dt>Energy balance</dt><dd>${m.energy_kwh_day? fmt(m.solar_kwh_day/m.energy_kwh_day*100)+' % of daily use from solar':'—'}</dd></div></div>
    <table class="m"><thead><tr><th>Measure</th>${T.scenarios.map((x,i)=>`<th class="${i===scenIdx?'cur':''}">${esc(x.name.split(' · ')[0])}</th>`).join('')}</tr></thead><tbody>
    ${rows.map(([n,k,d])=>`<tr><td>${esc(n)}${k!=='open_land_pct'&&mx[k]?`<div class="bar" style="width:${Math.round((m[k]||0)/mx[k]*100)}%"></div>`:''}</td>${T.scenarios.map((x,i)=>`<td class="${i===scenIdx?'cur':''}">${fmt(x.metrics[k],d||0)}</td>`).join('')}</tr>`).join('')}</tbody></table>
    <details style="margin-top:10px"><summary class="small">How these are estimated</summary><p class="small">${esc(T.assumptions_note)}</p>
-   <p class="small">Per dwelling ${T.assumptions.gpd_per_unit} gal/day, ${T.assumptions.kwh_day_per_unit} kWh/day, ${T.assumptions.trips_per_unit} trips/day; per lodging key ${T.assumptions.gpd_per_key} gal/day. Ground solar ${T.assumptions.solar_kw_per_m2_array} kW/m² of array footprint, ${Math.round(T.assumptions.rooftop_share*100)} % of suitable roofs. Placement keeps every building on gentle ground in its territory, outside the 100-year floodplain and 30 m from modelled streams and wetlands. Buildings on mapped landslide deposits need a geotechnical study before anything else.</p></details>
+   <p class="small">Per dwelling ${T.assumptions.gpd_per_unit} gal/day, ${T.assumptions.kwh_day_per_unit} kWh/day, ${T.assumptions.trips_per_unit} trips/day; per lodging key ${T.assumptions.gpd_per_key} gal/day. Ground solar ${T.assumptions.solar_kw_per_m2_array} kW/m² of array footprint, ${Math.round(T.assumptions.rooftop_share*100)} % of suitable roofs. Placement targets gentle ground, outside the 100-year floodplain and 30 m from derived drainage and wetlands. Some modeled solar placements differ from requested territories. Buildings on mapped landslide deposits need a geotechnical study before anything else.</p></details>
    <p class="small">Walk: arrival lot → temple bench ${fmt(T.walk_route.length_m)} m, ${fmt(T.walk_route.climb_m)} m climb, steepest step ${T.walk_route.max_grade_pct} %.</p>`;
 }
 
@@ -612,8 +622,9 @@ function renderMetrics(){
 {
   const C=T.circulation, fc=T.frame_check, href=u=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" style="color:var(--gold)">${esc(u.replace(/^https:\/\/([^/]+).*/,'$1'))}</a>`:'';
   $('b-dat').innerHTML = `<h2>What this twin stands on</h2>
-   <p class="small" style="margin-top:0">The ground and the record are real and dated. Everything standing on them is a concept. Where the data stops, the twin says so instead of filling the gap.</p>
+   <p class="small" style="margin-top:0">The ground and the record are real and dated. Displayed structures are concepts; existing structures are not yet inventoried or placed. Where the data stops, the twin says so instead of filling the gap.</p>
    <div class="card"><h3>Coordinates</h3><dl class="kv"><dt>Files</dt><dd>${esc(fc.crs)}</dd><dt>Extent</dt><dd>${fmt(fc.extent_m[0])} × ${fmt(fc.extent_m[1])} m</dd><dt>Frame error</dt><dd>at most ${esc(fc.max_east_west_scale_error_m)} m east–west at the north edge</dd><dt>Heights</dt><dd>USGS 3DEP 5 m, NAVD88; 10 m mesh on desktop, 20 m on phones</dd><dt>Boundary</dt><dd>county parcel rings; no survey of record yet. The county does not publish their positional accuracy.</dd></dl></div>
+   ${T.well_inventory?`<div class="card"><h3>Water evidence</h3><p class="small">${fmt(T.well_inventory.registry_points_on_mapped_parcels)} registered points inside mapped parcels: ${Object.entries(T.well_inventory.registry_status_counts).map(([k,v])=>`${fmt(v)} ${esc(k)}`).join(" · ")}. ${fmt(T.well_inventory.active_grid_mask_points)} active registry points in the ${fmt(T.well_inventory.grid_step_m)} m routing mask. ${esc(T.well_inventory.note)}</p><p class="small">Derived drainage flow regime is unknown. Mapped ponds do not establish the identity or extent of a reported lake.</p></div>`:""}
    <div class="card"><h3>Open questions</h3>${T.reconciliation.map(r=>`<p class="small" style="margin:4px 0"><span class="chip ${r.status==='open'?'warn':''}">${esc(r.status)}</span>${esc(r.what)}</p>`).join('')}
      ${(T.uncertain||[]).map(u=>`<p class="small" style="margin:4px 0"><span class="chip warn">water · ${esc(u.territory)}</span>${esc(u.note)}</p>`).join('')}</div>
    <div class="card"><h3>Circulation</h3><p class="small" style="margin:2px 0">${fmt(C.road_km,1)} km of mapped roads and private streets: ${Object.entries(C.road_share_by_access_class).map(([k,v])=>`${esc(k)} ${v} %`).join(' · ')}.</p>
@@ -634,11 +645,11 @@ function inspectPoint(x, y){
   const pp = par? par.p : null;
   $('b-ins').innerHTML = `<h2>${fmt(z*3.28084)} ft · ${fmt(sl,0)} % slope</h2><div class="small">${fmt(z,1)} m above sea level · ${fmt(x)} m E, ${fmt(y)} m N in the pack frame</div>
    ${pp?`<div class="card"><h3>Parcel ${esc(pp.apn)}</h3><dl class="kv"><dt>Area</dt><dd>${fmt(pp.acres_gis,1)} ac</dd><dt>Zoning</dt><dd>${esc(pp.zone)}</dd><dt>General Plan</dt><dd>${esc(pp.general_plan)}</dd>
-     <dt>Gentle ground</dt><dd>${fmt(pp.under20_ac,1)} ac under 20 %, bench ${fmt(pp.bench_ac,1)} ac</dd><dt>Elevation</dt><dd>${esc(pp.elev_min_ft)}–${esc(pp.elev_max_ft)} ft</dd><dt>Wells</dt><dd>${esc(pp.wells)}</dd><dt>Oak</dt><dd>${fmt(pp.oak_ac,1)} ac</dd>
+     <dt>Gentle ground</dt><dd>${fmt(pp.under20_ac,1)} ac under 20 %, bench ${fmt(pp.bench_ac,1)} ac</dd><dt>Elevation</dt><dd>${esc(pp.elev_min_ft)}–${esc(pp.elev_max_ft)} ft</dd><dt>Registered well points</dt><dd>${esc(pp.wells)} (not operating status)</dd><dt>Oak</dt><dd>${fmt(pp.oak_ac,1)} ac</dd>
      <dt>Fire</dt><dd>${esc(pp.fire_severity)}</dd><dt>Nearest road</dt><dd>${esc(pp.nearest_road)}</dd><dt>Screening</dt><dd>${esc(pp.screening_class)}</dd></dl><span class="small">County record, read 2026-09-27. The ring is the working boundary until a survey exists.</span></div>`:'<div class="card small">Outside the 63 ranch parcels.</div>'}
    ${ter?`<div class="card"><h3><span class="sw" style="display:inline-block;background:${ter.col}"></span> ${esc(ter.p.letter)} · ${esc(ter.p.name)}</h3><p class="small" style="margin:4px 0">${esc(ter.p.why_here)}</p><dl class="kv"><dt>Concept lots</dt><dd>${esc(ter.p.concept_lots)}</dd><dt>Territory</dt><dd>${fmt(ter.p.acres)} ac, ${fmt(ter.p.ac_under20,1)} ac gentle</dd><dt>Permit path</dt><dd>${esc(ter.p.permit_path)}</dd></dl><span class="chip">authority: proposal</span></div>`:''}
    <div class="card"><h3>Land & ecology here</h3><dl class="kv"><dt>Vegetation</dt><dd>${esc(veg?veg.v:'unclassified')} (WHR 2008)</dd><dt>Zone</dt><dd>${esc(zo?zo.p.zone:'—')}</dd><dt>Overlays</dt><dd>${esc(ov.join(', ')||'—')}</dd>
-     <dt>Building ground</dt><dd>${bench?`bench ${esc(bench.p.bench)}, ${fmt(bench.p.acres,1)} ac`:'no (steeper than 20 % or < 2 ac)'}</dd><dt>Nearest drainage</dt><dd>${st?`${fmt(sd)} m — ${fmt(st.ha)} ha upslope`:'—'}</dd></dl>
+     <dt>Building ground</dt><dd>${bench?`bench ${esc(bench.p.bench)}, ${fmt(bench.p.acres,1)} ac`:'no (steeper than 20 % or < 2 ac)'}</dd><dt>Nearest derived drainage</dt><dd>${st?`~${fmt(sd)} m to sampled vertex — ${fmt(st.ha)} ha upslope; flow unknown`:'—'}</dd></dl>
      ${hz.map(h=>`<span class="chip warn">${esc(h)}</span>`).join('')}${eco.map(h=>`<span class="chip">${esc(h)}</span>`).join('')}${fires.length?`<div class="small" style="margin-top:4px">Burned: ${esc(fires.join(', '))}</div>`:''}</div>
    <button class="btn" id="here-walk">Walk from here</button> <button class="btn" id="here-note">Add a note here</button>`;
   $('here-walk').onclick = () => startWalk(x,y);
@@ -657,7 +668,7 @@ function inspectBuilding(b){
   $('b-ins').innerHTML = `<h2>${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} — first appears in <b style="color:${SC_COL[b.scenario]}">${esc(s.name)}</b></div>
    <div class="card"><dl class="kv"><dt>Footprint</dt><dd>${b.w} × ${b.d} m (${fmt(b.w*b.d*10.7639)} sf)</dd><dt>Height</dt><dd>${b.storeys} storey${b.storeys>1?'s':''}, ${fmt(H,1)} m${b.roof!=='flat'?' + roof':''}</dd>
    ${b.enterable?`<dt>Floor area</dt><dd>${fmt(gfa)} sf</dd>`:''}${b.units?`<dt>Dwellings</dt><dd>${b.units}</dd>`:''}${b.keys?`<dt>Lodging keys</dt><dd>${b.keys}</dd>`:''}
-   <dt>Pad</dt><dd>${fmt(b.pad_z*3.28084)} ft; ${fmt(b.pad_z-b.base_z,1)} m of grade change under it</dd><dt>Permit tier</dt><dd>Tier ${b.tier} — ${b.tier===1?'by right (Zoning Clearance / exempt)':b.tier===2?'Conditional Use Permit':'General Plan amendment + SOAR vote'}</dd>
+   <dt>Pad</dt><dd>${fmt(b.pad_z*3.28084)} ft; ${fmt(b.pad_z-b.base_z,1)} m of grade change under it</dd><dt>Permit tier</dt><dd>Tier ${b.tier} — ${b.tier===1?'Tier 1 assumptions (legal lots and approvals unresolved)':b.tier===2?'Conditional Use Permit':'General Plan amendment + SOAR vote'}</dd>
    <dt>Permit path</dt><dd>${esc(b.permit_path)}</dd>${svc(b)}${b.rooms.length?`<dt>Rooms</dt><dd>${esc(b.rooms.join(', '))}</dd>`:''}</dl>
    ${b.vhfhsz?'<span class="chip warn">Very High fire zone: Ch. 7A materials, 100-ft fuel modification</span>':''}${b.landslide?'<span class="chip warn">On a mapped landslide deposit: geotechnical study first</span>':''}${b.oak?'<span class="chip warn">Sits in mapped oak woodland: Tree Protection review</span>':''}
    <div class="small" style="margin-top:6px">Conceptual massing placed by script on the territory's gentle ground — not a design, not surveyed, not entitled.</div></div>
@@ -700,6 +711,7 @@ addEventListener('keydown', e => { if (e.target.closest('input,textarea,select')
   if (/Digit[1-4]/.test(e.code)) applyScenario(+e.code.slice(5)-1);
   if (e.code==='KeyN') openNote(walkPos.x, walkPos.y); });
 addEventListener('keyup', e => { keys[e.code]=false; });
+addEventListener('blur', () => { keys={}; drag=null; resetJoy(); });
 renderer.domElement.addEventListener('click', e => {
   if (mode!=='fly' && !mobile && !document.pointerLockElement && !noteMode){ renderer.domElement.requestPointerLock?.()?.catch?.(()=>{}); return; }
 });
@@ -708,12 +720,15 @@ addEventListener('mousemove', e => { if (document.pointerLockElement===renderer.
 let drag=null;
 renderer.domElement.addEventListener('pointerdown', e => { down={x:e.clientX,y:e.clientY,t:performance.now()}; if (mode!=='fly' && !document.pointerLockElement) drag={x:e.clientX,y:e.clientY,id:e.pointerId}; });
 addEventListener('pointermove', e => { if (drag && e.pointerId===drag.id){ yaw -= (e.clientX-drag.x)*0.005; pitch=Math.max(-1.3,Math.min(1.3,pitch-(e.clientY-drag.y)*0.005)); drag.x=e.clientX; drag.y=e.clientY; } });
-addEventListener('pointerup', e => { if (drag && e.pointerId===drag.id) drag=null; });
+const releaseDrag=e=>{ if (drag && e.pointerId===drag.id) drag=null; };
+addEventListener('pointerup', releaseDrag);
+addEventListener('pointercancel', releaseDrag);
 // joystick
 const joy={x:0,y:0,id:null};
 $('joy').addEventListener('pointerdown', e=>{ joy.id=e.pointerId; $('joy').setPointerCapture(e.pointerId); joyMove(e); });
 $('joy').addEventListener('pointermove', e=>{ if(joy.id===e.pointerId) joyMove(e); });
-$('joy').addEventListener('pointerup', ()=>{ joy.id=null; joy.x=joy.y=0; $('joy').firstChild.style.transform=''; });
+function resetJoy(){ joy.id=null; joy.x=joy.y=0; $('joy').firstChild.style.transform=''; }
+for (const event of ['pointerup','pointercancel','lostpointercapture']) $('joy').addEventListener(event,e=>{ if(e.pointerId===joy.id) resetJoy(); });
 function joyMove(e){ const r=$('joy').getBoundingClientRect(); let x=(e.clientX-r.left-60)/50, y=(e.clientY-r.top-60)/50; const l=Math.hypot(x,y); if(l>1){x/=l;y/=l;} joy.x=x; joy.y=y; $('joy').firstChild.style.transform=`translate(${x*40}px,${y*40}px)`; }
 
 // ------------------------------------------------------------------ picking
@@ -758,6 +773,7 @@ function groundAt(x,y){
   return {z:hAt(x,y), b:null};
 }
 function enterBuilding(b){
+  if (!inScen(b) || !b.enterable) return;
   if (!b.det){ b.det=detailBuilding(b); b.g.add(b.det); } hide(b,true); b.det.visible=true;
   const c=Math.cos(b.rot), s=Math.sin(b.rot), v=b.round? -b.w/2+2 : -b.d/2+1.2, x=b.x+(-v*s), y=b.y+(v*c);
   inside=b; floorN=0; walkPos={x, y, z:b.pad_z+.2};
@@ -919,7 +935,7 @@ function frame(now){
 }
 if (location.hash==='#perf'){ const d=document.createElement('div'); d.className='panel small'; d.style.cssText='right:12px;bottom:72px;padding:8px 10px;z-index:7;font-variant-numeric:tabular-nums'; document.body.append(d);
   let n=0, t0=performance.now(); const tick=()=>{ n++; const now=performance.now(); if (now-t0>1000){ const i=renderer.info; d.textContent=`${Math.round(n*1000/(now-t0))} fps · ${i.render.calls} draws · ${(i.render.triangles/1e6).toFixed(2)} M tris · ${i.memory.geometries} geos · ${i.memory.textures} tex · ready in ${Math.round(READY)} ms`; n=0; t0=now; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
-let si=2; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
+let si=0; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
 applyScenario(si); renderPins();
 $('loading').style.display='none'; const READY = performance.now();
 requestAnimationFrame(frame);
