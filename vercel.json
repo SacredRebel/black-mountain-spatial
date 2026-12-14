@@ -1,4 +1,7 @@
 {
-  "redirects": [{ "source": "/", "destination": "/twin/", "permanent": false }],
+  "redirects": [
+    { "source": "/", "destination": "/twin/", "permanent": false },
+    { "source": "/twin", "destination": "/twin/", "permanent": false }
+  ],
   "git": { "deploymentEnabled": { "**": false, "main": true } }
 }
