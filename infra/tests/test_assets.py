@@ -139,7 +139,7 @@ def package(tmp, *, leaf=True, kind="local-only", image=None, nav=None, anchors=
          "anchors": anchors or [{"id": "arrive", "kind": "spawn", "position": [2, 0, 5]},
                                 {"id": "door-a", "kind": "door", "position": [5, 0, 5], "normal": [1, 0, 0]}],
          "review": {"status": "pending"},
-         "compatibility": {"apps": ["lemuria-worlds", "black-mountain-spatial"], "gltf": {"extensions_allowed": []}, "max_texture_px": 2048,
+         "compatibility": {"apps": ["lemuria-worlds"] + ([] if image else ["black-mountain-spatial"]), "gltf": {"extensions_allowed": []}, "max_texture_px": 2048,
                            "devices": ["desktop", "mobile", "xr"]},
          "artifact_location": loc, "producer": {"lane": "codex-production"}}
     return art, h, manifest
