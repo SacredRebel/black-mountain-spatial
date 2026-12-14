@@ -3,8 +3,8 @@
  "version": "0.3.0",
  "id": "black-mountain",
  "name": "Black Mountain Ranch",
- "apn": "63 parcels: 035-0-020-010; 035-0-030-055 \u2026 -345; 035-0-350-015 \u2026 -335 (see parcels.csv)",
- "situs": "Ojai-Santa Paula Road (SR-150), Upper Ojai, Ventura County, CA \u2014 south face of the valley, Sulphur Mountain crest and Lion Canyon",
+ "apn": "63 parcels: 035-0-020-010; 035-0-030-055 … -345; 035-0-350-015 … -335 (see parcels.csv)",
+ "situs": "Ojai-Santa Paula Road (SR-150), Upper Ojai, Ventura County, CA — south face of the valley, Sulphur Mountain crest and Lion Canyon",
  "generated": "2026-12-06",
  "crs": "EPSG:4326 for every GeoJSON; grids are in the pack frame below (5 m cells)",
  "frame": {
@@ -37,7 +37,7 @@
    "kind": "vector",
    "evidence": "measured",
    "units": "geometry",
-   "what": "EMPTY at v0.1 \u2014 no survey of record has been transcribed; when one exists it goes here and outranks the county rings"
+   "what": "EMPTY at v0.1 — no survey of record has been transcribed; when one exists it goes here and outranks the county rings"
   },
   "county": {
    "file": "county.geojson",
@@ -91,7 +91,7 @@
    "evidence": "modelled",
    "units": "acres",
    "generator": "scripts/vector_terrain.py",
-   "what": "every contiguous patch of ground under 20 % slope of 2 acres or more, with its acreage \u2014 the building ground"
+   "what": "contiguous patches under 20 % slope of 2 acres or more, with parent-patch acreage; terrain screening only, not approved building ground"
   },
   "contours": {
    "file": "contours.geojson",
@@ -109,7 +109,7 @@
    "evidence": "derived",
    "units": "geometry",
    "generator": "scripts/build_layers.py",
-   "what": "the 18 program territories (letters A\u2013R) of the first-pass allocation, dissolved from their parcels, with concept lots, acres, gentle ground, why-here and permit path. For discussion"
+   "what": "the 18 program territories (letters A–R) of the first-pass allocation, dissolved from their parcels, with concept lots, acres, gentle ground, why-here and permit path. For discussion"
   },
   "vision": {
    "file": "vision.geojson",
@@ -117,7 +117,7 @@
    "kind": "vector",
    "evidence": "derived",
    "units": "geometry",
-   "what": "one Point per program element at its anchor parcel: id, name, type, mode (vision), summary. Placeholders until each has a model \u2014 this pack carries no houses or structures yet"
+   "what": "one Point per program element at its anchor parcel: id, name, type, mode (vision), summary. Placeholders until each has a model — this pack carries no houses or structures yet"
   },
   "edits": {
    "file": "edits.geojson",
@@ -144,7 +144,7 @@
    "evidence": "measured",
    "method": "USGS 3DEP 5 m export (EPSG:3310) resampled bilinear to the pack frame",
    "generator": "scripts/land_layers.py",
-   "what": "ground elevation (PNG + sidecar committed; npz rebuilt by the script \u2014 too large for the repository)"
+   "what": "ground elevation (PNG + sidecar committed; npz rebuilt by the script — too large for the repository)"
   },
   "slope": {
    "kind": "grid",
@@ -155,7 +155,7 @@
    "evidence": "modelled",
    "method": "3x3 gradient on the 5 m grid",
    "generator": "scripts/land_layers.py",
-   "what": "slope (PNG + sidecar committed; npz rebuilt by the script \u2014 too large for the repository)"
+   "what": "slope (PNG + sidecar committed; npz rebuilt by the script — too large for the repository)"
   },
   "aspect": {
    "kind": "grid",
@@ -206,7 +206,7 @@
    "template": "terrain/{z}/{x}/{y}.png",
    "minzoom": 13,
    "maxzoom": 16,
-   "source": "USGS 3DEP (best available; 1 m lidar where present) exported by USGS in EPSG:3857 one zoom at a time and terrarium-encoded \u2014 209 tiles, kept here so the ground loads with the pack",
+   "source": "USGS 3DEP (best available; 1 m lidar where present) exported by USGS in EPSG:3857 one zoom at a time and terrarium-encoded — 209 tiles, kept here so the ground loads with the pack",
    "authority": "derived",
    "evidence": "measured",
    "units": "m",
@@ -216,10 +216,10 @@
    "kind": "xyz",
    "template": "https://maps.ventura.org/arcgis/rest/services/SDs/2025UrbanAerial/MapServer/tile/{z}/{y}/{x}",
    "maxzoom": 20,
-   "attribution": "Ventura County GIS \u2014 2025 Urban Aerial",
+   "attribution": "Ventura County GIS — 2025 Urban Aerial",
    "captured": "2025",
    "cors": "open",
-   "note": "streamed live, never committed; coverage of Upper Ojai to be confirmed \u2014 fall back to USGS NAIP (public domain) via https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+   "note": "streamed live, never committed; coverage of Upper Ojai to be confirmed — fall back to USGS NAIP (public domain) via https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
    "authority": "county",
    "evidence": "measured",
    "units": "rgb"
@@ -228,7 +228,7 @@
    "kind": "xyz",
    "template": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
    "maxzoom": 16,
-   "attribution": "USGS National Map \u2014 NAIP (public domain)",
+   "attribution": "USGS National Map — NAIP (public domain)",
    "authority": "USGS",
    "evidence": "measured",
    "units": "rgb",
@@ -259,7 +259,7 @@
    "evidence": "modelled",
    "units": "ha",
    "generator": "scripts/build_twin.py",
-   "what": "B4 first pass: D8 streams on the priority-flooded 10 m DEM, every cell draining 5 ha or more, with upslope area and a size class (1 < 40 ha, 2 < 200 ha, 3 larger). Modelled, not the county or NHD stream record"
+   "what": "B4 first pass: D8 streams on the priority-flooded 10 m DEM, every cell draining 5 ha or more, with upslope area and a size class (1 < 40 ha, 2 < 200 ha, 3 larger). Modelled, not the county or NHD stream record; flow regime unknown, not a permanent stream inventory"
   },
   "walkable": {
    "file": "walkable.geojson",
@@ -277,7 +277,7 @@
    "evidence": "derived",
    "units": "acres, m, %",
    "generator": "scripts/build_twin.py",
-   "what": "B6 first pass: one site per territory \u2014 the bench the program is placed on and its anchor (the most interior point of the largest buildable patch: < 15 % slope or bench, outside the 100-yr floodplain, 30 m from modelled streams and wetlands)"
+   "what": "B6 first pass: one screened anchor per territory. Published bench geometry and bench_ac refer to its parent patch, not the clipped territorial capacity; without a parent patch the feature is an anchor point. Not a siting approval."
   },
   "structures": {
    "file": "structures.geojson",
@@ -304,7 +304,7 @@
    "evidence": "derived",
    "units": "pack-frame metres",
    "generator": "scripts/build_twin.py",
-   "what": "the walkable-twin bundle read by twin/index.html: simplified layers in pack-frame metres, 10 m and 20 m height grids (twin/data/terrain10.png, terrain20.png; v = R*256 + G), a derived cartographic drape (vegetation \u00d7 hillshade, water, roads \u2014 no imagery), buildings, drives, the walk route, scenarios and tours"
+   "what": "the walkable-twin bundle read by twin/index.html: simplified layers in pack-frame metres, 10 m and 20 m height grids (twin/data/terrain10.png, terrain20.png; v = R*256 + G), a derived cartographic drape (vegetation × hillshade, water, roads — no imagery), buildings, drives, the walk route, scenarios and tours"
   }
  },
  "sources": [
@@ -329,12 +329,12 @@
   },
   {
    "id": "ordinance",
-   "name": "Ventura County Non-Coastal Zoning Ordinance, 9-16-25 edition \u2014 Sec. 8105-4 permitted-use matrix (OS column)",
+   "name": "Ventura County Non-Coastal Zoning Ordinance, 9-16-25 edition — Sec. 8105-4 permitted-use matrix (OS column)",
    "url": "https://docs.vcrma.org/images/pdf/planning/ordinances/VCNCZO_Current.pdf"
   },
   {
    "id": "concept-boards",
-   "name": "Lemuria Life Network \u2014 Black Mountain Ranch master plan concept boards (September 2026): the 17 program elements and the 63 conceptual lot roles",
+   "name": "Lemuria Life Network — Black Mountain Ranch master plan concept boards (September 2026): the 17 program elements and the 63 conceptual lot roles",
    "date": "2026-09",
    "note": "illustrative geometry; not kept in this repository"
   }
@@ -368,32 +368,32 @@
   {
    "id": "central-lake",
    "status": "resolved in the allocation",
-   "what": "the concept boards draw a central lake; no such water body exists and the watershed is steelhead critical habitat. The allocation uses the existing 3.1-ac pond on 035-0-030-205 and the 0.8-ac pond on -175."
+   "what": "The concept boards depict a central lake not established by the mapped water record. The allocation uses the two mapped ponds (3.1 ac and 0.8 ac). Their relationship to any reported ranch lake is not verified."
   },
   {
    "id": "landslide-benches",
    "status": "open",
-   "what": "the mapped landslide deposit covers most of the mid-mountain benches, including the ceremonial (G), pond (O) and equestrian (N) benches; the twin places buildings there and flags each one \u2014 a geotechnical study comes before any siting"
+   "what": "the mapped landslide deposit covers most of the mid-mountain benches, including the ceremonial (G), pond (O) and equestrian (N) benches; the twin places buildings there and flags each one — a geotechnical study comes before any siting"
   },
   {
    "id": "fire-access-limit",
    "status": "open",
-   "what": "drive grades are classed against the California Fire Code Appendix D default (10 %); the Ventura County Fire Apparatus Access Code (VCFPD Ord. 29, Standard 501) governs and was not retrievable in this pass \u2014 confirm the limit with VCFD. 39\u201356 % of proposed drive length is steeper than 10 %, 5\u201321 % steeper than 15 %"
+   "what": "drive grades are classed against the California Fire Code Appendix D default (10 %); the Ventura County Fire Apparatus Access Code (VCFPD Ord. 29, Standard 501) governs and was not retrievable in this pass — confirm the limit with VCFD. 39–56 % of proposed drive length is steeper than 10 %, 5–21 % steeper than 15 %"
   },
   {
    "id": "water-source",
    "status": "open",
-   "what": "9 active DWR wells sit on ranch parcels; the B (earth village) and Q (research) clusters have none within 1.5 km. Yields and water rights are unknown for every well"
+   "what": "10 DWR points with Active registry status fall inside mapped ranch parcel polygons; 9 are retained by the 10 m routing grid mask (one inside point snaps outside). Some cluster routes have no retained candidate within 1.5 km. Registered status is not operational condition, yield or water rights; all remain unknown."
   },
   {
    "id": "hub-distance",
    "status": "noted",
-   "what": "the K energy hub is about 6 km from the valley clusters; a single microgrid from K needs ~7.5 km of feeders in Phase 1 alone \u2014 per-cluster solar with a later tie may be the better first step"
+   "what": "the K energy hub is about 6 km from the valley clusters; a single microgrid from K needs ~7.5 km of feeders in Phase 1 alone — per-cluster solar with a later tie may be the better first step"
   },
   {
    "id": "existing-structures",
    "status": "open",
-   "what": "existing buildings (the residence on 035-0-030-335 among them) are not in the county layers; the Today scenario draws none until B7 transcribes them"
+   "what": "The county layers and Today scenario do not inventory the existing ranch buildings. No measured footprints or approved placements are available in this pack; zero modeled existing buildings is not zero actual buildings."
   }
  ],
  "rules": [
