@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const source=readFileSync(new URL('../twin/index.html',import.meta.url),'utf8');
+const start=source.indexOf('function frameSummary('),end=source.indexOf('\n}',start);
+assert.ok(start>=0&&end>start);
+const summarize=new Function(source.slice(start,end+2)+';return frameSummary')();
+test('nearest rank percentiles',()=>{const x=summarize([10,20,30,40,50]);assert.equal(x.p50_ms,30);assert.equal(x.p95_ms,50);assert.equal(x.p99_ms,50);});
+test('mean fps uses total frame duration',()=>assert.ok(Math.abs(summarize([10,20,30,40,50]).mean_fps-1000/30)<1e-9));
+test('reject insufficient samples',()=>assert.equal(summarize([10]),null));
+test('reject invalid frame time',()=>{assert.equal(summarize([10,NaN]),null);assert.equal(summarize([0,10]),null);});
+test('long stalls are not discarded',()=>assert.equal(summarize([10,2000]).worst_ms,2000));
