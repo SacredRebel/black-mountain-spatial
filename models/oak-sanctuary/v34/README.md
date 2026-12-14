@@ -67,3 +67,18 @@ Rendered PNGs, the scene binary, the OBJ and the plan drawings exist in the prod
 - Batch-2 terrace-post guard carried over from `3da4ad7`. Two posts that stood outside the roof shell are removed.
 - `qa/oak_connectivity.py` is a room-enclosure check that runs on `plan_data.json`.
 - The acceptance package for founder review is `acceptance/ACCEPTANCE_V41.md` and `acceptance/acceptance_v41.json`. It is not an approval.
+
+## V42-A (revision V42-A 0.4)
+
+This revision fixes the door approaches Codex's V42-B probes found blocked, plus three more the same check found:
+- **DOOR-G-8 (kitchen / scullery):** the scullery counter now starts clear of the door.
+- **DOOR-U-8 (media room):** the media wall is recentred, the console shortened to 2.0 m, and the door is 0.90 m wide at 31.85°.
+- **DOOR-U-12 and DOOR-G-11 (guest bedrooms):** the beds moved one bedside-table width away from the doors.
+- **DOOR-G-6 (sauna):** the stove is now in the far corner.
+
+Other changes:
+- 3,678 zero-area triangles are removed at write time, and component triangle starts are remapped to match.
+- `program.json` and `plan_data.json` doors now carry a unit `normal`.
+- `qa/oak_door_crossing.py` is a new furniture-aware crossing check. With 0.37 m probes, 0 of 26 doors are blocked (V41-A had 5). Results are in `acceptance/door_crossing_v42.json`.
+
+Still 1,115.03 m², 27 named rooms plus 2 residuals, 26 doors and 109 components.
