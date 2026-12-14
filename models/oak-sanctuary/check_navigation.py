@@ -15,7 +15,7 @@ for obj in bpy.context.scene.objects:
     if obj.type!='MESH':
         continue
     offset=len(verts)
-    verts.extend(obj.matrix_world@v.co for v in obj.data.vertices)
+    verts.extend(obj.matrix_world @ v.co for v in obj.data.vertices)
     faces.extend(tuple(i+offset for i in p.vertices) for p in obj.data.polygons)
 bvh=BVHTree.FromPolygons(verts,faces)
 def flat_route(name,points,z):

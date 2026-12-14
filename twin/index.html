@@ -88,11 +88,13 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
     <button role="tab" id="t-met" aria-selected="false">Scenario</button>
     <button role="tab" id="t-not" aria-selected="false">Notes <span id="ncount" class="small"></span></button>
     <button role="tab" id="t-dat" aria-selected="false">Data</button>
+    <button role="tab" id="t-ask" aria-selected="false">Guide</button>
   </div>
   <div class="tabbody" id="b-ins"><p class="small">Click the ground or a building to see what is there: parcel, zoning, slope, vegetation, hazards, water — and for proposed buildings, their program, permit path and constraints. Walk mode lets you go inside.</p></div>
   <div class="tabbody" id="b-met" hidden></div>
   <div class="tabbody" id="b-not" hidden></div>
   <div class="tabbody" id="b-dat" hidden></div>
+  <section class="tabbody" id="b-ask" hidden aria-labelledby="guide-title"><h2 id="guide-title">World guide</h2><p class="small">Local answers from the current conceptual snapshot. No connected AI or automatic movement.</p><p id="guide-context" class="small" aria-live="polite"></p><form id="guide-form"><label for="guide-question">Ask about the selected world</label><input id="guide-question" maxlength="200" required placeholder="What is this building?" style="width:100%;background:var(--glass2);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:16px"><button type="submit" class="btn">Ask guide</button></form><p id="guide-answer" role="status" aria-live="polite"></p><label id="guide-choice-label" for="guide-choice" hidden>Matching concepts</label><select id="guide-choice" hidden style="width:100%;background:var(--glass2);min-height:44px"></select><button id="guide-inspect" class="btn" hidden>Inspect concept</button> <button id="guide-view" class="btn" hidden>View from above</button><p class="small"><a href="explore.html" style="color:var(--gold)">Open the accessible explorer or prepare a local proposal</a></p></section>
 </aside>
 
 <style>
@@ -168,6 +170,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 import * as THREE from 'three';
 import {MapControls} from 'three/addons/controls/MapControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 const T0 = performance.now();
 {
 const $ = id => document.getElementById(id);
@@ -193,7 +196,7 @@ async function heights(buf){ // lossless RGB PNG: v = R*256 + G
 }
 let T, H10, H20;
 try {
-  T = JSON.parse(new TextDecoder().decode(await fetchBuf('data/twin.json', 0, .45, 'Reading the record…')));
+  T = validateBundle(JSON.parse(new TextDecoder().decode(await fetchBuf('data/twin.json', 0, .45, 'Reading the record…'))));
   H10 = await heights(await fetchBuf('data/'+T.terrain.file10, .45, .75, 'Reading the ground…'));
   if (mobile) H20 = await heights(await fetchBuf('data/'+T.terrain.file20, .75, .8, 'Reading the ground…'));
 } catch(e){ $('lmsg').textContent = 'Could not load the twin data ('+e.message+').'; throw e; }
@@ -662,7 +665,7 @@ function inspectBuilding(b){
   if (!T.buildings.includes(b) || !inScen(b)) return;
   const gfa = b.w*b.d*b.storeys*10.7639, H=b.storeys*b.storey_h;
   const s = T.scenarios.find(x=>x.id===b.scenario);
-  $('b-ins').innerHTML = `<h2>${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} — first appears in <b style="color:${SC_COL[b.scenario]}">${esc(s.name)}</b></div>
+  $('b-ins').innerHTML = `<h2 data-guide-object="${esc(b.id)}">${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} — first appears in <b style="color:${SC_COL[b.scenario]}">${esc(s.name)}</b></div>
    <div class="card"><dl class="kv"><dt>Footprint</dt><dd>${b.w} × ${b.d} m (${fmt(b.w*b.d*10.7639)} sf)</dd><dt>Height</dt><dd>${b.storeys} storey${b.storeys>1?'s':''}, ${fmt(H,1)} m${b.roof!=='flat'?' + roof':''}</dd>
    ${b.enterable?`<dt>Floor area</dt><dd>${fmt(gfa)} sf</dd>`:''}${b.units?`<dt>Dwellings</dt><dd>${b.units}</dd>`:''}${b.keys?`<dt>Lodging keys</dt><dd>${b.keys}</dd>`:''}
    <dt>Pad</dt><dd>${fmt(b.pad_z*3.28084)} ft; ${fmt(b.pad_z-b.base_z,1)} m of grade change under it</dd><dt>Permit tier</dt><dd>Tier ${b.tier} — ${b.tier===1?'by right (Zoning Clearance / exempt)':b.tier===2?'Conditional Use Permit':'General Plan amendment + SOAR vote'}</dd>
@@ -674,9 +677,51 @@ function inspectBuilding(b){
   $('b-note').onclick = () => { if (inScen(b)) openNote(b.x, b.y, b.id); };
   showTab('ins');
 }
-function showTab(k){ for (const t of ['ins','met','not','dat']){ $('t-'+t).setAttribute('aria-selected', t===k); $('b-'+t).hidden = t!==k; } $('right').classList.remove('collapsed'); }
-for (const t of ['ins','met','not','dat']) $('t-'+t).onclick = () => { if (mobile && $('t-'+t).getAttribute('aria-selected')==='true') $('right').classList.toggle('collapsed'); else showTab(t); };
+function showTab(k){ for (const t of ['ins','met','not','dat','ask']){ $('t-'+t).setAttribute('aria-selected', t===k); $('b-'+t).hidden = t!==k; } $('right').classList.remove('collapsed'); if(k==='ask') resetGuidePanel(); }
+for (const t of ['ins','met','not','dat','ask']) $('t-'+t).onclick = () => { if (mobile && $('t-'+t).getAttribute('aria-selected')==='true') $('right').classList.toggle('collapsed'); else showTab(t); };
 
+// The same deterministic guide contract used by the accessible explorer.
+let guideContext=null;
+function currentGuideContext(){
+  const selected=$('b-ins').querySelector('[data-guide-object]')?.dataset.guideObject;
+  const b=T.buildings.find(o=>o.id===selected&&inScen(o));
+  return {scenario:SCN[scenIdx],objectId:b?.id||''};
+}
+function resetGuidePanel(){
+  guideContext=null;
+  const ctx=currentGuideContext(),b=T.buildings.find(o=>o.id===ctx.objectId);
+  $('guide-context').textContent=T.scenarios[scenIdx].name+' · '+(b?b.label:'No building selected');
+  $('guide-answer').textContent='';
+  for(const id of ['guide-choice','guide-choice-label','guide-inspect','guide-view']) $(''+id).hidden=true;
+  $('guide-choice').replaceChildren();
+}
+$('guide-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  resetGuidePanel();
+  const ctx=currentGuideContext();
+  const answer=guideAnswer(T,ctx,$('guide-question').value);
+  $('guide-answer').textContent=answer.message;
+  const matches=answer.inspectId?visibleObjects(T,ctx.scenario).filter(o=>o.id===answer.inspectId):answer.filter?visibleObjects(T,ctx.scenario,answer.filter):[];
+  if(!matches.length)return;
+  guideContext=ctx;
+  for(const b of matches){const opt=document.createElement('option');opt.value=b.id;opt.textContent=b.label+' · '+b.id;$('guide-choice').append(opt);}
+  for(const id of ['guide-choice','guide-choice-label','guide-inspect','guide-view']) $(id).hidden=false;
+});
+function guideDestination(){
+  const ctx=currentGuideContext();
+  if(!guideContext||ctx.scenario!==guideContext.scenario||ctx.objectId!==guideContext.objectId){resetGuidePanel();$('guide-answer').textContent='Context changed. Ask again.';return null;}
+  const id=$('guide-choice').value;
+  const b=T.buildings.find(o=>o.id===id&&inScen(o));
+  return b||null;
+}
+$('guide-inspect').onclick=()=>{const b=guideDestination();if(b)inspectBuilding(b);};
+$('guide-view').onclick=()=>{
+  const b=guideDestination();
+  if(!b||![b.x,b.y].every(Number.isFinite)||b.x<0||b.y<0||b.x>TR.width||b.y>TR.height)return;
+  if(mode!=='fly')setMode('fly');
+  flyTo(b.x,b.y); inspectBuilding(b);
+};
+$('scen').addEventListener('click',()=>{if(!$('b-ask').hidden)resetGuidePanel();});
 // ------------------------------------------------------------------ controls: fly, walk, guided
 const fly = new MapControls(camera, renderer.domElement);
 fly.enableDamping = true; fly.maxPolarAngle = Math.PI*0.47; fly.minDistance = 25; fly.maxDistance = 14000; fly.screenSpacePanning = false;
