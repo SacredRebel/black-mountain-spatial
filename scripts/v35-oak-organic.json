@@ -1,0 +1,12 @@
+{
+  "id": "bm-estate/oak-sanctuary",
+  "name": "Oak Sanctuary organic concept",
+  "version": "v35a-r1",
+  "model_dir": "models/v35-oak",
+  "stages": [
+    {"id":"organic-master", "kind":"blender-script", "label":"Import pinned V34 arrays", "workspace":"organic", "script":"master.py", "outputs":["oak-organic.blend"]},
+    {"id":"organic-materials", "kind":"toolkit", "label":"Material audit", "tool":"qa_materials", "after":["organic-master"], "open":"{ws:organic}/oak-organic.blend", "gate":"blocking"},
+    {"id":"organic-geometry", "kind":"toolkit", "label":"Source geometry audit", "tool":"inspect_master", "after":["organic-master"], "open":"{ws:organic}/oak-organic.blend",
+     "params":{"expected":{"enclosed_area_m2":[1114.7,1114.8]}, "floating":{"enabled":false}, "intersections":{"enabled":false}}}
+  ]
+}
