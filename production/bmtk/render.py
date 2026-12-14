@@ -239,6 +239,10 @@ def render(preset: str, level: int, out_dir: Path, params: dict) -> list[dict]:
     camera_spec = params.get("camera_selector") or spec["camera"]
     for cam in select_cameras(camera_spec, params):
         scene.camera = cam
+        # A camera placed by code has a stale matrix_world until the view layer is
+        # evaluated; without this, every generated camera fingerprints as the identity
+        # matrix and a moved camera would wrongly reuse an old image.
+        bpy.context.view_layer.update()
         stem = f"{params.get('prefix', 'render')}--{preset}--q{level}--{re.sub(r'[^a-z0-9]+', '-', cam.name.lower()).strip('-')}"
         path = out_dir / f"{stem}.png"
         sidecar = out_dir / f"{stem}.json"

@@ -227,8 +227,8 @@ def stale(inv):
                 latest[key] = rec
     out = []
     for rec in inv["assets"].values():
-        if rec["category"] in ("blender-master", "source-script"):
-            continue
+        if rec["category"] in ("blender-master", "source-script") or rec["review"]["status"] == "superseded":
+            continue  # superseded records are history, already known to be out of date
         prov = rec.get("provenance") or {}
         master_sha = prov.get("master_sha256")
         head = latest.get((rec["identity"], rec.get("generation") or generation_of(rec["version"])))
@@ -290,9 +290,13 @@ def reconcile_reported(inv):
 
 
 def duplicates(inv):
+    """Identical bytes registered more than once among current records. A superseded
+    version that shares bytes with its successor (a file the change did not affect) is
+    history, not duplication."""
     by_sha = defaultdict(list)
     for rec in inv["assets"].values():
-        by_sha[rec["file"]["sha256"]].append(rec["asset_id"])
+        if rec["review"]["status"] != "superseded":
+            by_sha[rec["file"]["sha256"]].append(rec["asset_id"])
     return [{"sha256": k, "assets": v} for k, v in by_sha.items() if len(v) > 1]
 
 
@@ -407,3 +411,22 @@ def _register_run(params: dict) -> dict:
     return {"registered": len(registered), "assets": registered, "master": master_id, "inventory": str(inventory_path()),
             "findings": findings, "passed": not findings, "retired": retired,
             "summary": f"{len(registered)} assets registered, {len(retired)} retired"}
+
+
+def public_manifest(inv, identity_prefix="bm-estate/") -> dict:
+    """Hash manifest that is safe to commit to a public repository: identities, roles,
+    categories, sizes, SHA-256, source commits, review, rights and retrieval states only.
+    No local paths, storage URLs, provenance sidecars or file contents."""
+    rows = []
+    for rec in sorted(inv["assets"].values(), key=lambda r: (r["identity"], r["version"], r["category"], r["role"])):
+        if not rec["identity"].startswith(identity_prefix):
+            continue
+        rows.append({"asset_id": rec["asset_id"], "identity": rec["identity"], "version": rec["version"],
+                     "role": rec["role"], "category": rec["category"], "file": rec["file"]["name"],
+                     "bytes": rec["file"]["bytes"], "sha256": rec["file"]["sha256"],
+                     "source_commit": (rec.get("source") or {}).get("commit"),
+                     "review": rec["review"]["status"], "rights": (rec.get("rights") or {}).get("status"),
+                     "retrieval": (rec.get("retrieval") or {}).get("state", "unverified")})
+    return {"schema": "bm-production-manifest/1", "generated_at": utc_now(), "identity_prefix": identity_prefix,
+            "note": "Private binaries are referenced by SHA-256 only; none is stored in this repository.",
+            "assets": rows}

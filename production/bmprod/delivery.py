@@ -33,6 +33,30 @@ def _source(rec):
     return None
 
 
+def _generator_sources(cfg: dict, target: Path, problems: list) -> list:
+    """The study-pack builder hashes the generator that produced the runtime files: the
+    navigation file's `build_source`, else the production's `delivery_source`. Copied from
+    the committed model directory of the engine's own checkout, with its git revision."""
+    from .util import REPO_ROOT, git_info
+    names = set()
+    for nav in list(target.glob("*navigation.json")):
+        name = json.loads(nav.read_text()).get("build_source")
+        if name:
+            names.add(name)
+    if not names and cfg.get("delivery_source"):
+        names.add(cfg["delivery_source"])
+    out = []
+    for name in sorted(names):
+        src = REPO_ROOT / cfg["model_dir"] / name
+        if Path(name).name != name or not src.is_file():
+            problems.append({"asset_id": name, "detail": f"generator source not found in {cfg['model_dir']}"})
+            continue
+        shutil.copyfile(src, target / name)
+        out.append({"file": name, "sha256": sha256_file(src), "repository_path": f"{cfg['model_dir']}/{name}",
+                    "commit": git_info().get("commit")})
+    return out
+
+
 def build(production: str, out: Path, site_id: str | None = None, review_copy=False) -> dict:
     cfg = jobs.load_production(production)
     identity, version = cfg["id"], cfg["version"]
@@ -62,7 +86,9 @@ def build(production: str, out: Path, site_id: str | None = None, review_copy=Fa
         shutil.copyfile(src, dest)
         copied.append({"asset_id": rec["asset_id"], "file": str(dest.relative_to(out)), "sha256": rec["file"]["sha256"],
                        "category": rec["category"]})
+    sources = _generator_sources(cfg, target, problems)
     manifest = {"delivery": f"{identity}@{version}", "created_at": utc_now(), "site_id": site,
+                "generator_sources": sources,
                 "purpose": "private review copy — not approved for publication" if review_copy else "runtime derivatives for study packs",
                 "consumer": "node scripts/build-study-packs.mjs <this directory> <asset version>",
                 "files": copied, "skipped": skipped, "problems": problems}

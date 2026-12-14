@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 from . import blender, jobs, registry, storage
-from .util import production_home, read_json, sha256_file
+from .util import production_home, read_json, sha256_file, write_json
 
 
 def cmd_doctor(args):
@@ -137,6 +137,11 @@ def _cmd_registry(args):
         path.write_text(md)
         (path.with_suffix(".json")).write_text(json.dumps(summary, indent=2))
         out = {"markdown": str(path), **{k: summary[k] for k in ("assets", "bytes", "retrieval", "review")}}
+    elif action == "manifest":
+        out = registry.public_manifest(inv, args.identity or "bm-estate/")
+        if args.path:
+            write_json(Path(args.path), out)
+            out = {"written": args.path, "assets": len(out["assets"])}
     elif action == "import-handoff":
         from .sync import GitHub
         m = re.match(r"https://github.com/([^/]+/[^/]+)/(?:issues|pull)/\d+#issuecomment-(\d+)$", args.url or "")
@@ -222,7 +227,7 @@ def main(argv=None):
     p.set_defaults(func=cmd_run)
     p = sub.add_parser("status"); p.add_argument("production"); p.set_defaults(func=cmd_status)
     p = sub.add_parser("registry"); p.add_argument("action", choices=["identity", "register", "review", "verify", "locate", "compare", "import-handoff", "reported",
-                                                                     "missing", "stale", "duplicates", "deps", "report", "push"])
+                                                                     "missing", "stale", "duplicates", "deps", "report", "push", "manifest"])
     for flag in ("--identity", "--name", "--description", "--role", "--version", "--category", "--path", "--agent", "--master",
                  "--asset", "--status", "--by", "--note", "--query", "--v1", "--v2", "--url"):
         p.add_argument(flag)

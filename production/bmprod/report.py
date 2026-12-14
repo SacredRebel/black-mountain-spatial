@@ -67,7 +67,7 @@ def build(identity_filter=None, out_path=None, qa_results=None, tasks=None) -> P
             state = m.get("retrieval", {}).get("state", "unverified")
             rows.append(f"<tr><td>{escape(m['role'])}@{escape(m['version'])}</td><td>{m['file']['bytes']:,}</td>"
                         f"<td><code>{m['file']['sha256'][:16]}</code></td><td>{_badge(state, 'ok' if state == 'durable' else 'warn')}</td>"
-                        f"<td>{escape((m['source'] or {}).get('commit') or '')[:12]}</td><td>{_badge(m['review']['status'])}</td></tr>")
+                        f"<td>{escape(((m['source'] or {}).get('commit') or '')[:12])}{' + uncommitted changes' if (m['source'] or {}).get('dirty') else ''}</td><td>{_badge(m['review']['status'])}</td></tr>")
         gallery = []
         for rec in sorted(recs, key=lambda r: (r["category"], r["role"])):
             if rec["category"] not in IMAGE_CATEGORIES or not rec["file"]["name"].lower().endswith((".png", ".jpg", ".jpeg")):
