@@ -936,7 +936,7 @@ function frame(now){
 }
 if (location.hash==='#perf'){ const d=document.createElement('div'); d.className='panel small'; d.style.cssText='right:12px;bottom:72px;padding:8px 10px;z-index:7;font-variant-numeric:tabular-nums'; document.body.append(d);
   let n=0, t0=performance.now(); const tick=()=>{ n++; const now=performance.now(); if (now-t0>1000){ const i=renderer.info; d.textContent=`${Math.round(n*1000/(now-t0))} fps · ${i.render.calls} draws · ${(i.render.triangles/1e6).toFixed(2)} M tris · ${i.memory.geometries} geos · ${i.memory.textures} tex · ready in ${Math.round(READY)} ms`; n=0; t0=now; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
-let si=0; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
+let si=2; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
 applyScenario(si); renderPins();
 $('loading').style.display='none'; const READY = performance.now();
 requestAnimationFrame(frame);
