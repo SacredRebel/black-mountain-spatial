@@ -44,6 +44,58 @@ for gj in glob.glob(os.path.join(ROOT, '*.geojson')):
 F = pack['frame']; e, n = 3000.0, 2000.0
 lng = F['origin_lng'] + e / F['metres_per_deg_lng']; lat = F['origin_lat'] + n / F['metres_per_deg_lat']
 if abs((lng - F['origin_lng']) * F['metres_per_deg_lng'] - e) > 1e-6 or abs((lat - F['origin_lat']) * F['metres_per_deg_lat'] - n) > 1e-6: fail('frame round-trip')
+# Evidence labels and count reconciliation. Geometry and planned programme are unchanged.
+from collections import Counter
+def evidence_counts(items):
+    return Counter((x['territory'], x['type']) for x in items)
+def declared_counts(items):
+    keys = [(x['territory'], x['type']) for x in items]
+    if len(keys) != len(set(keys)) or any(type(x['count']) is not int or x['count'] <= 0 for x in items):
+        raise ValueError('duplicate or invalid count row')
+    return Counter({(x['territory'], x['type']): x['count'] for x in items})
+def evidence_errors(sites, drainage, structures, scenarios, twin):
+    errors = []
+    for f in sites['features']:
+        p = f['properties']
+        expected = 'not_available' if p['bench_ac'] is None else 'parent_patch'
+        if p.get('bench_ac_scope') != expected:
+            errors.append('invalid bench acreage scope')
+    for p in [f['properties'] for f in drainage['features']] + twin['streams']:
+        if p.get('hydrology_class') != 'derived_drainage' or p.get('flow_regime') != 'unknown':
+            errors.append('derived drainage flow claim')
+    if len(twin['streams']) != len(drainage['features']):
+        errors.append('twin drainage count mismatch')
+    if scenarios['scenarios'] != twin['scenarios']:
+        errors.append('scenario bundle mismatch')
+    rows = [f['properties'] for f in structures['features'] if f['properties']['layer'] == 'structure']
+    for sc in scenarios['scenarios']:
+        sid = sc['id']
+        actual = evidence_counts([r for r in rows if r['scenario'] == sid])
+        live = evidence_counts([r for r in twin['buildings'] if r['scenario'] == sid])
+        try:
+            placed = declared_counts(sc['placed_adds'])
+            declared_counts(sc['adds'])
+        except (KeyError, ValueError):
+            errors.append('invalid scenario count rows: ' + sid)
+            continue
+        if placed != actual or live != actual:
+            errors.append('placed counts do not match geometry: ' + sid)
+    w = scenarios['well_inventory']
+    if w != twin['well_inventory']:
+        errors.append('well inventory bundle mismatch')
+    if sum(w['registry_status_counts'].values()) != w['registry_points_on_mapped_parcels'] or w['registry_status_counts'].get('Active', 0) != w['active_registry_points_on_mapped_parcels']:
+        errors.append('well inventory registry arithmetic')
+    if w['active_registry_points_on_mapped_parcels'] - w['active_point_only'] + w['active_grid_only'] != w['active_grid_mask_points']:
+        errors.append('well inventory grid arithmetic')
+    return errors
+def read_json(path):
+    with open(os.path.join(ROOT, path), encoding='utf-8') as fh:
+        return json.load(fh)
+try:
+    for err in evidence_errors(*[read_json(p) for p in ('sites.geojson', 'drainage.geojson', 'structures.geojson', 'scenarios.json', 'twin/data/twin.json')]):
+        fail(err)
+except (KeyError, TypeError, ValueError, OSError) as exc:
+    fail('spatial evidence contract: ' + str(exc))
 # people, emails, imagery
 FORBIDDEN = [r'\bJohny\b', r'\bJonathan\b', r'\bPaul\b', r'\bMuresan\b', r'[\w.+-]+@[\w-]+\.[A-Za-z][\w.]*']   # an address needs a letter after the dot (not a package@1.2.3 pin)
 ALLOW_EMAIL = {'paulmuresan77' + '@gmail.com'}   # the commit identity, allowed only in README / agent brief / roadmap
