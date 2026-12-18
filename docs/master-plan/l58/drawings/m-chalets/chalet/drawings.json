@@ -1,0 +1,1351 @@
+{
+ "schema": "bm-arch-drawings/1",
+ "revision": "L58",
+ "id": "bm-program/m-chalets/chalet",
+ "package": "bm-program/m-chalets",
+ "name": "Ridge chalet (prototype)",
+ "use": "single-family dwelling",
+ "source": "phase2-designs-v46.json @ 9b17b42",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 14.0,
+  "D_m": 10.0,
+  "levels": 2,
+  "floor_to_floor_m": 3.2,
+  "eave_m": 6.2,
+  "top_m": 8.3,
+  "roof": {
+   "type": "gable"
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 140.0,
+    "gross_m2": 140.0
+   },
+   {
+    "level": 1,
+    "rooms_m2": 140.0,
+    "gross_m2": 140.0
+   }
+  ],
+  "total_rooms_m2": 280.0,
+  "roof_plan_m2": 170.24
+ },
+ "room_schedule": [
+  {
+   "id": "CH-LIV",
+   "name": "Living and dining",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 80.0,
+   "schedule_m2": 80.0,
+   "dims_m": [
+    8.0,
+    10.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "CH-KIT",
+   "name": "Kitchen",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 24.0,
+   "schedule_m2": 24.0,
+   "dims_m": [
+    6.0,
+    4.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "CH-BA",
+   "name": "Bathroom (accessible)",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 18.0,
+   "schedule_m2": 18.0,
+   "dims_m": [
+    6.0,
+    3.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "CH-ST",
+   "name": "Stair",
+   "level": 0,
+   "kind": "stair",
+   "area_m2": 18.0,
+   "schedule_m2": 18.0,
+   "dims_m": [
+    6.0,
+    3.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "CH-PB",
+   "name": "Primary bedroom",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 48.0,
+   "schedule_m2": 48.0,
+   "dims_m": [
+    8.0,
+    6.0
+   ],
+   "ceiling_m": 2.7,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "CH-PBA",
+   "name": "Primary bathroom",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 32.0,
+   "schedule_m2": 32.0,
+   "dims_m": [
+    8.0,
+    4.0
+   ],
+   "ceiling_m": 2.7,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "CH-B2",
+   "name": "Bedroom 2",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 24.0,
+   "schedule_m2": 24.0,
+   "dims_m": [
+    6.0,
+    4.0
+   ],
+   "ceiling_m": 2.7,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "CH-LND",
+   "name": "Landing and study",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 18.0,
+   "schedule_m2": 18.0,
+   "dims_m": [
+    6.0,
+    3.0
+   ],
+   "ceiling_m": 2.7,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "CH-UST",
+   "name": "Stair",
+   "level": 1,
+   "kind": "stair",
+   "area_m2": 18.0,
+   "schedule_m2": 18.0,
+   "dims_m": [
+    6.0,
+    3.0
+   ],
+   "ceiling_m": 2.7,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": "bm-program/m-chalets/chalet:D01",
+   "level": 0,
+   "between": [
+    "CH-LIV",
+    "ext:front"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -3.0,
+    -5.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D02",
+   "source_id": "bm-program/m-chalets/chalet:D02",
+   "level": 0,
+   "between": [
+    "CH-LIV",
+    "CH-KIT"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    1.0,
+    -3.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D03",
+   "source_id": "bm-program/m-chalets/chalet:D03",
+   "level": 0,
+   "between": [
+    "CH-LIV",
+    "CH-BA"
+   ],
+   "class": "accessible",
+   "leaf": "pocket",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    1.0,
+    0.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D04",
+   "source_id": "bm-program/m-chalets/chalet:D04",
+   "level": 0,
+   "between": [
+    "CH-LIV",
+    "CH-ST"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    1.0,
+    3.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D05",
+   "source_id": "bm-program/m-chalets/chalet:D05",
+   "level": 0,
+   "between": [
+    "CH-KIT",
+    "ext:right"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    7.0,
+    -3.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D06",
+   "source_id": "bm-program/m-chalets/chalet:D06",
+   "level": 1,
+   "between": [
+    "CH-UST",
+    "CH-LND"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    4.0,
+    2.0
+   ],
+   "z_m": 3.2,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D07",
+   "source_id": "bm-program/m-chalets/chalet:D07",
+   "level": 1,
+   "between": [
+    "CH-LND",
+    "CH-B2"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    4.0,
+    -1.0
+   ],
+   "z_m": 3.2,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D08",
+   "source_id": "bm-program/m-chalets/chalet:D08",
+   "level": 1,
+   "between": [
+    "CH-LND",
+    "CH-PB"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    1.0,
+    0.0
+   ],
+   "z_m": 3.2,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D09",
+   "source_id": "bm-program/m-chalets/chalet:D09",
+   "level": 1,
+   "between": [
+    "CH-PB",
+    "CH-PBA"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -3.0,
+    1.0
+   ],
+   "z_m": 3.2,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  }
+ ],
+ "window_schedule": [
+  {
+   "id": "W01",
+   "room": "CH-LIV",
+   "level": 0,
+   "facade": "front",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -3.0,
+    -5.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W02",
+   "room": "CH-LIV",
+   "level": 0,
+   "facade": "back",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -3.0,
+    5.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W03",
+   "room": "CH-LIV",
+   "level": 0,
+   "facade": "left",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -7.0,
+    0.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W04",
+   "room": "CH-KIT",
+   "level": 0,
+   "facade": "front",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    4.0,
+    -5.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W05",
+   "room": "CH-KIT",
+   "level": 0,
+   "facade": "right",
+   "width_m": 1.6,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    7.0,
+    -3.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W06",
+   "room": "CH-PB",
+   "level": 1,
+   "facade": "front",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -3.0,
+    -5.0
+   ],
+   "z_sill_m": 4.1,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W07",
+   "room": "CH-PB",
+   "level": 1,
+   "facade": "left",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -7.0,
+    -2.0
+   ],
+   "z_sill_m": 4.1,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W08",
+   "room": "CH-B2",
+   "level": 1,
+   "facade": "front",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    4.0,
+    -5.0
+   ],
+   "z_sill_m": 4.1,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W09",
+   "room": "CH-B2",
+   "level": 1,
+   "facade": "right",
+   "width_m": 1.6,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    7.0,
+    -3.0
+   ],
+   "z_sill_m": 4.1,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W10",
+   "room": "CH-LND",
+   "level": 1,
+   "facade": "right",
+   "width_m": 1.2,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    7.0,
+    0.5
+   ],
+   "z_sill_m": 4.1,
+   "glazing": "insulated, one tempered pane (WUI)"
+  }
+ ],
+ "walls_by_level": [
+  [
+   {
+    "a": [
+     -7.0,
+     -5.0
+    ],
+    "b": [
+     1.0,
+     -5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     1.0,
+     -5.0
+    ],
+    "b": [
+     1.0,
+     -1.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     1.0,
+     -1.0
+    ],
+    "b": [
+     1.0,
+     2.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     1.0,
+     2.0
+    ],
+    "b": [
+     1.0,
+     5.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     1.0,
+     5.0
+    ],
+    "b": [
+     -7.0,
+     5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     -7.0,
+     5.0
+    ],
+    "b": [
+     -7.0,
+     -5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     1.0,
+     -5.0
+    ],
+    "b": [
+     7.0,
+     -5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     7.0,
+     -5.0
+    ],
+    "b": [
+     7.0,
+     -1.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     7.0,
+     -1.0
+    ],
+    "b": [
+     1.0,
+     -1.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     7.0,
+     -1.0
+    ],
+    "b": [
+     7.0,
+     2.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     7.0,
+     2.0
+    ],
+    "b": [
+     1.0,
+     2.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     7.0,
+     2.0
+    ],
+    "b": [
+     7.0,
+     5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     7.0,
+     5.0
+    ],
+    "b": [
+     1.0,
+     5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   }
+  ],
+  [
+   {
+    "a": [
+     -7.0,
+     -5.0
+    ],
+    "b": [
+     1.0,
+     -5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     1.0,
+     -5.0
+    ],
+    "b": [
+     1.0,
+     -1.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     1.0,
+     -1.0
+    ],
+    "b": [
+     1.0,
+     1.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     1.0,
+     1.0
+    ],
+    "b": [
+     -7.0,
+     1.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     -7.0,
+     1.0
+    ],
+    "b": [
+     -7.0,
+     -5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     1.0,
+     1.0
+    ],
+    "b": [
+     1.0,
+     2.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     1.0,
+     2.0
+    ],
+    "b": [
+     1.0,
+     5.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     1.0,
+     5.0
+    ],
+    "b": [
+     -7.0,
+     5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     -7.0,
+     5.0
+    ],
+    "b": [
+     -7.0,
+     1.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     1.0,
+     -5.0
+    ],
+    "b": [
+     7.0,
+     -5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     7.0,
+     -5.0
+    ],
+    "b": [
+     7.0,
+     -1.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     7.0,
+     -1.0
+    ],
+    "b": [
+     1.0,
+     -1.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     7.0,
+     -1.0
+    ],
+    "b": [
+     7.0,
+     2.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     7.0,
+     2.0
+    ],
+    "b": [
+     1.0,
+     2.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     7.0,
+     2.0
+    ],
+    "b": [
+     7.0,
+     5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     7.0,
+     5.0
+    ],
+    "b": [
+     1.0,
+     5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   }
+  ]
+ ],
+ "furniture": {
+  "CH-LIV": [
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -5.8,
+     -3.8,
+     -4.0,
+     -2.9
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -5.8,
+     -1.4,
+     -4.0,
+     -0.5
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -5.8,
+     1.0,
+     -4.0,
+     1.9
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -2.8,
+     -1.4,
+     -1.0,
+     -0.5
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -2.8,
+     1.0,
+     -1.0,
+     1.9
+    ]
+   }
+  ],
+  "CH-KIT": [
+   {
+    "kind": "counter",
+    "bbox_m": [
+     2.0,
+     -1.77,
+     6.0,
+     -1.12
+    ]
+   },
+   {
+    "kind": "counter",
+    "bbox_m": [
+     1.75,
+     -4.88,
+     6.25,
+     -4.23
+    ]
+   }
+  ],
+  "CH-BA": [
+   {
+    "kind": "wc",
+    "bbox_m": [
+     3.775,
+     1.18,
+     4.225,
+     1.88
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     1.12,
+     1.4,
+     1.72,
+     1.88
+    ]
+   },
+   {
+    "kind": "shower",
+    "bbox_m": [
+     4.42,
+     0.98,
+     5.92,
+     1.88
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     4.0,
+     0.5
+    ],
+    "r": 0.7625
+   }
+  ],
+  "CH-PB": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     -6.88,
+     -1.22,
+     -5.28,
+     0.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -5.08,
+     0.43,
+     -4.58,
+     0.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -4.48,
+     0.43,
+     -3.98,
+     0.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     -3.9,
+     -4.88,
+     -2.1,
+     -4.28
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -2.08,
+     0.08,
+     -1.28,
+     0.88
+    ]
+   }
+  ],
+  "CH-PBA": [
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -3.225,
+     4.18,
+     -2.775,
+     4.88
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -6.88,
+     4.4,
+     -6.28,
+     4.88
+    ]
+   },
+   {
+    "kind": "shower",
+    "bbox_m": [
+     -6.28,
+     3.98,
+     -4.78,
+     4.88
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     -3.0,
+     3.0
+    ],
+    "r": 0.7625
+   }
+  ],
+  "CH-B2": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     1.12,
+     -3.22,
+     2.72,
+     -1.12
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     5.02,
+     -1.57,
+     5.52,
+     -1.12
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     5.62,
+     -1.57,
+     6.12,
+     -1.12
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     3.1,
+     -4.88,
+     4.9,
+     -4.28
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     1.12,
+     -4.88,
+     1.92,
+     -4.08
+    ]
+   }
+  ],
+  "CH-LND": [
+   {
+    "kind": "sofa",
+    "bbox_m": [
+     5.98,
+     -0.6,
+     6.88,
+     1.6
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     1.12,
+     1.08,
+     1.92,
+     1.88
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     2.02,
+     1.08,
+     2.82,
+     1.88
+    ]
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 9,
+  "items": 28,
+  "dropped": [
+   "CH-LIV:table6"
+  ],
+  "door_zone_conflicts": 0
+ },
+ "structure": {
+  "max_clear_span_m": 8.0,
+  "governing_room": "CH-LIV",
+  "concept_system": "glulam beams on a 4.8 / 7.8 m Fibonacci grid",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [
+   "CH-KIT",
+   "CH-BA",
+   "CH-PBA"
+  ],
+  "plumbing_core_centroid_m": [
+   1.67,
+   0.17
+  ],
+  "mechanical_rooms": [
+   "none scheduled: heat pump and battery to an exterior enclosure or the package energy room"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 170.2,
+   "yield_litres_per_100mm_rain": 14470.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 92.3,
+    "normal": [
+     0.0,
+     -0.387,
+     0.922
+    ]
+   },
+   {
+    "face": 1,
+    "area_m2": 92.3,
+    "normal": [
+     -0.0,
+     0.387,
+     0.922
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "stone base (uphill side earth-sheltered)",
+   "assembly": "stabilised rammed earth or earth block, insulated cavity",
+   "wui": "non-combustible",
+   "note": "thermal mass; engineered mix and seismic reinforcement required",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "dark timber",
+   "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+   "wui": "CBC Ch. 7A / CRC R337 compliant product or heavy timber dimensions",
+   "note": "reclaimed ranch oak only where arborist-approved",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "dark zinc",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry": {
+  "envelope": {
+   "ratio": 1.4,
+   "nearest": "1:sqrt2",
+   "deviation_pct": -1.01
+  },
+  "partitions_on_golden_cuts": "0/2",
+  "room_dims_on_0.6m_module_pct": 62.5,
+  "rooms_near_canonical_ratio": 2
+ },
+ "accessibility": {
+  "accessible_entrances": [
+   "D01"
+  ],
+  "turning_circle_m": 1.525,
+  "door_clear_min_m": 0.815,
+  "note": "concept objectives (CBC 11A/11B per occupancy); verified by CASp at design development"
+ },
+ "stacked_doors": [],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-100.svg",
+  "A-101.svg",
+  "A-200.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg",
+  "A-501.svg"
+ ],
+ "model_dxf": "model.dxf"
+}

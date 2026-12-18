@@ -1,0 +1,861 @@
+{
+ "schema": "bm-arch-drawings/1",
+ "revision": "L58",
+ "id": "bm-program/d-healing/kitchen-hall",
+ "package": "bm-program/d-healing",
+ "name": "Kitchen and gathering hall",
+ "use": "retreat kitchen and dining (accessory)",
+ "source": "phase2-designs-v46.json @ 9b17b42",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 26.0,
+  "D_m": 14.0,
+  "levels": 1,
+  "floor_to_floor_m": 4.0,
+  "eave_m": 3.8,
+  "top_m": 6.74,
+  "roof": {
+   "type": "gable"
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 364.0,
+    "gross_m2": 364.0
+   }
+  ],
+  "total_rooms_m2": 364.0,
+  "roof_plan_m2": 413.44
+ },
+ "room_schedule": [
+  {
+   "id": "KH-HAL",
+   "name": "Dining and gathering hall",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 224.0,
+   "schedule_m2": 224.0,
+   "dims_m": [
+    16.0,
+    14.0
+   ],
+   "ceiling_m": 3.5,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "KH-WC",
+   "name": "Restrooms (accessible)",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 40.0,
+   "schedule_m2": 40.0,
+   "dims_m": [
+    10.0,
+    4.0
+   ],
+   "ceiling_m": 3.5,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "KH-KIT",
+   "name": "Farm-to-table kitchen",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 70.0,
+   "schedule_m2": 70.0,
+   "dims_m": [
+    10.0,
+    7.0
+   ],
+   "ceiling_m": 3.5,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "KH-STO",
+   "name": "Cold and dry store",
+   "level": 0,
+   "kind": "cold",
+   "area_m2": 30.0,
+   "schedule_m2": 30.0,
+   "dims_m": [
+    10.0,
+    3.0
+   ],
+   "ceiling_m": 3.5,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": "bm-program/d-healing/kitchen-hall:D01",
+   "level": 0,
+   "between": [
+    "KH-HAL",
+    "ext:front"
+   ],
+   "class": "public",
+   "leaf": "pair",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -5.0,
+    -7.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D02",
+   "source_id": "bm-program/d-healing/kitchen-hall:D02",
+   "level": 0,
+   "between": [
+    "KH-HAL",
+    "ext:back"
+   ],
+   "class": "double",
+   "leaf": "sliding",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -5.0,
+    7.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D03",
+   "source_id": "bm-program/d-healing/kitchen-hall:D03",
+   "level": 0,
+   "between": [
+    "KH-HAL",
+    "KH-WC"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    3.0,
+    -5.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D04",
+   "source_id": "bm-program/d-healing/kitchen-hall:D04",
+   "level": 0,
+   "between": [
+    "KH-HAL",
+    "KH-KIT"
+   ],
+   "class": "double",
+   "leaf": "swing",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    3.0,
+    0.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D05",
+   "source_id": "bm-program/d-healing/kitchen-hall:D05",
+   "level": 0,
+   "between": [
+    "KH-KIT",
+    "KH-STO"
+   ],
+   "class": "standard",
+   "leaf": "insulated",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    8.0,
+    4.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D06",
+   "source_id": "bm-program/d-healing/kitchen-hall:D06",
+   "level": 0,
+   "between": [
+    "KH-STO",
+    "ext:back"
+   ],
+   "class": "double",
+   "leaf": "hinged",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    8.0,
+    7.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D07",
+   "source_id": "bm-program/d-healing/kitchen-hall:D07",
+   "level": 0,
+   "between": [
+    "KH-KIT",
+    "ext:right"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    13.0,
+    0.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  }
+ ],
+ "window_schedule": [
+  {
+   "id": "W01",
+   "room": "KH-HAL",
+   "level": 0,
+   "facade": "front",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -5.0,
+    -7.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W02",
+   "room": "KH-HAL",
+   "level": 0,
+   "facade": "back",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -5.0,
+    7.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W03",
+   "room": "KH-HAL",
+   "level": 0,
+   "facade": "left",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -13.0,
+    0.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  }
+ ],
+ "walls_by_level": [
+  [
+   {
+    "a": [
+     -13.0,
+     -7.0
+    ],
+    "b": [
+     3.0,
+     -7.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     3.0,
+     -7.0
+    ],
+    "b": [
+     3.0,
+     -3.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     3.0,
+     -3.0
+    ],
+    "b": [
+     3.0,
+     4.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     3.0,
+     4.0
+    ],
+    "b": [
+     3.0,
+     7.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     3.0,
+     7.0
+    ],
+    "b": [
+     -13.0,
+     7.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     -13.0,
+     7.0
+    ],
+    "b": [
+     -13.0,
+     -7.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     3.0,
+     -7.0
+    ],
+    "b": [
+     13.0,
+     -7.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     13.0,
+     -7.0
+    ],
+    "b": [
+     13.0,
+     -3.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     13.0,
+     -3.0
+    ],
+    "b": [
+     3.0,
+     -3.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     13.0,
+     -3.0
+    ],
+    "b": [
+     13.0,
+     4.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     13.0,
+     4.0
+    ],
+    "b": [
+     3.0,
+     4.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     13.0,
+     4.0
+    ],
+    "b": [
+     13.0,
+     7.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     13.0,
+     7.0
+    ],
+    "b": [
+     3.0,
+     7.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   }
+  ]
+ ],
+ "furniture": {
+  "KH-HAL": [
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -11.8,
+     -5.8,
+     -10.0,
+     -4.9
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -11.8,
+     -3.4,
+     -10.0,
+     -2.5
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -11.8,
+     -1.0,
+     -10.0,
+     -0.1
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -11.8,
+     1.4,
+     -10.0,
+     2.3
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -11.8,
+     3.8,
+     -10.0,
+     4.7
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -8.8,
+     -5.8,
+     -7.0,
+     -4.9
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -8.8,
+     -3.4,
+     -7.0,
+     -2.5
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -8.8,
+     -1.0,
+     -7.0,
+     -0.1
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -8.8,
+     1.4,
+     -7.0,
+     2.3
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -8.8,
+     3.8,
+     -7.0,
+     4.7
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -5.8,
+     -3.4,
+     -4.0,
+     -2.5
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -5.8,
+     -1.0,
+     -4.0,
+     -0.1
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -5.8,
+     1.4,
+     -4.0,
+     2.3
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -5.8,
+     3.8,
+     -4.0,
+     4.7
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -2.8,
+     -5.8,
+     -1.0,
+     -4.9
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -2.8,
+     -3.4,
+     -1.0,
+     -2.5
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -2.8,
+     -1.0,
+     -1.0,
+     -0.1
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -2.8,
+     1.4,
+     -1.0,
+     2.3
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -2.8,
+     3.8,
+     -1.0,
+     4.7
+    ]
+   }
+  ],
+  "KH-WC": [
+   {
+    "kind": "wc",
+    "bbox_m": [
+     7.775,
+     -3.82,
+     8.225,
+     -3.12
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     3.12,
+     -3.6,
+     3.72,
+     -3.12
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     8.0,
+     -5.0
+    ],
+    "r": 0.7625
+   }
+  ],
+  "KH-KIT": [
+   {
+    "kind": "counter",
+    "bbox_m": [
+     5.0,
+     -2.88,
+     11.0,
+     -2.23
+    ]
+   },
+   {
+    "kind": "island",
+    "bbox_m": [
+     6.8,
+     0.0,
+     9.2,
+     1.0
+    ]
+   }
+  ],
+  "KH-STO": [
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     3.12,
+     4.12,
+     7.12,
+     4.72
+    ]
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 4,
+  "items": 25,
+  "dropped": [
+   "KH-HAL:table6",
+   "KH-KIT:counter"
+  ],
+  "door_zone_conflicts": 0
+ },
+ "structure": {
+  "max_clear_span_m": 14.0,
+  "governing_room": "KH-HAL",
+  "concept_system": "glulam trusses or portal frames at 4.8 m centres",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [
+   "KH-WC",
+   "KH-KIT"
+  ],
+  "plumbing_core_centroid_m": [
+   8.0,
+   -2.25
+  ],
+  "mechanical_rooms": [
+   "none scheduled: heat pump and battery to an exterior enclosure or the package energy room"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 413.4,
+   "yield_litres_per_100mm_rain": 35142.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 224.2,
+    "normal": [
+     0.0,
+     -0.387,
+     0.922
+    ]
+   },
+   {
+    "face": 1,
+    "area_m2": 224.2,
+    "normal": [
+     -0.0,
+     0.387,
+     0.922
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "clay plaster",
+   "assembly": "clay or lime plaster on mineral board / masonry",
+   "wui": "non-combustible finish",
+   "note": "vapour-open; breathable interior finish",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "oak",
+   "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+   "wui": "CBC Ch. 7A / CRC R337 compliant product or heavy timber dimensions",
+   "note": "reclaimed ranch oak only where arborist-approved",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "zinc",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "terracotta floor",
+   "assembly": "to be specified",
+   "wui": "verify",
+   "note": "",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry": {
+  "envelope": {
+   "ratio": 1.8571,
+   "nearest": "1:sqrt3",
+   "deviation_pct": 7.22
+  },
+  "partitions_on_golden_cuts": "1/2",
+  "room_dims_on_0.6m_module_pct": 12.5,
+  "rooms_near_canonical_ratio": 1
+ },
+ "accessibility": {
+  "accessible_entrances": [
+   "D01",
+   "D02",
+   "D06"
+  ],
+  "turning_circle_m": 1.525,
+  "door_clear_min_m": 0.815,
+  "note": "concept objectives (CBC 11A/11B per occupancy); verified by CASp at design development"
+ },
+ "stacked_doors": [],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-100.svg",
+  "A-200.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg"
+ ],
+ "model_dxf": "model.dxf"
+}

@@ -1,0 +1,407 @@
+{
+ "schema": "bm-arch-drawings/1",
+ "revision": "L58",
+ "id": "bm-program/h-greenhouses/gh1",
+ "package": "bm-program/h-market-farm",
+ "name": "Greenhouse 1",
+ "use": "agricultural structure",
+ "source": "phase1-massing-v46.json @ 9b17b42",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 31.25,
+  "D_m": 9.6,
+  "levels": 1,
+  "floor_to_floor_m": 3.2,
+  "eave_m": 2.6,
+  "top_m": 4.6,
+  "roof": {
+   "type": "vault"
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 300.0,
+    "gross_m2": 300.0
+   }
+  ],
+  "total_rooms_m2": 300.0,
+  "roof_plan_m2": 311.52
+ },
+ "room_schedule": [
+  {
+   "id": "GH-01",
+   "name": "Greenhouse 1",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 300.0,
+   "schedule_m2": 300.0,
+   "dims_m": [
+    31.25,
+    9.6
+   ],
+   "ceiling_m": 2.3,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": "bm-program/h-greenhouses/gh1:D01",
+   "level": 0,
+   "between": [
+    "GH-01",
+    "ext:left"
+   ],
+   "class": "double",
+   "leaf": "sliding",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -15.625,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D02",
+   "source_id": "bm-program/h-greenhouses/gh1:D02",
+   "level": 0,
+   "between": [
+    "GH-01",
+    "ext:right"
+   ],
+   "class": "double",
+   "leaf": "sliding",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    15.625,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  }
+ ],
+ "window_schedule": [
+  {
+   "id": "W01",
+   "room": "GH-01",
+   "level": 0,
+   "facade": "front",
+   "width_m": 30.85,
+   "sill_m": 0.0,
+   "head_m": 2.3,
+   "height_m": 2.3,
+   "at_xy": [
+    0.0,
+    -4.8
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W02",
+   "room": "GH-01",
+   "level": 0,
+   "facade": "back",
+   "width_m": 30.85,
+   "sill_m": 0.0,
+   "head_m": 2.3,
+   "height_m": 2.3,
+   "at_xy": [
+    0.0,
+    4.8
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W03",
+   "room": "GH-01",
+   "level": 0,
+   "facade": "left",
+   "width_m": 9.2,
+   "sill_m": 0.0,
+   "head_m": 2.3,
+   "height_m": 2.3,
+   "at_xy": [
+    -15.625,
+    0.0
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W04",
+   "room": "GH-01",
+   "level": 0,
+   "facade": "right",
+   "width_m": 9.2,
+   "sill_m": 0.0,
+   "head_m": 2.3,
+   "height_m": 2.3,
+   "at_xy": [
+    15.625,
+    0.0
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  }
+ ],
+ "walls_by_level": [
+  [
+   {
+    "a": [
+     -15.625,
+     -4.8
+    ],
+    "b": [
+     15.625,
+     -4.8
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     15.625,
+     -4.8
+    ],
+    "b": [
+     15.625,
+     4.8
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     15.625,
+     4.8
+    ],
+    "b": [
+     -15.625,
+     4.8
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     -15.625,
+     4.8
+    ],
+    "b": [
+     -15.625,
+     -4.8
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   }
+  ]
+ ],
+ "furniture": {
+  "GH-01": [
+   {
+    "kind": "bench",
+    "bbox_m": [
+     -14.725,
+     -3.9,
+     14.725,
+     -2.7
+    ]
+   },
+   {
+    "kind": "bench",
+    "bbox_m": [
+     -14.725,
+     2.4,
+     14.725,
+     3.6
+    ]
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 1,
+  "items": 2,
+  "dropped": [
+   "GH-01:bench",
+   "GH-01:bench"
+  ],
+  "door_zone_conflicts": 0
+ },
+ "structure": {
+  "max_clear_span_m": 9.6,
+  "governing_room": "GH-01",
+  "concept_system": "glulam beams on a 4.8 / 7.8 m Fibonacci grid",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [],
+  "plumbing_core_centroid_m": null,
+  "mechanical_rooms": [
+   "none scheduled: heat pump and battery to an exterior enclosure or the package energy room"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 311.5,
+   "yield_litres_per_100mm_rain": 26479.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 27.5,
+    "normal": [
+     0.0,
+     -0.902,
+     0.431
+    ]
+   },
+   {
+    "face": 1,
+    "area_m2": 39.8,
+    "normal": [
+     0.0,
+     -0.529,
+     0.849
+    ]
+   },
+   {
+    "face": 2,
+    "area_m2": 52.5,
+    "normal": [
+     0.0,
+     -0.268,
+     0.963
+    ]
+   },
+   {
+    "face": 3,
+    "area_m2": 59.8,
+    "normal": [
+     0.0,
+     -0.083,
+     0.997
+    ]
+   },
+   {
+    "face": 4,
+    "area_m2": 59.8,
+    "normal": [
+     -0.0,
+     0.083,
+     0.997
+    ]
+   },
+   {
+    "face": 5,
+    "area_m2": 52.5,
+    "normal": [
+     -0.0,
+     0.268,
+     0.963
+    ]
+   },
+   {
+    "face": 6,
+    "area_m2": 39.8,
+    "normal": [
+     -0.0,
+     0.529,
+     0.849
+    ]
+   },
+   {
+    "face": 7,
+    "area_m2": 27.5,
+    "normal": [
+     -0.0,
+     0.902,
+     0.431
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "galvanised steel hoops",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "polycarbonate (Class A covering TBC)",
+   "assembly": "insulated glazing, one tempered pane (WUI); greenhouse: tempered glass or twin-wall polycarbonate per occupancy",
+   "wui": "tempered / fire-rated glazing per Ch. 7A",
+   "note": "bird-safe frit on large panes",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry": {
+  "envelope": {
+   "ratio": 3.2552,
+   "nearest": "1:3",
+   "deviation_pct": 8.51
+  },
+  "partitions_on_golden_cuts": "0/2",
+  "room_dims_on_0.6m_module_pct": 50.0,
+  "rooms_near_canonical_ratio": 0
+ },
+ "accessibility": {
+  "accessible_entrances": [
+   "D01",
+   "D02"
+  ],
+  "turning_circle_m": 1.525,
+  "door_clear_min_m": 0.815,
+  "note": "concept objectives (CBC 11A/11B per occupancy); verified by CASp at design development"
+ },
+ "stacked_doors": [],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-100.svg",
+  "A-200.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg"
+ ],
+ "model_dxf": "model.dxf"
+}

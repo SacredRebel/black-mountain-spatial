@@ -1,0 +1,340 @@
+{
+ "schema": "bm-arch-handoff/1+l58",
+ "revision": "L58",
+ "consumer": "L08 Codex (authoritative Blender production)",
+ "do_not": [
+  "overwrite production masters",
+  "treat any package as placed or approved"
+ ],
+ "build_rules": [
+  "Rebuild each type from drawings/<pkg>/<type>/drawings.json: walls_by_level (centrelines, thickness_m), room_schedule, door_schedule (at_xy, z_m, normal, clear sizes), window_schedule (z_sill_m, head), envelope.roof.",
+  "Instances: index.json packages[].types[].instances share one type; place by package_position.",
+  "Prototypes (bm-l58/*) carry polygon rooms and a composite roof (pyramids with oculus, bands, flat); geometry parameters are in drawings.json.geometry.",
+  "Frame: building local, m, Z up, front -Y; glTF (x, z, -y). Not georeferenced."
+ ],
+ "acceptance": [
+  "bounds equal envelope W/D within 0.05 m (prototypes: polygon extents)",
+  "every door in door_schedule present with clear width >= clear_width_m at z_m",
+  "door probes filtered by z (stacked_doors lists same-xy doors on different levels)",
+  "bmprod floating / intersection checks: 0 unclassified rows",
+  "route test from each experience entrance at 0.3 / 1.0 / 1.7 m"
+ ],
+ "types": [
+  {
+   "package": "bm-program/l-farm-stand",
+   "type": "bm-program/l-farm-stand/stand",
+   "count": 1,
+   "instances": [
+    "bm-program/l-farm-stand/stand"
+   ]
+  },
+  {
+   "package": "bm-program/l-trailhead",
+   "type": "bm-program/l-trailhead/restroom",
+   "count": 1,
+   "instances": [
+    "bm-program/l-trailhead/restroom"
+   ]
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-market-barn/barn",
+   "count": 1,
+   "instances": [
+    "bm-program/h-market-barn/barn"
+   ]
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-packing/shed",
+   "count": 1,
+   "instances": [
+    "bm-program/h-packing/shed"
+   ]
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-greenhouses/gh1",
+   "count": 1,
+   "instances": [
+    "bm-program/h-greenhouses/gh1"
+   ]
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-greenhouses/gh2",
+   "count": 1,
+   "instances": [
+    "bm-program/h-greenhouses/gh2"
+   ]
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-greenhouses/gh3",
+   "count": 1,
+   "instances": [
+    "bm-program/h-greenhouses/gh3"
+   ]
+  },
+  {
+   "package": "bm-program/i-farmworker-homes",
+   "type": "bm-program/i-farmworker-homes/home1",
+   "count": 2,
+   "instances": [
+    "bm-program/i-farmworker-homes/home1",
+    "bm-program/i-farmworker-homes/home2"
+   ]
+  },
+  {
+   "package": "bm-program/i-farmworker-homes",
+   "type": "bm-program/i-farmworker-homes/home3",
+   "count": 2,
+   "instances": [
+    "bm-program/i-farmworker-homes/home3",
+    "bm-program/i-farmworker-homes/home4"
+   ]
+  },
+  {
+   "package": "bm-program/i-farmworker-homes",
+   "type": "bm-program/i-farmworker-homes/shared",
+   "count": 1,
+   "instances": [
+    "bm-program/i-farmworker-homes/shared"
+   ]
+  },
+  {
+   "package": "bm-program/n-private-stable",
+   "type": "bm-program/n-private-stable/stable",
+   "count": 1,
+   "instances": [
+    "bm-program/n-private-stable/stable"
+   ]
+  },
+  {
+   "package": "bm-program/n-private-stable",
+   "type": "bm-program/n-private-stable/hay-barn",
+   "count": 1,
+   "instances": [
+    "bm-program/n-private-stable/hay-barn"
+   ]
+  },
+  {
+   "package": "bm-program/k-accessory-energy",
+   "type": "bm-program/k-accessory-energy/enclosure",
+   "count": 1,
+   "instances": [
+    "bm-program/k-accessory-energy/enclosure"
+   ]
+  },
+  {
+   "package": "bm-program/r-trails-and-stations",
+   "type": "bm-program/r-trails-and-stations/station",
+   "count": 1,
+   "instances": [
+    "bm-program/r-trails-and-stations/station"
+   ]
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/lodge",
+   "count": 1,
+   "instances": [
+    "bm-program/c-retreat/lodge"
+   ]
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/spa",
+   "count": 1,
+   "instances": [
+    "bm-program/c-retreat/spa"
+   ]
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/cabin01",
+   "count": 12,
+   "instances": [
+    "bm-program/c-retreat/cabin01",
+    "bm-program/c-retreat/cabin02",
+    "bm-program/c-retreat/cabin03",
+    "bm-program/c-retreat/cabin04",
+    "bm-program/c-retreat/cabin05",
+    "bm-program/c-retreat/cabin06",
+    "bm-program/c-retreat/cabin07",
+    "bm-program/c-retreat/cabin08",
+    "bm-program/c-retreat/cabin09",
+    "bm-program/c-retreat/cabin10",
+    "bm-program/c-retreat/cabin11",
+    "bm-program/c-retreat/cabin12"
+   ]
+  },
+  {
+   "package": "bm-program/d-healing",
+   "type": "bm-program/d-healing/kitchen-hall",
+   "count": 1,
+   "instances": [
+    "bm-program/d-healing/kitchen-hall"
+   ]
+  },
+  {
+   "package": "bm-program/d-healing",
+   "type": "bm-program/d-healing/pav1",
+   "count": 3,
+   "instances": [
+    "bm-program/d-healing/pav1",
+    "bm-program/d-healing/pav2",
+    "bm-program/d-healing/pav3"
+   ]
+  },
+  {
+   "package": "bm-program/e-retreat",
+   "type": "bm-program/e-retreat/hall",
+   "count": 1,
+   "instances": [
+    "bm-program/e-retreat/hall"
+   ]
+  },
+  {
+   "package": "bm-program/e-retreat",
+   "type": "bm-program/e-retreat/cabin01",
+   "count": 6,
+   "instances": [
+    "bm-program/e-retreat/cabin01",
+    "bm-program/e-retreat/cabin02",
+    "bm-program/e-retreat/cabin03",
+    "bm-program/e-retreat/cabin04",
+    "bm-program/e-retreat/cabin05",
+    "bm-program/e-retreat/cabin06"
+   ]
+  },
+  {
+   "package": "bm-program/f-majestic",
+   "type": "bm-program/f-majestic/stage-b",
+   "count": 1,
+   "instances": [
+    "bm-program/f-majestic/stage-b"
+   ]
+  },
+  {
+   "package": "bm-program/f-majestic",
+   "type": "bm-program/f-majestic/support",
+   "count": 1,
+   "instances": [
+    "bm-program/f-majestic/support"
+   ]
+  },
+  {
+   "package": "bm-program/j-partner",
+   "type": "bm-program/j-partner/hall",
+   "count": 1,
+   "instances": [
+    "bm-program/j-partner/hall"
+   ]
+  },
+  {
+   "package": "bm-program/l-arrival",
+   "type": "bm-program/l-arrival/visitor",
+   "count": 1,
+   "instances": [
+    "bm-program/l-arrival/visitor"
+   ]
+  },
+  {
+   "package": "bm-program/m-chalets",
+   "type": "bm-program/m-chalets/chalet",
+   "count": 1,
+   "instances": [
+    "bm-program/m-chalets/chalet"
+   ]
+  },
+  {
+   "package": "bm-program/b-pods",
+   "type": "bm-program/b-pods/pod",
+   "count": 1,
+   "instances": [
+    "bm-program/b-pods/pod"
+   ]
+  },
+  {
+   "package": "bm-program/n-equestrian",
+   "type": "bm-program/n-equestrian/arena",
+   "count": 1,
+   "instances": [
+    "bm-program/n-equestrian/arena"
+   ]
+  },
+  {
+   "package": "bm-program/o-water",
+   "type": "bm-program/o-water/boathouse",
+   "count": 1,
+   "instances": [
+    "bm-program/o-water/boathouse"
+   ]
+  },
+  {
+   "package": "bm-program/p-gardens",
+   "type": "bm-program/p-gardens/pavilion",
+   "count": 1,
+   "instances": [
+    "bm-program/p-gardens/pavilion"
+   ]
+  },
+  {
+   "package": "bm-program/p-gardens",
+   "type": "bm-program/p-gardens/gh1",
+   "count": 1,
+   "instances": [
+    "bm-program/p-gardens/gh1"
+   ]
+  },
+  {
+   "package": "bm-program/p-gardens",
+   "type": "bm-program/p-gardens/gh2",
+   "count": 1,
+   "instances": [
+    "bm-program/p-gardens/gh2"
+   ]
+  },
+  {
+   "package": "bm-program/q-research",
+   "type": "bm-program/q-research/shed",
+   "count": 1,
+   "instances": [
+    "bm-program/q-research/shed"
+   ]
+  },
+  {
+   "package": "bm-program/k-energy-hub",
+   "type": "bm-program/k-energy/hub",
+   "count": 1,
+   "instances": [
+    "bm-program/k-energy/hub"
+   ]
+  },
+  {
+   "package": "bm-l58/meditation",
+   "type": "bm-l58/meditation/pavilion",
+   "count": 1,
+   "instances": [
+    "bm-l58/meditation/pavilion"
+   ]
+  },
+  {
+   "package": "bm-l58/healing",
+   "type": "bm-l58/healing/cluster",
+   "count": 1,
+   "instances": [
+    "bm-l58/healing/cluster"
+   ]
+  },
+  {
+   "package": "bm-l58/council",
+   "type": "bm-l58/council/house",
+   "count": 1,
+   "instances": [
+    "bm-l58/council/house"
+   ]
+  }
+ ]
+}

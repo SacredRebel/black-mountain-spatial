@@ -1,0 +1,672 @@
+{
+ "schema": "bm-arch-drawings/1",
+ "revision": "L58",
+ "id": "bm-program/f-majestic/stage-b",
+ "package": "bm-program/f-majestic",
+ "name": "Sound stage B",
+ "use": "permanent filming facility",
+ "source": "phase2-designs-v46.json @ 9b17b42",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 44.0,
+  "D_m": 32.0,
+  "levels": 1,
+  "floor_to_floor_m": 14.0,
+  "eave_m": 14.0,
+  "top_m": 14.4,
+  "roof": {
+   "type": "flat"
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 1408.0,
+    "gross_m2": 1408.0
+   }
+  ],
+  "total_rooms_m2": 1408.0,
+  "roof_plan_m2": 1408.0
+ },
+ "room_schedule": [
+  {
+   "id": "SB-FLR",
+   "name": "Stage floor",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 1152.0,
+   "schedule_m2": 1152.0,
+   "dims_m": [
+    36.0,
+    32.0
+   ],
+   "ceiling_m": 13.7,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "SB-DOK",
+   "name": "Scene dock",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 96.0,
+   "schedule_m2": 96.0,
+   "dims_m": [
+    8.0,
+    12.0
+   ],
+   "ceiling_m": 13.7,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "SB-LCK",
+   "name": "Sound lock",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 32.0,
+   "schedule_m2": 32.0,
+   "dims_m": [
+    8.0,
+    4.0
+   ],
+   "ceiling_m": 13.7,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "SB-GRP",
+   "name": "Grip and electric",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 64.0,
+   "schedule_m2": 64.0,
+   "dims_m": [
+    8.0,
+    8.0
+   ],
+   "ceiling_m": 13.7,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "SB-CTL",
+   "name": "Stage control",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 64.0,
+   "schedule_m2": 64.0,
+   "dims_m": [
+    8.0,
+    8.0
+   ],
+   "ceiling_m": 13.7,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": "bm-program/f-majestic/stage-b:D01",
+   "level": 0,
+   "between": [
+    "SB-DOK",
+    "ext:right"
+   ],
+   "class": "vehicle",
+   "leaf": "roller",
+   "clear_width_m": 3.6,
+   "clear_height_m": 4.3,
+   "at_xy": [
+    22.0,
+    -10.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D02",
+   "source_id": "bm-program/f-majestic/stage-b:D02",
+   "level": 0,
+   "between": [
+    "SB-FLR",
+    "SB-DOK"
+   ],
+   "class": "vehicle",
+   "leaf": "elephant door",
+   "clear_width_m": 3.6,
+   "clear_height_m": 4.3,
+   "at_xy": [
+    14.0,
+    -10.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D03",
+   "source_id": "bm-program/f-majestic/stage-b:D03",
+   "level": 0,
+   "between": [
+    "SB-LCK",
+    "ext:right"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    22.0,
+    -2.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D04",
+   "source_id": "bm-program/f-majestic/stage-b:D04",
+   "level": 0,
+   "between": [
+    "SB-LCK",
+    "SB-FLR"
+   ],
+   "class": "double",
+   "leaf": "acoustic",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    14.0,
+    -2.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D05",
+   "source_id": "bm-program/f-majestic/stage-b:D05",
+   "level": 0,
+   "between": [
+    "SB-GRP",
+    "SB-FLR"
+   ],
+   "class": "double",
+   "leaf": "hinged",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    14.0,
+    4.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D06",
+   "source_id": "bm-program/f-majestic/stage-b:D06",
+   "level": 0,
+   "between": [
+    "SB-CTL",
+    "SB-FLR"
+   ],
+   "class": "accessible",
+   "leaf": "acoustic",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    14.0,
+    12.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D07",
+   "source_id": "bm-program/f-majestic/stage-b:D07",
+   "level": 0,
+   "between": [
+    "SB-FLR",
+    "ext:left"
+   ],
+   "class": "double",
+   "leaf": "acoustic",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -22.0,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  }
+ ],
+ "window_schedule": [],
+ "walls_by_level": [
+  [
+   {
+    "a": [
+     -22.0,
+     -16.0
+    ],
+    "b": [
+     14.0,
+     -16.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     14.0,
+     -16.0
+    ],
+    "b": [
+     14.0,
+     -4.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     14.0,
+     -4.0
+    ],
+    "b": [
+     14.0,
+     0.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     14.0,
+     0.0
+    ],
+    "b": [
+     14.0,
+     8.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     14.0,
+     8.0
+    ],
+    "b": [
+     14.0,
+     16.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     14.0,
+     16.0
+    ],
+    "b": [
+     -22.0,
+     16.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     -22.0,
+     16.0
+    ],
+    "b": [
+     -22.0,
+     -16.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     14.0,
+     -16.0
+    ],
+    "b": [
+     22.0,
+     -16.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     22.0,
+     -16.0
+    ],
+    "b": [
+     22.0,
+     -4.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     22.0,
+     -4.0
+    ],
+    "b": [
+     14.0,
+     -4.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     22.0,
+     -4.0
+    ],
+    "b": [
+     22.0,
+     0.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     22.0,
+     0.0
+    ],
+    "b": [
+     14.0,
+     0.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     22.0,
+     0.0
+    ],
+    "b": [
+     22.0,
+     8.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     22.0,
+     8.0
+    ],
+    "b": [
+     14.0,
+     8.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     22.0,
+     8.0
+    ],
+    "b": [
+     22.0,
+     16.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     22.0,
+     16.0
+    ],
+    "b": [
+     14.0,
+     16.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   }
+  ]
+ ],
+ "furniture": {
+  "SB-GRP": [
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     16.0,
+     7.28,
+     20.0,
+     7.88
+    ]
+   }
+  ],
+  "SB-CTL": [
+   {
+    "kind": "desk",
+    "bbox_m": [
+     14.9,
+     8.9,
+     16.5,
+     9.7
+    ]
+   },
+   {
+    "kind": "desk",
+    "bbox_m": [
+     14.9,
+     12.9,
+     16.5,
+     13.7
+    ]
+   },
+   {
+    "kind": "desk",
+    "bbox_m": [
+     17.5,
+     8.9,
+     19.1,
+     9.7
+    ]
+   },
+   {
+    "kind": "desk",
+    "bbox_m": [
+     17.5,
+     10.9,
+     19.1,
+     11.7
+    ]
+   },
+   {
+    "kind": "desk",
+    "bbox_m": [
+     17.5,
+     12.9,
+     19.1,
+     13.7
+    ]
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 5,
+  "items": 6,
+  "dropped": [
+   "SB-CTL:desk"
+  ],
+  "door_zone_conflicts": 0
+ },
+ "structure": {
+  "max_clear_span_m": 32.0,
+  "governing_room": "SB-FLR",
+  "concept_system": "long-span glulam arches or steel trusses with timber purlins",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [],
+  "plumbing_core_centroid_m": null,
+  "mechanical_rooms": [
+   "none scheduled: heat pump and battery to an exterior enclosure or the package energy room"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 1408.0,
+   "yield_litres_per_100mm_rain": 119680.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 1408.0,
+    "normal": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "limestone rainscreen",
+   "assembly": "clay or lime plaster on mineral board / masonry",
+   "wui": "non-combustible finish",
+   "note": "vapour-open; breathable interior finish",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "dark metal",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "acoustic block",
+   "assembly": "to be specified",
+   "wui": "verify",
+   "note": "",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry": {
+  "envelope": {
+   "ratio": 1.375,
+   "nearest": "1:sqrt2",
+   "deviation_pct": -2.77
+  },
+  "partitions_on_golden_cuts": "0/2",
+  "room_dims_on_0.6m_module_pct": 20.0,
+  "rooms_near_canonical_ratio": 3
+ },
+ "accessibility": {
+  "accessible_entrances": [
+   "D01",
+   "D03",
+   "D07"
+  ],
+  "turning_circle_m": 1.525,
+  "door_clear_min_m": 0.815,
+  "note": "concept objectives (CBC 11A/11B per occupancy); verified by CASp at design development"
+ },
+ "stacked_doors": [],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-100.svg",
+  "A-200.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg"
+ ],
+ "model_dxf": "model.dxf"
+}

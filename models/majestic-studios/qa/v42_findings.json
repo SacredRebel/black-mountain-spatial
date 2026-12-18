@@ -1,0 +1,4753 @@
+{
+ "schema": "bm-qa-classification/1",
+ "asset": "bm-estate/majestic-studios",
+ "method": "models/_qa/qa_analyse.py with the production's own validate-geometry params (bevel not evaluated)",
+ "runs": {
+  "base_c91ca45": {
+   "floating_warnings": 61,
+   "intersecting_pairs": 322,
+   "by_disposition": {
+    "open-classified": 3,
+    "fixed": 297,
+    "accepted": 83
+   },
+   "by_class": {
+    "intentional-lap": 2,
+    "design-defect": 297,
+    "method-artifact": 1,
+    "assembly-joint": 81,
+    "bearing-contact": 2
+   },
+   "findings": [
+    {
+     "check": "floating-object",
+     "object": "Level stage slab",
+     "severity": "warning",
+     "zmin_m": -0.15,
+     "gap_m": 0.1,
+     "nearest_below": "Visual slab and navigable site datum",
+     "class": "intentional-lap",
+     "disposition": "open-classified",
+     "note": "Building slab set 0.14 m into the forecourt datum slab (top -0.01); probe starts inside the datum. Not a defect."
+    },
+    {
+     "check": "floating-object",
+     "object": "Level production floor",
+     "severity": "warning",
+     "zmin_m": -0.12,
+     "gap_m": 0.13,
+     "nearest_below": "Visual slab and navigable site datum",
+     "class": "intentional-lap",
+     "disposition": "open-classified",
+     "note": "Building slab set 0.14 m into the forecourt datum slab (top -0.01); probe starts inside the datum. Not a defect."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.001",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.002",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.003",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.004",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.005",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.006",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.007",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.008",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.009",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.010",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.011",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.012",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.013",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.014",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.015",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.016",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.017",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.018",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.019",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.020",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.021",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.022",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.023",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.024",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.025",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.026",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.027",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.028",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.029",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.030",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.031",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.032",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.033",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.034",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.035",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.036",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.037",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.038",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.039",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.040",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.041",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.042",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.043",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.044",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.045",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.046",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Deep limestone façade fin.047",
+     "severity": "warning",
+     "zmin_m": 2.0,
+     "gap_m": 2.0,
+     "nearest_below": "walkable_ground",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins hung 2 m above grade on nothing; now bear on a cantilevered stone lintel."
+    },
+    {
+     "check": "floating-object",
+     "object": "Recess under façade cap",
+     "severity": "warning",
+     "zmin_m": 9.7135,
+     "gap_m": 0.1135,
+     "nearest_below": "Deep limestone façade fin.024",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Cap assembly floated over the fins / was sunk into its recess; now stacked fin > recess > cap."
+    },
+    {
+     "check": "floating-object",
+     "object": "Bronze façade cap",
+     "severity": "warning",
+     "zmin_m": 9.7935,
+     "gap_m": 0.08,
+     "nearest_below": "Recess under façade cap",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Cap assembly floated over the fins / was sunk into its recess; now stacked fin > recess > cap."
+    },
+    {
+     "check": "floating-object",
+     "object": "Production wing shadow reveal",
+     "severity": "warning",
+     "zmin_m": 4.512,
+     "gap_m": 0.702,
+     "nearest_below": "Production entry canopy",
+     "class": "method-artifact",
+     "disposition": "open-classified",
+     "note": "Mortar reveal let into the wall face; wall-mounted, not floor-supported."
+    },
+    {
+     "check": "floating-object",
+     "object": "Reception stone top",
+     "severity": "warning",
+     "zmin_m": 1.0675,
+     "gap_m": 1.0675,
+     "nearest_below": "Level production floor",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Sunk into or floating off its support; now bears on it."
+    },
+    {
+     "check": "floating-object",
+     "object": "Lobby sofa upholstered back",
+     "severity": "warning",
+     "zmin_m": 0.305,
+     "gap_m": 0.305,
+     "nearest_below": "Level production floor",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Sunk into or floating off its support; now bears on it."
+    },
+    {
+     "check": "floating-object",
+     "object": "Meeting chair back",
+     "severity": "warning",
+     "zmin_m": 0.44,
+     "gap_m": 0.07,
+     "nearest_below": "Meeting chair seat",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Sunk into or floating off its support; now bears on it."
+    },
+    {
+     "check": "floating-object",
+     "object": "Meeting chair back.001",
+     "severity": "warning",
+     "zmin_m": 0.44,
+     "gap_m": 0.07,
+     "nearest_below": "Meeting chair seat.001",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Sunk into or floating off its support; now bears on it."
+    },
+    {
+     "check": "floating-object",
+     "object": "Meeting chair back.002",
+     "severity": "warning",
+     "zmin_m": 0.44,
+     "gap_m": 0.07,
+     "nearest_below": "Meeting chair seat.002",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Sunk into or floating off its support; now bears on it."
+    },
+    {
+     "check": "floating-object",
+     "object": "Meeting chair back.003",
+     "severity": "warning",
+     "zmin_m": 0.44,
+     "gap_m": 0.07,
+     "nearest_below": "Meeting chair seat.003",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Sunk into or floating off its support; now bears on it."
+    },
+    {
+     "check": "floating-object",
+     "object": "Meeting chair back.004",
+     "severity": "warning",
+     "zmin_m": 0.44,
+     "gap_m": 0.07,
+     "nearest_below": "Meeting chair seat.004",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Sunk into or floating off its support; now bears on it."
+    },
+    {
+     "check": "floating-object",
+     "object": "Meeting chair back.005",
+     "severity": "warning",
+     "zmin_m": 0.44,
+     "gap_m": 0.07,
+     "nearest_below": "Meeting chair seat.005",
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Sunk into or floating off its support; now bears on it."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Level production floor",
+     "crossing_triangle_pairs": 47,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Lobby street wall west",
+     "crossing_triangle_pairs": 43,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage rear wall × Production wing rear wall",
+     "crossing_triangle_pairs": 43,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing × Structural glazing mullion",
+     "crossing_triangle_pairs": 32,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing.001 × Structural glazing mullion.001",
+     "crossing_triangle_pairs": 32,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Soundstage rear wall",
+     "crossing_triangle_pairs": 31,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Production wing rear wall",
+     "crossing_triangle_pairs": 31,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Production wing east wall",
+     "crossing_triangle_pairs": 31,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Stage wing partition south",
+     "crossing_triangle_pairs": 31,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage rear wall × Soundstage west wall",
+     "crossing_triangle_pairs": 31,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Production wing east wall × Lobby street wall east",
+     "crossing_triangle_pairs": 31,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing × Glazing frame",
+     "crossing_triangle_pairs": 30,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing × Glazing frame.001",
+     "crossing_triangle_pairs": 30,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing.001 × Glazing frame.002",
+     "crossing_triangle_pairs": 30,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing.001 × Glazing frame.003",
+     "crossing_triangle_pairs": 30,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition south × Stage door lintel",
+     "crossing_triangle_pairs": 24,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Soundstage street wall",
+     "crossing_triangle_pairs": 23,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Soundstage west wall",
+     "crossing_triangle_pairs": 23,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Stage wing partition north",
+     "crossing_triangle_pairs": 23,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall west × Lobby glazing",
+     "crossing_triangle_pairs": 22,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Soundstage west wall",
+     "crossing_triangle_pairs": 21,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage rear wall × Stage wing partition north",
+     "crossing_triangle_pairs": 21,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Production wing rear wall × Production wing east wall",
+     "crossing_triangle_pairs": 21,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Stage wing partition south",
+     "crossing_triangle_pairs": 20,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Production wing rear wall",
+     "crossing_triangle_pairs": 20,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition south × Production roof",
+     "crossing_triangle_pairs": 20,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition north × Stage door lintel",
+     "crossing_triangle_pairs": 20,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall west × Framed entry head",
+     "crossing_triangle_pairs": 20,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Framed entry head × Production entry canopy",
+     "crossing_triangle_pairs": 20,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition north × Production wing rear wall",
+     "crossing_triangle_pairs": 19,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall west × Glazing frame",
+     "crossing_triangle_pairs": 18,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Stage wing partition south",
+     "crossing_triangle_pairs": 17,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Lobby street wall west",
+     "crossing_triangle_pairs": 17,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Stage wing partition north",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Lobby street wall east",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Production roof",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Bronze façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition north × Production roof",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage door lintel × Production roof",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall east × Glazing frame.003",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall east × Framed entry head",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall east × Production wing shadow reveal",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Framed entry head × Production wing shadow reveal",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Framed entry head × Structural glazing mullion",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage roof × Deep roof edge on studio front",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.001 × Honed limestone face panel.046",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.001 × Honed limestone face panel.062",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.002 × Honed limestone face panel.031",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.002 × Honed limestone face panel.047",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.002 × Honed limestone face panel.062",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.003 × Honed limestone face panel.047",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.004 × Honed limestone face panel.047",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.004 × Honed limestone face panel.063",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.005 × Honed limestone face panel.032",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.005 × Honed limestone face panel.048",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.005 × Honed limestone face panel.063",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.006 × Honed limestone face panel.032",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.006 × Honed limestone face panel.048",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.006 × Honed limestone face panel.063",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.007 × Honed limestone face panel.048",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.007 × Honed limestone face panel.064",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.008 × Honed limestone face panel.033",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.008 × Honed limestone face panel.064",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.009 × Honed limestone face panel.033",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.009 × Honed limestone face panel.049",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.009 × Honed limestone face panel.064",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.010 × Honed limestone face panel.049",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.010 × Honed limestone face panel.065",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.011 × Honed limestone face panel.034",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.011 × Honed limestone face panel.065",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.012 × Honed limestone face panel.034",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.012 × Honed limestone face panel.050",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.012 × Honed limestone face panel.065",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.013 × Honed limestone face panel.050",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.013 × Honed limestone face panel.066",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.014 × Honed limestone face panel.050",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.014 × Honed limestone face panel.066",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.015 × Honed limestone face panel.035",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.015 × Honed limestone face panel.051",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.015 × Honed limestone face panel.066",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.016 × Honed limestone face panel.051",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.017 × Honed limestone face panel.051",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.017 × Honed limestone face panel.067",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.018 × Honed limestone face panel.036",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.018 × Honed limestone face panel.052",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.018 × Honed limestone face panel.067",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.019 × Honed limestone face panel.036",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.019 × Honed limestone face panel.052",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.019 × Honed limestone face panel.067",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.020 × Honed limestone face panel.052",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.020 × Honed limestone face panel.068",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.021 × Honed limestone face panel.037",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.021 × Honed limestone face panel.068",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.022 × Honed limestone face panel.037",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.022 × Honed limestone face panel.053",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.022 × Honed limestone face panel.068",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.023 × Honed limestone face panel.053",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.023 × Honed limestone face panel.069",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.024 × Honed limestone face panel.038",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.024 × Honed limestone face panel.069",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.025 × Honed limestone face panel.038",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.025 × Honed limestone face panel.054",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.025 × Honed limestone face panel.069",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.026 × Honed limestone face panel.054",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.026 × Honed limestone face panel.070",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.027 × Honed limestone face panel.054",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.027 × Honed limestone face panel.070",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.028 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.028 × Honed limestone face panel.039",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.028 × Honed limestone face panel.055",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.028 × Honed limestone face panel.070",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.029 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.029 × Honed limestone face panel.055",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.030 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.030 × Honed limestone face panel.055",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.030 × Honed limestone face panel.071",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.031 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.031 × Honed limestone face panel.040",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.031 × Honed limestone face panel.056",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.031 × Honed limestone face panel.071",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.032 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.032 × Honed limestone face panel.056",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.033 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.033 × Honed limestone face panel.056",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.033 × Honed limestone face panel.072",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.034 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.034 × Honed limestone face panel.041",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.034 × Honed limestone face panel.057",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.034 × Honed limestone face panel.072",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.035 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.035 × Honed limestone face panel.041",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.035 × Honed limestone face panel.057",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.035 × Honed limestone face panel.072",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.036 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.036 × Honed limestone face panel.057",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.036 × Honed limestone face panel.073",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.037 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.037 × Honed limestone face panel.042",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.037 × Honed limestone face panel.073",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.038 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.038 × Honed limestone face panel.042",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.038 × Honed limestone face panel.058",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.038 × Honed limestone face panel.073",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.039 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.039 × Honed limestone face panel.058",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.039 × Honed limestone face panel.074",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.040 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.040 × Honed limestone face panel.043",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.040 × Honed limestone face panel.074",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.041 × Bronze signage frieze",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.041 × Honed limestone face panel.043",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.041 × Honed limestone face panel.059",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.041 × Honed limestone face panel.074",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.042 × Honed limestone face panel.059",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.042 × Honed limestone face panel.075",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.043 × Honed limestone face panel.059",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.043 × Honed limestone face panel.075",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.044 × Honed limestone face panel.044",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.044 × Honed limestone face panel.060",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.044 × Honed limestone face panel.075",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.045 × Honed limestone face panel.060",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.046 × Honed limestone face panel.060",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.046 × Honed limestone face panel.076",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.047 × Honed limestone face panel.045",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.047 × Honed limestone face panel.061",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.047 × Honed limestone face panel.076",
+     "crossing_triangle_pairs": 16,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition south × Lobby street wall west",
+     "crossing_triangle_pairs": 14,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Glazing frame.001 × Framed entry head",
+     "crossing_triangle_pairs": 14,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Glazing frame.002 × Framed entry head",
+     "crossing_triangle_pairs": 14,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Lobby street wall west",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Soundstage street wall",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Soundstage rear wall",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage rear wall × Production roof",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall west × Production wing shadow reveal",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall east × Production entry canopy",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Framed entry head × Structural glazing mullion.001",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.001 × Honed limestone face panel.031",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.003 × Honed limestone face panel.031",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.004 × Honed limestone face panel.032",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.005 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.006 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.007 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.007 × Honed limestone face panel.033",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.008 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.009 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.010 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.010 × Honed limestone face panel.034",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.011 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.012 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.013 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.013 × Honed limestone face panel.035",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.014 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.014 × Honed limestone face panel.035",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.015 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.016 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.017 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.017 × Honed limestone face panel.036",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.018 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.019 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.020 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.020 × Honed limestone face panel.037",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.021 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.022 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.023 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.023 × Honed limestone face panel.038",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.024 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.025 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.026 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.026 × Honed limestone face panel.039",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.027 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.027 × Honed limestone face panel.039",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.030 × Honed limestone face panel.040",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.033 × Honed limestone face panel.041",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.036 × Honed limestone face panel.042",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.039 × Honed limestone face panel.043",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.042 × Bronze signage frieze",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.042 × Honed limestone face panel.044",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.043 × Honed limestone face panel.044",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.046 × Honed limestone face panel.045",
+     "crossing_triangle_pairs": 12,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Lobby glazing",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Glazing frame",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Glazing frame.001",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Lobby glazing.001",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Glazing frame.002",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Glazing frame.003",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Structural glazing mullion",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Structural glazing mullion.001",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Soundstage roof",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.010",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.011",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.012",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.013",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.014",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.015",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.016",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.017",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.018",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.019",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.020",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.021",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.022",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.023",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.024",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.025",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.026",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.027",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.028",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.029",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.030",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.031",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.032",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.033",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.034",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.035",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.036",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.037",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.038",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.039",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.040",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.041",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.042",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.043",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.044",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.045",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.046",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage rear wall × Soundstage roof",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage west wall × Soundstage roof",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition north × Soundstage roof",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Production wing east wall × Production roof",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall west × Production entry canopy",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing × Framed entry head",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Glazing frame × Framed entry head",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing.001 × Framed entry head",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Glazing frame.003 × Framed entry head",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin × Honed limestone face panel.031",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.016 × Honed limestone face panel.035",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.016 × Honed limestone face panel.036",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.029 × Honed limestone face panel.040",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.032 × Honed limestone face panel.040",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.032 × Honed limestone face panel.041",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.045 × Honed limestone face panel.044",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.045 × Honed limestone face panel.045",
+     "crossing_triangle_pairs": 10,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Recess under façade cap × Bronze façade cap",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.001",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.002",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.003",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.004",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.005",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.006",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.007",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.008",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.009",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Deep limestone façade fin.047",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Production wing shadow reveal",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition south × Soundstage roof",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage door lintel × Soundstage roof",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Production wing rear wall × Production roof",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall west × Production roof",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall east × Production roof",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Framed entry head × Production roof",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Production entry canopy × Canopy pier",
+     "crossing_triangle_pairs": 8,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Pier carries the canopy."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Production entry canopy × Canopy pier.001",
+     "crossing_triangle_pairs": 8,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Pier carries the canopy."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin × Honed limestone face panel.046",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin × Honed limestone face panel.062",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.003 × Honed limestone face panel.062",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.008 × Honed limestone face panel.048",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.008 × Honed limestone face panel.049",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.011 × Honed limestone face panel.049",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.016 × Honed limestone face panel.066",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.016 × Honed limestone face panel.067",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.021 × Honed limestone face panel.053",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.024 × Honed limestone face panel.053",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.024 × Honed limestone face panel.054",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.029 × Honed limestone face panel.071",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.032 × Honed limestone face panel.071",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.032 × Honed limestone face panel.072",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.037 × Honed limestone face panel.057",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.037 × Honed limestone face panel.058",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.040 × Honed limestone face panel.058",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.045 × Honed limestone face panel.075",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.045 × Honed limestone face panel.076",
+     "crossing_triangle_pairs": 8,
+     "class": "design-defect",
+     "disposition": "fixed",
+     "note": "Fins cut through the rainscreen panels and wall; frieze cut through the fins."
+    }
+   ]
+  },
+  "v42": {
+   "floating_warnings": 3,
+   "intersecting_pairs": 179,
+   "by_disposition": {
+    "open-classified": 3,
+    "accepted": 179
+   },
+   "by_class": {
+    "intentional-lap": 2,
+    "method-artifact": 1,
+    "assembly-joint": 81,
+    "bearing-contact": 98
+   },
+   "findings": [
+    {
+     "check": "floating-object",
+     "object": "Level stage slab",
+     "severity": "warning",
+     "zmin_m": -0.15,
+     "gap_m": 0.1,
+     "nearest_below": "Visual slab and navigable site datum",
+     "class": "intentional-lap",
+     "disposition": "open-classified",
+     "note": "Building slab set 0.14 m into the forecourt datum slab (top -0.01); probe starts inside the datum. Not a defect."
+    },
+    {
+     "check": "floating-object",
+     "object": "Level production floor",
+     "severity": "warning",
+     "zmin_m": -0.12,
+     "gap_m": 0.13,
+     "nearest_below": "Visual slab and navigable site datum",
+     "class": "intentional-lap",
+     "disposition": "open-classified",
+     "note": "Building slab set 0.14 m into the forecourt datum slab (top -0.01); probe starts inside the datum. Not a defect."
+    },
+    {
+     "check": "floating-object",
+     "object": "Production wing shadow reveal",
+     "severity": "warning",
+     "zmin_m": 4.512,
+     "gap_m": 0.702,
+     "nearest_below": "Production entry canopy",
+     "class": "method-artifact",
+     "disposition": "open-classified",
+     "note": "Mortar reveal let into the wall face; wall-mounted, not floor-supported."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Level production floor",
+     "crossing_triangle_pairs": 47,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Lobby street wall west",
+     "crossing_triangle_pairs": 43,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage rear wall × Production wing rear wall",
+     "crossing_triangle_pairs": 43,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing × Structural glazing mullion",
+     "crossing_triangle_pairs": 32,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing.001 × Structural glazing mullion.001",
+     "crossing_triangle_pairs": 32,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Soundstage rear wall",
+     "crossing_triangle_pairs": 31,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Production wing rear wall",
+     "crossing_triangle_pairs": 31,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Production wing east wall",
+     "crossing_triangle_pairs": 31,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Stage wing partition south",
+     "crossing_triangle_pairs": 31,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage rear wall × Soundstage west wall",
+     "crossing_triangle_pairs": 31,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Production wing east wall × Lobby street wall east",
+     "crossing_triangle_pairs": 31,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing × Glazing frame",
+     "crossing_triangle_pairs": 30,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing × Glazing frame.001",
+     "crossing_triangle_pairs": 30,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing.001 × Glazing frame.002",
+     "crossing_triangle_pairs": 30,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing.001 × Glazing frame.003",
+     "crossing_triangle_pairs": 30,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.001",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.002",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.003",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.004",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.005",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.006",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.007",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.008",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.009",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.010",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.011",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.012",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.013",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.014",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.015",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.016",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.017",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.018",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.019",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.020",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.021",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.022",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.023",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.024",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.025",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.026",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.027",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.028",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.029",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.030",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.031",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.032",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.033",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.034",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.035",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.036",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.037",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.038",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.039",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.040",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.041",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.042",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.043",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.044",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.045",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.046",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Fin bearing lintel × Deep limestone façade fin.047",
+     "crossing_triangle_pairs": 28,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition south × Stage door lintel",
+     "crossing_triangle_pairs": 24,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Soundstage street wall",
+     "crossing_triangle_pairs": 23,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Soundstage west wall",
+     "crossing_triangle_pairs": 23,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Stage wing partition north",
+     "crossing_triangle_pairs": 23,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall west × Lobby glazing",
+     "crossing_triangle_pairs": 22,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Soundstage west wall",
+     "crossing_triangle_pairs": 21,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage rear wall × Stage wing partition north",
+     "crossing_triangle_pairs": 21,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Production wing rear wall × Production wing east wall",
+     "crossing_triangle_pairs": 21,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Stage wing partition south",
+     "crossing_triangle_pairs": 20,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Production wing rear wall",
+     "crossing_triangle_pairs": 20,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition south × Production roof",
+     "crossing_triangle_pairs": 20,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition north × Stage door lintel",
+     "crossing_triangle_pairs": 20,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall west × Framed entry head",
+     "crossing_triangle_pairs": 20,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Framed entry head × Production entry canopy",
+     "crossing_triangle_pairs": 20,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition north × Production wing rear wall",
+     "crossing_triangle_pairs": 19,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall west × Glazing frame",
+     "crossing_triangle_pairs": 18,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Stage wing partition south",
+     "crossing_triangle_pairs": 17,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Lobby street wall west",
+     "crossing_triangle_pairs": 17,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Stage wing partition north",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Lobby street wall east",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Production roof",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Bronze façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition north × Production roof",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage door lintel × Production roof",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall east × Glazing frame.003",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall east × Framed entry head",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall east × Production wing shadow reveal",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Framed entry head × Production wing shadow reveal",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Framed entry head × Structural glazing mullion",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage roof × Deep roof edge on studio front",
+     "crossing_triangle_pairs": 16,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.001 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.002 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.003 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.004 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.005 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.006 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.007 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.008 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.009 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.010 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.011 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.012 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.013 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.014 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.015 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.016 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.017 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.018 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.019 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.020 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.021 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.022 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.023 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.024 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.025 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.026 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.027 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.028 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.029 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.030 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.031 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.032 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.033 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.034 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.035 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.036 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.037 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.038 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.039 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.040 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.041 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.042 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.043 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.044 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.045 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.046 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Deep limestone façade fin.047 × Recess under façade cap",
+     "crossing_triangle_pairs": 16,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Fin bears on the lintel and carries the cap recess."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition south × Lobby street wall west",
+     "crossing_triangle_pairs": 14,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Glazing frame.001 × Framed entry head",
+     "crossing_triangle_pairs": 14,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Glazing frame.002 × Framed entry head",
+     "crossing_triangle_pairs": 14,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Recess under façade cap × Bronze façade cap",
+     "crossing_triangle_pairs": 14,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level stage slab × Lobby street wall west",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Soundstage street wall",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Soundstage rear wall",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage rear wall × Production roof",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall west × Production wing shadow reveal",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall east × Production entry canopy",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Framed entry head × Structural glazing mullion.001",
+     "crossing_triangle_pairs": 12,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Lobby glazing",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Glazing frame",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Glazing frame.001",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Lobby glazing.001",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Glazing frame.002",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Glazing frame.003",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Structural glazing mullion",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Level production floor × Structural glazing mullion.001",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Soundstage roof",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage rear wall × Soundstage roof",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage west wall × Soundstage roof",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition north × Soundstage roof",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Production wing east wall × Production roof",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall west × Production entry canopy",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing × Framed entry head",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Glazing frame × Framed entry head",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby glazing.001 × Framed entry head",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Glazing frame.003 × Framed entry head",
+     "crossing_triangle_pairs": 10,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Soundstage street wall × Production wing shadow reveal",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage wing partition south × Soundstage roof",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Stage door lintel × Soundstage roof",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Production wing rear wall × Production roof",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall west × Production roof",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Lobby street wall east × Production roof",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Wall corners, wall-on-slab, roof-on-wall and lintel junctions overlap by design in this massing model."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Framed entry head × Production roof",
+     "crossing_triangle_pairs": 8,
+     "class": "assembly-joint",
+     "disposition": "accepted",
+     "note": "Glazing frame, mullion, head and glass meet in one curtain-wall assembly."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Production entry canopy × Canopy pier",
+     "crossing_triangle_pairs": 8,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Pier carries the canopy."
+    },
+    {
+     "check": "intersecting-components",
+     "object": "Production entry canopy × Canopy pier.001",
+     "crossing_triangle_pairs": 8,
+     "class": "bearing-contact",
+     "disposition": "accepted",
+     "note": "Pier carries the canopy."
+    }
+   ]
+  }
+ }
+}

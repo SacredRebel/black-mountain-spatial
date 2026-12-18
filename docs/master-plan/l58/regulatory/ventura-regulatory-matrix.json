@@ -1,0 +1,707 @@
+{
+ "verified_on": "2026-12-18",
+ "disclaimer": "Research summary only. Not legal advice and not a site-specific determination. Confirm every item with Ventura County Planning, Building and Safety, VCFD, CDFW and counsel before relying on it.",
+ "method_note": "The OS column of Sec. 8105-4 was read visually from the county-hosted PDF (11-17-26 edition), because text extraction scrambles the columns. Approval-body colours (Planning Director, Planning Commission, Board) come from the matrix legend.",
+ "sources": [
+  {
+   "url": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+   "title": "Ventura County Non-Coastal Zoning Ordinance, 11-17-26 edition (Sec. 8105-4 matrix pp. 5-4 to 5-26; Sec. 8106-1.1 and 8106-1.4)",
+   "supports": "OS permit paths (read visually from the rendered PDF, OS column), OS lot area/setbacks/height, Ojai Valley Area Plan coverage table"
+  },
+  {
+   "url": "https://rmadocs.venturacounty.gov/planning/programs/general-plan/publications/ventura-county-general-plan-land-use-element.pdf",
+   "title": "Ventura County 2040 General Plan, Ch. 2 Land Use and Community Character (Sept 2020; tables rev. 12-17-24)",
+   "supports": "OS designation purpose, 10-ac minimum (20 ac if next to Agricultural), 5% coverage, SOAR summary"
+  },
+  {
+   "url": "https://rma.venturacounty.gov/wp-content/uploads/2024/04/ventura-county-2040-ojai-valley-area-plan-september-2020.pdf",
+   "title": "Ventura County 2040 Ojai Valley Area Plan (adopted 15 Sept 2020)",
+   "supports": "Plan boundary (south edge = Sulphur Mountain ridgeline), OS-10/20/40/80, OV-36.6 Lion Canyon Creek, OV-41.x scenic/ridgeline, Rural Institutional"
+  },
+  {
+   "url": "https://rma.venturacounty.gov/wp-content/uploads/2024/03/soar-save-openspace-and-agricultural-resources-initiative-2050.pdf",
+   "title": "SOAR initiative text (extension to 31 Dec 2050)",
+   "supports": "What requires a countywide vote and the Board-only exceptions"
+  },
+  {
+   "url": "https://rma.venturacounty.gov/divisions/planning/legal-lot-status/",
+   "title": "Ventura County Planning: Legal Lot Status",
+   "supports": "Legal lot determination needed before any permit; Certificate of Compliance via County Surveyor"
+  },
+  {
+   "url": "https://rma.venturacounty.gov/wp-content/uploads/2024/03/what-is-an-illegal-lot.pdf",
+   "title": "Ventura County: What is an illegal lot?",
+   "supports": "APN is not necessarily a legal lot; conditional CoC; permits denied on illegal lots"
+  },
+  {
+   "url": "https://codes.findlaw.com/ca/government-code/gov-sect-66499-35/",
+   "title": "Gov. Code 66499.35 (FindLaw)",
+   "supports": "Certificate / conditional certificate of compliance"
+  },
+  {
+   "url": "https://rma.venturacounty.gov/wp-content/uploads/2024/03/how-can-i-split-my-lot.pdf",
+   "title": "Ventura County: How can I split my lot?",
+   "supports": "Parcel map (4 or fewer) vs tract map (5+); hearing bodies; zoning consistency"
+  },
+  {
+   "url": "https://www.dgs.ca.gov/bsc/codes",
+   "title": "California Building Standards Commission: Codes",
+   "supports": "2025 Title 24 effective 1 Jan 2026; Part 7 WUI Code new; CALGreen/CRC errata"
+  },
+  {
+   "url": "https://www.iccsafe.org/about/periodicals-and-newsroom/california-strengthens-resiliency-with-adoption-of-2024-international-wildland-urban-interface-code",
+   "title": "ICC: California adopts 2024 IWUIC as 2025 California WUI Code",
+   "supports": "Part 7 replaces CBC Chapter 7A"
+  },
+  {
+   "url": "https://rmadocs.venturacounty.gov/building-and-safety/ordinance/ventura-county-building-code/2025-ventura-county-building-code.pdf",
+   "title": "2025 Ventura County Building Code (draft with tracked changes, effective 1 Jan 2026)",
+   "supports": "Parts adopted incl. Part 7 Chs 1, 2, 5; local amendments (owner-builder, ag sheds, produce stands)"
+  },
+  {
+   "url": "https://www.dgs.ca.gov/-/media/Divisions/DSA/Publications/access/2025-CBC-Advisory-Manual-Triennial.pdf",
+   "title": "DSA 2025 CBC Advisory Manual (accessibility)",
+   "supports": "11B scope: public accommodations, commercial facilities, transient lodging; 5-room owner-occupied exception"
+  },
+  {
+   "url": "https://fire.venturacounty.gov/ordinances-and-fees/",
+   "title": "VCFD Ordinances and Fees page",
+   "supports": "Ord. 33 (LRA FHSZ maps, eff. 1 Jul 2025); Ord. 34 (VC Fire Code + VC WUI Code, eff. 1 Jan 2026)"
+  },
+  {
+   "url": "https://fire.venturacounty.gov/cal-fire-fire-hazard-severity-zone-map-update/",
+   "title": "VCFD Fire Hazard Severity Zones page",
+   "supports": "SRA FHSZ effective 1 Apr 2024; LRA effective 1 Jul 2025; split-zone parcels take the highest zone"
+  },
+  {
+   "url": "https://fire.venturacounty.gov/standards-guidelines/",
+   "title": "VCFD Standards and Guidelines page",
+   "supports": "Standard 501 (access) no longer listed; 14.5.3 hydrants, 515 defensible space listed (not opened)"
+  },
+  {
+   "url": "https://codes.findlaw.com/ca/public-resources-code/prc-sect-4291/",
+   "title": "PRC 4291 (FindLaw)",
+   "supports": "100-ft defensible space in SRA; 5-ft ember-resistant zone; new-then-existing timing"
+  },
+  {
+   "url": "https://bbklaw.com/resources/la090926-california-board-of-forestry-adopts-emergency-zone-0-regulations-under-ab-3074",
+   "title": "BB&K: Board of Forestry adopts emergency Zone 0 regs (Aug 2026)",
+   "supports": "August 2026 package and content"
+  },
+  {
+   "url": "https://cadefensiblespace.com/rule-status/",
+   "title": "cadefensiblespace.com rule status (checked 20 Sept 2026)",
+   "supports": "August package withdrawn from OAL 8 Sept 2026"
+  },
+  {
+   "url": "https://www.sonomavalleyfire.org/it-s-now-law-zone-0-wildfire-safety-rules-what-homeowners-need-to-know-updated-12-8-2026",
+   "title": "Sonoma Valley Fire District Zone 0 page (updated 8 Dec 2026)",
+   "supports": "Revised package adopted 5 Nov 2026, OAL approval 30 Nov 2026 (secondary source)"
+  },
+  {
+   "url": "https://rmadocs.venturacounty.gov/planning/publications/planning-tree-protection-ordinance-frequently-asked-questions.pdf",
+   "title": "Ventura County Tree Protection Ordinance FAQ",
+   "supports": "Protected oaks/sycamores, heritage trees, permit tiers, TPZ"
+  },
+  {
+   "url": "https://rma.venturacounty.gov/divisions/planning/habitat-connectivity-and-wildlife-corridor-faq/",
+   "title": "Ventura County HCWC FAQ",
+   "supports": "Ord. 4537 (eff. 18 May 2019); HCWC standards; ministerial vs discretionary"
+  },
+  {
+   "url": "https://rma.venturacounty.gov/wp-content/uploads/2024/04/habitat-connectivity-and-wildlife-corridors-map.pdf",
+   "title": "Ventura County HCWC overlay map",
+   "supports": "Visual check: mapped corridor band south of SR-150 between Ojai and Santa Paula"
+  },
+  {
+   "url": "https://wildlife.ca.gov/Conservation/LSA",
+   "title": "CDFW Lake and Streambed Alteration Program",
+   "supports": "FGC 1602 notification triggers incl. ephemeral streams; 60-day rule; CEQA"
+  },
+  {
+   "url": "https://regulations.justia.com/states/california/title-14/division-6/chapter-3/article-18/section-15268",
+   "title": "14 CCR 15268 (CEQA Guidelines, ministerial projects)",
+   "supports": "Ministerial exempt; mixed ministerial + discretionary = discretionary"
+  },
+  {
+   "url": "https://eli.org/sites/default/files/files-pdf/5-%20Nexus%20between%20AB%2052%20and%20SB%2018%20%28Overview%29.pdf",
+   "title": "ELI: Nexus between AB 52 and SB 18",
+   "supports": "AB 52 and SB 18 triggers and timelines"
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2026/06/29/2026-13076/endangered-and-threatened-wildlife-and-plants-12-month-finding-and-proposed-rule-to-revise-critical",
+   "title": "NMFS proposed rule, 29 June 2026 (S. California steelhead critical habitat revision)",
+   "supports": "Pending proposal (Santa Clara/Piru reaches); no Ventura River change seen"
+  },
+  {
+   "url": "https://rma.venturacounty.gov/wp-content/uploads/2024/10/general-plan-draft-environmental-impact-report-aesthetics-scenic-resources-light-pollution.pdf",
+   "title": "2040 GP Draft EIR: Aesthetics",
+   "supports": "SR-150 eligible, not officially designated; SRP overlay locations; Dark Sky overlay in Ojai Valley"
+  },
+  {
+   "url": "https://cahighways.org/ROUTE150.html",
+   "title": "cahighways.org Route 150 (secondary)",
+   "supports": "SR-150 eligible, not designated"
+  }
+ ],
+ "zone_standards": {
+  "zone": "OS (Open Space), Non-Coastal Zoning Ordinance, 11-17-26 edition",
+  "minimum_lot_area": {
+   "value": "10 acres base; the lot-area suffix on the zoning map governs if larger (e.g. OS-40 = 40 ac; Sec. 8103-1)",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+   "confidence": "verified",
+   "note": "The per-parcel suffixes in the repo (OS-20/40/160) came from the county GIS layer and were not re-checked here. The Ojai Valley Area Plan sets OS-10/20/40/80 only, so check OS-160 against the area plan."
+  },
+  "setbacks": {
+   "front_ft": 20,
+   "side_ft": 10,
+   "side_street_reverse_corner_ft": 20,
+   "rear_ft": 15,
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+   "confidence": "verified"
+  },
+  "height": {
+   "principal_ft": 25,
+   "principal_max_with_exception_ft": 35,
+   "exception": "25 ft may rise to 35 ft if each side setback is at least 15 ft, or as specified by permit",
+   "accessory_ft": 15,
+   "accessory_note": "except as in Sec. 8106-7.4 (not read)",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+   "confidence": "verified"
+  },
+  "building_coverage": {
+   "value": "5% of lot area under the Ojai Valley Area Plan OS designations (Sec. 8106-1.4.1.1.5, Table 5); GP Table 2-3 also sets 5% for OS",
+   "exclusions": "Greenhouses, hothouses and ag shade/mist structures are excluded (not packing/storage). Discretionary permits may allow more for crop/orchard structures and farmworker housing complexes.",
+   "source": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+    "https://rmadocs.venturacounty.gov/planning/programs/general-plan/publications/ventura-county-general-plan-land-use-element.pdf"
+   ],
+   "confidence": "verified",
+   "note": "Coverage applies only where the OVAP applies. Parcels south of the Sulphur Mountain ridgeline may be outside it (GIS check needed)."
+  },
+  "general_plan_designation": {
+   "value": "Open Space: 10-ac minimum (20 ac if contiguous with Agricultural), 5% coverage; purpose is resource protection, recreation, safety, confining urban growth",
+   "source": "https://rmadocs.venturacounty.gov/planning/programs/general-plan/publications/ventura-county-general-plan-land-use-element.pdf",
+   "confidence": "verified"
+  },
+  "ojai_valley_area_plan": {
+   "applies": "Likely to most of the ranch. The plan's south boundary is the Sulphur Mountain ridgeline, and the ranch is on the north face and crest. Ridge-south parcels may fall outside.",
+   "confidence": "inferred",
+   "policies": [
+    "OV-2: discourages expanding Rural/Existing Community designations into the East and Upper Ojai valleys",
+    "OV-15.2: OS-10/20/40/80 subcategories with matching minimum parcel sizes",
+    "OV-3.1-3.3: Rural Institutional (camps, educational facilities, 20-ac min). Would need a GPA from OS.",
+    "OV-36.6: projects within 300 ft of Lion Canyon Creek get wildlife-migration review; significant unmitigated impacts denied without overriding findings",
+    "OV-36.7/36.8: avoid protected trees; grading designed around them",
+    "OV-41.1: discretionary projects may not significantly degrade scenic views from public roads/land",
+    "OV-41.2: minimal grading, contour-rounding, landscape plans for cuts/fills over 5 ft",
+    "OV-41.3: Scenic Resource Protection overlay within 400 ft horizontally of prominent ridgelines (Fig. OV-3). Single-story and 50-ft pad setbacks from the ridge edge are listed techniques 'as feasible', not fixed numbers.",
+    "OV-41.4: cut or fill slopes over 25 ft vertical need a Planning Commission hearing",
+    "No SR-150-specific scenic policy; the Highway 150 program keeps it two lanes"
+   ],
+   "source": "https://rma.venturacounty.gov/wp-content/uploads/2024/04/ventura-county-2040-ojai-valley-area-plan-september-2020.pdf"
+  }
+ },
+ "uses": [
+  {
+   "use": "Single-family dwelling (principal) on a legal lot",
+   "permit_path": "ZC",
+   "tier": "1",
+   "conditions": "One per legal lot. The lot must be confirmed legal (Certificate of Compliance); an APN is not proof. Overlay, fire and grading reviews still apply.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+    "https://rma.venturacounty.gov/divisions/planning/legal-lot-status/",
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/03/what-is-an-illegal-lot.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Second dwelling / ADU (and JADU)",
+   "permit_path": "Pursuant to Sec. 8107-1.7 (state ADU law; ministerial)",
+   "tier": "1",
+   "conditions": "The OS row points to Sec. 8107-1.7. Not read: whether ministerial ADU approval holds in VHFHSZ/SRA, plus fire access conditions. A second principal dwelling (two-family) is not allowed in OS.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "inferred"
+  },
+  {
+   "use": "Farmworker dwelling units",
+   "permit_path": "ZC for up to 4 units; PD if over 4 or not meeting Sec. 8107-41.3.2 / 8107-26.3; Farmworker Housing Complex PD (Planning Commission); Farmworker Group Quarters PD",
+   "tier": "1 (<=4), 2 (more)",
+   "conditions": "Must be tied to a bona fide agricultural operation on the lot (per Sec. 8107-41/26, not read in full). Animal caretaker units: same structure (ZC up to 4).",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Agricultural accessory buildings (barns, storage, sheds)",
+   "permit_path": "ZC up to 20,000 sf cumulative GFA per lot; CUP (Planning Director) 20,000-100,000 sf; CUP (Planning Commission) over 100,000 sf; PD if exceeding height limits",
+   "tier": "1 / 2",
+   "conditions": "Non-agricultural accessory structures (garages, etc.) over 2,000 sf GFA per lot need a PD.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Packing shed / preliminary processing",
+   "permit_path": "Principal ag structures (packing, storing produce): ZC up to 20,000 sf; CUP above. Processing of locally grown food: ZC up to 20,000 sf; CUP 20,000 sf to 3 ac. Packing with no structures: E.",
+   "tier": "1 / 2",
+   "conditions": "Packing/storage structures count toward 5% coverage.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Greenhouses",
+   "permit_path": "ZC up to 20,000 sf; CUP (Planning Director) 20,000-100,000 sf; CUP (Planning Commission) over 100,000 sf. Hoop houses meeting Sec. 8107-20.4: E. Ag shade/mist structures: ZC up to 15% of lot, CUP above.",
+   "tier": "1 / 2",
+   "conditions": "Excluded from building lot coverage in the OVAP OS designations.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Equestrian / private stable",
+   "permit_path": "Horses per Art. 7: E; more horses than Art. 7 allows: CUP; stable/barn as ag accessory structure: ZC up to 20,000 sf",
+   "tier": "1 (2 if over Art. 7 limits)",
+   "conditions": "HCWC fencing limits on OS lots: enclosing over 10% of lot area needs a discretionary permit.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+    "https://rma.venturacounty.gov/divisions/planning/habitat-connectivity-and-wildlife-corridor-faq/"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Commercial equestrian / arena (equestrian center)",
+   "permit_path": "CUP (Planning Director)",
+   "tier": "2",
+   "conditions": "Discretionary, so CEQA applies.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Farm stand / agricultural sales",
+   "permit_path": "Small, up to 400 sf GFA (1,000 sf outdoor display) meeting standards: ZC; not meeting standards: CUP; 400-2,000 sf: CUP (Planning Director); 2,000-5,000 sf: CUP (Planning Commission). Seasonal Christmas tree/pumpkin sales: ZC. Ag promotional uses: CUP (Planning Commission).",
+   "tier": "1 / 2",
+   "conditions": "Sec. 8107-20.5 standards (not read in full).",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Retreat with sleeping facilities",
+   "permit_path": "CUP (Planning Commission). Without sleeping facilities: CUP (Planning Director).",
+   "tier": "2",
+   "conditions": "Capacity is set by permit. Not verified: Sec. 8107 retreat standards and how the county reads capacity.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Hotel / resort",
+   "permit_path": "Not listed in the OS matrix, so not allowed",
+   "tier": "3",
+   "conditions": "Needs a GPA off Open Space, which takes a countywide SOAR vote, plus a rezone. B&B inn: CUP (Planning Commission). STR and homeshare: E.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/03/soar-save-openspace-and-agricultural-resources-initiative-2050.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Spa",
+   "permit_path": "Geothermal spa, with or without accessory commercial eating: CUP (Planning Commission). A stand-alone non-geothermal day spa is not listed.",
+   "tier": "2 (geothermal) / 3 (stand-alone commercial spa)",
+   "conditions": "Treating a spa as accessory to a retreat CUP would fall under Sec. 8111-6.1. Not confirmed.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Religious / assembly use (temple, gathering hall)",
+   "permit_path": "Assembly Uses: not allowed in OS (grey cell)",
+   "tier": "3",
+   "conditions": "The repo idea of an accessory temple under a retreat CUP or a 'private structure' is untested. Cemeteries (incl. indoor/outdoor assembly) are PD in OS, but that is a different use. Outdoor events meeting Sec. 8107-46.3: E; otherwise CUP.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Educational facility / school",
+   "permit_path": "Schools PreK-12 and colleges/universities: not allowed in OS",
+   "tier": "3",
+   "conditions": "The OVAP Rural Institutional designation allows camps and educational facilities, but redesignating OS land needs a SOAR vote.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/04/ventura-county-2040-ojai-valley-area-plan-september-2020.pdf",
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/03/soar-save-openspace-and-agricultural-resources-initiative-2050.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Research facility",
+   "permit_path": "Not listed in the OS matrix",
+   "tier": "3 (stand-alone lab) / 1 (field ag research as crop production)",
+   "conditions": "Research plots that are crop/orchard production are E. Buildings for them would be ag structures (inferred).",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "inferred"
+  },
+  {
+   "use": "Film studio / motion picture production",
+   "permit_path": "Permanent filming activities: not allowed in OS. Temporary: CUP (Planning Director). Occasional per Sec. 8107-11.1: ZC; per 8107-11.2: ZCW; not meeting standards: CUP; news/noncommercial personal: E.",
+   "tier": "2 (temporary) / 3 (permanent or studio)",
+   "conditions": "Correction: the repo shows a permanent filming facility as CUP.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Campground / cabins / chalets",
+   "permit_path": "Campgrounds: CUP (PC); Camps: CUP (PC); RV parks: CUP (PC). Chalets as dwellings: one SFD per legal lot (ZC) + ADU.",
+   "tier": "2",
+   "conditions": "Rental cabins clustered as lodging would need a retreat or campground CUP. Otherwise they read as hotel use (Tier 3).",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Visitor centre / interpretive",
+   "permit_path": "Interpretive Centers: CUP (Planning Commission). Botanic gardens/arboreta: CUP (PC).",
+   "tier": "2",
+   "conditions": "",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Small accessory solar / microgrid",
+   "permit_path": "Accessory battery storage and accessory/portable/floating PV: pursuant to Sec. 8107-50. EV charging: Sec. 8107-55.",
+   "tier": "1 (presumed)",
+   "conditions": "Sec. 8107-50 not read. Permit level and size limits unverified.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "inferred"
+  },
+  {
+   "use": "Utility-scale energy",
+   "permit_path": "Solar PV generation: PD; Wind generation: PD; Battery energy storage: CUP (PC); Solar PV and/or battery with medium/heavy-duty EV charging: CUP (PC); Geothermal, hydro, waste-to-energy: CUP (PC)",
+   "tier": "2",
+   "conditions": "Correction: the repo lumps all as CUP. Solar PV and wind are PD (Planning Director-level per legend colour). SCE interconnection is separate.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Trails and meditation stations",
+   "permit_path": "Natural parks: ZC; buildings within natural parks: PD (Planning Director). Small play/outdoor furniture structures: E.",
+   "tier": "1 (trails) / 2 (buildings)",
+   "conditions": "HCWC lighting and fencing rules apply. Tree-protection-zone encroachment needs prior approval.",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+    "https://rma.venturacounty.gov/divisions/planning/habitat-connectivity-and-wildlife-corridor-faq/",
+    "https://rmadocs.venturacounty.gov/planning/publications/planning-tree-protection-ordinance-frequently-asked-questions.pdf"
+   ],
+   "confidence": "verified"
+  },
+  {
+   "use": "Community / commercial village retail",
+   "permit_path": "Not listed in the OS matrix (commercial uses are in Sec. 8105-5 for commercial zones)",
+   "tier": "3",
+   "conditions": "Needs GPA + SOAR vote + rezone. In-zone alternative: ag sales facility up to 5,000 sf (CUP).",
+   "source_urls": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/03/soar-save-openspace-and-agricultural-resources-initiative-2050.pdf"
+   ],
+   "confidence": "verified"
+  }
+ ],
+ "building_code": {
+  "code_in_effect": {
+   "value": "2025 California Building Standards Code (Title 24), effective 1 Jan 2026; published 1 Jul 2025",
+   "source": "https://www.dgs.ca.gov/bsc/codes",
+   "confidence": "verified"
+  },
+  "wui": {
+   "value": "New Title 24 Part 7, 2025 California Wildland-Urban Interface Code (based on the 2024 IWUIC), replaces CBC Chapter 7A. Emergency supplement effective 1 Jan 2026. Ventura County's draft building code adopts Part 7 Chs 1, 2 and 5 only. VCFD Ord. 34 adopts a Ventura County WUI Code effective 1 Jan 2026.",
+   "note": "CRC R337's status in 2025 (relocated or pointer) not confirmed. Assume Part 7 governs WUI construction for dwellings too, then verify.",
+   "source": [
+    "https://www.dgs.ca.gov/bsc/codes",
+    "https://www.iccsafe.org/about/periodicals-and-newsroom/california-strengthens-resiliency-with-adoption-of-2024-international-wildland-urban-interface-code",
+    "https://rmadocs.venturacounty.gov/building-and-safety/ordinance/ventura-county-building-code/2025-ventura-county-building-code.pdf",
+    "https://fire.venturacounty.gov/ordinances-and-fees/"
+   ],
+   "confidence": "verified (CRC R337 detail inferred)"
+  },
+  "ventura_county_amendments": {
+   "value": "2025 Ventura County Building Code (draft text), effective 1 Jan 2026. Ordinance number not legible in the copy read. Seen: owner-builder limited to the owner's principal residence; ag-shed exemption for one-story sheds of 120 sf or less (60 ft separation); produce-stand provisions. Not seen: sprinkler, roof class, grading, reach codes.",
+   "source": "https://rmadocs.venturacounty.gov/building-and-safety/ordinance/ventura-county-building-code/2025-ventura-county-building-code.pdf",
+   "confidence": "partially verified"
+  },
+  "calgreen": {
+   "value": "CALGreen (Part 11) 2025 edition applies, with errata effective 1 Jan 2026. County adopts Part 11. Local tier/reach measures not verified.",
+   "source": [
+    "https://www.dgs.ca.gov/bsc/codes",
+    "https://rmadocs.venturacounty.gov/building-and-safety/ordinance/ventura-county-building-code/2025-ventura-county-building-code.pdf"
+   ],
+   "confidence": "verified (local tiers not verified)"
+  },
+  "accessibility_11B": {
+   "value": "11B covers public accommodations and commercial facilities (religious facilities and offices count) and public housing. Transient lodging (stays of 30 days or less) falls under 11B-224. Exception: private buildings with no more than 5 rooms for rent, occupied by the proprietor. Private single-family homes are outside 11B. Retreat lodging, interpretive centre, farm stand, event spaces and campground facilities would be 11B. Multifamily housing falls under 11A.",
+   "source": "https://www.dgs.ca.gov/-/media/Divisions/DSA/Publications/access/2025-CBC-Advisory-Manual-Triennial.pdf",
+   "confidence": "verified (11A detail inferred)"
+  }
+ },
+ "fire": {
+  "fhsz": {
+   "value": "SRA FHSZ maps effective 1 Apr 2024; LRA maps adopted by VCFD Ord. 33, effective 1 Jul 2025. If a parcel has two or more FHSZ, the highest applies to the whole parcel (VCFD Admin Ruling 26-804). Upper Ojai parcel-level class: NOT opened here. The repo's 'Very High, SRA on every parcel' is plausible but unverified.",
+   "source": "https://fire.venturacounty.gov/cal-fire-fire-hazard-severity-zone-map-update/",
+   "confidence": "verified (process) / not_verified (parcel class)"
+  },
+  "defensible_space": {
+   "value": "PRC 4291: 100 ft from each side of a structure in the SRA (generally to the property line), plus a 5-ft ember-resistant zone (Zone 0).",
+   "source": "https://codes.findlaw.com/ca/public-resources-code/prc-sect-4291/",
+   "confidence": "verified"
+  },
+  "zone_0": {
+   "value": "August 2026 emergency package withdrawn from OAL on 8 Sept 2026. Per Sonoma Valley Fire District (updated 8 Dec 2026), a revised package was adopted 5 Nov 2026 and approved by OAL 30 Nov 2026 (file 2026-1116-02ER), effective on filing. Scope: SRA and LRA Very High zones. New construction complies at once; existing structures phase in over 3-5 years. Core rules: no combustible mulch or debris in 0-5 ft, vegetation buffers, noncombustible fences and gates within 5 ft, outbuildings in Zone 0 noncombustible.",
+   "source": [
+    "https://bbklaw.com/resources/la090926-california-board-of-forestry-adopts-emergency-zone-0-regulations-under-ab-3074",
+    "https://cadefensiblespace.com/rule-status/",
+    "https://www.sonomavalleyfire.org/it-s-now-law-zone-0-wildfire-safety-rules-what-homeowners-need-to-know-updated-12-8-2026"
+   ],
+   "confidence": "inferred (secondary source; confirm on the OAL / BOF site)"
+  },
+  "access_roads": {
+   "value": "NOT VERIFIED. VCFD Standard 501 (Fire Apparatus Access) returns 404 and is no longer on the Standards page. Ord. 34 (VC Fire Code and WUI Code, eff. 1 Jan 2026) holds the current access and water-supply amendments, but the PDF returned 403. Get width, grade, turnaround and dead-end limits from VCFD directly.",
+   "source": [
+    "https://fire.venturacounty.gov/standards-guidelines/",
+    "https://fire.venturacounty.gov/ordinances-and-fees/"
+   ],
+   "confidence": "not_verified"
+  },
+  "water_supply": {
+   "value": "NOT VERIFIED. VCFD Standard 14.5.3 Fire Hydrants is listed but was not opened. The rural tank/NFPA 1142 approach is assumed, not confirmed.",
+   "source": "https://fire.venturacounty.gov/standards-guidelines/",
+   "confidence": "not_verified"
+  }
+ },
+ "environmental": {
+  "ceqa": {
+   "value": "Ministerial approvals (ZC, building permits) are CEQA-exempt. PD, CUP, tentative maps and GPAs are discretionary and need CEQA review. If one approval mixes ministerial and discretionary parts, the whole project is discretionary.",
+   "source": "https://regulations.justia.com/states/california/title-14/division-6/chapter-3/article-18/section-15268",
+   "confidence": "verified"
+  },
+  "steelhead_1602": {
+   "value": "FGC 1602: notify CDFW before diverting or obstructing flow, changing a bed, channel or bank, or depositing material, including in ephemeral streams. An LSA Agreement is needed where impacts are substantial; CDFW does CEQA first. Steelhead critical habitat on Lion Canyon Creek: repo claim (NOAA layer) not re-verified. NMFS proposed a critical-habitat revision on 29 Jun 2026 (Santa Clara/Piru reaches); it showed no Ventura River change. Federal consultation applies only with a federal nexus (e.g., Corps 404).",
+   "source": [
+    "https://wildlife.ca.gov/Conservation/LSA",
+    "https://www.federalregister.gov/documents/2026/06/29/2026-13076/endangered-and-threatened-wildlife-and-plants-12-month-finding-and-proposed-rule-to-revise-critical",
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/04/ventura-county-2040-ojai-valley-area-plan-september-2020.pdf"
+   ],
+   "confidence": "verified (1602) / inferred (habitat extent)"
+  },
+  "tree_protection": {
+   "value": "Protected: oaks and sycamores of 9.5 in girth or more (6.25 in multi-trunk oaks), measured at 4.5 ft; heritage trees of any species (90 in single / 72 in multi-trunk); historical trees. Tree protection zone = dripline + 5 ft, or 15 ft from trunk if greater. Ministerial permit for up to 5 trees (no more than 3 oaks/sycamores) for reasonable use; discretionary above that or for heritage trees. Replacement only on discretionary permits. Brush-clearance pruning needs no permit; removal needs a ministerial permit.",
+   "source": "https://rmadocs.venturacounty.gov/planning/publications/planning-tree-protection-ordinance-frequently-asked-questions.pdf",
+   "confidence": "verified"
+  },
+  "hcwc": {
+   "value": "Yes. The county HCWC map shows a mapped corridor band south of SR-150 between Ojai and Santa Paula (Sulphur Mountain). Ord. 4537, effective 18 May 2019. Standards: lighting (some off 10 pm to sunrise); fencing on OS/AE lots (over 10% of lot enclosed is discretionary); development within 200 ft of identified wildlife crossings or in surface water may need a discretionary permit; invasive plants barred. The ranch is not in a named Critical Wildlife Passage Area (the Oak View-Lake Casitas CWPA is elsewhere).",
+   "source": [
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/04/habitat-connectivity-and-wildlife-corridors-map.pdf",
+    "https://rma.venturacounty.gov/divisions/planning/habitat-connectivity-and-wildlife-corridor-faq/"
+   ],
+   "confidence": "verified (map scale); parcel acreage (2,713 ac) not re-checked"
+  },
+  "scenic_dark_sky": {
+   "value": "SR-150 is an eligible, not officially designated, State Scenic Highway. The Scenic Resource Protection overlay in the Ojai Valley follows prominent ridgelines (OVAP OV-41.3). The Dark Sky overlay (Sec. 8109-4.7.1) covers parts of the unincorporated Ojai Valley: full shielding, 3000 K maximum, lights off after 10 pm.",
+   "source": [
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/10/general-plan-draft-environmental-impact-report-aesthetics-scenic-resources-light-pollution.pdf",
+    "https://cahighways.org/ROUTE150.html",
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/04/ventura-county-2040-ojai-valley-area-plan-september-2020.pdf"
+   ],
+   "confidence": "verified"
+  }
+ },
+ "tribal": {
+  "ab52": {
+   "value": "Applies to any project under CEQA (every Tier 2 and 3 permit). The lead agency notifies tribes on its request list within 14 days of a complete application. Tribes have 30 days to ask for consultation, which must finish before the ND/MND/EIR is released.",
+   "source": "https://eli.org/sites/default/files/files-pdf/5-%20Nexus%20between%20AB%2052%20and%20SB%2018%20%28Overview%29.pdf",
+   "confidence": "verified"
+  },
+  "sb18": {
+   "value": "Applies to adoption or amendment of a general or specific plan (all Tier 3 paths), and to open-space designations (Gov. Code 65562.5). Uses the NAHC contact list. Tribes have 90 days to respond, and consultation must end before adoption.",
+   "source": "https://eli.org/sites/default/files/files-pdf/5-%20Nexus%20between%20AB%2052%20and%20SB%2018%20%28Overview%29.pdf",
+   "confidence": "verified"
+  },
+  "local": {
+   "value": "Repo names Barbareno/Ventureno Chumash. Which tribes are on the County's AB 52 list was not verified.",
+   "confidence": "not_verified"
+  }
+ },
+ "soar": {
+  "requires_vote": "Redesignating land from Agricultural, Open Space or Rural, or substantive amendments to their goals and policies, through 31 Dec 2050",
+  "allowed_without_vote": [
+   "Uses permitted by the existing OS zoning (matrix above)",
+   "Redesignating to a more restrictive category, or raising minimum lot sizes",
+   "Ag to OS (findings; max 40 ac per landowner per year, every other year)",
+   "State housing-law compliance (findings)",
+   "Avoiding an unconstitutional taking",
+   "Technical/non-substantive changes; Existing Community rezoning; food processing (12 ac total before 2030)"
+  ],
+  "source": "https://rma.venturacounty.gov/wp-content/uploads/2024/03/soar-save-openspace-and-agricultural-resources-initiative-2050.pdf",
+  "confidence": "verified"
+ },
+ "legal_lot": {
+  "value": "Legal lot status must be determined before any permit. Formal determination is a Certificate of Compliance through the County Surveyor. Non-compliant lots get a conditional CoC whose conditions must be met before development. New lots: parcel map (4 or fewer) or tract map (5 or more), consistent with zoning minimums (lot-area suffix) and the GP/OVAP minimum (OS-40 = 40 ac).",
+  "source": [
+   "https://rma.venturacounty.gov/divisions/planning/legal-lot-status/",
+   "https://rma.venturacounty.gov/wp-content/uploads/2024/03/what-is-an-illegal-lot.pdf",
+   "https://codes.findlaw.com/ca/government-code/gov-sect-66499-35/",
+   "https://rma.venturacounty.gov/wp-content/uploads/2024/03/how-can-i-split-my-lot.pdf",
+   "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+  ],
+  "confidence": "verified"
+ },
+ "corrections_to_repo_docs": [
+  {
+   "doc": "entitlement-ladder.md; land-and-program-framework.md s.9; data-sources.md",
+   "issue": "Cites the 9-16-25 NCZO edition",
+   "correction": "The current edition is 11-17-26 (cover and footers). The OS matrix was re-read from that edition.",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+  },
+  {
+   "doc": "entitlement-ladder.md; framework s.8F, s.9",
+   "issue": "Permanent filming facility shown as CUP",
+   "correction": "Filming Activities, Permanent is NOT allowed in OS. Temporary filming is CUP (Planning Director); occasional filming is ZC/ZCW/E. Majestic Studios as a permanent production campus is Tier 3.",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+  },
+  {
+   "doc": "entitlement-ladder.md; framework s.8K, s.9; positioning.md",
+   "issue": "'Renewable energy production and energy storage: CUP'",
+   "correction": "Solar PV generation and wind generation are PD in OS. Battery storage, geothermal, hydro, waste-to-energy and PV/BESS with EV charging are CUP (Planning Commission). Accessory solar/batteries fall under Sec. 8107-50, not a plain 'E'.",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+  },
+  {
+   "doc": "entitlement-ladder.md; framework s.9",
+   "issue": "Wireless facility 'stealth up to 40 ft: ZC'",
+   "correction": "Only non-commercial ground-mounted antennas up to 40 ft are ZC. Wireless communication facilities in OS are CUP (stealth up to 80 ft and non-stealth up to 50 ft at Planning Director level; larger at Planning Commission level).",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+  },
+  {
+   "doc": "entitlement-ladder.md; framework s.1, s.8A, s.9; positioning.md",
+   "issue": "'63 lots = up to 63 principal homes'",
+   "correction": "The 63 are assessor parcels. County guidance says an APN is not necessarily a legal lot, and one legal lot may have several APNs. Each needs a Certificate of Compliance (or conditional CoC with conditions such as roads and water) before permits. Merger may reduce the count. Treat 63 as an upper bound.",
+   "source": [
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/03/what-is-an-illegal-lot.pdf",
+    "https://rma.venturacounty.gov/divisions/planning/legal-lot-status/",
+    "https://codes.findlaw.com/ca/government-code/gov-sect-66499-35/"
+   ]
+  },
+  {
+   "doc": "framework s.3, Map 2 caption",
+   "issue": "'Half-mile scenic-highway corridor of SR-150' and SRP overlay 'along Hwy 150'",
+   "correction": "SR-150 is eligible, not officially designated. The sources found name no county scenic-highway corridor for SR-150. The SRP overlay in the Ojai Valley applies within 400 ft of prominent ridgelines (OVAP OV-41.3). Re-label the GIS layer after checking what the 263-ac SRP polygon actually follows.",
+   "source": [
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/10/general-plan-draft-environmental-impact-report-aesthetics-scenic-resources-light-pollution.pdf",
+    "https://cahighways.org/ROUTE150.html",
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/04/ventura-county-2040-ojai-valley-area-plan-september-2020.pdf"
+   ]
+  },
+  {
+   "doc": "framework s.5 Fire; positioning.md",
+   "issue": "'Chapter 7A ignition-resistant construction'",
+   "correction": "As of 1 Jan 2026, WUI construction rules are in Title 24 Part 7 (2025 California WUI Code), which replaced CBC Ch. 7A. VCFD Ord. 34 adopts a Ventura County WUI Code. Zone 0 (0-5 ft) now applies to new construction, per a secondary source (OAL approval 30 Nov 2026).",
+   "source": [
+    "https://www.dgs.ca.gov/bsc/codes",
+    "https://www.iccsafe.org/about/periodicals-and-newsroom/california-strengthens-resiliency-with-adoption-of-2024-international-wildland-urban-interface-code",
+    "https://fire.venturacounty.gov/ordinances-and-fees/",
+    "https://www.sonomavalleyfire.org/it-s-now-law-zone-0-wildfire-safety-rules-what-homeowners-need-to-know-updated-12-8-2026"
+   ]
+  },
+  {
+   "doc": "framework s.6 Oak woodland",
+   "issue": "Protected trees limited to 'native oaks above 9.5 in circumference'",
+   "correction": "Sycamores are also protected at 9.5 in girth (relevant to Lion Canyon), along with heritage trees of any species. The tree protection zone (dripline + 5 ft or 15 ft) restricts building, grading, paving and driving.",
+   "source": "https://rmadocs.venturacounty.gov/planning/publications/planning-tree-protection-ordinance-frequently-asked-questions.pdf"
+  },
+  {
+   "doc": "framework s.3 / s.9",
+   "issue": "Building coverage and Ojai Valley Area Plan not addressed",
+   "correction": "The OVAP applies (south boundary = Sulphur Mountain ridgeline). OS building coverage is capped at 5% of lot area (greenhouses excluded). OV-36.6 requires wildlife-migration review within 300 ft of Lion Canyon Creek. OV-41.4 sends cut/fill over 25 ft to the Planning Commission.",
+   "source": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/04/ventura-county-2040-ojai-valley-area-plan-september-2020.pdf"
+   ]
+  },
+  {
+   "doc": "framework s.3",
+   "issue": "'OS-160' on the 610-ac Black Canyon parcel",
+   "correction": "The OVAP's OS subcategories run only to OS-80. Confirm the parcel's zoning suffix and GP/area-plan designation before relying on 160 ac (subdivision potential).",
+   "source": "https://rma.venturacounty.gov/wp-content/uploads/2024/04/ventura-county-2040-ojai-valley-area-plan-september-2020.pdf"
+  },
+  {
+   "doc": "entitlement-ladder.md; framework s.9 Tier 2 list",
+   "issue": "'Permanent filming facility' and 'energy hub' listed in Tier 2 CUP bundle; spa listed generically",
+   "correction": "Permanent filming moves to Tier 3. Utility solar is a PD (still Tier 2). Only geothermal/mineral spas are listed (CUP, Planning Commission). Retreats with sleeping facilities, campgrounds, camps, interpretive centres, botanic gardens, B&B inns and ag promotional uses go to the Planning Commission. Community wastewater goes to the Board of Supervisors.",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+  },
+  {
+   "doc": "framework s.3",
+   "issue": "'SOAR ... Measure C, 2016'",
+   "correction": "The SOAR extension runs to 31 Dec 2050 (renewed Nov 2016). The measure letter was not confirmed. Board-only exceptions exist (e.g., Ag to OS up to 40 ac per landowner per year, state housing compliance, takings) but none would cover a resort, village or studio.",
+   "source": [
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/03/soar-save-openspace-and-agricultural-resources-initiative-2050.pdf",
+    "https://rmadocs.venturacounty.gov/planning/programs/general-plan/publications/ventura-county-general-plan-land-use-element.pdf"
+   ]
+  },
+  {
+   "doc": "framework s.6 Steelhead",
+   "issue": "Static critical-habitat statement",
+   "correction": "NMFS proposed revising S. California steelhead critical habitat on 29 Jun 2026 (Santa Clara/Piru reaches; comment period closed 28 Aug 2026). No Ventura River change was seen, but track the final rule.",
+   "source": "https://www.federalregister.gov/documents/2026/06/29/2026-13076/endangered-and-threatened-wildlife-and-plants-12-month-finding-and-proposed-rule-to-revise-critical"
+  },
+  {
+   "doc": "framework s.11 / entitlement-ladder 'Not yet verified'",
+   "issue": "VCFD access standards",
+   "correction": "Standard 501, the source the repo implies, is no longer published (404). Current rules are in VCFD Ord. 34 (eff. 1 Jan 2026), which could not be opened. Road budgets need a VCFD consultation.",
+   "source": [
+    "https://fire.venturacounty.gov/standards-guidelines/",
+    "https://fire.venturacounty.gov/ordinances-and-fees/"
+   ]
+  }
+ ],
+ "not_verified": [
+  "VCFD access-road width, grade, turnaround and dead-end limits (Ord. 34 PDF 403; Standard 501 404)",
+  "VCFD rural water supply / hydrant standard (14.5.3 not opened); storage volumes",
+  "Parcel-level FHSZ class (Very High vs High) and SRA status for each of the 63 parcels (map viewer not read)",
+  "Zone 0 effective status from a primary source (OAL / Board of Forestry); only a fire-district page confirms OAL approval on 30 Nov 2026",
+  "Sec. 8107-1.7 (ADU) and Sec. 8107-50 (accessory solar/BESS) text; retreat standards in Sec. 8107; Sec. 8106-7.4 accessory height exceptions",
+  "Whether uses not listed in Sec. 8105-4 are expressly prohibited (inferred from the matrix structure and the 'Not Allowed' legend)",
+  "Per-parcel zoning suffixes (OS-20/40/160, AE-40) and the GP/OVAP designation of each parcel",
+  "Which parcels lie south of the Sulphur Mountain ridgeline, outside the OVAP",
+  "Exact 2025 CRC R337 status; Ventura County 2025 Building Code ordinance number and final adopted text",
+  "Steelhead critical-habitat extent on Lion Canyon Creek (NOAA layer not re-checked)",
+  "SOAR measure letter (repo says Measure C)",
+  "AB 52 tribal contact list for Ventura County",
+  "Subdivision Map Act thresholds from statute (county guidance used: parcel map 4 or fewer, tract map 5 or more)"
+ ]
+}

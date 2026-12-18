@@ -1,0 +1,52 @@
+{
+ "schema": "bm-floor-definitions/1",
+ "revision": "L58",
+ "id": "bm-estate/living-water",
+ "source": "build_living_water.py (L58 'Floor definitions' collection)",
+ "frame": "Blender Z up, metres, finished floor +0.35",
+ "enclosed_area_m2": {
+  "total": 0.0,
+  "note": "open pavilion: no enclosing walls, so no enclosed floor area; not a missing measurement"
+ },
+ "floor_definitions": [
+  {
+   "id": "LW-F01",
+   "name": "Oculus court ring (open to sky)",
+   "r_inner_m": 2.5,
+   "r_outer_m": 3.24,
+   "segments": 96,
+   "cover": "open",
+   "area_m2": 13.335
+  },
+  {
+   "id": "LW-F02",
+   "name": "Covered promenade (under roof)",
+   "r_inner_m": 3.24,
+   "r_outer_m": 9.16,
+   "segments": 96,
+   "cover": "covered",
+   "area_m2": 230.453
+  },
+  {
+   "id": "LW-F03",
+   "name": "Plinth terrace (open)",
+   "r_inner_m": 9.16,
+   "r_outer_m": 10.85,
+   "segments": 96,
+   "cover": "open",
+   "area_m2": 106.163
+  }
+ ],
+ "not_floor": [
+  "seat wall r 1.75-2.50",
+  "central planting r < 1.74",
+  "bridge decks (separate structures)"
+ ],
+ "covered_area_m2": 230.453,
+ "total_floor_m2": 349.951,
+ "proposed_production_change": {
+  "file": "production/productions/living-water.json",
+  "owner": "V34-B production engine lane",
+  "change": "replace the missing-floor-definitions waiver with a check that the 'Floor definitions' collection's upward area equals total_floor_m2 within 0.05 m2, and enclosed_area_m2.total = 0"
+ }
+}
