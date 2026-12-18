@@ -14,7 +14,7 @@ Architecture lane (L06, Claude). Branch `l58/arch-language-drawings` on V46 `9b1
 | `docs/master-plan/l58/drawings/` | 24 packages, 37 building types drawn and 57 buildings covered (identical types, such as cabins, are drawn once and listed as instances). Each package also has an L-101 landscape sheet and a bound PDF set. |
 | `docs/master-plan/l58/concept-register-l58.json` | The collection reconciled against the founder vision and the modelled quantities (34 concepts). |
 | `docs/master-plan/l58/codex-handoff-l58.json` | Rebuild rules and acceptance criteria for L08 Codex, by type and instance. |
-| (pending) `docs/master-plan/l58/regulatory-matrix-l58.json` | The Ventura County coordination matrix, per concept. Not in this commit: the L06.6 source verification is still running. Until it lands, the existing `docs/entitlement-ladder.md` and the V46 `permit_path_framework` fields govern. |
+| `docs/master-plan/l58/regulatory/` and `regulatory-matrix-l58.json` | L06.6 Ventura County research, checked 2026-12-18, with 28 sources and a `not_verified` list. `regulatory_l58.py` maps every concept to its OS use rows and tier, and checks each drawn building's height against the OS height standard. |
 | `models/living-water/build_living_water.py` and `living-water.floors.json` | Floor definitions for Living Water. |
 | `docs/master-plan/l58/test_l58.py` | 7 checks, including negative cases. |
 
@@ -31,3 +31,24 @@ Sources are pinned and were not modified: `phase1-massing-v46.json` and `phase2-
 - **Living Water floor definitions.** Living Water is an open pavilion, so its enclosed area is 0 m². There are three annular floor zones of 13.3, 230.5 and 106.2 m² (350.0 m² in total). They are in a hidden `Floor definitions` collection that no export includes. The mock-bpy QA run shows 17 non-info floating findings and 393 intersection pairs, the same as before the change. Removing the production waiver is for the V34-B lane to do; the proposal is in `living-water.floors.json`.
 - **Retreat lodge guest keys** (new review item L58-RV-LODGE-ENSUITE). The V46 schedule has 24 keys of 31.5–42 m² with no en-suite bathroom rooms. The next lodge revision should carve them out within each key's area.
 - **Gated, not changed:** Oak R4 vs R10, the Oak powder-room door at 0.80 m (OAK-C9), narrow widths and Majestic component consistency. All four need D1 or the Blender warning rows (P4).
+
+## Regulatory coordination (research, not a legal determination)
+**Corrections to the repo documents.** These are not edited here, because those documents belong to other lanes:
+- The NCZO edition is now 11-17-26.
+- A permanent filming facility is **not** an OS use. Majestic Studios as a permanent campus is therefore Tier 3.
+- Solar and wind generation need a PD; battery storage needs a CUP.
+- Commercial wireless facilities need a CUP.
+- "63 lots" is an upper bound until each lot has a Certificate of Compliance.
+- SR-150 is eligible as a scenic highway but not designated.
+- Tree protection covers sycamores as well as oaks.
+- CBC Ch. 7A is replaced by Title 24 Part 7 (the WUI Code).
+- The Ojai Valley Area Plan sets 5 % building coverage.
+
+**Effect on the L58 work:**
+- The **council house** and the **meditation pavilion** can be built only as accessory buildings within a retreat CUP, or the meditation pavilion as a building in a natural park (PD). Assembly and worship are not OS uses.
+- 13 building types are flagged on height. The OS limit is 25 ft, 35 ft with 15 ft side setbacks, and 15 ft for accessory buildings.
+  - **Majestic stage B, at 14.4 m, exceeds 35 ft.**
+  - Others need the 35 ft exception or the height a permit allows.
+  - The private stable, hay barn and research shed exceed the 15 ft accessory limit unless they are treated as principal agricultural structures. Sec. 8106-7.4 has not been read.
+
+**Not verified:** VCFD road and water standards, each parcel's FHSZ class and zoning suffix, Zone 0 from a primary source, and Sec. 8107-1.7 and Sec. 8107-50.

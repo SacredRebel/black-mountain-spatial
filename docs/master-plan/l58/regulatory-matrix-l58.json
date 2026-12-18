@@ -1,0 +1,1357 @@
+{
+ "schema": "bm-regulatory-coordination/1",
+ "revision": "L58",
+ "verified_on": "2026-12-18",
+ "disclaimer": "Research summary only. Not legal advice and not a site-specific determination. Confirm every item with Ventura County Planning, Building and Safety, VCFD, CDFW and counsel before relying on it.",
+ "matrix": "regulatory/ventura-regulatory-matrix.json",
+ "zone_standards": {
+  "zone": "OS (Open Space), Non-Coastal Zoning Ordinance, 11-17-26 edition",
+  "minimum_lot_area": {
+   "value": "10 acres base; the lot-area suffix on the zoning map governs if larger (e.g. OS-40 = 40 ac; Sec. 8103-1)",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+   "confidence": "verified",
+   "note": "The per-parcel suffixes in the repo (OS-20/40/160) came from the county GIS layer and were not re-checked here. The Ojai Valley Area Plan sets OS-10/20/40/80 only, so check OS-160 against the area plan."
+  },
+  "setbacks": {
+   "front_ft": 20,
+   "side_ft": 10,
+   "side_street_reverse_corner_ft": 20,
+   "rear_ft": 15,
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+   "confidence": "verified"
+  },
+  "height": {
+   "principal_ft": 25,
+   "principal_max_with_exception_ft": 35,
+   "exception": "25 ft may rise to 35 ft if each side setback is at least 15 ft, or as specified by permit",
+   "accessory_ft": 15,
+   "accessory_note": "except as in Sec. 8106-7.4 (not read)",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+   "confidence": "verified"
+  },
+  "building_coverage": {
+   "value": "5% of lot area under the Ojai Valley Area Plan OS designations (Sec. 8106-1.4.1.1.5, Table 5); GP Table 2-3 also sets 5% for OS",
+   "exclusions": "Greenhouses, hothouses and ag shade/mist structures are excluded (not packing/storage). Discretionary permits may allow more for crop/orchard structures and farmworker housing complexes.",
+   "source": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+    "https://rmadocs.venturacounty.gov/planning/programs/general-plan/publications/ventura-county-general-plan-land-use-element.pdf"
+   ],
+   "confidence": "verified",
+   "note": "Coverage applies only where the OVAP applies. Parcels south of the Sulphur Mountain ridgeline may be outside it (GIS check needed)."
+  },
+  "general_plan_designation": {
+   "value": "Open Space: 10-ac minimum (20 ac if contiguous with Agricultural), 5% coverage; purpose is resource protection, recreation, safety, confining urban growth",
+   "source": "https://rmadocs.venturacounty.gov/planning/programs/general-plan/publications/ventura-county-general-plan-land-use-element.pdf",
+   "confidence": "verified"
+  },
+  "ojai_valley_area_plan": {
+   "applies": "Likely to most of the ranch. The plan's south boundary is the Sulphur Mountain ridgeline, and the ranch is on the north face and crest. Ridge-south parcels may fall outside.",
+   "confidence": "inferred",
+   "policies": [
+    "OV-2: discourages expanding Rural/Existing Community designations into the East and Upper Ojai valleys",
+    "OV-15.2: OS-10/20/40/80 subcategories with matching minimum parcel sizes",
+    "OV-3.1-3.3: Rural Institutional (camps, educational facilities, 20-ac min). Would need a GPA from OS.",
+    "OV-36.6: projects within 300 ft of Lion Canyon Creek get wildlife-migration review; significant unmitigated impacts denied without overriding findings",
+    "OV-36.7/36.8: avoid protected trees; grading designed around them",
+    "OV-41.1: discretionary projects may not significantly degrade scenic views from public roads/land",
+    "OV-41.2: minimal grading, contour-rounding, landscape plans for cuts/fills over 5 ft",
+    "OV-41.3: Scenic Resource Protection overlay within 400 ft horizontally of prominent ridgelines (Fig. OV-3). Single-story and 50-ft pad setbacks from the ridge edge are listed techniques 'as feasible', not fixed numbers.",
+    "OV-41.4: cut or fill slopes over 25 ft vertical need a Planning Commission hearing",
+    "No SR-150-specific scenic policy; the Highway 150 program keeps it two lanes"
+   ],
+   "source": "https://rma.venturacounty.gov/wp-content/uploads/2024/04/ventura-county-2040-ojai-valley-area-plan-september-2020.pdf"
+  }
+ },
+ "corrections_to_repo_docs": [
+  {
+   "doc": "entitlement-ladder.md; land-and-program-framework.md s.9; data-sources.md",
+   "issue": "Cites the 9-16-25 NCZO edition",
+   "correction": "The current edition is 11-17-26 (cover and footers). The OS matrix was re-read from that edition.",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+  },
+  {
+   "doc": "entitlement-ladder.md; framework s.8F, s.9",
+   "issue": "Permanent filming facility shown as CUP",
+   "correction": "Filming Activities, Permanent is NOT allowed in OS. Temporary filming is CUP (Planning Director); occasional filming is ZC/ZCW/E. Majestic Studios as a permanent production campus is Tier 3.",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+  },
+  {
+   "doc": "entitlement-ladder.md; framework s.8K, s.9; positioning.md",
+   "issue": "'Renewable energy production and energy storage: CUP'",
+   "correction": "Solar PV generation and wind generation are PD in OS. Battery storage, geothermal, hydro, waste-to-energy and PV/BESS with EV charging are CUP (Planning Commission). Accessory solar/batteries fall under Sec. 8107-50, not a plain 'E'.",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+  },
+  {
+   "doc": "entitlement-ladder.md; framework s.9",
+   "issue": "Wireless facility 'stealth up to 40 ft: ZC'",
+   "correction": "Only non-commercial ground-mounted antennas up to 40 ft are ZC. Wireless communication facilities in OS are CUP (stealth up to 80 ft and non-stealth up to 50 ft at Planning Director level; larger at Planning Commission level).",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+  },
+  {
+   "doc": "entitlement-ladder.md; framework s.1, s.8A, s.9; positioning.md",
+   "issue": "'63 lots = up to 63 principal homes'",
+   "correction": "The 63 are assessor parcels. County guidance says an APN is not necessarily a legal lot, and one legal lot may have several APNs. Each needs a Certificate of Compliance (or conditional CoC with conditions such as roads and water) before permits. Merger may reduce the count. Treat 63 as an upper bound.",
+   "source": [
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/03/what-is-an-illegal-lot.pdf",
+    "https://rma.venturacounty.gov/divisions/planning/legal-lot-status/",
+    "https://codes.findlaw.com/ca/government-code/gov-sect-66499-35/"
+   ]
+  },
+  {
+   "doc": "framework s.3, Map 2 caption",
+   "issue": "'Half-mile scenic-highway corridor of SR-150' and SRP overlay 'along Hwy 150'",
+   "correction": "SR-150 is eligible, not officially designated. The sources found name no county scenic-highway corridor for SR-150. The SRP overlay in the Ojai Valley applies within 400 ft of prominent ridgelines (OVAP OV-41.3). Re-label the GIS layer after checking what the 263-ac SRP polygon actually follows.",
+   "source": [
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/10/general-plan-draft-environmental-impact-report-aesthetics-scenic-resources-light-pollution.pdf",
+    "https://cahighways.org/ROUTE150.html",
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/04/ventura-county-2040-ojai-valley-area-plan-september-2020.pdf"
+   ]
+  },
+  {
+   "doc": "framework s.5 Fire; positioning.md",
+   "issue": "'Chapter 7A ignition-resistant construction'",
+   "correction": "As of 1 Jan 2026, WUI construction rules are in Title 24 Part 7 (2025 California WUI Code), which replaced CBC Ch. 7A. VCFD Ord. 34 adopts a Ventura County WUI Code. Zone 0 (0-5 ft) now applies to new construction, per a secondary source (OAL approval 30 Nov 2026).",
+   "source": [
+    "https://www.dgs.ca.gov/bsc/codes",
+    "https://www.iccsafe.org/about/periodicals-and-newsroom/california-strengthens-resiliency-with-adoption-of-2024-international-wildland-urban-interface-code",
+    "https://fire.venturacounty.gov/ordinances-and-fees/",
+    "https://www.sonomavalleyfire.org/it-s-now-law-zone-0-wildfire-safety-rules-what-homeowners-need-to-know-updated-12-8-2026"
+   ]
+  },
+  {
+   "doc": "framework s.6 Oak woodland",
+   "issue": "Protected trees limited to 'native oaks above 9.5 in circumference'",
+   "correction": "Sycamores are also protected at 9.5 in girth (relevant to Lion Canyon), along with heritage trees of any species. The tree protection zone (dripline + 5 ft or 15 ft) restricts building, grading, paving and driving.",
+   "source": "https://rmadocs.venturacounty.gov/planning/publications/planning-tree-protection-ordinance-frequently-asked-questions.pdf"
+  },
+  {
+   "doc": "framework s.3 / s.9",
+   "issue": "Building coverage and Ojai Valley Area Plan not addressed",
+   "correction": "The OVAP applies (south boundary = Sulphur Mountain ridgeline). OS building coverage is capped at 5% of lot area (greenhouses excluded). OV-36.6 requires wildlife-migration review within 300 ft of Lion Canyon Creek. OV-41.4 sends cut/fill over 25 ft to the Planning Commission.",
+   "source": [
+    "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf",
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/04/ventura-county-2040-ojai-valley-area-plan-september-2020.pdf"
+   ]
+  },
+  {
+   "doc": "framework s.3",
+   "issue": "'OS-160' on the 610-ac Black Canyon parcel",
+   "correction": "The OVAP's OS subcategories run only to OS-80. Confirm the parcel's zoning suffix and GP/area-plan designation before relying on 160 ac (subdivision potential).",
+   "source": "https://rma.venturacounty.gov/wp-content/uploads/2024/04/ventura-county-2040-ojai-valley-area-plan-september-2020.pdf"
+  },
+  {
+   "doc": "entitlement-ladder.md; framework s.9 Tier 2 list",
+   "issue": "'Permanent filming facility' and 'energy hub' listed in Tier 2 CUP bundle; spa listed generically",
+   "correction": "Permanent filming moves to Tier 3. Utility solar is a PD (still Tier 2). Only geothermal/mineral spas are listed (CUP, Planning Commission). Retreats with sleeping facilities, campgrounds, camps, interpretive centres, botanic gardens, B&B inns and ag promotional uses go to the Planning Commission. Community wastewater goes to the Board of Supervisors.",
+   "source": "https://rmadocs.venturacounty.gov/planning/ordinances/non-coastal-zoning/ventura-county-non-coastal-zoning-ordinance.pdf"
+  },
+  {
+   "doc": "framework s.3",
+   "issue": "'SOAR ... Measure C, 2016'",
+   "correction": "The SOAR extension runs to 31 Dec 2050 (renewed Nov 2016). The measure letter was not confirmed. Board-only exceptions exist (e.g., Ag to OS up to 40 ac per landowner per year, state housing compliance, takings) but none would cover a resort, village or studio.",
+   "source": [
+    "https://rma.venturacounty.gov/wp-content/uploads/2024/03/soar-save-openspace-and-agricultural-resources-initiative-2050.pdf",
+    "https://rmadocs.venturacounty.gov/planning/programs/general-plan/publications/ventura-county-general-plan-land-use-element.pdf"
+   ]
+  },
+  {
+   "doc": "framework s.6 Steelhead",
+   "issue": "Static critical-habitat statement",
+   "correction": "NMFS proposed revising S. California steelhead critical habitat on 29 Jun 2026 (Santa Clara/Piru reaches; comment period closed 28 Aug 2026). No Ventura River change was seen, but track the final rule.",
+   "source": "https://www.federalregister.gov/documents/2026/06/29/2026-13076/endangered-and-threatened-wildlife-and-plants-12-month-finding-and-proposed-rule-to-revise-critical"
+  },
+  {
+   "doc": "framework s.11 / entitlement-ladder 'Not yet verified'",
+   "issue": "VCFD access standards",
+   "correction": "Standard 501, the source the repo implies, is no longer published (404). Current rules are in VCFD Ord. 34 (eff. 1 Jan 2026), which could not be opened. Road budgets need a VCFD consultation.",
+   "source": [
+    "https://fire.venturacounty.gov/standards-guidelines/",
+    "https://fire.venturacounty.gov/ordinances-and-fees/"
+   ]
+  }
+ ],
+ "not_verified": [
+  "VCFD access-road width, grade, turnaround and dead-end limits (Ord. 34 PDF 403; Standard 501 404)",
+  "VCFD rural water supply / hydrant standard (14.5.3 not opened); storage volumes",
+  "Parcel-level FHSZ class (Very High vs High) and SRA status for each of the 63 parcels (map viewer not read)",
+  "Zone 0 effective status from a primary source (OAL / Board of Forestry); only a fire-district page confirms OAL approval on 30 Nov 2026",
+  "Sec. 8107-1.7 (ADU) and Sec. 8107-50 (accessory solar/BESS) text; retreat standards in Sec. 8107; Sec. 8106-7.4 accessory height exceptions",
+  "Whether uses not listed in Sec. 8105-4 are expressly prohibited (inferred from the matrix structure and the 'Not Allowed' legend)",
+  "Per-parcel zoning suffixes (OS-20/40/160, AE-40) and the GP/OVAP designation of each parcel",
+  "Which parcels lie south of the Sulphur Mountain ridgeline, outside the OVAP",
+  "Exact 2025 CRC R337 status; Ventura County 2025 Building Code ordinance number and final adopted text",
+  "Steelhead critical-habitat extent on Lion Canyon Creek (NOAA layer not re-checked)",
+  "SOAR measure letter (repo says Measure C)",
+  "AB 52 tribal contact list for Ventura County",
+  "Subdivision Map Act thresholds from statute (county guidance used: parcel map 4 or fewer, tract map 5 or more)"
+ ],
+ "concepts": [
+  {
+   "concept": "oak-sanctuary",
+   "name": "Oak Sanctuary (flagship founding residence)",
+   "uses": [
+    {
+     "use": "Single-family dwelling (principal) on a legal lot",
+     "permit_path": "ZC",
+     "tier": "1",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1"
+   ],
+   "note": "",
+   "heights": [],
+   "classification": "existing / by-right",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "estate-aqua-sanctuary",
+   "name": "Aqua Sanctuary (water-linked pavilions)",
+   "uses": [
+    {
+     "use": "Single-family dwelling (principal) on a legal lot",
+     "permit_path": "ZC",
+     "tier": "1",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1"
+   ],
+   "note": "",
+   "heights": [],
+   "classification": "existing / by-right",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "estate-golden-solar",
+   "name": "Golden Solar Estate (sawtooth sun bar)",
+   "uses": [
+    {
+     "use": "Single-family dwelling (principal) on a legal lot",
+     "permit_path": "ZC",
+     "tier": "1",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1"
+   ],
+   "note": "",
+   "heights": [],
+   "classification": "existing / by-right",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "estate-earth-sanctuary",
+   "name": "Earth Sanctuary (earth-sheltered crescent)",
+   "uses": [
+    {
+     "use": "Single-family dwelling (principal) on a legal lot",
+     "permit_path": "ZC",
+     "tier": "1",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1"
+   ],
+   "note": "",
+   "heights": [],
+   "classification": "existing / by-right",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "estate-mountain-panorama",
+   "name": "Mountain Panorama (cantilevered view bar)",
+   "uses": [
+    {
+     "use": "Single-family dwelling (principal) on a legal lot",
+     "permit_path": "ZC",
+     "tier": "1",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1"
+   ],
+   "note": "",
+   "heights": [],
+   "classification": "existing / by-right",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "estate-sacred-geometry",
+   "name": "Sacred Geometry Estate (nine-square mandala)",
+   "uses": [
+    {
+     "use": "Single-family dwelling (principal) on a legal lot",
+     "permit_path": "ZC",
+     "tier": "1",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1"
+   ],
+   "note": "",
+   "heights": [],
+   "classification": "existing / by-right",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "estate-forest-sanctuary",
+   "name": "Forest Sanctuary (gabled pavilions among oaks)",
+   "uses": [
+    {
+     "use": "Single-family dwelling (principal) on a legal lot",
+     "permit_path": "ZC",
+     "tier": "1",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1"
+   ],
+   "note": "",
+   "heights": [],
+   "classification": "existing / by-right",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "estate-crystal-light",
+   "name": "Crystal Light Residence (light-court house)",
+   "uses": [
+    {
+     "use": "Single-family dwelling (principal) on a legal lot",
+     "permit_path": "ZC",
+     "tier": "1",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1"
+   ],
+   "note": "",
+   "heights": [],
+   "classification": "existing / by-right",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "estate-regenerative-garden",
+   "name": "Regenerative Garden Estate (farmstead courtyard)",
+   "uses": [
+    {
+     "use": "Single-family dwelling (principal) on a legal lot",
+     "permit_path": "ZC",
+     "tier": "1",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1"
+   ],
+   "note": "",
+   "heights": [],
+   "classification": "existing / by-right",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "estate-ceremonial-axis",
+   "name": "Ceremonial Axis Estate (processional axis)",
+   "uses": [
+    {
+     "use": "Single-family dwelling (principal) on a legal lot",
+     "permit_path": "ZC",
+     "tier": "1",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1"
+   ],
+   "note": "",
+   "heights": [],
+   "classification": "existing / by-right",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "earth-village-pods",
+   "name": "Earth Village pods (cob and earth homes)",
+   "uses": [
+    {
+     "use": "Campground / cabins / chalets",
+     "permit_path": "Campgrounds: CUP (PC); Camps: CUP (PC); RV parks: CUP (PC). Chalets as dwellings: one SFD per legal lot (ZC) + ADU.",
+     "tier": "2",
+     "confidence": "verified"
+    },
+    {
+     "use": "Single-family dwelling (principal) on a legal lot",
+     "permit_path": "ZC",
+     "tier": "1",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1",
+    "2"
+   ],
+   "note": "as dwellings: 1 per legal lot; as a pod cluster: no OS path except camp/campground CUP",
+   "heights": [
+    {
+     "type": "bm-program/b-pods/pod",
+     "top_m": 5.2,
+     "top_ft": 17.1,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "retreat-resort",
+   "name": "Lemuria World Resort & Wellness: retreat lodge, spa, 12 cabins",
+   "uses": [
+    {
+     "use": "Retreat with sleeping facilities",
+     "permit_path": "CUP (Planning Commission). Without sleeping facilities: CUP (Planning Director).",
+     "tier": "2",
+     "confidence": "verified"
+    },
+    {
+     "use": "Spa",
+     "permit_path": "Geothermal spa, with or without accessory commercial eating: CUP (Planning Commission). A stand-alone non-geothermal day spa is not listed.",
+     "tier": "2 (geothermal) / 3 (stand-alone commercial spa)",
+     "confidence": "verified"
+    },
+    {
+     "use": "Hotel / resort",
+     "permit_path": "Not listed in the OS matrix, so not allowed",
+     "tier": "3",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "2",
+    "2 (geothermal) / 3 (stand-alone commercial spa)",
+    "3"
+   ],
+   "note": "36-key retreat + geothermal spa: CUP (PC). 100/300 keys as a hotel: Tier 3",
+   "heights": [
+    {
+     "type": "bm-program/c-retreat/cabin01",
+     "top_m": 4.06,
+     "top_ft": 13.3,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    },
+    {
+     "type": "bm-program/c-retreat/lodge",
+     "top_m": 9.96,
+     "top_ft": 32.7,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+     "role": "permit"
+    },
+    {
+     "type": "bm-program/c-retreat/spa",
+     "top_m": 4.4,
+     "top_ft": 14.4,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    }
+   ],
+   "classification": "long-term conditional (GPA + SOAR vote) or discretionary depending on form",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "healing-campus",
+   "name": "International Healing Center: kitchen hall + 3 treatment pavilions",
+   "uses": [
+    {
+     "use": "Retreat with sleeping facilities",
+     "permit_path": "CUP (Planning Commission). Without sleeping facilities: CUP (Planning Director).",
+     "tier": "2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "2"
+   ],
+   "note": "as part of a retreat CUP; stand-alone clinic not an OS use",
+   "heights": [
+    {
+     "type": "bm-program/d-healing/kitchen-hall",
+     "top_m": 6.74,
+     "top_ft": 22.1,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    },
+    {
+     "type": "bm-program/d-healing/pav1",
+     "top_m": 6.54,
+     "top_ft": 21.5,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "retreat-center",
+   "name": "Retreat Center: hall + 6 cabins",
+   "uses": [
+    {
+     "use": "Retreat with sleeping facilities",
+     "permit_path": "CUP (Planning Commission). Without sleeping facilities: CUP (Planning Director).",
+     "tier": "2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "2"
+   ],
+   "note": "",
+   "heights": [
+    {
+     "type": "bm-program/e-retreat/cabin01",
+     "top_m": 4.06,
+     "top_ft": 13.3,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    },
+    {
+     "type": "bm-program/e-retreat/hall",
+     "top_m": 7.14,
+     "top_ft": 23.4,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "majestic-studios",
+   "name": "Majestic Studios: stage A (existing study) + stage B + support",
+   "uses": [
+    {
+     "use": "Film studio / motion picture production",
+     "permit_path": "Permanent filming activities: not allowed in OS. Temporary: CUP (Planning Director). Occasional per Sec. 8107-11.1: ZC; per 8107-11.2: ZCW; not meeting standards: CUP; news/noncommercial personal: E.",
+     "tier": "2 (temporary) / 3 (permanent or studio)",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "2 (temporary) / 3 (permanent or studio)"
+   ],
+   "note": "CORRECTION: permanent filming is not allowed in OS (Tier 3); only temporary filming is CUP",
+   "heights": [
+    {
+     "type": "bm-program/f-majestic/stage-b",
+     "top_m": 14.4,
+     "top_ft": 47.2,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "EXCEEDS 35 ft: redesign or permit-specified height",
+     "role": "permit"
+    },
+    {
+     "type": "bm-program/f-majestic/support",
+     "top_m": 7.4,
+     "top_ft": 24.3,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    }
+   ],
+   "classification": "long-term conditional (GPA + SOAR vote) or discretionary depending on form",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "temple-wisdom-center",
+   "name": "White Buffalo Temple & Indigenous Wisdom Center",
+   "uses": [
+    {
+     "use": "Religious / assembly use (temple, gathering hall)",
+     "permit_path": "Assembly Uses: not allowed in OS (grey cell)",
+     "tier": "3",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "3"
+   ],
+   "note": "assembly / worship is not an OS use (Tier 3); tribal consultation leads in any case",
+   "heights": [],
+   "classification": "long-term conditional (GPA + SOAR vote) or discretionary depending on form",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "market-farm",
+   "name": "Regenerative agriculture: market barn, packing shed, 3 greenhouses",
+   "uses": [
+    {
+     "use": "Agricultural accessory buildings (barns, storage, sheds)",
+     "permit_path": "ZC up to 20,000 sf cumulative GFA per lot; CUP (Planning Director) 20,000-100,000 sf; CUP (Planning Commission) over 100,000 sf; PD if exceeding height limits",
+     "tier": "1 / 2",
+     "confidence": "verified"
+    },
+    {
+     "use": "Packing shed / preliminary processing",
+     "permit_path": "Principal ag structures (packing, storing produce): ZC up to 20,000 sf; CUP above. Processing of locally grown food: ZC up to 20,000 sf; CUP 20,000 sf to 3 ac. Packing with no structures: E.",
+     "tier": "1 / 2",
+     "confidence": "verified"
+    },
+    {
+     "use": "Greenhouses",
+     "permit_path": "ZC up to 20,000 sf; CUP (Planning Director) 20,000-100,000 sf; CUP (Planning Commission) over 100,000 sf. Hoop houses meeting Sec. 8107-20.4: E. Ag shade/mist structures: ZC up to 15% of lot, CUP above.",
+     "tier": "1 / 2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1 / 2"
+   ],
+   "note": "principal ag structures; 20,000 sf cumulative ZC threshold per lot; greenhouses excluded from 5 % coverage",
+   "heights": [
+    {
+     "type": "bm-program/h-market-barn/barn",
+     "top_m": 9.6,
+     "top_ft": 31.5,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "needs the 35 ft exception: >= 15 ft side setbacks",
+     "role": "principal"
+    },
+    {
+     "type": "bm-program/h-greenhouses/gh1",
+     "top_m": 4.6,
+     "top_ft": 15.1,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "principal"
+    },
+    {
+     "type": "bm-program/h-greenhouses/gh2",
+     "top_m": 4.6,
+     "top_ft": 15.1,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "principal"
+    },
+    {
+     "type": "bm-program/h-greenhouses/gh3",
+     "top_m": 4.6,
+     "top_ft": 15.1,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "principal"
+    },
+    {
+     "type": "bm-program/h-packing/shed",
+     "top_m": 7.8,
+     "top_ft": 25.6,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "needs the 35 ft exception: >= 15 ft side setbacks",
+     "role": "principal"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "farmworker-homes",
+   "name": "Farm community: 4 farmworker homes + shared building",
+   "uses": [
+    {
+     "use": "Farmworker dwelling units",
+     "permit_path": "ZC for up to 4 units; PD if over 4 or not meeting Sec. 8107-41.3.2 / 8107-26.3; Farmworker Housing Complex PD (Planning Commission); Farmworker Group Quarters PD",
+     "tier": "1 (<=4), 2 (more)",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1 (<=4), 2 (more)"
+   ],
+   "note": "<= 4 units ZC",
+   "heights": [
+    {
+     "type": "bm-program/i-farmworker-homes/home1",
+     "top_m": 4.48,
+     "top_ft": 14.7,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "principal"
+    },
+    {
+     "type": "bm-program/i-farmworker-homes/home3",
+     "top_m": 4.69,
+     "top_ft": 15.4,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "principal"
+    },
+    {
+     "type": "bm-program/i-farmworker-homes/shared",
+     "top_m": 3.85,
+     "top_ft": 12.6,
+     "limit_m": 4.57,
+     "status": "ok",
+     "role": "accessory"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "partner-campuses",
+   "name": "Partner campus hall prototype (x4 sites)",
+   "uses": [
+    {
+     "use": "Visitor centre / interpretive",
+     "permit_path": "Interpretive Centers: CUP (Planning Commission). Botanic gardens/arboreta: CUP (PC).",
+     "tier": "2",
+     "confidence": "verified"
+    },
+    {
+     "use": "Retreat with sleeping facilities",
+     "permit_path": "CUP (Planning Commission). Without sleeping facilities: CUP (Planning Director).",
+     "tier": "2",
+     "confidence": "verified"
+    },
+    {
+     "use": "Educational facility / school",
+     "permit_path": "Schools PreK-12 and colleges/universities: not allowed in OS",
+     "tier": "3",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "2",
+    "3"
+   ],
+   "note": "interpretive / retreat CUP only; offices and schools not OS uses",
+   "heights": [
+    {
+     "type": "bm-program/j-partner/hall",
+     "top_m": 10.36,
+     "top_ft": 34.0,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+     "role": "permit"
+    }
+   ],
+   "classification": "long-term conditional (GPA + SOAR vote) or discretionary depending on form",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "energy",
+   "name": "Energy: accessory battery enclosure + microgrid hub",
+   "uses": [
+    {
+     "use": "Small accessory solar / microgrid",
+     "permit_path": "Accessory battery storage and accessory/portable/floating PV: pursuant to Sec. 8107-50. EV charging: Sec. 8107-55.",
+     "tier": "1 (presumed)",
+     "confidence": "inferred"
+    },
+    {
+     "use": "Utility-scale energy",
+     "permit_path": "Solar PV generation: PD; Wind generation: PD; Battery energy storage: CUP (PC); Solar PV and/or battery with medium/heavy-duty EV charging: CUP (PC); Geothermal, hydro, waste-to-energy: CUP (PC)",
+     "tier": "2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1 (presumed)",
+    "2"
+   ],
+   "note": "CORRECTION: solar generation is PD, battery storage CUP (PC); accessory systems per Sec. 8107-50 (not read)",
+   "heights": [
+    {
+     "type": "bm-program/k-accessory-energy/enclosure",
+     "top_m": 3.2,
+     "top_ft": 10.5,
+     "limit_m": 4.57,
+     "status": "ok",
+     "role": "accessory"
+    },
+    {
+     "type": "bm-program/k-energy/hub",
+     "top_m": 4.2,
+     "top_ft": 13.8,
+     "limit_m": 4.57,
+     "status": "ok",
+     "role": "accessory"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "arrival-visitor",
+   "name": "Lemuria Village arrival: visitor centre",
+   "uses": [
+    {
+     "use": "Visitor centre / interpretive",
+     "permit_path": "Interpretive Centers: CUP (Planning Commission). Botanic gardens/arboreta: CUP (PC).",
+     "tier": "2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "2"
+   ],
+   "note": "interpretive centre CUP (PC) gives the visitor centre a Tier 2 path",
+   "heights": [
+    {
+     "type": "bm-program/l-arrival/visitor",
+     "top_m": 7.36,
+     "top_ft": 24.1,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "farm-stand",
+   "name": "Farm stand",
+   "uses": [
+    {
+     "use": "Farm stand / agricultural sales",
+     "permit_path": "Small, up to 400 sf GFA (1,000 sf outdoor display) meeting standards: ZC; not meeting standards: CUP; 400-2,000 sf: CUP (Planning Director); 2,000-5,000 sf: CUP (Planning Commission). Seasonal Christmas tree/pumpkin sales: ZC. Ag promotional uses: CUP (Planning Commission).",
+     "tier": "1 / 2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1 / 2"
+   ],
+   "note": "<= 400 sf ZC",
+   "heights": [
+    {
+     "type": "bm-program/l-farm-stand/stand",
+     "top_m": 4.12,
+     "top_ft": 13.5,
+     "limit_m": 4.57,
+     "status": "ok",
+     "role": "accessory"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "trailhead",
+   "name": "Trailhead restroom and shelter",
+   "uses": [
+    {
+     "use": "Trails and meditation stations",
+     "permit_path": "Natural parks: ZC; buildings within natural parks: PD (Planning Director). Small play/outdoor furniture structures: E.",
+     "tier": "1 (trails) / 2 (buildings)",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1 (trails) / 2 (buildings)"
+   ],
+   "note": "natural park ZC; buildings in natural parks PD",
+   "heights": [
+    {
+     "type": "bm-program/l-trailhead/restroom",
+     "top_m": 3.55,
+     "top_ft": 11.6,
+     "limit_m": 4.57,
+     "status": "ok",
+     "role": "accessory"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "chalets",
+   "name": "Chalets / ridge retreat",
+   "uses": [
+    {
+     "use": "Campground / cabins / chalets",
+     "permit_path": "Campgrounds: CUP (PC); Camps: CUP (PC); RV parks: CUP (PC). Chalets as dwellings: one SFD per legal lot (ZC) + ADU.",
+     "tier": "2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "2"
+   ],
+   "note": "",
+   "heights": [
+    {
+     "type": "bm-program/m-chalets/chalet",
+     "top_m": 8.3,
+     "top_ft": 27.2,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+     "role": "permit"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "private-stable",
+   "name": "Private stable + hay barn",
+   "uses": [
+    {
+     "use": "Equestrian / private stable",
+     "permit_path": "Horses per Art. 7: E; more horses than Art. 7 allows: CUP; stable/barn as ag accessory structure: ZC up to 20,000 sf",
+     "tier": "1 (2 if over Art. 7 limits)",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1 (2 if over Art. 7 limits)"
+   ],
+   "note": "",
+   "heights": [
+    {
+     "type": "bm-program/n-private-stable/hay-barn",
+     "top_m": 6.9,
+     "top_ft": 22.6,
+     "limit_m": 4.57,
+     "status": "over 15 ft accessory limit: check Sec. 8106-7.4 exceptions or treat as principal ag structure",
+     "role": "accessory"
+    },
+    {
+     "type": "bm-program/n-private-stable/stable",
+     "top_m": 7.02,
+     "top_ft": 23.0,
+     "limit_m": 4.57,
+     "status": "over 15 ft accessory limit: check Sec. 8106-7.4 exceptions or treat as principal ag structure",
+     "role": "accessory"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "equestrian-arena",
+   "name": "Covered riding arena",
+   "uses": [
+    {
+     "use": "Commercial equestrian / arena (equestrian center)",
+     "permit_path": "CUP (Planning Director)",
+     "tier": "2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "2"
+   ],
+   "note": "equestrian centre CUP (Planning Director)",
+   "heights": [
+    {
+     "type": "bm-program/n-equestrian/arena",
+     "top_m": 10.5,
+     "top_ft": 34.4,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+     "role": "permit"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "boathouse",
+   "name": "Pond boathouse (existing 3.1 ac pond)",
+   "uses": [
+    {
+     "use": "Trails and meditation stations",
+     "permit_path": "Natural parks: ZC; buildings within natural parks: PD (Planning Director). Small play/outdoor furniture structures: E.",
+     "tier": "1 (trails) / 2 (buildings)",
+     "confidence": "verified"
+    },
+    {
+     "use": "Campground / cabins / chalets",
+     "permit_path": "Campgrounds: CUP (PC); Camps: CUP (PC); RV parks: CUP (PC). Chalets as dwellings: one SFD per legal lot (ZC) + ADU.",
+     "tier": "2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1 (trails) / 2 (buildings)",
+    "2"
+   ],
+   "note": "accessory to a natural park / camp use; creek and pond work needs FGC 1602 review",
+   "heights": [
+    {
+     "type": "bm-program/o-water/boathouse",
+     "top_m": 5.09,
+     "top_ft": 16.7,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "living-water",
+   "name": "Living Water Sanctuary pavilion",
+   "uses": [
+    {
+     "use": "Retreat with sleeping facilities",
+     "permit_path": "CUP (Planning Commission). Without sleeping facilities: CUP (Planning Director).",
+     "tier": "2",
+     "confidence": "verified"
+    },
+    {
+     "use": "Trails and meditation stations",
+     "permit_path": "Natural parks: ZC; buildings within natural parks: PD (Planning Director). Small play/outdoor furniture structures: E.",
+     "tier": "1 (trails) / 2 (buildings)",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1 (trails) / 2 (buildings)",
+    "2"
+   ],
+   "note": "as an open pavilion accessory to the retreat or a natural park",
+   "heights": [],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "healing-gardens",
+   "name": "Healing gardens: garden pavilion + 2 greenhouses",
+   "uses": [
+    {
+     "use": "Visitor centre / interpretive",
+     "permit_path": "Interpretive Centers: CUP (Planning Commission). Botanic gardens/arboreta: CUP (PC).",
+     "tier": "2",
+     "confidence": "verified"
+    },
+    {
+     "use": "Greenhouses",
+     "permit_path": "ZC up to 20,000 sf; CUP (Planning Director) 20,000-100,000 sf; CUP (Planning Commission) over 100,000 sf. Hoop houses meeting Sec. 8107-20.4: E. Ag shade/mist structures: ZC up to 15% of lot, CUP above.",
+     "tier": "1 / 2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1 / 2",
+    "2"
+   ],
+   "note": "botanic garden / arboretum CUP; greenhouses ZC up to 20,000 sf",
+   "heights": [
+    {
+     "type": "bm-program/p-gardens/gh1",
+     "top_m": 4.4,
+     "top_ft": 14.4,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    },
+    {
+     "type": "bm-program/p-gardens/gh2",
+     "top_m": 4.4,
+     "top_ft": 14.4,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    },
+    {
+     "type": "bm-program/p-gardens/pavilion",
+     "top_m": 6.54,
+     "top_ft": 21.5,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "ok (<= 25 ft)",
+     "role": "permit"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "research",
+   "name": "Research and demonstration shed",
+   "uses": [
+    {
+     "use": "Research facility",
+     "permit_path": "Not listed in the OS matrix",
+     "tier": "3 (stand-alone lab) / 1 (field ag research as crop production)",
+     "confidence": "inferred"
+    }
+   ],
+   "tiers": [
+    "3 (stand-alone lab) / 1 (field ag research as crop production)"
+   ],
+   "note": "field ag research as crop production; stand-alone lab not an OS use",
+   "heights": [
+    {
+     "type": "bm-program/q-research/shed",
+     "top_m": 5.5,
+     "top_ft": 18.0,
+     "limit_m": 4.57,
+     "status": "over 15 ft accessory limit: check Sec. 8106-7.4 exceptions or treat as principal ag structure",
+     "role": "accessory"
+    }
+   ],
+   "classification": "long-term conditional (GPA + SOAR vote) or discretionary depending on form",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "trails-stations",
+   "name": "Trails and meditation stations",
+   "uses": [
+    {
+     "use": "Trails and meditation stations",
+     "permit_path": "Natural parks: ZC; buildings within natural parks: PD (Planning Director). Small play/outdoor furniture structures: E.",
+     "tier": "1 (trails) / 2 (buildings)",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1 (trails) / 2 (buildings)"
+   ],
+   "note": "",
+   "heights": [
+    {
+     "type": "bm-program/r-trails-and-stations/station",
+     "top_m": 3.35,
+     "top_ft": 11.0,
+     "limit_m": 4.57,
+     "status": "ok",
+     "role": "accessory"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "meditation-pavilion",
+   "name": "Hexagonal meditation pavilion (L58 study)",
+   "uses": [
+    {
+     "use": "Trails and meditation stations",
+     "permit_path": "Natural parks: ZC; buildings within natural parks: PD (Planning Director). Small play/outdoor furniture structures: E.",
+     "tier": "1 (trails) / 2 (buildings)",
+     "confidence": "verified"
+    },
+    {
+     "use": "Retreat with sleeping facilities",
+     "permit_path": "CUP (Planning Commission). Without sleeping facilities: CUP (Planning Director).",
+     "tier": "2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "1 (trails) / 2 (buildings)",
+    "2"
+   ],
+   "note": "only as a building in a natural park (PD) or accessory to a retreat CUP; NOT as a place of worship",
+   "heights": [
+    {
+     "type": "bm-l58/meditation/pavilion",
+     "top_m": 7.8,
+     "top_ft": 25.6,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+     "role": "permit"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "healing-cluster",
+   "name": "Seed-of-life healing cluster (L58 study)",
+   "uses": [
+    {
+     "use": "Retreat with sleeping facilities",
+     "permit_path": "CUP (Planning Commission). Without sleeping facilities: CUP (Planning Director).",
+     "tier": "2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "2"
+   ],
+   "note": "accessory to a retreat / healing CUP",
+   "heights": [
+    {
+     "type": "bm-l58/healing/cluster",
+     "top_m": 7.8,
+     "top_ft": 25.6,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+     "role": "permit"
+    }
+   ],
+   "classification": "discretionary approval",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  },
+  {
+   "concept": "council-house",
+   "name": "Octagonal council house (L58 study)",
+   "uses": [
+    {
+     "use": "Religious / assembly use (temple, gathering hall)",
+     "permit_path": "Assembly Uses: not allowed in OS (grey cell)",
+     "tier": "3",
+     "confidence": "verified"
+    },
+    {
+     "use": "Retreat with sleeping facilities",
+     "permit_path": "CUP (Planning Commission). Without sleeping facilities: CUP (Planning Director).",
+     "tier": "2",
+     "confidence": "verified"
+    }
+   ],
+   "tiers": [
+    "2",
+    "3"
+   ],
+   "note": "assembly use is NOT an OS use: buildable only as an accessory hall within a retreat CUP, else Tier 3",
+   "heights": [
+    {
+     "type": "bm-l58/council/house",
+     "top_m": 9.6,
+     "top_ft": 31.5,
+     "limit_m": 7.62,
+     "with_exception_m": 10.67,
+     "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+     "role": "permit"
+    }
+   ],
+   "classification": "long-term conditional (GPA + SOAR vote) or discretionary depending on form",
+   "placement": "unplaced architectural study: no parcel, legal-lot, coverage or setback determination"
+  }
+ ],
+ "height_flags": [
+  {
+   "concept": "retreat-resort",
+   "type": "bm-program/c-retreat/lodge",
+   "top_m": 9.96,
+   "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit"
+  },
+  {
+   "concept": "majestic-studios",
+   "type": "bm-program/f-majestic/stage-b",
+   "top_m": 14.4,
+   "status": "EXCEEDS 35 ft: redesign or permit-specified height"
+  },
+  {
+   "concept": "market-farm",
+   "type": "bm-program/h-market-barn/barn",
+   "top_m": 9.6,
+   "status": "needs the 35 ft exception: >= 15 ft side setbacks"
+  },
+  {
+   "concept": "market-farm",
+   "type": "bm-program/h-packing/shed",
+   "top_m": 7.8,
+   "status": "needs the 35 ft exception: >= 15 ft side setbacks"
+  },
+  {
+   "concept": "partner-campuses",
+   "type": "bm-program/j-partner/hall",
+   "top_m": 10.36,
+   "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit"
+  },
+  {
+   "concept": "chalets",
+   "type": "bm-program/m-chalets/chalet",
+   "top_m": 8.3,
+   "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit"
+  },
+  {
+   "concept": "private-stable",
+   "type": "bm-program/n-private-stable/hay-barn",
+   "top_m": 6.9,
+   "status": "over 15 ft accessory limit: check Sec. 8106-7.4 exceptions or treat as principal ag structure"
+  },
+  {
+   "concept": "private-stable",
+   "type": "bm-program/n-private-stable/stable",
+   "top_m": 7.02,
+   "status": "over 15 ft accessory limit: check Sec. 8106-7.4 exceptions or treat as principal ag structure"
+  },
+  {
+   "concept": "equestrian-arena",
+   "type": "bm-program/n-equestrian/arena",
+   "top_m": 10.5,
+   "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit"
+  },
+  {
+   "concept": "research",
+   "type": "bm-program/q-research/shed",
+   "top_m": 5.5,
+   "status": "over 15 ft accessory limit: check Sec. 8106-7.4 exceptions or treat as principal ag structure"
+  },
+  {
+   "concept": "meditation-pavilion",
+   "type": "bm-l58/meditation/pavilion",
+   "top_m": 7.8,
+   "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit"
+  },
+  {
+   "concept": "healing-cluster",
+   "type": "bm-l58/healing/cluster",
+   "top_m": 7.8,
+   "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit"
+  },
+  {
+   "concept": "council-house",
+   "type": "bm-l58/council/house",
+   "top_m": 9.6,
+   "status": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit"
+  }
+ ],
+ "always_required": [
+  "legal lot (Certificate of Compliance) per parcel",
+  "5 % building coverage (OVAP; greenhouses excluded)",
+  "VCFD access, water supply and defensible space; WUI code (Title 24 Part 7)",
+  "CEQA for discretionary permits; AB 52 (and SB 18 for a GPA) tribal consultation",
+  "oak and sycamore protection; FGC 1602 for streambed work; 300 ft creek / 400 ft ridgeline review (OVAP)"
+ ]
+}
