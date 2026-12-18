@@ -1,0 +1,452 @@
+{
+ "schema": "bm-arch-drawings/1",
+ "revision": "L58",
+ "id": "bm-program/i-farmworker-homes/shared",
+ "package": "bm-program/i-farmworker-homes",
+ "name": "Shared laundry and gathering room",
+ "use": "farmworker shared room",
+ "source": "phase1-massing-v46.json @ 9b17b42",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 8.0,
+  "D_m": 5.0,
+  "levels": 1,
+  "floor_to_floor_m": 3.0,
+  "eave_m": 2.8,
+  "top_m": 3.85,
+  "roof": {
+   "type": "gable"
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 40.0,
+    "gross_m2": 40.0
+   }
+  ],
+  "total_rooms_m2": 40.0,
+  "roof_plan_m2": 57.04
+ },
+ "room_schedule": [
+  {
+   "id": "SH-01",
+   "name": "Gathering room",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 28.0,
+   "schedule_m2": 28.0,
+   "dims_m": [
+    5.6,
+    5.0
+   ],
+   "ceiling_m": 2.5,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "SH-02",
+   "name": "Laundry",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 12.0,
+   "schedule_m2": 12.0,
+   "dims_m": [
+    2.4,
+    5.0
+   ],
+   "ceiling_m": 2.5,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": "bm-program/i-farmworker-homes/shared:D01",
+   "level": 0,
+   "between": [
+    "SH-01",
+    "ext:front"
+   ],
+   "class": "double",
+   "leaf": "hinged",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -1.2,
+    -2.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D02",
+   "source_id": "bm-program/i-farmworker-homes/shared:D02",
+   "level": 0,
+   "between": [
+    "SH-01",
+    "SH-02"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    1.6,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D03",
+   "source_id": "bm-program/i-farmworker-homes/shared:D03",
+   "level": 0,
+   "between": [
+    "SH-02",
+    "ext:back"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    2.8,
+    2.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  }
+ ],
+ "window_schedule": [
+  {
+   "id": "W01",
+   "room": "SH-01",
+   "level": 0,
+   "facade": "front",
+   "width_m": 2.24,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -1.2,
+    -2.5
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W02",
+   "room": "SH-01",
+   "level": 0,
+   "facade": "back",
+   "width_m": 2.24,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -1.2,
+    2.5
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W03",
+   "room": "SH-01",
+   "level": 0,
+   "facade": "left",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -4.0,
+    0.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  }
+ ],
+ "walls_by_level": [
+  [
+   {
+    "a": [
+     -4.0,
+     -2.5
+    ],
+    "b": [
+     1.6,
+     -2.5
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     1.6,
+     -2.5
+    ],
+    "b": [
+     1.6,
+     2.5
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     1.6,
+     2.5
+    ],
+    "b": [
+     -4.0,
+     2.5
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     -4.0,
+     2.5
+    ],
+    "b": [
+     -4.0,
+     -2.5
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     1.6,
+     -2.5
+    ],
+    "b": [
+     4.0,
+     -2.5
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     4.0,
+     -2.5
+    ],
+    "b": [
+     4.0,
+     2.5
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     4.0,
+     2.5
+    ],
+    "b": [
+     1.6,
+     2.5
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   }
+  ]
+ ],
+ "furniture": {
+  "SH-01": [
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -1.048,
+     0.986,
+     -0.548,
+     1.486
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -1.852,
+     0.986,
+     -1.352,
+     1.486
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -2.502,
+     0.514,
+     -2.002,
+     1.014
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -2.75,
+     -0.25,
+     -2.25,
+     0.25
+    ]
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 2,
+  "items": 4,
+  "dropped": [
+   "SH-01:seat",
+   "SH-01:seat",
+   "SH-01:seat",
+   "SH-01:seat",
+   "SH-01:seat",
+   "SH-01:seat",
+   "SH-02:shelving"
+  ],
+  "door_zone_conflicts": 0
+ },
+ "structure": {
+  "max_clear_span_m": 5.0,
+  "governing_room": "SH-01",
+  "concept_system": "timber joists / rafters at 0.6 m on load-bearing walls",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [
+   "SH-02"
+  ],
+  "plumbing_core_centroid_m": [
+   2.8,
+   0.0
+  ],
+  "mechanical_rooms": [
+   "none scheduled: heat pump and battery to an exterior enclosure or the package energy room"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 57.0,
+   "yield_litres_per_100mm_rain": 4848.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 30.9,
+    "normal": [
+     0.0,
+     -0.387,
+     0.922
+    ]
+   },
+   {
+    "face": 1,
+    "area_m2": 30.9,
+    "normal": [
+     -0.0,
+     0.387,
+     0.922
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "clay plaster",
+   "assembly": "clay or lime plaster on mineral board / masonry",
+   "wui": "non-combustible finish",
+   "note": "vapour-open; breathable interior finish",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "oak",
+   "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+   "wui": "CBC Ch. 7A / CRC R337 compliant product or heavy timber dimensions",
+   "note": "reclaimed ranch oak only where arborist-approved",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "zinc",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry": {
+  "envelope": {
+   "ratio": 1.6,
+   "nearest": "1:phi",
+   "deviation_pct": -1.11
+  },
+  "partitions_on_golden_cuts": "0/2",
+  "room_dims_on_0.6m_module_pct": 25.0,
+  "rooms_near_canonical_ratio": 0
+ },
+ "accessibility": {
+  "accessible_entrances": [
+   "D01"
+  ],
+  "turning_circle_m": 1.525,
+  "door_clear_min_m": 0.815,
+  "note": "concept objectives (CBC 11A/11B per occupancy); verified by CASp at design development"
+ },
+ "stacked_doors": [],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-100.svg",
+  "A-200.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg"
+ ],
+ "model_dxf": "model.dxf"
+}

@@ -1,0 +1,480 @@
+{
+ "schema": "bm-arch-drawings/1",
+ "revision": "L58",
+ "id": "bm-program/k-energy/hub",
+ "package": "bm-program/k-energy-hub",
+ "name": "Battery and microgrid hub",
+ "use": "energy storage facility",
+ "source": "phase2-designs-v46.json @ 9b17b42",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 22.0,
+  "D_m": 10.0,
+  "levels": 1,
+  "floor_to_floor_m": 4.0,
+  "eave_m": 3.8,
+  "top_m": 4.2,
+  "roof": {
+   "type": "flat"
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 220.0,
+    "gross_m2": 220.0
+   }
+  ],
+  "total_rooms_m2": 220.0,
+  "roof_plan_m2": 220.0
+ },
+ "room_schedule": [
+  {
+   "id": "MH-BAT",
+   "name": "Battery room",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 140.0,
+   "schedule_m2": 140.0,
+   "dims_m": [
+    14.0,
+    10.0
+   ],
+   "ceiling_m": 3.5,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "MH-SWG",
+   "name": "Switchgear and interconnection",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 48.0,
+   "schedule_m2": 48.0,
+   "dims_m": [
+    8.0,
+    6.0
+   ],
+   "ceiling_m": 3.5,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "MH-CTL",
+   "name": "Control and monitoring",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 32.0,
+   "schedule_m2": 32.0,
+   "dims_m": [
+    8.0,
+    4.0
+   ],
+   "ceiling_m": 3.5,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": "bm-program/k-energy/hub:D01",
+   "level": 0,
+   "between": [
+    "MH-BAT",
+    "ext:front"
+   ],
+   "class": "double",
+   "leaf": "hinged",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -4.0,
+    -5.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D02",
+   "source_id": "bm-program/k-energy/hub:D02",
+   "level": 0,
+   "between": [
+    "MH-BAT",
+    "ext:back"
+   ],
+   "class": "double",
+   "leaf": "hinged",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -4.0,
+    5.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D03",
+   "source_id": "bm-program/k-energy/hub:D03",
+   "level": 0,
+   "between": [
+    "MH-SWG",
+    "ext:front"
+   ],
+   "class": "double",
+   "leaf": "hinged",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    7.0,
+    -5.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D04",
+   "source_id": "bm-program/k-energy/hub:D04",
+   "level": 0,
+   "between": [
+    "MH-SWG",
+    "MH-CTL"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    7.0,
+    1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D05",
+   "source_id": "bm-program/k-energy/hub:D05",
+   "level": 0,
+   "between": [
+    "MH-CTL",
+    "ext:back"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    7.0,
+    5.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  }
+ ],
+ "window_schedule": [],
+ "walls_by_level": [
+  [
+   {
+    "a": [
+     -11.0,
+     -5.0
+    ],
+    "b": [
+     3.0,
+     -5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     3.0,
+     -5.0
+    ],
+    "b": [
+     3.0,
+     1.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     3.0,
+     1.0
+    ],
+    "b": [
+     3.0,
+     5.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     3.0,
+     5.0
+    ],
+    "b": [
+     -11.0,
+     5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     -11.0,
+     5.0
+    ],
+    "b": [
+     -11.0,
+     -5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     3.0,
+     -5.0
+    ],
+    "b": [
+     11.0,
+     -5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     11.0,
+     -5.0
+    ],
+    "b": [
+     11.0,
+     1.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     11.0,
+     1.0
+    ],
+    "b": [
+     3.0,
+     1.0
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     11.0,
+     1.0
+    ],
+    "b": [
+     11.0,
+     5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     11.0,
+     5.0
+    ],
+    "b": [
+     3.0,
+     5.0
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   }
+  ]
+ ],
+ "furniture": {
+  "MH-BAT": [
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     -10.88,
+     4.28,
+     -6.88,
+     4.88
+    ]
+   }
+  ],
+  "MH-SWG": [
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     3.12,
+     -4.0,
+     3.72,
+     0.0
+    ]
+   }
+  ],
+  "MH-CTL": [
+   {
+    "kind": "desk",
+    "bbox_m": [
+     3.9,
+     1.9,
+     5.5,
+     2.7
+    ]
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 3,
+  "items": 3,
+  "dropped": [
+   "MH-CTL:desk"
+  ],
+  "door_zone_conflicts": 0
+ },
+ "structure": {
+  "max_clear_span_m": 10.0,
+  "governing_room": "MH-BAT",
+  "concept_system": "glulam beams on a 4.8 / 7.8 m Fibonacci grid",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [],
+  "plumbing_core_centroid_m": null,
+  "mechanical_rooms": [
+   "MH-BAT",
+   "MH-SWG"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 220.0,
+   "yield_litres_per_100mm_rain": 18700.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 220.0,
+    "normal": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "concrete",
+   "assembly": "low-carbon concrete (SCM-blended) or limecrete slab",
+   "wui": "non-combustible",
+   "note": "thermal mass floor where solar gain is designed",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "corten screen",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry": {
+  "envelope": {
+   "ratio": 2.2,
+   "nearest": "1:sqrt5",
+   "deviation_pct": -1.61
+  },
+  "partitions_on_golden_cuts": "0/2",
+  "room_dims_on_0.6m_module_pct": 16.7,
+  "rooms_near_canonical_ratio": 2
+ },
+ "accessibility": {
+  "accessible_entrances": [
+   "D01",
+   "D02",
+   "D03",
+   "D05"
+  ],
+  "turning_circle_m": 1.525,
+  "door_clear_min_m": 0.815,
+  "note": "concept objectives (CBC 11A/11B per occupancy); verified by CASp at design development"
+ },
+ "stacked_doors": [],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-100.svg",
+  "A-200.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg"
+ ],
+ "model_dxf": "model.dxf"
+}

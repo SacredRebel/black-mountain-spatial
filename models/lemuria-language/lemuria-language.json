@@ -1,0 +1,153 @@
+{
+ "schema": "lemuria-language/1",
+ "revision": "L58",
+ "principles": [
+  "Geometry organises: plans, structure, circulation and landscape are set out from the constructions below, not applied as ornament.",
+  "One module: dimensions are multiples of the 0.6 m Fibonacci module wherever accessibility, structure or code allow; accessibility minimums always win.",
+  "Proportion families: 1:1, 1:sqrt2, 1:phi, 1:sqrt3 (vesica), 1:2 for rooms and envelopes; the nearest family is recorded per room.",
+  "Centred forms (hexagon, octagon, circle) are reserved for gathering, contemplation and healing rooms; daily and agricultural buildings stay linear and vernacular.",
+  "Radial circulation at every gathering place: rings at Fibonacci radii, spokes at 6, 8 or 12.",
+  "Thresholds are vesica gateways (opening width r, height r*sqrt3) on the solar axis where the site allows.",
+  "Solar orientation first: long axis east-west, equator-facing glazing with fixed overhangs sized by south_overhang().",
+  "Ground first: footprints follow the benches; buildings step with grade rather than levelling it; oaks keep their drip lines."
+ ],
+ "module_m": 0.6,
+ "fibonacci_dimensions_m": [
+  0.6,
+  1.2,
+  1.8,
+  3.0,
+  4.8,
+  7.8,
+  12.6,
+  20.4,
+  33.0,
+  53.4
+ ],
+ "phi": 1.618033988749895,
+ "phi_series_from_module": [
+  1.833,
+  2.967,
+  4.8,
+  7.767,
+  12.567,
+  20.333,
+  32.9,
+  53.233
+ ],
+ "archetypes": {
+  "golden-bar": "linear building on a 1:phi or 1:phi^2 envelope; partitions on the golden cuts; farm, lodge and studio buildings",
+  "hex-cluster": "rooms as hexagonal cells on the seed-of-life lattice; healing and treatment clusters around a shared skylit cell",
+  "octagon-hall": "octagonal room cut from a square (side = s/(1+sqrt2)); council, assembly and teaching halls",
+  "hex-pavilion": "single hexagonal room with a covered veranda ring and pyramidal roof with oculus; meditation",
+  "radial-court": "mandala court with rings and spokes; arrival plazas, gardens, the Living Water promenade",
+  "vesica-gate": "paired circles r apart; gateway, bridge and threshold geometry"
+ },
+ "solar": {
+  "latitude_deg": 34.45,
+  "noon_altitudes_deg": {
+   "summer_solstice": 78.99,
+   "equinox": 55.55,
+   "winter_solstice": 32.11
+  }
+ },
+ "cultural_notes": [
+  "Golden ratio and Fibonacci sequence: Greek mathematics (Euclid's extreme and mean ratio) and Fibonacci's Liber Abaci (1202), drawing on Indian mathematics; in architecture since Renaissance theory and 20th-century proportional systems.",
+  "Vesica piscis, Seed and Flower of Life: overlapping-circle patterns found across Mesopotamian, Egyptian, Roman, Islamic, Christian and Asian ornament; the names 'Seed/Flower of Life' are modern (20th century).",
+  "Mandala: Sanskrit term from Hindu and Buddhist traditions; used here only as a description of concentric radial geometry, not as a religious object.",
+  "The ranch is Chumash land. No Chumash symbol, motif, ceremonial form or sacred-site reference is used or invented here; any such element, and the Temple and Indigenous Wisdom Center, wait for tribal consultation (AB 52 / SB 18)."
+ ],
+ "claims_policy": "Design objectives only. No healing, energetic or physiological effect is claimed for any geometry; daylight, ventilation and comfort objectives require professional modelling.",
+ "south_overhang_examples": {
+  "window_1.5m": {
+   "overhang_depth_m": 0.35,
+   "winter_noon_sunlit_fraction": 1.0,
+   "noon_altitudes_deg": {
+    "summer_solstice": 78.99,
+    "equinox": 55.55,
+    "winter_solstice": 32.11
+   }
+  },
+  "window_2.1m": {
+   "overhang_depth_m": 0.467,
+   "winter_noon_sunlit_fraction": 1.0,
+   "noon_altitudes_deg": {
+    "summer_solstice": 78.99,
+    "equinox": 55.55,
+    "winter_solstice": 32.11
+   }
+  },
+  "window_2.4m": {
+   "overhang_depth_m": 0.525,
+   "winter_noon_sunlit_fraction": 0.988,
+   "noon_altitudes_deg": {
+    "summer_solstice": 78.99,
+    "equinox": 55.55,
+    "winter_solstice": 32.11
+   }
+  }
+ },
+ "constructions": {
+  "vesica_r2.4": {
+   "lens_width_m": 2.4,
+   "lens_height_m": 4.1569,
+   "ratio": "1:sqrt3"
+  },
+  "seed_of_life_r2.4_centres": [
+   [
+    0,
+    0
+   ],
+   [
+    0.0,
+    2.4
+   ],
+   [
+    -2.0785,
+    1.2
+   ],
+   [
+    -2.0785,
+    -1.2
+   ],
+   [
+    -0.0,
+    -2.4
+   ],
+   [
+    2.0785,
+    -1.2
+   ],
+   [
+    2.0785,
+    1.2
+   ]
+  ],
+  "octagon_from_14.49m_square": {
+   "side_m": 6.0,
+   "circumradius_m": 7.8394
+  },
+  "fibonacci_dimensions_m": [
+   0.6,
+   1.2,
+   1.8,
+   3.0,
+   4.8,
+   7.8,
+   12.6,
+   20.4,
+   33.0,
+   53.4
+  ],
+  "phi_series_from_4.8m": [
+   1.833,
+   2.967,
+   4.8,
+   7.767,
+   12.567,
+   20.333,
+   32.9,
+   53.233
+  ]
+ }
+}

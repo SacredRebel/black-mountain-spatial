@@ -545,6 +545,25 @@ scene.render.resolution_y = 2160
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
 scene.view_settings.view_transform = "AgX"
+# L58: floor definitions. Living Water is an open pavilion (no walls), so its enclosed area is 0 m2;
+# what the production engine lacked was a measured definition of its floors. Three annular measurement
+# planes at the +0.35 finished floor record the open court, the covered promenade (under the roof, to the
+# inner drip edge) and the open plinth terrace. Same 96-segment polygons as the promenade slab. Hidden,
+# excluded from every export (the visual and collision exports select other collections only).
+floor_defs = collection("Floor definitions")
+floor_measure = material("Floor definition measurement plane", (.5, .5, .5), .9)
+FLOOR_ZONES = [
+    ("LW-F01", "Oculus court ring (open to sky)", 2.50, 3.24),
+    ("LW-F02", "Covered promenade (under roof)", 3.24, 9.16),
+    ("LW-F03", "Plinth terrace (open)", 9.16, 10.85),
+]
+for zid, zname, r_in, r_out in FLOOR_ZONES:
+    n = 96
+    verts = [(r * math.cos(math.tau * i / n), r * math.sin(math.tau * i / n), .351) for r in (r_out, r_in) for i in range(n)]
+    quads = [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+    mesh_obj(f"FLOOR | {zid} | {zname}", verts, quads, floor_measure, floor_defs)
+floor_defs.hide_render = True
+floor_defs.hide_viewport = True
 collision.hide_render = True
 collision.hide_viewport = True
 bpy.context.preferences.filepaths.save_version = 0

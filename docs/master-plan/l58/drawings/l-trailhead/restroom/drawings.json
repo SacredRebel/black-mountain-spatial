@@ -1,0 +1,382 @@
+{
+ "schema": "bm-arch-drawings/1",
+ "revision": "L58",
+ "id": "bm-program/l-trailhead/restroom",
+ "package": "bm-program/l-trailhead",
+ "name": "Trailhead restroom",
+ "use": "trailhead restroom",
+ "source": "phase1-massing-v46.json @ 9b17b42",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 4.67,
+  "D_m": 3.0,
+  "levels": 1,
+  "floor_to_floor_m": 3.0,
+  "eave_m": 2.8,
+  "top_m": 3.55,
+  "roof": {
+   "type": "shed"
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 14.0,
+    "gross_m2": 14.0
+   }
+  ],
+  "total_rooms_m2": 14.0,
+  "roof_plan_m2": 24.65
+ },
+ "room_schedule": [
+  {
+   "id": "TH-01",
+   "name": "Restroom A (single-user, accessible)",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 7.0,
+   "schedule_m2": 7.0,
+   "dims_m": [
+    2.33,
+    3.0
+   ],
+   "ceiling_m": 2.5,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "TH-02",
+   "name": "Restroom B (single-user, accessible)",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 7.0,
+   "schedule_m2": 7.0,
+   "dims_m": [
+    2.33,
+    3.0
+   ],
+   "ceiling_m": 2.5,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": "bm-program/l-trailhead/restroom:D01",
+   "level": 0,
+   "between": [
+    "TH-01",
+    "ext:front"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -1.167,
+    -1.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D02",
+   "source_id": "bm-program/l-trailhead/restroom:D02",
+   "level": 0,
+   "between": [
+    "TH-02",
+    "ext:front"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    1.167,
+    -1.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  }
+ ],
+ "window_schedule": [],
+ "walls_by_level": [
+  [
+   {
+    "a": [
+     -2.333,
+     -1.5
+    ],
+    "b": [
+     0.0,
+     -1.5
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     0.0,
+     -1.5
+    ],
+    "b": [
+     0.0,
+     1.5
+    ],
+    "exterior": false,
+    "guard": false,
+    "thickness_m": 0.12
+   },
+   {
+    "a": [
+     0.0,
+     1.5
+    ],
+    "b": [
+     -2.333,
+     1.5
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     -2.333,
+     1.5
+    ],
+    "b": [
+     -2.333,
+     -1.5
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     0.0,
+     -1.5
+    ],
+    "b": [
+     2.333,
+     -1.5
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     2.333,
+     -1.5
+    ],
+    "b": [
+     2.333,
+     1.5
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   },
+   {
+    "a": [
+     2.333,
+     1.5
+    ],
+    "b": [
+     0.0,
+     1.5
+    ],
+    "exterior": true,
+    "guard": false,
+    "thickness_m": 0.35
+   }
+  ]
+ ],
+ "furniture": {
+  "TH-01": [
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -1.392,
+     0.68,
+     -0.942,
+     1.38
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -2.213,
+     0.9,
+     -1.613,
+     1.38
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     -1.1665,
+     0.0
+    ],
+    "r": 0.7625
+   }
+  ],
+  "TH-02": [
+   {
+    "kind": "wc",
+    "bbox_m": [
+     0.942,
+     0.68,
+     1.392,
+     1.38
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     0.12,
+     0.9,
+     0.72,
+     1.38
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     1.1665,
+     0.0
+    ],
+    "r": 0.7625
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 2,
+  "items": 6,
+  "dropped": [],
+  "door_zone_conflicts": 0
+ },
+ "structure": {
+  "max_clear_span_m": 2.33,
+  "governing_room": "TH-02",
+  "concept_system": "timber joists / rafters at 0.6 m on load-bearing walls",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [
+   "TH-01",
+   "TH-02"
+  ],
+  "plumbing_core_centroid_m": [
+   0.0,
+   0.0
+  ],
+  "mechanical_rooms": [
+   "none scheduled: heat pump and battery to an exterior enclosure or the package energy room"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 24.7,
+   "yield_litres_per_100mm_rain": 2096.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 25.3,
+    "normal": [
+     -0.0,
+     0.232,
+     0.973
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "rammed earth",
+   "assembly": "stabilised rammed earth or earth block, insulated cavity",
+   "wui": "non-combustible",
+   "note": "thermal mass; engineered mix and seismic reinforcement required",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "oak",
+   "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+   "wui": "CBC Ch. 7A / CRC R337 compliant product or heavy timber dimensions",
+   "note": "reclaimed ranch oak only where arborist-approved",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "corten",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry": {
+  "envelope": {
+   "ratio": 1.5553,
+   "nearest": "1:phi",
+   "deviation_pct": -3.88
+  },
+  "partitions_on_golden_cuts": "0/2",
+  "room_dims_on_0.6m_module_pct": 50.0,
+  "rooms_near_canonical_ratio": 0
+ },
+ "accessibility": {
+  "accessible_entrances": [
+   "D01",
+   "D02"
+  ],
+  "turning_circle_m": 1.525,
+  "door_clear_min_m": 0.815,
+  "note": "concept objectives (CBC 11A/11B per occupancy); verified by CASp at design development"
+ },
+ "stacked_doors": [],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-100.svg",
+  "A-200.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg"
+ ],
+ "model_dxf": "model.dxf"
+}
