@@ -1,0 +1,621 @@
+{
+ "schema": "bm-arch-production/1",
+ "revision": "L59",
+ "id": "bm-program/o-water/boathouse",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "floors": [
+  {
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "slab_thickness_m": 0.3,
+   "ceiling_z_m": 2.9,
+   "rooms": [
+    {
+     "id": "BH-BOT",
+     "kind": "service",
+     "poly_m": [
+      [
+       -9.0,
+       -4.5
+      ],
+      [
+       1.0,
+       -4.5
+      ],
+      [
+       1.0,
+       4.5
+      ],
+      [
+       -9.0,
+       4.5
+      ]
+     ],
+     "area_m2": 90.0,
+     "is_floor": true
+    },
+    {
+     "id": "BH-CHG",
+     "kind": "wet",
+     "poly_m": [
+      [
+       1.0,
+       -4.5
+      ],
+      [
+       9.0,
+       -4.5
+      ],
+      [
+       9.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "area_m2": 36.0,
+     "is_floor": true
+    },
+    {
+     "id": "BH-LG",
+     "kind": "room",
+     "poly_m": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       9.0,
+       0.0
+      ],
+      [
+       9.0,
+       4.5
+      ],
+      [
+       1.0,
+       4.5
+      ]
+     ],
+     "area_m2": 36.0,
+     "is_floor": true
+    }
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": 0,
+   "a": [
+    -9.0,
+    -4.5
+   ],
+   "b": [
+    1.0,
+    -4.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.2,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "BH-BOT"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.0,
+    -4.5
+   ],
+   "b": [
+    1.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.2,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "BH-BOT",
+    "BH-CHG"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.0,
+    0.0
+   ],
+   "b": [
+    1.0,
+    4.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.2,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "BH-BOT",
+    "BH-LG"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.0,
+    4.5
+   ],
+   "b": [
+    -9.0,
+    4.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.2,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "BH-BOT"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    -9.0,
+    4.5
+   ],
+   "b": [
+    -9.0,
+    -4.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.2,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "BH-BOT"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.0,
+    -4.5
+   ],
+   "b": [
+    9.0,
+    -4.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.2,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "BH-CHG"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    9.0,
+    -4.5
+   ],
+   "b": [
+    9.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.2,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "BH-CHG"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    9.0,
+    0.0
+   ],
+   "b": [
+    1.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.2,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "BH-CHG",
+    "BH-LG"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    9.0,
+    0.0
+   ],
+   "b": [
+    9.0,
+    4.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.2,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "BH-LG"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    9.0,
+    4.5
+   ],
+   "b": [
+    1.0,
+    4.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.2,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "BH-LG"
+   ],
+   "material": "oak"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D01",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -4.0,
+    4.5
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 4.5,
+   "z0_m": 0.0,
+   "z1_m": 4.3,
+   "leaf": "sliding",
+   "between": [
+    "BH-BOT",
+    "ext:back"
+   ],
+   "source_id": "bm-program/o-water/boathouse:D01"
+  },
+  {
+   "id": "D02",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -4.0,
+    -4.5
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "BH-BOT",
+    "ext:front"
+   ],
+   "source_id": "bm-program/o-water/boathouse:D02"
+  },
+  {
+   "id": "D03",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    5.0,
+    -4.5
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "BH-CHG",
+    "ext:front"
+   ],
+   "source_id": "bm-program/o-water/boathouse:D03"
+  },
+  {
+   "id": "D04",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    5.0,
+    0.0
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "BH-CHG",
+    "BH-LG"
+   ],
+   "source_id": "bm-program/o-water/boathouse:D04"
+  },
+  {
+   "id": "D05",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    5.0,
+    4.5
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "BH-LG",
+    "ext:back"
+   ],
+   "source_id": "bm-program/o-water/boathouse:D05"
+  },
+  {
+   "id": "W01",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    5.0,
+    4.5
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "BH-LG"
+  },
+  {
+   "id": "W02",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    9.0,
+    2.25
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.8,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "BH-LG"
+  },
+  {
+   "id": "SK01",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    3.0,
+    -2.25
+   ],
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "z_m": 4.146,
+   "room": "BH-CHG",
+   "operable": false
+  },
+  {
+   "id": "SK02",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    7.0,
+    -2.25
+   ],
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "z_m": 4.146,
+   "room": "BH-CHG",
+   "operable": false
+  }
+ ],
+ "roof_faces": [
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -9.6,
+     -5.1,
+     2.95
+    ],
+    [
+     9.6,
+     -5.1,
+     2.95
+    ],
+    [
+     9.6,
+     0,
+     5.09
+    ],
+    [
+     -9.6,
+     0,
+     5.09
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -9.6,
+     0,
+     5.09
+    ],
+    [
+     9.6,
+     0,
+     5.09
+    ],
+    [
+     9.6,
+     5.1,
+     2.95
+    ],
+    [
+     -9.6,
+     5.1,
+     2.95
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "exterior_wall": "oak",
+  "roof": "zinc",
+  "interior_wall": "clay plaster on timber stud",
+  "floor": "limecrete / oak, radiant",
+  "spec": [
+   {
+    "material": "oak",
+    "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+    "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+    "note": "reclaimed ranch oak only where arborist-approved",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "cedar",
+    "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+    "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+    "note": "reclaimed ranch oak only where arborist-approved",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "zinc",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   }
+  ]
+ },
+ "entrances": [
+  {
+   "door": "D01",
+   "room": "BH-BOT",
+   "main": false,
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.603,
+    "fits": false
+   },
+   "canopy": {
+    "width_m": 5.7,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.75
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D02",
+   "room": "BH-BOT",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D03",
+   "room": "BH-CHG",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D05",
+   "room": "BH-LG",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "stacked_doors": []
+}

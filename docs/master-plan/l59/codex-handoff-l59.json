@@ -1,0 +1,669 @@
+{
+ "schema": "bm-arch-handoff/2",
+ "revision": "L59",
+ "consumer": "L08 Codex (authoritative Blender production)",
+ "integration_authority": "integration owner (per lemuria-life#33)",
+ "do_not": [
+  "overwrite Codex's authoritative Blender masters or production/**",
+  "treat any package as placed, approved or permitted",
+  "choose Oak R4 vs R10 (founder decision D1)",
+  "replace the V46 lodge with LG-R1 (alternative pending founder choice)"
+ ],
+ "geometry_contract": {
+  "file": "production-l59.json per type (schema bm-arch-production/1)",
+  "frame": "building local, metres, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y); not georeferenced",
+  "floors": "floors[].rooms[].poly_m at ffl_z_m; slab of slab_thickness_m below; is_floor false for voids",
+  "walls": "walls[] centreline a-b, z0_m..z1_m, thickness_m centred on the line; type exterior | interior | guard",
+  "openings": "doors and windows: at_xy on the wall centreline, normal outward (doors: from between[0] to between[1]), width_m, z0_m..z1_m; skylights: c_xy, size_m, z_m on the roof plane",
+  "roof": "roof_faces[].pts3 (planar polygons); composite roofs include oculus glazing faces",
+  "ids": "room ids and door source_id values are the V46 ids unchanged; L59 additions are suffixed (-B, -E, 'a', 'b')",
+  "materials": "materials.exterior_wall / roof / interior_wall / floor + spec[] (assembly, WUI)"
+ },
+ "contracts": {
+  "partner_hall_stacked_doors": {
+   "building": "bm-program/j-partner/hall",
+   "status": "proposed to L08 for confirmation",
+   "pairs": [
+    {
+     "doors": [
+      "D05",
+      "D07"
+     ],
+     "at_xy": [
+      3.0,
+      0.0
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D06",
+      "D08"
+     ],
+     "at_xy": [
+      7.5,
+      0.0
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D09",
+      "D15"
+     ],
+     "at_xy": [
+      -1.0,
+      1.0
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D10",
+      "D16"
+     ],
+     "at_xy": [
+      5.25,
+      -1.0
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D11",
+      "D17"
+     ],
+     "at_xy": [
+      5.25,
+      5.5
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D12",
+      "D18"
+     ],
+     "at_xy": [
+      12.25,
+      -1.0
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D13",
+      "D19"
+     ],
+     "at_xy": [
+      12.25,
+      1.0
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D14",
+      "D20"
+     ],
+     "at_xy": [
+      -1.0,
+      -1.0
+     ],
+     "z_m": [
+      3.6,
+      0.0
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    }
+   ],
+   "rule": "A door-probe hit counts only if z_m <= probe_z <= z_m + clear_height_m of that door (z_m = level x floor_to_floor). Probes run at FFL + 0.3 / 1.0 / 1.7 m of each level.",
+   "acceptance": "with the rule, the V47-B cross-floor false hit is 0 and all 8 pairs resolve to their own level; plan geometry unchanged"
+  },
+  "living_water_floors": {
+   "building": "bm-estate/living-water",
+   "status": "proposed to L08 and V34-B",
+   "frame": "Blender Z up, metres, finished floor +0.35",
+   "floor_definitions": [
+    {
+     "id": "LW-F01",
+     "name": "Oculus court ring (open to sky)",
+     "r_inner_m": 2.5,
+     "r_outer_m": 3.24,
+     "segments": 96,
+     "cover": "open",
+     "area_m2": 13.335
+    },
+    {
+     "id": "LW-F02",
+     "name": "Covered promenade (under roof)",
+     "r_inner_m": 3.24,
+     "r_outer_m": 9.16,
+     "segments": 96,
+     "cover": "covered",
+     "area_m2": 230.453
+    },
+    {
+     "id": "LW-F03",
+     "name": "Plinth terrace (open)",
+     "r_inner_m": 9.16,
+     "r_outer_m": 10.85,
+     "segments": 96,
+     "cover": "open",
+     "area_m2": 106.163
+    }
+   ],
+   "not_floor": [
+    "seat wall r 1.75-2.50",
+    "central planting r < 1.74",
+    "bridge decks (separate structures)"
+   ],
+   "total_floor_m2": 349.951,
+   "enclosed_area_m2": 0.0,
+   "acceptance": "replace the missing-floor-definitions waiver with a check that the 'Floor definitions' collection's upward area equals total_floor_m2 within 0.05 m2, and enclosed_area_m2.total = 0"
+  }
+ },
+ "oak_alternatives_preserved": {
+  "decision": "D1 (founder)",
+  "note": "R4 and R10 are preserved untouched; neither is chosen or rebuilt here",
+  "lineages": [
+   "L-RECT",
+   "L-PILOT",
+   "L-V42",
+   "L-V35C",
+   "L-R10"
+  ],
+  "preserve_whichever_is_chosen": [
+   "1,114.84 m2 enclosed target (measured within 0.2 m2), two storeys, 3.5 m floor-to-floor",
+   "crescent around the natural swimming pond; elliptical double-height great room 17 x 13 m with oculus",
+   "step-free guest suite 1 on the ground floor (62 m2 bedroom, 13 m2 bath, 7.5 m2 vestibule)",
+   "stair 20 risers x 0.175 m, going 0.29 m, 1.3 m wide",
+   "door schema with unit normals and the furniture-aware door crossing gate (0 blocked at 0.37 m and 0.27 m)",
+   "zero-area triangle removal at write time and remapped component ranges",
+   "component contract: one OBJ object per component; bm_component + props read by production/bmtk/docs.py",
+   "bm-material-spec/1 physical specifications (limestone coursing, cedar, bronze, travertine)",
+   "no parcel placement; synthetic site; binaries out of the public repository",
+   "closed, consistently wound roof assembly with no slot at the south gallery (L-V35C proves it is achievable)"
+  ]
+ },
+ "acceptance": [
+  "bounds equal envelope W/D within 0.05 m (prototypes: polygon extents)",
+  "every opening in production-l59.json present at its z range and clear size",
+  "room polygons enclose floor area within 0.5 % of area_m2",
+  "door probes use the stacked-door rule above",
+  "bmprod floating / intersection checks: 0 unclassified rows",
+  "route test from each entrance at 0.3 / 1.0 / 1.7 m"
+ ],
+ "atlas_and_blender_access": {
+  "atlas": "World Labs Atlas connector not attached to this session; no inspection run",
+  "blender": "not run by the L06 lane (Codex owns Blender)"
+ },
+ "types": [
+  {
+   "package": "bm-program/l-farm-stand",
+   "type": "bm-program/l-farm-stand/stand",
+   "count": 1,
+   "instances": [
+    "bm-program/l-farm-stand/stand"
+   ],
+   "production": "drawings/packages/l-farm-stand/stand/production-l59.json",
+   "drawings": "drawings/packages/l-farm-stand/stand/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/l-trailhead",
+   "type": "bm-program/l-trailhead/restroom",
+   "count": 1,
+   "instances": [
+    "bm-program/l-trailhead/restroom"
+   ],
+   "production": "drawings/packages/l-trailhead/restroom/production-l59.json",
+   "drawings": "drawings/packages/l-trailhead/restroom/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-market-barn/barn",
+   "count": 1,
+   "instances": [
+    "bm-program/h-market-barn/barn"
+   ],
+   "production": "drawings/packages/h-market-farm/barn/production-l59.json",
+   "drawings": "drawings/packages/h-market-farm/barn/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-packing/shed",
+   "count": 1,
+   "instances": [
+    "bm-program/h-packing/shed"
+   ],
+   "production": "drawings/packages/h-market-farm/shed/production-l59.json",
+   "drawings": "drawings/packages/h-market-farm/shed/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-greenhouses/gh1",
+   "count": 1,
+   "instances": [
+    "bm-program/h-greenhouses/gh1"
+   ],
+   "production": "drawings/packages/h-market-farm/gh1/production-l59.json",
+   "drawings": "drawings/packages/h-market-farm/gh1/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-greenhouses/gh2",
+   "count": 1,
+   "instances": [
+    "bm-program/h-greenhouses/gh2"
+   ],
+   "production": "drawings/packages/h-market-farm/gh2/production-l59.json",
+   "drawings": "drawings/packages/h-market-farm/gh2/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-greenhouses/gh3",
+   "count": 1,
+   "instances": [
+    "bm-program/h-greenhouses/gh3"
+   ],
+   "production": "drawings/packages/h-market-farm/gh3/production-l59.json",
+   "drawings": "drawings/packages/h-market-farm/gh3/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/i-farmworker-homes",
+   "type": "bm-program/i-farmworker-homes/home1",
+   "count": 2,
+   "instances": [
+    "bm-program/i-farmworker-homes/home1",
+    "bm-program/i-farmworker-homes/home2"
+   ],
+   "production": "drawings/packages/i-farmworker-homes/home1/production-l59.json",
+   "drawings": "drawings/packages/i-farmworker-homes/home1/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/i-farmworker-homes",
+   "type": "bm-program/i-farmworker-homes/home3",
+   "count": 2,
+   "instances": [
+    "bm-program/i-farmworker-homes/home3",
+    "bm-program/i-farmworker-homes/home4"
+   ],
+   "production": "drawings/packages/i-farmworker-homes/home3/production-l59.json",
+   "drawings": "drawings/packages/i-farmworker-homes/home3/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/i-farmworker-homes",
+   "type": "bm-program/i-farmworker-homes/shared",
+   "count": 1,
+   "instances": [
+    "bm-program/i-farmworker-homes/shared"
+   ],
+   "production": "drawings/packages/i-farmworker-homes/shared/production-l59.json",
+   "drawings": "drawings/packages/i-farmworker-homes/shared/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/n-private-stable",
+   "type": "bm-program/n-private-stable/stable",
+   "count": 1,
+   "instances": [
+    "bm-program/n-private-stable/stable"
+   ],
+   "production": "drawings/packages/n-private-stable/stable/production-l59.json",
+   "drawings": "drawings/packages/n-private-stable/stable/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/n-private-stable",
+   "type": "bm-program/n-private-stable/hay-barn",
+   "count": 1,
+   "instances": [
+    "bm-program/n-private-stable/hay-barn"
+   ],
+   "production": "drawings/packages/n-private-stable/hay-barn/production-l59.json",
+   "drawings": "drawings/packages/n-private-stable/hay-barn/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/k-accessory-energy",
+   "type": "bm-program/k-accessory-energy/enclosure",
+   "count": 1,
+   "instances": [
+    "bm-program/k-accessory-energy/enclosure"
+   ],
+   "production": "drawings/packages/k-accessory-energy/enclosure/production-l59.json",
+   "drawings": "drawings/packages/k-accessory-energy/enclosure/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/r-trails-and-stations",
+   "type": "bm-program/r-trails-and-stations/station",
+   "count": 1,
+   "instances": [
+    "bm-program/r-trails-and-stations/station"
+   ],
+   "production": "drawings/packages/r-trails-and-stations/station/production-l59.json",
+   "drawings": "drawings/packages/r-trails-and-stations/station/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/lodge",
+   "count": 1,
+   "instances": [
+    "bm-program/c-retreat/lodge"
+   ],
+   "production": "drawings/packages/c-retreat/lodge/production-l59.json",
+   "drawings": "drawings/packages/c-retreat/lodge/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/spa",
+   "count": 1,
+   "instances": [
+    "bm-program/c-retreat/spa"
+   ],
+   "production": "drawings/packages/c-retreat/spa/production-l59.json",
+   "drawings": "drawings/packages/c-retreat/spa/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/cabin01",
+   "count": 12,
+   "instances": [
+    "bm-program/c-retreat/cabin01",
+    "bm-program/c-retreat/cabin02",
+    "bm-program/c-retreat/cabin03",
+    "bm-program/c-retreat/cabin04",
+    "bm-program/c-retreat/cabin05",
+    "bm-program/c-retreat/cabin06",
+    "bm-program/c-retreat/cabin07",
+    "bm-program/c-retreat/cabin08",
+    "bm-program/c-retreat/cabin09",
+    "bm-program/c-retreat/cabin10",
+    "bm-program/c-retreat/cabin11",
+    "bm-program/c-retreat/cabin12"
+   ],
+   "production": "drawings/packages/c-retreat/cabin01/production-l59.json",
+   "drawings": "drawings/packages/c-retreat/cabin01/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/lodge-r1",
+   "count": 1,
+   "instances": [
+    "bm-program/c-retreat/lodge-r1"
+   ],
+   "production": "drawings/packages/c-retreat/lodge-r1/production-l59.json",
+   "drawings": "drawings/packages/c-retreat/lodge-r1/drawings.json",
+   "alternative": "LG-R1"
+  },
+  {
+   "package": "bm-program/d-healing",
+   "type": "bm-program/d-healing/kitchen-hall",
+   "count": 1,
+   "instances": [
+    "bm-program/d-healing/kitchen-hall"
+   ],
+   "production": "drawings/packages/d-healing/kitchen-hall/production-l59.json",
+   "drawings": "drawings/packages/d-healing/kitchen-hall/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/d-healing",
+   "type": "bm-program/d-healing/pav1",
+   "count": 3,
+   "instances": [
+    "bm-program/d-healing/pav1",
+    "bm-program/d-healing/pav2",
+    "bm-program/d-healing/pav3"
+   ],
+   "production": "drawings/packages/d-healing/pav1/production-l59.json",
+   "drawings": "drawings/packages/d-healing/pav1/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/e-retreat",
+   "type": "bm-program/e-retreat/hall",
+   "count": 1,
+   "instances": [
+    "bm-program/e-retreat/hall"
+   ],
+   "production": "drawings/packages/e-retreat/hall/production-l59.json",
+   "drawings": "drawings/packages/e-retreat/hall/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/e-retreat",
+   "type": "bm-program/e-retreat/cabin01",
+   "count": 6,
+   "instances": [
+    "bm-program/e-retreat/cabin01",
+    "bm-program/e-retreat/cabin02",
+    "bm-program/e-retreat/cabin03",
+    "bm-program/e-retreat/cabin04",
+    "bm-program/e-retreat/cabin05",
+    "bm-program/e-retreat/cabin06"
+   ],
+   "production": "drawings/packages/e-retreat/cabin01/production-l59.json",
+   "drawings": "drawings/packages/e-retreat/cabin01/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/f-majestic",
+   "type": "bm-program/f-majestic/stage-b",
+   "count": 1,
+   "instances": [
+    "bm-program/f-majestic/stage-b"
+   ],
+   "production": "drawings/packages/f-majestic/stage-b/production-l59.json",
+   "drawings": "drawings/packages/f-majestic/stage-b/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/f-majestic",
+   "type": "bm-program/f-majestic/support",
+   "count": 1,
+   "instances": [
+    "bm-program/f-majestic/support"
+   ],
+   "production": "drawings/packages/f-majestic/support/production-l59.json",
+   "drawings": "drawings/packages/f-majestic/support/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/j-partner",
+   "type": "bm-program/j-partner/hall",
+   "count": 1,
+   "instances": [
+    "bm-program/j-partner/hall"
+   ],
+   "production": "drawings/packages/j-partner/hall/production-l59.json",
+   "drawings": "drawings/packages/j-partner/hall/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/l-arrival",
+   "type": "bm-program/l-arrival/visitor",
+   "count": 1,
+   "instances": [
+    "bm-program/l-arrival/visitor"
+   ],
+   "production": "drawings/packages/l-arrival/visitor/production-l59.json",
+   "drawings": "drawings/packages/l-arrival/visitor/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/m-chalets",
+   "type": "bm-program/m-chalets/chalet",
+   "count": 1,
+   "instances": [
+    "bm-program/m-chalets/chalet"
+   ],
+   "production": "drawings/packages/m-chalets/chalet/production-l59.json",
+   "drawings": "drawings/packages/m-chalets/chalet/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/b-pods",
+   "type": "bm-program/b-pods/pod",
+   "count": 1,
+   "instances": [
+    "bm-program/b-pods/pod"
+   ],
+   "production": "drawings/packages/b-pods/pod/production-l59.json",
+   "drawings": "drawings/packages/b-pods/pod/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/n-equestrian",
+   "type": "bm-program/n-equestrian/arena",
+   "count": 1,
+   "instances": [
+    "bm-program/n-equestrian/arena"
+   ],
+   "production": "drawings/packages/n-equestrian/arena/production-l59.json",
+   "drawings": "drawings/packages/n-equestrian/arena/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/o-water",
+   "type": "bm-program/o-water/boathouse",
+   "count": 1,
+   "instances": [
+    "bm-program/o-water/boathouse"
+   ],
+   "production": "drawings/packages/o-water/boathouse/production-l59.json",
+   "drawings": "drawings/packages/o-water/boathouse/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/p-gardens",
+   "type": "bm-program/p-gardens/pavilion",
+   "count": 1,
+   "instances": [
+    "bm-program/p-gardens/pavilion"
+   ],
+   "production": "drawings/packages/p-gardens/pavilion/production-l59.json",
+   "drawings": "drawings/packages/p-gardens/pavilion/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/p-gardens",
+   "type": "bm-program/p-gardens/gh1",
+   "count": 1,
+   "instances": [
+    "bm-program/p-gardens/gh1"
+   ],
+   "production": "drawings/packages/p-gardens/gh1/production-l59.json",
+   "drawings": "drawings/packages/p-gardens/gh1/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/p-gardens",
+   "type": "bm-program/p-gardens/gh2",
+   "count": 1,
+   "instances": [
+    "bm-program/p-gardens/gh2"
+   ],
+   "production": "drawings/packages/p-gardens/gh2/production-l59.json",
+   "drawings": "drawings/packages/p-gardens/gh2/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/q-research",
+   "type": "bm-program/q-research/shed",
+   "count": 1,
+   "instances": [
+    "bm-program/q-research/shed"
+   ],
+   "production": "drawings/packages/q-research/shed/production-l59.json",
+   "drawings": "drawings/packages/q-research/shed/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-program/k-energy-hub",
+   "type": "bm-program/k-energy/hub",
+   "count": 1,
+   "instances": [
+    "bm-program/k-energy/hub"
+   ],
+   "production": "drawings/packages/k-energy-hub/hub/production-l59.json",
+   "drawings": "drawings/packages/k-energy-hub/hub/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-l58/meditation",
+   "type": "bm-l58/meditation/pavilion",
+   "count": 1,
+   "instances": [
+    "bm-l58/meditation/pavilion"
+   ],
+   "production": "drawings/packages/meditation/pavilion/production-l59.json",
+   "drawings": "drawings/packages/meditation/pavilion/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-l58/healing",
+   "type": "bm-l58/healing/cluster",
+   "count": 1,
+   "instances": [
+    "bm-l58/healing/cluster"
+   ],
+   "production": "drawings/packages/healing/cluster/production-l59.json",
+   "drawings": "drawings/packages/healing/cluster/drawings.json",
+   "alternative": null
+  },
+  {
+   "package": "bm-l58/council",
+   "type": "bm-l58/council/house",
+   "count": 1,
+   "instances": [
+    "bm-l58/council/house"
+   ],
+   "production": "drawings/packages/council/house/production-l59.json",
+   "drawings": "drawings/packages/council/house/drawings.json",
+   "alternative": null
+  }
+ ]
+}

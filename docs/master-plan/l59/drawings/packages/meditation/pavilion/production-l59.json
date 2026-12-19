@@ -1,0 +1,640 @@
+{
+ "schema": "bm-arch-production/1",
+ "revision": "L59",
+ "id": "bm-l58/meditation/pavilion",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "floors": [
+  {
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "slab_thickness_m": 0.3,
+   "ceiling_z_m": 2.7,
+   "rooms": [
+    {
+     "id": "MP-HALL",
+     "kind": "room",
+     "poly_m": [
+      [
+       4.8,
+       0.0
+      ],
+      [
+       2.4,
+       4.1569
+      ],
+      [
+       -2.4,
+       4.1569
+      ],
+      [
+       -4.8,
+       0.0
+      ],
+      [
+       -2.4,
+       -4.1569
+      ],
+      [
+       2.4,
+       -4.1569
+      ]
+     ],
+     "area_m2": 59.859,
+     "is_floor": true
+    }
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": 0,
+   "a": [
+    4.8,
+    0.0
+   ],
+   "b": [
+    2.4,
+    4.1569
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MP-HALL"
+   ],
+   "material": "rammed earth"
+  },
+  {
+   "level": 0,
+   "a": [
+    2.4,
+    4.1569
+   ],
+   "b": [
+    -2.4,
+    4.1569
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MP-HALL"
+   ],
+   "material": "rammed earth"
+  },
+  {
+   "level": 0,
+   "a": [
+    -2.4,
+    4.1569
+   ],
+   "b": [
+    -4.8,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MP-HALL"
+   ],
+   "material": "rammed earth"
+  },
+  {
+   "level": 0,
+   "a": [
+    -4.8,
+    0.0
+   ],
+   "b": [
+    -2.4,
+    -4.1569
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MP-HALL"
+   ],
+   "material": "rammed earth"
+  },
+  {
+   "level": 0,
+   "a": [
+    -2.4,
+    -4.1569
+   ],
+   "b": [
+    2.4,
+    -4.1569
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MP-HALL"
+   ],
+   "material": "rammed earth"
+  },
+  {
+   "level": 0,
+   "a": [
+    2.4,
+    -4.1569
+   ],
+   "b": [
+    4.8,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MP-HALL"
+   ],
+   "material": "rammed earth"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D01",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -0.0,
+    -4.1569
+   ],
+   "normal": [
+    -0.0,
+    -1.0
+   ],
+   "width_m": 1.22,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "pair",
+   "between": [
+    "MP-HALL",
+    "ext:front"
+   ],
+   "source_id": null
+  },
+  {
+   "id": "W01",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    3.6,
+    2.0785
+   ],
+   "normal": [
+    0.866025,
+    0.5
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.45,
+   "z1_m": 2.4,
+   "room": "MP-HALL"
+  },
+  {
+   "id": "W02",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    0.0,
+    4.1569
+   ],
+   "normal": [
+    0.0,
+    1.0
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.45,
+   "z1_m": 2.4,
+   "room": "MP-HALL"
+  },
+  {
+   "id": "W03",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -3.6,
+    2.0785
+   ],
+   "normal": [
+    -0.866025,
+    0.5
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.45,
+   "z1_m": 2.4,
+   "room": "MP-HALL"
+  },
+  {
+   "id": "W04",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -3.6,
+    -2.0785
+   ],
+   "normal": [
+    -0.866025,
+    -0.5
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.45,
+   "z1_m": 2.4,
+   "room": "MP-HALL"
+  },
+  {
+   "id": "W05",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    3.6,
+    -2.0785
+   ],
+   "normal": [
+    0.866025,
+    -0.5
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.45,
+   "z1_m": 2.4,
+   "room": "MP-HALL"
+  }
+ ],
+ "roof_faces": [
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     5.1464,
+     0.0,
+     2.6571
+    ],
+    [
+     2.5732,
+     4.4569,
+     2.6571
+    ],
+    [
+     0.3,
+     0.5196,
+     7.8
+    ],
+    [
+     0.6,
+     0.0,
+     7.8
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     2.5732,
+     4.4569,
+     2.6571
+    ],
+    [
+     -2.5732,
+     4.4569,
+     2.6571
+    ],
+    [
+     -0.3,
+     0.5196,
+     7.8
+    ],
+    [
+     0.3,
+     0.5196,
+     7.8
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -2.5732,
+     4.4569,
+     2.6571
+    ],
+    [
+     -5.1464,
+     0.0,
+     2.6571
+    ],
+    [
+     -0.6,
+     0.0,
+     7.8
+    ],
+    [
+     -0.3,
+     0.5196,
+     7.8
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -5.1464,
+     0.0,
+     2.6571
+    ],
+    [
+     -2.5732,
+     -4.4569,
+     2.6571
+    ],
+    [
+     -0.3,
+     -0.5196,
+     7.8
+    ],
+    [
+     -0.6,
+     0.0,
+     7.8
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -2.5732,
+     -4.4569,
+     2.6571
+    ],
+    [
+     2.5732,
+     -4.4569,
+     2.6571
+    ],
+    [
+     0.3,
+     -0.5196,
+     7.8
+    ],
+    [
+     -0.3,
+     -0.5196,
+     7.8
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     2.5732,
+     -4.4569,
+     2.6571
+    ],
+    [
+     5.1464,
+     0.0,
+     2.6571
+    ],
+    [
+     0.6,
+     0.0,
+     7.8
+    ],
+    [
+     0.3,
+     -0.5196,
+     7.8
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     5.1,
+     0.0,
+     2.65
+    ],
+    [
+     7.5713,
+     0.0,
+     2.7
+    ],
+    [
+     3.7856,
+     6.5569,
+     2.7
+    ],
+    [
+     2.55,
+     4.4167,
+     2.65
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     2.55,
+     4.4167,
+     2.65
+    ],
+    [
+     3.7856,
+     6.5569,
+     2.7
+    ],
+    [
+     -3.7856,
+     6.5569,
+     2.7
+    ],
+    [
+     -2.55,
+     4.4167,
+     2.65
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -2.55,
+     4.4167,
+     2.65
+    ],
+    [
+     -3.7856,
+     6.5569,
+     2.7
+    ],
+    [
+     -7.5713,
+     0.0,
+     2.7
+    ],
+    [
+     -5.1,
+     0.0,
+     2.65
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -5.1,
+     0.0,
+     2.65
+    ],
+    [
+     -7.5713,
+     0.0,
+     2.7
+    ],
+    [
+     -3.7856,
+     -6.5569,
+     2.7
+    ],
+    [
+     -2.55,
+     -4.4167,
+     2.65
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -2.55,
+     -4.4167,
+     2.65
+    ],
+    [
+     -3.7856,
+     -6.5569,
+     2.7
+    ],
+    [
+     3.7856,
+     -6.5569,
+     2.7
+    ],
+    [
+     2.55,
+     -4.4167,
+     2.65
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     2.55,
+     -4.4167,
+     2.65
+    ],
+    [
+     3.7856,
+     -6.5569,
+     2.7
+    ],
+    [
+     7.5713,
+     0.0,
+     2.7
+    ],
+    [
+     5.1,
+     0.0,
+     2.65
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "exterior_wall": "rammed earth",
+  "roof": "zinc standing seam",
+  "interior_wall": "clay plaster on timber stud",
+  "floor": "limecrete / oak, radiant",
+  "spec": [
+   {
+    "material": "rammed earth",
+    "assembly": "stabilised rammed earth or earth block, insulated cavity",
+    "wui": "non-combustible",
+    "note": "thermal mass; engineered mix and seismic reinforcement required",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "oak glulam",
+    "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+    "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+    "note": "reclaimed ranch oak only where arborist-approved",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "zinc standing seam",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "limestone floor",
+    "assembly": "clay or lime plaster on mineral board / masonry",
+    "wui": "non-combustible finish",
+    "note": "vapour-open; breathable interior finish",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "low-iron glass oculus",
+    "assembly": "insulated glazing, one tempered pane (WUI); greenhouse: tempered glass or twin-wall polycarbonate per occupancy",
+    "wui": "tempered / fire-rated glazing per Title 24 Part 7",
+    "note": "bird-safe frit on large panes",
+    "status": "design objective; product selection by the design team"
+   }
+  ]
+ },
+ "entrances": [
+  {
+   "door": "D01",
+   "room": "MP-HALL",
+   "main": false,
+   "clear_width_m": 1.22,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.163,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.42,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.55
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "stacked_doors": []
+}

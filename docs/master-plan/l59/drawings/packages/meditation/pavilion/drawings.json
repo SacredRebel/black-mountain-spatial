@@ -1,0 +1,811 @@
+{
+ "schema": "bm-arch-drawings/1+l59",
+ "revision": "L59",
+ "id": "bm-l58/meditation/pavilion",
+ "package": "bm-l58/meditation",
+ "name": "Hexagonal meditation pavilion",
+ "use": "meditation / quiet room (accessory to retreat or open space use)",
+ "source": "prototypes_l58.py (L58)",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 9.6,
+  "D_m": 8.31384387633061,
+  "levels": 1,
+  "floor_to_floor_m": 3.0,
+  "eave_m": 3.0,
+  "top_m": 7.8,
+  "roof": {
+   "type": "composite",
+   "items": [
+    {
+     "type": "pyramid",
+     "sides": 6,
+     "eave_circumradius": 4.8,
+     "overhang": 0.3,
+     "apex": 7.8,
+     "oculus_r": 0.6,
+     "rot_deg": 0
+    },
+    {
+     "type": "band",
+     "sides": 6,
+     "r_in": 5.1,
+     "r_out": 7.5712812921102035,
+     "z_in": 2.65,
+     "z_out": 2.7,
+     "rot_deg": 0
+    }
+   ]
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 59.86,
+    "gross_m2": 59.86
+   }
+  ],
+  "total_rooms_m2": 59.86,
+  "roof_plan_m2": 149.23
+ },
+ "room_schedule": [
+  {
+   "id": "MP-HALL",
+   "name": "Meditation hall",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 59.86,
+   "schedule_m2": 59.86,
+   "dims_m": null,
+   "ceiling_m": 2.7,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "MP-HALL",
+    "ext:front"
+   ],
+   "class": "accessible",
+   "leaf": "pair",
+   "clear_width_m": 1.22,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -0.0,
+    -4.1569
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -0.0,
+    -1.0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  }
+ ],
+ "window_schedule": [
+  {
+   "id": "W01",
+   "room": "MP-HALL",
+   "level": 0,
+   "facade": "edge-0",
+   "width_m": 2.4,
+   "sill_m": 0.45,
+   "head_m": 2.4,
+   "height_m": 1.95,
+   "at_xy": [
+    3.6,
+    2.0785
+   ],
+   "z_sill_m": 0.45,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W02",
+   "room": "MP-HALL",
+   "level": 0,
+   "facade": "edge-1",
+   "width_m": 2.4,
+   "sill_m": 0.45,
+   "head_m": 2.4,
+   "height_m": 1.95,
+   "at_xy": [
+    0.0,
+    4.1569
+   ],
+   "z_sill_m": 0.45,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W03",
+   "room": "MP-HALL",
+   "level": 0,
+   "facade": "edge-2",
+   "width_m": 2.4,
+   "sill_m": 0.45,
+   "head_m": 2.4,
+   "height_m": 1.95,
+   "at_xy": [
+    -3.6,
+    2.0785
+   ],
+   "z_sill_m": 0.45,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W04",
+   "room": "MP-HALL",
+   "level": 0,
+   "facade": "edge-3",
+   "width_m": 2.4,
+   "sill_m": 0.45,
+   "head_m": 2.4,
+   "height_m": 1.95,
+   "at_xy": [
+    -3.6,
+    -2.0785
+   ],
+   "z_sill_m": 0.45,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W05",
+   "room": "MP-HALL",
+   "level": 0,
+   "facade": "edge-5",
+   "width_m": 2.4,
+   "sill_m": 0.45,
+   "head_m": 2.4,
+   "height_m": 1.95,
+   "at_xy": [
+    3.6,
+    -2.0785
+   ],
+   "z_sill_m": 0.45,
+   "glazing": "insulated, one tempered pane (WUI)"
+  }
+ ],
+ "skylight_schedule": [],
+ "entrance_schedule": [
+  {
+   "door": "D01",
+   "room": "MP-HALL",
+   "main": false,
+   "clear_width_m": 1.22,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.163,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.42,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.55
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "overhang_check": {
+  "window": "W01",
+  "sill_m": 0.45,
+  "head_m": 2.4,
+  "eave_m": 3.0,
+  "gap_head_to_eave_m": 0.6,
+  "required_overhang_m": 0.496,
+  "provided_overhang_m": 0.6,
+  "winter_noon_sunlit_fraction": 1.0,
+  "ok": true,
+  "rule": "equator-facing facade: overhang shades the full window at summer-solstice noon (78.99 deg) and admits winter-solstice noon sun (32.11 deg)"
+ },
+ "furniture": {
+  "MP-HALL": [
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     2.05,
+     -0.35,
+     2.75,
+     0.35
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     1.843,
+     0.626,
+     2.543,
+     1.326
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     1.256,
+     1.434,
+     1.956,
+     2.134
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     0.392,
+     1.933,
+     1.092,
+     2.633
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -0.601,
+     2.037,
+     0.099,
+     2.737
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -1.55,
+     1.728,
+     -0.85,
+     2.428
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -2.292,
+     1.061,
+     -1.592,
+     1.761
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -2.698,
+     0.149,
+     -1.998,
+     0.849
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -2.698,
+     -0.849,
+     -1.998,
+     -0.149
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -2.292,
+     -1.761,
+     -1.592,
+     -1.061
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -1.55,
+     -2.428,
+     -0.85,
+     -1.728
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     1.256,
+     -2.134,
+     1.956,
+     -1.434
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     1.843,
+     -1.326,
+     2.543,
+     -0.626
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     3.25,
+     -0.35,
+     3.95,
+     0.35
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     3.104,
+     0.664,
+     3.804,
+     1.364
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     2.679,
+     1.596,
+     3.379,
+     2.296
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     2.007,
+     2.371,
+     2.707,
+     3.071
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     1.145,
+     2.925,
+     1.845,
+     3.625
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     0.162,
+     3.213,
+     0.862,
+     3.913
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -0.78,
+     3.337,
+     -0.08,
+     4.037
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -1.845,
+     2.925,
+     -1.145,
+     3.625
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -2.707,
+     2.371,
+     -2.007,
+     3.071
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -3.379,
+     1.596,
+     -2.679,
+     2.296
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -3.804,
+     0.664,
+     -3.104,
+     1.364
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -3.95,
+     -0.35,
+     -3.25,
+     0.35
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -3.804,
+     -1.364,
+     -3.104,
+     -0.664
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -3.379,
+     -2.296,
+     -2.679,
+     -1.596
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -2.707,
+     -3.071,
+     -2.007,
+     -2.371
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     -1.845,
+     -3.625,
+     -1.145,
+     -2.925
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     1.145,
+     -3.625,
+     1.845,
+     -2.925
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     2.007,
+     -3.071,
+     2.707,
+     -2.371
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     2.679,
+     -2.296,
+     3.379,
+     -1.596
+    ]
+   },
+   {
+    "kind": "cushion",
+    "bbox_m": [
+     3.104,
+     -1.364,
+     3.804,
+     -0.664
+    ]
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 0,
+  "items": 33,
+  "items_l58": 33,
+  "dropped": [],
+  "door_zone_conflicts": 0,
+  "counts": {
+   "fixed": 1,
+   "dropped": 0,
+   "added": 0,
+   "flag": 0
+  },
+  "log": [
+   {
+    "room": "MP-HALL",
+    "item": "cushion",
+    "bbox_m": [
+     -0.78,
+     3.337,
+     -0.08,
+     4.037
+    ],
+    "action": "fixed",
+    "reason": "front access not reachable by a 0.915 m path -> moved to [-0.78, 3.34, -0.08, 4.04]"
+   }
+  ]
+ },
+ "structure": {
+  "max_clear_span_m": 8.31,
+  "governing_room": "MP-HALL",
+  "concept_system": "glulam beams on a 4.8 / 7.8 m Fibonacci grid",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [],
+  "plumbing_core_centroid_m": null,
+  "mechanical_rooms": [
+   "none scheduled: heat pump and battery to an exterior enclosure or the package energy room"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 149.2,
+   "yield_litres_per_100mm_rain": 12685.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 18.6,
+    "normal": [
+     0.688,
+     0.397,
+     0.608
+    ]
+   },
+   {
+    "face": 1,
+    "area_m2": 18.6,
+    "normal": [
+     0.0,
+     0.794,
+     0.608
+    ]
+   },
+   {
+    "face": 2,
+    "area_m2": 18.6,
+    "normal": [
+     -0.688,
+     0.397,
+     0.608
+    ]
+   },
+   {
+    "face": 3,
+    "area_m2": 18.6,
+    "normal": [
+     -0.688,
+     -0.397,
+     0.608
+    ]
+   },
+   {
+    "face": 4,
+    "area_m2": 18.6,
+    "normal": [
+     -0.0,
+     -0.794,
+     0.608
+    ]
+   },
+   {
+    "face": 5,
+    "area_m2": 18.6,
+    "normal": [
+     0.688,
+     -0.397,
+     0.608
+    ]
+   },
+   {
+    "face": 6,
+    "area_m2": 13.6,
+    "normal": [
+     -0.02,
+     -0.012,
+     1.0
+    ]
+   },
+   {
+    "face": 7,
+    "area_m2": 13.6,
+    "normal": [
+     -0.0,
+     -0.023,
+     1.0
+    ]
+   },
+   {
+    "face": 8,
+    "area_m2": 13.6,
+    "normal": [
+     0.02,
+     -0.012,
+     1.0
+    ]
+   },
+   {
+    "face": 9,
+    "area_m2": 13.6,
+    "normal": [
+     0.02,
+     0.012,
+     1.0
+    ]
+   },
+   {
+    "face": 10,
+    "area_m2": 13.6,
+    "normal": [
+     0.0,
+     0.023,
+     1.0
+    ]
+   },
+   {
+    "face": 11,
+    "area_m2": 13.6,
+    "normal": [
+     -0.02,
+     0.012,
+     1.0
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "rammed earth",
+   "assembly": "stabilised rammed earth or earth block, insulated cavity",
+   "wui": "non-combustible",
+   "note": "thermal mass; engineered mix and seismic reinforcement required",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "oak glulam",
+   "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+   "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+   "note": "reclaimed ranch oak only where arborist-approved",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "zinc standing seam",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "limestone floor",
+   "assembly": "clay or lime plaster on mineral board / masonry",
+   "wui": "non-combustible finish",
+   "note": "vapour-open; breathable interior finish",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "low-iron glass oculus",
+   "assembly": "insulated glazing, one tempered pane (WUI); greenhouse: tempered glass or twin-wall polycarbonate per occupancy",
+   "wui": "tempered / fire-rated glazing per Title 24 Part 7",
+   "note": "bird-safe frit on large panes",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry_components": {
+  "rectilinear": false,
+  "components": [
+   {
+    "principle": "Fibonacci module (0.6 m x 1,2,3,5,8,13,21)",
+    "component": "room dimensions, structural grid, skylight sizes",
+    "value": {
+     "room_dims_on_module_pct": 0.0,
+     "skylights": []
+    },
+    "status": "applied to skylights and canopies; V46 room dimensions carried unchanged (module conformance reported, not imposed)"
+   },
+   {
+    "principle": "harmonic / golden proportion",
+    "component": "building envelope",
+    "value": {
+     "ratio": 1.1547,
+     "nearest": "1:1",
+     "deviation_pct": 15.47
+    },
+    "status": "descriptive"
+   },
+   {
+    "principle": "vesica piscis",
+    "component": "entrance transoms and archways",
+    "value": [
+     {
+      "door": "D01",
+      "rise_m": 0.163,
+      "fits": true
+     }
+    ],
+    "status": "segmental vesica (arc radius = span) on every ground-floor exterior door that has head room"
+   },
+   {
+    "principle": "solar orientation (34.45 deg N)",
+    "component": "eave overhang over equator-facing glazing",
+    "value": {
+     "window": "W01",
+     "sill_m": 0.45,
+     "head_m": 2.4,
+     "eave_m": 3.0,
+     "gap_head_to_eave_m": 0.6,
+     "required_overhang_m": 0.496,
+     "provided_overhang_m": 0.6,
+     "winter_noon_sunlit_fraction": 1.0,
+     "ok": true,
+     "rule": "equator-facing facade: overhang shades the full window at summer-solstice noon (78.99 deg) and admits winter-solstice noon sun (32.11 deg)"
+    },
+    "status": "checked per type"
+   },
+   {
+    "principle": "mandala (Fibonacci radii 3.0/4.8/7.8/12.6 m, 8 spokes)",
+    "component": "arrival court paving and planting (L-101)",
+    "value": [
+     3.0,
+     4.8,
+     7.8,
+     12.6
+    ],
+    "status": "package landscape"
+   },
+   {
+    "principle": "polygonal archetype (hexagon / octagon / seed of life)",
+    "component": "plan, roof and seating",
+    "value": {
+     "construction": "regular hexagon of side 4.8 m (8F); seed-of-life circles r = 2.4 m; seating rings r = 2.4 and 3.6 m; veranda hexagon offset 2.4 m",
+     "side_m": 4.8,
+     "floor_m2": 59.86,
+     "eave_m": 3.0,
+     "apex_m": 7.8,
+     "oculus_r_m": 0.6,
+     "veranda_depth_m": 2.4,
+     "roof_pitch_deg": 53.5
+    },
+    "status": "L58 prototype"
+   }
+  ]
+ },
+ "stacked_doors": [],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-100.svg",
+  "A-200.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg",
+  "A-601.svg",
+  "A-602.svg"
+ ],
+ "model_dxf": "model.dxf",
+ "production": "production-l59.json"
+}

@@ -1,0 +1,2755 @@
+{
+ "schema": "bm-masterplan-coherence/1",
+ "revision": "L59",
+ "method": {
+  "straight_line": "haversine between site anchors",
+  "network": "Dijkstra over walkable.geojson grade_segment (county roads, private streets, twin drives); anchors snapped to the nearest node",
+  "planar_tests": "local equirectangular projection about (34.425, -119.21) for crossing / containment tests",
+  "accessible_limit_pct": 8.33,
+  "fire_limit_pct": 16.0,
+  "junction_joins": {
+   "tolerance_m": 10.0,
+   "links": 189,
+   "max_m": 9.83
+  },
+  "network_components": 17,
+  "largest_component_nodes": 2414,
+  "network_nodes": 5038
+ },
+ "groups": {
+  "residences": [
+   "A",
+   "B",
+   "M"
+  ],
+  "village": [
+   "L"
+  ],
+  "agriculture": [
+   "H",
+   "I",
+   "Q"
+  ],
+  "healing": [
+   "D",
+   "P"
+  ],
+  "retreat": [
+   "C",
+   "E"
+  ],
+  "water": [
+   "O"
+  ],
+  "creative": [
+   "F"
+  ],
+  "education_partners": [
+   "J"
+  ],
+  "temple_process": [
+   "G"
+  ],
+  "energy": [
+   "K"
+  ],
+  "trails_sanctuary": [
+   "R"
+  ],
+  "equestrian": [
+   "N"
+  ]
+ },
+ "anchors": {
+  "A": {
+   "letter": "A",
+   "name": "Founders Estates",
+   "anchor_lonlat": [
+    -119.1845345,
+    34.4312865
+   ],
+   "anchor_elev_m": 394,
+   "anchor_slope_pct": 6.2,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.1,
+   "network_component_size": 2414,
+   "services": {
+    "nearest_active_well_m": 338.0,
+    "active_wells_within_500m": 3,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 4560.0,
+    "nearest_pond_m": 1268.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": false,
+    "steelhead_critical_habitat_m": 1466.0,
+    "nearest_stream_m": 158.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "B": {
+   "letter": "B",
+   "name": "Earth Village Pods",
+   "anchor_lonlat": [
+    -119.2196638,
+    34.413257
+   ],
+   "anchor_elev_m": 496.8,
+   "anchor_slope_pct": 10.8,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 2414,
+   "services": {
+    "nearest_active_well_m": 970.0,
+    "active_wells_within_500m": 0,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 2129.0,
+    "nearest_pond_m": 1999.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": true,
+    "steelhead_critical_habitat_m": 702.0,
+    "nearest_stream_m": 172.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "C": {
+   "letter": "C",
+   "name": "Lemuria World Resort & Wellness",
+   "anchor_lonlat": [
+    -119.193344,
+    34.4306554
+   ],
+   "anchor_elev_m": 388.3,
+   "anchor_slope_pct": 3.4,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 2414,
+   "services": {
+    "nearest_active_well_m": 450.0,
+    "active_wells_within_500m": 3,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 3779.0,
+    "nearest_pond_m": 585.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": false,
+    "steelhead_critical_habitat_m": 699.0,
+    "nearest_stream_m": 196.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "D": {
+   "letter": "D",
+   "name": "Healing Campus",
+   "anchor_lonlat": [
+    -119.1989995,
+    34.4286722
+   ],
+   "anchor_elev_m": 380.4,
+   "anchor_slope_pct": 5,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.1,
+   "network_component_size": 2414,
+   "services": {
+    "nearest_active_well_m": 406.0,
+    "active_wells_within_500m": 3,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 3335.0,
+    "nearest_pond_m": 579.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": false,
+    "steelhead_critical_habitat_m": 417.0,
+    "nearest_stream_m": 83.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "E": {
+   "letter": "E",
+   "name": "Retreat Center",
+   "anchor_lonlat": [
+    -119.1982382,
+    34.41506
+   ],
+   "anchor_elev_m": 703,
+   "anchor_slope_pct": 7.7,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 80,
+   "services": {
+    "nearest_active_well_m": 288.0,
+    "active_wells_within_500m": 2,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 4042.0,
+    "nearest_pond_m": 654.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": true,
+    "steelhead_critical_habitat_m": 1678.0,
+    "nearest_stream_m": 149.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "F": {
+   "letter": "F",
+   "name": "Majestic Studios",
+   "anchor_lonlat": [
+    -119.1983469,
+    34.4314668
+   ],
+   "anchor_elev_m": 376.6,
+   "anchor_slope_pct": 2.3,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 5,
+   "services": {
+    "nearest_active_well_m": 237.0,
+    "active_wells_within_500m": 2,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 3312.0,
+    "nearest_pond_m": 274.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": false,
+    "steelhead_critical_habitat_m": 252.0,
+    "nearest_stream_m": 94.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "G": {
+   "letter": "G",
+   "name": "White Buffalo Temple & Indigenous Wisdom Center",
+   "anchor_lonlat": [
+    -119.1993257,
+    34.4234437
+   ],
+   "anchor_elev_m": 514.7,
+   "anchor_slope_pct": 12.5,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 137,
+   "services": {
+    "nearest_active_well_m": 124.0,
+    "active_wells_within_500m": 1,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 3529.0,
+    "nearest_pond_m": 163.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": true,
+    "steelhead_critical_habitat_m": 838.0,
+    "nearest_stream_m": 145.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "H": {
+   "letter": "H",
+   "name": "Regenerative Agriculture",
+   "anchor_lonlat": [
+    -119.1959542,
+    34.4315569
+   ],
+   "anchor_elev_m": 381.1,
+   "anchor_slope_pct": 1.5,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 2414,
+   "services": {
+    "nearest_active_well_m": 384.0,
+    "active_wells_within_500m": 3,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 3524.0,
+    "nearest_pond_m": 357.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": false,
+    "steelhead_critical_habitat_m": 439.0,
+    "nearest_stream_m": 193.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "I": {
+   "letter": "I",
+   "name": "Farm Community",
+   "anchor_lonlat": [
+    -119.2043287,
+    34.4275003
+   ],
+   "anchor_elev_m": 387.9,
+   "anchor_slope_pct": 10.1,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 2414,
+   "services": {
+    "nearest_active_well_m": 113.0,
+    "active_wells_within_500m": 3,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 2922.0,
+    "nearest_pond_m": 730.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": false,
+    "steelhead_critical_habitat_m": 244.0,
+    "nearest_stream_m": 110.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "J": {
+   "letter": "J",
+   "name": "Partner Campuses",
+   "anchor_lonlat": [
+    -119.2102017,
+    34.4250663
+   ],
+   "anchor_elev_m": 365.6,
+   "anchor_slope_pct": 7.4,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 2414,
+   "services": {
+    "nearest_active_well_m": 418.0,
+    "active_wells_within_500m": 1,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 2549.0,
+    "nearest_pond_m": 992.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": false,
+    "steelhead_critical_habitat_m": 158.0,
+    "nearest_stream_m": 102.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "K": {
+   "letter": "K",
+   "name": "Energy & Tech Infrastructure",
+   "anchor_lonlat": [
+    -119.2405456,
+    34.4220914
+   ],
+   "anchor_elev_m": 306.7,
+   "anchor_slope_pct": 11.9,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.1,
+   "network_component_size": 2414,
+   "services": {
+    "nearest_active_well_m": 1569.0,
+    "active_wells_within_500m": 0,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 201.0,
+    "nearest_pond_m": 2346.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": false,
+    "steelhead_critical_habitat_m": 196.0,
+    "nearest_stream_m": 187.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "L": {
+   "letter": "L",
+   "name": "Lemuria Village (arrival)",
+   "anchor_lonlat": [
+    -119.1916038,
+    34.431016
+   ],
+   "anchor_elev_m": 388,
+   "anchor_slope_pct": 2.4,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 2414,
+   "services": {
+    "nearest_active_well_m": 394.0,
+    "active_wells_within_500m": 4,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 3927.0,
+    "nearest_pond_m": 684.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": false,
+    "steelhead_critical_habitat_m": 836.0,
+    "nearest_stream_m": 92.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "M": {
+   "letter": "M",
+   "name": "Chalets / Ridge Retreat",
+   "anchor_lonlat": [
+    -119.1908425,
+    34.4182151
+   ],
+   "anchor_elev_m": 615.1,
+   "anchor_slope_pct": 8.7,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 80,
+   "services": {
+    "nearest_active_well_m": 452.0,
+    "active_wells_within_500m": 1,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 4481.0,
+    "nearest_pond_m": 783.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": true,
+    "steelhead_critical_habitat_m": 1770.0,
+    "nearest_stream_m": 64.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "N": {
+   "letter": "N",
+   "name": "Equestrian & Ranch Life",
+   "anchor_lonlat": [
+    -119.1976944,
+    34.4238042
+   ],
+   "anchor_elev_m": 498.9,
+   "anchor_slope_pct": 12.3,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 137,
+   "services": {
+    "nearest_active_well_m": 171.0,
+    "active_wells_within_500m": 1,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 3646.0,
+    "nearest_pond_m": 252.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": true,
+    "steelhead_critical_habitat_m": 889.0,
+    "nearest_stream_m": 65.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "O": {
+   "letter": "O",
+   "name": "Water & Recreation",
+   "anchor_lonlat": [
+    -119.2022623,
+    34.4203787
+   ],
+   "anchor_elev_m": 544,
+   "anchor_slope_pct": 8.3,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 137,
+   "services": {
+    "nearest_active_well_m": 406.0,
+    "active_wells_within_500m": 1,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 3434.0,
+    "nearest_pond_m": 218.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": true,
+    "steelhead_critical_habitat_m": 1045.0,
+    "nearest_stream_m": 125.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "P": {
+   "letter": "P",
+   "name": "Healing Gardens",
+   "anchor_lonlat": [
+    -119.2074827,
+    34.4295737
+   ],
+   "anchor_elev_m": 375.8,
+   "anchor_slope_pct": 10.8,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.0,
+   "network_component_size": 2414,
+   "services": {
+    "nearest_active_well_m": 327.0,
+    "active_wells_within_500m": 3,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 2567.0,
+    "nearest_pond_m": 878.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": false,
+    "steelhead_critical_habitat_m": 77.0,
+    "nearest_stream_m": 63.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "Q": {
+   "letter": "Q",
+   "name": "Research & Demonstration",
+   "anchor_lonlat": [
+    -119.2269506,
+    34.4220914
+   ],
+   "anchor_elev_m": 292.5,
+   "anchor_slope_pct": 16.8,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 0.1,
+   "network_component_size": 2414,
+   "services": {
+    "nearest_active_well_m": 1966.0,
+    "active_wells_within_500m": 0,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 1349.0,
+    "nearest_pond_m": 2089.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": false,
+    "steelhead_critical_habitat_m": 81.0,
+    "nearest_stream_m": 85.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  },
+  "R": {
+   "letter": "R",
+   "name": "Conservation Sanctuary",
+   "anchor_lonlat": [
+    -119.2037849,
+    34.4329091
+   ],
+   "anchor_elev_m": 381.2,
+   "anchor_slope_pct": 7.2,
+   "evidence": {
+    "anchor": "sites.geojson authority=proposal, evidence=derived (siting-model proposal, not a surveyed or approved site)"
+   },
+   "network_snap_m": 42.9,
+   "network_component_size": 2414,
+   "services": {
+    "nearest_active_well_m": 127.0,
+    "active_wells_within_500m": 4,
+    "wells_evidence": "water.geojson water_well, DWR via county (measured); status from the registry, yield unknown",
+    "sce_66kv_line_m": 2790.0,
+    "nearest_pond_m": 406.0,
+    "in_vhfhsz": true,
+    "in_fema_100yr": false,
+    "in_mapped_landslide": false,
+    "steelhead_critical_habitat_m": 209.0,
+    "nearest_stream_m": 134.0,
+    "hazard_evidence": "hazards.geojson (county / CAL FIRE / FEMA / CGS, measured); habitat.geojson critical_habitat (NOAA/USFWS via county)"
+   }
+  }
+ },
+ "connections": [
+  {
+   "from": "L",
+   "to": "C",
+   "purpose": "guest arrival: village to resort / retreat lodge",
+   "category": "arrival",
+   "distance_m": 164.6,
+   "elev_change_m": 0.3,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 0
+   },
+   "network": {
+    "length_m": 360.4,
+    "max_grade_pct": 2.8,
+    "m_over_5pct": 0,
+    "m_over_8.33pct": 0,
+    "m_over_10pct": 0,
+    "m_over_16pct": 0,
+    "share_le_5pct": 1.0,
+    "kinds_m": {
+     "drive": 360.4
+    },
+    "snap_m": [
+     0.0,
+     0.0
+    ],
+    "detour_ratio": 2.19,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 0,
+    "streams_on_existing_roads": 0,
+    "streams_on_proposed_drives": 0,
+    "fema_crossings": 0
+   },
+   "network_accessible_le_8.33pct_m": 360.4,
+   "network_fire_le_16pct_m": 360.4,
+   "flags": []
+  },
+  {
+   "from": "L",
+   "to": "A",
+   "purpose": "daily life: founding residences to village commons and farm stand",
+   "category": "daily",
+   "distance_m": 649.1,
+   "elev_change_m": 6,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 1
+   },
+   "network": {
+    "length_m": 2845.7,
+    "max_grade_pct": 6.8,
+    "m_over_5pct": 17.2,
+    "m_over_8.33pct": 0,
+    "m_over_10pct": 0,
+    "m_over_16pct": 0,
+    "share_le_5pct": 0.994,
+    "kinds_m": {
+     "county": 2151.2,
+     "drive": 685.6,
+     "junction": 9.0
+    },
+    "snap_m": [
+     0.0,
+     0.1
+    ],
+    "detour_ratio": 4.38,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 7,
+    "streams_on_existing_roads": 6,
+    "streams_on_proposed_drives": 1,
+    "fema_crossings": 4
+   },
+   "network_accessible_le_8.33pct_m": 2845.7,
+   "network_fire_le_16pct_m": 2845.7,
+   "flags": [
+    "1 mapped stream crossings on proposed drives"
+   ]
+  },
+  {
+   "from": "L",
+   "to": "H",
+   "purpose": "market farm to village farm stand and visitor centre",
+   "category": "food",
+   "distance_m": 403.5,
+   "elev_change_m": -6.9,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 0
+   },
+   "network": {
+    "length_m": 1563.9,
+    "max_grade_pct": 6.8,
+    "m_over_5pct": 17.2,
+    "m_over_8.33pct": 0,
+    "m_over_10pct": 0,
+    "m_over_16pct": 0,
+    "share_le_5pct": 0.989,
+    "kinds_m": {
+     "county": 1086.8,
+     "drive": 463.0,
+     "junction": 14.2
+    },
+    "snap_m": [
+     0.0,
+     0.0
+    ],
+    "detour_ratio": 3.88,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 6,
+    "streams_on_existing_roads": 5,
+    "streams_on_proposed_drives": 1,
+    "fema_crossings": 0
+   },
+   "network_accessible_le_8.33pct_m": 1563.9,
+   "network_fire_le_16pct_m": 1563.9,
+   "flags": [
+    "1 mapped stream crossings on proposed drives"
+   ]
+  },
+  {
+   "from": "H",
+   "to": "I",
+   "purpose": "farm operations: market farm to farm community (workers, packing)",
+   "category": "food",
+   "distance_m": 890.7,
+   "elev_change_m": 6.8,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 3
+   },
+   "network": {
+    "length_m": 1684.5,
+    "max_grade_pct": 11.0,
+    "m_over_5pct": 186.2,
+    "m_over_8.33pct": 35.1,
+    "m_over_10pct": 20.0,
+    "m_over_16pct": 0,
+    "share_le_5pct": 0.889,
+    "kinds_m": {
+     "county": 1377.9,
+     "drive": 295.4,
+     "junction": 11.2
+    },
+    "snap_m": [
+     0.0,
+     0.0
+    ],
+    "detour_ratio": 1.89,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 5,
+    "streams_on_existing_roads": 4,
+    "streams_on_proposed_drives": 1,
+    "fema_crossings": 0
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": 1684.5,
+   "flags": [
+    "1 mapped stream crossings on proposed drives",
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path"
+   ]
+  },
+  {
+   "from": "H",
+   "to": "C",
+   "purpose": "farm-to-table supply to the resort kitchen",
+   "category": "food",
+   "distance_m": 259.5,
+   "elev_change_m": 7.2,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 0
+   },
+   "network": {
+    "length_m": 1428.7,
+    "max_grade_pct": 6.8,
+    "m_over_5pct": 17.2,
+    "m_over_8.33pct": 0,
+    "m_over_10pct": 0,
+    "m_over_16pct": 0,
+    "share_le_5pct": 0.988,
+    "kinds_m": {
+     "county": 1086.8,
+     "drive": 327.7,
+     "junction": 14.2
+    },
+    "snap_m": [
+     0.0,
+     0.0
+    ],
+    "detour_ratio": 5.5,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 6,
+    "streams_on_existing_roads": 5,
+    "streams_on_proposed_drives": 1,
+    "fema_crossings": 0
+   },
+   "network_accessible_le_8.33pct_m": 1428.7,
+   "network_fire_le_16pct_m": 1428.7,
+   "flags": [
+    "1 mapped stream crossings on proposed drives"
+   ]
+  },
+  {
+   "from": "H",
+   "to": "D",
+   "purpose": "farm-to-table supply to the healing-campus kitchen hall",
+   "category": "food",
+   "distance_m": 425.3,
+   "elev_change_m": -0.7,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 2
+   },
+   "network": {
+    "length_m": 1126.5,
+    "max_grade_pct": 6.8,
+    "m_over_5pct": 17.2,
+    "m_over_8.33pct": 0,
+    "m_over_10pct": 0,
+    "m_over_16pct": 0,
+    "share_le_5pct": 0.985,
+    "kinds_m": {
+     "county": 843.2,
+     "drive": 271.7,
+     "junction": 11.7
+    },
+    "snap_m": [
+     0.0,
+     0.1
+    ],
+    "detour_ratio": 2.65,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 4,
+    "streams_on_existing_roads": 3,
+    "streams_on_proposed_drives": 1,
+    "fema_crossings": 0
+   },
+   "network_accessible_le_8.33pct_m": 1126.5,
+   "network_fire_le_16pct_m": 1126.5,
+   "flags": [
+    "1 mapped stream crossings on proposed drives"
+   ]
+  },
+  {
+   "from": "I",
+   "to": "Q",
+   "purpose": "farm community to research and demonstration plots",
+   "category": "learning",
+   "distance_m": 2160.3,
+   "elev_change_m": -95.4,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 2,
+    "stream_crossings": 4
+   },
+   "network": {
+    "length_m": 2525.7,
+    "max_grade_pct": 27.8,
+    "m_over_5pct": 1273.5,
+    "m_over_8.33pct": 771.7,
+    "m_over_10pct": 626.9,
+    "m_over_16pct": 183.9,
+    "share_le_5pct": 0.496,
+    "kinds_m": {
+     "county": 2395.9,
+     "drive": 124.4,
+     "junction": 5.3
+    },
+    "snap_m": [
+     0.0,
+     0.1
+    ],
+    "detour_ratio": 1.17,
+    "steelhead_habitat_crossings": 4,
+    "steelhead_on_existing_roads": 4,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 5,
+    "streams_on_existing_roads": 5,
+    "streams_on_proposed_drives": 0,
+    "fema_crossings": 12
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": null,
+   "flags": [
+    "route uses existing roads through steelhead critical habitat (4 crossings): existing crossings to be verified, no new impact assumed",
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path",
+    "no route within 16 % on the mapped network: fire-apparatus access not shown"
+   ]
+  },
+  {
+   "from": "D",
+   "to": "P",
+   "purpose": "healing campus to riparian healing gardens",
+   "category": "healing",
+   "distance_m": 784.5,
+   "elev_change_m": -4.6,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 2,
+    "stream_crossings": 3
+   },
+   "network": {
+    "length_m": 1801.4,
+    "max_grade_pct": 19.0,
+    "m_over_5pct": 624.4,
+    "m_over_8.33pct": 305.2,
+    "m_over_10pct": 200.1,
+    "m_over_16pct": 21.3,
+    "share_le_5pct": 0.653,
+    "kinds_m": {
+     "county": 1051.4,
+     "drive": 742.4,
+     "junction": 7.6
+    },
+    "snap_m": [
+     0.1,
+     0.0
+    ],
+    "detour_ratio": 2.3,
+    "steelhead_habitat_crossings": 2,
+    "steelhead_on_existing_roads": 2,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 7,
+    "streams_on_existing_roads": 5,
+    "streams_on_proposed_drives": 2,
+    "fema_crossings": 2
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": null,
+   "flags": [
+    "route uses existing roads through steelhead critical habitat (2 crossings): existing crossings to be verified, no new impact assumed",
+    "2 mapped stream crossings on proposed drives",
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path",
+    "no route within 16 % on the mapped network: fire-apparatus access not shown"
+   ]
+  },
+  {
+   "from": "D",
+   "to": "C",
+   "purpose": "healing campus and resort wellness programme",
+   "category": "healing",
+   "distance_m": 563.6,
+   "elev_change_m": 7.9,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 2
+   },
+   "network": {
+    "length_m": 790.4,
+    "max_grade_pct": 4.9,
+    "m_over_5pct": 0,
+    "m_over_8.33pct": 0,
+    "m_over_10pct": 0,
+    "m_over_16pct": 0,
+    "share_le_5pct": 1.0,
+    "kinds_m": {
+     "county": 613.0,
+     "drive": 169.2,
+     "junction": 8.2
+    },
+    "snap_m": [
+     0.1,
+     0.0
+    ],
+    "detour_ratio": 1.4,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 6,
+    "streams_on_existing_roads": 6,
+    "streams_on_proposed_drives": 0,
+    "fema_crossings": 0
+   },
+   "network_accessible_le_8.33pct_m": 790.4,
+   "network_fire_le_16pct_m": 790.4,
+   "flags": []
+  },
+  {
+   "from": "C",
+   "to": "E",
+   "purpose": "resort to retreat centre",
+   "category": "healing",
+   "distance_m": 1791.3,
+   "elev_change_m": 314.7,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 3
+   },
+   "flags": [
+    "anchors on disconnected parts of the mapped network"
+   ]
+  },
+  {
+   "from": "D",
+   "to": "G",
+   "purpose": "healing campus to the ceremonial bench",
+   "category": "ceremony",
+   "distance_m": 582.2,
+   "elev_change_m": 134.3,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 0
+   },
+   "flags": [
+    "anchors on disconnected parts of the mapped network"
+   ]
+  },
+  {
+   "from": "L",
+   "to": "G",
+   "purpose": "arrival to the ceremonial bench (L57 route evidence exists)",
+   "category": "ceremony",
+   "distance_m": 1100.3,
+   "elev_change_m": 126.7,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 1
+   },
+   "route_evidence": [
+    {
+     "id": "arrival-to-ceremonial-bench",
+     "length_m": 1459,
+     "max_grade_pct": 29.5,
+     "evidence": "walkable.geojson route, derived/modelled"
+    },
+    {
+     "id": "arrival-to-G-max-12.0",
+     "length_m": 2272,
+     "max_grade_pct": 12.0,
+     "evidence": "walkable.geojson route_test, derived/modelled"
+    },
+    {
+     "id": "arrival-to-G-max-20.0",
+     "length_m": 1542,
+     "max_grade_pct": 20.0,
+     "evidence": "walkable.geojson route_test, derived/modelled"
+    }
+   ],
+   "flags": [
+    "anchors on disconnected parts of the mapped network",
+    "off-road least-cost routes exist in walkable.geojson (see route_evidence); the 12 % route is 2,272 m"
+   ]
+  },
+  {
+   "from": "G",
+   "to": "N",
+   "purpose": "ceremonial bench and equestrian (shared bench)",
+   "category": "ceremony",
+   "distance_m": 154.9,
+   "elev_change_m": -15.8,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 0
+   },
+   "network": {
+    "length_m": 334.1,
+    "max_grade_pct": 14.5,
+    "m_over_5pct": 253.2,
+    "m_over_8.33pct": 233.1,
+    "m_over_10pct": 165.4,
+    "m_over_16pct": 0,
+    "share_le_5pct": 0.242,
+    "kinds_m": {
+     "drive": 334.1
+    },
+    "snap_m": [
+     0.0,
+     0.0
+    ],
+    "detour_ratio": 2.16,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 0,
+    "streams_on_existing_roads": 0,
+    "streams_on_proposed_drives": 0,
+    "fema_crossings": 0
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": 334.1,
+   "flags": [
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path"
+   ]
+  },
+  {
+   "from": "G",
+   "to": "O",
+   "purpose": "ceremonial bench to water and recreation",
+   "category": "ceremony",
+   "distance_m": 434.4,
+   "elev_change_m": 29.3,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 0
+   },
+   "network": {
+    "length_m": 1200.2,
+    "max_grade_pct": 14.5,
+    "m_over_5pct": 869.7,
+    "m_over_8.33pct": 614.3,
+    "m_over_10pct": 494.7,
+    "m_over_16pct": 0,
+    "share_le_5pct": 0.275,
+    "kinds_m": {
+     "drive": 1200.2
+    },
+    "snap_m": [
+     0.0,
+     0.0
+    ],
+    "detour_ratio": 2.76,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 0,
+    "streams_on_existing_roads": 0,
+    "streams_on_proposed_drives": 0,
+    "fema_crossings": 0
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": 1200.2,
+   "flags": [
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path"
+   ]
+  },
+  {
+   "from": "O",
+   "to": "E",
+   "purpose": "water to retreat centre",
+   "category": "healing",
+   "distance_m": 697.2,
+   "elev_change_m": 159,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 0
+   },
+   "flags": [
+    "anchors on disconnected parts of the mapped network"
+   ]
+  },
+  {
+   "from": "A",
+   "to": "C",
+   "purpose": "founding residences to the resort",
+   "category": "daily",
+   "distance_m": 811.0,
+   "elev_change_m": -5.7,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 1
+   },
+   "network": {
+    "length_m": 2710.4,
+    "max_grade_pct": 6.8,
+    "m_over_5pct": 17.2,
+    "m_over_8.33pct": 0,
+    "m_over_10pct": 0,
+    "m_over_16pct": 0,
+    "share_le_5pct": 0.994,
+    "kinds_m": {
+     "county": 2151.2,
+     "drive": 550.3,
+     "junction": 9.0
+    },
+    "snap_m": [
+     0.1,
+     0.0
+    ],
+    "detour_ratio": 3.34,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 7,
+    "streams_on_existing_roads": 6,
+    "streams_on_proposed_drives": 1,
+    "fema_crossings": 4
+   },
+   "network_accessible_le_8.33pct_m": 2710.4,
+   "network_fire_le_16pct_m": 2710.4,
+   "flags": [
+    "1 mapped stream crossings on proposed drives"
+   ]
+  },
+  {
+   "from": "B",
+   "to": "J",
+   "purpose": "earth-village pods to partner campuses (teaching, work)",
+   "category": "learning",
+   "distance_m": 1574.1,
+   "elev_change_m": -131.2,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 3
+   },
+   "network": {
+    "length_m": 3429.7,
+    "max_grade_pct": 27.8,
+    "m_over_5pct": 2491.2,
+    "m_over_8.33pct": 2011.4,
+    "m_over_10pct": 1866.9,
+    "m_over_16pct": 1002.7,
+    "share_le_5pct": 0.274,
+    "kinds_m": {
+     "county": 1441.3,
+     "drive": 1975.0,
+     "junction": 13.4
+    },
+    "snap_m": [
+     0.0,
+     0.0
+    ],
+    "detour_ratio": 2.18,
+    "steelhead_habitat_crossings": 4,
+    "steelhead_on_existing_roads": 2,
+    "steelhead_on_proposed_drives": 2,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 5,
+    "streams_on_existing_roads": 3,
+    "streams_on_proposed_drives": 2,
+    "fema_crossings": 12
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": null,
+   "flags": [
+    "proposed twin drive crosses steelhead critical habitat 2x: span / CDFW 1602 agreement",
+    "route uses existing roads through steelhead critical habitat (2 crossings): existing crossings to be verified, no new impact assumed",
+    "2 mapped stream crossings on proposed drives",
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path",
+    "no route within 16 % on the mapped network: fire-apparatus access not shown"
+   ]
+  },
+  {
+   "from": "B",
+   "to": "Q",
+   "purpose": "pods to research plots on the Lion Canyon fire road",
+   "category": "learning",
+   "distance_m": 1188.2,
+   "elev_change_m": -204.3,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 2,
+    "stream_crossings": 1
+   },
+   "network": {
+    "length_m": 2300.2,
+    "max_grade_pct": 24.2,
+    "m_over_5pct": 1983.4,
+    "m_over_8.33pct": 1708.6,
+    "m_over_10pct": 1603.7,
+    "m_over_16pct": 915.7,
+    "share_le_5pct": 0.138,
+    "kinds_m": {
+     "county": 397.3,
+     "drive": 1896.1,
+     "junction": 6.8
+    },
+    "snap_m": [
+     0.0,
+     0.1
+    ],
+    "detour_ratio": 1.94,
+    "steelhead_habitat_crossings": 4,
+    "steelhead_on_existing_roads": 2,
+    "steelhead_on_proposed_drives": 2,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 2,
+    "streams_on_existing_roads": 1,
+    "streams_on_proposed_drives": 1,
+    "fema_crossings": 4
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": null,
+   "flags": [
+    "proposed twin drive crosses steelhead critical habitat 2x: span / CDFW 1602 agreement",
+    "route uses existing roads through steelhead critical habitat (2 crossings): existing crossings to be verified, no new impact assumed",
+    "1 mapped stream crossings on proposed drives",
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path",
+    "no route within 16 % on the mapped network: fire-apparatus access not shown"
+   ]
+  },
+  {
+   "from": "J",
+   "to": "P",
+   "purpose": "partner campuses to healing gardens (teaching gardens)",
+   "category": "learning",
+   "distance_m": 559.8,
+   "elev_change_m": 10.2,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 2,
+    "stream_crossings": 1
+   },
+   "network": {
+    "length_m": 2966.7,
+    "max_grade_pct": 20.0,
+    "m_over_5pct": 1092.9,
+    "m_over_8.33pct": 540.6,
+    "m_over_10pct": 329.0,
+    "m_over_16pct": 54.5,
+    "share_le_5pct": 0.632,
+    "kinds_m": {
+     "county": 2143.4,
+     "drive": 809.0,
+     "junction": 14.3
+    },
+    "snap_m": [
+     0.0,
+     0.0
+    ],
+    "detour_ratio": 5.3,
+    "steelhead_habitat_crossings": 2,
+    "steelhead_on_existing_roads": 2,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 10,
+    "streams_on_existing_roads": 7,
+    "streams_on_proposed_drives": 3,
+    "fema_crossings": 2
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": null,
+   "flags": [
+    "route uses existing roads through steelhead critical habitat (2 crossings): existing crossings to be verified, no new impact assumed",
+    "3 mapped stream crossings on proposed drives",
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path",
+    "no route within 16 % on the mapped network: fire-apparatus access not shown"
+   ]
+  },
+  {
+   "from": "J",
+   "to": "I",
+   "purpose": "partner campuses to the farm community (field education)",
+   "category": "learning",
+   "distance_m": 602.8,
+   "elev_change_m": 22.3,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 0
+   },
+   "network": {
+    "length_m": 772.6,
+    "max_grade_pct": 20.0,
+    "m_over_5pct": 419.8,
+    "m_over_8.33pct": 240.3,
+    "m_over_10pct": 149.0,
+    "m_over_16pct": 33.2,
+    "share_le_5pct": 0.457,
+    "kinds_m": {
+     "county": 557.3,
+     "drive": 203.4,
+     "junction": 11.9
+    },
+    "snap_m": [
+     0.0,
+     0.0
+    ],
+    "detour_ratio": 1.28,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 2,
+    "streams_on_existing_roads": 1,
+    "streams_on_proposed_drives": 1,
+    "fema_crossings": 0
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": null,
+   "flags": [
+    "1 mapped stream crossings on proposed drives",
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path",
+    "no route within 16 % on the mapped network: fire-apparatus access not shown"
+   ]
+  },
+  {
+   "from": "F",
+   "to": "H",
+   "purpose": "studios and market farm on the same bench (screened from Hwy 150)",
+   "category": "production",
+   "distance_m": 219.7,
+   "elev_change_m": 4.5,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 0
+   },
+   "flags": [
+    "anchors on disconnected parts of the mapped network"
+   ]
+  },
+  {
+   "from": "F",
+   "to": "L",
+   "purpose": "studio crew access via the Hwy 150 frontage",
+   "category": "production",
+   "distance_m": 620.5,
+   "elev_change_m": 11.4,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 0
+   },
+   "flags": [
+    "anchors on disconnected parts of the mapped network"
+   ]
+  },
+  {
+   "from": "K",
+   "to": "B",
+   "purpose": "energy hub to the pods' microgrid",
+   "category": "energy",
+   "distance_m": 2152.7,
+   "elev_change_m": 190.1,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 2,
+    "stream_crossings": 6
+   },
+   "network": {
+    "length_m": 4176.9,
+    "max_grade_pct": 30.6,
+    "m_over_5pct": 3269.7,
+    "m_over_8.33pct": 2461.0,
+    "m_over_10pct": 2157.2,
+    "m_over_16pct": 1080.4,
+    "share_le_5pct": 0.217,
+    "kinds_m": {
+     "county": 2250.4,
+     "drive": 1918.4,
+     "junction": 8.1
+    },
+    "snap_m": [
+     0.1,
+     0.0
+    ],
+    "detour_ratio": 1.94,
+    "steelhead_habitat_crossings": 8,
+    "steelhead_on_existing_roads": 6,
+    "steelhead_on_proposed_drives": 2,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 4,
+    "streams_on_existing_roads": 3,
+    "streams_on_proposed_drives": 1,
+    "fema_crossings": 12
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": null,
+   "flags": [
+    "proposed twin drive crosses steelhead critical habitat 2x: span / CDFW 1602 agreement",
+    "route uses existing roads through steelhead critical habitat (6 crossings): existing crossings to be verified, no new impact assumed",
+    "1 mapped stream crossings on proposed drives",
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path",
+    "no route within 16 % on the mapped network: fire-apparatus access not shown"
+   ]
+  },
+  {
+   "from": "K",
+   "to": "Q",
+   "purpose": "energy hub to research plots",
+   "category": "energy",
+   "distance_m": 1247.0,
+   "elev_change_m": -14.2,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 2
+   },
+   "network": {
+    "length_m": 1970.9,
+    "max_grade_pct": 30.6,
+    "m_over_5pct": 1374.6,
+    "m_over_8.33pct": 812.6,
+    "m_over_10pct": 613.7,
+    "m_over_16pct": 164.7,
+    "share_le_5pct": 0.303,
+    "kinds_m": {
+     "county": 1853.0,
+     "drive": 110.7,
+     "junction": 7.1
+    },
+    "snap_m": [
+     0.1,
+     0.1
+    ],
+    "detour_ratio": 1.58,
+    "steelhead_habitat_crossings": 4,
+    "steelhead_on_existing_roads": 4,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 2,
+    "streams_on_existing_roads": 2,
+    "streams_on_proposed_drives": 0,
+    "fema_crossings": 8
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": null,
+   "flags": [
+    "route uses existing roads through steelhead critical habitat (4 crossings): existing crossings to be verified, no new impact assumed",
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path",
+    "no route within 16 % on the mapped network: fire-apparatus access not shown"
+   ]
+  },
+  {
+   "from": "M",
+   "to": "E",
+   "purpose": "ridge chalets to the retreat centre (Sulphur Mountain Rd)",
+   "category": "daily",
+   "distance_m": 763.8,
+   "elev_change_m": 87.9,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 0
+   },
+   "network": {
+    "length_m": 1175.4,
+    "max_grade_pct": 20.9,
+    "m_over_5pct": 804.7,
+    "m_over_8.33pct": 652.8,
+    "m_over_10pct": 582.8,
+    "m_over_16pct": 377.5,
+    "share_le_5pct": 0.315,
+    "kinds_m": {
+     "drive": 1175.4
+    },
+    "snap_m": [
+     0.0,
+     0.0
+    ],
+    "detour_ratio": 1.54,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 0,
+    "streams_on_existing_roads": 0,
+    "streams_on_proposed_drives": 0,
+    "fema_crossings": 0
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": null,
+   "flags": [
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path",
+    "no route within 16 % on the mapped network: fire-apparatus access not shown"
+   ]
+  },
+  {
+   "from": "M",
+   "to": "N",
+   "purpose": "ridge chalets to equestrian",
+   "category": "daily",
+   "distance_m": 883.9,
+   "elev_change_m": -116.2,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 4
+   },
+   "flags": [
+    "anchors on disconnected parts of the mapped network"
+   ]
+  },
+  {
+   "from": "R",
+   "to": "P",
+   "purpose": "sanctuary trails to the healing gardens (creek corridor)",
+   "category": "trails",
+   "distance_m": 502.6,
+   "elev_change_m": -5.4,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 0,
+    "stream_crossings": 2
+   },
+   "network": {
+    "length_m": 541.0,
+    "max_grade_pct": 13.6,
+    "m_over_5pct": 353.5,
+    "m_over_8.33pct": 202.0,
+    "m_over_10pct": 96.9,
+    "m_over_16pct": 0,
+    "share_le_5pct": 0.347,
+    "kinds_m": {
+     "drive": 541.0
+    },
+    "snap_m": [
+     42.9,
+     0.0
+    ],
+    "detour_ratio": 1.08,
+    "steelhead_habitat_crossings": 0,
+    "steelhead_on_existing_roads": 0,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 2,
+    "streams_on_existing_roads": 0,
+    "streams_on_proposed_drives": 2,
+    "fema_crossings": 0
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": 541.0,
+   "flags": [
+    "2 mapped stream crossings on proposed drives",
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path"
+   ]
+  },
+  {
+   "from": "R",
+   "to": "D",
+   "purpose": "sanctuary trails to the healing campus",
+   "category": "trails",
+   "distance_m": 643.9,
+   "elev_change_m": -0.8,
+   "evidence": "geodesic between sites.geojson anchors (proposal/derived); network over walkable.geojson grade_segment (derived/modelled)",
+   "straight_line": {
+    "steelhead_habitat_crossings": 2,
+    "stream_crossings": 2
+   },
+   "network": {
+    "length_m": 1260.4,
+    "max_grade_pct": 19.0,
+    "m_over_5pct": 270.9,
+    "m_over_8.33pct": 103.2,
+    "m_over_10pct": 103.2,
+    "m_over_16pct": 21.3,
+    "share_le_5pct": 0.785,
+    "kinds_m": {
+     "county": 1051.4,
+     "drive": 201.5,
+     "junction": 7.6
+    },
+    "snap_m": [
+     42.9,
+     0.1
+    ],
+    "detour_ratio": 1.96,
+    "steelhead_habitat_crossings": 2,
+    "steelhead_on_existing_roads": 2,
+    "steelhead_on_proposed_drives": 0,
+    "frog_habitat_crossings": 0,
+    "stream_crossings": 5,
+    "streams_on_existing_roads": 5,
+    "streams_on_proposed_drives": 0,
+    "fema_crossings": 2
+   },
+   "network_accessible_le_8.33pct_m": null,
+   "network_fire_le_16pct_m": null,
+   "flags": [
+    "route uses existing roads through steelhead critical habitat (2 crossings): existing crossings to be verified, no new impact assumed",
+    "no route within 8.33 % on the mapped network: accessible link needs shuttle or new graded path",
+    "no route within 16 % on the mapped network: fire-apparatus access not shown"
+   ]
+  }
+ ],
+ "unplaced": [
+  {
+   "concept": "living-water",
+   "candidate_element": "O (register: O?)",
+   "placement": "unplaced: no anchor in sites.geojson or structures.geojson; no distance is computed"
+  },
+  {
+   "concept": "council-house",
+   "candidate_element": "unallocated",
+   "placement": "unplaced: no anchor in sites.geojson or structures.geojson; no distance is computed"
+  },
+  {
+   "concept": "meditation-pavilion",
+   "candidate_element": "unallocated",
+   "placement": "unplaced: no anchor in sites.geojson or structures.geojson; no distance is computed"
+  },
+  {
+   "concept": "healing-cluster",
+   "candidate_element": "D / P",
+   "placement": "unplaced: no anchor in sites.geojson or structures.geojson; no distance is computed"
+  }
+ ],
+ "phases": [
+  {
+   "phase": 1,
+   "track": "phase 1 packages: Tier 1 forms",
+   "source": "l58 drawing sets (V46 sources)",
+   "types": 14,
+   "buildings": 16,
+   "materials": {
+    "zinc": 8,
+    "oak": 5,
+    "glass": 3,
+    "galvanised steel hoops": 3,
+    "polycarbonate (Class A covering TBC)": 3,
+    "corten": 2,
+    "cedar board-and-batten": 2,
+    "clay plaster over timber frame": 2,
+    "terracotta": 2,
+    "limestone plinth": 1,
+    "rammed earth": 1,
+    "glulam oak": 1,
+    "zinc standing seam with PV": 1,
+    "insulated steel frame": 1,
+    "clay plaster": 1,
+    "oak frame": 1,
+    "steel frame": 1,
+    "concrete": 1,
+    "corten louvres": 1,
+    "dry-stone seat": 1,
+    "oak roof": 1,
+    "limestone": 1
+   },
+   "roof_families": {
+    "gable": 7,
+    "shed": 3,
+    "vault": 3,
+    "flat": 1
+   },
+   "archetypes": {
+    "golden-bar": 10,
+    "compact (1:1 / 1:sqrt2 family)": 4
+   },
+   "proportions": {
+    "1:sqrt2": 4,
+    "1:phi": 3,
+    "1:3": 3,
+    "1:2": 2,
+    "1:sqrt3": 1,
+    "1:1": 1
+   },
+   "height_range_m": [
+    3.2,
+    9.6
+   ]
+  },
+  {
+   "phase": 2,
+   "track": "phase 2 packages: mostly Tier 2 (CUP); see the L58 matrix",
+   "source": "l58 drawing sets (V46 sources)",
+   "types": 20,
+   "buildings": 38,
+   "materials": {
+    "zinc": 11,
+    "oak": 10,
+    "clay plaster": 8,
+    "glass": 5,
+    "limestone": 4,
+    "steel piers": 2,
+    "rammed earth": 2,
+    "dark metal": 2,
+    "steel": 2,
+    "zinc standing seam": 1,
+    "oak screens": 1,
+    "planted roof": 1,
+    "terracotta floor": 1,
+    "lime-washed timber ceilings": 1,
+    "limestone rainscreen": 1,
+    "acoustic block": 1,
+    "shared J design code": 1,
+    "stone base (uphill side earth-sheltered)": 1,
+    "dark timber": 1,
+    "dark zinc": 1,
+    "cob": 1,
+    "planted earth roof": 1,
+    "lime plaster": 1,
+    "glulam": 1,
+    "board-and-batten": 1,
+    "cedar": 1,
+    "timber frame": 1,
+    "polycarbonate clerestory": 1,
+    "concrete": 1,
+    "corten screen": 1
+   },
+   "roof_families": {
+    "gable": 13,
+    "flat": 4,
+    "vault": 2,
+    "dome": 1
+   },
+   "archetypes": {
+    "golden-bar": 17,
+    "compact (1:1 / 1:sqrt2 family)": 3
+   },
+   "proportions": {
+    "1:sqrt2": 4,
+    "1:2": 4,
+    "1:3": 3,
+    "1:phi": 3,
+    "1:sqrt5": 3,
+    "1:sqrt3": 1,
+    "1:phi^2": 1,
+    "1:1": 1
+   },
+   "height_range_m": [
+    4.06,
+    14.4
+   ]
+  },
+  {
+   "phase": 3,
+   "track": "Tier 3 vision (GPA + SOAR vote); conceptual massing only",
+   "source": "structures.geojson scenario=phase3 (evidence: conceptual massing)",
+   "types": 8,
+   "buildings": 87,
+   "materials": "not specified in the massing; proposal: the phase 1-2 palette below applies unchanged",
+   "roof_families": {
+    "gable": 72,
+    "flat": 8,
+    "panel": 6,
+    "plaza": 1
+   },
+   "massing_types": {
+    "cluster_home": 64,
+    "village_shop": 8,
+    "solar": 6,
+    "stage": 4,
+    "hotel_wing": 2,
+    "backlot": 1,
+    "studio_support": 1,
+    "battery": 1
+   },
+   "height_range_m": [
+    0.3,
+    14.0
+   ]
+  }
+ ],
+ "types": [
+  {
+   "package": "bm-program/l-farm-stand",
+   "type": "bm-program/l-farm-stand/stand",
+   "instances": 1,
+   "phase": 1,
+   "roof": "gable",
+   "top_m": 4.12,
+   "W_m": 7.5,
+   "D_m": 4.4,
+   "ratio": {
+    "ratio": 1.7045,
+    "nearest": "1:sqrt3",
+    "deviation_pct": -1.59
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "oak",
+    "limestone plinth",
+    "zinc",
+    "glass"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/l-trailhead",
+   "type": "bm-program/l-trailhead/restroom",
+   "instances": 1,
+   "phase": 1,
+   "roof": "shed",
+   "top_m": 3.55,
+   "W_m": 4.67,
+   "D_m": 3.0,
+   "ratio": {
+    "ratio": 1.5567,
+    "nearest": "1:phi",
+    "deviation_pct": -3.79
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "rammed earth",
+    "oak",
+    "corten"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-market-barn/barn",
+   "instances": 1,
+   "phase": 1,
+   "roof": "gable",
+   "top_m": 9.6,
+   "W_m": 29.44,
+   "D_m": 18.0,
+   "ratio": {
+    "ratio": 1.6356,
+    "nearest": "1:phi",
+    "deviation_pct": 1.08
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "glulam oak",
+    "zinc standing seam with PV",
+    "corten",
+    "glass"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-packing/shed",
+   "instances": 1,
+   "phase": 1,
+   "roof": "shed",
+   "top_m": 7.8,
+   "W_m": 23.33,
+   "D_m": 12.0,
+   "ratio": {
+    "ratio": 1.9442,
+    "nearest": "1:2",
+    "deviation_pct": -2.79
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "cedar board-and-batten",
+    "insulated steel frame",
+    "zinc",
+    "glass"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-greenhouses/gh1",
+   "instances": 1,
+   "phase": 1,
+   "roof": "vault",
+   "top_m": 4.6,
+   "W_m": 31.25,
+   "D_m": 9.6,
+   "ratio": {
+    "ratio": 3.2552,
+    "nearest": "1:3",
+    "deviation_pct": 8.51
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "galvanised steel hoops",
+    "polycarbonate (Class A covering TBC)"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-greenhouses/gh2",
+   "instances": 1,
+   "phase": 1,
+   "roof": "vault",
+   "top_m": 4.6,
+   "W_m": 31.25,
+   "D_m": 9.6,
+   "ratio": {
+    "ratio": 3.2552,
+    "nearest": "1:3",
+    "deviation_pct": 8.51
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "galvanised steel hoops",
+    "polycarbonate (Class A covering TBC)"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-greenhouses/gh3",
+   "instances": 1,
+   "phase": 1,
+   "roof": "vault",
+   "top_m": 4.6,
+   "W_m": 31.25,
+   "D_m": 9.6,
+   "ratio": {
+    "ratio": 3.2552,
+    "nearest": "1:3",
+    "deviation_pct": 8.51
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "galvanised steel hoops",
+    "polycarbonate (Class A covering TBC)"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/i-farmworker-homes",
+   "type": "bm-program/i-farmworker-homes/home1",
+   "instances": 2,
+   "phase": 1,
+   "roof": "gable",
+   "top_m": 4.48,
+   "W_m": 11.0,
+   "D_m": 8.0,
+   "ratio": {
+    "ratio": 1.375,
+    "nearest": "1:sqrt2",
+    "deviation_pct": -2.77
+   },
+   "archetype": "compact (1:1 / 1:sqrt2 family)",
+   "materials": [
+    "clay plaster over timber frame",
+    "oak",
+    "zinc",
+    "terracotta"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/i-farmworker-homes",
+   "type": "bm-program/i-farmworker-homes/home3",
+   "instances": 2,
+   "phase": 1,
+   "roof": "gable",
+   "top_m": 4.69,
+   "W_m": 11.56,
+   "D_m": 9.0,
+   "ratio": {
+    "ratio": 1.2844,
+    "nearest": "1:sqrt2",
+    "deviation_pct": -9.18
+   },
+   "archetype": "compact (1:1 / 1:sqrt2 family)",
+   "materials": [
+    "clay plaster over timber frame",
+    "oak",
+    "zinc",
+    "terracotta"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/i-farmworker-homes",
+   "type": "bm-program/i-farmworker-homes/shared",
+   "instances": 1,
+   "phase": 1,
+   "roof": "gable",
+   "top_m": 3.85,
+   "W_m": 8.0,
+   "D_m": 5.0,
+   "ratio": {
+    "ratio": 1.6,
+    "nearest": "1:phi",
+    "deviation_pct": -1.11
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "clay plaster",
+    "oak",
+    "zinc"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/n-private-stable",
+   "type": "bm-program/n-private-stable/stable",
+   "instances": 1,
+   "phase": 1,
+   "roof": "gable",
+   "top_m": 7.02,
+   "W_m": 18.06,
+   "D_m": 14.4,
+   "ratio": {
+    "ratio": 1.2542,
+    "nearest": "1:sqrt2",
+    "deviation_pct": -11.32
+   },
+   "archetype": "compact (1:1 / 1:sqrt2 family)",
+   "materials": [
+    "oak frame",
+    "cedar board-and-batten",
+    "zinc"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/n-private-stable",
+   "type": "bm-program/n-private-stable/hay-barn",
+   "instances": 1,
+   "phase": 1,
+   "roof": "gable",
+   "top_m": 6.9,
+   "W_m": 15.0,
+   "D_m": 10.0,
+   "ratio": {
+    "ratio": 1.5,
+    "nearest": "1:sqrt2",
+    "deviation_pct": 6.07
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "steel frame",
+    "zinc"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/k-accessory-energy",
+   "type": "bm-program/k-accessory-energy/enclosure",
+   "instances": 1,
+   "phase": 1,
+   "roof": "flat",
+   "top_m": 3.2,
+   "W_m": 6.0,
+   "D_m": 3.0,
+   "ratio": {
+    "ratio": 2.0,
+    "nearest": "1:2",
+    "deviation_pct": 0.0
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "concrete",
+    "corten louvres",
+    "zinc"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/r-trails-and-stations",
+   "type": "bm-program/r-trails-and-stations/station",
+   "instances": 1,
+   "phase": 1,
+   "roof": "shed",
+   "top_m": 3.35,
+   "W_m": 3.0,
+   "D_m": 3.0,
+   "ratio": {
+    "ratio": 1.0,
+    "nearest": "1:1",
+    "deviation_pct": 0.0
+   },
+   "archetype": "compact (1:1 / 1:sqrt2 family)",
+   "materials": [
+    "dry-stone seat",
+    "oak roof",
+    "limestone"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/lodge",
+   "instances": 1,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 9.96,
+   "W_m": 54.0,
+   "D_m": 16.0,
+   "ratio": {
+    "ratio": 3.375,
+    "nearest": "1:3",
+    "deviation_pct": 12.5
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "clay plaster",
+    "oak",
+    "limestone",
+    "zinc standing seam"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/spa",
+   "instances": 1,
+   "phase": 2,
+   "roof": "flat",
+   "top_m": 4.4,
+   "W_m": 32.0,
+   "D_m": 20.0,
+   "ratio": {
+    "ratio": 1.6,
+    "nearest": "1:phi",
+    "deviation_pct": -1.11
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "limestone",
+    "clay plaster",
+    "oak screens",
+    "planted roof"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/cabin01",
+   "instances": 12,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 4.06,
+   "W_m": 9.0,
+   "D_m": 6.0,
+   "ratio": {
+    "ratio": 1.5,
+    "nearest": "1:sqrt2",
+    "deviation_pct": 6.07
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "oak",
+    "clay plaster",
+    "zinc",
+    "steel piers"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/d-healing",
+   "type": "bm-program/d-healing/kitchen-hall",
+   "instances": 1,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 6.74,
+   "W_m": 26.0,
+   "D_m": 14.0,
+   "ratio": {
+    "ratio": 1.8571,
+    "nearest": "1:sqrt3",
+    "deviation_pct": 7.22
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "clay plaster",
+    "oak",
+    "zinc",
+    "terracotta floor"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/d-healing",
+   "type": "bm-program/d-healing/pav1",
+   "instances": 3,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 6.54,
+   "W_m": 22.0,
+   "D_m": 14.0,
+   "ratio": {
+    "ratio": 1.5714,
+    "nearest": "1:phi",
+    "deviation_pct": -2.88
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "clay plaster",
+    "oak",
+    "zinc",
+    "lime-washed timber ceilings"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/e-retreat",
+   "type": "bm-program/e-retreat/hall",
+   "instances": 1,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 7.14,
+   "W_m": 28.0,
+   "D_m": 14.0,
+   "ratio": {
+    "ratio": 2.0,
+    "nearest": "1:2",
+    "deviation_pct": 0.0
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "rammed earth",
+    "oak",
+    "zinc"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/e-retreat",
+   "type": "bm-program/e-retreat/cabin01",
+   "instances": 6,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 4.06,
+   "W_m": 9.0,
+   "D_m": 6.0,
+   "ratio": {
+    "ratio": 1.5,
+    "nearest": "1:sqrt2",
+    "deviation_pct": 6.07
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "oak",
+    "clay plaster",
+    "zinc",
+    "steel piers"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/f-majestic",
+   "type": "bm-program/f-majestic/stage-b",
+   "instances": 1,
+   "phase": 2,
+   "roof": "flat",
+   "top_m": 14.4,
+   "W_m": 44.0,
+   "D_m": 32.0,
+   "ratio": {
+    "ratio": 1.375,
+    "nearest": "1:sqrt2",
+    "deviation_pct": -2.77
+   },
+   "archetype": "compact (1:1 / 1:sqrt2 family)",
+   "materials": [
+    "limestone rainscreen",
+    "dark metal",
+    "acoustic block"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/f-majestic",
+   "type": "bm-program/f-majestic/support",
+   "instances": 1,
+   "phase": 2,
+   "roof": "flat",
+   "top_m": 7.4,
+   "W_m": 34.0,
+   "D_m": 14.0,
+   "ratio": {
+    "ratio": 2.4286,
+    "nearest": "1:phi^2",
+    "deviation_pct": -7.24
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "limestone",
+    "dark metal",
+    "glass"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/j-partner",
+   "type": "bm-program/j-partner/hall",
+   "instances": 1,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 10.36,
+   "W_m": 34.0,
+   "D_m": 16.0,
+   "ratio": {
+    "ratio": 2.125,
+    "nearest": "1:sqrt5",
+    "deviation_pct": -4.97
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "clay plaster",
+    "oak",
+    "zinc",
+    "shared J design code"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/l-arrival",
+   "type": "bm-program/l-arrival/visitor",
+   "instances": 1,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 7.36,
+   "W_m": 32.0,
+   "D_m": 16.0,
+   "ratio": {
+    "ratio": 2.0,
+    "nearest": "1:2",
+    "deviation_pct": 0.0
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "oak",
+    "limestone",
+    "zinc",
+    "glass"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/m-chalets",
+   "type": "bm-program/m-chalets/chalet",
+   "instances": 1,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 8.3,
+   "W_m": 14.0,
+   "D_m": 10.0,
+   "ratio": {
+    "ratio": 1.4,
+    "nearest": "1:sqrt2",
+    "deviation_pct": -1.01
+   },
+   "archetype": "compact (1:1 / 1:sqrt2 family)",
+   "materials": [
+    "stone base (uphill side earth-sheltered)",
+    "dark timber",
+    "dark zinc"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/b-pods",
+   "type": "bm-program/b-pods/pod",
+   "instances": 1,
+   "phase": 2,
+   "roof": "dome",
+   "top_m": 5.2,
+   "W_m": 15.0,
+   "D_m": 15.0,
+   "ratio": {
+    "ratio": 1.0,
+    "nearest": "1:1",
+    "deviation_pct": 0.0
+   },
+   "archetype": "compact (1:1 / 1:sqrt2 family)",
+   "materials": [
+    "rammed earth",
+    "cob",
+    "planted earth roof",
+    "lime plaster"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/n-equestrian",
+   "type": "bm-program/n-equestrian/arena",
+   "instances": 1,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 10.5,
+   "W_m": 64.0,
+   "D_m": 30.0,
+   "ratio": {
+    "ratio": 2.1333,
+    "nearest": "1:sqrt5",
+    "deviation_pct": -4.59
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "glulam",
+    "zinc",
+    "board-and-batten"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/o-water",
+   "type": "bm-program/o-water/boathouse",
+   "instances": 1,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 5.09,
+   "W_m": 18.0,
+   "D_m": 9.0,
+   "ratio": {
+    "ratio": 2.0,
+    "nearest": "1:2",
+    "deviation_pct": 0.0
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "oak",
+    "cedar",
+    "zinc"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/p-gardens",
+   "type": "bm-program/p-gardens/pavilion",
+   "instances": 1,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 6.54,
+   "W_m": 22.0,
+   "D_m": 14.0,
+   "ratio": {
+    "ratio": 1.5714,
+    "nearest": "1:phi",
+    "deviation_pct": -2.88
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "oak",
+    "clay plaster",
+    "zinc",
+    "glass"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/p-gardens",
+   "type": "bm-program/p-gardens/gh1",
+   "instances": 1,
+   "phase": 2,
+   "roof": "vault",
+   "top_m": 4.4,
+   "W_m": 30.0,
+   "D_m": 9.0,
+   "ratio": {
+    "ratio": 3.3333,
+    "nearest": "1:3",
+    "deviation_pct": 11.11
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "steel",
+    "glass"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/p-gardens",
+   "type": "bm-program/p-gardens/gh2",
+   "instances": 1,
+   "phase": 2,
+   "roof": "vault",
+   "top_m": 4.4,
+   "W_m": 30.0,
+   "D_m": 9.0,
+   "ratio": {
+    "ratio": 3.3333,
+    "nearest": "1:3",
+    "deviation_pct": 11.11
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "steel",
+    "glass"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/q-research",
+   "type": "bm-program/q-research/shed",
+   "instances": 1,
+   "phase": 2,
+   "roof": "gable",
+   "top_m": 5.5,
+   "W_m": 20.0,
+   "D_m": 10.0,
+   "ratio": {
+    "ratio": 2.0,
+    "nearest": "1:2",
+    "deviation_pct": 0.0
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "timber frame",
+    "zinc",
+    "polycarbonate clerestory"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-program/k-energy-hub",
+   "type": "bm-program/k-energy/hub",
+   "instances": 1,
+   "phase": 2,
+   "roof": "flat",
+   "top_m": 4.2,
+   "W_m": 22.0,
+   "D_m": 10.0,
+   "ratio": {
+    "ratio": 2.2,
+    "nearest": "1:sqrt5",
+    "deviation_pct": -1.61
+   },
+   "archetype": "golden-bar",
+   "materials": [
+    "concrete",
+    "corten screen"
+   ],
+   "centred_form": false
+  },
+  {
+   "package": "bm-l58/meditation",
+   "type": "bm-l58/meditation/pavilion",
+   "instances": 1,
+   "phase": "unplaced study",
+   "roof": "composite",
+   "top_m": 7.8,
+   "W_m": 9.6,
+   "D_m": 8.31384387633061,
+   "ratio": {
+    "ratio": 1.1547,
+    "nearest": "1:1",
+    "deviation_pct": 15.47
+   },
+   "archetype": "hex-pavilion",
+   "materials": [
+    "rammed earth",
+    "oak glulam",
+    "zinc standing seam",
+    "limestone floor",
+    "low-iron glass oculus"
+   ],
+   "centred_form": true
+  },
+  {
+   "package": "bm-l58/healing",
+   "type": "bm-l58/healing/cluster",
+   "instances": 1,
+   "phase": "unplaced study",
+   "roof": "composite",
+   "top_m": 7.8,
+   "W_m": 15.0,
+   "D_m": 15.588457268119894,
+   "ratio": {
+    "ratio": 1.0392,
+    "nearest": "1:1",
+    "deviation_pct": 3.92
+   },
+   "archetype": "hex-cluster",
+   "materials": [
+    "clay plaster",
+    "straw-bale infill",
+    "oak glulam",
+    "zinc standing seam",
+    "limecrete floor"
+   ],
+   "centred_form": true
+  },
+  {
+   "package": "bm-l58/council",
+   "type": "bm-l58/council/house",
+   "instances": 1,
+   "phase": "unplaced study",
+   "roof": "composite",
+   "top_m": 9.6,
+   "W_m": 14.48528137423857,
+   "D_m": 19.28528137423857,
+   "ratio": {
+    "ratio": 1.3314,
+    "nearest": "1:sqrt2",
+    "deviation_pct": -5.86
+   },
+   "archetype": "octagon-hall",
+   "materials": [
+    "rammed earth",
+    "oak glulam",
+    "zinc standing seam",
+    "limestone",
+    "insulated glazing"
+   ],
+   "centred_form": true
+  }
+ ],
+ "language": {
+  "principles": [
+   "Geometry organises: plans, structure, circulation and landscape are set out from the constructions below, not applied as ornament.",
+   "One module: dimensions are multiples of the 0.6 m Fibonacci module wherever accessibility, structure or code allow; accessibility minimums always win.",
+   "Proportion families: 1:1, 1:sqrt2, 1:phi, 1:sqrt3 (vesica), 1:2 for rooms and envelopes; the nearest family is recorded per room.",
+   "Centred forms (hexagon, octagon, circle) are reserved for gathering, contemplation and healing rooms; daily and agricultural buildings stay linear and vernacular.",
+   "Radial circulation at every gathering place: rings at Fibonacci radii, spokes at 6, 8 or 12.",
+   "Thresholds are vesica gateways (opening width r, height r*sqrt3) on the solar axis where the site allows.",
+   "Solar orientation first: long axis east-west, equator-facing glazing with fixed overhangs sized by south_overhang().",
+   "Ground first: footprints follow the benches; buildings step with grade rather than levelling it; oaks keep their drip lines."
+  ],
+  "shared_materials_phase1_and_2": [
+   "oak",
+   "zinc",
+   "glass",
+   "rammed earth",
+   "clay plaster",
+   "concrete",
+   "limestone"
+  ],
+  "proposed_common_rules": [
+   "Palette: clay / lime plaster, oak and FSC timber, local stone, zinc or standing-seam metal roofs; earth walls where structure allows (the phase 1-2 drawn palette).",
+   "Roof families: gable bars for daily, farm and lodging buildings; vaults for greenhouses; centred pyramid / oculus roofs only for gathering, contemplation and healing (language principle 4).",
+   "Every arrival and gathering court uses the radial-court archetype (rings 3.0 / 4.8 / 7.8 / 12.6 m) from the L58 landscape sheets.",
+   "Long axes east-west and equator-facing glazing with overhangs from south_overhang() at 34.45 N; final orientation set at placement.",
+   "Planting zones per building: 0-1.5 m non-combustible, to 9 m lean (Zone 1), to 30.5 m reduced fuel (Zone 2); native fire-wise palette; oak and sycamore drip lines kept (L58 L-101, regulatory matrix).",
+   "Phase 3 (Tier 3) buildings, if ever entitled, use the same palette, roof families and archetypes so the vision reads as one place."
+  ],
+  "status": "proposal for founder and owner review; no performance or wellbeing effect is claimed"
+ },
+ "summary": {
+  "anchors": 18,
+  "connections": 28,
+  "flagged_connections": 26,
+  "steelhead_crossings_on_network": 30,
+  "connections_without_accessible_route": [
+   "H-I",
+   "I-Q",
+   "D-P",
+   "C-E",
+   "D-G",
+   "L-G",
+   "G-N",
+   "G-O",
+   "O-E",
+   "B-J",
+   "B-Q",
+   "J-P",
+   "J-I",
+   "F-H",
+   "F-L",
+   "K-B",
+   "K-Q",
+   "M-E",
+   "M-N",
+   "R-P",
+   "R-D"
+  ],
+  "anchors_in_vhfhsz": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M",
+   "N",
+   "O",
+   "P",
+   "Q",
+   "R"
+  ],
+  "anchors_over_150m_off_network": [],
+  "unplaced": [
+   "living-water",
+   "council-house",
+   "meditation-pavilion",
+   "healing-cluster"
+  ]
+ },
+ "gaps": [
+  "Anchors are siting-model proposals; no location is surveyed, legal-lot verified or approved.",
+  "Living Water, the council house, the meditation pavilion and the healing cluster have no anchor: unplaced.",
+  "Network is the mapped county/private road layer plus twin drives; informal ranch tracks and trails not in walkable.geojson are not counted.",
+  "Well status is registry status, not yield; fire-flow and water-supply sufficiency are not verified (VCFD standards not verified in L58).",
+  "Grades are from the 10 m DEM segments (modelled); accessible route compliance needs survey."
+ ]
+}

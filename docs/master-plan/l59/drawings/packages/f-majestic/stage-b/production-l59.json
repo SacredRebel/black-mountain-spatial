@@ -1,0 +1,721 @@
+{
+ "schema": "bm-arch-production/1",
+ "revision": "L59",
+ "id": "bm-program/f-majestic/stage-b",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "floors": [
+  {
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "slab_thickness_m": 0.3,
+   "ceiling_z_m": 13.7,
+   "rooms": [
+    {
+     "id": "SB-FLR",
+     "kind": "room",
+     "poly_m": [
+      [
+       -22.0,
+       -16.0
+      ],
+      [
+       14.0,
+       -16.0
+      ],
+      [
+       14.0,
+       16.0
+      ],
+      [
+       -22.0,
+       16.0
+      ]
+     ],
+     "area_m2": 1152.0,
+     "is_floor": true
+    },
+    {
+     "id": "SB-DOK",
+     "kind": "service",
+     "poly_m": [
+      [
+       14.0,
+       -16.0
+      ],
+      [
+       22.0,
+       -16.0
+      ],
+      [
+       22.0,
+       -4.0
+      ],
+      [
+       14.0,
+       -4.0
+      ]
+     ],
+     "area_m2": 96.0,
+     "is_floor": true
+    },
+    {
+     "id": "SB-LCK",
+     "kind": "circulation",
+     "poly_m": [
+      [
+       14.0,
+       -4.0
+      ],
+      [
+       22.0,
+       -4.0
+      ],
+      [
+       22.0,
+       0.0
+      ],
+      [
+       14.0,
+       0.0
+      ]
+     ],
+     "area_m2": 32.0,
+     "is_floor": true
+    },
+    {
+     "id": "SB-GRP",
+     "kind": "service",
+     "poly_m": [
+      [
+       14.0,
+       0.0
+      ],
+      [
+       22.0,
+       0.0
+      ],
+      [
+       22.0,
+       8.0
+      ],
+      [
+       14.0,
+       8.0
+      ]
+     ],
+     "area_m2": 64.0,
+     "is_floor": true
+    },
+    {
+     "id": "SB-CTL",
+     "kind": "room",
+     "poly_m": [
+      [
+       14.0,
+       8.0
+      ],
+      [
+       22.0,
+       8.0
+      ],
+      [
+       22.0,
+       16.0
+      ],
+      [
+       14.0,
+       16.0
+      ]
+     ],
+     "area_m2": 64.0,
+     "is_floor": true
+    }
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": 0,
+   "a": [
+    -22.0,
+    -16.0
+   ],
+   "b": [
+    14.0,
+    -16.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "SB-FLR"
+   ],
+   "material": "limestone rainscreen"
+  },
+  {
+   "level": 0,
+   "a": [
+    14.0,
+    -16.0
+   ],
+   "b": [
+    14.0,
+    -4.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "SB-FLR",
+    "SB-DOK"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    14.0,
+    -4.0
+   ],
+   "b": [
+    14.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "SB-FLR",
+    "SB-LCK"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    14.0,
+    0.0
+   ],
+   "b": [
+    14.0,
+    8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "SB-FLR",
+    "SB-GRP"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    14.0,
+    8.0
+   ],
+   "b": [
+    14.0,
+    16.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "SB-FLR",
+    "SB-CTL"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    14.0,
+    16.0
+   ],
+   "b": [
+    -22.0,
+    16.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "SB-FLR"
+   ],
+   "material": "limestone rainscreen"
+  },
+  {
+   "level": 0,
+   "a": [
+    -22.0,
+    16.0
+   ],
+   "b": [
+    -22.0,
+    -16.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "SB-FLR"
+   ],
+   "material": "limestone rainscreen"
+  },
+  {
+   "level": 0,
+   "a": [
+    14.0,
+    -16.0
+   ],
+   "b": [
+    22.0,
+    -16.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "SB-DOK"
+   ],
+   "material": "limestone rainscreen"
+  },
+  {
+   "level": 0,
+   "a": [
+    22.0,
+    -16.0
+   ],
+   "b": [
+    22.0,
+    -4.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "SB-DOK"
+   ],
+   "material": "limestone rainscreen"
+  },
+  {
+   "level": 0,
+   "a": [
+    22.0,
+    -4.0
+   ],
+   "b": [
+    14.0,
+    -4.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "SB-DOK",
+    "SB-LCK"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    22.0,
+    -4.0
+   ],
+   "b": [
+    22.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "SB-LCK"
+   ],
+   "material": "limestone rainscreen"
+  },
+  {
+   "level": 0,
+   "a": [
+    22.0,
+    0.0
+   ],
+   "b": [
+    14.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "SB-LCK",
+    "SB-GRP"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    22.0,
+    0.0
+   ],
+   "b": [
+    22.0,
+    8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "SB-GRP"
+   ],
+   "material": "limestone rainscreen"
+  },
+  {
+   "level": 0,
+   "a": [
+    22.0,
+    8.0
+   ],
+   "b": [
+    14.0,
+    8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "SB-GRP",
+    "SB-CTL"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    22.0,
+    8.0
+   ],
+   "b": [
+    22.0,
+    16.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "SB-CTL"
+   ],
+   "material": "limestone rainscreen"
+  },
+  {
+   "level": 0,
+   "a": [
+    22.0,
+    16.0
+   ],
+   "b": [
+    14.0,
+    16.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 14.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "SB-CTL"
+   ],
+   "material": "limestone rainscreen"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D01",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    22.0,
+    -10.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 3.6,
+   "z0_m": 0.0,
+   "z1_m": 4.3,
+   "leaf": "roller",
+   "between": [
+    "SB-DOK",
+    "ext:right"
+   ],
+   "source_id": "bm-program/f-majestic/stage-b:D01"
+  },
+  {
+   "id": "D02",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    14.0,
+    -10.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 3.6,
+   "z0_m": 0.0,
+   "z1_m": 4.3,
+   "leaf": "elephant door",
+   "between": [
+    "SB-FLR",
+    "SB-DOK"
+   ],
+   "source_id": "bm-program/f-majestic/stage-b:D02"
+  },
+  {
+   "id": "D03",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    22.0,
+    -2.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "SB-LCK",
+    "ext:right"
+   ],
+   "source_id": "bm-program/f-majestic/stage-b:D03"
+  },
+  {
+   "id": "D04",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    14.0,
+    -2.0
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "acoustic",
+   "between": [
+    "SB-LCK",
+    "SB-FLR"
+   ],
+   "source_id": "bm-program/f-majestic/stage-b:D04"
+  },
+  {
+   "id": "D05",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    14.0,
+    4.0
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "SB-GRP",
+    "SB-FLR"
+   ],
+   "source_id": "bm-program/f-majestic/stage-b:D05"
+  },
+  {
+   "id": "D06",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    14.0,
+    12.0
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "acoustic",
+   "between": [
+    "SB-CTL",
+    "SB-FLR"
+   ],
+   "source_id": "bm-program/f-majestic/stage-b:D06"
+  },
+  {
+   "id": "D07",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -22.0,
+    0.0
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "acoustic",
+   "between": [
+    "SB-FLR",
+    "ext:left"
+   ],
+   "source_id": "bm-program/f-majestic/stage-b:D07"
+  }
+ ],
+ "roof_faces": [
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -22.0,
+     -16.0,
+     14.4
+    ],
+    [
+     22.0,
+     -16.0,
+     14.4
+    ],
+    [
+     22.0,
+     16.0,
+     14.4
+    ],
+    [
+     -22.0,
+     16.0,
+     14.4
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "exterior_wall": "limestone rainscreen",
+  "roof": "dark metal",
+  "interior_wall": "clay plaster on timber stud",
+  "floor": "limecrete / oak, radiant",
+  "spec": [
+   {
+    "material": "limestone rainscreen",
+    "assembly": "clay or lime plaster on mineral board / masonry",
+    "wui": "non-combustible finish",
+    "note": "vapour-open; breathable interior finish",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "dark metal",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "acoustic block",
+    "assembly": "to be specified",
+    "wui": "verify",
+    "note": "",
+    "status": "design objective; product selection by the design team"
+   }
+  ]
+ },
+ "entrances": [
+  {
+   "door": "D01",
+   "room": "SB-DOK",
+   "main": false,
+   "clear_width_m": 3.6,
+   "clear_height_m": 4.3,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.482,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 4.8,
+    "depth_m": 1.2,
+    "soffit_z_m": 5.08
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D03",
+   "room": "SB-LCK",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D07",
+   "room": "SB-FLR",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "stacked_doors": []
+}

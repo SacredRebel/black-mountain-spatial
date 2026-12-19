@@ -1,0 +1,1761 @@
+{
+ "schema": "bm-concept-reconciliation/1",
+ "revision": "L59",
+ "sources": [
+  "program.geojson",
+  "vision.geojson",
+  "structures.geojson",
+  "docs/program-allocation.md",
+  "docs/concept-boards.md",
+  "docs/Black-Mountain-Ranch-Land-and-Program-Framework-2026-09-27.pdf (section 8)",
+  "l58/concept-register-l58.json",
+  "l58/regulatory-matrix-l58.json",
+  "l58/drawings/index.json"
+ ],
+ "not_in_repositories": [
+  "the four September 2026 Lemuria Life Network concept boards (docs/concept-boards.md: 'Nothing from the boards is reproduced in this repository')",
+  "the founder's agreed 30-concept list (searched black-mountain-spatial and lemuria-life; not found) -> L58-D7 stays open"
+ ],
+ "element_count_note": "The framework text says 'seventeen program elements across 63 conceptual lots'; its allocation table and program.geojson carry 18 letters (A-R), with R (Conservation Sanctuary, lots 61-63) as the 18th. Which of the 18 the founder counted as one is not recorded.",
+ "summary": {
+  "elements": 18,
+  "registered_concepts": 34,
+  "assigned": 34,
+  "unallocated_concepts": 2,
+  "elements_with_drawings": 16,
+  "elements_without_drawings": [
+   "A",
+   "G"
+  ],
+  "drawn_types_in_elements": 35,
+  "drawn_instances_in_elements": 55
+ },
+ "ambition_vs_modelled": [
+  {
+   "item": "resort keys",
+   "founder": "300 rooms (board); 100-key alternative",
+   "modelled": "36 keys",
+   "gap": "Tier 3 hotel (GPA + rezone + SOAR vote) or a county reading of 'retreat' capacity",
+   "decision": "RV-RESORT-CAPACITY"
+  },
+  {
+   "item": "residences",
+   "founder": "200+ homes",
+   "modelled": "10 founding estates (9 if mapped acreage governs) + 4 farmworker units; 64 phase-3 cluster homes in the twin are Tier 3",
+   "gap": "General Plan amendment and SOAR vote",
+   "decision": "D3 / RV-FOUNDERS-COUNT"
+  },
+  {
+   "item": "studio",
+   "founder": "100-acre, 10-stage complex",
+   "modelled": "stage A study + stage B + support building",
+   "gap": "permanent studio complex needs rezone + SOAR vote",
+   "decision": "RV-STUDIOS-SCALE, D5"
+  },
+  {
+   "item": "worker accommodation",
+   "founder": "150 workers",
+   "modelled": "4 farmworker units",
+   "gap": "<= 4 units per lot by right; more needs discretionary approval",
+   "decision": "founder"
+  },
+  {
+   "item": "partner headquarters",
+   "founder": "four partner HQs",
+   "modelled": "one hall prototype for 4 sites (retreat / interpretive uses)",
+   "gap": "offices are not an OS use",
+   "decision": "RV-HQ, D6"
+  }
+ ],
+ "elements": [
+  {
+   "letter": "A",
+   "name": "Founders Estates",
+   "concept_lots": "01–10",
+   "parcels": [
+    "035-0-030-335",
+    "035-0-030-215",
+    "035-0-030-125",
+    "035-0-030-225"
+   ],
+   "acres": 401,
+   "founder_intent": {
+    "framework_allocation": "035-0-030-335 (281 ac, existing residence, 75-ac bench) carries Lots 01–07 as a possible 40-ac-minimum subdivision; -215, -125, -225 are single 40-ac estates in oak woodland, each with a mapped bench and (-215) a well point with Active registry status.",
+    "permit_path_framework": "Potential single-family dwelling and accessory units subject to verified legal lot, County use and permit review. Subdivision yield unverified.",
+    "register_founder_vision": [
+     "flagship of ten founding residences",
+     "ten individually designed founding residences"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 1,
+     "id": "oak-sanctuary",
+     "state": "generator + plans + acceptance package; three lineages unreconciled",
+     "gate": "D1 canonical lineage; D2 founder visual review; R4/R10 choice"
+    },
+    {
+     "no": 2,
+     "id": "estate-aqua-sanctuary",
+     "state": "design package and massing; no plans",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "no": 3,
+     "id": "estate-golden-solar",
+     "state": "design package and massing; no plans",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "no": 4,
+     "id": "estate-earth-sanctuary",
+     "state": "design package and massing; no plans",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "no": 5,
+     "id": "estate-mountain-panorama",
+     "state": "design package and massing; no plans",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "no": 6,
+     "id": "estate-sacred-geometry",
+     "state": "design package and massing; no plans",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "no": 7,
+     "id": "estate-forest-sanctuary",
+     "state": "design package and massing; no plans",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "no": 8,
+     "id": "estate-crystal-light",
+     "state": "design package and massing; no plans",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "no": 9,
+     "id": "estate-regenerative-garden",
+     "state": "design package and massing; no plans",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "no": 10,
+     "id": "estate-ceremonial-axis",
+     "state": "design package and massing; no plans",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    }
+   ],
+   "drawn_types": [],
+   "drawn_type_count": 0,
+   "drawn_instance_count": 0,
+   "twin_massing_structures": {
+    "phase1": 15,
+    "phase3": 40
+   },
+   "gated": [
+    {
+     "id": "oak-sanctuary",
+     "gate": "D1 canonical lineage; D2 founder visual review; R4/R10 choice"
+    },
+    {
+     "id": "estate-aqua-sanctuary",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "id": "estate-golden-solar",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "id": "estate-earth-sanctuary",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "id": "estate-mountain-panorama",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "id": "estate-sacred-geometry",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "id": "estate-forest-sanctuary",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "id": "estate-crystal-light",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "id": "estate-regenerative-garden",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    },
+    {
+     "id": "estate-ceremonial-axis",
+     "gate": "D2 and D4 (A3); D3 founders count 9 vs 10"
+    }
+   ],
+   "missing": "No estate is drawn: Oak Sanctuary lineage (D1), founder visual review (D2), 9 vs 10 estates (D3) and the estate A3 decision (D4) gate all ten.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "1"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "oak-sanctuary",
+     "estate-aqua-sanctuary",
+     "estate-golden-solar",
+     "estate-earth-sanctuary",
+     "estate-mountain-panorama",
+     "estate-sacred-geometry",
+     "estate-forest-sanctuary",
+     "estate-crystal-light",
+     "estate-regenerative-garden",
+     "estate-ceremonial-axis"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-335, authority=proposal"
+   }
+  },
+  {
+   "letter": "B",
+   "name": "Earth Village Pods",
+   "concept_lots": "11–22",
+   "parcels": [
+    "035-0-350-065",
+    "035-0-350-075",
+    "035-0-350-085",
+    "035-0-350-095",
+    "035-0-350-105",
+    "035-0-350-135",
+    "035-0-350-145",
+    "035-0-350-155",
+    "035-0-350-185",
+    "035-0-350-205",
+    "035-0-350-215",
+    "035-0-350-255"
+   ],
+   "acres": 493,
+   "founder_intent": {
+    "framework_allocation": "Twelve 40-ac lots on the Lion Canyon side (900–1,600 ft) with 3–8 ac of gentle ground each; earth-sheltered pods sit on the small benches, the rest stays wild. -075 carries an idle oil well (API 0411101380) that must be assessed/abandoned.",
+    "permit_path_framework": "Illustrative pod capacity only. Dwelling, ADU/JADU and bona fide farmworker housing eligibility and cumulative unit counts require County review; no by-right yield established.",
+    "register_founder_vision": [
+     "earth-village pods (board)"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 11,
+     "id": "earth-village-pods",
+     "state": "L58 drawing set",
+     "gate": null
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/b-pods",
+     "type": "bm-program/b-pods/pod",
+     "instances": 1,
+     "phase": 2
+    }
+   ],
+   "drawn_type_count": 1,
+   "drawn_instance_count": 1,
+   "twin_massing_structures": {
+    "phase2": 12
+   },
+   "gated": [],
+   "missing": "One pod prototype for twelve 40-ac lots (concept lots 11-22); no per-lot siting or cluster layout.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "1",
+     "2"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "earth-village-pods"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-350-085, authority=proposal"
+   }
+  },
+  {
+   "letter": "C",
+   "name": "Lemuria World Resort & Wellness",
+   "concept_lots": "23–25",
+   "parcels": [
+    "035-0-030-095",
+    "035-0-030-085"
+   ],
+   "acres": 80,
+   "founder_intent": {
+    "framework_allocation": "-095: 21-ac bench at 1,340 ft in coastal oak woodland, 0 m from the ranch Utility Rd, ~800 m from Hwy 150; -085: oak-covered slope for cabins. Realistic first form: retreat with sleeping facilities + B&B + spa, not a 300-room hotel.",
+    "permit_path_framework": "Retreat (with sleeping facilities), B&B inn, geothermal/mineral spa: Conditional Use Permit. Hotel/resort: not a permitted OS use — requires General Plan amendment, rezone and SOAR vote.",
+    "register_founder_vision": [
+     "300-room resort (board); 100-key alternative"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 12,
+     "id": "retreat-resort",
+     "state": "L58 drawing set",
+     "gate": "RV-RESORT-CAPACITY (36 / 100 / 300)"
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/c-retreat",
+     "type": "bm-program/c-retreat/lodge",
+     "instances": 1,
+     "phase": 2
+    },
+    {
+     "package": "bm-program/c-retreat",
+     "type": "bm-program/c-retreat/spa",
+     "instances": 1,
+     "phase": 2
+    },
+    {
+     "package": "bm-program/c-retreat",
+     "type": "bm-program/c-retreat/cabin01",
+     "instances": 12,
+     "phase": 2
+    }
+   ],
+   "drawn_type_count": 3,
+   "drawn_instance_count": 14,
+   "twin_massing_structures": {
+    "phase2": 16,
+    "phase3": 2
+   },
+   "gated": [
+    {
+     "id": "retreat-resort",
+     "gate": "RV-RESORT-CAPACITY (36 / 100 / 300)"
+    }
+   ],
+   "missing": "36 keys modelled against a 300-room board (100-key alternative): a hotel is not an OS use (Tier 3).",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "2",
+     "2 (geothermal) / 3 (stand-alone commercial spa)",
+     "3"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "retreat-resort"
+    ],
+    "concepts_with_tier3_component": [
+     "retreat-resort"
+    ]
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-095, authority=proposal"
+   }
+  },
+  {
+   "letter": "D",
+   "name": "Healing Campus",
+   "concept_lots": "26–27",
+   "parcels": [
+    "035-0-030-105"
+   ],
+   "acres": 40,
+   "founder_intent": {
+    "framework_allocation": "18-ac bench, 14 ac former cropland, on Lion Canyon Fire Rd — therapeutic gardens, treatment pavilions, farm-to-table kitchen.",
+    "permit_path_framework": "Retreat / camp uses: CUP. Medical clinic or residential care of 7+: not permitted in OS.",
+    "register_founder_vision": [
+     "healing campus",
+     "wellness and healing environments"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 13,
+     "id": "healing-campus",
+     "state": "L58 drawing set",
+     "gate": null
+    },
+    {
+     "no": 33,
+     "id": "healing-cluster",
+     "state": "L58 geometric prototype + drawing set",
+     "gate": "unplaced study"
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/d-healing",
+     "type": "bm-program/d-healing/kitchen-hall",
+     "instances": 1,
+     "phase": 2
+    },
+    {
+     "package": "bm-program/d-healing",
+     "type": "bm-program/d-healing/pav1",
+     "instances": 3,
+     "phase": 2
+    },
+    {
+     "package": "bm-l58/healing",
+     "type": "bm-l58/healing/cluster",
+     "instances": 1,
+     "phase": "unplaced study"
+    }
+   ],
+   "drawn_type_count": 3,
+   "drawn_instance_count": 5,
+   "twin_massing_structures": {
+    "phase2": 5
+   },
+   "gated": [
+    {
+     "id": "healing-cluster",
+     "gate": "unplaced study"
+    }
+   ],
+   "missing": "Kitchen hall and 3 treatment pavilions modelled; medical clinic / residential care of 7+ is not an OS use.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "2"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "healing-campus",
+     "healing-cluster"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-105, authority=proposal"
+   }
+  },
+  {
+   "letter": "E",
+   "name": "Retreat Center",
+   "concept_lots": "28–29",
+   "parcels": [
+    "035-0-030-135",
+    "035-0-030-185"
+   ],
+   "acres": 80,
+   "founder_intent": {
+    "framework_allocation": "-135: quiet oak hollow below the ridge; -185: ridge-top site at 2,150 ft on Sulphur Mountain Rd with long views (7 ac under 20% slope).",
+    "permit_path_framework": "Retreats, camps, campgrounds: CUP.",
+    "register_founder_vision": [
+     "retreat centre"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 14,
+     "id": "retreat-center",
+     "state": "L58 drawing set",
+     "gate": null
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/e-retreat",
+     "type": "bm-program/e-retreat/hall",
+     "instances": 1,
+     "phase": 2
+    },
+    {
+     "package": "bm-program/e-retreat",
+     "type": "bm-program/e-retreat/cabin01",
+     "instances": 6,
+     "phase": 2
+    }
+   ],
+   "drawn_type_count": 2,
+   "drawn_instance_count": 7,
+   "twin_massing_structures": {
+    "phase2": 7
+   },
+   "gated": [],
+   "missing": "Hall and 6 cabins on one model; the ridge-top -185 site and the -135 hollow are not differentiated.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "2"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "retreat-center"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-185, authority=proposal"
+   }
+  },
+  {
+   "letter": "F",
+   "name": "Majestic Studios",
+   "concept_lots": "30–33",
+   "parcels": [
+    "035-0-030-055"
+   ],
+   "acres": 40,
+   "founder_intent": {
+    "framework_allocation": "The one large flat piece that is screened from the scenic highway: 39-ac bench at 5% slope, former cropland, fire-road truck access 1.4 km from Hwy 150. The 100-acre / 10-stage founder ambition exceeds this single mapped parcel; a smaller farm-integrated production campus is a study option, not an approved use.",
+    "permit_path_framework": "Temporary / occasional filming: ZC–CUP. Permanent filming facility: CUP. Studio complex with stages/backlot: requires rezone + SOAR vote (Phase 3).",
+    "register_founder_vision": [
+     "100-acre / 10-stage studio complex"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 15,
+     "id": "majestic-studios",
+     "state": "generator (stage A, Blender) + L58 drawing set (stage B, support)",
+     "gate": "D5 identity / placement; RV-STUDIOS-SCALE"
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/f-majestic",
+     "type": "bm-program/f-majestic/stage-b",
+     "instances": 1,
+     "phase": 2
+    },
+    {
+     "package": "bm-program/f-majestic",
+     "type": "bm-program/f-majestic/support",
+     "instances": 1,
+     "phase": 2
+    }
+   ],
+   "drawn_type_count": 2,
+   "drawn_instance_count": 2,
+   "twin_massing_structures": {
+    "phase2": 4,
+    "phase3": 6
+   },
+   "gated": [
+    {
+     "id": "majestic-studios",
+     "gate": "D5 identity / placement; RV-STUDIOS-SCALE"
+    }
+   ],
+   "missing": "Stage B and support drawn; stage A is a Blender study; the 100-acre / 10-stage complex is Tier 3 and stage B exceeds 35 ft (L58-D8).",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "2 (temporary) / 3 (permanent or studio)"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "majestic-studios"
+    ],
+    "concepts_with_tier3_component": [
+     "majestic-studios"
+    ]
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-055, authority=proposal"
+   }
+  },
+  {
+   "letter": "G",
+   "name": "White Buffalo Temple & Indigenous Wisdom Center",
+   "concept_lots": "34–35",
+   "parcels": [
+    "035-0-030-115"
+   ],
+   "acres": 40,
+   "founder_intent": {
+    "framework_allocation": "Central to the whole ranch at 1,560 ft, 14.6-ac bench, well point with Active registry status on site, 87 m from the Utility Rd — the natural ceremonial heart, reached on foot from estates, resort and pods.",
+    "permit_path_framework": "Interpretive center: potential CUP pathway. Disclose actual worship, assembly and event uses; obtain County classification and approvals before siting.",
+    "register_founder_vision": [
+     "temple and wisdom center"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 16,
+     "id": "temple-wisdom-center",
+     "state": "no architecture by design",
+     "gate": "AB 52 / SB 18 tribal consultation first; RV-TEMPLE-USE"
+    }
+   ],
+   "drawn_types": [],
+   "drawn_type_count": 0,
+   "drawn_instance_count": 0,
+   "twin_massing_structures": {
+    "phase2": 2
+   },
+   "gated": [
+    {
+     "id": "temple-wisdom-center",
+     "gate": "AB 52 / SB 18 tribal consultation first; RV-TEMPLE-USE"
+    }
+   ],
+   "missing": "No architecture by design: AB 52 / SB 18 tribal consultation comes first.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "3"
+    ],
+    "concepts_with_tier1_or_2_path": [],
+    "concepts_with_tier3_component": [
+     "temple-wisdom-center"
+    ]
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-115, authority=proposal"
+   }
+  },
+  {
+   "letter": "H",
+   "name": "Regenerative Agriculture",
+   "concept_lots": "36–39",
+   "parcels": [
+    "035-0-030-065",
+    "035-0-030-245"
+   ],
+   "acres": 80,
+   "founder_intent": {
+    "framework_allocation": "-065: 40 ac at 2% slope on Hwy 150, 37 ac cropland, well point with Active registry status — the market farm; -245: 25-ac bench with four wells on E Black Mountain Fire Rd — orchards and food forest.",
+    "permit_path_framework": "Crops, orchards, apiculture: Exempt. Ag structures ≤20,000 sf: ZC. Winery ≤2,000 sf: ZC. Processing of locally grown food ≤20,000 sf: ZC. Ag promotional uses/tasting: CUP.",
+    "register_founder_vision": [
+     "regenerative agriculture"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 17,
+     "id": "market-farm",
+     "state": "L58 drawing set",
+     "gate": null
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/h-market-farm",
+     "type": "bm-program/h-market-barn/barn",
+     "instances": 1,
+     "phase": 1
+    },
+    {
+     "package": "bm-program/h-market-farm",
+     "type": "bm-program/h-packing/shed",
+     "instances": 1,
+     "phase": 1
+    },
+    {
+     "package": "bm-program/h-market-farm",
+     "type": "bm-program/h-greenhouses/gh1",
+     "instances": 1,
+     "phase": 1
+    },
+    {
+     "package": "bm-program/h-market-farm",
+     "type": "bm-program/h-greenhouses/gh2",
+     "instances": 1,
+     "phase": 1
+    },
+    {
+     "package": "bm-program/h-market-farm",
+     "type": "bm-program/h-greenhouses/gh3",
+     "instances": 1,
+     "phase": 1
+    }
+   ],
+   "drawn_type_count": 5,
+   "drawn_instance_count": 5,
+   "twin_massing_structures": {
+    "phase1": 12,
+    "phase2": 5,
+    "phase3": 6
+   },
+   "gated": [],
+   "missing": "Market barn, packing shed and 3 greenhouses; orchards / food forest on -245 are landscape, not drawn.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "1 / 2"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "market-farm"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-065, authority=proposal"
+   }
+  },
+  {
+   "letter": "I",
+   "name": "Farm Community",
+   "concept_lots": "40–41",
+   "parcels": [
+    "035-0-030-235"
+   ],
+   "acres": 40,
+   "founder_intent": {
+    "framework_allocation": "27-ac bench beside the Lion Canyon creek, well point with Active registry status; farm HQ, packing barn, farmworker housing. Creek strip is FEMA Zone A and steelhead critical habitat — build back from it.",
+    "permit_path_framework": "Farmworker dwelling units ≤4: ZC; farmworker housing complex: PD permit.",
+    "register_founder_vision": [
+     "farm community; 150 worker accommodation (ambition)"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 18,
+     "id": "farmworker-homes",
+     "state": "L58 drawing set",
+     "gate": "farm operation on the same lot; 150-bed ambition is Tier 3"
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/i-farmworker-homes",
+     "type": "bm-program/i-farmworker-homes/home1",
+     "instances": 2,
+     "phase": 1
+    },
+    {
+     "package": "bm-program/i-farmworker-homes",
+     "type": "bm-program/i-farmworker-homes/home3",
+     "instances": 2,
+     "phase": 1
+    },
+    {
+     "package": "bm-program/i-farmworker-homes",
+     "type": "bm-program/i-farmworker-homes/shared",
+     "instances": 1,
+     "phase": 1
+    }
+   ],
+   "drawn_type_count": 3,
+   "drawn_instance_count": 5,
+   "twin_massing_structures": {
+    "phase1": 9
+   },
+   "gated": [
+    {
+     "id": "farmworker-homes",
+     "gate": "farm operation on the same lot; 150-bed ambition is Tier 3"
+    }
+   ],
+   "missing": "4 farmworker units + shared building against a 150-worker ambition (more than 4 per lot is discretionary).",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "1 (<=4), 2 (more)"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "farmworker-homes"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-235, authority=proposal"
+   }
+  },
+  {
+   "letter": "J",
+   "name": "Partner Campuses",
+   "concept_lots": "42–45",
+   "parcels": [
+    "035-0-030-285",
+    "035-0-030-295",
+    "035-0-030-305",
+    "035-0-350-125"
+   ],
+   "acres": 167,
+   "founder_intent": {
+    "framework_allocation": "Four sites with 7–15 ac of usable ground each (-285 has 13.5-ac bench and a well; 350-125 is open grassland) for allied schools, labs and organisations.",
+    "permit_path_framework": "Retreat / interpretive-center type uses: CUP. Schools, colleges: not permitted in OS.",
+    "register_founder_vision": [
+     "four partner headquarters"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 19,
+     "id": "partner-campuses",
+     "state": "L58 drawing set (prototype)",
+     "gate": "RV-HQ"
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/j-partner",
+     "type": "bm-program/j-partner/hall",
+     "instances": 1,
+     "phase": 2
+    }
+   ],
+   "drawn_type_count": 1,
+   "drawn_instance_count": 1,
+   "twin_massing_structures": {
+    "phase2": 4,
+    "phase3": 24
+   },
+   "gated": [
+    {
+     "id": "partner-campuses",
+     "gate": "RV-HQ"
+    }
+   ],
+   "missing": "One hall prototype for four partner sites; partner headquarters (offices) are not an OS use.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "2",
+     "3"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "partner-campuses"
+    ],
+    "concepts_with_tier3_component": [
+     "partner-campuses"
+    ]
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-285, authority=proposal"
+   }
+  },
+  {
+   "letter": "K",
+   "name": "Energy & Tech Infrastructure",
+   "concept_lots": "46–47",
+   "parcels": [
+    "035-0-350-055",
+    "035-0-350-335",
+    "035-0-350-045"
+   ],
+   "acres": 84,
+   "founder_intent": {
+    "framework_allocation": "The SCE 66 kV line crosses 350-055/-335 (0 m) and passes 100 m from 350-045: interconnection, battery and microgrid hub here; rooftop/ground solar at every cluster.",
+    "permit_path_framework": "Accessory solar + backup batteries: Exempt/ZC. Renewable energy production and energy storage facilities: CUP.",
+    "register_founder_vision": [
+     "energy and tech infrastructure"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 20,
+     "id": "energy",
+     "state": "L58 drawing set",
+     "gate": "hub is a Tier 2 CUP"
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/k-accessory-energy",
+     "type": "bm-program/k-accessory-energy/enclosure",
+     "instances": 1,
+     "phase": 1
+    },
+    {
+     "package": "bm-program/k-energy-hub",
+     "type": "bm-program/k-energy/hub",
+     "instances": 1,
+     "phase": 2
+    }
+   ],
+   "drawn_type_count": 2,
+   "drawn_instance_count": 2,
+   "twin_massing_structures": {
+    "phase1": 3,
+    "phase2": 2,
+    "phase3": 1
+   },
+   "gated": [
+    {
+     "id": "energy",
+     "gate": "hub is a Tier 2 CUP"
+    }
+   ],
+   "missing": "Accessory enclosure and hub drawn; interconnection at the SCE 66 kV line is not designed.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "1 (presumed)",
+     "2"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "energy"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-350-055, authority=proposal"
+   }
+  },
+  {
+   "letter": "L",
+   "name": "Lemuria Village (arrival)",
+   "concept_lots": "48–50",
+   "parcels": [
+    "035-0-030-325",
+    "035-0-030-345",
+    "035-0-030-075"
+   ],
+   "acres": 59,
+   "founder_intent": {
+    "framework_allocation": "The Hwy 150 frontage: -325 and -345 are the only OS-20 lots (4% slope) — visitor centre, farm stand, commons; -075 (28-ac bench, 12%) is the resort arrival and agrihood.",
+    "permit_path_framework": "Small ag sales facility ≤400 sf: ZC; larger: CUP. Shops/dining/galleries as a commercial village: not permitted in OS (Phase 3, rezone).",
+    "register_founder_vision": [
+     "Lemuria Village (commercial village)",
+     "arrival",
+     "village market"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 21,
+     "id": "arrival-visitor",
+     "state": "L58 drawing set",
+     "gate": "no Tier 1 path (V42 review item)"
+    },
+    {
+     "no": 22,
+     "id": "farm-stand",
+     "state": "L58 drawing set",
+     "gate": null
+    },
+    {
+     "no": 23,
+     "id": "trailhead",
+     "state": "L58 drawing set",
+     "gate": null
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/l-farm-stand",
+     "type": "bm-program/l-farm-stand/stand",
+     "instances": 1,
+     "phase": 1
+    },
+    {
+     "package": "bm-program/l-trailhead",
+     "type": "bm-program/l-trailhead/restroom",
+     "instances": 1,
+     "phase": 1
+    },
+    {
+     "package": "bm-program/l-arrival",
+     "type": "bm-program/l-arrival/visitor",
+     "instances": 1,
+     "phase": 2
+    }
+   ],
+   "drawn_type_count": 3,
+   "drawn_instance_count": 3,
+   "twin_massing_structures": {
+    "phase1": 1,
+    "phase2": 2,
+    "phase3": 8
+   },
+   "gated": [
+    {
+     "id": "arrival-visitor",
+     "gate": "no Tier 1 path (V42 review item)"
+    }
+   ],
+   "missing": "Visitor centre, farm stand and trailhead; the commercial village and agrihood on -075 have no Tier 1 path.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "1 (trails) / 2 (buildings)",
+     "1 / 2",
+     "2"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "arrival-visitor",
+     "farm-stand",
+     "trailhead"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-075, authority=proposal"
+   }
+  },
+  {
+   "letter": "M",
+   "name": "Chalets / Ridge Retreat",
+   "concept_lots": "51–53",
+   "parcels": [
+    "035-0-030-145",
+    "035-0-030-155",
+    "035-0-030-165"
+   ],
+   "acres": 120,
+   "founder_intent": {
+    "framework_allocation": "Three ridge lots on Sulphur Mountain Rd at 2,030–2,140 ft; only 0.4–1.4 ac of gentle ground each — one view chalet per lot, tucked below the ridgeline.",
+    "permit_path_framework": "Potential dwelling subject to legal-lot, zoning and permit review. Ridgeline/scenic and Dark Sky standards apply.",
+    "register_founder_vision": [
+     "chalets"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 24,
+     "id": "chalets",
+     "state": "L58 drawing set",
+     "gate": "framework Tier 1 vs twin phase 2 (V41 item)"
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/m-chalets",
+     "type": "bm-program/m-chalets/chalet",
+     "instances": 1,
+     "phase": 2
+    }
+   ],
+   "drawn_type_count": 1,
+   "drawn_instance_count": 1,
+   "twin_massing_structures": {
+    "phase2": 3
+   },
+   "gated": [
+    {
+     "id": "chalets",
+     "gate": "framework Tier 1 vs twin phase 2 (V41 item)"
+    }
+   ],
+   "missing": "One chalet prototype for three ridge lots; ridgeline / scenic review not applied.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "2"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "chalets"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-155, authority=proposal"
+   }
+  },
+  {
+   "letter": "N",
+   "name": "Equestrian & Ranch Life",
+   "concept_lots": "54–55",
+   "parcels": [
+    "035-0-030-175",
+    "035-0-030-195"
+   ],
+   "acres": 80,
+   "founder_intent": {
+    "framework_allocation": "-175: 11-ac bench, 14 ac grassland and a 0.8-ac pond at 1,900 ft on Sulphur Mountain Rd; -195 adjoins for trails. Horses per Art. 7 are exempt; a public equestrian center needs a CUP.",
+    "permit_path_framework": "Horses (Art. 7 limits): Exempt. Equestrian center: CUP.",
+    "register_founder_vision": [
+     "equestrian and ranch life",
+     "equestrian centre"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 25,
+     "id": "private-stable",
+     "state": "L58 drawing set",
+     "gate": null
+    },
+    {
+     "no": 26,
+     "id": "equestrian-arena",
+     "state": "L58 drawing set",
+     "gate": null
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/n-private-stable",
+     "type": "bm-program/n-private-stable/stable",
+     "instances": 1,
+     "phase": 1
+    },
+    {
+     "package": "bm-program/n-private-stable",
+     "type": "bm-program/n-private-stable/hay-barn",
+     "instances": 1,
+     "phase": 1
+    },
+    {
+     "package": "bm-program/n-equestrian",
+     "type": "bm-program/n-equestrian/arena",
+     "instances": 1,
+     "phase": 2
+    }
+   ],
+   "drawn_type_count": 3,
+   "drawn_instance_count": 3,
+   "twin_massing_structures": {
+    "phase1": 1,
+    "phase2": 1
+   },
+   "gated": [],
+   "missing": "Private stable, hay barn and covered arena; public equestrian centre is a CUP.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "1 (2 if over Art. 7 limits)",
+     "2"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "private-stable",
+     "equestrian-arena"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-175, authority=proposal"
+   }
+  },
+  {
+   "letter": "O",
+   "name": "Water & Recreation",
+   "concept_lots": "56",
+   "parcels": [
+    "035-0-030-205"
+   ],
+   "acres": 40,
+   "founder_intent": {
+    "framework_allocation": "The NWI layer maps a 3.1-ac freshwater pond here with an 8-ac bench at 1,740 ft — a water-recreation study option; existing condition, restoration, enlargement, swimming and events require separate review. The proposed central lake remains an unverified concept; hydrology, rights, habitat and permits require study.",
+    "permit_path_framework": "Natural parks: ZC. Pond enlargement: grading permit + CDFW/Army Corps if it touches a stream.",
+    "register_founder_vision": [
+     "Living Water",
+     "lake and recreation (board: central lake; real: two ponds)"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 27,
+     "id": "boathouse",
+     "state": "L58 drawing set",
+     "gate": null
+    },
+    {
+     "no": 28,
+     "id": "living-water",
+     "state": "generator (Blender) + L58 floor definitions",
+     "gate": "D5 identity / placement; RV-LIVING-WATER-ID"
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/o-water",
+     "type": "bm-program/o-water/boathouse",
+     "instances": 1,
+     "phase": 2
+    }
+   ],
+   "drawn_type_count": 1,
+   "drawn_instance_count": 1,
+   "twin_massing_structures": {
+    "phase2": 1
+   },
+   "gated": [
+    {
+     "id": "living-water",
+     "gate": "D5 identity / placement; RV-LIVING-WATER-ID"
+    }
+   ],
+   "missing": "Boathouse on the existing 3.1-ac pond; Living Water identity and placement are open (D5). The board's central lake does not exist on the ranch.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "1 (trails) / 2 (buildings)",
+     "2"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "boathouse",
+     "living-water"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-205, authority=proposal"
+   }
+  },
+  {
+   "letter": "P",
+   "name": "Healing Gardens",
+   "concept_lots": "57–58",
+   "parcels": [
+    "035-0-030-255",
+    "035-0-030-265"
+   ],
+   "acres": 89,
+   "founder_intent": {
+    "framework_allocation": "Lion Canyon creek corridor at 1,330–1,425 ft on Black Canyon Fire Rd — riparian botanical and healing gardens, restoration plantings, boardwalk.",
+    "permit_path_framework": "Botanic gardens and arboreta: CUP. Riparian work: CDFW streambed agreement.",
+    "register_founder_vision": [
+     "healing gardens"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 29,
+     "id": "healing-gardens",
+     "state": "L58 drawing set",
+     "gate": null
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/p-gardens",
+     "type": "bm-program/p-gardens/pavilion",
+     "instances": 1,
+     "phase": 2
+    },
+    {
+     "package": "bm-program/p-gardens",
+     "type": "bm-program/p-gardens/gh1",
+     "instances": 1,
+     "phase": 2
+    },
+    {
+     "package": "bm-program/p-gardens",
+     "type": "bm-program/p-gardens/gh2",
+     "instances": 1,
+     "phase": 2
+    }
+   ],
+   "drawn_type_count": 3,
+   "drawn_instance_count": 3,
+   "twin_massing_structures": {
+    "phase2": 5
+   },
+   "gated": [],
+   "missing": "Garden pavilion and 2 greenhouses; riparian boardwalk and restoration plantings are not drawn (CDFW streambed agreement).",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "1 / 2",
+     "2"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "healing-gardens"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-030-255, authority=proposal"
+   }
+  },
+  {
+   "letter": "Q",
+   "name": "Research & Demonstration",
+   "concept_lots": "59–60",
+   "parcels": [
+    "035-0-350-035",
+    "035-0-350-015"
+   ],
+   "acres": 80,
+   "founder_intent": {
+    "framework_allocation": "Western Lion Canyon lots on the fire road: demonstration agroforestry, soil and water research plots; light structures only.",
+    "permit_path_framework": "Agricultural uses: Exempt/ZC. Laboratories/offices: not permitted in OS.",
+    "register_founder_vision": [
+     "research plots"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 30,
+     "id": "research",
+     "state": "L58 drawing set",
+     "gate": null
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/q-research",
+     "type": "bm-program/q-research/shed",
+     "instances": 1,
+     "phase": 2
+    }
+   ],
+   "drawn_type_count": 1,
+   "drawn_instance_count": 1,
+   "twin_massing_structures": {
+    "phase2": 2
+   },
+   "gated": [],
+   "missing": "Research shed only; laboratories / offices are not an OS use.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "3 (stand-alone lab) / 1 (field ag research as crop production)"
+    ],
+    "concepts_with_tier1_or_2_path": [],
+    "concepts_with_tier3_component": [
+     "research"
+    ]
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-350-035, authority=proposal"
+   }
+  },
+  {
+   "letter": "R",
+   "name": "Conservation Sanctuary",
+   "concept_lots": "61–63",
+   "parcels": [
+    "035-0-020-010",
+    "035-0-030-275",
+    "035-0-350-025",
+    "035-0-350-115",
+    "035-0-350-165",
+    "035-0-350-175",
+    "035-0-350-195",
+    "035-0-350-225",
+    "035-0-350-235",
+    "035-0-350-245",
+    "035-0-350-265",
+    "035-0-350-275",
+    "035-0-350-285",
+    "035-0-350-295",
+    "035-0-350-305",
+    "035-0-350-315",
+    "035-0-350-325"
+   ],
+   "acres": 1366,
+   "founder_intent": {
+    "framework_allocation": "The 610-ac OS-160 Black Canyon block plus the steepest Lion Canyon lots (50–80% slope, oak and chaparral, wetlands, fire history) — ~1,300 ac of trails, wildlife corridor and carbon/habitat credits. Any future dwelling requires verified legal-lot status and applicable permits.",
+    "permit_path_framework": "Natural park / trails: ZC. Vegetation management for fire: Exempt.",
+    "register_founder_vision": [
+     "conservation sanctuary, trails"
+    ]
+   },
+   "registered_concepts": [
+    {
+     "no": 31,
+     "id": "trails-stations",
+     "state": "L58 drawing set",
+     "gate": null
+    }
+   ],
+   "drawn_types": [
+    {
+     "package": "bm-program/r-trails-and-stations",
+     "type": "bm-program/r-trails-and-stations/station",
+     "instances": 1,
+     "phase": 1
+    }
+   ],
+   "drawn_type_count": 1,
+   "drawn_instance_count": 1,
+   "twin_massing_structures": {},
+   "gated": [],
+   "missing": "Trail station prototype; the ~1,300-ac sanctuary is habitat and trails, not architecture.",
+   "vision_track": {
+    "preserved": true,
+    "how": "founder ambition kept verbatim in the register and in program/vision.geojson (mode=vision, authority=proposal); not reduced"
+   },
+   "permissible_track": {
+    "tiers_from_l58_matrix": [
+     "1 (trails) / 2 (buildings)"
+    ],
+    "concepts_with_tier1_or_2_path": [
+     "trails-stations"
+    ],
+    "concepts_with_tier3_component": []
+   },
+   "evidence": {
+    "program.geojson": "authority=proposal, evidence=derived, mode=vision",
+    "vision.geojson": "anchor_parcel=035-0-020-010, authority=proposal"
+   }
+  }
+ ],
+ "unallocated": [
+  {
+   "no": 32,
+   "id": "meditation-pavilion",
+   "name": "Hexagonal meditation pavilion (L58 study)",
+   "drawn_types": [
+    {
+     "package": "bm-l58/meditation",
+     "type": "bm-l58/meditation/pavilion",
+     "instances": 1,
+     "phase": "unplaced study"
+    }
+   ],
+   "tiers": [
+    "1 (trails) / 2 (buildings)",
+    "2"
+   ],
+   "placement": "unplaced"
+  },
+  {
+   "no": 34,
+   "id": "council-house",
+   "name": "Octagonal council house (L58 study)",
+   "drawn_types": [
+    {
+     "package": "bm-l58/council",
+     "type": "bm-l58/council/house",
+     "instances": 1,
+     "phase": "unplaced study"
+    }
+   ],
+   "tiers": [
+    "2",
+    "3"
+   ],
+   "placement": "unplaced"
+  }
+ ],
+ "concept_assignment": [
+  {
+   "no": 1,
+   "concept": "oak-sanctuary",
+   "element": "A",
+   "register_element": "A",
+   "assignment_note": ""
+  },
+  {
+   "no": 2,
+   "concept": "estate-aqua-sanctuary",
+   "element": "A",
+   "register_element": "A",
+   "assignment_note": ""
+  },
+  {
+   "no": 3,
+   "concept": "estate-golden-solar",
+   "element": "A",
+   "register_element": "A",
+   "assignment_note": ""
+  },
+  {
+   "no": 4,
+   "concept": "estate-earth-sanctuary",
+   "element": "A",
+   "register_element": "A",
+   "assignment_note": ""
+  },
+  {
+   "no": 5,
+   "concept": "estate-mountain-panorama",
+   "element": "A",
+   "register_element": "A",
+   "assignment_note": ""
+  },
+  {
+   "no": 6,
+   "concept": "estate-sacred-geometry",
+   "element": "A",
+   "register_element": "A",
+   "assignment_note": ""
+  },
+  {
+   "no": 7,
+   "concept": "estate-forest-sanctuary",
+   "element": "A",
+   "register_element": "A",
+   "assignment_note": ""
+  },
+  {
+   "no": 8,
+   "concept": "estate-crystal-light",
+   "element": "A",
+   "register_element": "A",
+   "assignment_note": ""
+  },
+  {
+   "no": 9,
+   "concept": "estate-regenerative-garden",
+   "element": "A",
+   "register_element": "A",
+   "assignment_note": ""
+  },
+  {
+   "no": 10,
+   "concept": "estate-ceremonial-axis",
+   "element": "A",
+   "register_element": "A",
+   "assignment_note": ""
+  },
+  {
+   "no": 11,
+   "concept": "earth-village-pods",
+   "element": "B",
+   "register_element": "B",
+   "assignment_note": ""
+  },
+  {
+   "no": 12,
+   "concept": "retreat-resort",
+   "element": "C",
+   "register_element": "C",
+   "assignment_note": ""
+  },
+  {
+   "no": 13,
+   "concept": "healing-campus",
+   "element": "D",
+   "register_element": "D",
+   "assignment_note": ""
+  },
+  {
+   "no": 14,
+   "concept": "retreat-center",
+   "element": "E",
+   "register_element": "E",
+   "assignment_note": ""
+  },
+  {
+   "no": 15,
+   "concept": "majestic-studios",
+   "element": "F",
+   "register_element": "F",
+   "assignment_note": ""
+  },
+  {
+   "no": 16,
+   "concept": "temple-wisdom-center",
+   "element": "G",
+   "register_element": "G",
+   "assignment_note": ""
+  },
+  {
+   "no": 17,
+   "concept": "market-farm",
+   "element": "H",
+   "register_element": "H",
+   "assignment_note": ""
+  },
+  {
+   "no": 18,
+   "concept": "farmworker-homes",
+   "element": "I",
+   "register_element": "I",
+   "assignment_note": ""
+  },
+  {
+   "no": 19,
+   "concept": "partner-campuses",
+   "element": "J",
+   "register_element": "J",
+   "assignment_note": ""
+  },
+  {
+   "no": 20,
+   "concept": "energy",
+   "element": "K",
+   "register_element": "K",
+   "assignment_note": ""
+  },
+  {
+   "no": 21,
+   "concept": "arrival-visitor",
+   "element": "L",
+   "register_element": "L",
+   "assignment_note": ""
+  },
+  {
+   "no": 22,
+   "concept": "farm-stand",
+   "element": "L",
+   "register_element": "L",
+   "assignment_note": ""
+  },
+  {
+   "no": 23,
+   "concept": "trailhead",
+   "element": "L",
+   "register_element": "L",
+   "assignment_note": ""
+  },
+  {
+   "no": 24,
+   "concept": "chalets",
+   "element": "M",
+   "register_element": "M",
+   "assignment_note": ""
+  },
+  {
+   "no": 25,
+   "concept": "private-stable",
+   "element": "N",
+   "register_element": "N",
+   "assignment_note": ""
+  },
+  {
+   "no": 26,
+   "concept": "equestrian-arena",
+   "element": "N",
+   "register_element": "N",
+   "assignment_note": ""
+  },
+  {
+   "no": 27,
+   "concept": "boathouse",
+   "element": "O",
+   "register_element": "O",
+   "assignment_note": ""
+  },
+  {
+   "no": 28,
+   "concept": "living-water",
+   "element": "O",
+   "register_element": "O?",
+   "assignment_note": "register marks the element as uncertain (O?): Living Water is a named founder concept, placed with water by L58; identity/placement is D5"
+  },
+  {
+   "no": 29,
+   "concept": "healing-gardens",
+   "element": "P",
+   "register_element": "P",
+   "assignment_note": ""
+  },
+  {
+   "no": 30,
+   "concept": "research",
+   "element": "Q",
+   "register_element": "Q",
+   "assignment_note": ""
+  },
+  {
+   "no": 31,
+   "concept": "trails-stations",
+   "element": "R",
+   "register_element": "R",
+   "assignment_note": ""
+  },
+  {
+   "no": 32,
+   "concept": "meditation-pavilion",
+   "element": "unallocated",
+   "register_element": "unallocated: sacred gathering and meditation",
+   "assignment_note": "no founder element: L58 geometric study (sacred gathering and meditation)"
+  },
+  {
+   "no": 33,
+   "concept": "healing-cluster",
+   "element": "D",
+   "register_element": "D / P",
+   "assignment_note": "spans D and P; assigned to D (healing campus) for counting"
+  },
+  {
+   "no": 34,
+   "concept": "council-house",
+   "element": "unallocated",
+   "register_element": "unallocated: community gathering",
+   "assignment_note": "no founder element: L58 geometric study (community gathering)"
+  }
+ ],
+ "d7_candidate_groupings": [
+  {
+   "id": "P1",
+   "status": "proposal for L58-D7, not a decision",
+   "count": 30,
+   "rule": "the ten founding residences individually + one concept per remaining founder element B-R + the three L58 geometric studies",
+   "merges": {
+    "L": [
+     "arrival-visitor",
+     "farm-stand",
+     "trailhead"
+    ],
+    "N": [
+     "private-stable",
+     "equestrian-arena"
+    ],
+    "O": [
+     "boathouse",
+     "living-water"
+    ]
+   },
+   "reason": "mirrors the founder framework (A is ten named residences; every other element is one place) and keeps the three new geometry studies visible as their own concepts"
+  },
+  {
+   "id": "P2",
+   "status": "proposal for L58-D7, not a decision",
+   "count": 30,
+   "rule": "founder-sourced concepts only (drop the three L58 studies from the count, keep them as supporting studies) and fold Living Water into Water & Recreation (O)",
+   "merges": {
+    "O": [
+     "boathouse",
+     "living-water"
+    ]
+   },
+   "reason": "the '30' predates L58, so the three L58 studies cannot be among the founder's 30; Living Water is the only register item without an element letter"
+  }
+ ],
+ "decision": "L58-D7 open: founder confirms the 30 (or supplies the board list). Both groupings preserve every concept; neither drops program."
+}

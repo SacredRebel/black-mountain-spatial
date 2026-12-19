@@ -1,0 +1,523 @@
+{
+ "schema": "bm-arch-production/1",
+ "revision": "L59",
+ "id": "bm-program/k-energy/hub",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "floors": [
+  {
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "slab_thickness_m": 0.3,
+   "ceiling_z_m": 3.5,
+   "rooms": [
+    {
+     "id": "MH-BAT",
+     "kind": "service",
+     "poly_m": [
+      [
+       -11.0,
+       -5.0
+      ],
+      [
+       3.0,
+       -5.0
+      ],
+      [
+       3.0,
+       5.0
+      ],
+      [
+       -11.0,
+       5.0
+      ]
+     ],
+     "area_m2": 140.0,
+     "is_floor": true
+    },
+    {
+     "id": "MH-SWG",
+     "kind": "service",
+     "poly_m": [
+      [
+       3.0,
+       -5.0
+      ],
+      [
+       11.0,
+       -5.0
+      ],
+      [
+       11.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "area_m2": 48.0,
+     "is_floor": true
+    },
+    {
+     "id": "MH-CTL",
+     "kind": "room",
+     "poly_m": [
+      [
+       3.0,
+       1.0
+      ],
+      [
+       11.0,
+       1.0
+      ],
+      [
+       11.0,
+       5.0
+      ],
+      [
+       3.0,
+       5.0
+      ]
+     ],
+     "area_m2": 32.0,
+     "is_floor": true
+    }
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": 0,
+   "a": [
+    -11.0,
+    -5.0
+   ],
+   "b": [
+    3.0,
+    -5.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MH-BAT"
+   ],
+   "material": "concrete"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    -5.0
+   ],
+   "b": [
+    3.0,
+    1.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.8,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "MH-BAT",
+    "MH-SWG"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    1.0
+   ],
+   "b": [
+    3.0,
+    5.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.8,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "MH-BAT",
+    "MH-CTL"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    5.0
+   ],
+   "b": [
+    -11.0,
+    5.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MH-BAT"
+   ],
+   "material": "concrete"
+  },
+  {
+   "level": 0,
+   "a": [
+    -11.0,
+    5.0
+   ],
+   "b": [
+    -11.0,
+    -5.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MH-BAT"
+   ],
+   "material": "concrete"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    -5.0
+   ],
+   "b": [
+    11.0,
+    -5.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MH-SWG"
+   ],
+   "material": "concrete"
+  },
+  {
+   "level": 0,
+   "a": [
+    11.0,
+    -5.0
+   ],
+   "b": [
+    11.0,
+    1.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MH-SWG"
+   ],
+   "material": "concrete"
+  },
+  {
+   "level": 0,
+   "a": [
+    11.0,
+    1.0
+   ],
+   "b": [
+    3.0,
+    1.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.8,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "MH-SWG",
+    "MH-CTL"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    11.0,
+    1.0
+   ],
+   "b": [
+    11.0,
+    5.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MH-CTL"
+   ],
+   "material": "concrete"
+  },
+  {
+   "level": 0,
+   "a": [
+    11.0,
+    5.0
+   ],
+   "b": [
+    3.0,
+    5.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "MH-CTL"
+   ],
+   "material": "concrete"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D01",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -4.0,
+    -5.0
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "MH-BAT",
+    "ext:front"
+   ],
+   "source_id": "bm-program/k-energy/hub:D01"
+  },
+  {
+   "id": "D02",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -4.0,
+    5.0
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "MH-BAT",
+    "ext:back"
+   ],
+   "source_id": "bm-program/k-energy/hub:D02"
+  },
+  {
+   "id": "D03",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    7.0,
+    -5.0
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "MH-SWG",
+    "ext:front"
+   ],
+   "source_id": "bm-program/k-energy/hub:D03"
+  },
+  {
+   "id": "D04",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    7.0,
+    1.0
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "MH-SWG",
+    "MH-CTL"
+   ],
+   "source_id": "bm-program/k-energy/hub:D04"
+  },
+  {
+   "id": "D05",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    7.0,
+    5.0
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "MH-CTL",
+    "ext:back"
+   ],
+   "source_id": "bm-program/k-energy/hub:D05"
+  }
+ ],
+ "roof_faces": [
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -11.0,
+     -5.0,
+     4.2
+    ],
+    [
+     11.0,
+     -5.0,
+     4.2
+    ],
+    [
+     11.0,
+     5.0,
+     4.2
+    ],
+    [
+     -11.0,
+     5.0,
+     4.2
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "exterior_wall": "concrete",
+  "roof": "zinc standing seam",
+  "interior_wall": "clay plaster on timber stud",
+  "floor": "limecrete / oak, radiant",
+  "spec": [
+   {
+    "material": "concrete",
+    "assembly": "low-carbon concrete (SCM-blended) or limecrete slab",
+    "wui": "non-combustible",
+    "note": "thermal mass floor where solar gain is designed",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "corten screen",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   }
+  ]
+ },
+ "entrances": [
+  {
+   "door": "D01",
+   "room": "MH-BAT",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D02",
+   "room": "MH-BAT",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D03",
+   "room": "MH-SWG",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D05",
+   "room": "MH-CTL",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "stacked_doors": []
+}
