@@ -1,0 +1,497 @@
+{
+ "schema": "bm-arch-production/1",
+ "revision": "L59",
+ "id": "bm-program/p-gardens/gh1",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "floors": [
+  {
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "slab_thickness_m": 0.3,
+   "ceiling_z_m": 2.3,
+   "rooms": [
+    {
+     "id": "PG-1",
+     "kind": "room",
+     "poly_m": [
+      [
+       -15.0,
+       -4.5
+      ],
+      [
+       15.0,
+       -4.5
+      ],
+      [
+       15.0,
+       4.5
+      ],
+      [
+       -15.0,
+       4.5
+      ]
+     ],
+     "area_m2": 270.0,
+     "is_floor": true
+    }
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": 0,
+   "a": [
+    -15.0,
+    -4.5
+   ],
+   "b": [
+    15.0,
+    -4.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 2.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "PG-1"
+   ],
+   "material": "steel"
+  },
+  {
+   "level": 0,
+   "a": [
+    15.0,
+    -4.5
+   ],
+   "b": [
+    15.0,
+    4.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 2.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "PG-1"
+   ],
+   "material": "steel"
+  },
+  {
+   "level": 0,
+   "a": [
+    15.0,
+    4.5
+   ],
+   "b": [
+    -15.0,
+    4.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 2.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "PG-1"
+   ],
+   "material": "steel"
+  },
+  {
+   "level": 0,
+   "a": [
+    -15.0,
+    4.5
+   ],
+   "b": [
+    -15.0,
+    -4.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 2.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "PG-1"
+   ],
+   "material": "steel"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D01",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -15.0,
+    0.0
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "PG-1",
+    "ext:left"
+   ],
+   "source_id": "bm-program/p-gardens/gh1:D01"
+  },
+  {
+   "id": "D02",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    15.0,
+    0.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "PG-1",
+    "ext:right"
+   ],
+   "source_id": "bm-program/p-gardens/gh1:D02"
+  },
+  {
+   "id": "W01",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    0.0,
+    -4.5
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 29.6,
+   "z0_m": 0.0,
+   "z1_m": 2.3,
+   "room": "PG-1"
+  },
+  {
+   "id": "W02",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    0.0,
+    4.5
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 29.6,
+   "z0_m": 0.0,
+   "z1_m": 2.3,
+   "room": "PG-1"
+  },
+  {
+   "id": "W03",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -15.0,
+    0.0
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 8.6,
+   "z0_m": 0.0,
+   "z1_m": 2.3,
+   "room": "PG-1"
+  },
+  {
+   "id": "W04",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    15.0,
+    0.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 8.6,
+   "z0_m": 0.0,
+   "z1_m": 2.3,
+   "room": "PG-1"
+  }
+ ],
+ "roof_faces": [
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -15.6,
+     -4.5,
+     2.6
+    ],
+    [
+     15.6,
+     -4.5,
+     2.6
+    ],
+    [
+     15.6,
+     -4.1575,
+     3.2888
+    ],
+    [
+     -15.6,
+     -4.1575,
+     3.2888
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -15.6,
+     -4.1575,
+     3.2888
+    ],
+    [
+     15.6,
+     -4.1575,
+     3.2888
+    ],
+    [
+     15.6,
+     -3.182,
+     3.8728
+    ],
+    [
+     -15.6,
+     -3.182,
+     3.8728
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -15.6,
+     -3.182,
+     3.8728
+    ],
+    [
+     15.6,
+     -3.182,
+     3.8728
+    ],
+    [
+     15.6,
+     -1.7221,
+     4.263
+    ],
+    [
+     -15.6,
+     -1.7221,
+     4.263
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -15.6,
+     -1.7221,
+     4.263
+    ],
+    [
+     15.6,
+     -1.7221,
+     4.263
+    ],
+    [
+     15.6,
+     0.0,
+     4.4
+    ],
+    [
+     -15.6,
+     0.0,
+     4.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -15.6,
+     0.0,
+     4.4
+    ],
+    [
+     15.6,
+     0.0,
+     4.4
+    ],
+    [
+     15.6,
+     1.7221,
+     4.263
+    ],
+    [
+     -15.6,
+     1.7221,
+     4.263
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -15.6,
+     1.7221,
+     4.263
+    ],
+    [
+     15.6,
+     1.7221,
+     4.263
+    ],
+    [
+     15.6,
+     3.182,
+     3.8728
+    ],
+    [
+     -15.6,
+     3.182,
+     3.8728
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -15.6,
+     3.182,
+     3.8728
+    ],
+    [
+     15.6,
+     3.182,
+     3.8728
+    ],
+    [
+     15.6,
+     4.1575,
+     3.2888
+    ],
+    [
+     -15.6,
+     4.1575,
+     3.2888
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -15.6,
+     4.1575,
+     3.2888
+    ],
+    [
+     15.6,
+     4.1575,
+     3.2888
+    ],
+    [
+     15.6,
+     4.5,
+     2.6
+    ],
+    [
+     -15.6,
+     4.5,
+     2.6
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "exterior_wall": "clay plaster",
+  "roof": "steel",
+  "interior_wall": "clay plaster on timber stud",
+  "floor": "limecrete / oak, radiant",
+  "spec": [
+   {
+    "material": "steel",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "glass",
+    "assembly": "insulated glazing, one tempered pane (WUI); greenhouse: tempered glass or twin-wall polycarbonate per occupancy",
+    "wui": "tempered / fire-rated glazing per Title 24 Part 7",
+    "note": "bird-safe frit on large panes",
+    "status": "design objective; product selection by the design team"
+   }
+  ]
+ },
+ "entrances": [
+  {
+   "door": "D01",
+   "room": "PG-1",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": false
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.15
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D02",
+   "room": "PG-1",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": false
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.15
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "stacked_doors": []
+}

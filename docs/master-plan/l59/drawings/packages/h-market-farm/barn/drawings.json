@@ -1,0 +1,1208 @@
+{
+ "schema": "bm-arch-drawings/1+l59",
+ "revision": "L59",
+ "id": "bm-program/h-market-barn/barn",
+ "package": "bm-program/h-market-farm",
+ "name": "Market farm barn",
+ "use": "agricultural structure",
+ "source": "phase1-massing-v46.json @ 9b17b42",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 29.44,
+  "D_m": 18.0,
+  "levels": 1,
+  "floor_to_floor_m": 6.0,
+  "eave_m": 5.8,
+  "top_m": 9.6,
+  "roof": {
+   "type": "gable"
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 529.99,
+    "gross_m2": 529.99
+   }
+  ],
+  "total_rooms_m2": 529.99,
+  "roof_plan_m2": 588.29
+ },
+ "room_schedule": [
+  {
+   "id": "MB-01",
+   "name": "Equipment bay (3 drive-through bays)",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 320.0,
+   "schedule_m2": 320.0,
+   "dims_m": [
+    17.78,
+    18.0
+   ],
+   "ceiling_m": 5.5,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "MB-02",
+   "name": "Workshop",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 79.99,
+   "schedule_m2": 80.0,
+   "dims_m": [
+    11.67,
+    6.86
+   ],
+   "ceiling_m": 5.5,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "MB-03",
+   "name": "Seed and dry store",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 60.0,
+   "schedule_m2": 60.0,
+   "dims_m": [
+    11.67,
+    5.14
+   ],
+   "ceiling_m": 5.5,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "MB-04",
+   "name": "Farm office and crew room",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 45.0,
+   "schedule_m2": 45.0,
+   "dims_m": [
+    11.67,
+    3.86
+   ],
+   "ceiling_m": 5.5,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "MB-05",
+   "name": "Restrooms and showers",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 25.0,
+   "schedule_m2": 25.0,
+   "dims_m": [
+    11.67,
+    2.14
+   ],
+   "ceiling_m": 5.5,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": "bm-program/h-market-barn/barn:D01",
+   "level": 0,
+   "between": [
+    "MB-01",
+    "ext:front"
+   ],
+   "class": "barn",
+   "leaf": "sliding",
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "at_xy": [
+    -11.7,
+    -9.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D02",
+   "source_id": "bm-program/h-market-barn/barn:D02",
+   "level": 0,
+   "between": [
+    "MB-01",
+    "ext:front"
+   ],
+   "class": "barn",
+   "leaf": "sliding",
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "at_xy": [
+    -5.833,
+    -9.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D03",
+   "source_id": "bm-program/h-market-barn/barn:D03",
+   "level": 0,
+   "between": [
+    "MB-01",
+    "ext:front"
+   ],
+   "class": "barn",
+   "leaf": "sliding",
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "at_xy": [
+    0.033,
+    -9.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D04",
+   "source_id": "bm-program/h-market-barn/barn:D04",
+   "level": 0,
+   "between": [
+    "MB-01",
+    "ext:back"
+   ],
+   "class": "barn",
+   "leaf": "sliding",
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "at_xy": [
+    -11.7,
+    9.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D05",
+   "source_id": "bm-program/h-market-barn/barn:D05",
+   "level": 0,
+   "between": [
+    "MB-01",
+    "ext:back"
+   ],
+   "class": "barn",
+   "leaf": "sliding",
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "at_xy": [
+    -5.833,
+    9.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D06",
+   "source_id": "bm-program/h-market-barn/barn:D06",
+   "level": 0,
+   "between": [
+    "MB-01",
+    "ext:back"
+   ],
+   "class": "barn",
+   "leaf": "sliding",
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "at_xy": [
+    0.033,
+    9.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D07",
+   "source_id": "bm-program/h-market-barn/barn:D07",
+   "level": 0,
+   "between": [
+    "MB-02",
+    "ext:front"
+   ],
+   "class": "vehicle",
+   "leaf": "roller",
+   "clear_width_m": 3.6,
+   "clear_height_m": 4.3,
+   "at_xy": [
+    8.889,
+    -9.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D08",
+   "source_id": "bm-program/h-market-barn/barn:D08",
+   "level": 0,
+   "between": [
+    "MB-02",
+    "MB-01"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    3.056,
+    -5.571
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D09",
+   "source_id": "bm-program/h-market-barn/barn:D09",
+   "level": 0,
+   "between": [
+    "MB-03",
+    "MB-02"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    8.889,
+    -2.143
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D10",
+   "source_id": "bm-program/h-market-barn/barn:D10",
+   "level": 0,
+   "between": [
+    "MB-03",
+    "ext:right"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    14.722,
+    0.429
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D11",
+   "source_id": "bm-program/h-market-barn/barn:D11",
+   "level": 0,
+   "between": [
+    "MB-04",
+    "ext:right"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    14.722,
+    4.929
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D12",
+   "source_id": "bm-program/h-market-barn/barn:D12",
+   "level": 0,
+   "between": [
+    "MB-04",
+    "MB-05"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    8.889,
+    6.857
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D13",
+   "source_id": "bm-program/h-market-barn/barn:D13",
+   "level": 0,
+   "between": [
+    "MB-05",
+    "ext:back"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    8.889,
+    9.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  }
+ ],
+ "window_schedule": [
+  {
+   "id": "W01",
+   "room": "MB-02",
+   "level": 0,
+   "facade": "front",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    8.89,
+    -9.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W02",
+   "room": "MB-02",
+   "level": 0,
+   "facade": "right",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    14.72,
+    -5.57
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W03",
+   "room": "MB-03",
+   "level": 0,
+   "facade": "right",
+   "width_m": 2.06,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    14.72,
+    0.43
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W04",
+   "room": "MB-04",
+   "level": 0,
+   "facade": "right",
+   "width_m": 1.54,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    14.72,
+    4.93
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  }
+ ],
+ "skylight_schedule": [
+  {
+   "room": "MB-02",
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "c": [
+    5.973,
+    -5.572
+   ],
+   "z_m": 7.25,
+   "reason": "far edge 6.9 m from glazing > daylit depth 6.0 m",
+   "operable": false,
+   "id": "SK01"
+  },
+  {
+   "room": "MB-02",
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "c": [
+    11.806,
+    -5.572
+   ],
+   "z_m": 7.25,
+   "reason": "far edge 6.9 m from glazing > daylit depth 6.0 m",
+   "operable": false,
+   "id": "SK02"
+  },
+  {
+   "room": "MB-03",
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "c": [
+    5.973,
+    0.429
+   ],
+   "z_m": 9.419,
+   "reason": "far edge 11.7 m from glazing > daylit depth 6.0 m",
+   "operable": false,
+   "id": "SK03"
+  },
+  {
+   "room": "MB-03",
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "c": [
+    11.806,
+    0.429
+   ],
+   "z_m": 9.419,
+   "reason": "far edge 11.7 m from glazing > daylit depth 6.0 m",
+   "operable": false,
+   "id": "SK04"
+  },
+  {
+   "room": "MB-04",
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "c": [
+    5.973,
+    4.928
+   ],
+   "z_m": 7.521,
+   "reason": "far edge 11.7 m from glazing > daylit depth 6.0 m",
+   "operable": false,
+   "id": "SK05"
+  },
+  {
+   "room": "MB-04",
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "c": [
+    11.806,
+    4.928
+   ],
+   "z_m": 7.521,
+   "reason": "far edge 11.7 m from glazing > daylit depth 6.0 m",
+   "operable": false,
+   "id": "SK06"
+  },
+  {
+   "room": "MB-05",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "c": [
+    5.973,
+    7.928
+   ],
+   "z_m": 6.255,
+   "reason": "no window in this room",
+   "operable": false,
+   "id": "SK07"
+  },
+  {
+   "room": "MB-05",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "c": [
+    11.806,
+    7.928
+   ],
+   "z_m": 6.255,
+   "reason": "no window in this room",
+   "operable": false,
+   "id": "SK08"
+  }
+ ],
+ "entrance_schedule": [
+  {
+   "door": "D01",
+   "room": "MB-01",
+   "main": false,
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.603,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 5.7,
+    "depth_m": 1.2,
+    "soffit_z_m": 5.2
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D02",
+   "room": "MB-01",
+   "main": false,
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.603,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 5.7,
+    "depth_m": 1.2,
+    "soffit_z_m": 5.2
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D03",
+   "room": "MB-01",
+   "main": false,
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.603,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 5.7,
+    "depth_m": 1.2,
+    "soffit_z_m": 5.2
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D04",
+   "room": "MB-01",
+   "main": false,
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.603,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 5.7,
+    "depth_m": 1.2,
+    "soffit_z_m": 5.2
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D05",
+   "room": "MB-01",
+   "main": false,
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.603,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 5.7,
+    "depth_m": 1.2,
+    "soffit_z_m": 5.2
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D06",
+   "room": "MB-01",
+   "main": false,
+   "clear_width_m": 4.5,
+   "clear_height_m": 4.3,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.603,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 5.7,
+    "depth_m": 1.2,
+    "soffit_z_m": 5.2
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D07",
+   "room": "MB-02",
+   "main": false,
+   "clear_width_m": 3.6,
+   "clear_height_m": 4.3,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.482,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 4.8,
+    "depth_m": 1.2,
+    "soffit_z_m": 5.08
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D10",
+   "room": "MB-03",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D11",
+   "room": "MB-04",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D13",
+   "room": "MB-05",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "overhang_check": {
+  "window": "W01",
+  "sill_m": 0.9,
+  "head_m": 2.4,
+  "eave_m": 5.8,
+  "gap_head_to_eave_m": 3.4,
+  "required_overhang_m": 0.953,
+  "provided_overhang_m": 0.6,
+  "winter_noon_sunlit_fraction": 1.0,
+  "ok": false,
+  "rule": "equator-facing facade: overhang shades the full window at summer-solstice noon (78.99 deg) and admits winter-solstice noon sun (32.11 deg)"
+ },
+ "furniture": {
+  "MB-02": [
+   {
+    "kind": "desk",
+    "bbox_m": [
+     3.956,
+     -8.1,
+     5.556,
+     -7.3
+    ]
+   },
+   {
+    "kind": "desk",
+    "bbox_m": [
+     6.556,
+     -6.1,
+     8.156,
+     -5.3
+    ]
+   },
+   {
+    "kind": "desk",
+    "bbox_m": [
+     9.156,
+     -6.1,
+     10.756,
+     -5.3
+    ]
+   },
+   {
+    "kind": "desk",
+    "bbox_m": [
+     11.756,
+     -8.1,
+     13.356,
+     -7.3
+    ]
+   },
+   {
+    "kind": "desk",
+    "bbox_m": [
+     11.756,
+     -6.1,
+     13.356,
+     -5.3
+    ]
+   }
+  ],
+  "MB-03": [
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     6.889,
+     2.28,
+     10.889,
+     2.88
+    ]
+   }
+  ],
+  "MB-04": [
+   {
+    "kind": "desk",
+    "bbox_m": [
+     3.956,
+     3.9,
+     5.556,
+     4.7
+    ]
+   },
+   {
+    "kind": "desk",
+    "bbox_m": [
+     6.556,
+     3.9,
+     8.156,
+     4.7
+    ]
+   },
+   {
+    "kind": "desk",
+    "bbox_m": [
+     9.156,
+     3.9,
+     10.756,
+     4.7
+    ]
+   }
+  ],
+  "MB-05": [
+   {
+    "kind": "wc",
+    "bbox_m": [
+     3.176,
+     8.18,
+     3.626,
+     8.88
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     3.776,
+     8.28,
+     4.256,
+     8.88
+    ]
+   },
+   {
+    "kind": "shower",
+    "bbox_m": [
+     4.376,
+     7.98,
+     5.876,
+     8.88
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     8.889,
+     7.9285
+    ],
+    "r": 0.7625
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 5,
+  "items": 13,
+  "items_l58": 13,
+  "dropped": [
+   "MB-02:desk",
+   "MB-02:desk",
+   "MB-02:desk",
+   "MB-04:desk"
+  ],
+  "door_zone_conflicts": 0,
+  "counts": {
+   "fixed": 1,
+   "dropped": 0,
+   "added": 0,
+   "flag": 0
+  },
+  "log": [
+   {
+    "room": "MB-05",
+    "item": "lavatory",
+    "bbox_m": [
+     3.776,
+     8.28,
+     4.256,
+     8.88
+    ],
+    "action": "fixed",
+    "reason": "front access not reachable by a 0.915 m path -> moved to [3.78, 8.28, 4.26, 8.88]"
+   }
+  ]
+ },
+ "structure": {
+  "max_clear_span_m": 17.78,
+  "governing_room": "MB-01",
+  "concept_system": "glulam trusses or portal frames at 4.8 m centres",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [
+   "MB-05"
+  ],
+  "plumbing_core_centroid_m": [
+   8.89,
+   7.93
+  ],
+  "mechanical_rooms": [
+   "none scheduled: heat pump and battery to an exterior enclosure or the package energy room"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 588.3,
+   "yield_litres_per_100mm_rain": 50004.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 319.2,
+    "normal": [
+     0.0,
+     -0.389,
+     0.921
+    ]
+   },
+   {
+    "face": 1,
+    "area_m2": 319.2,
+    "normal": [
+     -0.0,
+     0.389,
+     0.921
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "glulam oak",
+   "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+   "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+   "note": "reclaimed ranch oak only where arborist-approved",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "zinc standing seam with PV",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "corten",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "glass",
+   "assembly": "insulated glazing, one tempered pane (WUI); greenhouse: tempered glass or twin-wall polycarbonate per occupancy",
+   "wui": "tempered / fire-rated glazing per Title 24 Part 7",
+   "note": "bird-safe frit on large panes",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry_components": {
+  "rectilinear": true,
+  "components": [
+   {
+    "principle": "Fibonacci module (0.6 m x 1,2,3,5,8,13,21)",
+    "component": "room dimensions, structural grid, skylight sizes",
+    "value": {
+     "room_dims_on_module_pct": 10.0,
+     "skylights": [
+      [
+       1.2,
+       1.2
+      ],
+      [
+       1.2,
+       1.8
+      ]
+     ]
+    },
+    "status": "applied to skylights and canopies; V46 room dimensions carried unchanged (module conformance reported, not imposed)"
+   },
+   {
+    "principle": "harmonic / golden proportion",
+    "component": "building envelope",
+    "value": {
+     "ratio": 1.6358,
+     "nearest": "1:phi",
+     "deviation_pct": 1.1
+    },
+    "status": "descriptive"
+   },
+   {
+    "principle": "vesica piscis",
+    "component": "entrance transoms and archways",
+    "value": [
+     {
+      "door": "D01",
+      "rise_m": 0.603,
+      "fits": true
+     },
+     {
+      "door": "D02",
+      "rise_m": 0.603,
+      "fits": true
+     },
+     {
+      "door": "D03",
+      "rise_m": 0.603,
+      "fits": true
+     },
+     {
+      "door": "D04",
+      "rise_m": 0.603,
+      "fits": true
+     },
+     {
+      "door": "D05",
+      "rise_m": 0.603,
+      "fits": true
+     },
+     {
+      "door": "D06",
+      "rise_m": 0.603,
+      "fits": true
+     },
+     {
+      "door": "D07",
+      "rise_m": 0.482,
+      "fits": true
+     },
+     {
+      "door": "D10",
+      "rise_m": 0.123,
+      "fits": true
+     },
+     {
+      "door": "D11",
+      "rise_m": 0.123,
+      "fits": true
+     },
+     {
+      "door": "D13",
+      "rise_m": 0.123,
+      "fits": true
+     }
+    ],
+    "status": "segmental vesica (arc radius = span) on every ground-floor exterior door that has head room"
+   },
+   {
+    "principle": "solar orientation (34.45 deg N)",
+    "component": "eave overhang over equator-facing glazing",
+    "value": {
+     "window": "W01",
+     "sill_m": 0.9,
+     "head_m": 2.4,
+     "eave_m": 5.8,
+     "gap_head_to_eave_m": 3.4,
+     "required_overhang_m": 0.953,
+     "provided_overhang_m": 0.6,
+     "winter_noon_sunlit_fraction": 1.0,
+     "ok": false,
+     "rule": "equator-facing facade: overhang shades the full window at summer-solstice noon (78.99 deg) and admits winter-solstice noon sun (32.11 deg)"
+    },
+    "status": "checked per type"
+   },
+   {
+    "principle": "mandala (Fibonacci radii 3.0/4.8/7.8/12.6 m, 8 spokes)",
+    "component": "arrival court paving and planting (L-101)",
+    "value": [
+     3.0,
+     4.8,
+     7.8,
+     12.6
+    ],
+    "status": "package landscape"
+   }
+  ]
+ },
+ "stacked_doors": [],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-100.svg",
+  "A-200.svg",
+  "A-201.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg",
+  "A-601.svg",
+  "A-602.svg"
+ ],
+ "model_dxf": "model.dxf",
+ "production": "production-l59.json"
+}

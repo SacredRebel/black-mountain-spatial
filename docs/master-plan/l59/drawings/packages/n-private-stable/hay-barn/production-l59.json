@@ -1,0 +1,238 @@
+{
+ "schema": "bm-arch-production/1",
+ "revision": "L59",
+ "id": "bm-program/n-private-stable/hay-barn",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "floors": [
+  {
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "slab_thickness_m": 0.3,
+   "ceiling_z_m": 4.5,
+   "rooms": [
+    {
+     "id": "HB-01",
+     "kind": "open",
+     "poly_m": [
+      [
+       -7.5,
+       -5.0
+      ],
+      [
+       7.5,
+       -5.0
+      ],
+      [
+       7.5,
+       5.0
+      ],
+      [
+       -7.5,
+       5.0
+      ]
+     ],
+     "area_m2": 150.0,
+     "is_floor": true
+    }
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": 0,
+   "a": [
+    -7.5,
+    -5.0
+   ],
+   "b": [
+    7.5,
+    -5.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HB-01"
+   ],
+   "material": "steel frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    7.5,
+    -5.0
+   ],
+   "b": [
+    7.5,
+    5.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HB-01"
+   ],
+   "material": "steel frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    7.5,
+    5.0
+   ],
+   "b": [
+    -7.5,
+    5.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HB-01"
+   ],
+   "material": "steel frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    -7.5,
+    5.0
+   ],
+   "b": [
+    -7.5,
+    -5.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HB-01"
+   ],
+   "material": "steel frame"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D01",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    0.0,
+    -5.0
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "none",
+   "between": [
+    "HB-01",
+    "ext:front"
+   ],
+   "source_id": "bm-program/n-private-stable/hay-barn:D01"
+  }
+ ],
+ "roof_faces": [
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -8.1,
+     -5.6,
+     4.55
+    ],
+    [
+     8.1,
+     -5.6,
+     4.55
+    ],
+    [
+     8.1,
+     0,
+     6.9
+    ],
+    [
+     -8.1,
+     0,
+     6.9
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -8.1,
+     0,
+     6.9
+    ],
+    [
+     8.1,
+     0,
+     6.9
+    ],
+    [
+     8.1,
+     5.6,
+     4.55
+    ],
+    [
+     -8.1,
+     5.6,
+     4.55
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "exterior_wall": "clay plaster",
+  "roof": "steel frame",
+  "interior_wall": "clay plaster on timber stud",
+  "floor": "limecrete / oak, radiant",
+  "spec": [
+   {
+    "material": "steel frame",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "zinc",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   }
+  ]
+ },
+ "entrances": [
+  {
+   "door": "D01",
+   "room": "HB-01",
+   "main": false,
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.161,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.4,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.56
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "stacked_doors": []
+}

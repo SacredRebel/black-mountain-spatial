@@ -1,0 +1,245 @@
+{
+ "schema": "bm-arch-production/1",
+ "revision": "L59",
+ "id": "bm-program/k-accessory-energy/enclosure",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "floors": [
+  {
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "slab_thickness_m": 0.3,
+   "ceiling_z_m": 2.5,
+   "rooms": [
+    {
+     "id": "KE-01",
+     "kind": "service",
+     "poly_m": [
+      [
+       -3.0,
+       -1.5
+      ],
+      [
+       3.0,
+       -1.5
+      ],
+      [
+       3.0,
+       1.5
+      ],
+      [
+       -3.0,
+       1.5
+      ]
+     ],
+     "area_m2": 18.0,
+     "is_floor": true
+    }
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": 0,
+   "a": [
+    -3.0,
+    -1.5
+   ],
+   "b": [
+    3.0,
+    -1.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 2.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "KE-01"
+   ],
+   "material": "concrete"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    -1.5
+   ],
+   "b": [
+    3.0,
+    1.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 2.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "KE-01"
+   ],
+   "material": "concrete"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    1.5
+   ],
+   "b": [
+    -3.0,
+    1.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 2.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "KE-01"
+   ],
+   "material": "concrete"
+  },
+  {
+   "level": 0,
+   "a": [
+    -3.0,
+    1.5
+   ],
+   "b": [
+    -3.0,
+    -1.5
+   ],
+   "z0_m": 0.0,
+   "z1_m": 2.8,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "KE-01"
+   ],
+   "material": "concrete"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D01",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    0.0,
+    -1.5
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "KE-01",
+    "ext:front"
+   ],
+   "source_id": "bm-program/k-accessory-energy/enclosure:D01"
+  }
+ ],
+ "roof_faces": [
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -3.0,
+     -1.5,
+     3.2
+    ],
+    [
+     3.0,
+     -1.5,
+     3.2
+    ],
+    [
+     3.0,
+     1.5,
+     3.2
+    ],
+    [
+     -3.0,
+     1.5,
+     3.2
+    ]
+   ]
+  },
+  {
+   "kind": "porch",
+   "pts3": [
+    [
+     -10.0,
+     -15.0,
+     3.0
+    ],
+    [
+     10.0,
+     -15.0,
+     3.0
+    ],
+    [
+     10.0,
+     -9.0,
+     3.0
+    ],
+    [
+     -10.0,
+     -9.0,
+     3.0
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "exterior_wall": "concrete",
+  "roof": "zinc",
+  "interior_wall": "clay plaster on timber stud",
+  "floor": "limecrete / oak, radiant",
+  "spec": [
+   {
+    "material": "concrete",
+    "assembly": "low-carbon concrete (SCM-blended) or limecrete slab",
+    "wui": "non-combustible",
+    "note": "thermal mass floor where solar gain is designed",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "corten louvres",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "zinc",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   }
+  ]
+ },
+ "entrances": [
+  {
+   "door": "D01",
+   "room": "KE-01",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.35
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "stacked_doors": []
+}

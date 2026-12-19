@@ -1,0 +1,8868 @@
+{
+ "schema": "bm-arch-drawings/1+l59",
+ "revision": "L59",
+ "id": "bm-program/c-retreat/lodge-r1",
+ "package": "bm-program/c-retreat",
+ "name": "Retreat lodge, alternative LG-R1 (en-suite keys)",
+ "use": "retreat with sleeping facilities",
+ "source": "lodge_l59.py: V46 lodge + en-suite carve (alternative LG-R1)",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 54.0,
+  "D_m": 16.0,
+  "levels": 2,
+  "floor_to_floor_m": 3.4,
+  "eave_m": 6.6,
+  "top_m": 9.96,
+  "roof": {
+   "type": "gable"
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 864.0,
+    "gross_m2": 864.0
+   },
+   {
+    "level": 1,
+    "rooms_m2": 864.0,
+    "gross_m2": 864.0
+   }
+  ],
+  "total_rooms_m2": 1728.0,
+  "roof_plan_m2": 949.44
+ },
+ "room_schedule": [
+  {
+   "id": "LG-DIN",
+   "name": "Dining room (accessory to the retreat)",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 121.5,
+   "schedule_m2": 121.5,
+   "dims_m": [
+    13.5,
+    9.0
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-KIT",
+   "name": "Kitchen",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 94.5,
+   "schedule_m2": 94.5,
+   "dims_m": [
+    13.5,
+    7.0
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "LG-LOB",
+   "name": "Reception and lobby",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 94.5,
+   "schedule_m2": 94.5,
+   "dims_m": [
+    10.5,
+    9.0
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-LNG",
+   "name": "Lounge and library",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 73.5,
+   "schedule_m2": 73.5,
+   "dims_m": [
+    10.5,
+    7.0
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-S1",
+   "name": "Stair 1",
+   "level": 0,
+   "kind": "stair",
+   "area_m2": 31.5,
+   "schedule_m2": 31.5,
+   "dims_m": [
+    4.5,
+    7.0
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-C0",
+   "name": "Corridor",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 9.0,
+   "schedule_m2": 9.0,
+   "dims_m": [
+    4.5,
+    2.0
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-HK",
+   "name": "Housekeeping and linen",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 31.5,
+   "schedule_m2": 31.5,
+   "dims_m": [
+    4.5,
+    7.0
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "LG-GK01",
+   "name": "Guest key 1",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 22.5,
+   "schedule_m2": 22.5,
+   "dims_m": [
+    5.0,
+    4.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GC01",
+   "name": "Corridor",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 10.0,
+   "schedule_m2": 10.0,
+   "dims_m": [
+    5.0,
+    2.0
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK02",
+   "name": "Guest key 2",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 22.5,
+   "schedule_m2": 22.5,
+   "dims_m": [
+    5.0,
+    4.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK03",
+   "name": "Guest key 3",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 22.5,
+   "schedule_m2": 22.5,
+   "dims_m": [
+    5.0,
+    4.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GC03",
+   "name": "Corridor",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 10.0,
+   "schedule_m2": 10.0,
+   "dims_m": [
+    5.0,
+    2.0
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK04",
+   "name": "Guest key 4",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 22.5,
+   "schedule_m2": 22.5,
+   "dims_m": [
+    5.0,
+    4.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK05",
+   "name": "Guest key 5",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 22.5,
+   "schedule_m2": 22.5,
+   "dims_m": [
+    5.0,
+    4.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GC05",
+   "name": "Corridor",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 10.0,
+   "schedule_m2": 10.0,
+   "dims_m": [
+    5.0,
+    2.0
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK06",
+   "name": "Guest key 6",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 22.5,
+   "schedule_m2": 22.5,
+   "dims_m": [
+    5.0,
+    4.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK07",
+   "name": "Guest key 7 (accessible)",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 25.8,
+   "schedule_m2": 25.8,
+   "dims_m": [
+    6.0,
+    4.3
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GC07",
+   "name": "Corridor",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 12.0,
+   "schedule_m2": 12.0,
+   "dims_m": [
+    6.0,
+    2.0
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK08",
+   "name": "Guest key 8 (accessible)",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 25.8,
+   "schedule_m2": 25.8,
+   "dims_m": [
+    6.0,
+    4.3
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-S2",
+   "name": "Stair 2",
+   "level": 0,
+   "kind": "stair",
+   "area_m2": 31.5,
+   "schedule_m2": 31.5,
+   "dims_m": [
+    4.5,
+    7.0
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-C9",
+   "name": "Corridor and lift lobby",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 29.25,
+   "schedule_m2": 29.25,
+   "dims_m": [
+    4.5,
+    6.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-LF",
+   "name": "Lift",
+   "level": 0,
+   "kind": "lift",
+   "area_m2": 11.25,
+   "schedule_m2": 11.25,
+   "dims_m": [
+    4.5,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK01",
+   "name": "Guest key 1",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 20.25,
+   "schedule_m2": 20.25,
+   "dims_m": [
+    4.5,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UC01",
+   "name": "Corridor",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 9.0,
+   "schedule_m2": 9.0,
+   "dims_m": [
+    4.5,
+    2.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK02",
+   "name": "Guest key 2",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 20.25,
+   "schedule_m2": 20.25,
+   "dims_m": [
+    4.5,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK03",
+   "name": "Guest key 3",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 20.25,
+   "schedule_m2": 20.25,
+   "dims_m": [
+    4.5,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UC03",
+   "name": "Corridor",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 9.0,
+   "schedule_m2": 9.0,
+   "dims_m": [
+    4.5,
+    2.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK04",
+   "name": "Guest key 4",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 20.25,
+   "schedule_m2": 20.25,
+   "dims_m": [
+    4.5,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK05",
+   "name": "Guest key 5",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 20.25,
+   "schedule_m2": 20.25,
+   "dims_m": [
+    4.5,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UC05",
+   "name": "Corridor",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 9.0,
+   "schedule_m2": 9.0,
+   "dims_m": [
+    4.5,
+    2.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK06",
+   "name": "Guest key 6",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 20.25,
+   "schedule_m2": 20.25,
+   "dims_m": [
+    4.5,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK07",
+   "name": "Guest key 7",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 23.62,
+   "schedule_m2": 23.62,
+   "dims_m": [
+    5.25,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UC07",
+   "name": "Corridor",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 10.5,
+   "schedule_m2": 10.5,
+   "dims_m": [
+    5.25,
+    2.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK08",
+   "name": "Guest key 8",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 23.62,
+   "schedule_m2": 23.62,
+   "dims_m": [
+    5.25,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-ULN",
+   "name": "Upper lounge",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 36.75,
+   "schedule_m2": 36.75,
+   "dims_m": [
+    5.25,
+    7.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UC",
+   "name": "Corridor",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 10.5,
+   "schedule_m2": 10.5,
+   "dims_m": [
+    5.25,
+    2.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UTR",
+   "name": "Terrace room",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 36.75,
+   "schedule_m2": 36.75,
+   "dims_m": [
+    5.25,
+    7.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-US1",
+   "name": "Stair 1",
+   "level": 1,
+   "kind": "stair",
+   "area_m2": 31.5,
+   "schedule_m2": 31.5,
+   "dims_m": [
+    4.5,
+    7.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UC0",
+   "name": "Corridor",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 9.0,
+   "schedule_m2": 9.0,
+   "dims_m": [
+    4.5,
+    2.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UHK",
+   "name": "Linen",
+   "level": 1,
+   "kind": "service",
+   "area_m2": 31.5,
+   "schedule_m2": 31.5,
+   "dims_m": [
+    4.5,
+    7.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "LG-UK09",
+   "name": "Guest key 9",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 22.5,
+   "schedule_m2": 22.5,
+   "dims_m": [
+    5.0,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UC09",
+   "name": "Corridor",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 10.0,
+   "schedule_m2": 10.0,
+   "dims_m": [
+    5.0,
+    2.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK10",
+   "name": "Guest key 10",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 22.5,
+   "schedule_m2": 22.5,
+   "dims_m": [
+    5.0,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK11",
+   "name": "Guest key 11",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 22.5,
+   "schedule_m2": 22.5,
+   "dims_m": [
+    5.0,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UC11",
+   "name": "Corridor",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 10.0,
+   "schedule_m2": 10.0,
+   "dims_m": [
+    5.0,
+    2.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK12",
+   "name": "Guest key 12",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 22.5,
+   "schedule_m2": 22.5,
+   "dims_m": [
+    5.0,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK13",
+   "name": "Guest key 13",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 22.5,
+   "schedule_m2": 22.5,
+   "dims_m": [
+    5.0,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UC13",
+   "name": "Corridor",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 10.0,
+   "schedule_m2": 10.0,
+   "dims_m": [
+    5.0,
+    2.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK14",
+   "name": "Guest key 14",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 22.5,
+   "schedule_m2": 22.5,
+   "dims_m": [
+    5.0,
+    4.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK15",
+   "name": "Guest key 15 (accessible)",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 25.8,
+   "schedule_m2": 25.8,
+   "dims_m": [
+    6.0,
+    4.3
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UC15",
+   "name": "Corridor",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 12.0,
+   "schedule_m2": 12.0,
+   "dims_m": [
+    6.0,
+    2.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK16",
+   "name": "Guest key 16 (accessible)",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 25.8,
+   "schedule_m2": 25.8,
+   "dims_m": [
+    6.0,
+    4.3
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-US2",
+   "name": "Stair 2",
+   "level": 1,
+   "kind": "stair",
+   "area_m2": 31.5,
+   "schedule_m2": 31.5,
+   "dims_m": [
+    4.5,
+    7.0
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UC9",
+   "name": "Corridor and lift lobby",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 29.25,
+   "schedule_m2": 29.25,
+   "dims_m": [
+    4.5,
+    6.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-ULF",
+   "name": "Lift",
+   "level": 1,
+   "kind": "lift",
+   "area_m2": 11.25,
+   "schedule_m2": 11.25,
+   "dims_m": [
+    4.5,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK01-E",
+   "name": "Key entry",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 6.5,
+   "schedule_m2": 6.5,
+   "dims_m": [
+    2.6,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK01-B",
+   "name": "En-suite shower room",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK02-E",
+   "name": "Key entry",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 6.5,
+   "schedule_m2": 6.5,
+   "dims_m": [
+    2.6,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK02-B",
+   "name": "En-suite shower room",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK03-E",
+   "name": "Key entry",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 6.5,
+   "schedule_m2": 6.5,
+   "dims_m": [
+    2.6,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK03-B",
+   "name": "En-suite shower room",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK04-E",
+   "name": "Key entry",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 6.5,
+   "schedule_m2": 6.5,
+   "dims_m": [
+    2.6,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK04-B",
+   "name": "En-suite shower room",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK05-E",
+   "name": "Key entry",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 6.5,
+   "schedule_m2": 6.5,
+   "dims_m": [
+    2.6,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK05-B",
+   "name": "En-suite shower room",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK06-E",
+   "name": "Key entry",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 6.5,
+   "schedule_m2": 6.5,
+   "dims_m": [
+    2.6,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK06-B",
+   "name": "En-suite shower room",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK07-E",
+   "name": "Key entry",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 8.1,
+   "schedule_m2": 8.1,
+   "dims_m": [
+    3.0,
+    2.7
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK07-B",
+   "name": "En-suite (accessible) shower room",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 8.1,
+   "schedule_m2": 8.1,
+   "dims_m": [
+    3.0,
+    2.7
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK08-E",
+   "name": "Key entry",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 8.1,
+   "schedule_m2": 8.1,
+   "dims_m": [
+    3.0,
+    2.7
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-GK08-B",
+   "name": "En-suite (accessible) shower room",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 8.1,
+   "schedule_m2": 8.1,
+   "dims_m": [
+    3.0,
+    2.7
+   ],
+   "ceiling_m": 3.1,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK01-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 5.25,
+   "schedule_m2": 5.25,
+   "dims_m": [
+    2.1,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK01-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK02-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 5.25,
+   "schedule_m2": 5.25,
+   "dims_m": [
+    2.1,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK02-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK03-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 5.25,
+   "schedule_m2": 5.25,
+   "dims_m": [
+    2.1,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK03-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK04-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 5.25,
+   "schedule_m2": 5.25,
+   "dims_m": [
+    2.1,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK04-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK05-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 5.25,
+   "schedule_m2": 5.25,
+   "dims_m": [
+    2.1,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK05-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK06-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 5.25,
+   "schedule_m2": 5.25,
+   "dims_m": [
+    2.1,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK06-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK07-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 7.13,
+   "schedule_m2": 7.12,
+   "dims_m": [
+    2.85,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK07-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK08-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 7.13,
+   "schedule_m2": 7.12,
+   "dims_m": [
+    2.85,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK08-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK09-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 6.5,
+   "schedule_m2": 6.5,
+   "dims_m": [
+    2.6,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK09-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK10-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 6.5,
+   "schedule_m2": 6.5,
+   "dims_m": [
+    2.6,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK10-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK11-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 6.5,
+   "schedule_m2": 6.5,
+   "dims_m": [
+    2.6,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK11-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK12-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 6.5,
+   "schedule_m2": 6.5,
+   "dims_m": [
+    2.6,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK12-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK13-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 6.5,
+   "schedule_m2": 6.5,
+   "dims_m": [
+    2.6,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK13-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK14-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 6.5,
+   "schedule_m2": 6.5,
+   "dims_m": [
+    2.6,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK14-B",
+   "name": "En-suite shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6.0,
+   "dims_m": [
+    2.4,
+    2.5
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK15-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 8.1,
+   "schedule_m2": 8.1,
+   "dims_m": [
+    3.0,
+    2.7
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK15-B",
+   "name": "En-suite (accessible) shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 8.1,
+   "schedule_m2": 8.1,
+   "dims_m": [
+    3.0,
+    2.7
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK16-E",
+   "name": "Key entry",
+   "level": 1,
+   "kind": "circulation",
+   "area_m2": 8.1,
+   "schedule_m2": 8.1,
+   "dims_m": [
+    3.0,
+    2.7
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "LG-UK16-B",
+   "name": "En-suite (accessible) shower room",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 8.1,
+   "schedule_m2": 8.1,
+   "dims_m": [
+    3.0,
+    2.7
+   ],
+   "ceiling_m": 2.9,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": "bm-program/c-retreat/lodge:D01",
+   "level": 0,
+   "between": [
+    "LG-LOB",
+    "ext:front"
+   ],
+   "class": "public",
+   "leaf": "pair",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -8.25,
+    -8.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D02",
+   "source_id": "bm-program/c-retreat/lodge:D02",
+   "level": 0,
+   "between": [
+    "LG-LOB",
+    "LG-DIN"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -13.5,
+    -3.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D03",
+   "source_id": "bm-program/c-retreat/lodge:D03",
+   "level": 0,
+   "between": [
+    "LG-LOB",
+    "LG-LNG"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -8.25,
+    1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D04",
+   "source_id": "bm-program/c-retreat/lodge:D04",
+   "level": 0,
+   "between": [
+    "LG-DIN",
+    "LG-KIT"
+   ],
+   "class": "double",
+   "leaf": "swing",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -20.25,
+    1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D05",
+   "source_id": "bm-program/c-retreat/lodge:D05",
+   "level": 0,
+   "between": [
+    "LG-KIT",
+    "ext:back"
+   ],
+   "class": "double",
+   "leaf": "hinged",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -20.25,
+    8.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D06",
+   "source_id": "bm-program/c-retreat/lodge:D06",
+   "level": 0,
+   "between": [
+    "LG-DIN",
+    "ext:left"
+   ],
+   "class": "double",
+   "leaf": "sliding",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -27.0,
+    -3.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D07",
+   "source_id": "bm-program/c-retreat/lodge:D07",
+   "level": 0,
+   "between": [
+    "LG-LOB",
+    "LG-C0"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -3.0,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D08",
+   "source_id": "bm-program/c-retreat/lodge:D08",
+   "level": 0,
+   "between": [
+    "LG-C9",
+    "ext:right"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    27.0,
+    2.25
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D09",
+   "source_id": "bm-program/c-retreat/lodge:D09",
+   "level": 0,
+   "between": [
+    "LG-C0",
+    "LG-GC01"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    1.5,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D10",
+   "source_id": "bm-program/c-retreat/lodge:D10",
+   "level": 0,
+   "between": [
+    "LG-GC01",
+    "LG-GC03"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    6.5,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D11",
+   "source_id": "bm-program/c-retreat/lodge:D11",
+   "level": 0,
+   "between": [
+    "LG-GC03",
+    "LG-GC05"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    11.5,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D12",
+   "source_id": "bm-program/c-retreat/lodge:D12",
+   "level": 0,
+   "between": [
+    "LG-GC05",
+    "LG-GC07"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    16.5,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D13",
+   "source_id": "bm-program/c-retreat/lodge:D13",
+   "level": 0,
+   "between": [
+    "LG-GC07",
+    "LG-C9"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    22.5,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D14",
+   "source_id": "bm-program/c-retreat/lodge:D14",
+   "level": 1,
+   "between": [
+    "LG-UC01",
+    "LG-UC03"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -22.5,
+    0.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D15",
+   "source_id": "bm-program/c-retreat/lodge:D15",
+   "level": 1,
+   "between": [
+    "LG-UC03",
+    "LG-UC05"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -18.0,
+    0.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D16",
+   "source_id": "bm-program/c-retreat/lodge:D16",
+   "level": 1,
+   "between": [
+    "LG-UC05",
+    "LG-UC07"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -13.5,
+    0.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D17",
+   "source_id": "bm-program/c-retreat/lodge:D17",
+   "level": 1,
+   "between": [
+    "LG-UC07",
+    "LG-UC"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -8.25,
+    0.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D18",
+   "source_id": "bm-program/c-retreat/lodge:D18",
+   "level": 1,
+   "between": [
+    "LG-UC",
+    "LG-UC0"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -3.0,
+    0.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D19",
+   "source_id": "bm-program/c-retreat/lodge:D19",
+   "level": 1,
+   "between": [
+    "LG-UC0",
+    "LG-UC09"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    1.5,
+    0.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D20",
+   "source_id": "bm-program/c-retreat/lodge:D20",
+   "level": 1,
+   "between": [
+    "LG-UC09",
+    "LG-UC11"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    6.5,
+    0.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D21",
+   "source_id": "bm-program/c-retreat/lodge:D21",
+   "level": 1,
+   "between": [
+    "LG-UC11",
+    "LG-UC13"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    11.5,
+    0.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D22",
+   "source_id": "bm-program/c-retreat/lodge:D22",
+   "level": 1,
+   "between": [
+    "LG-UC13",
+    "LG-UC15"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    16.5,
+    0.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D23",
+   "source_id": "bm-program/c-retreat/lodge:D23",
+   "level": 1,
+   "between": [
+    "LG-UC15",
+    "LG-UC9"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.2,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    22.5,
+    0.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D24",
+   "source_id": "bm-program/c-retreat/lodge:D24",
+   "level": 0,
+   "between": [
+    "LG-S1",
+    "LG-C0"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -0.75,
+    -1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D25",
+   "source_id": "bm-program/c-retreat/lodge:D25",
+   "level": 0,
+   "between": [
+    "LG-HK",
+    "LG-C0"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -0.75,
+    1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D26",
+   "source_id": "bm-program/c-retreat/lodge:D26",
+   "level": 0,
+   "between": [
+    "LG-GK01-E",
+    "LG-GC01"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    5.2,
+    -1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D27",
+   "source_id": "bm-program/c-retreat/lodge:D27",
+   "level": 0,
+   "between": [
+    "LG-GK02-E",
+    "LG-GC01"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    5.2,
+    1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D28",
+   "source_id": "bm-program/c-retreat/lodge:D28",
+   "level": 0,
+   "between": [
+    "LG-GK03-E",
+    "LG-GC03"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    10.2,
+    -1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D29",
+   "source_id": "bm-program/c-retreat/lodge:D29",
+   "level": 0,
+   "between": [
+    "LG-GK04-E",
+    "LG-GC03"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    10.2,
+    1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D30",
+   "source_id": "bm-program/c-retreat/lodge:D30",
+   "level": 0,
+   "between": [
+    "LG-GK05-E",
+    "LG-GC05"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    15.2,
+    -1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D31",
+   "source_id": "bm-program/c-retreat/lodge:D31",
+   "level": 0,
+   "between": [
+    "LG-GK06-E",
+    "LG-GC05"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    15.2,
+    1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D32",
+   "source_id": "bm-program/c-retreat/lodge:D32",
+   "level": 0,
+   "between": [
+    "LG-GK07-E",
+    "LG-GC07"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    21.0,
+    -1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D33",
+   "source_id": "bm-program/c-retreat/lodge:D33",
+   "level": 0,
+   "between": [
+    "LG-GK08-E",
+    "LG-GC07"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    21.0,
+    1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D34",
+   "source_id": "bm-program/c-retreat/lodge:D34",
+   "level": 0,
+   "between": [
+    "LG-S2",
+    "LG-C9"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    24.75,
+    -1.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D35",
+   "source_id": "bm-program/c-retreat/lodge:D35",
+   "level": 0,
+   "between": [
+    "LG-LF",
+    "LG-C9"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    24.75,
+    5.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D36",
+   "source_id": "bm-program/c-retreat/lodge:D36",
+   "level": 1,
+   "between": [
+    "LG-UK01-E",
+    "LG-UC01"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -25.95,
+    -1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D37",
+   "source_id": "bm-program/c-retreat/lodge:D37",
+   "level": 1,
+   "between": [
+    "LG-UK02-E",
+    "LG-UC01"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -25.95,
+    1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D38",
+   "source_id": "bm-program/c-retreat/lodge:D38",
+   "level": 1,
+   "between": [
+    "LG-UK03-E",
+    "LG-UC03"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -21.45,
+    -1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D39",
+   "source_id": "bm-program/c-retreat/lodge:D39",
+   "level": 1,
+   "between": [
+    "LG-UK04-E",
+    "LG-UC03"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -21.45,
+    1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D40",
+   "source_id": "bm-program/c-retreat/lodge:D40",
+   "level": 1,
+   "between": [
+    "LG-UK05-E",
+    "LG-UC05"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -16.95,
+    -1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D41",
+   "source_id": "bm-program/c-retreat/lodge:D41",
+   "level": 1,
+   "between": [
+    "LG-UK06-E",
+    "LG-UC05"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -16.95,
+    1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D42",
+   "source_id": "bm-program/c-retreat/lodge:D42",
+   "level": 1,
+   "between": [
+    "LG-UK07-E",
+    "LG-UC07"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -12.075,
+    -1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D43",
+   "source_id": "bm-program/c-retreat/lodge:D43",
+   "level": 1,
+   "between": [
+    "LG-UK08-E",
+    "LG-UC07"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -12.075,
+    1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D44",
+   "source_id": "bm-program/c-retreat/lodge:D44",
+   "level": 1,
+   "between": [
+    "LG-ULN",
+    "LG-UC"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -5.625,
+    -1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D45",
+   "source_id": "bm-program/c-retreat/lodge:D45",
+   "level": 1,
+   "between": [
+    "LG-UTR",
+    "LG-UC"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -5.625,
+    1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D46",
+   "source_id": "bm-program/c-retreat/lodge:D46",
+   "level": 1,
+   "between": [
+    "LG-US1",
+    "LG-UC0"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -0.75,
+    -1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D47",
+   "source_id": "bm-program/c-retreat/lodge:D47",
+   "level": 1,
+   "between": [
+    "LG-UHK",
+    "LG-UC0"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -0.75,
+    1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D48",
+   "source_id": "bm-program/c-retreat/lodge:D48",
+   "level": 1,
+   "between": [
+    "LG-UK09-E",
+    "LG-UC09"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    5.2,
+    -1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D49",
+   "source_id": "bm-program/c-retreat/lodge:D49",
+   "level": 1,
+   "between": [
+    "LG-UK10-E",
+    "LG-UC09"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    5.2,
+    1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D50",
+   "source_id": "bm-program/c-retreat/lodge:D50",
+   "level": 1,
+   "between": [
+    "LG-UK11-E",
+    "LG-UC11"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    10.2,
+    -1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D51",
+   "source_id": "bm-program/c-retreat/lodge:D51",
+   "level": 1,
+   "between": [
+    "LG-UK12-E",
+    "LG-UC11"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    10.2,
+    1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D52",
+   "source_id": "bm-program/c-retreat/lodge:D52",
+   "level": 1,
+   "between": [
+    "LG-UK13-E",
+    "LG-UC13"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    15.2,
+    -1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D53",
+   "source_id": "bm-program/c-retreat/lodge:D53",
+   "level": 1,
+   "between": [
+    "LG-UK14-E",
+    "LG-UC13"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    15.2,
+    1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D54",
+   "source_id": "bm-program/c-retreat/lodge:D54",
+   "level": 1,
+   "between": [
+    "LG-UK15-E",
+    "LG-UC15"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    21.0,
+    -1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D55",
+   "source_id": "bm-program/c-retreat/lodge:D55",
+   "level": 1,
+   "between": [
+    "LG-UK16-E",
+    "LG-UC15"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    21.0,
+    1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D56",
+   "source_id": "bm-program/c-retreat/lodge:D56",
+   "level": 1,
+   "between": [
+    "LG-US2",
+    "LG-UC9"
+   ],
+   "class": "standard",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    24.75,
+    -1.0
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D57",
+   "source_id": "bm-program/c-retreat/lodge:D57",
+   "level": 1,
+   "between": [
+    "LG-ULF",
+    "LG-UC9"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    24.75,
+    5.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D26a",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK01-E",
+    "LG-GK01"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    5.2,
+    -3.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D26b",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK01-E",
+    "LG-GK01-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    3.9,
+    -2.25
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D27a",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK02-E",
+    "LG-GK02"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    5.2,
+    3.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D27b",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK02-E",
+    "LG-GK02-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    3.9,
+    2.25
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D28a",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK03-E",
+    "LG-GK03"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    10.2,
+    -3.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D28b",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK03-E",
+    "LG-GK03-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    8.9,
+    -2.25
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D29a",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK04-E",
+    "LG-GK04"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    10.2,
+    3.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D29b",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK04-E",
+    "LG-GK04-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    8.9,
+    2.25
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D30a",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK05-E",
+    "LG-GK05"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    15.2,
+    -3.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D30b",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK05-E",
+    "LG-GK05-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    13.9,
+    -2.25
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D31a",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK06-E",
+    "LG-GK06"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    15.2,
+    3.5
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D31b",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK06-E",
+    "LG-GK06-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    13.9,
+    2.25
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D32a",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK07-E",
+    "LG-GK07"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    21.0,
+    -3.7
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D32b",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK07-E",
+    "LG-GK07-B"
+   ],
+   "class": "accessible",
+   "leaf": "pocket",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    19.5,
+    -2.35
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D33a",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK08-E",
+    "LG-GK08"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    21.0,
+    3.7
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D33b",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "LG-GK08-E",
+    "LG-GK08-B"
+   ],
+   "class": "accessible",
+   "leaf": "pocket",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    19.5,
+    2.35
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D36a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK01-E",
+    "LG-UK01"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -25.95,
+    -3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D36b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK01-E",
+    "LG-UK01-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -24.9,
+    -2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D37a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK02-E",
+    "LG-UK02"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -25.95,
+    3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D37b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK02-E",
+    "LG-UK02-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -24.9,
+    2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D38a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK03-E",
+    "LG-UK03"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -21.45,
+    -3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D38b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK03-E",
+    "LG-UK03-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -20.4,
+    -2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D39a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK04-E",
+    "LG-UK04"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -21.45,
+    3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D39b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK04-E",
+    "LG-UK04-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -20.4,
+    2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D40a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK05-E",
+    "LG-UK05"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -16.95,
+    -3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D40b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK05-E",
+    "LG-UK05-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -15.9,
+    -2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D41a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK06-E",
+    "LG-UK06"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -16.95,
+    3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D41b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK06-E",
+    "LG-UK06-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -15.9,
+    2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D42a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK07-E",
+    "LG-UK07"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -12.075,
+    -3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D42b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK07-E",
+    "LG-UK07-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -10.65,
+    -2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D43a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK08-E",
+    "LG-UK08"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -12.075,
+    3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D43b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK08-E",
+    "LG-UK08-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -10.65,
+    2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D48a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK09-E",
+    "LG-UK09"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    5.2,
+    -3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D48b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK09-E",
+    "LG-UK09-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    3.9,
+    -2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D49a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK10-E",
+    "LG-UK10"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    5.2,
+    3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D49b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK10-E",
+    "LG-UK10-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    3.9,
+    2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D50a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK11-E",
+    "LG-UK11"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    10.2,
+    -3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D50b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK11-E",
+    "LG-UK11-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    8.9,
+    -2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D51a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK12-E",
+    "LG-UK12"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    10.2,
+    3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D51b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK12-E",
+    "LG-UK12-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    8.9,
+    2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D52a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK13-E",
+    "LG-UK13"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    15.2,
+    -3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D52b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK13-E",
+    "LG-UK13-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    13.9,
+    -2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D53a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK14-E",
+    "LG-UK14"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    15.2,
+    3.5
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D53b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK14-E",
+    "LG-UK14-B"
+   ],
+   "class": "standard",
+   "leaf": "pocket",
+   "clear_width_m": 0.865,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    13.9,
+    2.25
+   ],
+   "z_m": 3.4,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D54a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK15-E",
+    "LG-UK15"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    21.0,
+    -3.7
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D54b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK15-E",
+    "LG-UK15-B"
+   ],
+   "class": "accessible",
+   "leaf": "pocket",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    19.5,
+    -2.35
+   ],
+   "z_m": 3.4,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D55a",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK16-E",
+    "LG-UK16"
+   ],
+   "class": "open",
+   "leaf": "none",
+   "clear_width_m": 1.5,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    21.0,
+    3.7
+   ],
+   "z_m": 3.4,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D55b",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "LG-UK16-E",
+    "LG-UK16-B"
+   ],
+   "class": "accessible",
+   "leaf": "pocket",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    19.5,
+    2.35
+   ],
+   "z_m": 3.4,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  }
+ ],
+ "window_schedule": [
+  {
+   "id": "W01",
+   "room": "LG-DIN",
+   "level": 0,
+   "facade": "front",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -20.25,
+    -8.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W02",
+   "room": "LG-DIN",
+   "level": 0,
+   "facade": "left",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -27.0,
+    -3.5
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W03",
+   "room": "LG-LOB",
+   "level": 0,
+   "facade": "front",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -8.25,
+    -8.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W04",
+   "room": "LG-LNG",
+   "level": 0,
+   "facade": "back",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -8.25,
+    8.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W05",
+   "room": "LG-GK01",
+   "level": 0,
+   "facade": "front",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    4.0,
+    -8.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W06",
+   "room": "LG-GK02",
+   "level": 0,
+   "facade": "back",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    4.0,
+    8.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W07",
+   "room": "LG-GK03",
+   "level": 0,
+   "facade": "front",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    9.0,
+    -8.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W08",
+   "room": "LG-GK04",
+   "level": 0,
+   "facade": "back",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    9.0,
+    8.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W09",
+   "room": "LG-GK05",
+   "level": 0,
+   "facade": "front",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    14.0,
+    -8.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W10",
+   "room": "LG-GK06",
+   "level": 0,
+   "facade": "back",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    14.0,
+    8.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W11",
+   "room": "LG-GK07",
+   "level": 0,
+   "facade": "front",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    19.5,
+    -8.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W12",
+   "room": "LG-GK08",
+   "level": 0,
+   "facade": "back",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    19.5,
+    8.0
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W13",
+   "room": "LG-C9",
+   "level": 0,
+   "facade": "right",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    27.0,
+    2.25
+   ],
+   "z_sill_m": 0.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W14",
+   "room": "LG-UK01",
+   "level": 1,
+   "facade": "front",
+   "width_m": 1.8,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -24.75,
+    -8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W15",
+   "room": "LG-UK01",
+   "level": 1,
+   "facade": "left",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -27.0,
+    -4.5
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W16",
+   "room": "LG-UC01",
+   "level": 1,
+   "facade": "left",
+   "width_m": 0.8,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -27.0,
+    0.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W17",
+   "room": "LG-UK02",
+   "level": 1,
+   "facade": "back",
+   "width_m": 1.8,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -24.75,
+    8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W18",
+   "room": "LG-UK02",
+   "level": 1,
+   "facade": "left",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -27.0,
+    4.5
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W19",
+   "room": "LG-UK03",
+   "level": 1,
+   "facade": "front",
+   "width_m": 1.8,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -20.25,
+    -8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W20",
+   "room": "LG-UK04",
+   "level": 1,
+   "facade": "back",
+   "width_m": 1.8,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -20.25,
+    8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W21",
+   "room": "LG-UK05",
+   "level": 1,
+   "facade": "front",
+   "width_m": 1.8,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -15.75,
+    -8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W22",
+   "room": "LG-UK06",
+   "level": 1,
+   "facade": "back",
+   "width_m": 1.8,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -15.75,
+    8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W23",
+   "room": "LG-UK07",
+   "level": 1,
+   "facade": "front",
+   "width_m": 2.1,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -10.88,
+    -8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W24",
+   "room": "LG-UK08",
+   "level": 1,
+   "facade": "back",
+   "width_m": 2.1,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -10.88,
+    8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W25",
+   "room": "LG-ULN",
+   "level": 1,
+   "facade": "front",
+   "width_m": 2.1,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -5.62,
+    -8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W26",
+   "room": "LG-UTR",
+   "level": 1,
+   "facade": "back",
+   "width_m": 2.1,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    -5.62,
+    8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W27",
+   "room": "LG-UK09",
+   "level": 1,
+   "facade": "front",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    4.0,
+    -8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W28",
+   "room": "LG-UK10",
+   "level": 1,
+   "facade": "back",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    4.0,
+    8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W29",
+   "room": "LG-UK11",
+   "level": 1,
+   "facade": "front",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    9.0,
+    -8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W30",
+   "room": "LG-UK12",
+   "level": 1,
+   "facade": "back",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    9.0,
+    8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W31",
+   "room": "LG-UK13",
+   "level": 1,
+   "facade": "front",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    14.0,
+    -8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W32",
+   "room": "LG-UK14",
+   "level": 1,
+   "facade": "back",
+   "width_m": 2.0,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    14.0,
+    8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W33",
+   "room": "LG-UK15",
+   "level": 1,
+   "facade": "front",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    19.5,
+    -8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W34",
+   "room": "LG-UK16",
+   "level": 1,
+   "facade": "back",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    19.5,
+    8.0
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W35",
+   "room": "LG-UC9",
+   "level": 1,
+   "facade": "right",
+   "width_m": 2.4,
+   "sill_m": 0.9,
+   "head_m": 2.4,
+   "height_m": 1.5,
+   "at_xy": [
+    27.0,
+    2.25
+   ],
+   "z_sill_m": 4.3,
+   "glazing": "insulated, one tempered pane (WUI)"
+  }
+ ],
+ "skylight_schedule": [
+  {
+   "room": "LG-ULN",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "c": [
+    -5.625,
+    -4.5
+   ],
+   "z_m": 8.071,
+   "reason": "far edge 7.0 m from glazing > daylit depth 6.0 m",
+   "operable": false,
+   "id": "SK01"
+  },
+  {
+   "room": "LG-UTR",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "c": [
+    -5.625,
+    4.5
+   ],
+   "z_m": 8.071,
+   "reason": "far edge 7.0 m from glazing > daylit depth 6.0 m",
+   "operable": false,
+   "id": "SK02"
+  },
+  {
+   "room": "LG-US1",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "c": [
+    -0.75,
+    -4.5
+   ],
+   "z_m": 8.071,
+   "reason": "stair stack-ventilation vent",
+   "operable": true,
+   "id": "SK03"
+  },
+  {
+   "room": "LG-UC15",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "c": [
+    19.5,
+    0.0
+   ],
+   "z_m": 9.96,
+   "reason": "no window in this room",
+   "operable": false,
+   "id": "SK04"
+  },
+  {
+   "room": "LG-US2",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "c": [
+    24.75,
+    -4.5
+   ],
+   "z_m": 8.071,
+   "reason": "stair stack-ventilation vent",
+   "operable": true,
+   "id": "SK05"
+  }
+ ],
+ "entrance_schedule": [
+  {
+   "door": "D01",
+   "room": "LG-LOB",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D05",
+   "room": "LG-KIT",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D06",
+   "room": "LG-DIN",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D08",
+   "room": "LG-C9",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "overhang_check": {
+  "window": "W14",
+  "sill_m": 0.9,
+  "head_m": 2.4,
+  "eave_m": 6.6,
+  "gap_head_to_eave_m": 0.8,
+  "required_overhang_m": 0.447,
+  "provided_overhang_m": 0.6,
+  "winter_noon_sunlit_fraction": 1.0,
+  "ok": true,
+  "rule": "equator-facing facade: overhang shades the full window at summer-solstice noon (78.99 deg) and admits winter-solstice noon sun (32.11 deg)"
+ },
+ "furniture": {
+  "LG-DIN": [
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -25.8,
+     -6.8,
+     -24.0,
+     -5.9
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -25.8,
+     -2.0,
+     -24.0,
+     -1.1
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -22.8,
+     -6.8,
+     -21.0,
+     -5.9
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -22.8,
+     -4.4,
+     -21.0,
+     -3.5
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -22.8,
+     -2.0,
+     -21.0,
+     -1.1
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -19.8,
+     -6.8,
+     -18.0,
+     -5.9
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -19.8,
+     -4.4,
+     -18.0,
+     -3.5
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -19.8,
+     -2.0,
+     -18.0,
+     -1.1
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -16.8,
+     -6.8,
+     -15.0,
+     -5.9
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -16.8,
+     -4.4,
+     -15.0,
+     -3.5
+    ]
+   },
+   {
+    "kind": "table6",
+    "bbox_m": [
+     -16.8,
+     -2.0,
+     -15.0,
+     -1.1
+    ]
+   }
+  ],
+  "LG-KIT": [
+   {
+    "kind": "counter",
+    "bbox_m": [
+     -26.88,
+     1.5,
+     -26.23,
+     7.5
+    ]
+   },
+   {
+    "kind": "counter",
+    "bbox_m": [
+     -14.27,
+     1.5,
+     -13.62,
+     7.5
+    ]
+   },
+   {
+    "kind": "island",
+    "bbox_m": [
+     -21.45,
+     4.0,
+     -19.05,
+     5.0
+    ]
+   }
+  ],
+  "LG-LOB": [
+   {
+    "kind": "desk",
+    "bbox_m": [
+     -13.38,
+     0.18,
+     -10.98,
+     0.88
+    ]
+   },
+   {
+    "kind": "sofa",
+    "bbox_m": [
+     -7.08,
+     -0.02,
+     -4.88,
+     0.88
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -10.98,
+     0.08,
+     -10.18,
+     0.88
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -10.08,
+     0.08,
+     -9.28,
+     0.88
+    ]
+   },
+   {
+    "kind": "sofa",
+    "bbox_m": [
+     -13.38,
+     -7.88,
+     -11.18,
+     -6.98
+    ]
+   },
+   {
+    "kind": "planter",
+    "bbox_m": [
+     -10.115,
+     -7.85,
+     -9.615,
+     -7.35
+    ]
+   },
+   {
+    "kind": "planter",
+    "bbox_m": [
+     -6.885,
+     -7.85,
+     -6.385,
+     -7.35
+    ]
+   },
+   {
+    "kind": "bench",
+    "bbox_m": [
+     -3.57,
+     -2.48,
+     -3.12,
+     -0.98
+    ]
+   }
+  ],
+  "LG-LNG": [
+   {
+    "kind": "rug",
+    "bbox_m": [
+     -11.68,
+     5.18,
+     -9.28,
+     6.98
+    ]
+   },
+   {
+    "kind": "rug",
+    "bbox_m": [
+     -9.45,
+     5.18,
+     -7.05,
+     6.98
+    ]
+   },
+   {
+    "kind": "sofa",
+    "bbox_m": [
+     -9.35,
+     6.98,
+     -7.15,
+     7.88
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -13.38,
+     7.08,
+     -12.58,
+     7.88
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -12.48,
+     7.08,
+     -11.68,
+     7.88
+    ]
+   },
+   {
+    "kind": "sofa",
+    "bbox_m": [
+     -11.58,
+     6.98,
+     -9.38,
+     7.88
+    ]
+   }
+  ],
+  "LG-HK": [
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     -2.75,
+     7.28,
+     1.25,
+     7.88
+    ]
+   }
+  ],
+  "LG-GK01": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     1.62,
+     -5.72,
+     3.22,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     3.42,
+     -4.07,
+     3.92,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     3.75,
+     -7.88,
+     4.25,
+     -7.43
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     1.77,
+     -7.88,
+     2.37,
+     -6.08
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     4.32,
+     -7.88,
+     5.12,
+     -7.08
+    ]
+   }
+  ],
+  "LG-GK02": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     3.2,
+     5.78,
+     4.8,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     1.62,
+     7.43,
+     2.12,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     2.22,
+     7.43,
+     2.72,
+     7.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     1.62,
+     3.62,
+     3.42,
+     4.22
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     4.92,
+     7.08,
+     5.72,
+     7.88
+    ]
+   }
+  ],
+  "LG-GK03": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     6.62,
+     -5.72,
+     8.22,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     8.42,
+     -4.07,
+     8.92,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     8.75,
+     -7.88,
+     9.25,
+     -7.43
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     6.77,
+     -7.88,
+     7.37,
+     -6.08
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     9.32,
+     -7.88,
+     10.12,
+     -7.08
+    ]
+   }
+  ],
+  "LG-GK04": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     8.2,
+     5.78,
+     9.8,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     6.62,
+     7.43,
+     7.12,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     7.22,
+     7.43,
+     7.72,
+     7.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     6.62,
+     3.62,
+     8.42,
+     4.22
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     9.92,
+     7.08,
+     10.72,
+     7.88
+    ]
+   }
+  ],
+  "LG-GK05": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     11.62,
+     -5.72,
+     13.22,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     13.42,
+     -4.07,
+     13.92,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     13.75,
+     -7.88,
+     14.25,
+     -7.43
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     11.77,
+     -7.88,
+     12.37,
+     -6.08
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     14.32,
+     -7.88,
+     15.12,
+     -7.08
+    ]
+   }
+  ],
+  "LG-GK06": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     13.2,
+     5.78,
+     14.8,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     11.62,
+     7.43,
+     12.12,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     12.22,
+     7.43,
+     12.72,
+     7.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     11.62,
+     3.62,
+     13.42,
+     4.22
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     14.92,
+     7.08,
+     15.72,
+     7.88
+    ]
+   }
+  ],
+  "LG-GK07": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     16.62,
+     -7.43,
+     18.72,
+     -5.83
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     16.62,
+     -4.73,
+     18.42,
+     -4.13
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     19.77,
+     -7.88,
+     20.57,
+     -7.08
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     16.62,
+     -7.88,
+     17.12,
+     -7.43
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     16.62,
+     -5.78,
+     17.07,
+     -5.28
+    ]
+   }
+  ],
+  "LG-GK08": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     18.7,
+     5.48,
+     20.3,
+     7.58
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     16.62,
+     7.43,
+     17.12,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     17.22,
+     7.43,
+     17.72,
+     7.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     21.42,
+     6.08,
+     22.02,
+     7.88
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     17.82,
+     7.08,
+     18.62,
+     7.88
+    ]
+   }
+  ],
+  "LG-UK01": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     -24.78,
+     -5.72,
+     -23.18,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -25.0,
+     -7.88,
+     -24.5,
+     -7.43
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -26.88,
+     -7.88,
+     -26.38,
+     -7.43
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     -24.48,
+     -7.28,
+     -22.68,
+     -6.68
+    ]
+   }
+  ],
+  "LG-UK02": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     -25.55,
+     5.78,
+     -23.95,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -26.88,
+     7.43,
+     -26.38,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -26.28,
+     7.43,
+     -25.78,
+     7.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     -24.78,
+     3.62,
+     -22.98,
+     4.22
+    ]
+   }
+  ],
+  "LG-UK03": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     -20.28,
+     -5.72,
+     -18.68,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -20.5,
+     -7.88,
+     -20.0,
+     -7.43
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -22.38,
+     -7.88,
+     -21.88,
+     -7.43
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     -19.98,
+     -7.28,
+     -18.18,
+     -6.68
+    ]
+   }
+  ],
+  "LG-UK04": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     -21.05,
+     5.78,
+     -19.45,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -22.38,
+     7.43,
+     -21.88,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -21.78,
+     7.43,
+     -21.28,
+     7.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     -20.28,
+     3.62,
+     -18.48,
+     4.22
+    ]
+   }
+  ],
+  "LG-UK05": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     -15.78,
+     -5.72,
+     -14.18,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -16.0,
+     -7.88,
+     -15.5,
+     -7.43
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -17.88,
+     -7.88,
+     -17.38,
+     -7.43
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     -15.48,
+     -7.28,
+     -13.68,
+     -6.68
+    ]
+   }
+  ],
+  "LG-UK06": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     -16.55,
+     5.78,
+     -14.95,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -17.88,
+     7.43,
+     -17.38,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -17.28,
+     7.43,
+     -16.78,
+     7.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     -15.78,
+     3.62,
+     -13.98,
+     4.22
+    ]
+   }
+  ],
+  "LG-UK07": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     -10.98,
+     -5.72,
+     -9.38,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -9.18,
+     -4.07,
+     -8.68,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -11.125,
+     -7.88,
+     -10.625,
+     -7.43
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     -13.38,
+     -7.28,
+     -11.58,
+     -6.68
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -10.38,
+     -7.88,
+     -9.58,
+     -7.08
+    ]
+   }
+  ],
+  "LG-UK08": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     -11.675,
+     5.78,
+     -10.075,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -13.38,
+     7.43,
+     -12.88,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -12.78,
+     7.43,
+     -12.28,
+     7.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     -10.98,
+     3.62,
+     -9.18,
+     4.22
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -9.78,
+     7.08,
+     -8.98,
+     7.88
+    ]
+   }
+  ],
+  "LG-ULN": [
+   {
+    "kind": "rug",
+    "bbox_m": [
+     -7.23,
+     -5.7,
+     -5.43,
+     -3.3
+    ]
+   },
+   {
+    "kind": "rug",
+    "bbox_m": [
+     -6.825,
+     -6.98,
+     -4.425,
+     -5.18
+    ]
+   },
+   {
+    "kind": "sofa",
+    "bbox_m": [
+     -6.725,
+     -7.88,
+     -4.525,
+     -6.98
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -8.13,
+     -1.92,
+     -7.33,
+     -1.12
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -7.23,
+     -1.92,
+     -6.43,
+     -1.12
+    ]
+   },
+   {
+    "kind": "sofa",
+    "bbox_m": [
+     -8.13,
+     -5.6,
+     -7.23,
+     -3.4
+    ]
+   }
+  ],
+  "LG-UTR": [
+   {
+    "kind": "sofa",
+    "bbox_m": [
+     -6.725,
+     6.98,
+     -4.525,
+     7.88
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -8.13,
+     7.08,
+     -7.33,
+     7.88
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -4.23,
+     7.08,
+     -3.43,
+     7.88
+    ]
+   },
+   {
+    "kind": "sofa",
+    "bbox_m": [
+     -8.13,
+     3.4,
+     -7.23,
+     5.6
+    ]
+   }
+  ],
+  "LG-UHK": [
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     -2.75,
+     7.28,
+     1.25,
+     7.88
+    ]
+   }
+  ],
+  "LG-UK09": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     1.62,
+     -5.72,
+     3.22,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     3.42,
+     -4.07,
+     3.92,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     3.75,
+     -7.88,
+     4.25,
+     -7.43
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     1.77,
+     -7.88,
+     2.37,
+     -6.08
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     4.32,
+     -7.88,
+     5.12,
+     -7.08
+    ]
+   }
+  ],
+  "LG-UK10": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     3.2,
+     5.78,
+     4.8,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     1.62,
+     7.43,
+     2.12,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     2.22,
+     7.43,
+     2.72,
+     7.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     1.62,
+     3.62,
+     3.42,
+     4.22
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     4.92,
+     7.08,
+     5.72,
+     7.88
+    ]
+   }
+  ],
+  "LG-UK11": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     6.62,
+     -5.72,
+     8.22,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     8.42,
+     -4.07,
+     8.92,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     8.75,
+     -7.88,
+     9.25,
+     -7.43
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     6.77,
+     -7.88,
+     7.37,
+     -6.08
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     9.32,
+     -7.88,
+     10.12,
+     -7.08
+    ]
+   }
+  ],
+  "LG-UK12": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     8.2,
+     5.78,
+     9.8,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     6.62,
+     7.43,
+     7.12,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     7.22,
+     7.43,
+     7.72,
+     7.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     6.62,
+     3.62,
+     8.42,
+     4.22
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     9.92,
+     7.08,
+     10.72,
+     7.88
+    ]
+   }
+  ],
+  "LG-UK13": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     11.62,
+     -5.72,
+     13.22,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     13.42,
+     -4.07,
+     13.92,
+     -3.62
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     13.75,
+     -7.88,
+     14.25,
+     -7.43
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     11.77,
+     -7.88,
+     12.37,
+     -6.08
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     14.32,
+     -7.88,
+     15.12,
+     -7.08
+    ]
+   }
+  ],
+  "LG-UK14": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     13.2,
+     5.78,
+     14.8,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     11.62,
+     7.43,
+     12.12,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     12.22,
+     7.43,
+     12.72,
+     7.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     11.62,
+     3.62,
+     13.42,
+     4.22
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     14.92,
+     7.08,
+     15.72,
+     7.88
+    ]
+   }
+  ],
+  "LG-UK15": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     16.62,
+     -7.43,
+     18.72,
+     -5.83
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     16.62,
+     -4.73,
+     18.42,
+     -4.13
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     19.77,
+     -7.88,
+     20.57,
+     -7.08
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     16.62,
+     -7.88,
+     17.12,
+     -7.43
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     16.62,
+     -5.78,
+     17.07,
+     -5.28
+    ]
+   }
+  ],
+  "LG-UK16": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     18.7,
+     5.48,
+     20.3,
+     7.58
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     16.62,
+     7.43,
+     17.12,
+     7.88
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     17.22,
+     7.43,
+     17.72,
+     7.88
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     21.42,
+     6.08,
+     22.02,
+     7.88
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     17.82,
+     7.08,
+     18.62,
+     7.88
+    ]
+   }
+  ],
+  "LG-GK01-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     1.47,
+     -3.38,
+     2.37,
+     -1.88
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     1.62,
+     -1.75,
+     2.32,
+     -1.3
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     2.7,
+     -3.53,
+     3.3,
+     -3.05
+    ]
+   }
+  ],
+  "LG-GK02-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     1.47,
+     1.12,
+     2.37,
+     2.62
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     1.62,
+     2.75,
+     2.32,
+     3.2
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     2.7,
+     0.97,
+     3.3,
+     1.45
+    ]
+   }
+  ],
+  "LG-GK03-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     6.47,
+     -3.38,
+     7.37,
+     -1.88
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     6.62,
+     -1.75,
+     7.32,
+     -1.3
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     7.7,
+     -3.53,
+     8.3,
+     -3.05
+    ]
+   }
+  ],
+  "LG-GK04-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     6.47,
+     1.12,
+     7.37,
+     2.62
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     6.62,
+     2.75,
+     7.32,
+     3.2
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     7.7,
+     0.97,
+     8.3,
+     1.45
+    ]
+   }
+  ],
+  "LG-GK05-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     11.47,
+     -3.38,
+     12.37,
+     -1.88
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     11.62,
+     -1.75,
+     12.32,
+     -1.3
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     12.7,
+     -3.53,
+     13.3,
+     -3.05
+    ]
+   }
+  ],
+  "LG-GK06-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     11.47,
+     1.12,
+     12.37,
+     2.62
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     11.62,
+     2.75,
+     12.32,
+     3.2
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     12.7,
+     0.97,
+     13.3,
+     1.45
+    ]
+   }
+  ],
+  "LG-GK07-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     16.62,
+     -3.58,
+     17.52,
+     -2.08
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     16.62,
+     -1.95,
+     17.32,
+     -1.5
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     17.7,
+     -3.73,
+     18.3,
+     -3.25
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     18.51,
+     -2.05
+    ],
+    "r": 0.7625
+   }
+  ],
+  "LG-GK08-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     16.62,
+     1.12,
+     17.52,
+     2.62
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     16.62,
+     2.75,
+     17.32,
+     3.2
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     17.7,
+     0.97,
+     18.3,
+     1.45
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     18.51,
+     2.65
+    ],
+    "r": 0.7625
+   }
+  ],
+  "LG-UK01-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     -23.37,
+     -3.38,
+     -22.47,
+     -1.88
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -23.32,
+     -1.75,
+     -22.62,
+     -1.3
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -24.3,
+     -3.53,
+     -23.7,
+     -3.05
+    ]
+   }
+  ],
+  "LG-UK02-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     -23.37,
+     1.12,
+     -22.47,
+     2.62
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -23.32,
+     2.75,
+     -22.62,
+     3.2
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -24.3,
+     0.97,
+     -23.7,
+     1.45
+    ]
+   }
+  ],
+  "LG-UK03-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     -18.87,
+     -3.38,
+     -17.97,
+     -1.88
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -18.82,
+     -1.75,
+     -18.12,
+     -1.3
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -19.8,
+     -3.53,
+     -19.2,
+     -3.05
+    ]
+   }
+  ],
+  "LG-UK04-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     -18.87,
+     1.12,
+     -17.97,
+     2.62
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -18.82,
+     2.75,
+     -18.12,
+     3.2
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -19.8,
+     0.97,
+     -19.2,
+     1.45
+    ]
+   }
+  ],
+  "LG-UK05-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     -14.37,
+     -3.38,
+     -13.47,
+     -1.88
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -14.32,
+     -1.75,
+     -13.62,
+     -1.3
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -15.3,
+     -3.53,
+     -14.7,
+     -3.05
+    ]
+   }
+  ],
+  "LG-UK06-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     -14.37,
+     1.12,
+     -13.47,
+     2.62
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -14.32,
+     2.75,
+     -13.62,
+     3.2
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -15.3,
+     0.97,
+     -14.7,
+     1.45
+    ]
+   }
+  ],
+  "LG-UK07-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     -9.12,
+     -3.38,
+     -8.22,
+     -1.88
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -9.07,
+     -1.75,
+     -8.37,
+     -1.3
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -10.05,
+     -3.53,
+     -9.45,
+     -3.05
+    ]
+   }
+  ],
+  "LG-UK08-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     -9.12,
+     1.12,
+     -8.22,
+     2.62
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -9.07,
+     2.75,
+     -8.37,
+     3.2
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -10.05,
+     0.97,
+     -9.45,
+     1.45
+    ]
+   }
+  ],
+  "LG-UK09-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     1.47,
+     -3.38,
+     2.37,
+     -1.88
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     1.62,
+     -1.75,
+     2.32,
+     -1.3
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     2.7,
+     -3.53,
+     3.3,
+     -3.05
+    ]
+   }
+  ],
+  "LG-UK10-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     1.47,
+     1.12,
+     2.37,
+     2.62
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     1.62,
+     2.75,
+     2.32,
+     3.2
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     2.7,
+     0.97,
+     3.3,
+     1.45
+    ]
+   }
+  ],
+  "LG-UK11-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     6.47,
+     -3.38,
+     7.37,
+     -1.88
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     6.62,
+     -1.75,
+     7.32,
+     -1.3
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     7.7,
+     -3.53,
+     8.3,
+     -3.05
+    ]
+   }
+  ],
+  "LG-UK12-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     6.47,
+     1.12,
+     7.37,
+     2.62
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     6.62,
+     2.75,
+     7.32,
+     3.2
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     7.7,
+     0.97,
+     8.3,
+     1.45
+    ]
+   }
+  ],
+  "LG-UK13-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     11.47,
+     -3.38,
+     12.37,
+     -1.88
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     11.62,
+     -1.75,
+     12.32,
+     -1.3
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     12.7,
+     -3.53,
+     13.3,
+     -3.05
+    ]
+   }
+  ],
+  "LG-UK14-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     11.47,
+     1.12,
+     12.37,
+     2.62
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     11.62,
+     2.75,
+     12.32,
+     3.2
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     12.7,
+     0.97,
+     13.3,
+     1.45
+    ]
+   }
+  ],
+  "LG-UK15-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     16.62,
+     -3.58,
+     17.52,
+     -2.08
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     16.62,
+     -1.95,
+     17.32,
+     -1.5
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     17.7,
+     -3.73,
+     18.3,
+     -3.25
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     18.51,
+     -2.05
+    ],
+    "r": 0.7625
+   }
+  ],
+  "LG-UK16-B": [
+   {
+    "kind": "shower",
+    "bbox_m": [
+     16.62,
+     1.12,
+     17.52,
+     2.62
+    ]
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     16.62,
+     2.75,
+     17.32,
+     3.2
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     17.7,
+     0.97,
+     18.3,
+     1.45
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     18.51,
+     2.65
+    ],
+    "r": 0.7625
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 79,
+  "items": 230,
+  "items_l58": 223,
+  "dropped": [
+   "LG-DIN:table6"
+  ],
+  "door_zone_conflicts": 0,
+  "counts": {
+   "fixed": 60,
+   "dropped": 0,
+   "added": 7,
+   "flag": 0
+  },
+  "log": [
+   {
+    "room": "LG-LOB",
+    "item": "planter",
+    "bbox_m": [
+     -10.115,
+     -7.85,
+     -9.615,
+     -7.35
+    ],
+    "action": "added",
+    "reason": "planter pair flanking the main entrance"
+   },
+   {
+    "room": "LG-LOB",
+    "item": "planter",
+    "bbox_m": [
+     -6.885,
+     -7.85,
+     -6.385,
+     -7.35
+    ],
+    "action": "added",
+    "reason": "planter pair flanking the main entrance"
+   },
+   {
+    "room": "LG-LOB",
+    "item": "bench",
+    "bbox_m": [
+     -3.57,
+     -2.48,
+     -3.12,
+     -0.98
+    ],
+    "action": "added",
+    "reason": "entrance bench"
+   },
+   {
+    "room": "LG-LNG",
+    "item": "rug",
+    "bbox_m": [
+     -9.45,
+     5.18,
+     -7.05,
+     6.98
+    ],
+    "action": "added",
+    "reason": "rug under the seating group (floor finish, non-blocking)"
+   },
+   {
+    "room": "LG-LNG",
+    "item": "rug",
+    "bbox_m": [
+     -11.68,
+     5.18,
+     -9.28,
+     6.98
+    ],
+    "action": "added",
+    "reason": "rug under the seating group (floor finish, non-blocking)"
+   },
+   {
+    "room": "LG-GK01",
+    "item": "wardrobe",
+    "bbox_m": [
+     1.77,
+     -7.88,
+     2.37,
+     -6.08
+    ],
+    "action": "fixed",
+    "reason": "blocks window W05 (sill 0.9 m) -> moved to [1.77, -7.88, 2.37, -6.08]"
+   },
+   {
+    "room": "LG-GK03",
+    "item": "wardrobe",
+    "bbox_m": [
+     6.77,
+     -7.88,
+     7.37,
+     -6.08
+    ],
+    "action": "fixed",
+    "reason": "blocks window W07 (sill 0.9 m) -> moved to [6.77, -7.88, 7.37, -6.08]"
+   },
+   {
+    "room": "LG-GK05",
+    "item": "wardrobe",
+    "bbox_m": [
+     11.77,
+     -7.88,
+     12.37,
+     -6.08
+    ],
+    "action": "fixed",
+    "reason": "blocks window W09 (sill 0.9 m) -> moved to [11.77, -7.88, 12.37, -6.08]"
+   },
+   {
+    "room": "LG-GK07",
+    "item": "bed",
+    "bbox_m": [
+     16.62,
+     -5.92,
+     18.22,
+     -3.82
+    ],
+    "action": "fixed",
+    "reason": "bed long side not reachable by a 0.915 m path -> room layout replanned"
+   },
+   {
+    "room": "LG-GK08",
+    "item": "bed",
+    "bbox_m": [
+     18.7,
+     5.48,
+     20.3,
+     7.58
+    ],
+    "action": "fixed",
+    "reason": "bed long side not reachable by a 0.915 m path -> moved to [18.7, 5.48, 20.3, 7.58]"
+   },
+   {
+    "room": "LG-GK08",
+    "item": "wardrobe",
+    "bbox_m": [
+     21.42,
+     6.08,
+     22.02,
+     7.88
+    ],
+    "action": "fixed",
+    "reason": "blocks window W12 (sill 0.9 m) -> moved to [21.42, 6.08, 22.02, 7.88]"
+   },
+   {
+    "room": "LG-UK01",
+    "item": "wardrobe",
+    "bbox_m": [
+     -24.48,
+     -7.28,
+     -22.68,
+     -6.68
+    ],
+    "action": "fixed",
+    "reason": "blocks window W14 (sill 0.9 m) -> moved to [-24.48, -7.28, -22.68, -6.68]"
+   },
+   {
+    "room": "LG-UK03",
+    "item": "wardrobe",
+    "bbox_m": [
+     -19.98,
+     -7.28,
+     -18.18,
+     -6.68
+    ],
+    "action": "fixed",
+    "reason": "blocks window W19 (sill 0.9 m) -> moved to [-19.98, -7.28, -18.18, -6.68]"
+   },
+   {
+    "room": "LG-UK05",
+    "item": "wardrobe",
+    "bbox_m": [
+     -15.48,
+     -7.28,
+     -13.68,
+     -6.68
+    ],
+    "action": "fixed",
+    "reason": "blocks window W21 (sill 0.9 m) -> moved to [-15.48, -7.28, -13.68, -6.68]"
+   },
+   {
+    "room": "LG-UK07",
+    "item": "wardrobe",
+    "bbox_m": [
+     -13.38,
+     -7.28,
+     -11.58,
+     -6.68
+    ],
+    "action": "fixed",
+    "reason": "blocks window W23 (sill 0.9 m) -> moved to [-13.38, -7.28, -11.58, -6.68]"
+   },
+   {
+    "room": "LG-ULN",
+    "item": "rug",
+    "bbox_m": [
+     -6.825,
+     -6.98,
+     -4.425,
+     -5.18
+    ],
+    "action": "added",
+    "reason": "rug under the seating group (floor finish, non-blocking)"
+   },
+   {
+    "room": "LG-ULN",
+    "item": "rug",
+    "bbox_m": [
+     -7.23,
+     -5.7,
+     -5.43,
+     -3.3
+    ],
+    "action": "added",
+    "reason": "rug under the seating group (floor finish, non-blocking)"
+   },
+   {
+    "room": "LG-UK09",
+    "item": "wardrobe",
+    "bbox_m": [
+     1.77,
+     -7.88,
+     2.37,
+     -6.08
+    ],
+    "action": "fixed",
+    "reason": "blocks window W27 (sill 0.9 m) -> moved to [1.77, -7.88, 2.37, -6.08]"
+   },
+   {
+    "room": "LG-UK11",
+    "item": "wardrobe",
+    "bbox_m": [
+     6.77,
+     -7.88,
+     7.37,
+     -6.08
+    ],
+    "action": "fixed",
+    "reason": "blocks window W29 (sill 0.9 m) -> moved to [6.77, -7.88, 7.37, -6.08]"
+   },
+   {
+    "room": "LG-UK13",
+    "item": "wardrobe",
+    "bbox_m": [
+     11.77,
+     -7.88,
+     12.37,
+     -6.08
+    ],
+    "action": "fixed",
+    "reason": "blocks window W31 (sill 0.9 m) -> moved to [11.77, -7.88, 12.37, -6.08]"
+   },
+   {
+    "room": "LG-UK15",
+    "item": "bed",
+    "bbox_m": [
+     16.62,
+     -5.92,
+     18.22,
+     -3.82
+    ],
+    "action": "fixed",
+    "reason": "bed long side not reachable by a 0.915 m path -> room layout replanned"
+   },
+   {
+    "room": "LG-UK16",
+    "item": "bed",
+    "bbox_m": [
+     18.7,
+     5.48,
+     20.3,
+     7.58
+    ],
+    "action": "fixed",
+    "reason": "bed long side not reachable by a 0.915 m path -> moved to [18.7, 5.48, 20.3, 7.58]"
+   },
+   {
+    "room": "LG-UK16",
+    "item": "wardrobe",
+    "bbox_m": [
+     21.42,
+     6.08,
+     22.02,
+     7.88
+    ],
+    "action": "fixed",
+    "reason": "blocks window W34 (sill 0.9 m) -> moved to [21.42, 6.08, 22.02, 7.88]"
+   },
+   {
+    "room": "LG-GK01-B",
+    "item": "shower",
+    "bbox_m": [
+     1.47,
+     -3.38,
+     2.37,
+     -1.88
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [1.47, -3.38, 2.37, -1.88]"
+   },
+   {
+    "room": "LG-GK01-B",
+    "item": "lavatory",
+    "bbox_m": [
+     2.7,
+     -3.53,
+     3.3,
+     -3.05
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [2.7, -3.53, 3.3, -3.05]"
+   },
+   {
+    "room": "LG-GK02-B",
+    "item": "shower",
+    "bbox_m": [
+     1.47,
+     1.12,
+     2.37,
+     2.62
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [1.47, 1.12, 2.37, 2.62]"
+   },
+   {
+    "room": "LG-GK02-B",
+    "item": "lavatory",
+    "bbox_m": [
+     2.7,
+     0.97,
+     3.3,
+     1.45
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [2.7, 0.97, 3.3, 1.45]"
+   },
+   {
+    "room": "LG-GK03-B",
+    "item": "shower",
+    "bbox_m": [
+     6.47,
+     -3.38,
+     7.37,
+     -1.88
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [6.47, -3.38, 7.37, -1.88]"
+   },
+   {
+    "room": "LG-GK03-B",
+    "item": "lavatory",
+    "bbox_m": [
+     7.7,
+     -3.53,
+     8.3,
+     -3.05
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [7.7, -3.53, 8.3, -3.05]"
+   },
+   {
+    "room": "LG-GK04-B",
+    "item": "shower",
+    "bbox_m": [
+     6.47,
+     1.12,
+     7.37,
+     2.62
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [6.47, 1.12, 7.37, 2.62]"
+   },
+   {
+    "room": "LG-GK04-B",
+    "item": "lavatory",
+    "bbox_m": [
+     7.7,
+     0.97,
+     8.3,
+     1.45
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [7.7, 0.97, 8.3, 1.45]"
+   },
+   {
+    "room": "LG-GK05-B",
+    "item": "shower",
+    "bbox_m": [
+     11.47,
+     -3.38,
+     12.37,
+     -1.88
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [11.47, -3.38, 12.37, -1.88]"
+   },
+   {
+    "room": "LG-GK05-B",
+    "item": "lavatory",
+    "bbox_m": [
+     12.7,
+     -3.53,
+     13.3,
+     -3.05
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [12.7, -3.53, 13.3, -3.05]"
+   },
+   {
+    "room": "LG-GK06-B",
+    "item": "shower",
+    "bbox_m": [
+     11.47,
+     1.12,
+     12.37,
+     2.62
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [11.47, 1.12, 12.37, 2.62]"
+   },
+   {
+    "room": "LG-GK06-B",
+    "item": "lavatory",
+    "bbox_m": [
+     12.7,
+     0.97,
+     13.3,
+     1.45
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [12.7, 0.97, 13.3, 1.45]"
+   },
+   {
+    "room": "LG-GK07-B",
+    "item": "lavatory",
+    "bbox_m": [
+     17.7,
+     -3.73,
+     18.3,
+     -3.25
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [17.7, -3.73, 18.3, -3.25]"
+   },
+   {
+    "room": "LG-GK08-B",
+    "item": "lavatory",
+    "bbox_m": [
+     17.7,
+     0.97,
+     18.3,
+     1.45
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [17.7, 0.97, 18.3, 1.45]"
+   },
+   {
+    "room": "LG-UK01-B",
+    "item": "shower",
+    "bbox_m": [
+     -23.37,
+     -3.38,
+     -22.47,
+     -1.88
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-23.37, -3.38, -22.47, -1.88]"
+   },
+   {
+    "room": "LG-UK01-B",
+    "item": "lavatory",
+    "bbox_m": [
+     -24.3,
+     -3.53,
+     -23.7,
+     -3.05
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-24.3, -3.53, -23.7, -3.05]"
+   },
+   {
+    "room": "LG-UK02-B",
+    "item": "shower",
+    "bbox_m": [
+     -23.37,
+     1.12,
+     -22.47,
+     2.62
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-23.37, 1.12, -22.47, 2.62]"
+   },
+   {
+    "room": "LG-UK02-B",
+    "item": "lavatory",
+    "bbox_m": [
+     -24.3,
+     0.97,
+     -23.7,
+     1.45
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-24.3, 0.97, -23.7, 1.45]"
+   },
+   {
+    "room": "LG-UK03-B",
+    "item": "shower",
+    "bbox_m": [
+     -18.87,
+     -3.38,
+     -17.97,
+     -1.88
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-18.87, -3.38, -17.97, -1.88]"
+   },
+   {
+    "room": "LG-UK03-B",
+    "item": "lavatory",
+    "bbox_m": [
+     -19.8,
+     -3.53,
+     -19.2,
+     -3.05
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-19.8, -3.53, -19.2, -3.05]"
+   },
+   {
+    "room": "LG-UK04-B",
+    "item": "shower",
+    "bbox_m": [
+     -18.87,
+     1.12,
+     -17.97,
+     2.62
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-18.87, 1.12, -17.97, 2.62]"
+   },
+   {
+    "room": "LG-UK04-B",
+    "item": "lavatory",
+    "bbox_m": [
+     -19.8,
+     0.97,
+     -19.2,
+     1.45
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-19.8, 0.97, -19.2, 1.45]"
+   },
+   {
+    "room": "LG-UK05-B",
+    "item": "shower",
+    "bbox_m": [
+     -14.37,
+     -3.38,
+     -13.47,
+     -1.88
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-14.37, -3.38, -13.47, -1.88]"
+   },
+   {
+    "room": "LG-UK05-B",
+    "item": "lavatory",
+    "bbox_m": [
+     -15.3,
+     -3.53,
+     -14.7,
+     -3.05
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-15.3, -3.53, -14.7, -3.05]"
+   },
+   {
+    "room": "LG-UK06-B",
+    "item": "shower",
+    "bbox_m": [
+     -14.37,
+     1.12,
+     -13.47,
+     2.62
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-14.37, 1.12, -13.47, 2.62]"
+   },
+   {
+    "room": "LG-UK06-B",
+    "item": "lavatory",
+    "bbox_m": [
+     -15.3,
+     0.97,
+     -14.7,
+     1.45
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-15.3, 0.97, -14.7, 1.45]"
+   },
+   {
+    "room": "LG-UK07-B",
+    "item": "shower",
+    "bbox_m": [
+     -9.12,
+     -3.38,
+     -8.22,
+     -1.88
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-9.12, -3.38, -8.22, -1.88]"
+   },
+   {
+    "room": "LG-UK07-B",
+    "item": "lavatory",
+    "bbox_m": [
+     -10.05,
+     -3.53,
+     -9.45,
+     -3.05
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-10.05, -3.53, -9.45, -3.05]"
+   },
+   {
+    "room": "LG-UK08-B",
+    "item": "shower",
+    "bbox_m": [
+     -9.12,
+     1.12,
+     -8.22,
+     2.62
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-9.12, 1.12, -8.22, 2.62]"
+   },
+   {
+    "room": "LG-UK08-B",
+    "item": "lavatory",
+    "bbox_m": [
+     -10.05,
+     0.97,
+     -9.45,
+     1.45
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [-10.05, 0.97, -9.45, 1.45]"
+   },
+   {
+    "room": "LG-UK09-B",
+    "item": "shower",
+    "bbox_m": [
+     1.47,
+     -3.38,
+     2.37,
+     -1.88
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [1.47, -3.38, 2.37, -1.88]"
+   },
+   {
+    "room": "LG-UK09-B",
+    "item": "lavatory",
+    "bbox_m": [
+     2.7,
+     -3.53,
+     3.3,
+     -3.05
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [2.7, -3.53, 3.3, -3.05]"
+   },
+   {
+    "room": "LG-UK10-B",
+    "item": "shower",
+    "bbox_m": [
+     1.47,
+     1.12,
+     2.37,
+     2.62
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [1.47, 1.12, 2.37, 2.62]"
+   },
+   {
+    "room": "LG-UK10-B",
+    "item": "lavatory",
+    "bbox_m": [
+     2.7,
+     0.97,
+     3.3,
+     1.45
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [2.7, 0.97, 3.3, 1.45]"
+   },
+   {
+    "room": "LG-UK11-B",
+    "item": "shower",
+    "bbox_m": [
+     6.47,
+     -3.38,
+     7.37,
+     -1.88
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [6.47, -3.38, 7.37, -1.88]"
+   },
+   {
+    "room": "LG-UK11-B",
+    "item": "lavatory",
+    "bbox_m": [
+     7.7,
+     -3.53,
+     8.3,
+     -3.05
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [7.7, -3.53, 8.3, -3.05]"
+   },
+   {
+    "room": "LG-UK12-B",
+    "item": "shower",
+    "bbox_m": [
+     6.47,
+     1.12,
+     7.37,
+     2.62
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [6.47, 1.12, 7.37, 2.62]"
+   },
+   {
+    "room": "LG-UK12-B",
+    "item": "lavatory",
+    "bbox_m": [
+     7.7,
+     0.97,
+     8.3,
+     1.45
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [7.7, 0.97, 8.3, 1.45]"
+   },
+   {
+    "room": "LG-UK13-B",
+    "item": "shower",
+    "bbox_m": [
+     11.47,
+     -3.38,
+     12.37,
+     -1.88
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [11.47, -3.38, 12.37, -1.88]"
+   },
+   {
+    "room": "LG-UK13-B",
+    "item": "lavatory",
+    "bbox_m": [
+     12.7,
+     -3.53,
+     13.3,
+     -3.05
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [12.7, -3.53, 13.3, -3.05]"
+   },
+   {
+    "room": "LG-UK14-B",
+    "item": "shower",
+    "bbox_m": [
+     11.47,
+     1.12,
+     12.37,
+     2.62
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [11.47, 1.12, 12.37, 2.62]"
+   },
+   {
+    "room": "LG-UK14-B",
+    "item": "lavatory",
+    "bbox_m": [
+     12.7,
+     0.97,
+     13.3,
+     1.45
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [12.7, 0.97, 13.3, 1.45]"
+   },
+   {
+    "room": "LG-UK15-B",
+    "item": "lavatory",
+    "bbox_m": [
+     17.7,
+     -3.73,
+     18.3,
+     -3.25
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [17.7, -3.73, 18.3, -3.25]"
+   },
+   {
+    "room": "LG-UK16-B",
+    "item": "lavatory",
+    "bbox_m": [
+     17.7,
+     0.97,
+     18.3,
+     1.45
+    ],
+    "action": "fixed",
+    "reason": "inside a door approach / swing zone -> moved to [17.7, 0.97, 18.3, 1.45]"
+   }
+  ]
+ },
+ "structure": {
+  "max_clear_span_m": 9.0,
+  "governing_room": "LG-LOB",
+  "concept_system": "glulam beams on a 4.8 / 7.8 m Fibonacci grid",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [
+   "LG-KIT",
+   "LG-GK01-B",
+   "LG-GK02-B",
+   "LG-GK03-B",
+   "LG-GK04-B",
+   "LG-GK05-B",
+   "LG-GK06-B",
+   "LG-GK07-B",
+   "LG-GK08-B",
+   "LG-UK01-B",
+   "LG-UK02-B",
+   "LG-UK03-B",
+   "LG-UK04-B",
+   "LG-UK05-B",
+   "LG-UK06-B",
+   "LG-UK07-B",
+   "LG-UK08-B",
+   "LG-UK09-B",
+   "LG-UK10-B",
+   "LG-UK11-B",
+   "LG-UK12-B",
+   "LG-UK13-B",
+   "LG-UK14-B",
+   "LG-UK15-B",
+   "LG-UK16-B"
+  ],
+  "plumbing_core_centroid_m": [
+   0.4,
+   0.18
+  ],
+  "mechanical_rooms": [
+   "none scheduled: heat pump and battery to an exterior enclosure or the package energy room"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 949.4,
+   "yield_litres_per_100mm_rain": 80702.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 514.8,
+    "normal": [
+     0.0,
+     -0.387,
+     0.922
+    ]
+   },
+   {
+    "face": 1,
+    "area_m2": 514.8,
+    "normal": [
+     -0.0,
+     0.387,
+     0.922
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "clay plaster",
+   "assembly": "clay or lime plaster on mineral board / masonry",
+   "wui": "non-combustible finish",
+   "note": "vapour-open; breathable interior finish",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "oak",
+   "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+   "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+   "note": "reclaimed ranch oak only where arborist-approved",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "limestone",
+   "assembly": "clay or lime plaster on mineral board / masonry",
+   "wui": "non-combustible finish",
+   "note": "vapour-open; breathable interior finish",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "zinc standing seam",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry_components": {
+  "rectilinear": true,
+  "components": [
+   {
+    "principle": "Fibonacci module (0.6 m x 1,2,3,5,8,13,21)",
+    "component": "room dimensions, structural grid, skylight sizes",
+    "value": {
+     "room_dims_on_module_pct": 17.5,
+     "skylights": [
+      [
+       1.2,
+       1.2
+      ]
+     ]
+    },
+    "status": "applied to skylights and canopies; V46 room dimensions carried unchanged (module conformance reported, not imposed)"
+   },
+   {
+    "principle": "harmonic / golden proportion",
+    "component": "building envelope",
+    "value": {
+     "ratio": 3.375,
+     "nearest": "1:3",
+     "deviation_pct": 12.5
+    },
+    "status": "descriptive"
+   },
+   {
+    "principle": "vesica piscis",
+    "component": "entrance transoms and archways",
+    "value": [
+     {
+      "door": "D01",
+      "rise_m": 0.245,
+      "fits": true
+     },
+     {
+      "door": "D05",
+      "rise_m": 0.245,
+      "fits": true
+     },
+     {
+      "door": "D06",
+      "rise_m": 0.245,
+      "fits": true
+     },
+     {
+      "door": "D08",
+      "rise_m": 0.123,
+      "fits": true
+     }
+    ],
+    "status": "segmental vesica (arc radius = span) on every ground-floor exterior door that has head room"
+   },
+   {
+    "principle": "solar orientation (34.45 deg N)",
+    "component": "eave overhang over equator-facing glazing",
+    "value": {
+     "window": "W14",
+     "sill_m": 0.9,
+     "head_m": 2.4,
+     "eave_m": 6.6,
+     "gap_head_to_eave_m": 0.8,
+     "required_overhang_m": 0.447,
+     "provided_overhang_m": 0.6,
+     "winter_noon_sunlit_fraction": 1.0,
+     "ok": true,
+     "rule": "equator-facing facade: overhang shades the full window at summer-solstice noon (78.99 deg) and admits winter-solstice noon sun (32.11 deg)"
+    },
+    "status": "checked per type"
+   },
+   {
+    "principle": "mandala (Fibonacci radii 3.0/4.8/7.8/12.6 m, 8 spokes)",
+    "component": "arrival court paving and planting (L-101)",
+    "value": [
+     3.0,
+     4.8,
+     7.8,
+     12.6
+    ],
+    "status": "package landscape"
+   }
+  ]
+ },
+ "stacked_doors": [
+  {
+   "doors": [
+    "D07",
+    "D18"
+   ],
+   "at_xy": [
+    -3.0,
+    0.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D09",
+    "D19"
+   ],
+   "at_xy": [
+    1.5,
+    0.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D10",
+    "D20"
+   ],
+   "at_xy": [
+    6.5,
+    0.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D11",
+    "D21"
+   ],
+   "at_xy": [
+    11.5,
+    0.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D12",
+    "D22"
+   ],
+   "at_xy": [
+    16.5,
+    0.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D13",
+    "D23"
+   ],
+   "at_xy": [
+    22.5,
+    0.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D24",
+    "D46"
+   ],
+   "at_xy": [
+    -0.75,
+    -1.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D25",
+    "D47"
+   ],
+   "at_xy": [
+    -0.75,
+    1.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D26",
+    "D48"
+   ],
+   "at_xy": [
+    5.2,
+    -1.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D27",
+    "D49"
+   ],
+   "at_xy": [
+    5.2,
+    1.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D28",
+    "D50"
+   ],
+   "at_xy": [
+    10.2,
+    -1.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D29",
+    "D51"
+   ],
+   "at_xy": [
+    10.2,
+    1.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D30",
+    "D52"
+   ],
+   "at_xy": [
+    15.2,
+    -1.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D31",
+    "D53"
+   ],
+   "at_xy": [
+    15.2,
+    1.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D32",
+    "D54"
+   ],
+   "at_xy": [
+    21.0,
+    -1.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D33",
+    "D55"
+   ],
+   "at_xy": [
+    21.0,
+    1.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D34",
+    "D56"
+   ],
+   "at_xy": [
+    24.75,
+    -1.0
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D35",
+    "D57"
+   ],
+   "at_xy": [
+    24.75,
+    5.5
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D26a",
+    "D48a"
+   ],
+   "at_xy": [
+    5.2,
+    -3.5
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D26b",
+    "D48b"
+   ],
+   "at_xy": [
+    3.9,
+    -2.25
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D27a",
+    "D49a"
+   ],
+   "at_xy": [
+    5.2,
+    3.5
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D27b",
+    "D49b"
+   ],
+   "at_xy": [
+    3.9,
+    2.25
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D28a",
+    "D50a"
+   ],
+   "at_xy": [
+    10.2,
+    -3.5
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D28b",
+    "D50b"
+   ],
+   "at_xy": [
+    8.9,
+    -2.25
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D29a",
+    "D51a"
+   ],
+   "at_xy": [
+    10.2,
+    3.5
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D29b",
+    "D51b"
+   ],
+   "at_xy": [
+    8.9,
+    2.25
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D30a",
+    "D52a"
+   ],
+   "at_xy": [
+    15.2,
+    -3.5
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D30b",
+    "D52b"
+   ],
+   "at_xy": [
+    13.9,
+    -2.25
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D31a",
+    "D53a"
+   ],
+   "at_xy": [
+    15.2,
+    3.5
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D31b",
+    "D53b"
+   ],
+   "at_xy": [
+    13.9,
+    2.25
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D32a",
+    "D54a"
+   ],
+   "at_xy": [
+    21.0,
+    -3.7
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D32b",
+    "D54b"
+   ],
+   "at_xy": [
+    19.5,
+    -2.35
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D33a",
+    "D55a"
+   ],
+   "at_xy": [
+    21.0,
+    3.7
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  },
+  {
+   "doors": [
+    "D33b",
+    "D55b"
+   ],
+   "at_xy": [
+    19.5,
+    2.35
+   ],
+   "z_m": [
+    0.0,
+    3.4
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  }
+ ],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-100.svg",
+  "A-101.svg",
+  "A-200.svg",
+  "A-201.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg",
+  "A-501.svg",
+  "A-601.svg",
+  "A-602.svg"
+ ],
+ "model_dxf": "model.dxf",
+ "production": "production-l59.json"
+}

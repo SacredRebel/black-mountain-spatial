@@ -1,0 +1,1563 @@
+{
+ "schema": "bm-arch-drawings/1+l59",
+ "revision": "L59",
+ "id": "bm-l58/council/house",
+ "package": "bm-l58/council",
+ "name": "Octagonal council house",
+ "use": "community gathering / assembly (permit path per regulatory matrix)",
+ "source": "prototypes_l58.py (L58)",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 14.48528137423857,
+  "D_m": 19.28528137423857,
+  "levels": 1,
+  "floor_to_floor_m": 4.8,
+  "eave_m": 4.8,
+  "top_m": 9.6,
+  "roof": {
+   "type": "composite",
+   "items": [
+    {
+     "type": "pyramid",
+     "sides": 8,
+     "eave_circumradius": 7.839377789258259,
+     "overhang": 1.2,
+     "eave": 4.8,
+     "apex": 9.6,
+     "oculus_r": 1.2,
+     "rot_deg": 22.5
+    },
+    {
+     "type": "flat",
+     "poly": [
+      [
+       -3.3,
+       7.242640687119285
+      ],
+      [
+       3.3,
+       7.242640687119285
+      ],
+      [
+       3.3,
+       12.342640687119285
+      ],
+      [
+       -3.3,
+       12.342640687119285
+      ]
+     ],
+     "z": 3.6
+    }
+   ]
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 202.62,
+    "gross_m2": 202.62
+   }
+  ],
+  "total_rooms_m2": 202.62,
+  "roof_plan_m2": 265.78
+ },
+ "room_schedule": [
+  {
+   "id": "CH-HALL",
+   "name": "Council and gathering hall",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 173.82,
+   "schedule_m2": 173.82,
+   "dims_m": null,
+   "ceiling_m": 4.5,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "CH-WC",
+   "name": "Restrooms (accessible, all-gender)",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 14.4,
+   "schedule_m2": 14.4,
+   "dims_m": [
+    3.0,
+    4.8
+   ],
+   "ceiling_m": 4.5,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "CH-TEA",
+   "name": "Tea kitchen and chair store",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 14.4,
+   "schedule_m2": 14.4,
+   "dims_m": [
+    3.0,
+    4.8
+   ],
+   "ceiling_m": 4.5,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "CH-HALL",
+    "ext:front"
+   ],
+   "class": "public",
+   "leaf": "pair",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    0,
+    -7.2426
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D02",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "CH-HALL",
+    "ext:left"
+   ],
+   "class": "public",
+   "leaf": "pair",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -7.2426,
+    0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D03",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "CH-HALL",
+    "ext:right"
+   ],
+   "class": "double",
+   "leaf": "sliding",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    7.2426,
+    0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D04",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "CH-HALL",
+    "CH-WC"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -1.5,
+    7.2426
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D05",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "CH-HALL",
+    "CH-TEA"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    1.5,
+    7.2426
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    1
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  }
+ ],
+ "window_schedule": [
+  {
+   "id": "W01",
+   "room": "CH-HALL",
+   "level": 0,
+   "facade": "edge-0",
+   "width_m": 3.6,
+   "sill_m": 0.6,
+   "head_m": 2.7,
+   "height_m": 2.1,
+   "at_xy": [
+    5.1213,
+    5.1213
+   ],
+   "z_sill_m": 0.6,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W02",
+   "room": "CH-HALL",
+   "level": 0,
+   "facade": "edge-2",
+   "width_m": 3.6,
+   "sill_m": 0.6,
+   "head_m": 2.7,
+   "height_m": 2.1,
+   "at_xy": [
+    -5.1213,
+    5.1213
+   ],
+   "z_sill_m": 0.6,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W03",
+   "room": "CH-HALL",
+   "level": 0,
+   "facade": "edge-3",
+   "width_m": 4.8,
+   "sill_m": 2.7,
+   "head_m": 4.2,
+   "height_m": 1.5,
+   "at_xy": [
+    -7.2426,
+    0.0
+   ],
+   "z_sill_m": 2.7,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W04",
+   "room": "CH-HALL",
+   "level": 0,
+   "facade": "edge-4",
+   "width_m": 3.6,
+   "sill_m": 0.6,
+   "head_m": 2.7,
+   "height_m": 2.1,
+   "at_xy": [
+    -5.1213,
+    -5.1213
+   ],
+   "z_sill_m": 0.6,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W05",
+   "room": "CH-HALL",
+   "level": 0,
+   "facade": "edge-5",
+   "width_m": 4.8,
+   "sill_m": 2.7,
+   "head_m": 4.2,
+   "height_m": 1.5,
+   "at_xy": [
+    0.0,
+    -7.2426
+   ],
+   "z_sill_m": 2.7,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W06",
+   "room": "CH-HALL",
+   "level": 0,
+   "facade": "edge-6",
+   "width_m": 3.6,
+   "sill_m": 0.6,
+   "head_m": 2.7,
+   "height_m": 2.1,
+   "at_xy": [
+    5.1213,
+    -5.1213
+   ],
+   "z_sill_m": 0.6,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W07",
+   "room": "CH-HALL",
+   "level": 0,
+   "facade": "edge-7",
+   "width_m": 4.8,
+   "sill_m": 2.7,
+   "head_m": 4.2,
+   "height_m": 1.5,
+   "at_xy": [
+    7.2426,
+    0.0
+   ],
+   "z_sill_m": 2.7,
+   "glazing": "insulated, one tempered pane (WUI)"
+  }
+ ],
+ "skylight_schedule": [],
+ "entrance_schedule": [
+  {
+   "door": "D01",
+   "room": "CH-HALL",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D02",
+   "room": "CH-HALL",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D03",
+   "room": "CH-HALL",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "overhang_check": {
+  "window": "W01",
+  "sill_m": 0.6,
+  "head_m": 2.7,
+  "eave_m": 4.8,
+  "gap_head_to_eave_m": 2.1,
+  "required_overhang_m": 0.817,
+  "provided_overhang_m": 0.6,
+  "winter_noon_sunlit_fraction": 1.0,
+  "ok": false,
+  "rule": "equator-facing facade: overhang shades the full window at summer-solstice noon (78.99 deg) and admits winter-solstice noon sun (32.11 deg)"
+ },
+ "furniture": {
+  "CH-HALL": [
+   {
+    "kind": "seat",
+    "bbox_m": [
+     2.379,
+     1.195,
+     2.879,
+     1.695
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     1.937,
+     1.804,
+     2.437,
+     2.304
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     1.357,
+     2.283,
+     1.857,
+     2.783
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -2.162,
+     2.062,
+     -1.662,
+     2.562
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -2.677,
+     1.513,
+     -2.177,
+     2.013
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -3.039,
+     0.854,
+     -2.539,
+     1.354
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -3.039,
+     -1.354,
+     -2.539,
+     -0.854
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -2.677,
+     -2.013,
+     -2.177,
+     -1.513
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -2.162,
+     -2.562,
+     -1.662,
+     -2.062
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -1.527,
+     -2.964,
+     -1.027,
+     -2.464
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     0.677,
+     -3.103,
+     1.177,
+     -2.603
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     1.357,
+     -2.783,
+     1.857,
+     -2.283
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     1.937,
+     -2.304,
+     2.437,
+     -1.804
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     2.379,
+     -1.695,
+     2.879,
+     -1.195
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     3.682,
+     1.226,
+     4.182,
+     1.726
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     3.355,
+     1.904,
+     3.855,
+     2.404
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     2.913,
+     2.513,
+     3.413,
+     3.013
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     2.369,
+     3.034,
+     2.869,
+     3.534
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     1.74,
+     3.449,
+     2.24,
+     3.949
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -2.564,
+     3.255,
+     -2.064,
+     3.755
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -3.152,
+     2.786,
+     -2.652,
+     3.286
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -3.648,
+     2.219,
+     -3.148,
+     2.719
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -4.034,
+     1.572,
+     -3.534,
+     2.072
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -4.299,
+     0.867,
+     -3.799,
+     1.367
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -4.299,
+     -1.367,
+     -3.799,
+     -0.867
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -4.034,
+     -2.072,
+     -3.534,
+     -1.572
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -3.648,
+     -2.719,
+     -3.148,
+     -2.219
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -3.152,
+     -3.286,
+     -2.652,
+     -2.786
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -2.564,
+     -3.755,
+     -2.064,
+     -3.255
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -1.901,
+     -4.112,
+     -1.401,
+     -3.612
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -1.185,
+     -4.345,
+     -0.685,
+     -3.845
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     1.048,
+     -4.244,
+     1.548,
+     -3.744
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     1.74,
+     -3.949,
+     2.24,
+     -3.449
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     2.369,
+     -3.534,
+     2.869,
+     -3.034
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     2.913,
+     -3.013,
+     3.413,
+     -2.513
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     3.355,
+     -2.404,
+     3.855,
+     -1.904
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     3.682,
+     -1.726,
+     4.182,
+     -1.226
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     4.941,
+     1.238,
+     5.441,
+     1.738
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     4.683,
+     1.946,
+     5.183,
+     2.446
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     4.329,
+     2.612,
+     4.829,
+     3.112
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     3.887,
+     3.221,
+     4.387,
+     3.721
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     3.363,
+     3.763,
+     3.863,
+     4.263
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     2.77,
+     4.227,
+     3.27,
+     4.727
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     2.117,
+     4.603,
+     2.617,
+     5.103
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -2.273,
+     4.757,
+     -1.773,
+     5.257
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -2.95,
+     4.427,
+     -2.45,
+     4.927
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -3.575,
+     4.005,
+     -3.075,
+     4.505
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -4.134,
+     3.501,
+     -3.634,
+     4.001
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -4.619,
+     2.924,
+     -4.119,
+     3.424
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -5.018,
+     2.285,
+     -4.518,
+     2.785
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -5.324,
+     1.597,
+     -4.824,
+     2.097
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -5.532,
+     0.873,
+     -5.032,
+     1.373
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -5.532,
+     -1.373,
+     -5.032,
+     -0.873
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -5.324,
+     -2.097,
+     -4.824,
+     -1.597
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -5.018,
+     -2.785,
+     -4.518,
+     -2.285
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -4.619,
+     -3.424,
+     -4.119,
+     -2.924
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -4.134,
+     -4.001,
+     -3.634,
+     -3.501
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -3.575,
+     -4.505,
+     -3.075,
+     -4.005
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -2.95,
+     -4.927,
+     -2.45,
+     -4.427
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -2.273,
+     -5.257,
+     -1.773,
+     -4.757
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     -1.556,
+     -5.49,
+     -1.056,
+     -4.99
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     0.688,
+     -5.568,
+     1.188,
+     -5.068
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     1.419,
+     -5.386,
+     1.919,
+     -4.886
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     2.117,
+     -5.103,
+     2.617,
+     -4.603
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     2.77,
+     -4.727,
+     3.27,
+     -4.227
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     3.363,
+     -4.263,
+     3.863,
+     -3.763
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     3.887,
+     -3.721,
+     4.387,
+     -3.221
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     4.329,
+     -3.112,
+     4.829,
+     -2.612
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     4.683,
+     -2.446,
+     5.183,
+     -1.946
+    ]
+   },
+   {
+    "kind": "seat",
+    "bbox_m": [
+     4.941,
+     -1.738,
+     5.441,
+     -1.238
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     0,
+     0
+    ],
+    "r": 1.2
+   }
+  ],
+  "CH-WC": [
+   {
+    "kind": "turning-circle",
+    "c": [
+     -1.5,
+     9.642640687119284
+    ],
+    "r": 0.7625
+   },
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -2.8,
+     11.143,
+     -2.35,
+     11.843
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -0.7,
+     11.493,
+     -0.1,
+     11.973
+    ]
+   }
+  ],
+  "CH-TEA": [
+   {
+    "kind": "counter",
+    "bbox_m": [
+     0.2,
+     11.343,
+     2.8,
+     11.993
+    ]
+   },
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     2.35,
+     9.043,
+     2.95,
+     11.043
+    ]
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 0,
+  "items": 76,
+  "items_l58": 90,
+  "dropped": [],
+  "door_zone_conflicts": 0,
+  "counts": {
+   "fixed": 0,
+   "dropped": 14,
+   "added": 0,
+   "flag": 0
+  },
+  "log": [
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     -0.812,
+     -3.197,
+     -0.312,
+     -2.697
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     2.656,
+     0.496,
+     3.156,
+     0.996
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     2.656,
+     -0.996,
+     3.156,
+     -0.496
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     3.883,
+     0.5,
+     4.383,
+     1.0
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     3.883,
+     -1.0,
+     4.383,
+     -0.5
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     -0.812,
+     2.697,
+     -0.312,
+     3.197
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     -1.527,
+     2.464,
+     -1.027,
+     2.964
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     -1.185,
+     3.845,
+     -0.685,
+     4.345
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     -1.901,
+     3.612,
+     -1.401,
+     4.112
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     -1.556,
+     4.99,
+     -1.056,
+     5.49
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     0.677,
+     2.603,
+     1.177,
+     3.103
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     1.048,
+     3.744,
+     1.548,
+     4.244
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     1.419,
+     4.886,
+     1.919,
+     5.386
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   },
+   {
+    "room": "CH-HALL",
+    "item": "seat",
+    "bbox_m": [
+     0.688,
+     5.068,
+     1.188,
+     5.568
+    ],
+    "action": "dropped",
+    "reason": "radial aisle cleared through ring seating"
+   }
+  ]
+ },
+ "structure": {
+  "max_clear_span_m": 14.49,
+  "governing_room": "CH-HALL",
+  "concept_system": "glulam trusses or portal frames at 4.8 m centres",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [
+   "CH-WC",
+   "CH-TEA"
+  ],
+  "plumbing_core_centroid_m": [
+   0.0,
+   9.64
+  ],
+  "mechanical_rooms": [
+   "none scheduled: heat pump and battery to an exterior enclosure or the package energy room"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 265.8,
+   "yield_litres_per_100mm_rain": 22591.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 36.7,
+    "normal": [
+     0.432,
+     0.432,
+     0.791
+    ]
+   },
+   {
+    "face": 1,
+    "area_m2": 36.7,
+    "normal": [
+     0.0,
+     0.611,
+     0.791
+    ]
+   },
+   {
+    "face": 2,
+    "area_m2": 36.7,
+    "normal": [
+     -0.432,
+     0.432,
+     0.791
+    ]
+   },
+   {
+    "face": 3,
+    "area_m2": 36.7,
+    "normal": [
+     -0.611,
+     0.0,
+     0.791
+    ]
+   },
+   {
+    "face": 4,
+    "area_m2": 36.7,
+    "normal": [
+     -0.432,
+     -0.432,
+     0.791
+    ]
+   },
+   {
+    "face": 5,
+    "area_m2": 36.7,
+    "normal": [
+     0.0,
+     -0.611,
+     0.791
+    ]
+   },
+   {
+    "face": 6,
+    "area_m2": 36.7,
+    "normal": [
+     0.432,
+     -0.432,
+     0.791
+    ]
+   },
+   {
+    "face": 7,
+    "area_m2": 36.7,
+    "normal": [
+     0.611,
+     -0.0,
+     0.791
+    ]
+   },
+   {
+    "face": 8,
+    "area_m2": 33.7,
+    "normal": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "rammed earth",
+   "assembly": "stabilised rammed earth or earth block, insulated cavity",
+   "wui": "non-combustible",
+   "note": "thermal mass; engineered mix and seismic reinforcement required",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "oak glulam",
+   "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+   "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+   "note": "reclaimed ranch oak only where arborist-approved",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "zinc standing seam",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "limestone",
+   "assembly": "clay or lime plaster on mineral board / masonry",
+   "wui": "non-combustible finish",
+   "note": "vapour-open; breathable interior finish",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "insulated glazing",
+   "assembly": "insulated glazing, one tempered pane (WUI); greenhouse: tempered glass or twin-wall polycarbonate per occupancy",
+   "wui": "tempered / fire-rated glazing per Title 24 Part 7",
+   "note": "bird-safe frit on large panes",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry_components": {
+  "rectilinear": false,
+  "components": [
+   {
+    "principle": "Fibonacci module (0.6 m x 1,2,3,5,8,13,21)",
+    "component": "room dimensions, structural grid, skylight sizes",
+    "value": {
+     "room_dims_on_module_pct": 100.0,
+     "skylights": []
+    },
+    "status": "applied to skylights and canopies; V46 room dimensions carried unchanged (module conformance reported, not imposed)"
+   },
+   {
+    "principle": "harmonic / golden proportion",
+    "component": "building envelope",
+    "value": {
+     "ratio": 1.3314,
+     "nearest": "1:sqrt2",
+     "deviation_pct": -5.86
+    },
+    "status": "descriptive"
+   },
+   {
+    "principle": "vesica piscis",
+    "component": "entrance transoms and archways",
+    "value": [
+     {
+      "door": "D01",
+      "rise_m": 0.245,
+      "fits": true
+     },
+     {
+      "door": "D02",
+      "rise_m": 0.245,
+      "fits": true
+     },
+     {
+      "door": "D03",
+      "rise_m": 0.245,
+      "fits": true
+     }
+    ],
+    "status": "segmental vesica (arc radius = span) on every ground-floor exterior door that has head room"
+   },
+   {
+    "principle": "solar orientation (34.45 deg N)",
+    "component": "eave overhang over equator-facing glazing",
+    "value": {
+     "window": "W01",
+     "sill_m": 0.6,
+     "head_m": 2.7,
+     "eave_m": 4.8,
+     "gap_head_to_eave_m": 2.1,
+     "required_overhang_m": 0.817,
+     "provided_overhang_m": 0.6,
+     "winter_noon_sunlit_fraction": 1.0,
+     "ok": false,
+     "rule": "equator-facing facade: overhang shades the full window at summer-solstice noon (78.99 deg) and admits winter-solstice noon sun (32.11 deg)"
+    },
+    "status": "checked per type"
+   },
+   {
+    "principle": "mandala (Fibonacci radii 3.0/4.8/7.8/12.6 m, 8 spokes)",
+    "component": "arrival court paving and planting (L-101)",
+    "value": [
+     3.0,
+     4.8,
+     7.8,
+     12.6
+    ],
+    "status": "package landscape"
+   },
+   {
+    "principle": "polygonal archetype (hexagon / octagon / seed of life)",
+    "component": "plan, roof and seating",
+    "value": {
+     "construction": "octagon cut from a 14.49 m square (side = s/(1+sqrt2) = 6.0 m, 10F); seating rings r 3.0 / 4.2 / 5.4 m with four 1.2 m cross aisles",
+     "hall_m2": 173.82,
+     "max_diagonal_m": 15.68,
+     "exit_separation_m": 10.24,
+     "occupant_load_unconcentrated": 125,
+     "seats_drawn": 84,
+     "eave_m": 4.8,
+     "apex_m": 9.6,
+     "oculus_r_m": 1.2,
+     "note": "occupant load at 1.39 m2/person (CBC Table 1004.5, unconcentrated assembly); two exits, separation >= 1/2 diagonal (unsprinklered). Fire sprinklers expected; confirm with VCFD."
+    },
+    "status": "L58 prototype"
+   }
+  ]
+ },
+ "stacked_doors": [],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-100.svg",
+  "A-200.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg",
+  "A-601.svg",
+  "A-602.svg"
+ ],
+ "model_dxf": "model.dxf",
+ "production": "production-l59.json"
+}

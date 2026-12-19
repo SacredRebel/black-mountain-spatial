@@ -1,0 +1,567 @@
+{
+ "schema": "bm-arch-drawings/1+l59",
+ "revision": "L59",
+ "id": "bm-program/h-packing/shed",
+ "package": "bm-program/h-market-farm",
+ "name": "Packing and processing shed",
+ "use": "food processing",
+ "source": "phase1-massing-v46.json @ 9b17b42",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 23.33,
+  "D_m": 12.0,
+  "levels": 1,
+  "floor_to_floor_m": 5.0,
+  "eave_m": 4.8,
+  "top_m": 7.8,
+  "roof": {
+   "type": "shed"
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 280.01,
+    "gross_m2": 280.01
+   }
+  ],
+  "total_rooms_m2": 280.01,
+  "roof_plan_m2": 323.8
+ },
+ "room_schedule": [
+  {
+   "id": "PK-03",
+   "name": "Dispatch dock (covered loading)",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 40.01,
+   "schedule_m2": 40.0,
+   "dims_m": [
+    3.33,
+    12.0
+   ],
+   "ceiling_m": 4.5,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "PK-01",
+   "name": "Wash and pack line",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 180.0,
+   "schedule_m2": 180.0,
+   "dims_m": [
+    15.0,
+    12.0
+   ],
+   "ceiling_m": 4.5,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "PK-04",
+   "name": "Cold room 1",
+   "level": 0,
+   "kind": "cold",
+   "area_m2": 20.0,
+   "schedule_m2": 20.0,
+   "dims_m": [
+    5.0,
+    4.0
+   ],
+   "ceiling_m": 4.5,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "PK-05",
+   "name": "Cold room 2",
+   "level": 0,
+   "kind": "cold",
+   "area_m2": 20.0,
+   "schedule_m2": 20.0,
+   "dims_m": [
+    5.0,
+    4.0
+   ],
+   "ceiling_m": 4.5,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "PK-06",
+   "name": "Cold room 3",
+   "level": 0,
+   "kind": "cold",
+   "area_m2": 20.0,
+   "schedule_m2": 20.0,
+   "dims_m": [
+    5.0,
+    4.0
+   ],
+   "ceiling_m": 4.5,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": "bm-program/h-packing/shed:D01",
+   "level": 0,
+   "between": [
+    "PK-01",
+    "ext:front"
+   ],
+   "class": "double",
+   "leaf": "hinged",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -0.833,
+    -6.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0,
+    -1
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D02",
+   "source_id": "bm-program/h-packing/shed:D02",
+   "level": 0,
+   "between": [
+    "PK-01",
+    "PK-03"
+   ],
+   "class": "double",
+   "leaf": "strip curtain",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    -8.333,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D03",
+   "source_id": "bm-program/h-packing/shed:D03",
+   "level": 0,
+   "between": [
+    "PK-03",
+    "ext:left"
+   ],
+   "class": "vehicle",
+   "leaf": "roller",
+   "clear_width_m": 3.6,
+   "clear_height_m": 4.3,
+   "at_xy": [
+    -11.667,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1,
+    0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D04",
+   "source_id": "bm-program/h-packing/shed:D04",
+   "level": 0,
+   "between": [
+    "PK-01",
+    "PK-04"
+   ],
+   "class": "standard",
+   "leaf": "insulated",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    6.667,
+    -4.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D05",
+   "source_id": "bm-program/h-packing/shed:D05",
+   "level": 0,
+   "between": [
+    "PK-01",
+    "PK-05"
+   ],
+   "class": "standard",
+   "leaf": "insulated",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    6.667,
+    0.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D06",
+   "source_id": "bm-program/h-packing/shed:D06",
+   "level": 0,
+   "between": [
+    "PK-01",
+    "PK-06"
+   ],
+   "class": "standard",
+   "leaf": "insulated",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "at_xy": [
+    6.667,
+    4.0
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1,
+    0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  }
+ ],
+ "window_schedule": [
+  {
+   "id": "W01",
+   "room": "PK-01",
+   "level": 0,
+   "facade": "front",
+   "width_m": 6.0,
+   "sill_m": 2.4,
+   "head_m": 3.2,
+   "height_m": 0.8,
+   "at_xy": [
+    -0.83,
+    -6.0
+   ],
+   "z_sill_m": 2.4,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W02",
+   "room": "PK-01",
+   "level": 0,
+   "facade": "back",
+   "width_m": 6.0,
+   "sill_m": 2.4,
+   "head_m": 3.2,
+   "height_m": 0.8,
+   "at_xy": [
+    -0.83,
+    6.0
+   ],
+   "z_sill_m": 2.4,
+   "glazing": "insulated, one tempered pane (WUI)"
+  }
+ ],
+ "skylight_schedule": [],
+ "entrance_schedule": [
+  {
+   "door": "D01",
+   "room": "PK-01",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D03",
+   "room": "PK-03",
+   "main": false,
+   "clear_width_m": 3.6,
+   "clear_height_m": 4.3,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.482,
+    "fits": false
+   },
+   "canopy": {
+    "width_m": 4.8,
+    "depth_m": 1.2,
+    "soffit_z_m": 4.35
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "overhang_check": {
+  "window": "W01",
+  "sill_m": 2.4,
+  "head_m": 3.2,
+  "eave_m": 4.8,
+  "gap_head_to_eave_m": 1.6,
+  "required_overhang_m": 0.467,
+  "provided_overhang_m": 0.6,
+  "winter_noon_sunlit_fraction": 1.0,
+  "ok": true,
+  "rule": "equator-facing facade: overhang shades the full window at summer-solstice noon (78.99 deg) and admits winter-solstice noon sun (32.11 deg)"
+ },
+ "furniture": {
+  "PK-04": [
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     7.467,
+     -2.72,
+     10.867,
+     -2.12
+    ]
+   }
+  ],
+  "PK-05": [
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     7.467,
+     1.28,
+     10.867,
+     1.88
+    ]
+   }
+  ],
+  "PK-06": [
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     7.467,
+     5.28,
+     10.867,
+     5.88
+    ]
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 5,
+  "items": 3,
+  "items_l58": 3,
+  "dropped": [],
+  "door_zone_conflicts": 0,
+  "counts": {
+   "fixed": 0,
+   "dropped": 0,
+   "added": 0,
+   "flag": 0
+  },
+  "log": []
+ },
+ "structure": {
+  "max_clear_span_m": 12.0,
+  "governing_room": "PK-01",
+  "concept_system": "glulam beams on a 4.8 / 7.8 m Fibonacci grid",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [
+   "PK-01"
+  ],
+  "plumbing_core_centroid_m": [
+   -0.83,
+   0.0
+  ],
+  "mechanical_rooms": [
+   "none scheduled: heat pump and battery to an exterior enclosure or the package energy room"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 323.8,
+   "yield_litres_per_100mm_rain": 27523.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 333.5,
+    "normal": [
+     -0.0,
+     0.239,
+     0.971
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "cedar board-and-batten",
+   "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+   "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+   "note": "reclaimed ranch oak only where arborist-approved",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "insulated steel frame",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "zinc",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "glass",
+   "assembly": "insulated glazing, one tempered pane (WUI); greenhouse: tempered glass or twin-wall polycarbonate per occupancy",
+   "wui": "tempered / fire-rated glazing per Title 24 Part 7",
+   "note": "bird-safe frit on large panes",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry_components": {
+  "rectilinear": true,
+  "components": [
+   {
+    "principle": "Fibonacci module (0.6 m x 1,2,3,5,8,13,21)",
+    "component": "room dimensions, structural grid, skylight sizes",
+    "value": {
+     "room_dims_on_module_pct": 30.0,
+     "skylights": []
+    },
+    "status": "applied to skylights and canopies; V46 room dimensions carried unchanged (module conformance reported, not imposed)"
+   },
+   {
+    "principle": "harmonic / golden proportion",
+    "component": "building envelope",
+    "value": {
+     "ratio": 1.9445,
+     "nearest": "1:2",
+     "deviation_pct": -2.78
+    },
+    "status": "descriptive"
+   },
+   {
+    "principle": "vesica piscis",
+    "component": "entrance transoms and archways",
+    "value": [
+     {
+      "door": "D01",
+      "rise_m": 0.245,
+      "fits": true
+     },
+     {
+      "door": "D03",
+      "rise_m": 0.482,
+      "fits": false
+     }
+    ],
+    "status": "segmental vesica (arc radius = span) on every ground-floor exterior door that has head room"
+   },
+   {
+    "principle": "solar orientation (34.45 deg N)",
+    "component": "eave overhang over equator-facing glazing",
+    "value": {
+     "window": "W01",
+     "sill_m": 2.4,
+     "head_m": 3.2,
+     "eave_m": 4.8,
+     "gap_head_to_eave_m": 1.6,
+     "required_overhang_m": 0.467,
+     "provided_overhang_m": 0.6,
+     "winter_noon_sunlit_fraction": 1.0,
+     "ok": true,
+     "rule": "equator-facing facade: overhang shades the full window at summer-solstice noon (78.99 deg) and admits winter-solstice noon sun (32.11 deg)"
+    },
+    "status": "checked per type"
+   },
+   {
+    "principle": "mandala (Fibonacci radii 3.0/4.8/7.8/12.6 m, 8 spokes)",
+    "component": "arrival court paving and planting (L-101)",
+    "value": [
+     3.0,
+     4.8,
+     7.8,
+     12.6
+    ],
+    "status": "package landscape"
+   }
+  ]
+ },
+ "stacked_doors": [],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-100.svg",
+  "A-200.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg",
+  "A-601.svg",
+  "A-602.svg"
+ ],
+ "model_dxf": "model.dxf",
+ "production": "production-l59.json"
+}
