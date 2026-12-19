@@ -206,6 +206,7 @@ import {MapControls} from 'three/addons/controls/MapControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {readStudyPack, studyPackURL} from './study-pack.mjs';
 import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
+import {characterFromHash,visitorLook,buildVisitor} from './visitor.mjs';
 const T0 = performance.now();
 {
 const $ = id => document.getElementById(id);
@@ -809,6 +810,8 @@ fly.enableDamping = true; fly.maxPolarAngle = Math.PI*0.47; fly.minDistance = 25
 { const [ax,az]=S(T.spawn.x-600, T.spawn.y-900); fly.target.set(ax, hAt(T.spawn.x-600,T.spawn.y-900), az); camera.position.set(ax+1600, 2300, az+2400); fly.update(); }
 let mode='fly', yaw=0, pitch=0, walkPos={x:0,y:0,z:0}, keys={}, inside=null, floorN=0, guide=null, run=false;
 const EYE=1.7;
+// the visitor's own figure in Walk: appearance only, from the Playground's #character= card; a plain neutral figure without one
+const visitor=buildVisitor(THREE, visitorLook(characterFromHash(location.hash))); visitor.visible=false; scene.add(visitor);
 let studies = null;
 let studySession = null;
 let studyRequest = 0;
@@ -925,6 +928,7 @@ function setMode(m){
   $('hud').style.display = m==='fly'?'none':'block'; $('here').style.display = m==='fly'?'none':'block';
   $('joy').style.display = (m==='walk' && mobile)?'block':'none';
   scene.fog.near = m==='fly'?2500:350; scene.fog.far = m==='fly'?11000:4500; camera.near = m==='fly'?1:0.1; camera.updateProjectionMatrix();
+  visitor.visible=false;
   if (m==='fly'){ if (document.pointerLockElement) document.exitPointerLock(); exitBuilding(true);
     const [sx,sz]=S(walkPos.x,walkPos.y); fly.target.set(sx, walkPos.z, sz); camera.position.set(sx+260, walkPos.z+320, sz+380); fly.update(); }
 }
@@ -1074,7 +1078,7 @@ function stepWalk(dt){
       const scale=Math.max(1,Math.hypot(f,s_));
       study.physics.move(study.position,mvx/scale,-mvy/scale);
       studies.updateLighting();
-      camera.position.copy(study.position);
+      visitor.visible=false; camera.position.copy(study.position);
       camera.position.y+=seated?1.2:EYE;
       fwd.set(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
       camera.lookAt(camera.position.clone().add(fwd));
@@ -1089,6 +1093,10 @@ function stepWalk(dt){
   walkPos.z += (target-walkPos.z)*Math.min(1, dt*10);
   if (g.b && !inside && g.b.det){ inside=g.b; floorN=0; renderFloor(); } else if (!g.b && inside){ inside=null; renderFloor(); }
   const [sx,sz]=S(walkPos.x,walkPos.y); camera.position.set(sx, walkPos.z+EYE, sz);
+  // outdoors the view stands 3.2 m (4.6 m on a tall screen) behind the figure so the visitor sees it; indoors (close walls) it stays first person
+  visitor.visible=!inside;
+  if (visitor.visible){ visitor.position.set(sx, walkPos.z, sz); visitor.rotation.y=yaw;
+    const back=camera.aspect<1?4.6:3.2, bx=sx+Math.sin(yaw)*back, bz=sz+Math.cos(yaw)*back, [mx,my]=M(bx,bz); camera.position.set(bx, Math.max(walkPos.z+EYE+.6, hAt(mx,my)+.8), bz); }
   fwd.set(-Math.sin(yaw)*Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw)*Math.cos(pitch)); camera.lookAt(camera.position.clone().add(fwd));
   nearDoor=null;
   if (!inside) for (const b of T.buildings){ if (!b.enterable || !inScen(b)) continue; const [u,v]=local(b,walkPos.x,walkPos.y);
@@ -1254,7 +1262,7 @@ let si=2; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localS
 applyScenario(si); renderPins(); void configureStudies();
 $('loading').style.display='none'; const READY = performance.now();
 requestAnimationFrame(frame);
-window.__twin = {renderer, scene, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, get mode(){return mode}, get walkPos(){return walkPos}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
+window.__twin = {renderer, scene, visitor, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, get mode(){return mode}, get walkPos(){return walkPos}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
 }
 </script>
 </body>
