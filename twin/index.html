@@ -87,7 +87,7 @@ body.in-study :is(#mini,#left,#right,#layersBtn,#scenDesc,#top,#bottom){visibili
 </details>
 
 <style>
-#left{top:190px;left:12px;width:290px;max-height:calc(100% - 450px);overflow:auto;padding:10px 12px}
+#left{top:252px;left:12px;width:290px;max-height:calc(100% - 512px);overflow:auto;padding:10px 12px}
 #left details{border-top:1px solid var(--line);padding:6px 0}
 #left details:first-of-type{border-top:0}
 #left summary{cursor:pointer;font-weight:700;padding:4px 0;list-style:none;display:flex;justify-content:space-between}
@@ -101,6 +101,10 @@ body.in-study :is(#mini,#left,#right,#layersBtn,#scenDesc,#top,#bottom){visibili
 
 <style>
 #right{top:12px;right:12px;width:340px;max-height:calc(100% - 120px);display:flex;flex-direction:column}
+/* 761–1339 px: the phase tabs (≈620 px) do not fit between the header and the right panel, so they sit right of the header
+   and scroll sideways if needed; the right panel moves below them. Nothing hidden. */
+@media(min-width:761px) and (max-width:1339px){#scen{left:364px;transform:none;max-width:calc(100% - 376px);overflow-x:auto;scrollbar-width:thin}
+  #scenDesc{left:364px;right:12px;transform:none;max-width:none}#right{top:176px;max-height:calc(100% - 284px)}}
 .tabs{display:flex;border-bottom:1px solid var(--line)}
 .tabs button{flex:1;border:0;background:none;padding:10px 6px;min-height:44px;color:var(--dim);font-weight:600}
 .tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
@@ -173,19 +177,19 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 #dlg textarea{min-height:110px;resize:vertical}
 #dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 @media(max-width:760px){
-  #top{top:8px;left:8px;max-width:calc(100% - 100px);padding:7px 10px}#top .small{display:none}#top h1{font-size:15px}
+  #top{top:8px;left:8px;max-width:calc(100% - 100px);padding:7px 10px}#top .small{display:none}#top h1{font-size:15px}#top .back{margin-top:3px}
   #layersBtn{top:8px!important}
-  #scen{top:64px;left:8px;right:8px;transform:none;overflow-x:auto}
+  #scen{top:116px;left:8px;right:8px;transform:none;overflow-x:auto}
   #scen button{padding:6px 9px;font-size:13px}
   #scenDesc{display:none}#mini{display:none}
-  #left{display:none}#left.open{display:block;top:116px;left:8px;right:8px;width:auto;max-height:50%}
+  #left{display:none}#left.open{display:block;top:168px;left:8px;right:8px;width:auto;max-height:50%}
   #right{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:46%}
   #right.collapsed .tabbody{display:none}
   #bottom{left:8px;right:8px;transform:none;max-width:none;bottom:6px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
   #bottom .btn{flex:none}#bottom select{flex:none;max-width:120px}
-  #here{bottom:auto;top:116px}
+  #here{bottom:auto;top:168px}
   #prompt{top:auto;bottom:130px}
-  #floor{right:8px;bottom:auto;top:160px;flex-wrap:wrap}
+  #floor{right:8px;bottom:auto;top:212px;flex-wrap:wrap}
   #joy{bottom:120px}
 }
 </style>
