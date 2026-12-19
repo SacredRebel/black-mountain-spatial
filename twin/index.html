@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* data/… paths are relative to /twin/: opened as /twin (no slash) they would resolve to /data/… and 404, so add the slash before anything loads */if(!/(\/|\.html?)$/.test(location.pathname))history.replaceState(null,'',location.pathname+'/'+location.search+location.hash);</script>
+<script>/* inside a frame (the Playground's Lemuria page) its own bar is the way back: hide links that would load the Playground inside itself */try{if(top!==self)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Mountain living twin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,6 +34,7 @@ h2{font-size:15px;margin:0 0 6px;font-weight:700}
 <style>
 #top{top:12px;left:12px;padding:12px 14px;max-width:340px}
 #top .links{margin-top:8px}#top .links a{color:var(--gold)}
+#top .back{margin-top:8px;font-size:13px;font-weight:600}#top .back a{color:var(--gold)}.framed .no-frame{display:none}
 #top .tag{display:inline-block;margin-top:6px;font-size:12px;color:#1b1406;background:var(--gold);border-radius:6px;padding:1px 7px;font-weight:600}
 #scen{top:12px;left:50%;transform:translateX(-50%);padding:5px;display:flex;gap:4px}
 #scen button{flex:none;border:0;background:transparent;border-radius:10px;padding:8px 12px;min-height:40px;color:var(--dim);font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:7px}
@@ -55,7 +57,8 @@ body.in-study :is(#mini,#left,#right,#layersBtn,#scenDesc,#top,#bottom){visibili
   <h1>Black Mountain Ranch · living twin</h1>
   <div class="small">3,380 acres · 63 parcels · Upper Ojai, Ventura County. Mapped ground (USGS 3DEP, county record); displayed structures are concepts. Existing building inventory incomplete.</div>
   <span class="tag">Proposal · not surveyed · not entitled</span><div><a style="color:var(--gold)" href="explore.html">Text-based explorer</a></div>
-  <div class="small links">Part of Lemuria: <a href="https://lemuria.life/black-mountain">land plan</a> · <a href="https://playground-app-main.vercel.app/node/black-mountain-ranch">Playground globe</a> · <a href="https://lemuria-worlds.vercel.app/worlds/black-mountain">Lemuria Worlds</a></div>
+  <div class="back no-frame"><a href="https://playground-app-main.vercel.app/enter/lemuria">← Back to the Lemuria dashboard</a></div>
+  <div class="small links">Part of Lemuria: <a href="https://lemuria.life/black-mountain">land plan</a><span class="no-frame"> · <a href="https://playground-app-main.vercel.app/node/black-mountain-ranch">Playground globe</a></span> · <a href="https://lemuria-worlds.vercel.app/worlds/black-mountain">Lemuria Worlds</a></div>
 </header>
 <nav id="scen" class="panel" aria-label="Scenario"></nav>
 <div id="scenDesc" class="panel"></div>
