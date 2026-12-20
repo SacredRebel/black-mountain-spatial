@@ -327,3 +327,8 @@ dependency graph of every production.
 cd production && BMPROD_SKIP_GL_PROBE=1 ~/.venv-bpy/bin/python -m pytest -q tests   # unit tests, no Blender needed
 ~/.venv-bpy/bin/python -m bmprod run fixture-pavilion                               # full pipeline on the synthetic fixture
 ```
+
+## Optional Atlas review workflow
+
+Use the [Atlas guide](ATLAS.md) for private image posing, depth rounds, one-shot
+films, Gaussian splats and camera export. Regular runs never submit Atlas jobs.
