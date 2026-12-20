@@ -214,6 +214,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {readStudyPack, studyPackURL} from './study-pack.mjs';
 import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 import {characterFromHash,visitorLook,buildVisitor} from './visitor.mjs';
+import {L59,architectureContext,captureReturn,resolveReturn} from './l59-map-context.mjs';
 const T0 = performance.now();
 {
 const $ = id => document.getElementById(id);
@@ -761,8 +762,15 @@ function inspectBuilding(b){
    <dt>Permit path</dt><dd>${esc(b.permit_path)}</dd>${svc(b)}${b.rooms.length?`<dt>Rooms</dt><dd>${esc(b.rooms.join(', '))}</dd>`:''}</dl>
    ${b.vhfhsz?'<span class="chip warn">Very High fire zone: Ch. 7A materials, 100-ft fuel modification</span>':''}${b.landslide?'<span class="chip warn">On a mapped landslide deposit: geotechnical study first</span>':''}${b.oak?'<span class="chip warn">Sits in mapped oak woodland: Tree Protection review</span>':''}
    <div class="small" style="margin-top:6px">Conceptual massing placed by script on the territory's gentle ground — not a design, not surveyed, not entitled.</div></div>
-   ${b.enterable?'<button class="btn gold" id="b-enter">Walk inside</button>':''} <button class="btn" id="b-note">Add a note here</button>`;
-  if (b.enterable) $('b-enter').onclick = () => enterBuilding(b);
+   ${b.enterable?'<button class="btn gold" id="b-enter">Walk inside massing</button>':''} <button class="btn" id="b-note">Add a note here</button>`;
+  const arch=architectureContext(b,L59);
+   const panel=document.createElement('div'); panel.className='card'; panel.id='l59-architecture';
+   const heading=document.createElement('h3'); heading.textContent='L59 architecture · territory reference'; panel.append(heading);
+   const note=document.createElement('p'); note.className='small'; note.textContent=arch.representation+' · no verified instance or detailed model assignment. Territory references are not siting approvals.'; panel.append(note);
+   const refs=document.createElement('p'); refs.className='small'; refs.textContent='Concepts: '+(arch.concepts.join(', ')||'None registered for territory')+'. Drawing types: '+(arch.types.map(t=>t.id+(t.alternative?' (alternative)':'')).join(', ')||'None registered'); panel.append(refs);
+   if(arch.unplaced.length){const p=document.createElement('p');p.className='small';p.textContent='Unplaced studies: '+arch.unplaced.map(t=>t.id).join(', ');panel.append(p);}
+   const study=document.createElement('button');study.type='button';study.className='btn';study.textContent='Browse separate unplaced model studies';study.onclick=()=>{if(!$('study-ui').hidden){$('study-ui').open=true;$('study-destination').focus();}else{study.textContent='Study pack unavailable; massing retained';}};panel.append(study);$('b-ins').append(panel);
+   if (b.enterable) $('b-enter').onclick = () => enterBuilding(b);
   $('b-note').onclick = () => { if (inScen(b)) openNote(b.x, b.y, b.id); };
   showTab('ins');
 }
@@ -847,7 +855,11 @@ function leaveStudy(message='Returned to recorded terrain.') {
   $('study-waypoints').hidden=true;
   $('study-controls').hidden=true;
   $('study-status').textContent=message;
-  if (session.entered) startWalk(T.spawn.x,T.spawn.y,T.spawn.heading);
+  if (session.entered) {
+     const saved=resolveReturn(T,SCN[scenIdx],session.returnTo);
+     if(saved){setMode('fly');flyTo(saved.x,saved.y);inspectBuilding(T.buildings.find(b=>b.id===saved.id));}
+     else startWalk(T.spawn.x,T.spawn.y,T.spawn.heading);
+   }
 }
 function usesSoftwareGraphics() {
   const context=renderer.getContext();
@@ -891,7 +903,7 @@ async function configureStudies() {
       if (!site) return;
       if (studySession) leaveStudy();
       const request=++studyRequest;
-      studySession={entered:false};
+      studySession={entered:false,returnTo:captureReturn(T,SCN[scenIdx],$('b-ins').querySelector('[data-guide-object]')?.dataset.guideObject)};
       clearStudyInteraction();
       $('study-enter').disabled=true;
       $('study-return').hidden=false;
