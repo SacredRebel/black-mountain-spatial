@@ -1,0 +1,942 @@
+{
+ "schema": "bm-arch-production/1",
+ "revision": "L60",
+ "id": "bm-program/h-greenhouses/gh2",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "floors": [
+  {
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "slab_thickness_m": 0.3,
+   "ceiling_z_m": 2.3,
+   "rooms": [
+    {
+     "id": "GH-02",
+     "kind": "room",
+     "poly_m": [
+      [
+       -15.625,
+       -4.8
+      ],
+      [
+       15.625,
+       -4.8
+      ],
+      [
+       15.625,
+       4.8
+      ],
+      [
+       -15.625,
+       4.8
+      ]
+     ],
+     "area_m2": 300.0,
+     "is_floor": true
+    }
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": 0,
+   "a": [
+    -15.625,
+    -4.8
+   ],
+   "b": [
+    15.625,
+    -4.8
+   ],
+   "z0_m": 0.0,
+   "z1_m": 2.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "GH-02"
+   ],
+   "material": "galvanised steel hoops"
+  },
+  {
+   "level": 0,
+   "a": [
+    15.625,
+    -4.8
+   ],
+   "b": [
+    15.625,
+    4.8
+   ],
+   "z0_m": 0.0,
+   "z1_m": 2.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "GH-02"
+   ],
+   "material": "galvanised steel hoops"
+  },
+  {
+   "level": 0,
+   "a": [
+    15.625,
+    4.8
+   ],
+   "b": [
+    -15.625,
+    4.8
+   ],
+   "z0_m": 0.0,
+   "z1_m": 2.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "GH-02"
+   ],
+   "material": "galvanised steel hoops"
+  },
+  {
+   "level": 0,
+   "a": [
+    -15.625,
+    4.8
+   ],
+   "b": [
+    -15.625,
+    -4.8
+   ],
+   "z0_m": 0.0,
+   "z1_m": 2.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "GH-02"
+   ],
+   "material": "galvanised steel hoops"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D01",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -15.625,
+    0.0
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "GH-02",
+    "ext:left"
+   ],
+   "source_id": "bm-program/h-greenhouses/gh2:D01"
+  },
+  {
+   "id": "D02",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    15.625,
+    0.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "GH-02",
+    "ext:right"
+   ],
+   "source_id": "bm-program/h-greenhouses/gh2:D02"
+  },
+  {
+   "id": "W01",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    0.0,
+    -4.8
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 30.85,
+   "z0_m": 0.0,
+   "z1_m": 2.3,
+   "room": "GH-02"
+  },
+  {
+   "id": "W02",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    0.0,
+    4.8
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 30.85,
+   "z0_m": 0.0,
+   "z1_m": 2.3,
+   "room": "GH-02"
+  },
+  {
+   "id": "W03",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -15.625,
+    0.0
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 9.2,
+   "z0_m": 0.0,
+   "z1_m": 2.3,
+   "room": "GH-02"
+  },
+  {
+   "id": "W04",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    15.625,
+    0.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 9.2,
+   "z0_m": 0.0,
+   "z1_m": 2.3,
+   "room": "GH-02"
+  }
+ ],
+ "roof_faces": [
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -16.225,
+     -4.8,
+     2.6
+    ],
+    [
+     16.225,
+     -4.8,
+     2.6
+    ],
+    [
+     16.225,
+     -4.4346,
+     3.3654
+    ],
+    [
+     -16.225,
+     -4.4346,
+     3.3654
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -16.225,
+     -4.4346,
+     3.3654
+    ],
+    [
+     16.225,
+     -4.4346,
+     3.3654
+    ],
+    [
+     16.225,
+     -3.3941,
+     4.0142
+    ],
+    [
+     -16.225,
+     -3.3941,
+     4.0142
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -16.225,
+     -3.3941,
+     4.0142
+    ],
+    [
+     16.225,
+     -3.3941,
+     4.0142
+    ],
+    [
+     16.225,
+     -1.8369,
+     4.4478
+    ],
+    [
+     -16.225,
+     -1.8369,
+     4.4478
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -16.225,
+     -1.8369,
+     4.4478
+    ],
+    [
+     16.225,
+     -1.8369,
+     4.4478
+    ],
+    [
+     16.225,
+     0.0,
+     4.6
+    ],
+    [
+     -16.225,
+     0.0,
+     4.6
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -16.225,
+     0.0,
+     4.6
+    ],
+    [
+     16.225,
+     0.0,
+     4.6
+    ],
+    [
+     16.225,
+     1.8369,
+     4.4478
+    ],
+    [
+     -16.225,
+     1.8369,
+     4.4478
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -16.225,
+     1.8369,
+     4.4478
+    ],
+    [
+     16.225,
+     1.8369,
+     4.4478
+    ],
+    [
+     16.225,
+     3.3941,
+     4.0142
+    ],
+    [
+     -16.225,
+     3.3941,
+     4.0142
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -16.225,
+     3.3941,
+     4.0142
+    ],
+    [
+     16.225,
+     3.3941,
+     4.0142
+    ],
+    [
+     16.225,
+     4.4346,
+     3.3654
+    ],
+    [
+     -16.225,
+     4.4346,
+     3.3654
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -16.225,
+     4.4346,
+     3.3654
+    ],
+    [
+     16.225,
+     4.4346,
+     3.3654
+    ],
+    [
+     16.225,
+     4.8,
+     2.6
+    ],
+    [
+     -16.225,
+     4.8,
+     2.6
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "exterior_wall": "polycarbonate (Class A covering TBC)",
+  "roof": "galvanised steel hoops",
+  "interior_wall": "clay plaster on timber stud",
+  "floor": "limecrete / oak, radiant",
+  "spec": [
+   {
+    "material": "galvanised steel hoops",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "polycarbonate (Class A covering TBC)",
+    "assembly": "insulated glazing, one tempered pane (WUI); greenhouse: tempered glass or twin-wall polycarbonate per occupancy",
+    "wui": "tempered / fire-rated glazing per Title 24 Part 7",
+    "note": "bird-safe frit on large panes",
+    "status": "design objective; product selection by the design team"
+   }
+  ]
+ },
+ "entrances": [
+  {
+   "door": "D01",
+   "room": "GH-02",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": false
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.15
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D02",
+   "room": "GH-02",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": false
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.15
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "stacked_doors": [],
+ "extension": "l60",
+ "identity": {
+  "type_id": "bmt:bm-program/h-greenhouses/gh2@f793c4772d48",
+  "type_key": "f793c4772d48",
+  "model_id": "bm-program/h-greenhouses/gh2",
+  "instances": [
+   "bm-program/h-greenhouses/gh2"
+  ],
+  "alternative": null,
+  "v41_id": null,
+  "founder_name": null
+ },
+ "local_frame": {
+  "origin": "footprint centre at FFL L0",
+  "units": "m",
+  "axes": "X right, Y back (front = -Y), Z up",
+  "gltf": "(x, z, -y)",
+  "georeferenced": false,
+  "plinth_m": 0.0
+ },
+ "envelope": {
+  "W_m": 31.25,
+  "D_m": 9.6,
+  "levels": 1,
+  "floor_to_floor_m": 3.2,
+  "eave_m": 2.6,
+  "top_m": 4.6,
+  "roof": {
+   "type": "vault"
+  }
+ },
+ "rooms": [
+  {
+   "id": "GH-02",
+   "name": "Greenhouse 2",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 2.6,
+   "area_m2": 300.0,
+   "schedule_m2": 300.0,
+   "l60_addition": false,
+   "use": "Greenhouse 2",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  }
+ ],
+ "stairs": [],
+ "furniture_items": [
+  {
+   "id": "GH-02:bench:1",
+   "room": "GH-02",
+   "kind": "bench",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak",
+   "bbox_m": [
+    -14.725,
+    -3.9,
+    14.725,
+    -2.7
+   ]
+  },
+  {
+   "id": "GH-02:bench:2",
+   "room": "GH-02",
+   "kind": "bench",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak",
+   "bbox_m": [
+    -14.725,
+    2.4,
+    14.725,
+    3.6
+   ]
+  }
+ ],
+ "education_anchors": [
+  {
+   "id": "EA-01",
+   "topic": "regenerative-farming",
+   "room": "GH-02",
+   "component": "Greenhouse 2",
+   "at_m": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "door": "D01",
+   "level": 0,
+   "name": "left",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      -21.625,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      -16.375,
+      0.0,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      -15.625,
+      0.0,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 1.83
+    },
+    {
+     "step": "room",
+     "room": "GH-02",
+     "at_m": [
+      -14.425,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.15
+   },
+   "note": "headhouse end"
+  },
+  {
+   "door": "D02",
+   "level": 0,
+   "name": "right",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      21.625,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      16.375,
+      0.0,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      15.625,
+      0.0,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 1.83
+    },
+    {
+     "step": "room",
+     "room": "GH-02",
+     "at_m": [
+      14.425,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.15
+   },
+   "note": "field end"
+  }
+ ],
+ "navigation": {
+  "nodes": [
+   {
+    "id": "GH-02",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     0.0,
+     0.0
+    ],
+    "walkable": true
+   }
+  ],
+  "edges": [
+   {
+    "door": "D01",
+    "a": "GH-02",
+    "b": "ext:left",
+    "at_m": [
+     -15.625,
+     0.0,
+     0.0
+    ],
+    "clear_width_m": 1.83,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D02",
+    "a": "GH-02",
+    "b": "ext:right",
+    "at_m": [
+     15.625,
+     0.0,
+     0.0
+    ],
+    "clear_width_m": 1.83,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   }
+  ],
+  "start": "GH-02",
+  "entrances": [
+   "GH-02"
+  ],
+  "unreached_from_main_entrance": [],
+  "rule": "unreached = walkable rooms with no door path from any exterior door (stairs count as edges)"
+ },
+ "review_views": [
+  {
+   "id": "V-EXT-1",
+   "kind": "exterior",
+   "label": "front-left",
+   "eye_m": [
+    -33.15,
+    -33.15,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    1.3
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    -33.15,
+    1.6,
+    33.15
+   ],
+   "target_gltf": [
+    0.0,
+    1.3,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-2",
+   "kind": "exterior",
+   "label": "front-right",
+   "eye_m": [
+    33.15,
+    -33.15,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    1.3
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    33.15,
+    1.6,
+    33.15
+   ],
+   "target_gltf": [
+    0.0,
+    1.3,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-3",
+   "kind": "exterior",
+   "label": "back-right",
+   "eye_m": [
+    33.15,
+    33.15,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    1.3
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    33.15,
+    1.6,
+    -33.15
+   ],
+   "target_gltf": [
+    0.0,
+    1.3,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-4",
+   "kind": "exterior",
+   "label": "back-left",
+   "eye_m": [
+    -33.15,
+    33.15,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    1.3
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    -33.15,
+    1.6,
+    -33.15
+   ],
+   "target_gltf": [
+    0.0,
+    1.3,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-ENT-D01",
+   "kind": "arrival",
+   "eye_m": [
+    -24.62,
+    0.0,
+    1.6
+   ],
+   "target_m": [
+    -15.625,
+    0.0,
+    1.8
+   ],
+   "fov_deg": 55,
+   "eye_gltf": [
+    -24.62,
+    1.6,
+    -0.0
+   ],
+   "target_gltf": [
+    -15.625,
+    1.8,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-ENT-D02",
+   "kind": "arrival",
+   "eye_m": [
+    24.62,
+    0.0,
+    1.6
+   ],
+   "target_m": [
+    15.625,
+    0.0,
+    1.8
+   ],
+   "fov_deg": 55,
+   "eye_gltf": [
+    24.62,
+    1.6,
+    -0.0
+   ],
+   "target_gltf": [
+    15.625,
+    1.8,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-INT-GH-02",
+   "kind": "interior",
+   "room": "GH-02",
+   "eye_m": [
+    -7.81,
+    -2.4,
+    1.6
+   ],
+   "target_m": [
+    9.38,
+    2.88,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    -7.81,
+    1.6,
+    2.4
+   ],
+   "target_gltf": [
+    9.38,
+    1.4,
+    -2.88
+   ]
+  }
+ ],
+ "landscape_features": [],
+ "geometry_language": {
+  "overlay_primitives": 0,
+  "geometry": {},
+  "notes": []
+ },
+ "deviations": [],
+ "status": "concept design for review; not approved, placed or permitted"
+}

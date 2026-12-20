@@ -1,0 +1,2869 @@
+{
+ "schema": "bm-arch-production/1",
+ "revision": "L60",
+ "id": "bm-program/n-private-stable/stable",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "floors": [
+  {
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "slab_thickness_m": 0.3,
+   "ceiling_z_m": 3.7,
+   "rooms": [
+    {
+     "id": "ST-L1",
+     "kind": "room",
+     "poly_m": [
+      [
+       -9.028,
+       -7.2
+      ],
+      [
+       -5.428,
+       -7.2
+      ],
+      [
+       -5.428,
+       -3.6
+      ],
+      [
+       -9.028,
+       -3.6
+      ]
+     ],
+     "area_m2": 12.96,
+     "is_floor": true
+    },
+    {
+     "id": "ST-L2",
+     "kind": "room",
+     "poly_m": [
+      [
+       -9.028,
+       -3.6
+      ],
+      [
+       -5.428,
+       -3.6
+      ],
+      [
+       -5.428,
+       0.0
+      ],
+      [
+       -9.028,
+       0.0
+      ]
+     ],
+     "area_m2": 12.96,
+     "is_floor": true
+    },
+    {
+     "id": "ST-L3",
+     "kind": "room",
+     "poly_m": [
+      [
+       -9.028,
+       0.0
+      ],
+      [
+       -5.428,
+       0.0
+      ],
+      [
+       -5.428,
+       3.6
+      ],
+      [
+       -9.028,
+       3.6
+      ]
+     ],
+     "area_m2": 12.96,
+     "is_floor": true
+    },
+    {
+     "id": "ST-L4",
+     "kind": "room",
+     "poly_m": [
+      [
+       -9.028,
+       3.6
+      ],
+      [
+       -5.428,
+       3.6
+      ],
+      [
+       -5.428,
+       7.2
+      ],
+      [
+       -9.028,
+       7.2
+      ]
+     ],
+     "area_m2": 12.96,
+     "is_floor": true
+    },
+    {
+     "id": "ST-A",
+     "kind": "circulation",
+     "poly_m": [
+      [
+       -5.428,
+       -7.2
+      ],
+      [
+       -1.828,
+       -7.2
+      ],
+      [
+       -1.828,
+       7.2
+      ],
+      [
+       -5.428,
+       7.2
+      ]
+     ],
+     "area_m2": 51.84,
+     "is_floor": true
+    },
+    {
+     "id": "ST-R1",
+     "kind": "room",
+     "poly_m": [
+      [
+       -1.828,
+       -7.2
+      ],
+      [
+       1.772,
+       -7.2
+      ],
+      [
+       1.772,
+       -3.6
+      ],
+      [
+       -1.828,
+       -3.6
+      ]
+     ],
+     "area_m2": 12.96,
+     "is_floor": true
+    },
+    {
+     "id": "ST-R2",
+     "kind": "room",
+     "poly_m": [
+      [
+       -1.828,
+       -3.6
+      ],
+      [
+       1.772,
+       -3.6
+      ],
+      [
+       1.772,
+       0.0
+      ],
+      [
+       -1.828,
+       0.0
+      ]
+     ],
+     "area_m2": 12.96,
+     "is_floor": true
+    },
+    {
+     "id": "ST-R3",
+     "kind": "room",
+     "poly_m": [
+      [
+       -1.828,
+       0.0
+      ],
+      [
+       1.772,
+       0.0
+      ],
+      [
+       1.772,
+       3.6
+      ],
+      [
+       -1.828,
+       3.6
+      ]
+     ],
+     "area_m2": 12.96,
+     "is_floor": true
+    },
+    {
+     "id": "ST-R4",
+     "kind": "room",
+     "poly_m": [
+      [
+       -1.828,
+       3.6
+      ],
+      [
+       1.772,
+       3.6
+      ],
+      [
+       1.772,
+       7.2
+      ],
+      [
+       -1.828,
+       7.2
+      ]
+     ],
+     "area_m2": 12.96,
+     "is_floor": true
+    },
+    {
+     "id": "ST-G",
+     "kind": "room",
+     "poly_m": [
+      [
+       1.772,
+       -7.2
+      ],
+      [
+       6.944,
+       -7.2
+      ],
+      [
+       6.944,
+       7.2
+      ],
+      [
+       1.772,
+       7.2
+      ]
+     ],
+     "area_m2": 74.477,
+     "is_floor": true
+    },
+    {
+     "id": "ST-T",
+     "kind": "service",
+     "poly_m": [
+      [
+       6.944,
+       -7.2
+      ],
+      [
+       9.028,
+       -7.2
+      ],
+      [
+       9.028,
+       7.2
+      ],
+      [
+       6.944,
+       7.2
+      ]
+     ],
+     "area_m2": 30.01,
+     "is_floor": true
+    }
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": 0,
+   "a": [
+    -9.028,
+    -7.2
+   ],
+   "b": [
+    -5.428,
+    -7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-L1"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    -5.428,
+    -7.2
+   ],
+   "b": [
+    -5.428,
+    -3.6
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-L1",
+    "ST-A"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -5.428,
+    -3.6
+   ],
+   "b": [
+    -9.028,
+    -3.6
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-L1",
+    "ST-L2"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -9.028,
+    -3.6
+   ],
+   "b": [
+    -9.028,
+    -7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-L1"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    -5.428,
+    -3.6
+   ],
+   "b": [
+    -5.428,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-L2",
+    "ST-A"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -5.428,
+    0.0
+   ],
+   "b": [
+    -9.028,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-L2",
+    "ST-L3"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -9.028,
+    0.0
+   ],
+   "b": [
+    -9.028,
+    -3.6
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-L2"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    -5.428,
+    0.0
+   ],
+   "b": [
+    -5.428,
+    3.6
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-L3",
+    "ST-A"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -5.428,
+    3.6
+   ],
+   "b": [
+    -9.028,
+    3.6
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-L3",
+    "ST-L4"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -9.028,
+    3.6
+   ],
+   "b": [
+    -9.028,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-L3"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    -5.428,
+    3.6
+   ],
+   "b": [
+    -5.428,
+    7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-L4",
+    "ST-A"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -5.428,
+    7.2
+   ],
+   "b": [
+    -9.028,
+    7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-L4"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    -9.028,
+    7.2
+   ],
+   "b": [
+    -9.028,
+    3.6
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-L4"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    -5.428,
+    -7.2
+   ],
+   "b": [
+    -1.828,
+    -7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-A"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    -1.828,
+    -7.2
+   ],
+   "b": [
+    -1.828,
+    -3.6
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-A",
+    "ST-R1"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -1.828,
+    -3.6
+   ],
+   "b": [
+    -1.828,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-A",
+    "ST-R2"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -1.828,
+    0.0
+   ],
+   "b": [
+    -1.828,
+    3.6
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-A",
+    "ST-R3"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -1.828,
+    3.6
+   ],
+   "b": [
+    -1.828,
+    7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-A",
+    "ST-R4"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -1.828,
+    7.2
+   ],
+   "b": [
+    -5.428,
+    7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-A"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    -1.828,
+    -7.2
+   ],
+   "b": [
+    1.772,
+    -7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-R1"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.772,
+    -7.2
+   ],
+   "b": [
+    1.772,
+    -3.6
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-R1",
+    "ST-G"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.772,
+    -3.6
+   ],
+   "b": [
+    -1.828,
+    -3.6
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-R1",
+    "ST-R2"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.772,
+    -3.6
+   ],
+   "b": [
+    1.772,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-R2",
+    "ST-G"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.772,
+    0.0
+   ],
+   "b": [
+    -1.828,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-R2",
+    "ST-R3"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.772,
+    0.0
+   ],
+   "b": [
+    1.772,
+    3.6
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-R3",
+    "ST-G"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.772,
+    3.6
+   ],
+   "b": [
+    -1.828,
+    3.6
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-R3",
+    "ST-R4"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.772,
+    3.6
+   ],
+   "b": [
+    1.772,
+    7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-R4",
+    "ST-G"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.772,
+    7.2
+   ],
+   "b": [
+    -1.828,
+    7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-R4"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.772,
+    -7.2
+   ],
+   "b": [
+    6.944,
+    -7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-G"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    6.944,
+    -7.2
+   ],
+   "b": [
+    6.944,
+    7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "ST-G",
+    "ST-T"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    6.944,
+    7.2
+   ],
+   "b": [
+    1.772,
+    7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-G"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    6.944,
+    -7.2
+   ],
+   "b": [
+    9.028,
+    -7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-T"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    9.028,
+    -7.2
+   ],
+   "b": [
+    9.028,
+    7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-T"
+   ],
+   "material": "oak frame"
+  },
+  {
+   "level": 0,
+   "a": [
+    9.028,
+    7.2
+   ],
+   "b": [
+    6.944,
+    7.2
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "ST-T"
+   ],
+   "material": "oak frame"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D01",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -3.628,
+    -7.2
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 3.0,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "ST-A",
+    "ext:front"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D01"
+  },
+  {
+   "id": "D02",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -3.628,
+    7.2
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 3.0,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "ST-A",
+    "ext:back"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D02"
+  },
+  {
+   "id": "D03",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -5.428,
+    -5.4
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.22,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "ST-L1",
+    "ST-A"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D03"
+  },
+  {
+   "id": "D04",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -5.428,
+    -1.8
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.22,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "ST-L2",
+    "ST-A"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D04"
+  },
+  {
+   "id": "D05",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -5.428,
+    1.8
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.22,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "ST-L3",
+    "ST-A"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D05"
+  },
+  {
+   "id": "D06",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -5.428,
+    5.4
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.22,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "ST-L4",
+    "ST-A"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D06"
+  },
+  {
+   "id": "D07",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -1.828,
+    -5.4
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.22,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "ST-A",
+    "ST-R1"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D07"
+  },
+  {
+   "id": "D08",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -1.828,
+    -1.8
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.22,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "ST-A",
+    "ST-R2"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D08"
+  },
+  {
+   "id": "D09",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -1.828,
+    1.8
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.22,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "ST-A",
+    "ST-R3"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D09"
+  },
+  {
+   "id": "D10",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -1.828,
+    5.4
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.22,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "ST-A",
+    "ST-R4"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D10"
+  },
+  {
+   "id": "D11",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    4.358,
+    -7.2
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "ST-G",
+    "ext:front"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D11"
+  },
+  {
+   "id": "D12",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    4.358,
+    7.2
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "ST-G",
+    "ext:back"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D12"
+  },
+  {
+   "id": "D13",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    6.944,
+    0.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "ST-G",
+    "ST-T"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D13"
+  },
+  {
+   "id": "D14",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    9.028,
+    0.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "ST-T",
+    "ext:right"
+   ],
+   "source_id": "bm-program/n-private-stable/stable:D14"
+  },
+  {
+   "id": "W01",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -7.23,
+    -7.2
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 1.44,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "ST-L1"
+  },
+  {
+   "id": "W02",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -9.03,
+    -5.4
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 1.44,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "ST-L1"
+  },
+  {
+   "id": "W03",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -9.03,
+    -1.8
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 1.44,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "ST-L2"
+  },
+  {
+   "id": "W04",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -9.03,
+    1.8
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 1.44,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "ST-L3"
+  },
+  {
+   "id": "W05",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -7.23,
+    7.2
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 1.44,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "ST-L4"
+  },
+  {
+   "id": "W06",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -9.03,
+    5.4
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 1.44,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "ST-L4"
+  },
+  {
+   "id": "W07",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -3.63,
+    -7.2
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 1.44,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "ST-A"
+  },
+  {
+   "id": "W08",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -3.63,
+    7.2
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 1.44,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "ST-A"
+  },
+  {
+   "id": "W09",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -0.03,
+    -7.2
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 1.44,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "ST-R1"
+  },
+  {
+   "id": "W10",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -0.03,
+    7.2
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 1.44,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "ST-R4"
+  },
+  {
+   "id": "W11",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    4.36,
+    -7.2
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 2.07,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "ST-G"
+  },
+  {
+   "id": "W12",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    4.36,
+    7.2
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 2.07,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "ST-G"
+  },
+  {
+   "id": "SK01",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -3.628,
+    -4.8
+   ],
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "z_m": 5.008,
+   "room": "ST-A",
+   "operable": false
+  },
+  {
+   "id": "SK02",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -3.628,
+    0.0
+   ],
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "z_m": 7.02,
+   "room": "ST-A",
+   "operable": false
+  },
+  {
+   "id": "SK03",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -3.628,
+    4.8
+   ],
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "z_m": 5.008,
+   "room": "ST-A",
+   "operable": false
+  },
+  {
+   "id": "SK04",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    4.358,
+    -4.8
+   ],
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "z_m": 5.008,
+   "room": "ST-G",
+   "operable": false
+  },
+  {
+   "id": "SK05",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    4.358,
+    0.0
+   ],
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "z_m": 7.02,
+   "room": "ST-G",
+   "operable": false
+  },
+  {
+   "id": "SK06",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    4.358,
+    4.8
+   ],
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "z_m": 5.008,
+   "room": "ST-G",
+   "operable": false
+  }
+ ],
+ "roof_faces": [
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -9.63,
+     -7.8,
+     3.75
+    ],
+    [
+     9.63,
+     -7.8,
+     3.75
+    ],
+    [
+     9.63,
+     0,
+     7.02
+    ],
+    [
+     -9.63,
+     0,
+     7.02
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -9.63,
+     0,
+     7.02
+    ],
+    [
+     9.63,
+     0,
+     7.02
+    ],
+    [
+     9.63,
+     7.8,
+     3.75
+    ],
+    [
+     -9.63,
+     7.8,
+     3.75
+    ]
+   ]
+  },
+  {
+   "kind": "porch",
+   "pts3": [
+    [
+     2.0,
+     -12.2,
+     3.0
+    ],
+    [
+     6.0,
+     -12.2,
+     3.0
+    ],
+    [
+     6.0,
+     -8.2,
+     3.0
+    ],
+    [
+     2.0,
+     -8.2,
+     3.0
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "exterior_wall": "oak frame",
+  "roof": "zinc",
+  "interior_wall": "clay plaster on timber stud",
+  "floor": "limecrete / oak, radiant",
+  "spec": [
+   {
+    "material": "oak frame",
+    "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+    "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+    "note": "reclaimed ranch oak only where arborist-approved",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "cedar board-and-batten",
+    "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+    "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+    "note": "reclaimed ranch oak only where arborist-approved",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "zinc",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   }
+  ]
+ },
+ "entrances": [
+  {
+   "door": "D01",
+   "room": "ST-A",
+   "main": false,
+   "clear_width_m": 3.0,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.402,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 4.2,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.8
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D02",
+   "room": "ST-A",
+   "main": false,
+   "clear_width_m": 3.0,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.402,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 4.2,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.8
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D11",
+   "room": "ST-G",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D12",
+   "room": "ST-G",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D14",
+   "room": "ST-T",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "stacked_doors": [],
+ "extension": "l60",
+ "identity": {
+  "type_id": "bmt:bm-program/n-private-stable/stable@c3242a26c3ea",
+  "type_key": "c3242a26c3ea",
+  "model_id": "bm-program/n-private-stable/stable",
+  "instances": [
+   "bm-program/n-private-stable/stable"
+  ],
+  "alternative": null,
+  "v41_id": null,
+  "founder_name": null
+ },
+ "local_frame": {
+  "origin": "footprint centre at FFL L0",
+  "units": "m",
+  "axes": "X right, Y back (front = -Y), Z up",
+  "gltf": "(x, z, -y)",
+  "georeferenced": false,
+  "plinth_m": 0.0
+ },
+ "envelope": {
+  "W_m": 18.06,
+  "D_m": 14.4,
+  "levels": 1,
+  "floor_to_floor_m": 4.2,
+  "eave_m": 4.0,
+  "top_m": 7.02,
+  "roof": {
+   "type": "gable"
+  }
+ },
+ "rooms": [
+  {
+   "id": "ST-L1",
+   "name": "Stall L1",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 12.96,
+   "schedule_m2": 12.96,
+   "l60_addition": false,
+   "use": "Stall L1",
+   "finishes": {
+    "floor": "rubber pavers / engineered footing",
+    "walls": "timber lining to 1.4 m",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "ST-L2",
+   "name": "Stall L2",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 12.96,
+   "schedule_m2": 12.96,
+   "l60_addition": false,
+   "use": "Stall L2",
+   "finishes": {
+    "floor": "rubber pavers / engineered footing",
+    "walls": "timber lining to 1.4 m",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "ST-L3",
+   "name": "Stall L3",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 12.96,
+   "schedule_m2": 12.96,
+   "l60_addition": false,
+   "use": "Stall L3",
+   "finishes": {
+    "floor": "rubber pavers / engineered footing",
+    "walls": "timber lining to 1.4 m",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "ST-L4",
+   "name": "Stall L4",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 12.96,
+   "schedule_m2": 12.96,
+   "l60_addition": false,
+   "use": "Stall L4",
+   "finishes": {
+    "floor": "rubber pavers / engineered footing",
+    "walls": "timber lining to 1.4 m",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "ST-A",
+   "name": "Aisle",
+   "kind": "circulation",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 51.84,
+   "schedule_m2": 51.84,
+   "l60_addition": false,
+   "use": "Aisle",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "ST-R1",
+   "name": "Stall R1",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 12.96,
+   "schedule_m2": 12.96,
+   "l60_addition": false,
+   "use": "Stall R1",
+   "finishes": {
+    "floor": "rubber pavers / engineered footing",
+    "walls": "timber lining to 1.4 m",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "ST-R2",
+   "name": "Stall R2",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 12.96,
+   "schedule_m2": 12.96,
+   "l60_addition": false,
+   "use": "Stall R2",
+   "finishes": {
+    "floor": "rubber pavers / engineered footing",
+    "walls": "timber lining to 1.4 m",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "ST-R3",
+   "name": "Stall R3",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 12.96,
+   "schedule_m2": 12.96,
+   "l60_addition": false,
+   "use": "Stall R3",
+   "finishes": {
+    "floor": "rubber pavers / engineered footing",
+    "walls": "timber lining to 1.4 m",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "ST-R4",
+   "name": "Stall R4",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 12.96,
+   "schedule_m2": 12.96,
+   "l60_addition": false,
+   "use": "Stall R4",
+   "finishes": {
+    "floor": "rubber pavers / engineered footing",
+    "walls": "timber lining to 1.4 m",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "ST-G",
+   "name": "Grooming, wash-down and first-aid bay",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 74.477,
+   "schedule_m2": 74.48,
+   "l60_addition": false,
+   "use": "Grooming, wash-down and first-aid bay",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "ST-T",
+   "name": "Tack and feed room",
+   "kind": "service",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 30.01,
+   "schedule_m2": 30.0,
+   "l60_addition": false,
+   "use": "Tack and feed room",
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  }
+ ],
+ "stairs": [],
+ "furniture_items": [
+  {
+   "id": "ST-T:shelving:1",
+   "room": "ST-T",
+   "kind": "shelving",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 2.0,
+   "material": "oak",
+   "bbox_m": [
+    7.064,
+    -7.08,
+    7.664,
+    -3.08
+   ]
+  }
+ ],
+ "education_anchors": [
+  {
+   "id": "EA-01",
+   "topic": "creative-production",
+   "room": "ST-G",
+   "component": "Grooming, wash-down and first-aid bay",
+   "at_m": [
+    4.358,
+    0.0,
+    1.5
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "door": "D01",
+   "level": 0,
+   "name": "front",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      -3.628,
+      -13.2,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      -3.628,
+      -7.95,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      -3.628,
+      -7.2,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 3.0
+    },
+    {
+     "step": "room",
+     "room": "ST-A",
+     "at_m": [
+      -3.628,
+      -6.0,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 4.2,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.8
+   },
+   "note": "aisle door"
+  },
+  {
+   "door": "D02",
+   "level": 0,
+   "name": "back",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      -3.628,
+      13.2,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      -3.628,
+      7.95,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      -3.628,
+      7.2,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 3.0
+    },
+    {
+     "step": "room",
+     "room": "ST-A",
+     "at_m": [
+      -3.628,
+      6.0,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 4.2,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.8
+   },
+   "note": "paddock end"
+  },
+  {
+   "door": "D11",
+   "level": 0,
+   "name": "front",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      4.358,
+      -13.2,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      4.358,
+      -7.95,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      4.358,
+      -7.2,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 1.83
+    },
+    {
+     "step": "room",
+     "room": "ST-G",
+     "at_m": [
+      4.358,
+      -6.0,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "note": "yard"
+  },
+  {
+   "door": "D12",
+   "level": 0,
+   "name": "back",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      4.358,
+      13.2,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      4.358,
+      7.95,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      4.358,
+      7.2,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 1.83
+    },
+    {
+     "step": "room",
+     "room": "ST-G",
+     "at_m": [
+      4.358,
+      6.0,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "note": "paddock"
+  },
+  {
+   "door": "D14",
+   "level": 0,
+   "name": "right",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      15.028,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      9.778,
+      0.0,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      9.028,
+      0.0,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 0.915
+    },
+    {
+     "step": "room",
+     "room": "ST-T",
+     "at_m": [
+      7.828,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "note": "feed delivery"
+  }
+ ],
+ "navigation": {
+  "nodes": [
+   {
+    "id": "ST-L1",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     -7.228,
+     -5.4
+    ],
+    "walkable": true
+   },
+   {
+    "id": "ST-L2",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     -7.228,
+     -1.8
+    ],
+    "walkable": true
+   },
+   {
+    "id": "ST-L3",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     -7.228,
+     1.8
+    ],
+    "walkable": true
+   },
+   {
+    "id": "ST-L4",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     -7.228,
+     5.4
+    ],
+    "walkable": true
+   },
+   {
+    "id": "ST-A",
+    "level": 0,
+    "kind": "circulation",
+    "z_m": 0.0,
+    "c_m": [
+     -3.628,
+     0.0
+    ],
+    "walkable": true
+   },
+   {
+    "id": "ST-R1",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     -0.028,
+     -5.4
+    ],
+    "walkable": true
+   },
+   {
+    "id": "ST-R2",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     -0.028,
+     -1.8
+    ],
+    "walkable": true
+   },
+   {
+    "id": "ST-R3",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     -0.028,
+     1.8
+    ],
+    "walkable": true
+   },
+   {
+    "id": "ST-R4",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     -0.028,
+     5.4
+    ],
+    "walkable": true
+   },
+   {
+    "id": "ST-G",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     4.358,
+     0.0
+    ],
+    "walkable": true
+   },
+   {
+    "id": "ST-T",
+    "level": 0,
+    "kind": "service",
+    "z_m": 0.0,
+    "c_m": [
+     7.986,
+     0.0
+    ],
+    "walkable": true
+   }
+  ],
+  "edges": [
+   {
+    "door": "D01",
+    "a": "ST-A",
+    "b": "ext:front",
+    "at_m": [
+     -3.628,
+     -7.2,
+     0.0
+    ],
+    "clear_width_m": 3.0,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D02",
+    "a": "ST-A",
+    "b": "ext:back",
+    "at_m": [
+     -3.628,
+     7.2,
+     0.0
+    ],
+    "clear_width_m": 3.0,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D03",
+    "a": "ST-L1",
+    "b": "ST-A",
+    "at_m": [
+     -5.428,
+     -5.4,
+     0.0
+    ],
+    "clear_width_m": 1.22,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D04",
+    "a": "ST-L2",
+    "b": "ST-A",
+    "at_m": [
+     -5.428,
+     -1.8,
+     0.0
+    ],
+    "clear_width_m": 1.22,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D05",
+    "a": "ST-L3",
+    "b": "ST-A",
+    "at_m": [
+     -5.428,
+     1.8,
+     0.0
+    ],
+    "clear_width_m": 1.22,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D06",
+    "a": "ST-L4",
+    "b": "ST-A",
+    "at_m": [
+     -5.428,
+     5.4,
+     0.0
+    ],
+    "clear_width_m": 1.22,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D07",
+    "a": "ST-A",
+    "b": "ST-R1",
+    "at_m": [
+     -1.828,
+     -5.4,
+     0.0
+    ],
+    "clear_width_m": 1.22,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D08",
+    "a": "ST-A",
+    "b": "ST-R2",
+    "at_m": [
+     -1.828,
+     -1.8,
+     0.0
+    ],
+    "clear_width_m": 1.22,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D09",
+    "a": "ST-A",
+    "b": "ST-R3",
+    "at_m": [
+     -1.828,
+     1.8,
+     0.0
+    ],
+    "clear_width_m": 1.22,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D10",
+    "a": "ST-A",
+    "b": "ST-R4",
+    "at_m": [
+     -1.828,
+     5.4,
+     0.0
+    ],
+    "clear_width_m": 1.22,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D11",
+    "a": "ST-G",
+    "b": "ext:front",
+    "at_m": [
+     4.358,
+     -7.2,
+     0.0
+    ],
+    "clear_width_m": 1.83,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D12",
+    "a": "ST-G",
+    "b": "ext:back",
+    "at_m": [
+     4.358,
+     7.2,
+     0.0
+    ],
+    "clear_width_m": 1.83,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D13",
+    "a": "ST-G",
+    "b": "ST-T",
+    "at_m": [
+     6.944,
+     0.0,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D14",
+    "a": "ST-T",
+    "b": "ext:right",
+    "at_m": [
+     9.028,
+     0.0,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   }
+  ],
+  "start": "ST-A",
+  "entrances": [
+   "ST-A",
+   "ST-G",
+   "ST-T"
+  ],
+  "unreached_from_main_entrance": [],
+  "rule": "unreached = walkable rooms with no door path from any exterior door (stairs count as edges)"
+ },
+ "review_views": [
+  {
+   "id": "V-EXT-1",
+   "kind": "exterior",
+   "label": "front-left",
+   "eye_m": [
+    -19.16,
+    -19.16,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    -19.16,
+    1.6,
+    19.16
+   ],
+   "target_gltf": [
+    0.0,
+    2.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-2",
+   "kind": "exterior",
+   "label": "front-right",
+   "eye_m": [
+    19.16,
+    -19.16,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    19.16,
+    1.6,
+    19.16
+   ],
+   "target_gltf": [
+    0.0,
+    2.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-3",
+   "kind": "exterior",
+   "label": "back-right",
+   "eye_m": [
+    19.16,
+    19.16,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    19.16,
+    1.6,
+    -19.16
+   ],
+   "target_gltf": [
+    0.0,
+    2.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-4",
+   "kind": "exterior",
+   "label": "back-left",
+   "eye_m": [
+    -19.16,
+    19.16,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    -19.16,
+    1.6,
+    -19.16
+   ],
+   "target_gltf": [
+    0.0,
+    2.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-ENT-D01",
+   "kind": "arrival",
+   "eye_m": [
+    -3.63,
+    -16.2,
+    1.6
+   ],
+   "target_m": [
+    -3.628,
+    -7.2,
+    1.8
+   ],
+   "fov_deg": 55,
+   "eye_gltf": [
+    -3.63,
+    1.6,
+    16.2
+   ],
+   "target_gltf": [
+    -3.628,
+    1.8,
+    7.2
+   ]
+  },
+  {
+   "id": "V-ENT-D02",
+   "kind": "arrival",
+   "eye_m": [
+    -3.63,
+    16.2,
+    1.6
+   ],
+   "target_m": [
+    -3.628,
+    7.2,
+    1.8
+   ],
+   "fov_deg": 55,
+   "eye_gltf": [
+    -3.63,
+    1.6,
+    -16.2
+   ],
+   "target_gltf": [
+    -3.628,
+    1.8,
+    -7.2
+   ]
+  },
+  {
+   "id": "V-INT-ST-G",
+   "kind": "interior",
+   "room": "ST-G",
+   "eye_m": [
+    3.06,
+    -3.6,
+    1.6
+   ],
+   "target_m": [
+    5.91,
+    4.32,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    3.06,
+    1.6,
+    3.6
+   ],
+   "target_gltf": [
+    5.91,
+    1.4,
+    -4.32
+   ]
+  },
+  {
+   "id": "V-INT-ST-L1",
+   "kind": "interior",
+   "room": "ST-L1",
+   "eye_m": [
+    -8.13,
+    -6.3,
+    1.6
+   ],
+   "target_m": [
+    -6.15,
+    -4.32,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    -8.13,
+    1.6,
+    6.3
+   ],
+   "target_gltf": [
+    -6.15,
+    1.4,
+    4.32
+   ]
+  },
+  {
+   "id": "V-INT-ST-L2",
+   "kind": "interior",
+   "room": "ST-L2",
+   "eye_m": [
+    -8.13,
+    -2.7,
+    1.6
+   ],
+   "target_m": [
+    -6.15,
+    -0.72,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    -8.13,
+    1.6,
+    2.7
+   ],
+   "target_gltf": [
+    -6.15,
+    1.4,
+    0.72
+   ]
+  },
+  {
+   "id": "V-INT-ST-L3",
+   "kind": "interior",
+   "room": "ST-L3",
+   "eye_m": [
+    -8.13,
+    0.9,
+    1.6
+   ],
+   "target_m": [
+    -6.15,
+    2.88,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    -8.13,
+    1.6,
+    -0.9
+   ],
+   "target_gltf": [
+    -6.15,
+    1.4,
+    -2.88
+   ]
+  }
+ ],
+ "landscape_features": [],
+ "geometry_language": {
+  "overlay_primitives": 0,
+  "geometry": {},
+  "notes": []
+ },
+ "deviations": [],
+ "status": "concept design for review; not approved, placed or permitted"
+}

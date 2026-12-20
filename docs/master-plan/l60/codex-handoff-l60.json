@@ -1,0 +1,725 @@
+{
+ "schema": "bm-arch-handoff/2",
+ "extension": "l60",
+ "revision": "L60",
+ "supersedes_for_l60": "codex-handoff-l59.json (kept unchanged; every /2 key below is carried)",
+ "consumer": "L08 Codex (authoritative Blender production)",
+ "integration_authority": "integration owner (per lemuria-life#33)",
+ "do_not": [
+  "overwrite Codex's authoritative Blender masters or production/**",
+  "treat any package as placed, approved or permitted",
+  "choose Oak R4 vs R10 (founder decision D1)",
+  "replace the V46 lodge with LG-R1 (alternative pending founder choice)",
+  "treat estate plan studies as founder-approved (D2 / D4 open)",
+  "assign an estate to a twin slot or parcel (siting with L02, founder D3 / D4)",
+  "apply OH-R1 overhangs without the founder's D-decision on alternatives"
+ ],
+ "geometry_contract": {
+  "file": "production-l60.json per type (bm-arch-production/1 + extension l60; all L59 keys unchanged)",
+  "frame": "building local, metres, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y); not georeferenced",
+  "floors": "floors[].rooms[].poly_m at ffl_z_m; slab of slab_thickness_m below; is_floor false for voids",
+  "walls": "walls[] centreline a-b, z0_m..z1_m, thickness_m centred on the line; type exterior | interior | guard",
+  "openings": "doors and windows: at_xy on the wall centreline, normal outward (doors: from between[0] to between[1]), width_m, z0_m..z1_m; skylights: c_xy, size_m, z_m on the roof plane",
+  "roof": "roof_faces[].pts3 (planar polygons); composite roofs include oculus glazing faces",
+  "ids": "room ids and door source_id values are the V46 ids unchanged; L59 additions are suffixed (-B, -E, 'a', 'b')",
+  "materials": "materials.exterior_wall / roof / interior_wall / floor + spec[] (assembly, WUI)",
+  "l60_additions": {
+   "identity": "type_id = bmt:<model id>@<type_key>; instances = stable building ids; alternative = LG-R1 | null",
+   "rooms": "id, name, kind, level, ffl_z_m, ceiling_z_m, area_m2, schedule_m2, l60_addition, use, finishes",
+   "stairs": "flights (outline, from/to, risers, riser_m, going_m, z0/z1), landings (outline, z), checks",
+   "furniture_items": "id room:kind:n, bbox_m | poly_m | c_m + r_m, z0_m..z1_m, material",
+   "education_anchors": "topic id (education-topics-v46.json), room or envelope, at_m (x, y, z)",
+   "transitions": "per exterior door: approach / landing / threshold / room points with z; canopy; plinth ramp",
+   "navigation": "rooms as nodes, doors as portals (z-filtered probe rule), stairs as rise edges; unreached list must be empty",
+   "review_views": "camera stations, local and glTF (x, z, -y); for L08 renders and Atlas view sets",
+   "roof assembly": "roof.type 'assembly': items pitched (gable / shed / butterfly / sawtooth), flat (planted), oculus; faces already in roof_faces"
+  }
+ },
+ "contracts": {
+  "partner_hall_stacked_doors": {
+   "building": "bm-program/j-partner/hall",
+   "status": "proposed to L08 for confirmation",
+   "pairs": [
+    {
+     "doors": [
+      "D05",
+      "D07"
+     ],
+     "at_xy": [
+      3.0,
+      0.0
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D06",
+      "D08"
+     ],
+     "at_xy": [
+      7.5,
+      0.0
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D09",
+      "D15"
+     ],
+     "at_xy": [
+      -1.0,
+      1.0
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D10",
+      "D16"
+     ],
+     "at_xy": [
+      5.25,
+      -1.0
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D11",
+      "D17"
+     ],
+     "at_xy": [
+      5.25,
+      5.5
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D12",
+      "D18"
+     ],
+     "at_xy": [
+      12.25,
+      -1.0
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D13",
+      "D19"
+     ],
+     "at_xy": [
+      12.25,
+      1.0
+     ],
+     "z_m": [
+      0.0,
+      3.6
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    },
+    {
+     "doors": [
+      "D14",
+      "D20"
+     ],
+     "at_xy": [
+      -1.0,
+      -1.0
+     ],
+     "z_m": [
+      3.6,
+      0.0
+     ],
+     "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+    }
+   ],
+   "rule": "A door-probe hit counts only if z_m <= probe_z <= z_m + clear_height_m of that door (z_m = level x floor_to_floor). Probes run at FFL + 0.3 / 1.0 / 1.7 m of each level.",
+   "acceptance": "with the rule, the V47-B cross-floor false hit is 0 and all 8 pairs resolve to their own level; plan geometry unchanged"
+  },
+  "living_water_floors": {
+   "building": "bm-estate/living-water",
+   "status": "proposed to L08 and V34-B",
+   "frame": "Blender Z up, metres, finished floor +0.35",
+   "floor_definitions": [
+    {
+     "id": "LW-F01",
+     "name": "Oculus court ring (open to sky)",
+     "r_inner_m": 2.5,
+     "r_outer_m": 3.24,
+     "segments": 96,
+     "cover": "open",
+     "area_m2": 13.335
+    },
+    {
+     "id": "LW-F02",
+     "name": "Covered promenade (under roof)",
+     "r_inner_m": 3.24,
+     "r_outer_m": 9.16,
+     "segments": 96,
+     "cover": "covered",
+     "area_m2": 230.453
+    },
+    {
+     "id": "LW-F03",
+     "name": "Plinth terrace (open)",
+     "r_inner_m": 9.16,
+     "r_outer_m": 10.85,
+     "segments": 96,
+     "cover": "open",
+     "area_m2": 106.163
+    }
+   ],
+   "not_floor": [
+    "seat wall r 1.75-2.50",
+    "central planting r < 1.74",
+    "bridge decks (separate structures)"
+   ],
+   "total_floor_m2": 349.951,
+   "enclosed_area_m2": 0.0,
+   "acceptance": "replace the missing-floor-definitions waiver with a check that the 'Floor definitions' collection's upward area equals total_floor_m2 within 0.05 m2, and enclosed_area_m2.total = 0"
+  }
+ },
+ "oak_alternatives_preserved": {
+  "decision": "D1 (founder)",
+  "note": "R4 and R10 are preserved untouched; neither is chosen or rebuilt here",
+  "lineages": [
+   "L-RECT",
+   "L-PILOT",
+   "L-V42",
+   "L-V35C",
+   "L-R10"
+  ],
+  "preserve_whichever_is_chosen": [
+   "1,114.84 m2 enclosed target (measured within 0.2 m2), two storeys, 3.5 m floor-to-floor",
+   "crescent around the natural swimming pond; elliptical double-height great room 17 x 13 m with oculus",
+   "step-free guest suite 1 on the ground floor (62 m2 bedroom, 13 m2 bath, 7.5 m2 vestibule)",
+   "stair 20 risers x 0.175 m, going 0.29 m, 1.3 m wide",
+   "door schema with unit normals and the furniture-aware door crossing gate (0 blocked at 0.37 m and 0.27 m)",
+   "zero-area triangle removal at write time and remapped component ranges",
+   "component contract: one OBJ object per component; bm_component + props read by production/bmtk/docs.py",
+   "bm-material-spec/1 physical specifications (limestone coursing, cedar, bronze, travertine)",
+   "no parcel placement; synthetic site; binaries out of the public repository",
+   "closed, consistently wound roof assembly with no slot at the south gallery (L-V35C proves it is achievable)"
+  ]
+ },
+ "estates": [
+  {
+   "estate": "bm-estate/aqua-sanctuary",
+   "founder_name": "Aqua Sanctuary",
+   "type_id": "bmt:bm-l60/estate/aqua-sanctuary@aaa429375724",
+   "production": "drawings/estates/aqua-sanctuary/house/production-l60.json",
+   "drawings": "drawings/estates/aqua-sanctuary/house/drawings.json",
+   "status": "L60 plan study; D2 / D4 open"
+  },
+  {
+   "estate": "bm-estate/golden-solar-estate",
+   "founder_name": "Golden Solar Estate",
+   "type_id": "bmt:bm-l60/estate/golden-solar-estate@81df9a2c59b1",
+   "production": "drawings/estates/golden-solar-estate/house/production-l60.json",
+   "drawings": "drawings/estates/golden-solar-estate/house/drawings.json",
+   "status": "L60 plan study; D2 / D4 open"
+  },
+  {
+   "estate": "bm-estate/earth-sanctuary",
+   "founder_name": "Earth Sanctuary",
+   "type_id": "bmt:bm-l60/estate/earth-sanctuary@0882e127562b",
+   "production": "drawings/estates/earth-sanctuary/house/production-l60.json",
+   "drawings": "drawings/estates/earth-sanctuary/house/drawings.json",
+   "status": "L60 plan study; D2 / D4 open"
+  },
+  {
+   "estate": "bm-estate/mountain-panorama",
+   "founder_name": "Mountain Panorama",
+   "type_id": "bmt:bm-l60/estate/mountain-panorama@1e38c98c7cd3",
+   "production": "drawings/estates/mountain-panorama/house/production-l60.json",
+   "drawings": "drawings/estates/mountain-panorama/house/drawings.json",
+   "status": "L60 plan study; D2 / D4 open"
+  },
+  {
+   "estate": "bm-estate/sacred-geometry-estate",
+   "founder_name": "Sacred Geometry Estate",
+   "type_id": "bmt:bm-l60/estate/sacred-geometry-estate@d1ebeb88b5b2",
+   "production": "drawings/estates/sacred-geometry-estate/house/production-l60.json",
+   "drawings": "drawings/estates/sacred-geometry-estate/house/drawings.json",
+   "status": "L60 plan study; D2 / D4 open"
+  },
+  {
+   "estate": "bm-estate/forest-sanctuary",
+   "founder_name": "Forest Sanctuary",
+   "type_id": "bmt:bm-l60/estate/forest-sanctuary@4f8191f836dc",
+   "production": "drawings/estates/forest-sanctuary/house/production-l60.json",
+   "drawings": "drawings/estates/forest-sanctuary/house/drawings.json",
+   "status": "L60 plan study; D2 / D4 open"
+  },
+  {
+   "estate": "bm-estate/crystal-light-residence",
+   "founder_name": "Crystal Light Residence",
+   "type_id": "bmt:bm-l60/estate/crystal-light-residence@381532574576",
+   "production": "drawings/estates/crystal-light-residence/house/production-l60.json",
+   "drawings": "drawings/estates/crystal-light-residence/house/drawings.json",
+   "status": "L60 plan study; D2 / D4 open"
+  },
+  {
+   "estate": "bm-estate/regenerative-garden-estate",
+   "founder_name": "Regenerative Garden Estate",
+   "type_id": "bmt:bm-l60/estate/regenerative-garden-estate@bbc5c3d558b2",
+   "production": "drawings/estates/regenerative-garden-estate/house/production-l60.json",
+   "drawings": "drawings/estates/regenerative-garden-estate/house/drawings.json",
+   "status": "L60 plan study; D2 / D4 open"
+  },
+  {
+   "estate": "bm-estate/lemuria-signature-estate",
+   "founder_name": "Ceremonial Axis (founder list) = Lemuria Signature Estate (V41)",
+   "type_id": "bmt:bm-l60/estate/lemuria-signature-estate@0f8ad1062002",
+   "production": "drawings/estates/lemuria-signature-estate/house/production-l60.json",
+   "drawings": "drawings/estates/lemuria-signature-estate/house/drawings.json",
+   "status": "L60 plan study; D2 / D4 open"
+  }
+ ],
+ "types": [
+  {
+   "package": "bm-program/l-farm-stand",
+   "type": "bm-program/l-farm-stand/stand",
+   "type_id": "bmt:bm-program/l-farm-stand/stand@fa758f23973b",
+   "instances": [
+    "bm-program/l-farm-stand/stand"
+   ],
+   "alternative": null,
+   "production": "production/l-farm-stand/stand/production-l60.json"
+  },
+  {
+   "package": "bm-program/l-trailhead",
+   "type": "bm-program/l-trailhead/restroom",
+   "type_id": "bmt:bm-program/l-trailhead/restroom@666fd943ce95",
+   "instances": [
+    "bm-program/l-trailhead/restroom"
+   ],
+   "alternative": null,
+   "production": "production/l-trailhead/restroom/production-l60.json"
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-market-barn/barn",
+   "type_id": "bmt:bm-program/h-market-barn/barn@62ac84731622",
+   "instances": [
+    "bm-program/h-market-barn/barn"
+   ],
+   "alternative": null,
+   "production": "production/h-market-farm/barn/production-l60.json"
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-packing/shed",
+   "type_id": "bmt:bm-program/h-packing/shed@b0d511cd409e",
+   "instances": [
+    "bm-program/h-packing/shed"
+   ],
+   "alternative": null,
+   "production": "production/h-market-farm/shed/production-l60.json"
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-greenhouses/gh1",
+   "type_id": "bmt:bm-program/h-greenhouses/gh1@fa36007c5534",
+   "instances": [
+    "bm-program/h-greenhouses/gh1"
+   ],
+   "alternative": null,
+   "production": "production/h-market-farm/gh1/production-l60.json"
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-greenhouses/gh2",
+   "type_id": "bmt:bm-program/h-greenhouses/gh2@f793c4772d48",
+   "instances": [
+    "bm-program/h-greenhouses/gh2"
+   ],
+   "alternative": null,
+   "production": "production/h-market-farm/gh2/production-l60.json"
+  },
+  {
+   "package": "bm-program/h-market-farm",
+   "type": "bm-program/h-greenhouses/gh3",
+   "type_id": "bmt:bm-program/h-greenhouses/gh3@ab838b4fb3be",
+   "instances": [
+    "bm-program/h-greenhouses/gh3"
+   ],
+   "alternative": null,
+   "production": "production/h-market-farm/gh3/production-l60.json"
+  },
+  {
+   "package": "bm-program/i-farmworker-homes",
+   "type": "bm-program/i-farmworker-homes/home1",
+   "type_id": "bmt:bm-program/i-farmworker-homes/home1@1173b646e850",
+   "instances": [
+    "bm-program/i-farmworker-homes/home1",
+    "bm-program/i-farmworker-homes/home2"
+   ],
+   "alternative": null,
+   "production": "production/i-farmworker-homes/home1/production-l60.json"
+  },
+  {
+   "package": "bm-program/i-farmworker-homes",
+   "type": "bm-program/i-farmworker-homes/home3",
+   "type_id": "bmt:bm-program/i-farmworker-homes/home3@77e6e27d6629",
+   "instances": [
+    "bm-program/i-farmworker-homes/home3",
+    "bm-program/i-farmworker-homes/home4"
+   ],
+   "alternative": null,
+   "production": "production/i-farmworker-homes/home3/production-l60.json"
+  },
+  {
+   "package": "bm-program/i-farmworker-homes",
+   "type": "bm-program/i-farmworker-homes/shared",
+   "type_id": "bmt:bm-program/i-farmworker-homes/shared@5a92ca92af1f",
+   "instances": [
+    "bm-program/i-farmworker-homes/shared"
+   ],
+   "alternative": null,
+   "production": "production/i-farmworker-homes/shared/production-l60.json"
+  },
+  {
+   "package": "bm-program/n-private-stable",
+   "type": "bm-program/n-private-stable/stable",
+   "type_id": "bmt:bm-program/n-private-stable/stable@c3242a26c3ea",
+   "instances": [
+    "bm-program/n-private-stable/stable"
+   ],
+   "alternative": null,
+   "production": "production/n-private-stable/stable/production-l60.json"
+  },
+  {
+   "package": "bm-program/n-private-stable",
+   "type": "bm-program/n-private-stable/hay-barn",
+   "type_id": "bmt:bm-program/n-private-stable/hay-barn@80806c03451e",
+   "instances": [
+    "bm-program/n-private-stable/hay-barn"
+   ],
+   "alternative": null,
+   "production": "production/n-private-stable/hay-barn/production-l60.json"
+  },
+  {
+   "package": "bm-program/k-accessory-energy",
+   "type": "bm-program/k-accessory-energy/enclosure",
+   "type_id": "bmt:bm-program/k-accessory-energy/enclosure@bc5c1a0d702c",
+   "instances": [
+    "bm-program/k-accessory-energy/enclosure"
+   ],
+   "alternative": null,
+   "production": "production/k-accessory-energy/enclosure/production-l60.json"
+  },
+  {
+   "package": "bm-program/r-trails-and-stations",
+   "type": "bm-program/r-trails-and-stations/station",
+   "type_id": "bmt:bm-program/r-trails-and-stations/station@d7430a8d2b9d",
+   "instances": [
+    "bm-program/r-trails-and-stations/station"
+   ],
+   "alternative": null,
+   "production": "production/r-trails-and-stations/station/production-l60.json"
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/lodge",
+   "type_id": "bmt:bm-program/c-retreat/lodge@f69dc98fb92a",
+   "instances": [
+    "bm-program/c-retreat/lodge"
+   ],
+   "alternative": null,
+   "production": "production/c-retreat/lodge/production-l60.json"
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/spa",
+   "type_id": "bmt:bm-program/c-retreat/spa@e6e87ee51c74",
+   "instances": [
+    "bm-program/c-retreat/spa"
+   ],
+   "alternative": null,
+   "production": "production/c-retreat/spa/production-l60.json"
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/cabin01",
+   "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+   "instances": [
+    "bm-program/c-retreat/cabin01",
+    "bm-program/c-retreat/cabin02",
+    "bm-program/c-retreat/cabin03",
+    "bm-program/c-retreat/cabin04",
+    "bm-program/c-retreat/cabin05",
+    "bm-program/c-retreat/cabin06",
+    "bm-program/c-retreat/cabin07",
+    "bm-program/c-retreat/cabin08",
+    "bm-program/c-retreat/cabin09",
+    "bm-program/c-retreat/cabin10",
+    "bm-program/c-retreat/cabin11",
+    "bm-program/c-retreat/cabin12"
+   ],
+   "alternative": null,
+   "production": "production/c-retreat/cabin01/production-l60.json"
+  },
+  {
+   "package": "bm-program/c-retreat",
+   "type": "bm-program/c-retreat/lodge-r1",
+   "type_id": "bmt:bm-program/c-retreat/lodge-r1@b47f1d8a83d3",
+   "instances": [
+    "bm-program/c-retreat/lodge-r1"
+   ],
+   "alternative": "LG-R1",
+   "production": "production/c-retreat/lodge-r1/production-l60.json"
+  },
+  {
+   "package": "bm-program/d-healing",
+   "type": "bm-program/d-healing/kitchen-hall",
+   "type_id": "bmt:bm-program/d-healing/kitchen-hall@029e3a36fad7",
+   "instances": [
+    "bm-program/d-healing/kitchen-hall"
+   ],
+   "alternative": null,
+   "production": "production/d-healing/kitchen-hall/production-l60.json"
+  },
+  {
+   "package": "bm-program/d-healing",
+   "type": "bm-program/d-healing/pav1",
+   "type_id": "bmt:bm-program/d-healing/pav1@f29a3a931437",
+   "instances": [
+    "bm-program/d-healing/pav1",
+    "bm-program/d-healing/pav2",
+    "bm-program/d-healing/pav3"
+   ],
+   "alternative": null,
+   "production": "production/d-healing/pav1/production-l60.json"
+  },
+  {
+   "package": "bm-program/e-retreat",
+   "type": "bm-program/e-retreat/hall",
+   "type_id": "bmt:bm-program/e-retreat/hall@df2d0b0a616a",
+   "instances": [
+    "bm-program/e-retreat/hall"
+   ],
+   "alternative": null,
+   "production": "production/e-retreat/hall/production-l60.json"
+  },
+  {
+   "package": "bm-program/e-retreat",
+   "type": "bm-program/e-retreat/cabin01",
+   "type_id": "bmt:bm-program/e-retreat/cabin01@14a5a3b24483",
+   "instances": [
+    "bm-program/e-retreat/cabin01",
+    "bm-program/e-retreat/cabin02",
+    "bm-program/e-retreat/cabin03",
+    "bm-program/e-retreat/cabin04",
+    "bm-program/e-retreat/cabin05",
+    "bm-program/e-retreat/cabin06"
+   ],
+   "alternative": null,
+   "production": "production/e-retreat/cabin01/production-l60.json"
+  },
+  {
+   "package": "bm-program/f-majestic",
+   "type": "bm-program/f-majestic/stage-b",
+   "type_id": "bmt:bm-program/f-majestic/stage-b@b673efeeaf17",
+   "instances": [
+    "bm-program/f-majestic/stage-b"
+   ],
+   "alternative": null,
+   "production": "production/f-majestic/stage-b/production-l60.json"
+  },
+  {
+   "package": "bm-program/f-majestic",
+   "type": "bm-program/f-majestic/support",
+   "type_id": "bmt:bm-program/f-majestic/support@8b0411ab9235",
+   "instances": [
+    "bm-program/f-majestic/support"
+   ],
+   "alternative": null,
+   "production": "production/f-majestic/support/production-l60.json"
+  },
+  {
+   "package": "bm-program/j-partner",
+   "type": "bm-program/j-partner/hall",
+   "type_id": "bmt:bm-program/j-partner/hall@647493eed098",
+   "instances": [
+    "bm-program/j-partner/hall"
+   ],
+   "alternative": null,
+   "production": "production/j-partner/hall/production-l60.json"
+  },
+  {
+   "package": "bm-program/l-arrival",
+   "type": "bm-program/l-arrival/visitor",
+   "type_id": "bmt:bm-program/l-arrival/visitor@13ab42000d90",
+   "instances": [
+    "bm-program/l-arrival/visitor"
+   ],
+   "alternative": null,
+   "production": "production/l-arrival/visitor/production-l60.json"
+  },
+  {
+   "package": "bm-program/m-chalets",
+   "type": "bm-program/m-chalets/chalet",
+   "type_id": "bmt:bm-program/m-chalets/chalet@f41f7b1fe9ac",
+   "instances": [
+    "bm-program/m-chalets/chalet"
+   ],
+   "alternative": null,
+   "production": "production/m-chalets/chalet/production-l60.json"
+  },
+  {
+   "package": "bm-program/b-pods",
+   "type": "bm-program/b-pods/pod",
+   "type_id": "bmt:bm-program/b-pods/pod@6aafb54d423e",
+   "instances": [
+    "bm-program/b-pods/pod"
+   ],
+   "alternative": null,
+   "production": "production/b-pods/pod/production-l60.json"
+  },
+  {
+   "package": "bm-program/n-equestrian",
+   "type": "bm-program/n-equestrian/arena",
+   "type_id": "bmt:bm-program/n-equestrian/arena@5e64e3206694",
+   "instances": [
+    "bm-program/n-equestrian/arena"
+   ],
+   "alternative": null,
+   "production": "production/n-equestrian/arena/production-l60.json"
+  },
+  {
+   "package": "bm-program/o-water",
+   "type": "bm-program/o-water/boathouse",
+   "type_id": "bmt:bm-program/o-water/boathouse@cd9dc58dab18",
+   "instances": [
+    "bm-program/o-water/boathouse"
+   ],
+   "alternative": null,
+   "production": "production/o-water/boathouse/production-l60.json"
+  },
+  {
+   "package": "bm-program/p-gardens",
+   "type": "bm-program/p-gardens/pavilion",
+   "type_id": "bmt:bm-program/p-gardens/pavilion@90f6949e5045",
+   "instances": [
+    "bm-program/p-gardens/pavilion"
+   ],
+   "alternative": null,
+   "production": "production/p-gardens/pavilion/production-l60.json"
+  },
+  {
+   "package": "bm-program/p-gardens",
+   "type": "bm-program/p-gardens/gh1",
+   "type_id": "bmt:bm-program/p-gardens/gh1@3ddf1ba5d362",
+   "instances": [
+    "bm-program/p-gardens/gh1"
+   ],
+   "alternative": null,
+   "production": "production/p-gardens/gh1/production-l60.json"
+  },
+  {
+   "package": "bm-program/p-gardens",
+   "type": "bm-program/p-gardens/gh2",
+   "type_id": "bmt:bm-program/p-gardens/gh2@3ff0834cb902",
+   "instances": [
+    "bm-program/p-gardens/gh2"
+   ],
+   "alternative": null,
+   "production": "production/p-gardens/gh2/production-l60.json"
+  },
+  {
+   "package": "bm-program/q-research",
+   "type": "bm-program/q-research/shed",
+   "type_id": "bmt:bm-program/q-research/shed@020d7e321268",
+   "instances": [
+    "bm-program/q-research/shed"
+   ],
+   "alternative": null,
+   "production": "production/q-research/shed/production-l60.json"
+  },
+  {
+   "package": "bm-program/k-energy-hub",
+   "type": "bm-program/k-energy/hub",
+   "type_id": "bmt:bm-program/k-energy/hub@a2c07e12bce3",
+   "instances": [
+    "bm-program/k-energy/hub"
+   ],
+   "alternative": null,
+   "production": "production/k-energy-hub/hub/production-l60.json"
+  },
+  {
+   "package": "bm-l58/meditation",
+   "type": "bm-l58/meditation/pavilion",
+   "type_id": "bmt:bm-l58/meditation/pavilion@6a9b49c47b1d",
+   "instances": [
+    "bm-l58/meditation/pavilion"
+   ],
+   "alternative": null,
+   "production": "production/meditation/pavilion/production-l60.json"
+  },
+  {
+   "package": "bm-l58/healing",
+   "type": "bm-l58/healing/cluster",
+   "type_id": "bmt:bm-l58/healing/cluster@b6ae223fe955",
+   "instances": [
+    "bm-l58/healing/cluster"
+   ],
+   "alternative": null,
+   "production": "production/healing/cluster/production-l60.json"
+  },
+  {
+   "package": "bm-l58/council",
+   "type": "bm-l58/council/house",
+   "type_id": "bmt:bm-l58/council/house@013606a7a113",
+   "instances": [
+    "bm-l58/council/house"
+   ],
+   "alternative": null,
+   "production": "production/council/house/production-l60.json"
+  }
+ ],
+ "acceptance": [
+  "bounds equal envelope W/D within 0.05 m (prototypes: polygon extents)",
+  "every opening in production-l59.json present at its z range and clear size",
+  "room polygons enclose floor area within 0.5 % of area_m2",
+  "door probes use the stacked-door rule above",
+  "bmprod floating / intersection checks: 0 unclassified rows",
+  "route test from each entrance at 0.3 / 1.0 / 1.7 m",
+  "every room in production-l60 rooms[] present as a floor at ffl_z_m with its id",
+  "stair flights built from stairs[] with the riser count and going given; headroom >= 2.05 m",
+  "navigation.unreached_from_main_entrance is empty for every type before a Worlds release",
+  "furniture placed from furniture_items with z ranges; pools and plunges as recesses (negative z)"
+ ],
+ "atlas_and_blender_access": {
+  "atlas": "L08 adapter on production/atlas-review @ caec14e9 (bmprod atlas); L06 supplies review_views per type, runs nothing",
+  "blender": "not run by the L06 lane (Codex owns Blender and the masters)"
+ }
+}
