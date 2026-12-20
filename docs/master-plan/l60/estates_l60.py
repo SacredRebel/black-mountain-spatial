@@ -122,7 +122,7 @@ def aqua():
     for a, b in (("AQ-ENTRY", ga[0]), ("AQ-ENTRY", gb[0]), (ga[0], "AQ-GALW"), (gb[0], "AQ-GALE"), ("AQ-GALW", "AQ-WEL"), ("AQ-GALE", "AQ-WEL")):
         P.door(a, b, leaf="pocket" if "GALW" in b or "GALE" in b else "hinged")
     P.ext("AQ-ENTRY", (0, -1), cls="double", leaf="pair", w=1.83, note="main entrance across the limestone slab over the rill", name="front")
-    P.ext("AQ-GREAT", (1, 0), cls="double", leaf="sliding", w=3.6, t=0.5, note="full-height sliding glass to the pool court", name="court")
+    P.ext("AQ-GREAT", (-1, 0), cls="double", leaf="sliding", w=3.6, t=0.5, note="full-height sliding glass to the west garden (the court side is the glazed gallery)", name="garden")
     P.ext("AQ-WEL", (0, -1), cls="double", leaf="sliding", w=2.4, note="wellness to the pool court", name="court")
     P.ext("AQ-MECH", (-1, 0), cls="standard", w=0.915, note="service yard", name="service")
     P.ext("AQ-PRI", (1, 0), cls="accessible", leaf="sliding", w=1.8, note="primary suite to its garden", name="garden")
