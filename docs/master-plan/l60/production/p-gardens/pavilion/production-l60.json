@@ -1,0 +1,2533 @@
+{
+ "schema": "bm-arch-production/1",
+ "revision": "L60",
+ "id": "bm-program/p-gardens/pavilion",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "floors": [
+  {
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "slab_thickness_m": 0.3,
+   "ceiling_z_m": 3.3,
+   "rooms": [
+    {
+     "id": "GP-ROOM",
+     "kind": "room",
+     "poly_m": [
+      [
+       -11.0,
+       -7.0
+      ],
+      [
+       3.0,
+       -7.0
+      ],
+      [
+       3.0,
+       7.0
+      ],
+      [
+       -11.0,
+       7.0
+      ]
+     ],
+     "area_m2": 196.0,
+     "is_floor": true
+    },
+    {
+     "id": "GP-POT",
+     "kind": "service",
+     "poly_m": [
+      [
+       3.0,
+       -7.0
+      ],
+      [
+       11.0,
+       -7.0
+      ],
+      [
+       11.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.0
+      ]
+     ],
+     "area_m2": 56.0,
+     "is_floor": true
+    },
+    {
+     "id": "GP-WC",
+     "kind": "wet",
+     "poly_m": [
+      [
+       3.0,
+       0.0
+      ],
+      [
+       11.0,
+       0.0
+      ],
+      [
+       11.0,
+       4.0
+      ],
+      [
+       3.0,
+       4.0
+      ]
+     ],
+     "area_m2": 32.0,
+     "is_floor": true
+    },
+    {
+     "id": "GP-STO",
+     "kind": "service",
+     "poly_m": [
+      [
+       3.0,
+       4.0
+      ],
+      [
+       11.0,
+       4.0
+      ],
+      [
+       11.0,
+       7.0
+      ],
+      [
+       3.0,
+       7.0
+      ]
+     ],
+     "area_m2": 24.0,
+     "is_floor": true
+    }
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": 0,
+   "a": [
+    -11.0,
+    -7.0
+   ],
+   "b": [
+    3.0,
+    -7.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "GP-ROOM"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    -7.0
+   ],
+   "b": [
+    3.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "GP-ROOM",
+    "GP-POT"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    0.0
+   ],
+   "b": [
+    3.0,
+    4.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "GP-ROOM",
+    "GP-WC"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    4.0
+   ],
+   "b": [
+    3.0,
+    7.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "GP-ROOM",
+    "GP-STO"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    7.0
+   ],
+   "b": [
+    -11.0,
+    7.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "GP-ROOM"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    -11.0,
+    7.0
+   ],
+   "b": [
+    -11.0,
+    -7.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "GP-ROOM"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    -7.0
+   ],
+   "b": [
+    11.0,
+    -7.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "GP-POT"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    11.0,
+    -7.0
+   ],
+   "b": [
+    11.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "GP-POT"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    11.0,
+    0.0
+   ],
+   "b": [
+    3.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "GP-POT",
+    "GP-WC"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    11.0,
+    0.0
+   ],
+   "b": [
+    11.0,
+    4.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "GP-WC"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    11.0,
+    4.0
+   ],
+   "b": [
+    3.0,
+    4.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "GP-WC",
+    "GP-STO"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    11.0,
+    4.0
+   ],
+   "b": [
+    11.0,
+    7.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "GP-STO"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    11.0,
+    7.0
+   ],
+   "b": [
+    3.0,
+    7.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.6,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "GP-STO"
+   ],
+   "material": "oak"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D01",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -4.0,
+    -7.0
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "pair",
+   "between": [
+    "GP-ROOM",
+    "ext:front"
+   ],
+   "source_id": "bm-program/p-gardens/pavilion:D01"
+  },
+  {
+   "id": "D02",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -4.0,
+    7.0
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "GP-ROOM",
+    "ext:back"
+   ],
+   "source_id": "bm-program/p-gardens/pavilion:D02"
+  },
+  {
+   "id": "D03",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    3.0,
+    -3.5
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "GP-ROOM",
+    "GP-POT"
+   ],
+   "source_id": "bm-program/p-gardens/pavilion:D03"
+  },
+  {
+   "id": "D04",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    3.0,
+    2.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "GP-ROOM",
+    "GP-WC"
+   ],
+   "source_id": "bm-program/p-gardens/pavilion:D04"
+  },
+  {
+   "id": "D05",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    11.0,
+    5.5
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "GP-STO",
+    "ext:right"
+   ],
+   "source_id": "bm-program/p-gardens/pavilion:D05"
+  },
+  {
+   "id": "W01",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -4.0,
+    -7.0
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "GP-ROOM"
+  },
+  {
+   "id": "W02",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -4.0,
+    7.0
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "GP-ROOM"
+  },
+  {
+   "id": "W03",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -11.0,
+    0.0
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "GP-ROOM"
+  },
+  {
+   "id": "SK01",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -8.667,
+    -4.667
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 4.581,
+   "room": "GP-ROOM",
+   "operable": false
+  },
+  {
+   "id": "SK02",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -8.667,
+    0.0
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 6.54,
+   "room": "GP-ROOM",
+   "operable": false
+  },
+  {
+   "id": "SK03",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -8.667,
+    4.667
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 4.581,
+   "room": "GP-ROOM",
+   "operable": false
+  },
+  {
+   "id": "SK04",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -4.0,
+    -4.667
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 4.581,
+   "room": "GP-ROOM",
+   "operable": false
+  },
+  {
+   "id": "SK05",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -4.0,
+    0.0
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 6.54,
+   "room": "GP-ROOM",
+   "operable": false
+  },
+  {
+   "id": "SK06",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -4.0,
+    4.667
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 4.581,
+   "room": "GP-ROOM",
+   "operable": false
+  },
+  {
+   "id": "SK07",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    0.667,
+    -4.667
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 4.581,
+   "room": "GP-ROOM",
+   "operable": false
+  },
+  {
+   "id": "SK08",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    0.667,
+    0.0
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 6.54,
+   "room": "GP-ROOM",
+   "operable": false
+  },
+  {
+   "id": "SK09",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    0.667,
+    4.667
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 4.581,
+   "room": "GP-ROOM",
+   "operable": false
+  },
+  {
+   "id": "SK10",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    5.0,
+    2.0
+   ],
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "z_m": 5.701,
+   "room": "GP-WC",
+   "operable": false
+  },
+  {
+   "id": "SK11",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    9.0,
+    2.0
+   ],
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "z_m": 5.701,
+   "room": "GP-WC",
+   "operable": false
+  }
+ ],
+ "roof_faces": [
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -11.6,
+     -7.6,
+     3.35
+    ],
+    [
+     11.6,
+     -7.6,
+     3.35
+    ],
+    [
+     11.6,
+     0,
+     6.54
+    ],
+    [
+     -11.6,
+     0,
+     6.54
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -11.6,
+     0,
+     6.54
+    ],
+    [
+     11.6,
+     0,
+     6.54
+    ],
+    [
+     11.6,
+     7.6,
+     3.35
+    ],
+    [
+     -11.6,
+     7.6,
+     3.35
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "exterior_wall": "oak",
+  "roof": "zinc",
+  "interior_wall": "clay plaster on timber stud",
+  "floor": "limecrete / oak, radiant",
+  "spec": [
+   {
+    "material": "oak",
+    "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+    "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+    "note": "reclaimed ranch oak only where arborist-approved",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "clay plaster",
+    "assembly": "clay or lime plaster on mineral board / masonry",
+    "wui": "non-combustible finish",
+    "note": "vapour-open; breathable interior finish",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "zinc",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "glass",
+    "assembly": "insulated glazing, one tempered pane (WUI); greenhouse: tempered glass or twin-wall polycarbonate per occupancy",
+    "wui": "tempered / fire-rated glazing per Title 24 Part 7",
+    "note": "bird-safe frit on large panes",
+    "status": "design objective; product selection by the design team"
+   }
+  ]
+ },
+ "entrances": [
+  {
+   "door": "D01",
+   "room": "GP-ROOM",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D02",
+   "room": "GP-ROOM",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D05",
+   "room": "GP-STO",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "stacked_doors": [],
+ "extension": "l60",
+ "identity": {
+  "type_id": "bmt:bm-program/p-gardens/pavilion@90f6949e5045",
+  "type_key": "90f6949e5045",
+  "model_id": "bm-program/p-gardens/pavilion",
+  "instances": [
+   "bm-program/p-gardens/pavilion"
+  ],
+  "alternative": null,
+  "v41_id": null,
+  "founder_name": null
+ },
+ "local_frame": {
+  "origin": "footprint centre at FFL L0",
+  "units": "m",
+  "axes": "X right, Y back (front = -Y), Z up",
+  "gltf": "(x, z, -y)",
+  "georeferenced": false,
+  "plinth_m": 0.0
+ },
+ "envelope": {
+  "W_m": 22.0,
+  "D_m": 14.0,
+  "levels": 1,
+  "floor_to_floor_m": 3.8,
+  "eave_m": 3.6,
+  "top_m": 6.54,
+  "roof": {
+   "type": "gable"
+  }
+ },
+ "rooms": [
+  {
+   "id": "GP-ROOM",
+   "name": "Garden room (classes and tea)",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 3.6,
+   "area_m2": 196.0,
+   "schedule_m2": 196.0,
+   "l60_addition": false,
+   "use": "Garden room (classes and tea)",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "GP-POT",
+   "name": "Potting and tool room",
+   "kind": "service",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 3.6,
+   "area_m2": 56.0,
+   "schedule_m2": 56.0,
+   "l60_addition": false,
+   "use": "Potting and tool room",
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "GP-WC",
+   "name": "Restrooms (accessible)",
+   "kind": "wet",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 3.6,
+   "area_m2": 32.0,
+   "schedule_m2": 32.0,
+   "l60_addition": false,
+   "use": "Restrooms (accessible)",
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "GP-STO",
+   "name": "Store",
+   "kind": "service",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 3.6,
+   "area_m2": 24.0,
+   "schedule_m2": 24.0,
+   "l60_addition": false,
+   "use": "Store",
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  }
+ ],
+ "stairs": [],
+ "furniture_items": [
+  {
+   "id": "GP-ROOM:seat:1",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    1.55,
+    -0.25,
+    2.05,
+    0.25
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:2",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    0.773,
+    2.65,
+    1.273,
+    3.15
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:3",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    0.351,
+    3.281,
+    0.851,
+    3.781
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:4",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -0.149,
+    3.851,
+    0.351,
+    4.351
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:5",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -0.719,
+    4.351,
+    -0.219,
+    4.851
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:6",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -1.35,
+    4.773,
+    -0.85,
+    5.273
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:7",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -2.03,
+    5.109,
+    -1.53,
+    5.609
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:8",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -2.749,
+    5.352,
+    -2.249,
+    5.852
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:9",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -5.751,
+    5.352,
+    -5.251,
+    5.852
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:10",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -6.47,
+    5.109,
+    -5.97,
+    5.609
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:11",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -7.15,
+    4.773,
+    -6.65,
+    5.273
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:12",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -7.781,
+    4.351,
+    -7.281,
+    4.851
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:13",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -8.351,
+    3.851,
+    -7.851,
+    4.351
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:14",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -8.851,
+    3.281,
+    -8.351,
+    3.781
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:15",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -9.273,
+    2.65,
+    -8.773,
+    3.15
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:16",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -9.609,
+    1.97,
+    -9.109,
+    2.47
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:17",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -9.852,
+    1.251,
+    -9.352,
+    1.751
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:18",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -10.0,
+    0.507,
+    -9.5,
+    1.007
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:19",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -10.05,
+    -0.25,
+    -9.55,
+    0.25
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:20",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -10.0,
+    -1.007,
+    -9.5,
+    -0.507
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:21",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -9.852,
+    -1.751,
+    -9.352,
+    -1.251
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:22",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -9.609,
+    -2.47,
+    -9.109,
+    -1.97
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:23",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -9.273,
+    -3.15,
+    -8.773,
+    -2.65
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:24",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -8.851,
+    -3.781,
+    -8.351,
+    -3.281
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:25",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -8.351,
+    -4.351,
+    -7.851,
+    -3.851
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:26",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -7.781,
+    -4.851,
+    -7.281,
+    -4.351
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:27",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -7.15,
+    -5.273,
+    -6.65,
+    -4.773
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:28",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -6.47,
+    -5.609,
+    -5.97,
+    -5.109
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:29",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -5.751,
+    -5.852,
+    -5.251,
+    -5.352
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:30",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -2.749,
+    -5.852,
+    -2.249,
+    -5.352
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:31",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -2.03,
+    -5.609,
+    -1.53,
+    -5.109
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:32",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -1.35,
+    -5.273,
+    -0.85,
+    -4.773
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:33",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -0.719,
+    -4.851,
+    -0.219,
+    -4.351
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:34",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -0.149,
+    -4.351,
+    0.351,
+    -3.851
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:35",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    0.351,
+    -3.781,
+    0.851,
+    -3.281
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:36",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    1.352,
+    -1.751,
+    1.852,
+    -1.251
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:37",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    1.5,
+    -1.007,
+    2.0,
+    -0.507
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:38",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    0.35,
+    -0.25,
+    0.85,
+    0.25
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:39",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -0.204,
+    1.939,
+    0.296,
+    2.439
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:40",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -0.62,
+    2.575,
+    -0.12,
+    3.075
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:41",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -1.135,
+    3.134,
+    -0.635,
+    3.634
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:42",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -1.734,
+    3.601,
+    -1.234,
+    4.101
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:43",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -2.402,
+    3.963,
+    -1.902,
+    4.463
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:44",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -3.121,
+    4.209,
+    -2.621,
+    4.709
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:45",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -5.379,
+    4.209,
+    -4.879,
+    4.709
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:46",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -6.098,
+    3.963,
+    -5.598,
+    4.463
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:47",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -6.766,
+    3.601,
+    -6.266,
+    4.101
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:48",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -7.365,
+    3.134,
+    -6.865,
+    3.634
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:49",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -7.88,
+    2.575,
+    -7.38,
+    3.075
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:50",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -8.296,
+    1.939,
+    -7.796,
+    2.439
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:51",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -8.601,
+    1.244,
+    -8.101,
+    1.744
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:52",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -8.787,
+    0.507,
+    -8.287,
+    1.007
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:53",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -8.85,
+    -0.25,
+    -8.35,
+    0.25
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:54",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -8.787,
+    -1.007,
+    -8.287,
+    -0.507
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:55",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -8.601,
+    -1.744,
+    -8.101,
+    -1.244
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:56",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -8.296,
+    -2.439,
+    -7.796,
+    -1.939
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:57",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -7.88,
+    -3.075,
+    -7.38,
+    -2.575
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:58",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -7.365,
+    -3.634,
+    -6.865,
+    -3.134
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:59",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -6.766,
+    -4.101,
+    -6.266,
+    -3.601
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:60",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -6.098,
+    -4.463,
+    -5.598,
+    -3.963
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:61",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -5.379,
+    -4.709,
+    -4.879,
+    -4.209
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:62",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -3.121,
+    -4.709,
+    -2.621,
+    -4.209
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:63",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -2.402,
+    -4.463,
+    -1.902,
+    -3.963
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:64",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -1.734,
+    -4.101,
+    -1.234,
+    -3.601
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:65",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -1.135,
+    -3.634,
+    -0.635,
+    -3.134
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:66",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -0.62,
+    -3.075,
+    -0.12,
+    -2.575
+   ]
+  },
+  {
+   "id": "GP-ROOM:seat:67",
+   "room": "GP-ROOM",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    0.287,
+    -1.007,
+    0.787,
+    -0.507
+   ]
+  },
+  {
+   "id": "GP-POT:shelving:1",
+   "room": "GP-POT",
+   "kind": "shelving",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 2.0,
+   "material": "oak",
+   "bbox_m": [
+    5.0,
+    -0.72,
+    9.0,
+    -0.12
+   ]
+  },
+  {
+   "id": "GP-WC:wc:1",
+   "room": "GP-WC",
+   "kind": "wc",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.42,
+   "material": "vitreous china",
+   "bbox_m": [
+    6.775,
+    3.18,
+    7.225,
+    3.88
+   ]
+  },
+  {
+   "id": "GP-WC:lavatory:2",
+   "room": "GP-WC",
+   "kind": "lavatory",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.85,
+   "material": "stone basin",
+   "bbox_m": [
+    3.12,
+    3.4,
+    3.72,
+    3.88
+   ]
+  },
+  {
+   "id": "GP-STO:shelving:1",
+   "room": "GP-STO",
+   "kind": "shelving",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 2.0,
+   "material": "oak",
+   "bbox_m": [
+    5.0,
+    6.28,
+    9.0,
+    6.88
+   ]
+  }
+ ],
+ "education_anchors": [
+  {
+   "id": "EA-01",
+   "topic": "regenerative-farming",
+   "room": "GP-ROOM",
+   "component": "Garden room (classes and tea)",
+   "at_m": [
+    -4.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "EA-02",
+   "topic": "regenerative-farming",
+   "room": "GP-POT",
+   "component": "Potting and tool room",
+   "at_m": [
+    7.0,
+    -3.5,
+    1.5
+   ]
+  },
+  {
+   "id": "EA-03",
+   "topic": "sustainable-construction",
+   "room": "envelope",
+   "component": "envelope: clay plaster",
+   "at_m": [
+    0.0,
+    -9.0,
+    1.5
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "door": "D01",
+   "level": 0,
+   "name": "front",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      -4.0,
+      -13.0,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      -4.0,
+      -7.75,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      -4.0,
+      -7.0,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 1.83
+    },
+    {
+     "step": "room",
+     "room": "GP-ROOM",
+     "at_m": [
+      -4.0,
+      -5.8,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "note": ""
+  },
+  {
+   "door": "D02",
+   "level": 0,
+   "name": "back",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      -4.0,
+      13.0,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      -4.0,
+      7.75,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      -4.0,
+      7.0,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 1.83
+    },
+    {
+     "step": "room",
+     "room": "GP-ROOM",
+     "at_m": [
+      -4.0,
+      5.8,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "note": "gardens"
+  },
+  {
+   "door": "D05",
+   "level": 0,
+   "name": "right",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      17.0,
+      5.5,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      11.75,
+      5.5,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      11.0,
+      5.5,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 0.915
+    },
+    {
+     "step": "room",
+     "room": "GP-STO",
+     "at_m": [
+      9.8,
+      5.5,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "note": ""
+  }
+ ],
+ "navigation": {
+  "nodes": [
+   {
+    "id": "GP-ROOM",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     -4.0,
+     0.0
+    ],
+    "walkable": true
+   },
+   {
+    "id": "GP-POT",
+    "level": 0,
+    "kind": "service",
+    "z_m": 0.0,
+    "c_m": [
+     7.0,
+     -3.5
+    ],
+    "walkable": true
+   },
+   {
+    "id": "GP-WC",
+    "level": 0,
+    "kind": "wet",
+    "z_m": 0.0,
+    "c_m": [
+     7.0,
+     2.0
+    ],
+    "walkable": true
+   },
+   {
+    "id": "GP-STO",
+    "level": 0,
+    "kind": "service",
+    "z_m": 0.0,
+    "c_m": [
+     7.0,
+     5.5
+    ],
+    "walkable": true
+   }
+  ],
+  "edges": [
+   {
+    "door": "D01",
+    "a": "GP-ROOM",
+    "b": "ext:front",
+    "at_m": [
+     -4.0,
+     -7.0,
+     0.0
+    ],
+    "clear_width_m": 1.83,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D02",
+    "a": "GP-ROOM",
+    "b": "ext:back",
+    "at_m": [
+     -4.0,
+     7.0,
+     0.0
+    ],
+    "clear_width_m": 1.83,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D03",
+    "a": "GP-ROOM",
+    "b": "GP-POT",
+    "at_m": [
+     3.0,
+     -3.5,
+     0.0
+    ],
+    "clear_width_m": 1.83,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D04",
+    "a": "GP-ROOM",
+    "b": "GP-WC",
+    "at_m": [
+     3.0,
+     2.0,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D05",
+    "a": "GP-STO",
+    "b": "ext:right",
+    "at_m": [
+     11.0,
+     5.5,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   }
+  ],
+  "start": "GP-ROOM",
+  "entrances": [
+   "GP-ROOM",
+   "GP-STO"
+  ],
+  "unreached_from_main_entrance": [],
+  "rule": "unreached = walkable rooms with no door path from any exterior door (stairs count as edges)"
+ },
+ "review_views": [
+  {
+   "id": "V-EXT-1",
+   "kind": "exterior",
+   "label": "front-left",
+   "eye_m": [
+    -23.33,
+    -23.33,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    1.8
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    -23.33,
+    1.6,
+    23.33
+   ],
+   "target_gltf": [
+    0.0,
+    1.8,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-2",
+   "kind": "exterior",
+   "label": "front-right",
+   "eye_m": [
+    23.33,
+    -23.33,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    1.8
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    23.33,
+    1.6,
+    23.33
+   ],
+   "target_gltf": [
+    0.0,
+    1.8,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-3",
+   "kind": "exterior",
+   "label": "back-right",
+   "eye_m": [
+    23.33,
+    23.33,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    1.8
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    23.33,
+    1.6,
+    -23.33
+   ],
+   "target_gltf": [
+    0.0,
+    1.8,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-4",
+   "kind": "exterior",
+   "label": "back-left",
+   "eye_m": [
+    -23.33,
+    23.33,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    1.8
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    -23.33,
+    1.6,
+    -23.33
+   ],
+   "target_gltf": [
+    0.0,
+    1.8,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-ENT-D01",
+   "kind": "arrival",
+   "eye_m": [
+    -4.0,
+    -16.0,
+    1.6
+   ],
+   "target_m": [
+    -4.0,
+    -7.0,
+    1.8
+   ],
+   "fov_deg": 55,
+   "eye_gltf": [
+    -4.0,
+    1.6,
+    16.0
+   ],
+   "target_gltf": [
+    -4.0,
+    1.8,
+    7.0
+   ]
+  },
+  {
+   "id": "V-ENT-D02",
+   "kind": "arrival",
+   "eye_m": [
+    -4.0,
+    16.0,
+    1.6
+   ],
+   "target_m": [
+    -4.0,
+    7.0,
+    1.8
+   ],
+   "fov_deg": 55,
+   "eye_gltf": [
+    -4.0,
+    1.6,
+    -16.0
+   ],
+   "target_gltf": [
+    -4.0,
+    1.8,
+    -7.0
+   ]
+  },
+  {
+   "id": "V-INT-GP-ROOM",
+   "kind": "interior",
+   "room": "GP-ROOM",
+   "eye_m": [
+    -7.5,
+    -3.5,
+    1.6
+   ],
+   "target_m": [
+    0.2,
+    4.2,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    -7.5,
+    1.6,
+    3.5
+   ],
+   "target_gltf": [
+    0.2,
+    1.4,
+    -4.2
+   ]
+  }
+ ],
+ "landscape_features": [],
+ "geometry_language": {
+  "overlay_primitives": 0,
+  "geometry": {},
+  "notes": []
+ },
+ "deviations": [],
+ "status": "concept design for review; not approved, placed or permitted"
+}

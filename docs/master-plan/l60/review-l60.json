@@ -1,0 +1,5707 @@
+{
+ "schema": "bm-arch-review/1",
+ "revision": "L60",
+ "consumers": {
+  "digital_twin": "black-mountain-spatial twin (integration owner integrates)",
+  "worlds": "lemuria-worlds (integration owner integrates)",
+  "geographic_evidence": "L02",
+  "model_compatibility": "L08 Codex"
+ },
+ "rules": [
+  "local building coordinates and proposed geographic placement are separate keys and are never merged here",
+  "a twin slot is a proposal from structures.geojson; nothing here places, approves or permits a building",
+  "estates are unassigned; candidate slots are listed only so the founder and L02 can compare",
+  "glTF = (x, z, -y) in the building frame; geographic transforms are applied by the twin from the slot's centroid, rotation and pad_z"
+ ],
+ "multiplicity_differences": {
+  "B:pod_home": {
+   "twin_slots": 12,
+   "drawn_instances": 1
+  },
+  "M:chalet": {
+   "twin_slots": 3,
+   "drawn_instances": 1
+  },
+  "F:stage": {
+   "twin_slots": 6,
+   "drawn_instances": 1
+  },
+  "F:studio_support": {
+   "twin_slots": 2,
+   "drawn_instances": 1
+  },
+  "J:partner_hall": {
+   "twin_slots": 4,
+   "drawn_instances": 1
+  },
+  "Q:research": {
+   "twin_slots": 2,
+   "drawn_instances": 1
+  }
+ },
+ "instances": [
+  {
+   "instance_id": "bmi:bm-program/l-farm-stand/stand",
+   "building": "bm-program/l-farm-stand/stand",
+   "local": {
+    "type_id": "bmt:bm-program/l-farm-stand/stand@fa758f23973b",
+    "production": "l60/production/l-farm-stand/stand/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 7.5,
+     "D_m": 4.4,
+     "levels": 1,
+     "floor_to_floor_m": 3.4,
+     "eave_m": 3.2,
+     "top_m": 4.12,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 2,
+    "doors": 3,
+    "entrances": [
+     "D01",
+     "D03"
+    ],
+    "anchors": 0,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D03",
+     "V-INT-FS-01"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b029",
+     "territory": "L",
+     "twin_type": "farm_stand",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1916039,
+      34.431016
+     ],
+     "rotation_deg": 180.0,
+     "pad_z_m": 388.41,
+     "twin_envelope_m": [
+      9,
+      4,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/l-trailhead/restroom",
+   "building": "bm-program/l-trailhead/restroom",
+   "local": {
+    "type_id": "bmt:bm-program/l-trailhead/restroom@666fd943ce95",
+    "production": "l60/production/l-trailhead/restroom/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 4.67,
+     "D_m": 3.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 3.55,
+     "roof": {
+      "type": "shed"
+     }
+    },
+    "rooms": 2,
+    "doors": 2,
+    "entrances": [
+     "D01",
+     "D02"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "no twin slot in the repository",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/h-market-barn/barn",
+   "building": "bm-program/h-market-barn/barn",
+   "local": {
+    "type_id": "bmt:bm-program/h-market-barn/barn@62ac84731622",
+    "production": "l60/production/h-market-farm/barn/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 29.44,
+     "D_m": 18.0,
+     "levels": 1,
+     "floor_to_floor_m": 6.0,
+     "eave_m": 5.8,
+     "top_m": 9.6,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 5,
+    "doors": 13,
+    "entrances": [
+     "D01",
+     "D02",
+     "D03",
+     "D04",
+     "D05",
+     "D06",
+     "D07",
+     "D10",
+     "D11",
+     "D13"
+    ],
+    "anchors": 3,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-MB-02",
+     "V-INT-MB-03",
+     "V-INT-MB-04"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b016",
+     "territory": "H",
+     "twin_type": "barn",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1959542,
+      34.4315569
+     ],
+     "rotation_deg": 225.0,
+     "pad_z_m": 381.8,
+     "twin_envelope_m": [
+      36,
+      18,
+      7.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/h-packing/shed",
+   "building": "bm-program/h-packing/shed",
+   "local": {
+    "type_id": "bmt:bm-program/h-packing/shed@b0d511cd409e",
+    "production": "l60/production/h-market-farm/shed/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 23.33,
+     "D_m": 12.0,
+     "levels": 1,
+     "floor_to_floor_m": 5.0,
+     "eave_m": 4.8,
+     "top_m": 7.8,
+     "roof": {
+      "type": "shed"
+     }
+    },
+    "rooms": 5,
+    "doors": 6,
+    "entrances": [
+     "D01",
+     "D03"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D03",
+     "V-INT-PK-01"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "no twin slot in the repository",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/h-greenhouses/gh1",
+   "building": "bm-program/h-greenhouses/gh1",
+   "local": {
+    "type_id": "bmt:bm-program/h-greenhouses/gh1@fa36007c5534",
+    "production": "l60/production/h-market-farm/gh1/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 31.25,
+     "D_m": 9.6,
+     "levels": 1,
+     "floor_to_floor_m": 3.2,
+     "eave_m": 2.6,
+     "top_m": 4.6,
+     "roof": {
+      "type": "vault"
+     }
+    },
+    "rooms": 1,
+    "doors": 2,
+    "entrances": [
+     "D01",
+     "D02"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-GH-01"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b017",
+     "territory": "H",
+     "twin_type": "greenhouse",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1956279,
+      34.4312865
+     ],
+     "rotation_deg": 210.0,
+     "pad_z_m": 382.33,
+     "twin_envelope_m": [
+      30,
+      9,
+      4.2
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/h-greenhouses/gh2",
+   "building": "bm-program/h-greenhouses/gh2",
+   "local": {
+    "type_id": "bmt:bm-program/h-greenhouses/gh2@f793c4772d48",
+    "production": "l60/production/h-market-farm/gh2/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 31.25,
+     "D_m": 9.6,
+     "levels": 1,
+     "floor_to_floor_m": 3.2,
+     "eave_m": 2.6,
+     "top_m": 4.6,
+     "roof": {
+      "type": "vault"
+     }
+    },
+    "rooms": 1,
+    "doors": 2,
+    "entrances": [
+     "D01",
+     "D02"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-GH-02"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b018",
+     "territory": "H",
+     "twin_type": "greenhouse",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1961717,
+      34.4319175
+     ],
+     "rotation_deg": 240.0,
+     "pad_z_m": 380.98,
+     "twin_envelope_m": [
+      30,
+      9,
+      4.2
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/h-greenhouses/gh3",
+   "building": "bm-program/h-greenhouses/gh3",
+   "local": {
+    "type_id": "bmt:bm-program/h-greenhouses/gh3@ab838b4fb3be",
+    "production": "l60/production/h-market-farm/gh3/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 31.25,
+     "D_m": 9.6,
+     "levels": 1,
+     "floor_to_floor_m": 3.2,
+     "eave_m": 2.6,
+     "top_m": 4.6,
+     "roof": {
+      "type": "vault"
+     }
+    },
+    "rooms": 1,
+    "doors": 2,
+    "entrances": [
+     "D01",
+     "D02"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-GH-03"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b019",
+     "territory": "H",
+     "twin_type": "greenhouse",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1966068,
+      34.4315569
+     ],
+     "rotation_deg": 240.0,
+     "pad_z_m": 380.6,
+     "twin_envelope_m": [
+      30,
+      9,
+      4.2
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/i-farmworker-homes/home1",
+   "building": "bm-program/i-farmworker-homes/home1",
+   "local": {
+    "type_id": "bmt:bm-program/i-farmworker-homes/home1@1173b646e850",
+    "production": "l60/production/i-farmworker-homes/home1/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 11.0,
+     "D_m": 8.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.48,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 5,
+    "doors": 6,
+    "entrances": [
+     "D01",
+     "D06"
+    ],
+    "anchors": 3,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D06",
+     "V-INT-H1-01",
+     "V-INT-H1-03",
+     "V-INT-H1-05"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b024",
+     "territory": "I",
+     "twin_type": "farmworker",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2044375,
+      34.4278609
+     ],
+     "rotation_deg": 180.0,
+     "pad_z_m": 392.22,
+     "twin_envelope_m": [
+      12,
+      8,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/i-farmworker-homes/home2",
+   "building": "bm-program/i-farmworker-homes/home2",
+   "local": {
+    "type_id": "bmt:bm-program/i-farmworker-homes/home1@1173b646e850",
+    "production": "l60/production/i-farmworker-homes/home1/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 11.0,
+     "D_m": 8.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.48,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 5,
+    "doors": 6,
+    "entrances": [
+     "D01",
+     "D06"
+    ],
+    "anchors": 3,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D06",
+     "V-INT-H1-01",
+     "V-INT-H1-03",
+     "V-INT-H1-05"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b025",
+     "territory": "I",
+     "twin_type": "farmworker",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2041112,
+      34.4271397
+     ],
+     "rotation_deg": 135.0,
+     "pad_z_m": 386.46,
+     "twin_envelope_m": [
+      12,
+      8,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/i-farmworker-homes/home3",
+   "building": "bm-program/i-farmworker-homes/home3",
+   "local": {
+    "type_id": "bmt:bm-program/i-farmworker-homes/home3@77e6e27d6629",
+    "production": "l60/production/i-farmworker-homes/home3/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 11.56,
+     "D_m": 9.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.69,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 6,
+    "doors": 7,
+    "entrances": [
+     "D01",
+     "D07"
+    ],
+    "anchors": 3,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D07",
+     "V-INT-H3-01",
+     "V-INT-H3-05",
+     "V-INT-H3-06",
+     "V-INT-H3-03"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b026",
+     "territory": "I",
+     "twin_type": "farmworker",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2047637,
+      34.4277708
+     ],
+     "rotation_deg": 135.0,
+     "pad_z_m": 393.38,
+     "twin_envelope_m": [
+      12,
+      8,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/i-farmworker-homes/home4",
+   "building": "bm-program/i-farmworker-homes/home4",
+   "local": {
+    "type_id": "bmt:bm-program/i-farmworker-homes/home3@77e6e27d6629",
+    "production": "l60/production/i-farmworker-homes/home3/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 11.56,
+     "D_m": 9.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.69,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 6,
+    "doors": 7,
+    "entrances": [
+     "D01",
+     "D07"
+    ],
+    "anchors": 3,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D07",
+     "V-INT-H3-01",
+     "V-INT-H3-05",
+     "V-INT-H3-06",
+     "V-INT-H3-03"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b027",
+     "territory": "I",
+     "twin_type": "farmworker",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2048725,
+      34.4273199
+     ],
+     "rotation_deg": 45.0,
+     "pad_z_m": 391.24,
+     "twin_envelope_m": [
+      12,
+      8,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/i-farmworker-homes/shared",
+   "building": "bm-program/i-farmworker-homes/shared",
+   "local": {
+    "type_id": "bmt:bm-program/i-farmworker-homes/shared@5a92ca92af1f",
+    "production": "l60/production/i-farmworker-homes/shared/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 8.0,
+     "D_m": 5.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 3.85,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 2,
+    "doors": 3,
+    "entrances": [
+     "D01",
+     "D03"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D03",
+     "V-INT-SH-01"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "no twin slot in the repository",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/n-private-stable/stable",
+   "building": "bm-program/n-private-stable/stable",
+   "local": {
+    "type_id": "bmt:bm-program/n-private-stable/stable@c3242a26c3ea",
+    "production": "l60/production/n-private-stable/stable/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 18.06,
+     "D_m": 14.4,
+     "levels": 1,
+     "floor_to_floor_m": 4.2,
+     "eave_m": 4.0,
+     "top_m": 7.02,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 11,
+    "doors": 14,
+    "entrances": [
+     "D01",
+     "D02",
+     "D11",
+     "D12",
+     "D14"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-ST-G",
+     "V-INT-ST-L1",
+     "V-INT-ST-L2",
+     "V-INT-ST-L3"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b033",
+     "territory": "N",
+     "twin_type": "stable",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1976944,
+      34.4238043
+     ],
+     "rotation_deg": 75.0,
+     "pad_z_m": 500.31,
+     "twin_envelope_m": [
+      40,
+      12,
+      4.2
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/n-private-stable/hay-barn",
+   "building": "bm-program/n-private-stable/hay-barn",
+   "local": {
+    "type_id": "bmt:bm-program/n-private-stable/hay-barn@80806c03451e",
+    "production": "l60/production/n-private-stable/hay-barn/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 15.0,
+     "D_m": 10.0,
+     "levels": 1,
+     "floor_to_floor_m": 5.0,
+     "eave_m": 4.8,
+     "top_m": 6.9,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 1,
+    "doors": 1,
+    "entrances": [
+     "D01"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "no twin slot in the repository",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/k-accessory-energy/enclosure",
+   "building": "bm-program/k-accessory-energy/enclosure",
+   "local": {
+    "type_id": "bmt:bm-program/k-accessory-energy/enclosure@bc5c1a0d702c",
+    "production": "l60/production/k-accessory-energy/enclosure/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 6.0,
+     "D_m": 3.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 3.2,
+     "roof": {
+      "type": "flat"
+     }
+    },
+    "rooms": 1,
+    "doors": 1,
+    "entrances": [
+     "D01"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "no twin slot in the repository",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/r-trails-and-stations/station",
+   "building": "bm-program/r-trails-and-stations/station",
+   "local": {
+    "type_id": "bmt:bm-program/r-trails-and-stations/station@d7430a8d2b9d",
+    "production": "l60/production/r-trails-and-stations/station/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 3.0,
+     "D_m": 3.0,
+     "levels": 1,
+     "floor_to_floor_m": 2.8,
+     "eave_m": 2.6,
+     "top_m": 3.35,
+     "roof": {
+      "type": "shed"
+     }
+    },
+    "rooms": 1,
+    "doors": 2,
+    "entrances": [
+     "D01",
+     "D02"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "no twin slot in the repository",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/lodge",
+   "building": "bm-program/c-retreat/lodge",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/lodge@f69dc98fb92a",
+    "production": "l60/production/c-retreat/lodge/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 54.0,
+     "D_m": 16.0,
+     "levels": 2,
+     "floor_to_floor_m": 3.4,
+     "eave_m": 6.6,
+     "top_m": 9.96,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 55,
+    "doors": 57,
+    "entrances": [
+     "D01",
+     "D05",
+     "D06",
+     "D08"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D05",
+     "V-INT-LG-DIN",
+     "V-INT-LG-LOB",
+     "V-INT-LG-LNG",
+     "V-INT-LG-GK07"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b057",
+     "territory": "C",
+     "twin_type": "lodge",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.193344,
+      34.4306555
+     ],
+     "rotation_deg": 210.0,
+     "pad_z_m": 389.15,
+     "twin_envelope_m": [
+      54,
+      16,
+      6.8
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/spa",
+   "building": "bm-program/c-retreat/spa",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/spa@e6e87ee51c74",
+    "production": "l60/production/c-retreat/spa/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 32.0,
+     "D_m": 20.0,
+     "levels": 1,
+     "floor_to_floor_m": 4.2,
+     "eave_m": 4.0,
+     "top_m": 4.4,
+     "roof": {
+      "type": "flat"
+     }
+    },
+    "rooms": 12,
+    "doors": 16,
+    "entrances": [
+     "D01",
+     "D05",
+     "D06",
+     "D14",
+     "D16"
+    ],
+    "anchors": 3,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D05",
+     "V-INT-SP-BTH",
+     "V-INT-SP-STF",
+     "V-INT-SP-REC",
+     "V-INT-SP-RLX"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b058",
+     "territory": "C",
+     "twin_type": "spa",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1935615,
+      34.4311062
+     ],
+     "rotation_deg": 210.0,
+     "pad_z_m": 387.35,
+     "twin_envelope_m": [
+      32,
+      20,
+      4.5
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/cabin01",
+   "building": "bm-program/c-retreat/cabin01",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/c-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b060",
+     "territory": "C",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.192909,
+      34.4302948
+     ],
+     "rotation_deg": 195.0,
+     "pad_z_m": 390.72,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/cabin02",
+   "building": "bm-program/c-retreat/cabin02",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/c-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b061",
+     "territory": "C",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1926914,
+      34.4304751
+     ],
+     "rotation_deg": 195.0,
+     "pad_z_m": 390.18,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/cabin03",
+   "building": "bm-program/c-retreat/cabin03",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/c-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b062",
+     "territory": "C",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1939965,
+      34.4308357
+     ],
+     "rotation_deg": 210.0,
+     "pad_z_m": 387.32,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/cabin04",
+   "building": "bm-program/c-retreat/cabin04",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/c-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b063",
+     "territory": "C",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1938878,
+      34.4302948
+     ],
+     "rotation_deg": 210.0,
+     "pad_z_m": 389.02,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/cabin05",
+   "building": "bm-program/c-retreat/cabin05",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/c-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b064",
+     "territory": "C",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1928002,
+      34.431016
+     ],
+     "rotation_deg": 195.0,
+     "pad_z_m": 388.26,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/cabin06",
+   "building": "bm-program/c-retreat/cabin06",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/c-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b065",
+     "territory": "C",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1935615,
+      34.4300244
+     ],
+     "rotation_deg": 210.0,
+     "pad_z_m": 390.59,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/cabin07",
+   "building": "bm-program/c-retreat/cabin07",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/c-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b066",
+     "territory": "C",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1930177,
+      34.4312865
+     ],
+     "rotation_deg": 195.0,
+     "pad_z_m": 387.1,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/cabin08",
+   "building": "bm-program/c-retreat/cabin08",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/c-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b067",
+     "territory": "C",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1930177,
+      34.4300244
+     ],
+     "rotation_deg": 210.0,
+     "pad_z_m": 391.83,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/cabin09",
+   "building": "bm-program/c-retreat/cabin09",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/c-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b068",
+     "territory": "C",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1924739,
+      34.4306555
+     ],
+     "rotation_deg": 195.0,
+     "pad_z_m": 389.76,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/cabin10",
+   "building": "bm-program/c-retreat/cabin10",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/c-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b069",
+     "territory": "C",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.194214,
+      34.4305653
+     ],
+     "rotation_deg": 225.0,
+     "pad_z_m": 387.68,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/cabin11",
+   "building": "bm-program/c-retreat/cabin11",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/c-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b070",
+     "territory": "C",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1925827,
+      34.4302047
+     ],
+     "rotation_deg": 195.0,
+     "pad_z_m": 391.36,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/cabin12",
+   "building": "bm-program/c-retreat/cabin12",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/c-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b071",
+     "territory": "C",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.193344,
+      34.4298441
+     ],
+     "rotation_deg": 210.0,
+     "pad_z_m": 392.01,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/c-retreat/lodge-r1",
+   "building": "bm-program/c-retreat/lodge-r1",
+   "local": {
+    "type_id": "bmt:bm-program/c-retreat/lodge-r1@b47f1d8a83d3",
+    "production": "l60/production/c-retreat/lodge-r1/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 54.0,
+     "D_m": 16.0,
+     "levels": 2,
+     "floor_to_floor_m": 3.4,
+     "eave_m": 6.6,
+     "top_m": 9.96,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 103,
+    "doors": 105,
+    "entrances": [
+     "D01",
+     "D05",
+     "D06",
+     "D08"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D05",
+     "V-INT-LG-DIN",
+     "V-INT-LG-LOB",
+     "V-INT-LG-LNG",
+     "V-INT-LG-ULN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b057",
+     "territory": "C",
+     "twin_type": "lodge",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.193344,
+      34.4306555
+     ],
+     "rotation_deg": 210.0,
+     "pad_z_m": 389.15,
+     "twin_envelope_m": [
+      54,
+      16,
+      6.8
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/d-healing/kitchen-hall",
+   "building": "bm-program/d-healing/kitchen-hall",
+   "local": {
+    "type_id": "bmt:bm-program/d-healing/kitchen-hall@029e3a36fad7",
+    "production": "l60/production/d-healing/kitchen-hall/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 26.0,
+     "D_m": 14.0,
+     "levels": 1,
+     "floor_to_floor_m": 4.0,
+     "eave_m": 3.8,
+     "top_m": 6.74,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 4,
+    "doors": 7,
+    "entrances": [
+     "D01",
+     "D02",
+     "D06",
+     "D07"
+    ],
+    "anchors": 3,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-KH-HAL"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b080",
+     "territory": "D",
+     "twin_type": "kitchen_hall",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1972593,
+      34.4286722
+     ],
+     "rotation_deg": 180.0,
+     "pad_z_m": 385.27,
+     "twin_envelope_m": [
+      26,
+      14,
+      5.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/d-healing/pav1",
+   "building": "bm-program/d-healing/pav1",
+   "local": {
+    "type_id": "bmt:bm-program/d-healing/pav1@f29a3a931437",
+    "production": "l60/production/d-healing/pav1/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 22.0,
+     "D_m": 14.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.8,
+     "eave_m": 3.6,
+     "top_m": 6.54,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 8,
+    "doors": 10,
+    "entrances": [
+     "D01",
+     "D04",
+     "D06",
+     "D07"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-PAV-GRP",
+     "V-INT-PAV-ENT",
+     "V-INT-PAV-T1",
+     "V-INT-PAV-T3"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b077",
+     "territory": "D",
+     "twin_type": "pavilion",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1986732,
+      34.428582
+     ],
+     "rotation_deg": 225.0,
+     "pad_z_m": 383.24,
+     "twin_envelope_m": [
+      22,
+      14,
+      4.5
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/d-healing/pav2",
+   "building": "bm-program/d-healing/pav2",
+   "local": {
+    "type_id": "bmt:bm-program/d-healing/pav1@f29a3a931437",
+    "production": "l60/production/d-healing/pav1/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 22.0,
+     "D_m": 14.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.8,
+     "eave_m": 3.6,
+     "top_m": 6.54,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 8,
+    "doors": 10,
+    "entrances": [
+     "D01",
+     "D04",
+     "D06",
+     "D07"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-PAV-GRP",
+     "V-INT-PAV-ENT",
+     "V-INT-PAV-T1",
+     "V-INT-PAV-T3"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b078",
+     "territory": "D",
+     "twin_type": "pavilion",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1994345,
+      34.4286722
+     ],
+     "rotation_deg": 210.0,
+     "pad_z_m": 379.58,
+     "twin_envelope_m": [
+      22,
+      14,
+      4.5
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/d-healing/pav3",
+   "building": "bm-program/d-healing/pav3",
+   "local": {
+    "type_id": "bmt:bm-program/d-healing/pav1@f29a3a931437",
+    "production": "l60/production/d-healing/pav1/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 22.0,
+     "D_m": 14.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.8,
+     "eave_m": 3.6,
+     "top_m": 6.54,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 8,
+    "doors": 10,
+    "entrances": [
+     "D01",
+     "D04",
+     "D06",
+     "D07"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-PAV-GRP",
+     "V-INT-PAV-ENT",
+     "V-INT-PAV-T1",
+     "V-INT-PAV-T3"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b079",
+     "territory": "D",
+     "twin_type": "pavilion",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2004133,
+      34.4280411
+     ],
+     "rotation_deg": 210.0,
+     "pad_z_m": 389.14,
+     "twin_envelope_m": [
+      22,
+      14,
+      4.5
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/e-retreat/hall",
+   "building": "bm-program/e-retreat/hall",
+   "local": {
+    "type_id": "bmt:bm-program/e-retreat/hall@df2d0b0a616a",
+    "production": "l60/production/e-retreat/hall/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 28.0,
+     "D_m": 14.0,
+     "levels": 1,
+     "floor_to_floor_m": 4.4,
+     "eave_m": 4.2,
+     "top_m": 7.14,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 6,
+    "doors": 7,
+    "entrances": [
+     "D01",
+     "D05"
+    ],
+    "anchors": 3,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D05",
+     "V-INT-RH-HAL",
+     "V-INT-RH-LIB",
+     "V-INT-RH-FOY"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b081",
+     "territory": "E",
+     "twin_type": "retreat_hall",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1982382,
+      34.4150599
+     ],
+     "rotation_deg": 225.0,
+     "pad_z_m": 703.95,
+     "twin_envelope_m": [
+      28,
+      14,
+      5.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/e-retreat/cabin01",
+   "building": "bm-program/e-retreat/cabin01",
+   "local": {
+    "type_id": "bmt:bm-program/e-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/e-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b082",
+     "territory": "E",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1984557,
+      34.4154206
+     ],
+     "rotation_deg": 240.0,
+     "pad_z_m": 703.17,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/e-retreat/cabin02",
+   "building": "bm-program/e-retreat/cabin02",
+   "local": {
+    "type_id": "bmt:bm-program/e-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/e-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b083",
+     "territory": "E",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1988907,
+      34.4153304
+     ],
+     "rotation_deg": 225.0,
+     "pad_z_m": 696.56,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/e-retreat/cabin03",
+   "building": "bm-program/e-retreat/cabin03",
+   "local": {
+    "type_id": "bmt:bm-program/e-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/e-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b084",
+     "territory": "E",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1971506,
+      34.4158713
+     ],
+     "rotation_deg": 225.0,
+     "pad_z_m": 699.33,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/e-retreat/cabin04",
+   "building": "bm-program/e-retreat/cabin04",
+   "local": {
+    "type_id": "bmt:bm-program/e-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/e-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b085",
+     "territory": "E",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1970418,
+      34.4192067
+     ],
+     "rotation_deg": 210.0,
+     "pad_z_m": 560.89,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/e-retreat/cabin05",
+   "building": "bm-program/e-retreat/cabin05",
+   "local": {
+    "type_id": "bmt:bm-program/e-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/e-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b086",
+     "territory": "E",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1968243,
+      34.4194772
+     ],
+     "rotation_deg": 225.0,
+     "pad_z_m": 559.92,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/e-retreat/cabin06",
+   "building": "bm-program/e-retreat/cabin06",
+   "local": {
+    "type_id": "bmt:bm-program/e-retreat/cabin01@14a5a3b24483",
+    "production": "l60/production/e-retreat/cabin01/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.0,
+     "D_m": 6.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 4.06,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-n01-SL",
+     "V-INT-n01-EN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b087",
+     "territory": "E",
+     "twin_type": "cabin",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1970418,
+      34.4196575
+     ],
+     "rotation_deg": 225.0,
+     "pad_z_m": 555.59,
+     "twin_envelope_m": [
+      9,
+      6,
+      3.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/f-majestic/stage-b",
+   "building": "bm-program/f-majestic/stage-b",
+   "local": {
+    "type_id": "bmt:bm-program/f-majestic/stage-b@b673efeeaf17",
+    "production": "l60/production/f-majestic/stage-b/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 44.0,
+     "D_m": 32.0,
+     "levels": 1,
+     "floor_to_floor_m": 14.0,
+     "eave_m": 14.0,
+     "top_m": 14.4,
+     "roof": {
+      "type": "flat"
+     }
+    },
+    "rooms": 5,
+    "doors": 7,
+    "entrances": [
+     "D01",
+     "D03",
+     "D07"
+    ],
+    "anchors": 3,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D03",
+     "V-INT-SB-FLR",
+     "V-INT-SB-CTL"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b088",
+     "territory": "F",
+     "twin_type": "stage",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1983469,
+      34.4314668
+     ],
+     "rotation_deg": 255.0,
+     "pad_z_m": 377.66,
+     "twin_envelope_m": [
+      44,
+      32,
+      14.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/f-majestic/support",
+   "building": "bm-program/f-majestic/support",
+   "local": {
+    "type_id": "bmt:bm-program/f-majestic/support@8b0411ab9235",
+    "production": "l60/production/f-majestic/support/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 34.0,
+     "D_m": 14.0,
+     "levels": 2,
+     "floor_to_floor_m": 3.6,
+     "eave_m": 7.0,
+     "top_m": 7.4,
+     "roof": {
+      "type": "flat"
+     }
+    },
+    "rooms": 30,
+    "doors": 30,
+    "entrances": [
+     "D01",
+     "D02"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-SS-LOB",
+     "V-INT-SS-WAR",
+     "V-INT-SS-HMU",
+     "V-INT-SS-PRO"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b090",
+     "territory": "F",
+     "twin_type": "studio_support",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1987819,
+      34.4317372
+     ],
+     "rotation_deg": 240.0,
+     "pad_z_m": 376.13,
+     "twin_envelope_m": [
+      34,
+      14,
+      7.2
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/j-partner/hall",
+   "building": "bm-program/j-partner/hall",
+   "local": {
+    "type_id": "bmt:bm-program/j-partner/hall@647493eed098",
+    "production": "l60/production/j-partner/hall/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 34.0,
+     "D_m": 16.0,
+     "levels": 2,
+     "floor_to_floor_m": 3.6,
+     "eave_m": 7.0,
+     "top_m": 10.36,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 20,
+    "doors": 20,
+    "entrances": [
+     "D01",
+     "D03",
+     "D04"
+    ],
+    "anchors": 5,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D03",
+     "V-INT-PH-HAL",
+     "V-INT-PH-SM1",
+     "V-INT-PH-SM2",
+     "V-INT-PH-ST1"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b094",
+     "territory": "J",
+     "twin_type": "partner_hall",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2102017,
+      34.4250663
+     ],
+     "rotation_deg": 15.0,
+     "pad_z_m": 366.93,
+     "twin_envelope_m": [
+      34,
+      16,
+      7.2
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/l-arrival/visitor",
+   "building": "bm-program/l-arrival/visitor",
+   "local": {
+    "type_id": "bmt:bm-program/l-arrival/visitor@13ab42000d90",
+    "production": "l60/production/l-arrival/visitor/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 32.0,
+     "D_m": 16.0,
+     "levels": 1,
+     "floor_to_floor_m": 4.2,
+     "eave_m": 4.0,
+     "top_m": 7.36,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 6,
+    "doors": 8,
+    "entrances": [
+     "D01",
+     "D02",
+     "D05",
+     "D08"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-VC-WEL",
+     "V-INT-VC-GAL",
+     "V-INT-VC-LRN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b105",
+     "territory": "L",
+     "twin_type": "visitor",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1916038,
+      34.4307456
+     ],
+     "rotation_deg": 165.0,
+     "pad_z_m": 389.67,
+     "twin_envelope_m": [
+      32,
+      16,
+      5.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/m-chalets/chalet",
+   "building": "bm-program/m-chalets/chalet",
+   "local": {
+    "type_id": "bmt:bm-program/m-chalets/chalet@f41f7b1fe9ac",
+    "production": "l60/production/m-chalets/chalet/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 14.0,
+     "D_m": 10.0,
+     "levels": 2,
+     "floor_to_floor_m": 3.2,
+     "eave_m": 6.2,
+     "top_m": 8.3,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 9,
+    "doors": 9,
+    "entrances": [
+     "D01",
+     "D05"
+    ],
+    "anchors": 3,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D05",
+     "V-INT-CH-LIV",
+     "V-INT-CH-PB",
+     "V-INT-CH-KIT",
+     "V-INT-CH-B2"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b054",
+     "territory": "M",
+     "twin_type": "chalet",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.1908425,
+      34.4182151
+     ],
+     "rotation_deg": 165.0,
+     "pad_z_m": 616.23,
+     "twin_envelope_m": [
+      14,
+      10,
+      6.4
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": true,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/b-pods/pod",
+   "building": "bm-program/b-pods/pod",
+   "local": {
+    "type_id": "bmt:bm-program/b-pods/pod@6aafb54d423e",
+    "production": "l60/production/b-pods/pod/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 15.0,
+     "D_m": 15.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.2,
+     "eave_m": 2.6,
+     "top_m": 5.2,
+     "roof": {
+      "type": "dome"
+     }
+    },
+    "rooms": 7,
+    "doors": 10,
+    "entrances": [
+     "D01",
+     "D09",
+     "D10"
+    ],
+    "anchors": 3,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D09",
+     "V-INT-PD-LIV",
+     "V-INT-PD-B1",
+     "V-INT-PD-B2",
+     "V-INT-PD-ENT"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b042",
+     "territory": "B",
+     "twin_type": "pod_home",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2196637,
+      34.413257
+     ],
+     "rotation_deg": 180.0,
+     "pad_z_m": 498.32,
+     "twin_envelope_m": [
+      15,
+      15,
+      3.6
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/n-equestrian/arena",
+   "building": "bm-program/n-equestrian/arena",
+   "local": {
+    "type_id": "bmt:bm-program/n-equestrian/arena@5e64e3206694",
+    "production": "l60/production/n-equestrian/arena/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 64.0,
+     "D_m": 30.0,
+     "levels": 1,
+     "floor_to_floor_m": 7.0,
+     "eave_m": 6.0,
+     "top_m": 10.5,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 4,
+    "doors": 7,
+    "entrances": [
+     "D01",
+     "D02",
+     "D03",
+     "D04"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-AR-FLR",
+     "V-INT-AR-VIE"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b106",
+     "territory": "N",
+     "twin_type": "arena",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2007396,
+      34.418756
+     ],
+     "rotation_deg": 150.0,
+     "pad_z_m": 584.17,
+     "twin_envelope_m": [
+      64,
+      30,
+      9.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/o-water/boathouse",
+   "building": "bm-program/o-water/boathouse",
+   "local": {
+    "type_id": "bmt:bm-program/o-water/boathouse@cd9dc58dab18",
+    "production": "l60/production/o-water/boathouse/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 18.0,
+     "D_m": 9.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.4,
+     "eave_m": 3.2,
+     "top_m": 5.09,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 5,
+    "entrances": [
+     "D01",
+     "D02",
+     "D03",
+     "D05"
+    ],
+    "anchors": 0,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-BH-LG"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b107",
+     "territory": "O",
+     "twin_type": "boathouse",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2022622,
+      34.4203787
+     ],
+     "rotation_deg": 255.0,
+     "pad_z_m": 545.01,
+     "twin_envelope_m": [
+      18,
+      9,
+      3.6
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": true,
+      "landslide": true
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/p-gardens/pavilion",
+   "building": "bm-program/p-gardens/pavilion",
+   "local": {
+    "type_id": "bmt:bm-program/p-gardens/pavilion@90f6949e5045",
+    "production": "l60/production/p-gardens/pavilion/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 22.0,
+     "D_m": 14.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.8,
+     "eave_m": 3.6,
+     "top_m": 6.54,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 4,
+    "doors": 5,
+    "entrances": [
+     "D01",
+     "D02",
+     "D05"
+    ],
+    "anchors": 3,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-GP-ROOM"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b110",
+     "territory": "P",
+     "twin_type": "pavilion",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2082441,
+      34.4290328
+     ],
+     "rotation_deg": -15.0,
+     "pad_z_m": 375.03,
+     "twin_envelope_m": [
+      22,
+      14,
+      4.5
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/p-gardens/gh1",
+   "building": "bm-program/p-gardens/gh1",
+   "local": {
+    "type_id": "bmt:bm-program/p-gardens/gh1@3ddf1ba5d362",
+    "production": "l60/production/p-gardens/gh1/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 30.0,
+     "D_m": 9.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.2,
+     "eave_m": 2.6,
+     "top_m": 4.4,
+     "roof": {
+      "type": "vault"
+     }
+    },
+    "rooms": 1,
+    "doors": 2,
+    "entrances": [
+     "D01",
+     "D02"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-PG-1"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b108",
+     "territory": "P",
+     "twin_type": "greenhouse",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2075915,
+      34.4298441
+     ],
+     "rotation_deg": 30.0,
+     "pad_z_m": 379.78,
+     "twin_envelope_m": [
+      30,
+      9,
+      4.2
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/p-gardens/gh2",
+   "building": "bm-program/p-gardens/gh2",
+   "local": {
+    "type_id": "bmt:bm-program/p-gardens/gh2@3ff0834cb902",
+    "production": "l60/production/p-gardens/gh2/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 30.0,
+     "D_m": 9.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.2,
+     "eave_m": 2.6,
+     "top_m": 4.4,
+     "roof": {
+      "type": "vault"
+     }
+    },
+    "rooms": 1,
+    "doors": 2,
+    "entrances": [
+     "D01",
+     "D02"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-PG-2"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b109",
+     "territory": "P",
+     "twin_type": "greenhouse",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2069389,
+      34.4295737
+     ],
+     "rotation_deg": 30.0,
+     "pad_z_m": 376.41,
+     "twin_envelope_m": [
+      30,
+      9,
+      4.2
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/q-research/shed",
+   "building": "bm-program/q-research/shed",
+   "local": {
+    "type_id": "bmt:bm-program/q-research/shed@020d7e321268",
+    "production": "l60/production/q-research/shed/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 20.0,
+     "D_m": 10.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.6,
+     "eave_m": 3.4,
+     "top_m": 5.5,
+     "roof": {
+      "type": "gable"
+     }
+    },
+    "rooms": 3,
+    "doors": 4,
+    "entrances": [
+     "D01",
+     "D04"
+    ],
+    "anchors": 0,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D04",
+     "V-INT-RS-PRP"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "proposal slot in the twin",
+    "slot": {
+     "twin_structure": "b111",
+     "territory": "Q",
+     "twin_type": "research",
+     "authority": "proposal",
+     "evidence": "conceptual massing",
+     "centroid_lnglat": [
+      -119.2269507,
+      34.4220914
+     ],
+     "rotation_deg": -15.0,
+     "pad_z_m": 293.74,
+     "twin_envelope_m": [
+      20,
+      10,
+      4.0
+     ],
+     "flags": {
+      "vhfhsz": true,
+      "oak": false,
+      "landslide": false
+     },
+     "pairing": "by territory and twin type, in id order; an illustrative proposal slot, not a siting decision"
+    }
+   }
+  },
+  {
+   "instance_id": "bmi:bm-program/k-energy/hub",
+   "building": "bm-program/k-energy/hub",
+   "local": {
+    "type_id": "bmt:bm-program/k-energy/hub@a2c07e12bce3",
+    "production": "l60/production/k-energy-hub/hub/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 22.0,
+     "D_m": 10.0,
+     "levels": 1,
+     "floor_to_floor_m": 4.0,
+     "eave_m": 3.8,
+     "top_m": 4.2,
+     "roof": {
+      "type": "flat"
+     }
+    },
+    "rooms": 3,
+    "doors": 5,
+    "entrances": [
+     "D01",
+     "D02",
+     "D03",
+     "D05"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-MH-CTL"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "no twin slot in the repository",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-l58/meditation/pavilion",
+   "building": "bm-l58/meditation/pavilion",
+   "local": {
+    "type_id": "bmt:bm-l58/meditation/pavilion@6a9b49c47b1d",
+    "production": "l60/production/meditation/pavilion/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.6,
+     "D_m": 8.31384387633061,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 3.0,
+     "top_m": 7.8,
+     "roof": {
+      "type": "composite",
+      "items": [
+       {
+        "type": "pyramid",
+        "sides": 6,
+        "eave_circumradius": 4.8,
+        "overhang": 0.3,
+        "apex": 7.8,
+        "oculus_r": 0.6,
+        "rot_deg": 0
+       },
+       {
+        "type": "band",
+        "sides": 6,
+        "r_in": 5.1,
+        "r_out": 7.5712812921102035,
+        "z_in": 2.65,
+        "z_out": 2.7,
+        "rot_deg": 0
+       }
+      ]
+     }
+    },
+    "rooms": 1,
+    "doors": 1,
+    "entrances": [
+     "D01"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-INT-MP-HALL"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "no twin slot in the repository",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-l58/healing/cluster",
+   "building": "bm-l58/healing/cluster",
+   "local": {
+    "type_id": "bmt:bm-l58/healing/cluster@b6ae223fe955",
+    "production": "l60/production/healing/cluster/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 15.0,
+     "D_m": 15.588457268119894,
+     "levels": 1,
+     "floor_to_floor_m": 3.4,
+     "eave_m": 3.0,
+     "top_m": 7.8,
+     "roof": {
+      "type": "composite",
+      "items": [
+       {
+        "type": "pyramid",
+        "sides": 6,
+        "c": [
+         -4.5,
+         -2.5981
+        ],
+        "eave_circumradius": 3.0,
+        "overhang": 0.6,
+        "eave": 3.0,
+        "apex": 5.4,
+        "rot_deg": 0
+       },
+       {
+        "type": "pyramid",
+        "sides": 6,
+        "c": [
+         -4.5,
+         2.5981
+        ],
+        "eave_circumradius": 3.0,
+        "overhang": 0.6,
+        "eave": 3.0,
+        "apex": 5.4,
+        "rot_deg": 0
+       },
+       {
+        "type": "pyramid",
+        "sides": 6,
+        "c": [
+         -0.0,
+         -5.1962
+        ],
+        "eave_circumradius": 3.0,
+        "overhang": 0.6,
+        "eave": 3.0,
+        "apex": 5.4,
+        "rot_deg": 0
+       },
+       {
+        "type": "pyramid",
+        "sides": 6,
+        "c": [
+         0.0,
+         5.1962
+        ],
+        "eave_circumradius": 3.0,
+        "overhang": 0.6,
+        "eave": 3.0,
+        "apex": 5.4,
+        "rot_deg": 0
+       },
+       {
+        "type": "pyramid",
+        "sides": 6,
+        "c": [
+         4.5,
+         -2.5981
+        ],
+        "eave_circumradius": 3.0,
+        "overhang": 0.6,
+        "eave": 3.0,
+        "apex": 5.4,
+        "rot_deg": 0
+       },
+       {
+        "type": "pyramid",
+        "sides": 6,
+        "c": [
+         4.5,
+         2.5981
+        ],
+        "eave_circumradius": 3.0,
+        "overhang": 0.6,
+        "eave": 3.0,
+        "apex": 5.4,
+        "rot_deg": 0
+       },
+       {
+        "type": "pyramid",
+        "sides": 6,
+        "c": [
+         0,
+         0
+        ],
+        "eave_circumradius": 3.0,
+        "overhang": 0.0,
+        "eave": 4.8,
+        "apex": 7.8,
+        "oculus_r": 0.9,
+        "rot_deg": 0
+       }
+      ]
+     }
+    },
+    "rooms": 7,
+    "doors": 10,
+    "entrances": [
+     "D02",
+     "D04",
+     "D06",
+     "D09"
+    ],
+    "anchors": 1,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D02",
+     "V-ENT-D04",
+     "V-INT-HC-T1",
+     "V-INT-HC-T2",
+     "V-INT-HC-T3",
+     "V-INT-HC-ENT"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "no twin slot in the repository",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-l58/council/house",
+   "building": "bm-l58/council/house",
+   "local": {
+    "type_id": "bmt:bm-l58/council/house@013606a7a113",
+    "production": "l60/production/council/house/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 14.48528137423857,
+     "D_m": 19.28528137423857,
+     "levels": 1,
+     "floor_to_floor_m": 4.8,
+     "eave_m": 4.8,
+     "top_m": 9.6,
+     "roof": {
+      "type": "composite",
+      "items": [
+       {
+        "type": "pyramid",
+        "sides": 8,
+        "eave_circumradius": 7.839377789258259,
+        "overhang": 1.2,
+        "eave": 4.8,
+        "apex": 9.6,
+        "oculus_r": 1.2,
+        "rot_deg": 22.5
+       },
+       {
+        "type": "flat",
+        "poly": [
+         [
+          -3.3,
+          7.242640687119285
+         ],
+         [
+          3.3,
+          7.242640687119285
+         ],
+         [
+          3.3,
+          12.342640687119285
+         ],
+         [
+          -3.3,
+          12.342640687119285
+         ]
+        ],
+        "z": 3.6
+       }
+      ]
+     }
+    },
+    "rooms": 3,
+    "doors": 5,
+    "entrances": [
+     "D01",
+     "D02",
+     "D03"
+    ],
+    "anchors": 2,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D01",
+     "V-ENT-D02",
+     "V-INT-CH-HALL"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "no twin slot in the repository",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-l60/estate/aqua-sanctuary",
+   "building": "bm-l60/estate/aqua-sanctuary",
+   "local": {
+    "type_id": "bmt:bm-l60/estate/aqua-sanctuary@aaa429375724",
+    "production": "l60/drawings/estates/aqua-sanctuary/house/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 1.2
+    },
+    "envelope": {
+     "W_m": 31.692,
+     "D_m": 30.715,
+     "levels": 1,
+     "floor_to_floor_m": 3.6,
+     "eave_m": 3.2,
+     "top_m": 4.6,
+     "roof": {
+      "type": "assembly",
+      "items": [
+       {
+        "id": "R-W",
+        "type": "pitched",
+        "profile": "butterfly",
+        "span": "x",
+        "rect": [
+         -15.8468,
+         -15.3577,
+         -5.8467,
+         10.7423
+        ],
+        "eave": 3.2,
+        "ridge": 4.6,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-E",
+        "type": "pitched",
+        "profile": "butterfly",
+        "span": "x",
+        "rect": [
+         6.1533,
+         -15.3577,
+         15.8433,
+         10.7423
+        ],
+        "eave": 3.2,
+        "ridge": 4.6,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-N",
+        "type": "pitched",
+        "profile": "butterfly",
+        "span": "y",
+        "rect": [
+         -7.6467,
+         10.7423,
+         7.9533,
+         15.3573
+        ],
+        "eave": 3.4,
+        "ridge": 4.6,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-ENTRY",
+        "type": "flat",
+        "rect": [
+         -2.8467,
+         -13.3577,
+         3.1533,
+         -9.3577
+        ],
+        "z": 3.9,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-BRIDGES",
+        "type": "flat",
+        "rect": [
+         -5.8467,
+         -15.3577,
+         -2.8467,
+         -9.3577
+        ],
+        "z": 3.3,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-BRIDGES-2",
+        "type": "flat",
+        "rect": [
+         3.1533,
+         -15.3577,
+         6.1533,
+         -9.3577
+        ],
+        "z": 3.3,
+        "overhang": 0.65
+       }
+      ]
+     }
+    },
+    "rooms": 22,
+    "doors": 28,
+    "entrances": [
+     "D24",
+     "D25",
+     "D26",
+     "D27",
+     "D28"
+    ],
+    "anchors": 11,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D24",
+     "V-ENT-D25",
+     "V-INT-AQ-GREAT",
+     "V-INT-AQ-WEL",
+     "V-INT-AQ-KIT",
+     "V-INT-AQ-PRI"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "unassigned",
+    "candidate_twin_slots": [
+     "b001",
+     "b002",
+     "b003",
+     "b004",
+     "b005",
+     "b006",
+     "b007",
+     "b008",
+     "b009",
+     "b010"
+    ],
+    "assignment_by": "founder (D3 / D4) with L02 siting evidence",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-l60/estate/golden-solar-estate",
+   "building": "bm-l60/estate/golden-solar-estate",
+   "local": {
+    "type_id": "bmt:bm-l60/estate/golden-solar-estate@81df9a2c59b1",
+    "production": "l60/drawings/estates/golden-solar-estate/house/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 49.75,
+     "D_m": 12.525,
+     "levels": 1,
+     "floor_to_floor_m": 3.6,
+     "eave_m": 3.4,
+     "top_m": 5.2,
+     "roof": {
+      "type": "assembly",
+      "items": [
+       {
+        "id": "R-SAW",
+        "type": "pitched",
+        "profile": "sawtooth",
+        "teeth": 2,
+        "span": "y",
+        "rect": [
+         -24.875,
+         -6.2623,
+         5.625,
+         6.2623
+        ],
+        "eave": 3.6,
+        "ridge": 5.2,
+        "overhang": 0.7
+       },
+       {
+        "id": "R-SLEEP",
+        "type": "flat",
+        "rect": [
+         5.625,
+         -6.2623,
+         24.875,
+         3.2459
+        ],
+        "z": 3.4,
+        "planted": true,
+        "overhang": 0.7
+       }
+      ]
+     }
+    },
+    "rooms": 20,
+    "doors": 24,
+    "entrances": [
+     "D20",
+     "D21",
+     "D22",
+     "D23",
+     "D24"
+    ],
+    "anchors": 8,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D20",
+     "V-ENT-D21",
+     "V-INT-GS-GREAT",
+     "V-INT-GS-STU",
+     "V-INT-GS-KIT",
+     "V-INT-GS-PRI"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "unassigned",
+    "candidate_twin_slots": [
+     "b001",
+     "b002",
+     "b003",
+     "b004",
+     "b005",
+     "b006",
+     "b007",
+     "b008",
+     "b009",
+     "b010"
+    ],
+    "assignment_by": "founder (D3 / D4) with L02 siting evidence",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-l60/estate/earth-sanctuary",
+   "building": "bm-l60/estate/earth-sanctuary",
+   "local": {
+    "type_id": "bmt:bm-l60/estate/earth-sanctuary@0882e127562b",
+    "production": "l60/drawings/estates/earth-sanctuary/house/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 50.456,
+     "D_m": 19.658,
+     "levels": 1,
+     "floor_to_floor_m": 3.6,
+     "eave_m": 3.6,
+     "top_m": 4.05,
+     "roof": {
+      "type": "assembly",
+      "items": [
+       {
+        "id": "R-PLANT-01",
+        "type": "flat",
+        "poly": [
+         [
+          -16.7318,
+          -8.0891
+         ],
+         [
+          -19.5185,
+          -10.2775
+         ],
+         [
+          -28.0164,
+          -0.7054
+         ],
+         [
+          -24.0164,
+          2.4358
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-02",
+        "type": "flat",
+        "poly": [
+         [
+          -12.0948,
+          -5.4667
+         ],
+         [
+          -16.7318,
+          -8.0891
+         ],
+         [
+          -24.0164,
+          2.4358
+         ],
+         [
+          -17.3606,
+          6.2
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-03",
+        "type": "flat",
+        "poly": [
+         [
+          -7.9451,
+          -3.9575
+         ],
+         [
+          -12.0948,
+          -5.4667
+         ],
+         [
+          -17.3606,
+          6.2
+         ],
+         [
+          -11.4042,
+          8.3662
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-04",
+        "type": "flat",
+        "poly": [
+         [
+          -5.5646,
+          -3.395
+         ],
+         [
+          -7.9451,
+          -3.9575
+         ],
+         [
+          -11.4042,
+          8.3662
+         ],
+         [
+          -7.9873,
+          9.1736
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-05",
+        "type": "flat",
+        "poly": [
+         [
+          -3.1457,
+          -3.0324
+         ],
+         [
+          -5.5646,
+          -3.395
+         ],
+         [
+          -7.9873,
+          9.1736
+         ],
+         [
+          -4.5152,
+          9.6942
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-06",
+        "type": "flat",
+        "poly": [
+         [
+          -2.1023,
+          -2.9389
+         ],
+         [
+          -3.1457,
+          -3.0324
+         ],
+         [
+          -4.5152,
+          9.6942
+         ],
+         [
+          -3.0176,
+          9.8284
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-07",
+        "type": "flat",
+        "poly": [
+         [
+          -1.8993,
+          -2.925
+         ],
+         [
+          -2.1023,
+          -2.9389
+         ],
+         [
+          -3.0176,
+          9.8284
+         ],
+         [
+          -2.7262,
+          9.8483
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-08",
+        "type": "flat",
+        "poly": [
+         [
+          2.098,
+          -2.9385
+         ],
+         [
+          -1.8993,
+          -2.925
+         ],
+         [
+          -2.7262,
+          9.8483
+         ],
+         [
+          3.0113,
+          9.8288
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-09",
+        "type": "flat",
+        "poly": [
+         [
+          2.1916,
+          -2.9454
+         ],
+         [
+          2.098,
+          -2.9385
+         ],
+         [
+          3.0113,
+          9.8288
+         ],
+         [
+          3.1457,
+          9.819
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-10",
+        "type": "flat",
+        "poly": [
+         [
+          4.8744,
+          -3.2705
+         ],
+         [
+          2.1916,
+          -2.9454
+         ],
+         [
+          3.1457,
+          9.819
+         ],
+         [
+          6.9965,
+          9.3524
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-11",
+        "type": "flat",
+        "poly": [
+         [
+          7.8472,
+          -3.9302
+         ],
+         [
+          4.8744,
+          -3.2705
+         ],
+         [
+          6.9965,
+          9.3524
+         ],
+         [
+          11.2637,
+          8.4054
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-12",
+        "type": "flat",
+        "poly": [
+         [
+          7.9451,
+          -3.9575
+         ],
+         [
+          7.8472,
+          -3.9302
+         ],
+         [
+          11.2637,
+          8.4054
+         ],
+         [
+          11.4042,
+          8.3662
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-13",
+        "type": "flat",
+        "poly": [
+         [
+          9.9233,
+          -4.5889
+         ],
+         [
+          7.9451,
+          -3.9575
+         ],
+         [
+          11.4042,
+          8.3662
+         ],
+         [
+          14.2436,
+          7.4599
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-14",
+        "type": "flat",
+        "poly": [
+         [
+          14.8738,
+          -6.9036
+         ],
+         [
+          9.9233,
+          -4.5889
+         ],
+         [
+          14.2436,
+          7.4599
+         ],
+         [
+          21.3495,
+          4.1375
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       },
+       {
+        "id": "R-PLANT-15",
+        "type": "flat",
+        "poly": [
+         [
+          19.5185,
+          -10.2775
+         ],
+         [
+          14.8738,
+          -6.9036
+         ],
+         [
+          21.3495,
+          4.1375
+         ],
+         [
+          28.0164,
+          -0.7054
+         ]
+        ],
+        "z": 3.6,
+        "planted": true
+       }
+      ]
+     }
+    },
+    "rooms": 17,
+    "doors": 20,
+    "entrances": [
+     "D17",
+     "D18",
+     "D19",
+     "D20"
+    ],
+    "anchors": 8,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D17",
+     "V-ENT-D18",
+     "V-INT-ES-GREAT",
+     "V-INT-ES-KIT",
+     "V-INT-ES-PRI",
+     "V-INT-ES-DIN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "unassigned",
+    "candidate_twin_slots": [
+     "b001",
+     "b002",
+     "b003",
+     "b004",
+     "b005",
+     "b006",
+     "b007",
+     "b008",
+     "b009",
+     "b010"
+    ],
+    "assignment_by": "founder (D3 / D4) with L02 siting evidence",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-l60/estate/mountain-panorama",
+   "building": "bm-l60/estate/mountain-panorama",
+   "local": {
+    "type_id": "bmt:bm-l60/estate/mountain-panorama@1e38c98c7cd3",
+    "production": "l60/drawings/estates/mountain-panorama/house/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 9.966,
+     "D_m": 39.544,
+     "levels": 2,
+     "floor_to_floor_m": 3.4,
+     "eave_m": 6.199999999999999,
+     "top_m": 7.6,
+     "roof": {
+      "type": "assembly",
+      "items": [
+       {
+        "id": "R-SHED",
+        "type": "pitched",
+        "profile": "shed",
+        "span": "y",
+        "rise": 1,
+        "rect": [
+         -4.9828,
+         -19.7722,
+         3.6828,
+         19.7722
+        ],
+        "eave": 6.199999999999999,
+        "ridge": 7.6,
+        "overhang": 0.6
+       },
+       {
+        "id": "R-PLINTH",
+        "type": "flat",
+        "rect": [
+         3.6828,
+         -19.7722,
+         4.9828,
+         13.5999
+        ],
+        "z": 3.6999999999999997,
+        "planted": true,
+        "overhang": 0.6
+       }
+      ]
+     }
+    },
+    "rooms": 24,
+    "doors": 27,
+    "entrances": [
+     "D23",
+     "D24",
+     "D25",
+     "D26",
+     "D27"
+    ],
+    "anchors": 8,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D24",
+     "V-ENT-D26",
+     "V-INT-MP-GREAT",
+     "V-INT-MP-WEL",
+     "V-INT-MP-KIT",
+     "V-INT-MP-PRI"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "unassigned",
+    "candidate_twin_slots": [
+     "b001",
+     "b002",
+     "b003",
+     "b004",
+     "b005",
+     "b006",
+     "b007",
+     "b008",
+     "b009",
+     "b010"
+    ],
+    "assignment_by": "founder (D3 / D4) with L02 siting evidence",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-l60/estate/sacred-geometry-estate",
+   "building": "bm-l60/estate/sacred-geometry-estate",
+   "local": {
+    "type_id": "bmt:bm-l60/estate/sacred-geometry-estate@d1ebeb88b5b2",
+    "production": "l60/drawings/estates/sacred-geometry-estate/house/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 29.1,
+     "D_m": 29.1,
+     "levels": 1,
+     "floor_to_floor_m": 3.6,
+     "eave_m": 3.2,
+     "top_m": 7.8,
+     "roof": {
+      "type": "assembly",
+      "items": [
+       {
+        "id": "R-T1",
+        "type": "flat",
+        "poly": [
+         [
+          -14.55,
+          -14.55
+         ],
+         [
+          14.55,
+          -14.55
+         ],
+         [
+          14.55,
+          14.55
+         ],
+         [
+          -14.55,
+          14.55
+         ]
+        ],
+        "z": 3.6
+       },
+       {
+        "id": "R-T2",
+        "type": "flat",
+        "poly": [
+         [
+          -7.0,
+          -14.55
+         ],
+         [
+          7.0,
+          -14.55
+         ],
+         [
+          7.0,
+          14.55
+         ],
+         [
+          -7.0,
+          14.55
+         ]
+        ],
+        "z": 5.4,
+        "fascia_from": 3.6
+       },
+       {
+        "id": "R-T2b",
+        "type": "flat",
+        "poly": [
+         [
+          -14.55,
+          -7.0
+         ],
+         [
+          14.55,
+          -7.0
+         ],
+         [
+          14.55,
+          7.0
+         ],
+         [
+          -14.55,
+          7.0
+         ]
+        ],
+        "z": 5.4,
+        "fascia_from": 3.6
+       },
+       {
+        "id": "R-T3",
+        "type": "flat",
+        "poly": [
+         [
+          -4.85,
+          -4.85
+         ],
+         [
+          4.85,
+          -4.85
+         ],
+         [
+          4.85,
+          4.85
+         ],
+         [
+          -4.85,
+          4.85
+         ]
+        ],
+        "z": 7.8,
+        "fascia_from": 5.4
+       },
+       {
+        "id": "R-OCULUS",
+        "type": "oculus",
+        "c": [
+         0.0,
+         0.0
+        ],
+        "r": 1.5,
+        "z": 7.85
+       }
+      ]
+     }
+    },
+    "rooms": 29,
+    "doors": 36,
+    "entrances": [
+     "D30",
+     "D31",
+     "D32",
+     "D33",
+     "D34",
+     "D35"
+    ],
+    "anchors": 9,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D30",
+     "V-ENT-D31",
+     "V-INT-SG-GREAT",
+     "V-INT-SG-HALL",
+     "V-INT-SG-LIB",
+     "V-INT-SG-KIT"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "unassigned",
+    "candidate_twin_slots": [
+     "b001",
+     "b002",
+     "b003",
+     "b004",
+     "b005",
+     "b006",
+     "b007",
+     "b008",
+     "b009",
+     "b010"
+    ],
+    "assignment_by": "founder (D3 / D4) with L02 siting evidence",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-l60/estate/forest-sanctuary",
+   "building": "bm-l60/estate/forest-sanctuary",
+   "local": {
+    "type_id": "bmt:bm-l60/estate/forest-sanctuary@4f8191f836dc",
+    "production": "l60/drawings/estates/forest-sanctuary/house/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 35.556,
+     "D_m": 26.067,
+     "levels": 2,
+     "floor_to_floor_m": 3.3,
+     "eave_m": 4.2,
+     "top_m": 8.669,
+     "roof": {
+      "type": "assembly",
+      "items": [
+       {
+        "id": "R-P1",
+        "type": "pitched",
+        "profile": "gable",
+        "span": "x",
+        "rect": [
+         -17.7778,
+         -0.3,
+         -10.2778,
+         13.0333
+        ],
+        "eave": 4.2,
+        "ridge": 8.669075972228288,
+        "overhang": 0.3,
+        "gable_overhang": 0
+       },
+       {
+        "id": "R-P2",
+        "type": "pitched",
+        "profile": "gable",
+        "span": "x",
+        "rect": [
+         -13.2778,
+         -13.0333,
+         -5.7778,
+         -2.1
+        ],
+        "eave": 2.7,
+        "ridge": 7.1690759722282875,
+        "overhang": 0.3,
+        "gable_overhang": 0
+       },
+       {
+        "id": "R-P3",
+        "type": "pitched",
+        "profile": "gable",
+        "span": "x",
+        "rect": [
+         -3.7778,
+         -0.3,
+         3.7222,
+         10.9
+        ],
+        "eave": 4.2,
+        "ridge": 8.669075972228288,
+        "overhang": 0.3,
+        "gable_overhang": 0
+       },
+       {
+        "id": "R-P4",
+        "type": "pitched",
+        "profile": "gable",
+        "span": "x",
+        "rect": [
+         0.2222,
+         -8.6333,
+         7.7222,
+         -2.1
+        ],
+        "eave": 4.2,
+        "ridge": 8.669075972228288,
+        "overhang": 0.3,
+        "gable_overhang": 0
+       },
+       {
+        "id": "R-P5",
+        "type": "pitched",
+        "profile": "gable",
+        "span": "x",
+        "rect": [
+         10.2778,
+         -6.1,
+         17.7778,
+         -2.1
+        ],
+        "eave": 2.7,
+        "ridge": 7.1690759722282875,
+        "overhang": 0.3,
+        "gable_overhang": 0
+       },
+       {
+        "id": "R-WALK",
+        "type": "flat",
+        "rect": [
+         -17.7778,
+         -2.1,
+         17.7778,
+         -0.3
+        ],
+        "z": 3.2,
+        "overhang": 0.6
+       }
+      ]
+     }
+    },
+    "rooms": 27,
+    "doors": 25,
+    "entrances": [
+     "D22",
+     "D23",
+     "D24",
+     "D25"
+    ],
+    "anchors": 7,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D22",
+     "V-ENT-D23",
+     "V-INT-FS-GREAT",
+     "V-INT-FS-KIT",
+     "V-INT-FS-PRI",
+     "V-INT-FS-WSTU"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "unassigned",
+    "candidate_twin_slots": [
+     "b001",
+     "b002",
+     "b003",
+     "b004",
+     "b005",
+     "b006",
+     "b007",
+     "b008",
+     "b009",
+     "b010"
+    ],
+    "assignment_by": "founder (D3 / D4) with L02 siting evidence",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-l60/estate/crystal-light-residence",
+   "building": "bm-l60/estate/crystal-light-residence",
+   "local": {
+    "type_id": "bmt:bm-l60/estate/crystal-light-residence@381532574576",
+    "production": "l60/drawings/estates/crystal-light-residence/house/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 21.667,
+     "D_m": 22.523,
+     "levels": 2,
+     "floor_to_floor_m": 3.5,
+     "eave_m": 7.0,
+     "top_m": 8.6,
+     "roof": {
+      "type": "assembly",
+      "items": [
+       {
+        "id": "R-S",
+        "type": "flat",
+        "rect": [
+         -10.8333,
+         -11.2615,
+         10.8333,
+         -5.6539
+        ],
+        "z": 3.9,
+        "overhang": 0.7
+       },
+       {
+        "id": "R-W",
+        "type": "flat",
+        "rect": [
+         -10.8333,
+         -5.6539,
+         -4.5,
+         3.3461
+        ],
+        "z": 3.9,
+        "overhang": 0.7
+       },
+       {
+        "id": "R-N",
+        "type": "flat",
+        "rect": [
+         -10.8333,
+         3.3461,
+         10.8333,
+         11.2615
+        ],
+        "z": 7.4,
+        "overhang": 0.7
+       },
+       {
+        "id": "R-E",
+        "type": "flat",
+        "rect": [
+         4.5,
+         -5.6539,
+         10.8333,
+         3.3461
+        ],
+        "z": 7.4,
+        "overhang": 0.7
+       },
+       {
+        "id": "R-MON-N",
+        "type": "pitched",
+        "profile": "shed",
+        "span": "y",
+        "rise": -1,
+        "rect": [
+         -8.8333,
+         8.2615,
+         8.8333,
+         10.6615
+        ],
+        "eave": 7.4,
+        "ridge": 8.6,
+        "overhang": 0.0
+       },
+       {
+        "id": "R-MON-S",
+        "type": "pitched",
+        "profile": "shed",
+        "span": "y",
+        "rise": -1,
+        "rect": [
+         -8.8333,
+         -10.6615,
+         8.8333,
+         -8.2615
+        ],
+        "eave": 3.9,
+        "ridge": 5.1,
+        "overhang": 0.0
+       }
+      ]
+     }
+    },
+    "rooms": 24,
+    "doors": 27,
+    "entrances": [
+     "D25",
+     "D26",
+     "D27"
+    ],
+    "anchors": 7,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D25",
+     "V-ENT-D26",
+     "V-INT-CL-GREAT",
+     "V-INT-CL-KIT",
+     "V-INT-CL-PRI",
+     "V-INT-CL-DIN"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "unassigned",
+    "candidate_twin_slots": [
+     "b001",
+     "b002",
+     "b003",
+     "b004",
+     "b005",
+     "b006",
+     "b007",
+     "b008",
+     "b009",
+     "b010"
+    ],
+    "assignment_by": "founder (D3 / D4) with L02 siting evidence",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-l60/estate/regenerative-garden-estate",
+   "building": "bm-l60/estate/regenerative-garden-estate",
+   "local": {
+    "type_id": "bmt:bm-l60/estate/regenerative-garden-estate@bbc5c3d558b2",
+    "production": "l60/drawings/estates/regenerative-garden-estate/house/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 31.385,
+     "D_m": 30.192,
+     "levels": 1,
+     "floor_to_floor_m": 3.0,
+     "eave_m": 2.8,
+     "top_m": 5.196,
+     "roof": {
+      "type": "assembly",
+      "items": [
+       {
+        "id": "R-S",
+        "type": "pitched",
+        "profile": "gable",
+        "span": "y",
+        "rect": [
+         -15.6923,
+         -15.0961,
+         15.6923,
+         -8.5961
+        ],
+        "eave": 2.92,
+        "ridge": 5.196,
+        "overhang": 0.6
+       },
+       {
+        "id": "R-W",
+        "type": "pitched",
+        "profile": "gable",
+        "span": "x",
+        "rect": [
+         -15.6923,
+         -8.5961,
+         -7.7923,
+         15.0962
+        ],
+        "eave": 2.8,
+        "ridge": 5.566,
+        "overhang": 0.6
+       },
+       {
+        "id": "R-E",
+        "type": "pitched",
+        "profile": "gable",
+        "span": "x",
+        "rect": [
+         8.2077,
+         -8.5961,
+         15.6923,
+         1.2908
+        ],
+        "eave": 2.8,
+        "ridge": 5.42,
+        "overhang": 0.6
+       },
+       {
+        "id": "R-GH",
+        "type": "pitched",
+        "profile": "gable",
+        "span": "x",
+        "rect": [
+         8.2077,
+         1.2908,
+         15.6923,
+         6.6351
+        ],
+        "eave": 2.8,
+        "ridge": 5.42,
+        "overhang": 0.15,
+        "glass": true
+       },
+       {
+        "id": "R-PORCH",
+        "type": "flat",
+        "rect": [
+         -7.7923,
+         -8.5961,
+         8.2077,
+         -6.5961
+        ],
+        "z": 2.9,
+        "overhang": 0.6
+       }
+      ]
+     }
+    },
+    "rooms": 20,
+    "doors": 26,
+    "entrances": [
+     "D22",
+     "D23",
+     "D24",
+     "D25",
+     "D26"
+    ],
+    "anchors": 11,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D22",
+     "V-ENT-D23",
+     "V-INT-RG-GREAT",
+     "V-INT-RG-KIT",
+     "V-INT-RG-PRI",
+     "V-INT-RG-PORCH"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "unassigned",
+    "candidate_twin_slots": [
+     "b001",
+     "b002",
+     "b003",
+     "b004",
+     "b005",
+     "b006",
+     "b007",
+     "b008",
+     "b009",
+     "b010"
+    ],
+    "assignment_by": "founder (D3 / D4) with L02 siting evidence",
+    "slot": null
+   }
+  },
+  {
+   "instance_id": "bmi:bm-l60/estate/lemuria-signature-estate",
+   "building": "bm-l60/estate/lemuria-signature-estate",
+   "local": {
+    "type_id": "bmt:bm-l60/estate/lemuria-signature-estate@0f8ad1062002",
+    "production": "l60/drawings/estates/lemuria-signature-estate/house/production-l60.json",
+    "frame": {
+     "origin": "footprint centre at FFL L0",
+     "units": "m",
+     "axes": "X right, Y back (front = -Y), Z up",
+     "gltf": "(x, z, -y)",
+     "georeferenced": false,
+     "plinth_m": 0.0
+    },
+    "envelope": {
+     "W_m": 43.8,
+     "D_m": 48.0,
+     "levels": 1,
+     "floor_to_floor_m": 3.6,
+     "eave_m": 3.2,
+     "top_m": 6.6,
+     "roof": {
+      "type": "assembly",
+      "items": [
+       {
+        "id": "R-GATE",
+        "type": "flat",
+        "rect": [
+         -6.0,
+         -24.0,
+         6.0,
+         -20.6666
+        ],
+        "z": 4.8,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-GALW",
+        "type": "flat",
+        "rect": [
+         -6.0,
+         -20.6666,
+         -4.5,
+         2.6667
+        ],
+        "z": 3.6,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-GALE",
+        "type": "flat",
+        "rect": [
+         4.5,
+         -20.6666,
+         6.0,
+         2.6667
+        ],
+        "z": 3.6,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-ENTRY",
+        "type": "flat",
+        "rect": [
+         -6.0,
+         2.6667,
+         6.0,
+         4.6667
+        ],
+        "z": 4.8,
+        "fascia_from": 3.6,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-GREAT",
+        "type": "flat",
+        "rect": [
+         -6.0,
+         4.6667,
+         6.0,
+         13.8334
+        ],
+        "z": 6.6,
+        "fascia_from": 4.8,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-SERV",
+        "type": "flat",
+        "rect": [
+         -6.0,
+         13.8334,
+         6.0,
+         24.0
+        ],
+        "z": 4.8,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-WP",
+        "type": "flat",
+        "rect": [
+         -21.9,
+         -3.5192,
+         -14.0,
+         22.0193
+        ],
+        "z": 3.6,
+        "planted": true,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-WG",
+        "type": "flat",
+        "rect": [
+         14.0,
+         -2.3654,
+         21.9,
+         20.8654
+        ],
+        "z": 3.6,
+        "planted": true,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-LW",
+        "type": "flat",
+        "rect": [
+         -14.0,
+         8.25,
+         -6.0,
+         10.25
+        ],
+        "z": 3.4,
+        "overhang": 0.65
+       },
+       {
+        "id": "R-LE",
+        "type": "flat",
+        "rect": [
+         6.0,
+         8.25,
+         14.0,
+         10.25
+        ],
+        "z": 3.4,
+        "overhang": 0.65
+       }
+      ]
+     }
+    },
+    "rooms": 27,
+    "doors": 34,
+    "entrances": [
+     "D30",
+     "D31",
+     "D32",
+     "D33",
+     "D34"
+    ],
+    "anchors": 10,
+    "review_views": [
+     "V-EXT-1",
+     "V-EXT-2",
+     "V-EXT-3",
+     "V-EXT-4",
+     "V-ENT-D30",
+     "V-ENT-D31",
+     "V-INT-LS-GREAT",
+     "V-INT-LS-WEL",
+     "V-INT-LS-KIT",
+     "V-INT-LS-GATE"
+    ]
+   },
+   "proposed_geographic_placement": {
+    "status": "unassigned",
+    "candidate_twin_slots": [
+     "b001",
+     "b002",
+     "b003",
+     "b004",
+     "b005",
+     "b006",
+     "b007",
+     "b008",
+     "b009",
+     "b010"
+    ],
+    "assignment_by": "founder (D3 / D4) with L02 siting evidence",
+    "slot": null
+   }
+  }
+ ]
+}

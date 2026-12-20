@@ -1,0 +1,2336 @@
+{
+ "schema": "bm-arch-production/1",
+ "revision": "L60",
+ "id": "bm-program/l-arrival/visitor",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "floors": [
+  {
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "slab_thickness_m": 0.3,
+   "ceiling_z_m": 3.7,
+   "rooms": [
+    {
+     "id": "VC-WC",
+     "kind": "wet",
+     "poly_m": [
+      [
+       -16.0,
+       -8.0
+      ],
+      [
+       -8.0,
+       -8.0
+      ],
+      [
+       -8.0,
+       -2.0
+      ],
+      [
+       -16.0,
+       -2.0
+      ]
+     ],
+     "area_m2": 48.0,
+     "is_floor": true
+    },
+    {
+     "id": "VC-STF",
+     "kind": "service",
+     "poly_m": [
+      [
+       -16.0,
+       -2.0
+      ],
+      [
+       -8.0,
+       -2.0
+      ],
+      [
+       -8.0,
+       3.0
+      ],
+      [
+       -16.0,
+       3.0
+      ]
+     ],
+     "area_m2": 40.0,
+     "is_floor": true
+    },
+    {
+     "id": "VC-CAF",
+     "kind": "service",
+     "poly_m": [
+      [
+       -16.0,
+       3.0
+      ],
+      [
+       -8.0,
+       3.0
+      ],
+      [
+       -8.0,
+       8.0
+      ],
+      [
+       -16.0,
+       8.0
+      ]
+     ],
+     "area_m2": 40.0,
+     "is_floor": true
+    },
+    {
+     "id": "VC-WEL",
+     "kind": "room",
+     "poly_m": [
+      [
+       -8.0,
+       -8.0
+      ],
+      [
+       4.0,
+       -8.0
+      ],
+      [
+       4.0,
+       8.0
+      ],
+      [
+       -8.0,
+       8.0
+      ]
+     ],
+     "area_m2": 192.0,
+     "is_floor": true
+    },
+    {
+     "id": "VC-GAL",
+     "kind": "room",
+     "poly_m": [
+      [
+       4.0,
+       -8.0
+      ],
+      [
+       16.0,
+       -8.0
+      ],
+      [
+       16.0,
+       2.0
+      ],
+      [
+       4.0,
+       2.0
+      ]
+     ],
+     "area_m2": 120.0,
+     "is_floor": true
+    },
+    {
+     "id": "VC-LRN",
+     "kind": "room",
+     "poly_m": [
+      [
+       4.0,
+       2.0
+      ],
+      [
+       16.0,
+       2.0
+      ],
+      [
+       16.0,
+       8.0
+      ],
+      [
+       4.0,
+       8.0
+      ]
+     ],
+     "area_m2": 72.0,
+     "is_floor": true
+    }
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": 0,
+   "a": [
+    -16.0,
+    -8.0
+   ],
+   "b": [
+    -8.0,
+    -8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "VC-WC"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    -8.0,
+    -8.0
+   ],
+   "b": [
+    -8.0,
+    -2.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "VC-WC",
+    "VC-WEL"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -8.0,
+    -2.0
+   ],
+   "b": [
+    -16.0,
+    -2.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "VC-WC",
+    "VC-STF"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -16.0,
+    -2.0
+   ],
+   "b": [
+    -16.0,
+    -8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "VC-WC"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    -8.0,
+    -2.0
+   ],
+   "b": [
+    -8.0,
+    3.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "VC-STF",
+    "VC-WEL"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -8.0,
+    3.0
+   ],
+   "b": [
+    -16.0,
+    3.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "VC-STF",
+    "VC-CAF"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -16.0,
+    3.0
+   ],
+   "b": [
+    -16.0,
+    -2.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "VC-STF"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    -8.0,
+    3.0
+   ],
+   "b": [
+    -8.0,
+    8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "VC-CAF",
+    "VC-WEL"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -8.0,
+    8.0
+   ],
+   "b": [
+    -16.0,
+    8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "VC-CAF"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    -16.0,
+    8.0
+   ],
+   "b": [
+    -16.0,
+    3.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "VC-CAF"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    -8.0,
+    -8.0
+   ],
+   "b": [
+    4.0,
+    -8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "VC-WEL"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    4.0,
+    -8.0
+   ],
+   "b": [
+    4.0,
+    2.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "VC-WEL",
+    "VC-GAL"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    4.0,
+    2.0
+   ],
+   "b": [
+    4.0,
+    8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "VC-WEL",
+    "VC-LRN"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    4.0,
+    8.0
+   ],
+   "b": [
+    -8.0,
+    8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "VC-WEL"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    4.0,
+    -8.0
+   ],
+   "b": [
+    16.0,
+    -8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "VC-GAL"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    16.0,
+    -8.0
+   ],
+   "b": [
+    16.0,
+    2.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "VC-GAL"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    16.0,
+    2.0
+   ],
+   "b": [
+    4.0,
+    2.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "VC-GAL",
+    "VC-LRN"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    16.0,
+    2.0
+   ],
+   "b": [
+    16.0,
+    8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "VC-LRN"
+   ],
+   "material": "oak"
+  },
+  {
+   "level": 0,
+   "a": [
+    16.0,
+    8.0
+   ],
+   "b": [
+    4.0,
+    8.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 4.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "VC-LRN"
+   ],
+   "material": "oak"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D01",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -2.0,
+    -8.0
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "pair",
+   "between": [
+    "VC-WEL",
+    "ext:front"
+   ],
+   "source_id": "bm-program/l-arrival/visitor:D01"
+  },
+  {
+   "id": "D02",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -2.0,
+    8.0
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "VC-WEL",
+    "ext:back"
+   ],
+   "source_id": "bm-program/l-arrival/visitor:D02"
+  },
+  {
+   "id": "D03",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -8.0,
+    -5.0
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "VC-WEL",
+    "VC-WC"
+   ],
+   "source_id": "bm-program/l-arrival/visitor:D03"
+  },
+  {
+   "id": "D04",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -8.0,
+    5.5
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "VC-WEL",
+    "VC-CAF"
+   ],
+   "source_id": "bm-program/l-arrival/visitor:D04"
+  },
+  {
+   "id": "D05",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -16.0,
+    0.5
+   ],
+   "normal": [
+    -1,
+    0
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "VC-STF",
+    "ext:left"
+   ],
+   "source_id": "bm-program/l-arrival/visitor:D05"
+  },
+  {
+   "id": "D06",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    4.0,
+    -3.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "none",
+   "between": [
+    "VC-WEL",
+    "VC-GAL"
+   ],
+   "source_id": "bm-program/l-arrival/visitor:D06"
+  },
+  {
+   "id": "D07",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    10.0,
+    2.0
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "VC-GAL",
+    "VC-LRN"
+   ],
+   "source_id": "bm-program/l-arrival/visitor:D07"
+  },
+  {
+   "id": "D08",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    16.0,
+    5.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "VC-LRN",
+    "ext:right"
+   ],
+   "source_id": "bm-program/l-arrival/visitor:D08"
+  },
+  {
+   "id": "W01",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -2.0,
+    -8.0
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "VC-WEL"
+  },
+  {
+   "id": "W02",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -2.0,
+    8.0
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "VC-WEL"
+  },
+  {
+   "id": "W03",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    10.0,
+    -8.0
+   ],
+   "normal": [
+    0,
+    -1
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "VC-GAL"
+  },
+  {
+   "id": "W04",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    16.0,
+    -3.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "VC-GAL"
+  },
+  {
+   "id": "W05",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    10.0,
+    8.0
+   ],
+   "normal": [
+    0,
+    1
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "VC-LRN"
+  },
+  {
+   "id": "W06",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    16.0,
+    5.0
+   ],
+   "normal": [
+    1,
+    0
+   ],
+   "width_m": 2.4,
+   "z0_m": 0.9,
+   "z1_m": 2.4,
+   "room": "VC-LRN"
+  },
+  {
+   "id": "SK01",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -14.0,
+    -5.0
+   ],
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "z_m": 5.261,
+   "room": "VC-WC",
+   "operable": false
+  },
+  {
+   "id": "SK02",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -10.0,
+    -5.0
+   ],
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "z_m": 5.261,
+   "room": "VC-WC",
+   "operable": false
+  },
+  {
+   "id": "SK03",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -5.0,
+    -5.333
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 5.121,
+   "room": "VC-WEL",
+   "operable": false
+  },
+  {
+   "id": "SK04",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -5.0,
+    0.0
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 7.36,
+   "room": "VC-WEL",
+   "operable": false
+  },
+  {
+   "id": "SK05",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    -5.0,
+    5.333
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 5.121,
+   "room": "VC-WEL",
+   "operable": false
+  },
+  {
+   "id": "SK06",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    1.0,
+    -5.333
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 5.121,
+   "room": "VC-WEL",
+   "operable": false
+  },
+  {
+   "id": "SK07",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    1.0,
+    0.0
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 7.36,
+   "room": "VC-WEL",
+   "operable": false
+  },
+  {
+   "id": "SK08",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    1.0,
+    5.333
+   ],
+   "size_m": [
+    1.8,
+    1.8
+   ],
+   "z_m": 5.121,
+   "room": "VC-WEL",
+   "operable": false
+  },
+  {
+   "id": "SK09",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    7.0,
+    -5.5
+   ],
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "z_m": 5.051,
+   "room": "VC-GAL",
+   "operable": false
+  },
+  {
+   "id": "SK10",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    7.0,
+    -0.5
+   ],
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "z_m": 7.15,
+   "room": "VC-GAL",
+   "operable": false
+  },
+  {
+   "id": "SK11",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    13.0,
+    -5.5
+   ],
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "z_m": 5.051,
+   "room": "VC-GAL",
+   "operable": false
+  },
+  {
+   "id": "SK12",
+   "type": "skylight",
+   "level": 0,
+   "c_xy": [
+    13.0,
+    -0.5
+   ],
+   "size_m": [
+    1.2,
+    1.8
+   ],
+   "z_m": 7.15,
+   "room": "VC-GAL",
+   "operable": false
+  }
+ ],
+ "roof_faces": [
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -16.6,
+     -8.6,
+     3.75
+    ],
+    [
+     16.6,
+     -8.6,
+     3.75
+    ],
+    [
+     16.6,
+     0,
+     7.36
+    ],
+    [
+     -16.6,
+     0,
+     7.36
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -16.6,
+     0,
+     7.36
+    ],
+    [
+     16.6,
+     0,
+     7.36
+    ],
+    [
+     16.6,
+     8.6,
+     3.75
+    ],
+    [
+     -16.6,
+     8.6,
+     3.75
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "exterior_wall": "oak",
+  "roof": "zinc",
+  "interior_wall": "clay plaster on timber stud",
+  "floor": "limecrete / oak, radiant",
+  "spec": [
+   {
+    "material": "oak",
+    "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+    "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+    "note": "reclaimed ranch oak only where arborist-approved",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "limestone",
+    "assembly": "clay or lime plaster on mineral board / masonry",
+    "wui": "non-combustible finish",
+    "note": "vapour-open; breathable interior finish",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "zinc",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "glass",
+    "assembly": "insulated glazing, one tempered pane (WUI); greenhouse: tempered glass or twin-wall polycarbonate per occupancy",
+    "wui": "tempered / fire-rated glazing per Title 24 Part 7",
+    "note": "bird-safe frit on large panes",
+    "status": "design objective; product selection by the design team"
+   }
+  ]
+ },
+ "entrances": [
+  {
+   "door": "D01",
+   "room": "VC-WEL",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D02",
+   "room": "VC-WEL",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D05",
+   "room": "VC-STF",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D08",
+   "room": "VC-LRN",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "stacked_doors": [],
+ "extension": "l60",
+ "identity": {
+  "type_id": "bmt:bm-program/l-arrival/visitor@13ab42000d90",
+  "type_key": "13ab42000d90",
+  "model_id": "bm-program/l-arrival/visitor",
+  "instances": [
+   "bm-program/l-arrival/visitor"
+  ],
+  "alternative": null,
+  "v41_id": null,
+  "founder_name": null
+ },
+ "local_frame": {
+  "origin": "footprint centre at FFL L0",
+  "units": "m",
+  "axes": "X right, Y back (front = -Y), Z up",
+  "gltf": "(x, z, -y)",
+  "georeferenced": false,
+  "plinth_m": 0.0
+ },
+ "envelope": {
+  "W_m": 32.0,
+  "D_m": 16.0,
+  "levels": 1,
+  "floor_to_floor_m": 4.2,
+  "eave_m": 4.0,
+  "top_m": 7.36,
+  "roof": {
+   "type": "gable"
+  }
+ },
+ "rooms": [
+  {
+   "id": "VC-WC",
+   "name": "Restrooms (accessible)",
+   "kind": "wet",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 48.0,
+   "schedule_m2": 48.0,
+   "l60_addition": false,
+   "use": "Restrooms (accessible)",
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "VC-STF",
+   "name": "Staff and store",
+   "kind": "service",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 40.0,
+   "schedule_m2": 40.0,
+   "l60_addition": false,
+   "use": "Staff and store",
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "VC-CAF",
+   "name": "Refreshment counter and pantry",
+   "kind": "service",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 40.0,
+   "schedule_m2": 40.0,
+   "l60_addition": false,
+   "use": "Refreshment counter and pantry",
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "VC-WEL",
+   "name": "Welcome hall",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 192.0,
+   "schedule_m2": 192.0,
+   "l60_addition": false,
+   "use": "Welcome hall",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "VC-GAL",
+   "name": "Exhibition gallery",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 120.0,
+   "schedule_m2": 120.0,
+   "l60_addition": false,
+   "use": "Exhibition gallery",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "VC-LRN",
+   "name": "Learning room",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 4.0,
+   "area_m2": 72.0,
+   "schedule_m2": 72.0,
+   "l60_addition": false,
+   "use": "Learning room",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  }
+ ],
+ "stairs": [],
+ "furniture_items": [
+  {
+   "id": "VC-WC:wc:1",
+   "room": "VC-WC",
+   "kind": "wc",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.42,
+   "material": "vitreous china",
+   "bbox_m": [
+    -12.225,
+    -2.82,
+    -11.775,
+    -2.12
+   ]
+  },
+  {
+   "id": "VC-WC:lavatory:2",
+   "room": "VC-WC",
+   "kind": "lavatory",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.85,
+   "material": "stone basin",
+   "bbox_m": [
+    -15.88,
+    -2.6,
+    -15.28,
+    -2.12
+   ]
+  },
+  {
+   "id": "VC-STF:shelving:1",
+   "room": "VC-STF",
+   "kind": "shelving",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 2.0,
+   "material": "oak",
+   "bbox_m": [
+    -14.0,
+    2.28,
+    -10.0,
+    2.88
+   ]
+  },
+  {
+   "id": "VC-CAF:counter:1",
+   "room": "VC-CAF",
+   "kind": "counter",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.92,
+   "material": "limestone top on oak",
+   "bbox_m": [
+    -14.5,
+    7.23,
+    -9.5,
+    7.88
+   ]
+  },
+  {
+   "id": "VC-CAF:counter:2",
+   "room": "VC-CAF",
+   "kind": "counter",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.92,
+   "material": "limestone top on oak",
+   "bbox_m": [
+    -15.0,
+    3.12,
+    -9.0,
+    3.77
+   ]
+  },
+  {
+   "id": "VC-CAF:island:3",
+   "room": "VC-CAF",
+   "kind": "island",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.92,
+   "material": "limestone top on oak",
+   "bbox_m": [
+    -13.2,
+    5.0,
+    -10.8,
+    6.0
+   ]
+  },
+  {
+   "id": "VC-WEL:sofa:1",
+   "room": "VC-WEL",
+   "kind": "sofa",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.85,
+   "material": "oak frame, wool",
+   "bbox_m": [
+    -7.88,
+    6.98,
+    -5.68,
+    7.88
+   ]
+  },
+  {
+   "id": "VC-WEL:armchair:2",
+   "room": "VC-WEL",
+   "kind": "armchair",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.85,
+   "material": "oak frame, wool",
+   "bbox_m": [
+    -5.48,
+    7.08,
+    -4.68,
+    7.88
+   ]
+  },
+  {
+   "id": "VC-WEL:armchair:3",
+   "room": "VC-WEL",
+   "kind": "armchair",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.85,
+   "material": "oak frame, wool",
+   "bbox_m": [
+    -4.58,
+    7.08,
+    -3.78,
+    7.88
+   ]
+  },
+  {
+   "id": "VC-WEL:sofa:4",
+   "room": "VC-WEL",
+   "kind": "sofa",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.85,
+   "material": "oak frame, wool",
+   "bbox_m": [
+    -0.68,
+    6.98,
+    1.52,
+    7.88
+   ]
+  },
+  {
+   "id": "VC-WEL:planter:5",
+   "room": "VC-WEL",
+   "kind": "planter",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.6,
+   "material": "terracotta",
+   "bbox_m": [
+    -3.865,
+    -7.85,
+    -3.365,
+    -7.35
+   ]
+  },
+  {
+   "id": "VC-WEL:planter:6",
+   "room": "VC-WEL",
+   "kind": "planter",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.6,
+   "material": "terracotta",
+   "bbox_m": [
+    -0.635,
+    -7.85,
+    -0.135,
+    -7.35
+   ]
+  },
+  {
+   "id": "VC-WEL:bench:7",
+   "room": "VC-WEL",
+   "kind": "bench",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak",
+   "bbox_m": [
+    -0.15,
+    0,
+    1.35,
+    0.45
+   ]
+  },
+  {
+   "id": "VC-LRN:seat:1",
+   "room": "VC-LRN",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    11.55,
+    4.75,
+    12.05,
+    5.25
+   ]
+  },
+  {
+   "id": "VC-LRN:seat:2",
+   "room": "VC-LRN",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    11.394,
+    5.482,
+    11.894,
+    5.982
+   ]
+  },
+  {
+   "id": "VC-LRN:seat:3",
+   "room": "VC-LRN",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    10.954,
+    6.088,
+    11.454,
+    6.588
+   ]
+  },
+  {
+   "id": "VC-LRN:seat:4",
+   "room": "VC-LRN",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    10.306,
+    6.462,
+    10.806,
+    6.962
+   ]
+  },
+  {
+   "id": "VC-LRN:seat:5",
+   "room": "VC-LRN",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    9.562,
+    6.54,
+    10.062,
+    7.04
+   ]
+  },
+  {
+   "id": "VC-LRN:seat:6",
+   "room": "VC-LRN",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    8.85,
+    6.309,
+    9.35,
+    6.809
+   ]
+  },
+  {
+   "id": "VC-LRN:seat:7",
+   "room": "VC-LRN",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    8.294,
+    5.808,
+    8.794,
+    6.308
+   ]
+  },
+  {
+   "id": "VC-LRN:seat:8",
+   "room": "VC-LRN",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    7.989,
+    5.124,
+    8.489,
+    5.624
+   ]
+  },
+  {
+   "id": "VC-LRN:seat:9",
+   "room": "VC-LRN",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    7.989,
+    4.376,
+    8.489,
+    4.876
+   ]
+  },
+  {
+   "id": "VC-LRN:seat:10",
+   "room": "VC-LRN",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    8.294,
+    3.692,
+    8.794,
+    4.192
+   ]
+  },
+  {
+   "id": "VC-LRN:seat:11",
+   "room": "VC-LRN",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    11.394,
+    4.018,
+    11.894,
+    4.518
+   ]
+  }
+ ],
+ "education_anchors": [
+  {
+   "id": "EA-01",
+   "topic": "community-stewardship",
+   "room": "VC-WEL",
+   "component": "Welcome hall",
+   "at_m": [
+    -2.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "EA-02",
+   "topic": "creative-production",
+   "room": "VC-GAL",
+   "component": "Exhibition gallery",
+   "at_m": [
+    10.0,
+    -3.0,
+    1.5
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "door": "D01",
+   "level": 0,
+   "name": "front",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      -2.0,
+      -14.0,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      -2.0,
+      -8.75,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      -2.0,
+      -8.0,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 1.83
+    },
+    {
+     "step": "room",
+     "room": "VC-WEL",
+     "at_m": [
+      -2.0,
+      -6.8,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "note": "from the plaza"
+  },
+  {
+   "door": "D02",
+   "level": 0,
+   "name": "back",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      -2.0,
+      14.0,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      -2.0,
+      8.75,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      -2.0,
+      8.0,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 1.83
+    },
+    {
+     "step": "room",
+     "room": "VC-WEL",
+     "at_m": [
+      -2.0,
+      6.8,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "note": "farm view terrace"
+  },
+  {
+   "door": "D05",
+   "level": 0,
+   "name": "left",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      -22.0,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      -16.75,
+      0.5,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      -16.0,
+      0.5,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 0.915
+    },
+    {
+     "step": "room",
+     "room": "VC-STF",
+     "at_m": [
+      -14.8,
+      0.5,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "note": "service"
+  },
+  {
+   "door": "D08",
+   "level": 0,
+   "name": "right",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      22.0,
+      5.0,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      16.75,
+      5.0,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      16.0,
+      5.0,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 1.83
+    },
+    {
+     "step": "room",
+     "room": "VC-LRN",
+     "at_m": [
+      14.8,
+      5.0,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.65
+   },
+   "note": "school-group entrance"
+  }
+ ],
+ "navigation": {
+  "nodes": [
+   {
+    "id": "VC-WC",
+    "level": 0,
+    "kind": "wet",
+    "z_m": 0.0,
+    "c_m": [
+     -12.0,
+     -5.0
+    ],
+    "walkable": true
+   },
+   {
+    "id": "VC-STF",
+    "level": 0,
+    "kind": "service",
+    "z_m": 0.0,
+    "c_m": [
+     -12.0,
+     0.5
+    ],
+    "walkable": true
+   },
+   {
+    "id": "VC-CAF",
+    "level": 0,
+    "kind": "service",
+    "z_m": 0.0,
+    "c_m": [
+     -12.0,
+     5.5
+    ],
+    "walkable": true
+   },
+   {
+    "id": "VC-WEL",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     -2.0,
+     0.0
+    ],
+    "walkable": true
+   },
+   {
+    "id": "VC-GAL",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     10.0,
+     -3.0
+    ],
+    "walkable": true
+   },
+   {
+    "id": "VC-LRN",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     10.0,
+     5.0
+    ],
+    "walkable": true
+   }
+  ],
+  "edges": [
+   {
+    "door": "D01",
+    "a": "VC-WEL",
+    "b": "ext:front",
+    "at_m": [
+     -2.0,
+     -8.0,
+     0.0
+    ],
+    "clear_width_m": 1.83,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D02",
+    "a": "VC-WEL",
+    "b": "ext:back",
+    "at_m": [
+     -2.0,
+     8.0,
+     0.0
+    ],
+    "clear_width_m": 1.83,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D03",
+    "a": "VC-WEL",
+    "b": "VC-WC",
+    "at_m": [
+     -8.0,
+     -5.0,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D04",
+    "a": "VC-WEL",
+    "b": "VC-CAF",
+    "at_m": [
+     -8.0,
+     5.5,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D05",
+    "a": "VC-STF",
+    "b": "ext:left",
+    "at_m": [
+     -16.0,
+     0.5,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D06",
+    "a": "VC-WEL",
+    "b": "VC-GAL",
+    "at_m": [
+     4.0,
+     -3.0,
+     0.0
+    ],
+    "clear_width_m": 1.2,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D07",
+    "a": "VC-GAL",
+    "b": "VC-LRN",
+    "at_m": [
+     10.0,
+     2.0,
+     0.0
+    ],
+    "clear_width_m": 1.83,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D08",
+    "a": "VC-LRN",
+    "b": "ext:right",
+    "at_m": [
+     16.0,
+     5.0,
+     0.0
+    ],
+    "clear_width_m": 1.83,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   }
+  ],
+  "start": "VC-WEL",
+  "entrances": [
+   "VC-LRN",
+   "VC-STF",
+   "VC-WEL"
+  ],
+  "unreached_from_main_entrance": [],
+  "rule": "unreached = walkable rooms with no door path from any exterior door (stairs count as edges)"
+ },
+ "review_views": [
+  {
+   "id": "V-EXT-1",
+   "kind": "exterior",
+   "label": "front-left",
+   "eye_m": [
+    -33.94,
+    -33.94,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    -33.94,
+    1.6,
+    33.94
+   ],
+   "target_gltf": [
+    0.0,
+    2.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-2",
+   "kind": "exterior",
+   "label": "front-right",
+   "eye_m": [
+    33.94,
+    -33.94,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    33.94,
+    1.6,
+    33.94
+   ],
+   "target_gltf": [
+    0.0,
+    2.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-3",
+   "kind": "exterior",
+   "label": "back-right",
+   "eye_m": [
+    33.94,
+    33.94,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    33.94,
+    1.6,
+    -33.94
+   ],
+   "target_gltf": [
+    0.0,
+    2.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-4",
+   "kind": "exterior",
+   "label": "back-left",
+   "eye_m": [
+    -33.94,
+    33.94,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    -33.94,
+    1.6,
+    -33.94
+   ],
+   "target_gltf": [
+    0.0,
+    2.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-ENT-D01",
+   "kind": "arrival",
+   "eye_m": [
+    -2.0,
+    -17.0,
+    1.6
+   ],
+   "target_m": [
+    -2.0,
+    -8.0,
+    1.8
+   ],
+   "fov_deg": 55,
+   "eye_gltf": [
+    -2.0,
+    1.6,
+    17.0
+   ],
+   "target_gltf": [
+    -2.0,
+    1.8,
+    8.0
+   ]
+  },
+  {
+   "id": "V-ENT-D02",
+   "kind": "arrival",
+   "eye_m": [
+    -2.0,
+    17.0,
+    1.6
+   ],
+   "target_m": [
+    -2.0,
+    8.0,
+    1.8
+   ],
+   "fov_deg": 55,
+   "eye_gltf": [
+    -2.0,
+    1.6,
+    -17.0
+   ],
+   "target_gltf": [
+    -2.0,
+    1.8,
+    -8.0
+   ]
+  },
+  {
+   "id": "V-INT-VC-WEL",
+   "kind": "interior",
+   "room": "VC-WEL",
+   "eye_m": [
+    -5.0,
+    -4.0,
+    1.6
+   ],
+   "target_m": [
+    1.6,
+    4.8,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    -5.0,
+    1.6,
+    4.0
+   ],
+   "target_gltf": [
+    1.6,
+    1.4,
+    -4.8
+   ]
+  },
+  {
+   "id": "V-INT-VC-GAL",
+   "kind": "interior",
+   "room": "VC-GAL",
+   "eye_m": [
+    7.0,
+    -5.5,
+    1.6
+   ],
+   "target_m": [
+    13.6,
+    0.0,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    7.0,
+    1.6,
+    5.5
+   ],
+   "target_gltf": [
+    13.6,
+    1.4,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-INT-VC-LRN",
+   "kind": "interior",
+   "room": "VC-LRN",
+   "eye_m": [
+    7.0,
+    3.5,
+    1.6
+   ],
+   "target_m": [
+    13.6,
+    6.8,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    7.0,
+    1.6,
+    -3.5
+   ],
+   "target_gltf": [
+    13.6,
+    1.4,
+    -6.8
+   ]
+  }
+ ],
+ "landscape_features": [],
+ "geometry_language": {
+  "overlay_primitives": 0,
+  "geometry": {},
+  "notes": []
+ },
+ "deviations": [],
+ "status": "concept design for review; not approved, placed or permitted"
+}

@@ -1,0 +1,2986 @@
+{
+ "schema": "bm-arch-drawings/1+l59",
+ "revision": "L60",
+ "id": "bm-l60/estate/forest-sanctuary",
+ "package": "bm-l60/estates/forest-sanctuary",
+ "name": "Forest Sanctuary",
+ "use": "single-family residence (founding estate; OS zone single-family dwelling per L58 matrix)",
+ "source": "estate_designs_v41.json (V41-A) + massing_v42.json; L60 plan study",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "envelope": {
+  "W_m": 35.556,
+  "D_m": 26.067,
+  "levels": 2,
+  "floor_to_floor_m": 3.3,
+  "eave_m": 4.2,
+  "top_m": 8.669,
+  "roof": {
+   "type": "assembly",
+   "items": [
+    {
+     "id": "R-P1",
+     "type": "pitched",
+     "profile": "gable",
+     "span": "x",
+     "rect": [
+      -17.7778,
+      -0.3,
+      -10.2778,
+      13.0333
+     ],
+     "eave": 4.2,
+     "ridge": 8.669075972228288,
+     "overhang": 0.3,
+     "gable_overhang": 0
+    },
+    {
+     "id": "R-P2",
+     "type": "pitched",
+     "profile": "gable",
+     "span": "x",
+     "rect": [
+      -13.2778,
+      -13.0333,
+      -5.7778,
+      -2.1
+     ],
+     "eave": 2.7,
+     "ridge": 7.1690759722282875,
+     "overhang": 0.3,
+     "gable_overhang": 0
+    },
+    {
+     "id": "R-P3",
+     "type": "pitched",
+     "profile": "gable",
+     "span": "x",
+     "rect": [
+      -3.7778,
+      -0.3,
+      3.7222,
+      10.9
+     ],
+     "eave": 4.2,
+     "ridge": 8.669075972228288,
+     "overhang": 0.3,
+     "gable_overhang": 0
+    },
+    {
+     "id": "R-P4",
+     "type": "pitched",
+     "profile": "gable",
+     "span": "x",
+     "rect": [
+      0.2222,
+      -8.6333,
+      7.7222,
+      -2.1
+     ],
+     "eave": 4.2,
+     "ridge": 8.669075972228288,
+     "overhang": 0.3,
+     "gable_overhang": 0
+    },
+    {
+     "id": "R-P5",
+     "type": "pitched",
+     "profile": "gable",
+     "span": "x",
+     "rect": [
+      10.2778,
+      -6.1,
+      17.7778,
+      -2.1
+     ],
+     "eave": 2.7,
+     "ridge": 7.1690759722282875,
+     "overhang": 0.3,
+     "gable_overhang": 0
+    },
+    {
+     "id": "R-WALK",
+     "type": "flat",
+     "rect": [
+      -17.7778,
+      -2.1,
+      17.7778,
+      -0.3
+     ],
+     "z": 3.2,
+     "overhang": 0.6
+    }
+   ]
+  }
+ },
+ "areas": {
+  "by_level": [
+   {
+    "level": 0,
+    "rooms_m2": 409.0,
+    "gross_m2": 409.0
+   },
+   {
+    "level": 1,
+    "rooms_m2": 191.0,
+    "gross_m2": 233.0
+   }
+  ],
+  "total_rooms_m2": 600.0,
+  "roof_plan_m2": 482.87
+ },
+ "room_schedule": [
+  {
+   "id": "FS-WALK",
+   "name": "Glazed walkway",
+   "level": 0,
+   "kind": "circulation",
+   "area_m2": 64.0,
+   "schedule_m2": 64,
+   "dims_m": [
+    35.56,
+    1.8
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-STAIR",
+   "name": "Stair and lift hall",
+   "level": 0,
+   "kind": "stair",
+   "area_m2": 18.0,
+   "schedule_m2": 18,
+   "dims_m": [
+    7.5,
+    2.4
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-ENTRY",
+   "name": "Entry and coat",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 24.0,
+   "schedule_m2": 24,
+   "dims_m": [
+    5.62,
+    4.27
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-BOOT",
+   "name": "Boot and coat room",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 8.0,
+   "schedule_m2": null,
+   "dims_m": [
+    1.88,
+    4.27
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "FS-PWD",
+   "name": "Powder room",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 6.0,
+   "schedule_m2": 6,
+   "dims_m": [
+    2.05,
+    2.93
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "FS-SCUL",
+   "name": "Scullery and pantry",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 16.0,
+   "schedule_m2": 16,
+   "dims_m": [
+    5.45,
+    2.93
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "FS-LDY",
+   "name": "Laundry and mudroom",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 14.0,
+   "schedule_m2": 14,
+   "dims_m": [
+    3.75,
+    3.73
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "FS-MECH",
+   "name": "Mechanical, water and battery room",
+   "level": 0,
+   "kind": "service",
+   "area_m2": 14.0,
+   "schedule_m2": 14,
+   "dims_m": [
+    3.75,
+    3.73
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "sealed concrete",
+    "walls": "washable mineral paint",
+    "ceiling": "exposed structure"
+   }
+  },
+  {
+   "id": "FS-STAIR-U",
+   "name": "Stair",
+   "level": 1,
+   "kind": "stair",
+   "area_m2": 18.0,
+   "schedule_m2": null,
+   "dims_m": [
+    7.5,
+    2.4
+   ],
+   "ceiling_m": 0.6,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-PRI",
+   "name": "Primary bedroom",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 40.0,
+   "schedule_m2": 40,
+   "dims_m": [
+    7.5,
+    5.33
+   ],
+   "ceiling_m": 0.6,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-DRS",
+   "name": "Primary dressing",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 16.0,
+   "schedule_m2": 16,
+   "dims_m": [
+    2.86,
+    5.6
+   ],
+   "ceiling_m": 0.6,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-PRIB",
+   "name": "Primary bath",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 26.0,
+   "schedule_m2": 26,
+   "dims_m": [
+    4.64,
+    5.6
+   ],
+   "ceiling_m": 0.6,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "FS-GREAT",
+   "name": "Great room pavilion",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 82.0,
+   "schedule_m2": 82,
+   "dims_m": [
+    7.5,
+    10.93
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-DIN",
+   "name": "Dining",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 30.0,
+   "schedule_m2": 30,
+   "dims_m": [
+    7.5,
+    4.0
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-KIT",
+   "name": "Kitchen",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 42.0,
+   "schedule_m2": 42,
+   "dims_m": [
+    7.5,
+    5.6
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-STAIR3",
+   "name": "Stair",
+   "level": 0,
+   "kind": "stair",
+   "area_m2": 12.0,
+   "schedule_m2": null,
+   "dims_m": [
+    7.5,
+    1.6
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-STAIR3-U",
+   "name": "Stair",
+   "level": 1,
+   "kind": "stair",
+   "area_m2": 12.0,
+   "schedule_m2": null,
+   "dims_m": [
+    7.5,
+    1.6
+   ],
+   "ceiling_m": 0.6,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-WSTU",
+   "name": "Woodland studio",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 32.0,
+   "schedule_m2": 32,
+   "dims_m": [
+    7.5,
+    4.27
+   ],
+   "ceiling_m": 0.6,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-VOID3",
+   "name": "Open to below",
+   "level": 1,
+   "kind": "void",
+   "area_m2": 40.0,
+   "schedule_m2": null,
+   "dims_m": [
+    7.5,
+    5.33
+   ],
+   "ceiling_m": 0.6,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-STAIR2",
+   "name": "Stair hall",
+   "level": 0,
+   "kind": "stair",
+   "area_m2": 12.0,
+   "schedule_m2": null,
+   "dims_m": [
+    7.5,
+    1.6
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-GS1",
+   "name": "Guest suite 1",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 26.0,
+   "schedule_m2": 26,
+   "dims_m": [
+    5.27,
+    4.93
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-GS1B",
+   "name": "Guest suite 1 bath",
+   "level": 0,
+   "kind": "wet",
+   "area_m2": 11.0,
+   "schedule_m2": 11,
+   "dims_m": [
+    2.23,
+    4.93
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "FS-STAIR2-U",
+   "name": "Stair",
+   "level": 1,
+   "kind": "stair",
+   "area_m2": 12.0,
+   "schedule_m2": null,
+   "dims_m": [
+    7.5,
+    1.6
+   ],
+   "ceiling_m": 0.6,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-GS2",
+   "name": "Guest suite 2",
+   "level": 1,
+   "kind": "room",
+   "area_m2": 26.0,
+   "schedule_m2": 26,
+   "dims_m": [
+    5.57,
+    4.67
+   ],
+   "ceiling_m": 0.6,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-GS2B",
+   "name": "Guest suite 2 bath",
+   "level": 1,
+   "kind": "wet",
+   "area_m2": 9.0,
+   "schedule_m2": 9,
+   "dims_m": [
+    1.93,
+    4.67
+   ],
+   "ceiling_m": 0.6,
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  },
+  {
+   "id": "FS-VOID4",
+   "name": "Open to below",
+   "level": 1,
+   "kind": "void",
+   "area_m2": 2.0,
+   "schedule_m2": null,
+   "dims_m": [
+    7.5,
+    0.27
+   ],
+   "ceiling_m": 0.6,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "FS-SAU",
+   "name": "Sauna and cold plunge pavilion",
+   "level": 0,
+   "kind": "room",
+   "area_m2": 30.0,
+   "schedule_m2": 30,
+   "dims_m": [
+    7.5,
+    4.0
+   ],
+   "ceiling_m": 3.0,
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  }
+ ],
+ "door_schedule": [
+  {
+   "id": "D01",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-WALK",
+    "FS-STAIR"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -14.0278,
+    -0.3
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0.0,
+    1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D02",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-STAIR",
+    "FS-ENTRY"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -14.9653,
+    2.1
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -0.0,
+    1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D03",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-STAIR",
+    "FS-BOOT"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -11.2153,
+    2.1
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -0.0,
+    1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D04",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-ENTRY",
+    "FS-PWD"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -16.7551,
+    6.3667
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -0.0,
+    1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D05",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-ENTRY",
+    "FS-SCUL"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -13.9426,
+    6.3667
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -0.0,
+    1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D06",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-SCUL",
+    "FS-LDY"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -14.8801,
+    9.3
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -0.0,
+    1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D07",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-LDY",
+    "FS-MECH"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -14.0278,
+    11.1667
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1.0,
+    0.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D08",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "FS-STAIR-U",
+    "FS-PRI"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -14.0278,
+    2.1
+   ],
+   "z_m": 3.3,
+   "normal": [
+    -0.0,
+    1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D09",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "FS-PRI",
+    "FS-DRS"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -16.3492,
+    7.4333
+   ],
+   "z_m": 3.3,
+   "normal": [
+    -0.0,
+    1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D10",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "FS-PRI",
+    "FS-PRIB"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -12.5992,
+    7.4333
+   ],
+   "z_m": 3.3,
+   "normal": [
+    -0.0,
+    1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D11",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-WALK",
+    "FS-GREAT"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -9.5278,
+    -2.1
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0.0,
+    -1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D12",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-WALK",
+    "FS-DIN"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -0.0278,
+    -0.3
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0.0,
+    1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D13",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-DIN",
+    "FS-KIT"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -0.0278,
+    3.7
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -0.0,
+    1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D14",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-KIT",
+    "FS-STAIR3"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -0.0278,
+    9.3
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -0.0,
+    1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D15",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "FS-STAIR3-U",
+    "FS-WSTU"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -0.0278,
+    9.3
+   ],
+   "z_m": 3.3,
+   "normal": [
+    0.0,
+    -1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D16",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-WALK",
+    "FS-STAIR2"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    3.9722,
+    -2.1
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0.0,
+    -1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D17",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-STAIR2",
+    "FS-GS1"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    2.8573,
+    -3.7
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0.0,
+    -1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D18",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-GS1",
+    "FS-GS1B"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    5.4925,
+    -6.1667
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1.0,
+    -0.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D19",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "FS-STAIR2-U",
+    "FS-GS2"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    3.0079,
+    -3.7
+   ],
+   "z_m": 3.3,
+   "normal": [
+    0.0,
+    -1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D20",
+   "source_id": null,
+   "level": 1,
+   "between": [
+    "FS-GS2",
+    "FS-GS2B"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    5.7936,
+    -6.0334
+   ],
+   "z_m": 3.3,
+   "normal": [
+    1.0,
+    -0.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D21",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-WALK",
+    "FS-SAU"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    14.0278,
+    -2.1
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0.0,
+    -1.0
+   ],
+   "fire_note": "",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D22",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-ENTRY",
+    "ext:front"
+   ],
+   "class": "double",
+   "leaf": "pair",
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -17.7778,
+    4.2333
+   ],
+   "z_m": 0.0,
+   "normal": [
+    -1.0,
+    0.0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D23",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-WALK",
+    "ext:woodland"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    17.7778,
+    -1.2
+   ],
+   "z_m": 0.0,
+   "normal": [
+    1.0,
+    -0.0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  },
+  {
+   "id": "D24",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-GREAT",
+    "ext:glade"
+   ],
+   "class": "double",
+   "leaf": "sliding",
+   "clear_width_m": 3.6,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    -9.5278,
+    -13.0333
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0.0,
+    -1.0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors; panic hardware if occupant load >= 50"
+  },
+  {
+   "id": "D25",
+   "source_id": null,
+   "level": 0,
+   "between": [
+    "FS-SAU",
+    "ext:deck"
+   ],
+   "class": "accessible",
+   "leaf": "hinged",
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "at_xy": [
+    14.0278,
+    -6.1
+   ],
+   "z_m": 0.0,
+   "normal": [
+    0.0,
+    -1.0
+   ],
+   "fire_note": "exterior: solid-core or tempered, WUI-compliant",
+   "hardware": "lever handles, 0.85-1.2 m; push/pull on assembly doors"
+  }
+ ],
+ "window_schedule": [
+  {
+   "id": "W01",
+   "room": "FS-WALK",
+   "level": 0,
+   "facade": "n(0.00,-1.00)",
+   "width_m": 2.4,
+   "sill_m": 0.0,
+   "head_m": 2.6,
+   "height_m": 2.6,
+   "at_xy": [
+    -15.5278,
+    -2.1
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W02",
+   "room": "FS-WALK",
+   "level": 0,
+   "facade": "n(0.00,-1.00)",
+   "width_m": 2.4,
+   "sill_m": 0.0,
+   "head_m": 2.6,
+   "height_m": 2.6,
+   "at_xy": [
+    -2.7778,
+    -2.1
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W03",
+   "room": "FS-WALK",
+   "level": 0,
+   "facade": "n(0.00,-1.00)",
+   "width_m": 1.656,
+   "sill_m": 0.0,
+   "head_m": 2.6,
+   "height_m": 2.6,
+   "at_xy": [
+    9.0,
+    -2.1
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W04",
+   "room": "FS-WALK",
+   "level": 0,
+   "facade": "n(0.00,1.00)",
+   "width_m": 2.4,
+   "sill_m": 0.0,
+   "head_m": 2.6,
+   "height_m": 2.6,
+   "at_xy": [
+    16.0208,
+    -0.3
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W05",
+   "room": "FS-WALK",
+   "level": 0,
+   "facade": "n(0.00,1.00)",
+   "width_m": 2.4,
+   "sill_m": 0.0,
+   "head_m": 2.6,
+   "height_m": 2.6,
+   "at_xy": [
+    12.5069,
+    -0.3
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W06",
+   "room": "FS-WALK",
+   "level": 0,
+   "facade": "n(0.00,1.00)",
+   "width_m": 2.4,
+   "sill_m": 0.0,
+   "head_m": 2.6,
+   "height_m": 2.6,
+   "at_xy": [
+    8.9931,
+    -0.3
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W07",
+   "room": "FS-WALK",
+   "level": 0,
+   "facade": "n(0.00,1.00)",
+   "width_m": 2.4,
+   "sill_m": 0.0,
+   "head_m": 2.6,
+   "height_m": 2.6,
+   "at_xy": [
+    5.4792,
+    -0.3
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W08",
+   "room": "FS-WALK",
+   "level": 0,
+   "facade": "n(0.00,1.00)",
+   "width_m": 2.4,
+   "sill_m": 0.0,
+   "head_m": 2.6,
+   "height_m": 2.6,
+   "at_xy": [
+    -7.0278,
+    -0.3
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W09",
+   "room": "FS-WALK",
+   "level": 0,
+   "facade": "n(-1.00,-0.00)",
+   "width_m": 0.9,
+   "sill_m": 0.0,
+   "head_m": 2.6,
+   "height_m": 2.6,
+   "at_xy": [
+    -17.7778,
+    -1.2
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W10",
+   "room": "FS-BOOT",
+   "level": 0,
+   "facade": "n(1.00,0.00)",
+   "width_m": 0.9,
+   "sill_m": 1.2,
+   "head_m": 2.1,
+   "height_m": 0.9,
+   "at_xy": [
+    -10.2778,
+    4.2333
+   ],
+   "z_sill_m": 1.2,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W11",
+   "room": "FS-PWD",
+   "level": 0,
+   "facade": "n(-1.00,0.00)",
+   "width_m": 0.9,
+   "sill_m": 1.5,
+   "head_m": 2.1,
+   "height_m": 0.6,
+   "at_xy": [
+    -17.7778,
+    7.8334
+   ],
+   "z_sill_m": 1.5,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W12",
+   "room": "FS-SCUL",
+   "level": 0,
+   "facade": "n(1.00,0.00)",
+   "width_m": 0.9,
+   "sill_m": 1.2,
+   "head_m": 2.1,
+   "height_m": 0.9,
+   "at_xy": [
+    -10.2778,
+    7.8334
+   ],
+   "z_sill_m": 1.2,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W13",
+   "room": "FS-LDY",
+   "level": 0,
+   "facade": "n(-1.00,0.00)",
+   "width_m": 0.9,
+   "sill_m": 1.2,
+   "head_m": 2.1,
+   "height_m": 0.9,
+   "at_xy": [
+    -17.7778,
+    11.1667
+   ],
+   "z_sill_m": 1.2,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W14",
+   "room": "FS-LDY",
+   "level": 0,
+   "facade": "n(-0.00,1.00)",
+   "width_m": 0.9,
+   "sill_m": 1.2,
+   "head_m": 2.1,
+   "height_m": 0.9,
+   "at_xy": [
+    -15.9028,
+    13.0333
+   ],
+   "z_sill_m": 1.2,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W15",
+   "room": "FS-MECH",
+   "level": 0,
+   "facade": "n(-0.00,1.00)",
+   "width_m": 0.9,
+   "sill_m": 1.2,
+   "head_m": 2.1,
+   "height_m": 0.9,
+   "at_xy": [
+    -12.1528,
+    13.0333
+   ],
+   "z_sill_m": 1.2,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W16",
+   "room": "FS-MECH",
+   "level": 0,
+   "facade": "n(1.00,0.00)",
+   "width_m": 0.9,
+   "sill_m": 1.2,
+   "head_m": 2.1,
+   "height_m": 0.9,
+   "at_xy": [
+    -10.2778,
+    11.1667
+   ],
+   "z_sill_m": 1.2,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W17",
+   "room": "FS-GREAT",
+   "level": 0,
+   "facade": "n(-1.00,-0.00)",
+   "width_m": 3.6,
+   "sill_m": 0.0,
+   "head_m": 2.7,
+   "height_m": 2.7,
+   "at_xy": [
+    -13.2778,
+    -4.8333
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W18",
+   "room": "FS-GREAT",
+   "level": 0,
+   "facade": "n(-1.00,-0.00)",
+   "width_m": 3.6,
+   "sill_m": 0.0,
+   "head_m": 2.7,
+   "height_m": 2.7,
+   "at_xy": [
+    -13.2778,
+    -10.3
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W19",
+   "room": "FS-GREAT",
+   "level": 0,
+   "facade": "n(1.00,-0.00)",
+   "width_m": 3.6,
+   "sill_m": 0.0,
+   "head_m": 2.7,
+   "height_m": 2.7,
+   "at_xy": [
+    -5.7778,
+    -10.3
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W20",
+   "room": "FS-GREAT",
+   "level": 0,
+   "facade": "n(1.00,-0.00)",
+   "width_m": 3.6,
+   "sill_m": 0.0,
+   "head_m": 2.7,
+   "height_m": 2.7,
+   "at_xy": [
+    -5.7778,
+    -4.8333
+   ],
+   "z_sill_m": 0.0,
+   "glazing": "insulated, one tempered pane (WUI); safety glazing (low sill)"
+  },
+  {
+   "id": "W21",
+   "room": "FS-DIN",
+   "level": 0,
+   "facade": "n(-1.00,0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.6,
+   "head_m": 2.4,
+   "height_m": 1.8,
+   "at_xy": [
+    -3.7778,
+    1.7
+   ],
+   "z_sill_m": 0.6,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W22",
+   "room": "FS-DIN",
+   "level": 0,
+   "facade": "n(1.00,0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.6,
+   "head_m": 2.4,
+   "height_m": 1.8,
+   "at_xy": [
+    3.7222,
+    1.7
+   ],
+   "z_sill_m": 0.6,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W23",
+   "room": "FS-KIT",
+   "level": 0,
+   "facade": "n(-1.00,0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.6,
+   "head_m": 2.4,
+   "height_m": 1.8,
+   "at_xy": [
+    -3.7778,
+    6.5
+   ],
+   "z_sill_m": 0.6,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W24",
+   "room": "FS-KIT",
+   "level": 0,
+   "facade": "n(1.00,0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.6,
+   "head_m": 2.4,
+   "height_m": 1.8,
+   "at_xy": [
+    3.7222,
+    6.5
+   ],
+   "z_sill_m": 0.6,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W25",
+   "room": "FS-GS1",
+   "level": 0,
+   "facade": "n(-1.00,-0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.45,
+   "head_m": 2.4,
+   "height_m": 1.95,
+   "at_xy": [
+    0.2222,
+    -6.1667
+   ],
+   "z_sill_m": 0.45,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W26",
+   "room": "FS-GS1",
+   "level": 0,
+   "facade": "n(0.00,-1.00)",
+   "width_m": 2.4,
+   "sill_m": 0.45,
+   "head_m": 2.4,
+   "height_m": 1.95,
+   "at_xy": [
+    2.8573,
+    -8.6333
+   ],
+   "z_sill_m": 0.45,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W27",
+   "room": "FS-GS1B",
+   "level": 0,
+   "facade": "n(0.00,-1.00)",
+   "width_m": 0.9,
+   "sill_m": 1.5,
+   "head_m": 2.1,
+   "height_m": 0.6,
+   "at_xy": [
+    6.6074,
+    -8.6333
+   ],
+   "z_sill_m": 1.5,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W28",
+   "room": "FS-GS1B",
+   "level": 0,
+   "facade": "n(1.00,-0.00)",
+   "width_m": 0.9,
+   "sill_m": 1.5,
+   "head_m": 2.1,
+   "height_m": 0.6,
+   "at_xy": [
+    7.7222,
+    -6.1667
+   ],
+   "z_sill_m": 1.5,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W29",
+   "room": "FS-SAU",
+   "level": 0,
+   "facade": "n(-1.00,-0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.6,
+   "head_m": 2.4,
+   "height_m": 1.8,
+   "at_xy": [
+    10.2778,
+    -4.1
+   ],
+   "z_sill_m": 0.6,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W30",
+   "room": "FS-SAU",
+   "level": 0,
+   "facade": "n(1.00,-0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.6,
+   "head_m": 2.4,
+   "height_m": 1.8,
+   "at_xy": [
+    17.7778,
+    -4.1
+   ],
+   "z_sill_m": 0.6,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W31",
+   "room": "FS-PRI",
+   "level": 1,
+   "facade": "n(-1.00,0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.45,
+   "head_m": 2.4,
+   "height_m": 1.95,
+   "at_xy": [
+    -17.7778,
+    4.7667
+   ],
+   "z_sill_m": 3.75,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W32",
+   "room": "FS-PRI",
+   "level": 1,
+   "facade": "n(1.00,0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.45,
+   "head_m": 2.4,
+   "height_m": 1.95,
+   "at_xy": [
+    -10.2778,
+    4.7667
+   ],
+   "z_sill_m": 3.75,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W33",
+   "room": "FS-DRS",
+   "level": 1,
+   "facade": "n(-1.00,0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.6,
+   "head_m": 2.4,
+   "height_m": 1.8,
+   "at_xy": [
+    -17.7778,
+    10.2333
+   ],
+   "z_sill_m": 3.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W34",
+   "room": "FS-DRS",
+   "level": 1,
+   "facade": "n(-0.00,1.00)",
+   "width_m": 1.957,
+   "sill_m": 0.6,
+   "head_m": 2.4,
+   "height_m": 1.8,
+   "at_xy": [
+    -16.3492,
+    13.0333
+   ],
+   "z_sill_m": 3.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W35",
+   "room": "FS-PRIB",
+   "level": 1,
+   "facade": "n(-0.00,1.00)",
+   "width_m": 0.9,
+   "sill_m": 1.5,
+   "head_m": 2.1,
+   "height_m": 0.6,
+   "at_xy": [
+    -12.5992,
+    13.0333
+   ],
+   "z_sill_m": 4.8,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W36",
+   "room": "FS-PRIB",
+   "level": 1,
+   "facade": "n(1.00,0.00)",
+   "width_m": 0.9,
+   "sill_m": 1.5,
+   "head_m": 2.1,
+   "height_m": 0.6,
+   "at_xy": [
+    -10.2778,
+    10.2333
+   ],
+   "z_sill_m": 4.8,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W37",
+   "room": "FS-WSTU",
+   "level": 1,
+   "facade": "n(-1.00,-0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.6,
+   "head_m": 2.4,
+   "height_m": 1.8,
+   "at_xy": [
+    -3.7778,
+    7.1667
+   ],
+   "z_sill_m": 3.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W38",
+   "room": "FS-WSTU",
+   "level": 1,
+   "facade": "n(1.00,-0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.6,
+   "head_m": 2.4,
+   "height_m": 1.8,
+   "at_xy": [
+    3.7222,
+    7.1667
+   ],
+   "z_sill_m": 3.9,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W39",
+   "room": "FS-GS2",
+   "level": 1,
+   "facade": "n(-1.00,-0.00)",
+   "width_m": 2.4,
+   "sill_m": 0.45,
+   "head_m": 2.4,
+   "height_m": 1.95,
+   "at_xy": [
+    0.2222,
+    -6.0334
+   ],
+   "z_sill_m": 3.75,
+   "glazing": "insulated, one tempered pane (WUI)"
+  },
+  {
+   "id": "W40",
+   "room": "FS-GS2B",
+   "level": 1,
+   "facade": "n(1.00,-0.00)",
+   "width_m": 0.9,
+   "sill_m": 1.5,
+   "head_m": 2.1,
+   "height_m": 0.6,
+   "at_xy": [
+    7.7222,
+    -6.0334
+   ],
+   "z_sill_m": 4.8,
+   "glazing": "insulated, one tempered pane (WUI)"
+  }
+ ],
+ "skylight_schedule": [
+  {
+   "room": "FS-STAIR-U",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "c": [
+    -14.0278,
+    0.9
+   ],
+   "z_m": 8.669,
+   "reason": "stair stack-ventilation vent",
+   "operable": true,
+   "id": "SK01"
+  },
+  {
+   "room": "FS-STAIR3-U",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "c": [
+    -0.027800000000000047,
+    10.100000000000001
+   ],
+   "z_m": 8.669,
+   "reason": "stair stack-ventilation vent",
+   "operable": true,
+   "id": "SK02"
+  },
+  {
+   "room": "FS-STAIR2-U",
+   "size_m": [
+    1.2,
+    1.2
+   ],
+   "c": [
+    3.9722,
+    -2.9000000000000004
+   ],
+   "z_m": 8.669,
+   "reason": "stair stack-ventilation vent",
+   "operable": true,
+   "id": "SK03"
+  }
+ ],
+ "entrance_schedule": [
+  {
+   "door": "D22",
+   "room": "FS-ENTRY",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.4,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.85
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D23",
+   "room": "FS-WALK",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.82
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D24",
+   "room": "FS-GREAT",
+   "main": true,
+   "clear_width_m": 3.6,
+   "clear_height_m": 2.4,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.482,
+    "fits": false
+   },
+   "canopy": {
+    "width_m": 4.8,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.7
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D25",
+   "room": "FS-SAU",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.4,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.82
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "overhang_check": {
+  "window": "W31",
+  "sill_m": 0.45,
+  "head_m": 2.4,
+  "eave_m": 4.2,
+  "gap_head_to_eave_m": 0.05,
+  "required_overhang_m": 0.389,
+  "provided_overhang_m": 0.6,
+  "winter_noon_sunlit_fraction": 0.9,
+  "ok": true,
+  "rule": "equator-facing facade: overhang shades the full window at summer-solstice noon (78.99 deg) and admits winter-solstice noon sun (32.11 deg)"
+ },
+ "furniture": {
+  "FS-ENTRY": [
+   {
+    "kind": "sofa",
+    "bbox_m": [
+     -13.173,
+     3.133,
+     -12.273,
+     5.333
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -15.858,
+     5.447,
+     -15.058,
+     6.247
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -13.158,
+     5.447,
+     -12.358,
+     6.247
+    ]
+   },
+   {
+    "kind": "bench",
+    "bbox_m": [
+     -13.773,
+     2.22,
+     -12.273,
+     2.67
+    ]
+   }
+  ],
+  "FS-PWD": [
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -16.98,
+     8.48,
+     -16.53,
+     9.18
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -17.658,
+     8.7,
+     -17.058,
+     9.18
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     -16.75505,
+     7.83335
+    ],
+    "r": 0.7625
+   }
+  ],
+  "FS-SCUL": [
+   {
+    "kind": "counter",
+    "bbox_m": [
+     -14.112,
+     8.53,
+     -11.179,
+     9.18
+    ]
+   }
+  ],
+  "FS-LDY": [
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     -17.058,
+     10.763,
+     -16.458,
+     12.913
+    ]
+   }
+  ],
+  "FS-MECH": [
+   {
+    "kind": "shelving",
+    "bbox_m": [
+     -11.658,
+     10.763,
+     -11.058,
+     12.913
+    ]
+   }
+  ],
+  "FS-PRI": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     -15.558,
+     5.213,
+     -13.958,
+     7.313
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -17.658,
+     6.863,
+     -17.158,
+     7.313
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     -11.658,
+     6.863,
+     -11.158,
+     7.313
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     -17.658,
+     2.22,
+     -15.858,
+     2.82
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -13.158,
+     2.22,
+     -12.358,
+     3.02
+    ]
+   }
+  ],
+  "FS-DRS": [
+   {
+    "kind": "desk",
+    "bbox_m": [
+     -17.149,
+     11.713,
+     -15.549,
+     12.313
+    ]
+   },
+   {
+    "kind": "counter",
+    "bbox_m": [
+     -17.058,
+     9.333,
+     -16.558,
+     11.133
+    ]
+   }
+  ],
+  "FS-PRIB": [
+   {
+    "kind": "wc",
+    "bbox_m": [
+     -12.824,
+     12.213,
+     -12.374,
+     12.913
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     -14.801,
+     12.433,
+     -14.201,
+     12.913
+    ]
+   },
+   {
+    "kind": "shower",
+    "bbox_m": [
+     -12.101,
+     12.013,
+     -10.601,
+     12.913
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     -12.59925,
+     10.2333
+    ],
+    "r": 0.7625
+   }
+  ],
+  "FS-GREAT": [
+   {
+    "kind": "rug",
+    "bbox_m": [
+     -11.658,
+     -8.767,
+     -9.858,
+     -6.367
+    ]
+   },
+   {
+    "kind": "rug",
+    "bbox_m": [
+     -12.978,
+     -4.77,
+     -10.858,
+     -2.97
+    ]
+   },
+   {
+    "kind": "sofa",
+    "bbox_m": [
+     -13.158,
+     -2.97,
+     -10.958,
+     -2.07
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -8.658,
+     -3.02,
+     -7.858,
+     -2.22
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     -7.758,
+     -3.02,
+     -6.958,
+     -2.22
+    ]
+   },
+   {
+    "kind": "sofa",
+    "bbox_m": [
+     -12.558,
+     -8.667,
+     -11.658,
+     -6.467
+    ]
+   }
+  ],
+  "FS-KIT": [
+   {
+    "kind": "island",
+    "bbox_m": [
+     -1.228,
+     6.0,
+     1.172,
+     7.0
+    ]
+   }
+  ],
+  "FS-WSTU": [
+   {
+    "kind": "desk",
+    "bbox_m": [
+     -2.878,
+     5.933,
+     -1.278,
+     6.733
+    ]
+   },
+   {
+    "kind": "desk",
+    "bbox_m": [
+     -0.278,
+     5.933,
+     1.322,
+     6.733
+    ]
+   }
+  ],
+  "FS-GS1": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     0.342,
+     -5.92,
+     1.942,
+     -3.82
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     3.642,
+     -4.27,
+     4.142,
+     -3.82
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     4.242,
+     -4.27,
+     4.742,
+     -3.82
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     1.957,
+     -7.913,
+     3.757,
+     -7.313
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     0.342,
+     -8.513,
+     1.142,
+     -7.713
+    ]
+   }
+  ],
+  "FS-GS1B": [
+   {
+    "kind": "wc",
+    "bbox_m": [
+     6.382,
+     -4.52,
+     6.832,
+     -3.82
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     5.612,
+     -4.3,
+     6.212,
+     -3.82
+    ]
+   },
+   {
+    "kind": "shower",
+    "bbox_m": [
+     5.857,
+     -8.513,
+     7.357,
+     -7.613
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     6.60735,
+     -6.166650000000001
+    ],
+    "r": 0.7625
+   }
+  ],
+  "FS-GS2": [
+   {
+    "kind": "bed",
+    "bbox_m": [
+     0.342,
+     -5.92,
+     1.942,
+     -3.82
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     3.942,
+     -4.27,
+     4.442,
+     -3.82
+    ]
+   },
+   {
+    "kind": "nightstand",
+    "bbox_m": [
+     4.542,
+     -4.27,
+     5.042,
+     -3.82
+    ]
+   },
+   {
+    "kind": "wardrobe",
+    "bbox_m": [
+     2.108,
+     -8.247,
+     3.908,
+     -7.647
+    ]
+   },
+   {
+    "kind": "armchair",
+    "bbox_m": [
+     0.342,
+     -8.247,
+     1.142,
+     -7.447
+    ]
+   }
+  ],
+  "FS-GS2B": [
+   {
+    "kind": "wc",
+    "bbox_m": [
+     6.533,
+     -4.52,
+     6.983,
+     -3.82
+    ]
+   },
+   {
+    "kind": "lavatory",
+    "bbox_m": [
+     5.914,
+     -4.3,
+     6.514,
+     -3.82
+    ]
+   },
+   {
+    "kind": "shower",
+    "bbox_m": [
+     6.008,
+     -8.247,
+     7.508,
+     -7.347
+    ]
+   },
+   {
+    "kind": "turning-circle",
+    "c": [
+     6.757899999999999,
+     -6.03335
+    ],
+    "r": 0.7625
+   }
+  ],
+  "FS-SAU": [
+   {
+    "kind": "sauna-bench",
+    "bbox_m": [
+     10.578,
+     -4.7,
+     12.878,
+     -2.4
+    ]
+   },
+   {
+    "kind": "plunge",
+    "bbox_m": [
+     15.178,
+     -5.7,
+     17.378,
+     -3.7
+    ]
+   },
+   {
+    "kind": "bench",
+    "bbox_m": [
+     10.678,
+     -5.7,
+     12.478,
+     -5.25
+    ]
+   }
+  ]
+ },
+ "furniture_check": {
+  "rooms": 26,
+  "items": 51,
+  "items_l58": 45,
+  "dropped": [
+   "FS-BOOT:shelving",
+   "FS-SCUL:counter",
+   "FS-DIN:table6",
+   "FS-DIN:table6",
+   "FS-KIT:counter",
+   "FS-KIT:counter"
+  ],
+  "door_zone_conflicts": 0,
+  "counts": {
+   "fixed": 7,
+   "dropped": 0,
+   "added": 3,
+   "flag": 2
+  },
+  "log": [
+   {
+    "room": "FS-ENTRY",
+    "item": "bench",
+    "bbox_m": [
+     -13.773,
+     2.22,
+     -12.273,
+     2.67
+    ],
+    "action": "added",
+    "reason": "entrance bench"
+   },
+   {
+    "room": "FS-LDY",
+    "item": "shelving",
+    "bbox_m": [
+     -17.058,
+     10.763,
+     -16.458,
+     12.913
+    ],
+    "action": "fixed",
+    "reason": "blocks window W14 (sill 1.2 m) -> moved to [-17.06, 10.76, -16.46, 12.91]"
+   },
+   {
+    "room": "FS-MECH",
+    "item": "shelving",
+    "bbox_m": [
+     -11.658,
+     10.763,
+     -11.058,
+     12.913
+    ],
+    "action": "fixed",
+    "reason": "blocks window W15 (sill 1.2 m) -> moved to [-11.66, 10.76, -11.06, 12.91]"
+   },
+   {
+    "room": "FS-DRS",
+    "item": "desk",
+    "bbox_m": [
+     -17.149,
+     11.713,
+     -15.549,
+     12.313
+    ],
+    "action": "fixed",
+    "reason": "blocks window W34 (sill 0.6 m) -> moved to [-17.15, 11.71, -15.55, 12.31]"
+   },
+   {
+    "room": "FS-DRS",
+    "item": "counter",
+    "bbox_m": [
+     -17.058,
+     9.333,
+     -16.558,
+     11.133
+    ],
+    "action": "fixed",
+    "reason": "blocks window W33 (sill 0.6 m) -> moved to [-17.06, 9.33, -16.56, 11.13]"
+   },
+   {
+    "room": "FS-GREAT",
+    "item": "sofa",
+    "bbox_m": [
+     -13.158,
+     -2.97,
+     -10.958,
+     -2.07
+    ],
+    "action": "fixed",
+    "reason": "blocks window W17 (sill 0.0 m) -> moved to [-13.16, -2.97, -10.96, -2.07]"
+   },
+   {
+    "room": "FS-GREAT",
+    "item": "sofa",
+    "bbox_m": [
+     -12.558,
+     -8.667,
+     -11.658,
+     -6.467
+    ],
+    "action": "fixed",
+    "reason": "blocks window W17 (sill 0.0 m); blocks window W18 (sill 0.0 m) -> moved to [-12.56, -8.67, -11.66, -6.47]"
+   },
+   {
+    "room": "FS-GREAT",
+    "item": "rug",
+    "bbox_m": [
+     -12.978,
+     -4.77,
+     -10.858,
+     -2.97
+    ],
+    "action": "added",
+    "reason": "rug under the seating group (floor finish, non-blocking)"
+   },
+   {
+    "room": "FS-GREAT",
+    "item": "rug",
+    "bbox_m": [
+     -11.658,
+     -8.767,
+     -9.858,
+     -6.367
+    ],
+    "action": "added",
+    "reason": "rug under the seating group (floor finish, non-blocking)"
+   },
+   {
+    "room": "FS-GS1",
+    "item": "bed",
+    "bbox_m": [
+     0.342,
+     -5.92,
+     1.942,
+     -3.82
+    ],
+    "action": "flag",
+    "reason": "blocks window W25 (sill 0.45 m)"
+   },
+   {
+    "room": "FS-GS1",
+    "item": "wardrobe",
+    "bbox_m": [
+     1.957,
+     -7.913,
+     3.757,
+     -7.313
+    ],
+    "action": "fixed",
+    "reason": "blocks window W26 (sill 0.45 m) -> moved to [1.96, -7.91, 3.76, -7.31]"
+   },
+   {
+    "room": "FS-GS2",
+    "item": "bed",
+    "bbox_m": [
+     0.342,
+     -5.92,
+     1.942,
+     -3.82
+    ],
+    "action": "flag",
+    "reason": "blocks window W39 (sill 0.45 m)"
+   }
+  ],
+  "l60_explicit_rooms": [
+   "FS-SAU"
+  ]
+ },
+ "structure": {
+  "max_clear_span_m": 7.5,
+  "governing_room": "FS-GREAT",
+  "concept_system": "glulam beams on a 4.8 / 7.8 m Fibonacci grid",
+  "lateral": "plywood / CLT shear walls or braced frames; earth walls need engineered reinforcement",
+  "foundation": "stepped concrete strip / pier foundations following the pad grade; geotechnical report required",
+  "status": "concept only; a licensed structural engineer must design and verify"
+ },
+ "services": {
+  "wet_rooms": [
+   "FS-PWD",
+   "FS-SCUL",
+   "FS-LDY",
+   "FS-PRIB",
+   "FS-KIT",
+   "FS-GS1B",
+   "FS-GS2B",
+   "FS-SAU"
+  ],
+  "plumbing_core_centroid_m": [
+   -3.86,
+   3.41
+  ],
+  "mechanical_rooms": [
+   "FS-MECH"
+  ],
+  "heating_cooling": "air- or ground-source heat pumps; heat-recovery ventilation where envelopes are tight; ceiling fans",
+  "hot_water": "heat-pump water heating; solar thermal optional",
+  "electrical": "PV on roof faces + battery storage; package microgrid where designed (element K)",
+  "water": {
+   "rain_catchment_m2": 482.9,
+   "yield_litres_per_100mm_rain": 41044.0,
+   "note": "runoff coefficient 0.85 assumed; potable use needs treatment and county approval; tank sized to fire flow and storage rules at placement"
+  },
+  "wastewater": "onsite wastewater treatment system (OWTS) per county Local Agency Management Program; greywater to subsurface irrigation where permitted",
+  "pv_roof_faces": [
+   {
+    "face": 0,
+    "area_m2": 84.0,
+    "normal": [
+     -0.766,
+     0.0,
+     0.643
+    ]
+   },
+   {
+    "face": 1,
+    "area_m2": 84.0,
+    "normal": [
+     0.766,
+     0.0,
+     0.643
+    ]
+   },
+   {
+    "face": 2,
+    "area_m2": 68.9,
+    "normal": [
+     -0.766,
+     0.0,
+     0.643
+    ]
+   },
+   {
+    "face": 3,
+    "area_m2": 68.9,
+    "normal": [
+     0.766,
+     0.0,
+     0.643
+    ]
+   },
+   {
+    "face": 4,
+    "area_m2": 70.6,
+    "normal": [
+     -0.766,
+     0.0,
+     0.643
+    ]
+   },
+   {
+    "face": 5,
+    "area_m2": 70.6,
+    "normal": [
+     0.766,
+     0.0,
+     0.643
+    ]
+   },
+   {
+    "face": 6,
+    "area_m2": 41.2,
+    "normal": [
+     -0.766,
+     0.0,
+     0.643
+    ]
+   },
+   {
+    "face": 7,
+    "area_m2": 41.2,
+    "normal": [
+     0.766,
+     0.0,
+     0.643
+    ]
+   },
+   {
+    "face": 8,
+    "area_m2": 25.2,
+    "normal": [
+     -0.766,
+     0.0,
+     0.643
+    ]
+   },
+   {
+    "face": 9,
+    "area_m2": 25.2,
+    "normal": [
+     0.766,
+     0.0,
+     0.643
+    ]
+   },
+   {
+    "face": 10,
+    "area_m2": 110.3,
+    "normal": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  ],
+  "pv_note": "faces are in the building frame; usable PV area is set after orientation (equator-facing faces preferred)",
+  "status": "preliminary service strategy; MEP engineer to design"
+ },
+ "materials": [
+  {
+   "material": "oak glulam and oak boards",
+   "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+   "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+   "note": "reclaimed ranch oak only where arborist-approved",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "slate (riven) roof and cladding",
+   "assembly": "to be specified",
+   "wui": "verify",
+   "note": "",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "clay plaster",
+   "assembly": "clay or lime plaster on mineral board / masonry",
+   "wui": "non-combustible finish",
+   "note": "vapour-open; breathable interior finish",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "insulated glass",
+   "assembly": "insulated glazing, one tempered pane (WUI); greenhouse: tempered glass or twin-wall polycarbonate per occupancy",
+   "wui": "tempered / fire-rated glazing per Title 24 Part 7",
+   "note": "bird-safe frit on large panes",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "bronze metalwork",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  },
+  {
+   "material": "corten steel",
+   "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+   "wui": "Class A roof assembly",
+   "note": "ember-resistant vents (ASTM E2886) at eaves",
+   "status": "design objective; product selection by the design team"
+  }
+ ],
+ "geometry_components": {
+  "rectilinear": true,
+  "components": [
+   {
+    "principle": "Fibonacci module (0.6 m x 1,2,3,5,8,13,21)",
+    "component": "room dimensions, structural grid, skylight sizes",
+    "value": {
+     "room_dims_on_module_pct": 6.0,
+     "skylights": [
+      [
+       1.2,
+       1.2
+      ]
+     ]
+    },
+    "status": "applied to skylights and canopies; V46 room dimensions carried unchanged (module conformance reported, not imposed)"
+   },
+   {
+    "principle": "harmonic / golden proportion",
+    "component": "building envelope",
+    "value": {
+     "ratio": 1.364,
+     "nearest": "1:sqrt2",
+     "deviation_pct": -3.55
+    },
+    "status": "descriptive"
+   },
+   {
+    "principle": "vesica piscis",
+    "component": "entrance transoms and archways",
+    "value": [
+     {
+      "door": "D22",
+      "rise_m": 0.245,
+      "fits": true
+     },
+     {
+      "door": "D23",
+      "rise_m": 0.123,
+      "fits": true
+     },
+     {
+      "door": "D24",
+      "rise_m": 0.482,
+      "fits": false
+     },
+     {
+      "door": "D25",
+      "rise_m": 0.123,
+      "fits": true
+     }
+    ],
+    "status": "segmental vesica (arc radius = span) on every ground-floor exterior door that has head room"
+   },
+   {
+    "principle": "solar orientation (34.45 deg N)",
+    "component": "eave overhang over equator-facing glazing",
+    "value": {
+     "window": "W31",
+     "sill_m": 0.45,
+     "head_m": 2.4,
+     "eave_m": 4.2,
+     "gap_head_to_eave_m": 0.05,
+     "required_overhang_m": 0.389,
+     "provided_overhang_m": 0.6,
+     "winter_noon_sunlit_fraction": 0.9,
+     "ok": true,
+     "rule": "equator-facing facade: overhang shades the full window at summer-solstice noon (78.99 deg) and admits winter-solstice noon sun (32.11 deg)"
+    },
+    "status": "checked per type"
+   },
+   {
+    "principle": "mandala (Fibonacci radii 3.0/4.8/7.8/12.6 m, 8 spokes)",
+    "component": "arrival court paving and planting (L-101)",
+    "value": [
+     3.0,
+     4.8,
+     7.8,
+     12.6
+    ],
+    "status": "package landscape"
+   },
+   {
+    "principle": "polygonal archetype (hexagon / octagon / seed of life)",
+    "component": "plan, roof and seating",
+    "value": {
+     "pavilion_w_m": 7.5,
+     "gable_deg": 50
+    },
+    "status": "L58 prototype"
+   }
+  ]
+ },
+ "stacked_doors": [
+  {
+   "doors": [
+    "D14",
+    "D15"
+   ],
+   "at_xy": [
+    -0.0278,
+    9.3
+   ],
+   "z_m": [
+    0.0,
+    3.3
+   ],
+   "probe_rule": "accept a door hit only if probe z is within [z_m, z_m + clear_height_m] of that door"
+  }
+ ],
+ "validation": {
+  "errors": [],
+  "ok": true
+ },
+ "sheets": [
+  "A-050.svg",
+  "A-100.svg",
+  "A-101.svg",
+  "A-200.svg",
+  "A-201.svg",
+  "A-301.svg",
+  "A-302.svg",
+  "A-303.svg",
+  "A-304.svg",
+  "A-401.svg",
+  "A-402.svg",
+  "A-500.svg",
+  "A-501.svg",
+  "A-601.svg",
+  "A-602.svg"
+ ],
+ "model_dxf": "model.dxf",
+ "production": "production-l59.json",
+ "production_l60": "production-l60.json",
+ "identity": {
+  "type_id": "bmt:bm-l60/estate/forest-sanctuary@4f8191f836dc",
+  "type_key": "4f8191f836dc",
+  "model_id": "bm-l60/estate/forest-sanctuary",
+  "instances": [
+   "bm-l60/estate/forest-sanctuary"
+  ],
+  "alternative": null,
+  "v41_id": "bm-estate/forest-sanctuary",
+  "founder_name": "Forest Sanctuary"
+ }
+}

@@ -1,0 +1,1131 @@
+{
+ "schema": "bm-decisions/2",
+ "revision": "L60",
+ "authority": "founder decides; the integration owner retains integration authority; nothing here is approved, placed or permitted",
+ "tracks": {
+  "vision": "founder program as intended, preserved in full",
+  "permissible": "fits OS standards per L58 matrix (unverified items listed there)"
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "question": "Canonical Oak Sanctuary lineage",
+   "since": "V42",
+   "status": "open",
+   "options": [
+    {
+     "id": "D1-a",
+     "label": "V41/V42 line (generator + plans + acceptance package)",
+     "consequence": "A1 quality pass starts; L58/L59 drawing engine can draw Oak from the generator",
+     "lane_view": "recommended by L06 and Codex in V42"
+    },
+    {
+     "id": "D1-b",
+     "label": "V35-C organic line",
+     "consequence": "organic massing kept; plan-level acceptance must be redone"
+    },
+    {
+     "id": "D1-c1",
+     "label": "Codex V37 R4",
+     "consequence": "Codex rebuilds from R4; R10 stays archived; L06 draws the plan set from R4 after Codex shares the R4 plan export"
+    },
+    {
+     "id": "D1-c2",
+     "label": "Codex V37 R10",
+     "consequence": "R10 diff (P3) must be shared first; R4 stays archived; same drawing route"
+    }
+   ],
+   "preserved": "Oak R4 and R10 both preserved untouched pending founder selection",
+   "l60": "L60 does not redraw Oak. Whichever line the founder chooses, the L60 engine can draw it from the chosen source in one pass (rooms, doors, stairs, furniture, production-l60) without touching Codex's masters."
+  },
+  {
+   "id": "D2",
+   "question": "Founder visual review of the estate and Oak massing",
+   "status": "open",
+   "options": [
+    {
+     "id": "D2-a",
+     "label": "review the V42 nine-family massing as is",
+     "consequence": "A3 (first two estates through the generator) can start after D4"
+    },
+    {
+     "id": "D2-b",
+     "label": "request revised families",
+     "consequence": "estate generator inputs change; drawings wait"
+    }
+   ],
+   "l60": "All nine non-Oak estates now have L60 plan studies (plans, furnished plans, roof, four elevations, two sections, wall and entrance details, axonometric). Review can be on drawings, not massing."
+  },
+  {
+   "id": "D3",
+   "question": "9 or 10 founding estates",
+   "status": "open",
+   "options": [
+    {
+     "id": "D3-a",
+     "label": "10 (founder vision)",
+     "consequence": "needs a tenth legal lot with a Certificate of Compliance; mapped acreage supports 9"
+    },
+    {
+     "id": "D3-b",
+     "label": "9 (mapped acreage)",
+     "consequence": "Oak + 8 estates or 9 estates; vision track still shows 10"
+    }
+   ],
+   "l60": "Ten = Oak + the nine L60 studies. The twin has ten estate_home placeholder slots (b001-b010) in territory A; none is assigned."
+  },
+  {
+   "id": "D4",
+   "question": "Order of the nine estate families",
+   "status": "open",
+   "options": [
+    {
+     "id": "D4-a",
+     "label": "founder ranks the nine",
+     "consequence": "first two go through the generator (A3)"
+    }
+   ],
+   "l60": "Ranking inputs per estate are in DECISIONS-L60.md table E (gross area, height, entrances, deviations)."
+  },
+  {
+   "id": "D5",
+   "question": "Living Water and Majestic identity",
+   "status": "open",
+   "options": [
+    {
+     "id": "D5-a",
+     "label": "Living Water as the open water pavilion (L58 floor zones 13.3 / 230.5 / 106.2 m2)",
+     "consequence": "waiver removal proposal goes to V34-B"
+    },
+    {
+     "id": "D5-b",
+     "label": "Majestic stage A = existing study, stage B = V46",
+     "consequence": "component consistency rows (P4) resolved by Codex"
+    }
+   ]
+  },
+  {
+   "id": "D6",
+   "question": "Partner headquarters",
+   "status": "open",
+   "options": [
+    {
+     "id": "D6-a",
+     "label": "four partner halls as retreat / interpretive accessory buildings (CUP)",
+     "consequence": "offices are not an OS use: halls host teaching and gatherings, partner admin stays off-ranch"
+    },
+    {
+     "id": "D6-b",
+     "label": "four HQs with offices (founder vision)",
+     "consequence": "Tier 3 (GPA + SOAR vote)"
+    },
+    {
+     "id": "D6-c",
+     "label": "one shared hall at the Village frontage",
+     "consequence": "fewer buildings in oak woodland; tests one CUP first"
+    }
+   ],
+   "height": {
+    "type": "bm-program/j-partner/hall",
+    "top_m": 10.36,
+    "eave_m": 7.0,
+    "levels": 2,
+    "flag": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+    "strategies": {
+     "25 ft": [
+      {
+       "id": "lower-pitch",
+       "top_m": 7.57,
+       "eave_m": 7.0,
+       "sink_m": 0.0,
+       "consequence": "roof pitch 23 deg -> 4.1 deg (standing seam stays >= 3 deg: yes); roof-space volume -83 %; plans unchanged"
+      },
+      {
+       "id": "sink-floor",
+       "top_m": 7.57,
+       "eave_m": 7.0,
+       "sink_m": 2.79,
+       "consequence": "ground floor 2.79 m below finished grade; excavation ~1,681 m3 and 100 m of retaining wall; step-free entry needs a 56 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+      },
+      {
+       "id": "single-storey-wings",
+       "top_m": 5.5,
+       "eave_m": 3.5,
+       "sink_m": 0.0,
+       "consequence": "upper level (352 m2) becomes ground-floor wings: footprint +65 %, counts against the 5 % OVAP building coverage; more roof, more defensible-space perimeter"
+      }
+     ],
+     "35 ft (15 ft side yards)": [
+      {
+       "id": "as-drawn",
+       "top_m": 10.36,
+       "eave_m": 7.0,
+       "sink_m": 0.0,
+       "consequence": "fits without change"
+      }
+     ]
+    },
+    "sheet": "drawings/heights/bm-program_j-partner_hall.svg"
+   }
+  },
+  {
+   "id": "D7",
+   "question": "Which 30 concepts form the agreed collection (34 registered)",
+   "status": "open",
+   "options": [
+    {
+     "id": "D7-a",
+     "label": "founder supplies the board list",
+     "consequence": "register re-keyed to the founder's numbering"
+    },
+    {
+     "id": "D7-b",
+     "label": "adopt a grouping proposal from concept-reconciliation-l59.json",
+     "consequence": "proposal only; the founder confirms"
+    }
+   ]
+  },
+  {
+   "id": "D8",
+   "question": "Majestic stage B height and studio campus scale",
+   "status": "open",
+   "with": "RV-STUDIOS-SCALE",
+   "options": [
+    {
+     "id": "D8-a",
+     "label": "founder vision: permanent campus, stage B 14.4 m",
+     "track": "vision",
+     "consequence": "permanent filming is not an OS use: Tier 3 (GPA + rezone + SOAR vote); height by that permit"
+    },
+    {
+     "id": "D8-b",
+     "label": "35 ft with sunk stage floor",
+     "track": "permissible-height",
+     "consequence": "ground floor 3.78 m below finished grade; excavation ~5,745 m3 and 152 m of retaining wall; step-free entry needs a 76 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county; use itself still Tier 3"
+    },
+    {
+     "id": "D8-c",
+     "label": "35 ft above grade, lower grid",
+     "track": "permissible-height",
+     "consequence": "stage clear height 14.0 -> 10.2 m (27 % lower); smaller sets; use still Tier 3"
+    },
+    {
+     "id": "D8-d",
+     "label": "temporary filming only (CUP)",
+     "track": "permissible-use",
+     "consequence": "no permanent stage: demountable stage on the 1,408 m2 pad between productions; support building must justify itself under another use"
+    },
+    {
+     "id": "D8-e",
+     "label": "off-ranch stages, ranch as location",
+     "track": "permissible-use",
+     "consequence": "F parcel returns to agriculture / open space; campus vision kept in the vision track"
+    }
+   ]
+  },
+  {
+   "id": "D9",
+   "question": "Council house and meditation pavilion",
+   "status": "open",
+   "options": [
+    {
+     "id": "D9-a",
+     "label": "accessory buildings inside a retreat CUP (C or E parcels)",
+     "consequence": "they move to retreat parcels; use limited to retreat guests and programs",
+     "height": [
+      {
+       "type": "bm-l58/council/house",
+       "top_m": 9.6,
+       "eave_m": 4.8,
+       "levels": 1,
+       "flag": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+       "strategies": {
+        "25 ft": [
+         {
+          "id": "lower-apex",
+          "top_m": 7.57,
+          "eave_m": 4.8,
+          "sink_m": 0.0,
+          "consequence": "pyramid apex lowered 2.03 m (rise 4.80 -> 2.77 m); oculus and plan unchanged; interior volume under the roof -42 %"
+         },
+         {
+          "id": "sink-floor",
+          "top_m": 7.57,
+          "eave_m": 4.8,
+          "sink_m": 2.03,
+          "consequence": "ground floor 2.03 m below finished grade; excavation ~651 m3 and 68 m of retaining wall; step-free entry needs a 41 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+         }
+        ],
+        "35 ft (15 ft side yards)": [
+         {
+          "id": "as-drawn",
+          "top_m": 9.6,
+          "eave_m": 4.8,
+          "sink_m": 0.0,
+          "consequence": "fits without change"
+         }
+        ]
+       },
+       "sheet": "drawings/heights/bm-l58_council_house.svg"
+      },
+      {
+       "type": "bm-l58/meditation/pavilion",
+       "top_m": 7.8,
+       "eave_m": 3.0,
+       "levels": 1,
+       "flag": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+       "strategies": {
+        "25 ft": [
+         {
+          "id": "lower-apex",
+          "top_m": 7.57,
+          "eave_m": 3.0,
+          "sink_m": 0.0,
+          "consequence": "pyramid apex lowered 0.23 m (rise 4.80 -> 4.57 m); oculus and plan unchanged; interior volume under the roof -5 %"
+         },
+         {
+          "id": "sink-floor",
+          "top_m": 7.57,
+          "eave_m": 3.0,
+          "sink_m": 0.23,
+          "consequence": "ground floor 0.23 m below finished grade; excavation ~42 m3 and 36 m of retaining wall; step-free entry needs a 5 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+         }
+        ],
+        "35 ft (15 ft side yards)": [
+         {
+          "id": "as-drawn",
+          "top_m": 7.8,
+          "eave_m": 3.0,
+          "sink_m": 0.0,
+          "consequence": "fits without change"
+         }
+        ]
+       },
+       "sheet": "drawings/heights/bm-l58_meditation_pavilion.svg"
+      }
+     ]
+    },
+    {
+     "id": "D9-b",
+     "label": "meditation pavilion as a natural-park building (PD)",
+     "consequence": "public access character; council house stays a study"
+    },
+    {
+     "id": "D9-c",
+     "label": "community assembly (founder vision)",
+     "consequence": "assembly and worship are not OS uses: Tier 3"
+    },
+    {
+     "id": "D9-d",
+     "label": "remain unplaced studies",
+     "consequence": "no change; geometry kept for later phases"
+    }
+   ],
+   "l60": "L60 corrects the L59 overhang check for the council house: its own pyramid overhang (1.2 m) satisfies the solar rule."
+  },
+  {
+   "id": "L59-D10",
+   "question": "Agricultural buildings over 15 ft: principal agricultural structures or accessory",
+   "status": "new",
+   "options": [
+    {
+     "id": "D10-a",
+     "label": "principal agricultural structures",
+     "consequence": "if Sec. 8106-7.4 allows: stable, hay barn and research shed keep their massing (25/35 ft limits)"
+    },
+    {
+     "id": "D10-b",
+     "label": "accessory, fit 15 ft",
+     "consequence": "hay-barn: eave 4.80 -> 3.92 m (clear height -18 %, e.g. lower hay stacking or equipment clearance); roof pitch 6.9 deg; stable: roof pitch 23 deg -> 4.1 deg (standing seam stays >= 3 deg: yes); roof-space volume -83 %; plans unchanged; shed: roof pitch 23 deg -> 12.6 deg (standing seam stays >= 3 deg: yes); roof-space volume -47 %; plans unchanged"
+    }
+   ],
+   "blocking": "read Sec. 8106-7.4 (not read in L58)"
+  },
+  {
+   "id": "L59-D11",
+   "question": "Fire apparatus access and water strategy (wildfire resilience)",
+   "status": "new",
+   "options": [
+    {
+     "id": "D11-a",
+     "label": "road to every building",
+     "consequence": "CFC Ch. 5 baseline (20 ft wide, 13 ft 6 in clear, turnarounds on dead ends over 150 ft) on every package: most grading and oak impact"
+    },
+    {
+     "id": "D11-b",
+     "label": "package fire loop + hose-pull distances",
+     "consequence": "one loop per package with turnaround at the arrival court; buildings within hose-pull distance; L-101 arrival courts sized as turnarounds"
+    },
+    {
+     "id": "D11-c",
+     "label": "sprinklered buildings + on-site water storage to extend distances",
+     "consequence": "needs VCFD approval; tanks sized at placement; least road"
+    }
+   ],
+   "blocking": "VCFD Standard 501 and Ordinance 34 not retrieved (404/403); each parcel's FHSZ class not verified"
+  },
+  {
+   "id": "L59-D12",
+   "question": "Tree protection stance for placement",
+   "status": "new",
+   "options": [
+    {
+     "id": "D12-a",
+     "label": "no encroachment into protected oak / sycamore drip lines",
+     "consequence": "placement driven by a tree survey (not in the repo); some benches lose usable area"
+    },
+    {
+     "id": "D12-b",
+     "label": "arborist-permitted encroachment",
+     "consequence": "Tree Protection permit per tree; mitigation planting"
+    }
+   ],
+   "evidence": "5 of 199 twin proposal structures are flagged 'oak' in structures.geojson; oaks and sycamores >= 9.5 in girth are protected (L58 matrix)"
+  },
+  {
+   "id": "L60-D13",
+   "question": "Name and identity of the tenth founding estate",
+   "status": "new",
+   "options": [
+    {
+     "id": "D13-a",
+     "label": "'Ceremonial Axis' (founder list) as the estate name; V41 id kept",
+     "consequence": "display name changes only; ids, drawings and production unchanged"
+    },
+    {
+     "id": "D13-b",
+     "label": "'Lemuria Signature Estate' (V41) with 'Ceremonial Axis' as its typology",
+     "consequence": "no change to files"
+    },
+    {
+     "id": "D13-c",
+     "label": "they are different designs",
+     "consequence": "a tenth design brief is needed; the L60 study stays as the Signature Estate"
+    }
+   ],
+   "evidence": "massing_v42.json typology for bm-estate/lemuria-signature-estate is 'ceremonial processional axis'; concept register no. 10 is 'estate-ceremonial-axis'"
+  },
+  {
+   "id": "L60-D14",
+   "question": "Estate heights against the OS height standard",
+   "status": "new",
+   "heights": [
+    {
+     "estate": "aqua-sanctuary",
+     "founder_name": "Aqua Sanctuary",
+     "top_above_grade_m": 5.8,
+     "top_ft": 19.0,
+     "status": "within 25 ft"
+    },
+    {
+     "estate": "golden-solar-estate",
+     "founder_name": "Golden Solar Estate",
+     "top_above_grade_m": 5.2,
+     "top_ft": 17.1,
+     "status": "within 25 ft"
+    },
+    {
+     "estate": "earth-sanctuary",
+     "founder_name": "Earth Sanctuary",
+     "top_above_grade_m": 4.05,
+     "top_ft": 13.3,
+     "status": "within 25 ft"
+    },
+    {
+     "estate": "mountain-panorama",
+     "founder_name": "Mountain Panorama",
+     "top_above_grade_m": 7.6,
+     "top_ft": 24.9,
+     "status": "within 25 ft"
+    },
+    {
+     "estate": "sacred-geometry-estate",
+     "founder_name": "Sacred Geometry Estate",
+     "top_above_grade_m": 7.8,
+     "top_ft": 25.6,
+     "status": "needs the 35 ft exception (>= 15 ft side setbacks)"
+    },
+    {
+     "estate": "forest-sanctuary",
+     "founder_name": "Forest Sanctuary",
+     "top_above_grade_m": 8.67,
+     "top_ft": 28.4,
+     "status": "needs the 35 ft exception (>= 15 ft side setbacks)"
+    },
+    {
+     "estate": "crystal-light-residence",
+     "founder_name": "Crystal Light Residence",
+     "top_above_grade_m": 8.6,
+     "top_ft": 28.2,
+     "status": "needs the 35 ft exception (>= 15 ft side setbacks)"
+    },
+    {
+     "estate": "regenerative-garden-estate",
+     "founder_name": "Regenerative Garden Estate",
+     "top_above_grade_m": 5.2,
+     "top_ft": 17.1,
+     "status": "within 25 ft"
+    },
+    {
+     "estate": "lemuria-signature-estate",
+     "founder_name": "Ceremonial Axis (founder list) = Lemuria Signature Estate (V41)",
+     "top_above_grade_m": 6.6,
+     "top_ft": 21.7,
+     "status": "within 25 ft"
+    }
+   ],
+   "options": [
+    {
+     "id": "D14-a",
+     "label": "keep the drawn heights; use the 35 ft exception where needed",
+     "track": "vision",
+     "consequence": ">= 15 ft side setbacks on those lots (lot shape permitting)"
+    },
+    {
+     "id": "D14-b",
+     "label": "fit 25 ft everywhere",
+     "track": "permissible-height",
+     "consequence": "Forest Sanctuary gables to about 41 deg (D17-b); Crystal Light clerestory monitors replaced by flush skylights (roof +7.4 m); Sacred Geometry hall tier lowered from 7.4 to 7.2 m"
+    }
+   ]
+  },
+  {
+   "id": "L60-D15",
+   "question": "Eave overhang alternatives (OH-R1) where the V46 roofs fail the solar rule",
+   "status": "new",
+   "types": [
+    {
+     "type": "bm-program/h-market-barn/barn",
+     "proposed_m": 1.0
+    },
+    {
+     "type": "bm-program/e-retreat/hall",
+     "proposed_m": 0.65
+    },
+    {
+     "type": "bm-program/n-equestrian/arena",
+     "proposed_m": 0.7
+    },
+    {
+     "type": "bm-l58/meditation/pavilion",
+     "proposed_m": "check corrected"
+    },
+    {
+     "type": "bm-l58/healing/cluster",
+     "proposed_m": "check corrected"
+    },
+    {
+     "type": "bm-l58/council/house",
+     "proposed_m": "check corrected"
+    }
+   ],
+   "options": [
+    {
+     "id": "D15-a",
+     "label": "deepen the eaves as OH-R1",
+     "consequence": "roof faces in production-l60 overhang_alternative; eave line moves out, plans unchanged"
+    },
+    {
+     "id": "D15-b",
+     "label": "keep 0.60 m and add external shading (brise-soleil / deeper canopy) on the equator-facing facade",
+     "consequence": "a detail per facade at placement"
+    },
+    {
+     "id": "D15-c",
+     "label": "accept summer gain on these buildings",
+     "consequence": "cooling load to the energy consultant"
+    }
+   ],
+   "note": "The council house passes with its own 1.2 m overhang (L59 check corrected); the nine estates are drawn with the overhang the rule asks for (0.60-0.70 m)."
+  },
+  {
+   "id": "L60-D16",
+   "question": "Mountain Panorama roof pitch and vertical access",
+   "status": "new",
+   "options": [
+    {
+     "id": "D16-a",
+     "label": "V41 shed 2.8 -> 4.2 m on the 39.5 m bar",
+     "consequence": "2.0 deg: below the 3 deg standing-seam minimum; needs a membrane roof"
+    },
+    {
+     "id": "D16-b",
+     "label": "raise the view end to 4.9 m",
+     "consequence": "3.0 deg, standing seam works; top +8.3 m above the lower floor (needs the 35 ft exception on the downhill side)"
+    },
+    {
+     "id": "D16-c",
+     "label": "add a platform lift beside the stair",
+     "consequence": "both levels step-free from inside; about 2.5 m\u00b2 per level"
+    }
+   ]
+  },
+  {
+   "id": "L60-D17",
+   "question": "Forest Sanctuary gable pitch versus the V41 6.0 m living ridge",
+   "status": "new",
+   "options": [
+    {
+     "id": "D17-a",
+     "label": "50 deg (V41 roof text): ridge 7.17 m on 7.5 m pavilions",
+     "consequence": "steeper, more vertical character; loft pavilions top 8.67 m"
+    },
+    {
+     "id": "D17-b",
+     "label": "41 deg to meet the V41 6.0 m living ridge",
+     "consequence": "lofts lose about 0.9 m of headroom; all pavilions under 25 ft"
+    }
+   ]
+  },
+  {
+   "id": "L60-D18",
+   "question": "Aqua Sanctuary pool length",
+   "status": "new",
+   "options": [
+    {
+     "id": "D18-a",
+     "label": "4 x 18 m inside the court (drawn)",
+     "consequence": "court enclosed by the three pavilions"
+    },
+    {
+     "id": "D18-b",
+     "label": "4 x 26 m (V41): the pool runs 8 m past the entry bridges as a reflecting pool toward the arrival",
+     "consequence": "the arrival crosses water twice; pool fencing at the arrival"
+    }
+   ]
+  },
+  {
+   "id": "L60-D19",
+   "question": "Earth Sanctuary earth-sheltering where landslide deposits are mapped",
+   "status": "new",
+   "options": [
+    {
+     "id": "D19-a",
+     "label": "earth-sheltered crescent as drawn",
+     "consequence": "3.6 m retaining wall along the north; only on a geotechnically cleared bench"
+    },
+    {
+     "id": "D19-b",
+     "label": "berm-only variant (planted roof, no retained earth on the north wall)",
+     "consequence": "no retaining wall; the house is visible from uphill"
+    }
+   ],
+   "evidence": "twin_manifest: landslide deposits cover most mid-mountain benches; a geotechnical study comes before any siting"
+  },
+  {
+   "id": "L60-D20",
+   "question": "Golden Solar orientation constraint at placement",
+   "status": "new",
+   "options": [
+    {
+     "id": "D20-a",
+     "label": "front faces true south +/- 15 deg (drawn)",
+     "consequence": "the lot must allow an east-west bar of about 50 m"
+    },
+    {
+     "id": "D20-b",
+     "label": "relax to +/- 30 deg",
+     "consequence": "PV and north-light output drop (not quantified here)"
+    }
+   ]
+  }
+ ],
+ "height_studies": [
+  {
+   "type": "bm-program/c-retreat/lodge",
+   "top_m": 9.96,
+   "eave_m": 6.6,
+   "levels": 2,
+   "flag": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+   "strategies": {
+    "25 ft": [
+     {
+      "id": "lower-pitch",
+      "top_m": 7.57,
+      "eave_m": 6.6,
+      "sink_m": 0.0,
+      "consequence": "roof pitch 23 deg -> 6.9 deg (standing seam stays >= 3 deg: yes); roof-space volume -71 %; plans unchanged"
+     },
+     {
+      "id": "sink-floor",
+      "top_m": 7.57,
+      "eave_m": 6.6,
+      "sink_m": 2.39,
+      "consequence": "ground floor 2.39 m below finished grade; excavation ~2,324 m3 and 140 m of retaining wall; step-free entry needs a 48 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     },
+     {
+      "id": "single-storey-wings",
+      "top_m": 5.3,
+      "eave_m": 3.3,
+      "sink_m": 0.0,
+      "consequence": "upper level (864 m2) becomes ground-floor wings: footprint +100 %, counts against the 5 % OVAP building coverage; more roof, more defensible-space perimeter"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "as-drawn",
+      "top_m": 9.96,
+      "eave_m": 6.6,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-program_c-retreat_lodge.svg"
+  },
+  {
+   "type": "bm-program/f-majestic/stage-b",
+   "top_m": 14.4,
+   "eave_m": 14.0,
+   "levels": 1,
+   "flag": "EXCEEDS 35 ft: redesign or permit-specified height",
+   "strategies": {
+    "25 ft": [
+     {
+      "id": "sink-floor",
+      "top_m": 7.57,
+      "eave_m": 14.0,
+      "sink_m": 6.83,
+      "consequence": "ground floor 6.83 m below finished grade; excavation ~10,039 m3 and 152 m of retaining wall; step-free entry needs a 137 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "sink-floor",
+      "top_m": 10.62,
+      "eave_m": 14.0,
+      "sink_m": 3.78,
+      "consequence": "ground floor 3.78 m below finished grade; excavation ~5,745 m3 and 152 m of retaining wall; step-free entry needs a 76 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-program_f-majestic_stage-b.svg"
+  },
+  {
+   "type": "bm-program/h-market-barn/barn",
+   "top_m": 9.6,
+   "eave_m": 5.8,
+   "levels": 1,
+   "flag": "needs the 35 ft exception: >= 15 ft side setbacks",
+   "strategies": {
+    "25 ft": [
+     {
+      "id": "lower-pitch",
+      "top_m": 7.57,
+      "eave_m": 5.8,
+      "sink_m": 0.0,
+      "consequence": "roof pitch 23 deg -> 11.1 deg (standing seam stays >= 3 deg: yes); roof-space volume -53 %; plans unchanged"
+     },
+     {
+      "id": "sink-floor",
+      "top_m": 7.57,
+      "eave_m": 5.8,
+      "sink_m": 2.03,
+      "consequence": "ground floor 2.03 m below finished grade; excavation ~1,235 m3 and 95 m of retaining wall; step-free entry needs a 41 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "as-drawn",
+      "top_m": 9.6,
+      "eave_m": 5.8,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-program_h-market-barn_barn.svg"
+  },
+  {
+   "type": "bm-program/h-packing/shed",
+   "top_m": 7.8,
+   "eave_m": 4.8,
+   "levels": 1,
+   "flag": "needs the 35 ft exception: >= 15 ft side setbacks",
+   "strategies": {
+    "25 ft": [
+     {
+      "id": "lower-pitch",
+      "top_m": 7.57,
+      "eave_m": 4.8,
+      "sink_m": 0.0,
+      "consequence": "roof pitch 14 deg -> 13.0 deg (standing seam stays >= 3 deg: yes); roof-space volume -8 %; plans unchanged"
+     },
+     {
+      "id": "sink-floor",
+      "top_m": 7.57,
+      "eave_m": 4.8,
+      "sink_m": 0.23,
+      "consequence": "ground floor 0.23 m below finished grade; excavation ~148 m3 and 71 m of retaining wall; step-free entry needs a 5 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "as-drawn",
+      "top_m": 7.8,
+      "eave_m": 4.8,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-program_h-packing_shed.svg"
+  },
+  {
+   "type": "bm-program/j-partner/hall",
+   "top_m": 10.36,
+   "eave_m": 7.0,
+   "levels": 2,
+   "flag": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+   "strategies": {
+    "25 ft": [
+     {
+      "id": "lower-pitch",
+      "top_m": 7.57,
+      "eave_m": 7.0,
+      "sink_m": 0.0,
+      "consequence": "roof pitch 23 deg -> 4.1 deg (standing seam stays >= 3 deg: yes); roof-space volume -83 %; plans unchanged"
+     },
+     {
+      "id": "sink-floor",
+      "top_m": 7.57,
+      "eave_m": 7.0,
+      "sink_m": 2.79,
+      "consequence": "ground floor 2.79 m below finished grade; excavation ~1,681 m3 and 100 m of retaining wall; step-free entry needs a 56 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     },
+     {
+      "id": "single-storey-wings",
+      "top_m": 5.5,
+      "eave_m": 3.5,
+      "sink_m": 0.0,
+      "consequence": "upper level (352 m2) becomes ground-floor wings: footprint +65 %, counts against the 5 % OVAP building coverage; more roof, more defensible-space perimeter"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "as-drawn",
+      "top_m": 10.36,
+      "eave_m": 7.0,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-program_j-partner_hall.svg"
+  },
+  {
+   "type": "bm-program/m-chalets/chalet",
+   "top_m": 8.3,
+   "eave_m": 6.2,
+   "levels": 2,
+   "flag": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+   "strategies": {
+    "25 ft": [
+     {
+      "id": "lower-pitch",
+      "top_m": 7.57,
+      "eave_m": 6.2,
+      "sink_m": 0.0,
+      "consequence": "roof pitch 23 deg -> 15.3 deg (standing seam stays >= 3 deg: yes); roof-space volume -35 %; plans unchanged"
+     },
+     {
+      "id": "sink-floor",
+      "top_m": 7.57,
+      "eave_m": 6.2,
+      "sink_m": 0.73,
+      "consequence": "ground floor 0.73 m below finished grade; excavation ~144 m3 and 48 m of retaining wall; step-free entry needs a 15 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     },
+     {
+      "id": "single-storey-wings",
+      "top_m": 5.1,
+      "eave_m": 3.1,
+      "sink_m": 0.0,
+      "consequence": "upper level (140 m2) becomes ground-floor wings: footprint +100 %, counts against the 5 % OVAP building coverage; more roof, more defensible-space perimeter"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "as-drawn",
+      "top_m": 8.3,
+      "eave_m": 6.2,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-program_m-chalets_chalet.svg"
+  },
+  {
+   "type": "bm-program/n-private-stable/hay-barn",
+   "top_m": 6.9,
+   "eave_m": 4.8,
+   "levels": 1,
+   "flag": "over 15 ft accessory limit: check Sec. 8106-7.4 exceptions or treat as principal ag structure",
+   "strategies": {
+    "15 ft accessory": [
+     {
+      "id": "lower-eave",
+      "top_m": 4.52,
+      "eave_m": 3.92,
+      "sink_m": 0.0,
+      "consequence": "eave 4.80 -> 3.92 m (clear height -18 %, e.g. lower hay stacking or equipment clearance); roof pitch 6.9 deg"
+     },
+     {
+      "id": "sink-floor",
+      "top_m": 4.52,
+      "eave_m": 4.8,
+      "sink_m": 2.38,
+      "consequence": "ground floor 2.38 m below finished grade; excavation ~402 m3 and 50 m of retaining wall; step-free entry needs a 48 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     }
+    ],
+    "25 ft": [
+     {
+      "id": "as-drawn",
+      "top_m": 6.9,
+      "eave_m": 4.8,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "as-drawn",
+      "top_m": 6.9,
+      "eave_m": 4.8,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-program_n-private-stable_hay-barn.svg"
+  },
+  {
+   "type": "bm-program/n-private-stable/stable",
+   "top_m": 7.02,
+   "eave_m": 4.0,
+   "levels": 1,
+   "flag": "over 15 ft accessory limit: check Sec. 8106-7.4 exceptions or treat as principal ag structure",
+   "strategies": {
+    "15 ft accessory": [
+     {
+      "id": "lower-pitch",
+      "top_m": 4.52,
+      "eave_m": 4.0,
+      "sink_m": 0.0,
+      "consequence": "roof pitch 23 deg -> 4.1 deg (standing seam stays >= 3 deg: yes); roof-space volume -83 %; plans unchanged"
+     },
+     {
+      "id": "sink-floor",
+      "top_m": 4.52,
+      "eave_m": 4.0,
+      "sink_m": 2.5,
+      "consequence": "ground floor 2.50 m below finished grade; excavation ~728 m3 and 65 m of retaining wall; step-free entry needs a 50 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     }
+    ],
+    "25 ft": [
+     {
+      "id": "as-drawn",
+      "top_m": 7.02,
+      "eave_m": 4.0,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "as-drawn",
+      "top_m": 7.02,
+      "eave_m": 4.0,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-program_n-private-stable_stable.svg"
+  },
+  {
+   "type": "bm-program/n-equestrian/arena",
+   "top_m": 10.5,
+   "eave_m": 6.0,
+   "levels": 1,
+   "flag": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+   "strategies": {
+    "25 ft": [
+     {
+      "id": "lower-pitch",
+      "top_m": 7.57,
+      "eave_m": 6.0,
+      "sink_m": 0.0,
+      "consequence": "roof pitch 17 deg -> 6.0 deg (standing seam stays >= 3 deg: yes); roof-space volume -65 %; plans unchanged"
+     },
+     {
+      "id": "sink-floor",
+      "top_m": 7.57,
+      "eave_m": 6.0,
+      "sink_m": 2.93,
+      "consequence": "ground floor 2.93 m below finished grade; excavation ~6,202 m3 and 188 m of retaining wall; step-free entry needs a 59 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "as-drawn",
+      "top_m": 10.5,
+      "eave_m": 6.0,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-program_n-equestrian_arena.svg"
+  },
+  {
+   "type": "bm-program/q-research/shed",
+   "top_m": 5.5,
+   "eave_m": 3.4,
+   "levels": 1,
+   "flag": "over 15 ft accessory limit: check Sec. 8106-7.4 exceptions or treat as principal ag structure",
+   "strategies": {
+    "15 ft accessory": [
+     {
+      "id": "lower-pitch",
+      "top_m": 4.52,
+      "eave_m": 3.4,
+      "sink_m": 0.0,
+      "consequence": "roof pitch 23 deg -> 12.6 deg (standing seam stays >= 3 deg: yes); roof-space volume -47 %; plans unchanged"
+     },
+     {
+      "id": "sink-floor",
+      "top_m": 4.52,
+      "eave_m": 3.4,
+      "sink_m": 0.98,
+      "consequence": "ground floor 0.98 m below finished grade; excavation ~256 m3 and 60 m of retaining wall; step-free entry needs a 20 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     }
+    ],
+    "25 ft": [
+     {
+      "id": "as-drawn",
+      "top_m": 5.5,
+      "eave_m": 3.4,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "as-drawn",
+      "top_m": 5.5,
+      "eave_m": 3.4,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-program_q-research_shed.svg"
+  },
+  {
+   "type": "bm-l58/meditation/pavilion",
+   "top_m": 7.8,
+   "eave_m": 3.0,
+   "levels": 1,
+   "flag": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+   "strategies": {
+    "25 ft": [
+     {
+      "id": "lower-apex",
+      "top_m": 7.57,
+      "eave_m": 3.0,
+      "sink_m": 0.0,
+      "consequence": "pyramid apex lowered 0.23 m (rise 4.80 -> 4.57 m); oculus and plan unchanged; interior volume under the roof -5 %"
+     },
+     {
+      "id": "sink-floor",
+      "top_m": 7.57,
+      "eave_m": 3.0,
+      "sink_m": 0.23,
+      "consequence": "ground floor 0.23 m below finished grade; excavation ~42 m3 and 36 m of retaining wall; step-free entry needs a 5 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "as-drawn",
+      "top_m": 7.8,
+      "eave_m": 3.0,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-l58_meditation_pavilion.svg"
+  },
+  {
+   "type": "bm-l58/healing/cluster",
+   "top_m": 7.8,
+   "eave_m": 3.0,
+   "levels": 1,
+   "flag": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+   "strategies": {
+    "25 ft": [
+     {
+      "id": "lower-apex",
+      "top_m": 7.57,
+      "eave_m": 3.0,
+      "sink_m": 0.0,
+      "consequence": "pyramid apex lowered 0.23 m (rise 4.80 -> 4.57 m); oculus and plan unchanged; interior volume under the roof -5 %"
+     },
+     {
+      "id": "sink-floor",
+      "top_m": 7.57,
+      "eave_m": 3.0,
+      "sink_m": 0.23,
+      "consequence": "ground floor 0.23 m below finished grade; excavation ~124 m3 and 61 m of retaining wall; step-free entry needs a 5 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "as-drawn",
+      "top_m": 7.8,
+      "eave_m": 3.0,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-l58_healing_cluster.svg"
+  },
+  {
+   "type": "bm-l58/council/house",
+   "top_m": 9.6,
+   "eave_m": 4.8,
+   "levels": 1,
+   "flag": "needs the 35 ft exception: >= 15 ft side setbacks or the permit's own limit",
+   "strategies": {
+    "25 ft": [
+     {
+      "id": "lower-apex",
+      "top_m": 7.57,
+      "eave_m": 4.8,
+      "sink_m": 0.0,
+      "consequence": "pyramid apex lowered 2.03 m (rise 4.80 -> 2.77 m); oculus and plan unchanged; interior volume under the roof -42 %"
+     },
+     {
+      "id": "sink-floor",
+      "top_m": 7.57,
+      "eave_m": 4.8,
+      "sink_m": 2.03,
+      "consequence": "ground floor 2.03 m below finished grade; excavation ~651 m3 and 68 m of retaining wall; step-free entry needs a 41 m ramp at 1:20 or a platform lift; geotech and drainage critical; whether grade is measured from natural or finished grade must be confirmed with the county"
+     }
+    ],
+    "35 ft (15 ft side yards)": [
+     {
+      "id": "as-drawn",
+      "top_m": 9.6,
+      "eave_m": 4.8,
+      "sink_m": 0.0,
+      "consequence": "fits without change"
+     }
+    ]
+   },
+   "sheet": "drawings/heights/bm-l58_council_house.svg"
+  }
+ ]
+}

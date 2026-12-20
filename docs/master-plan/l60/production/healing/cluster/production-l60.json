@@ -1,0 +1,3432 @@
+{
+ "schema": "bm-arch-production/1",
+ "revision": "L60",
+ "id": "bm-l58/healing/cluster",
+ "frame": "building local, m, Z up, origin footprint centre, front = -Y; glTF = (x, z, -y)",
+ "floors": [
+  {
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "slab_thickness_m": 0.3,
+   "ceiling_z_m": 2.7,
+   "rooms": [
+    {
+     "id": "HC-COURT",
+     "kind": "circulation",
+     "poly_m": [
+      [
+       3.0,
+       0.0
+      ],
+      [
+       1.5,
+       2.5981
+      ],
+      [
+       -1.5,
+       2.5981
+      ],
+      [
+       -3.0,
+       0.0
+      ],
+      [
+       -1.5,
+       -2.5981
+      ],
+      [
+       1.5,
+       -2.5981
+      ]
+     ],
+     "area_m2": 23.383,
+     "is_floor": true
+    },
+    {
+     "id": "HC-ENT",
+     "kind": "room",
+     "poly_m": [
+      [
+       3.0,
+       -5.1962
+      ],
+      [
+       1.5,
+       -2.5981
+      ],
+      [
+       -1.5,
+       -2.5981
+      ],
+      [
+       -3.0,
+       -5.1962
+      ],
+      [
+       -1.5,
+       -7.7942
+      ],
+      [
+       1.5,
+       -7.7942
+      ]
+     ],
+     "area_m2": 23.382,
+     "is_floor": true
+    },
+    {
+     "id": "HC-T1",
+     "kind": "room",
+     "poly_m": [
+      [
+       7.5,
+       -2.5981
+      ],
+      [
+       6.0,
+       -0.0
+      ],
+      [
+       3.0,
+       -0.0
+      ],
+      [
+       1.5,
+       -2.5981
+      ],
+      [
+       3.0,
+       -5.1962
+      ],
+      [
+       6.0,
+       -5.1962
+      ]
+     ],
+     "area_m2": 23.383,
+     "is_floor": true
+    },
+    {
+     "id": "HC-T2",
+     "kind": "room",
+     "poly_m": [
+      [
+       7.5,
+       2.5981
+      ],
+      [
+       6.0,
+       5.1962
+      ],
+      [
+       3.0,
+       5.1962
+      ],
+      [
+       1.5,
+       2.5981
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       6.0,
+       -0.0
+      ]
+     ],
+     "area_m2": 23.383,
+     "is_floor": true
+    },
+    {
+     "id": "HC-CON",
+     "kind": "room",
+     "poly_m": [
+      [
+       3.0,
+       5.1962
+      ],
+      [
+       1.5,
+       7.7942
+      ],
+      [
+       -1.5,
+       7.7942
+      ],
+      [
+       -3.0,
+       5.1962
+      ],
+      [
+       -1.5,
+       2.5981
+      ],
+      [
+       1.5,
+       2.5981
+      ]
+     ],
+     "area_m2": 23.382,
+     "is_floor": true
+    },
+    {
+     "id": "HC-T3",
+     "kind": "room",
+     "poly_m": [
+      [
+       -1.5,
+       2.5981
+      ],
+      [
+       -3.0,
+       5.1962
+      ],
+      [
+       -6.0,
+       5.1962
+      ],
+      [
+       -7.5,
+       2.5981
+      ],
+      [
+       -6.0,
+       0.0
+      ],
+      [
+       -3.0,
+       0.0
+      ]
+     ],
+     "area_m2": 23.383,
+     "is_floor": true
+    },
+    {
+     "id": "HC-WC",
+     "kind": "wet",
+     "poly_m": [
+      [
+       -1.5,
+       -2.5981
+      ],
+      [
+       -3.0,
+       0.0
+      ],
+      [
+       -6.0,
+       0.0
+      ],
+      [
+       -7.5,
+       -2.5981
+      ],
+      [
+       -6.0,
+       -5.1962
+      ],
+      [
+       -3.0,
+       -5.1962
+      ]
+     ],
+     "area_m2": 23.383,
+     "is_floor": true
+    }
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    0.0
+   ],
+   "b": [
+    1.5,
+    2.5981
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "HC-COURT",
+    "HC-T2"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.5,
+    2.5981
+   ],
+   "b": [
+    -1.5,
+    2.5981
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "HC-COURT",
+    "HC-CON"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -1.5,
+    2.5981
+   ],
+   "b": [
+    -3.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "HC-COURT",
+    "HC-T3"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -3.0,
+    0.0
+   ],
+   "b": [
+    -1.5,
+    -2.5981
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "HC-COURT",
+    "HC-WC"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -1.5,
+    -2.5981
+   ],
+   "b": [
+    1.5,
+    -2.5981
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "HC-COURT",
+    "HC-ENT"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.5,
+    -2.5981
+   ],
+   "b": [
+    3.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "HC-COURT",
+    "HC-T1"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    -5.1962
+   ],
+   "b": [
+    1.5,
+    -2.5981
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "HC-ENT",
+    "HC-T1"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -1.5,
+    -2.5981
+   ],
+   "b": [
+    -3.0,
+    -5.1962
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "HC-ENT",
+    "HC-WC"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -3.0,
+    -5.1962
+   ],
+   "b": [
+    -1.5,
+    -7.7942
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-ENT"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    -1.5,
+    -7.7942
+   ],
+   "b": [
+    1.5,
+    -7.7942
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-ENT"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.5,
+    -7.7942
+   ],
+   "b": [
+    3.0,
+    -5.1962
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-ENT"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    7.5,
+    -2.5981
+   ],
+   "b": [
+    6.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-T1"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    6.0,
+    0.0
+   ],
+   "b": [
+    3.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "HC-T1",
+    "HC-T2"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    -5.1962
+   ],
+   "b": [
+    6.0,
+    -5.1962
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-T1"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    6.0,
+    -5.1962
+   ],
+   "b": [
+    7.5,
+    -2.5981
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-T1"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    7.5,
+    2.5981
+   ],
+   "b": [
+    6.0,
+    5.1962
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-T2"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    6.0,
+    5.1962
+   ],
+   "b": [
+    3.0,
+    5.1962
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-T2"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    5.1962
+   ],
+   "b": [
+    1.5,
+    2.5981
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "HC-T2",
+    "HC-CON"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    6.0,
+    0.0
+   ],
+   "b": [
+    7.5,
+    2.5981
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-T2"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    3.0,
+    5.1962
+   ],
+   "b": [
+    1.5,
+    7.7942
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-CON"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    1.5,
+    7.7942
+   ],
+   "b": [
+    -1.5,
+    7.7942
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-CON"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    -1.5,
+    7.7942
+   ],
+   "b": [
+    -3.0,
+    5.1962
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-CON"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    -3.0,
+    5.1962
+   ],
+   "b": [
+    -1.5,
+    2.5981
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "HC-CON",
+    "HC-T3"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -3.0,
+    5.1962
+   ],
+   "b": [
+    -6.0,
+    5.1962
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-T3"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    -6.0,
+    5.1962
+   ],
+   "b": [
+    -7.5,
+    2.5981
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-T3"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    -7.5,
+    2.5981
+   ],
+   "b": [
+    -6.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-T3"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    -6.0,
+    0.0
+   ],
+   "b": [
+    -3.0,
+    0.0
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.12,
+   "type": "interior",
+   "rooms": [
+    "HC-T3",
+    "HC-WC"
+   ],
+   "material": "clay plaster on timber stud"
+  },
+  {
+   "level": 0,
+   "a": [
+    -6.0,
+    0.0
+   ],
+   "b": [
+    -7.5,
+    -2.5981
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-WC"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    -7.5,
+    -2.5981
+   ],
+   "b": [
+    -6.0,
+    -5.1962
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-WC"
+   ],
+   "material": "clay plaster"
+  },
+  {
+   "level": 0,
+   "a": [
+    -6.0,
+    -5.1962
+   ],
+   "b": [
+    -3.0,
+    -5.1962
+   ],
+   "z0_m": 0.0,
+   "z1_m": 3.0,
+   "thickness_m": 0.35,
+   "type": "exterior",
+   "rooms": [
+    "HC-WC"
+   ],
+   "material": "clay plaster"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D01",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -0.0,
+    -2.5981
+   ],
+   "normal": [
+    -0.0,
+    -1.0
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "HC-COURT",
+    "HC-ENT"
+   ],
+   "source_id": null
+  },
+  {
+   "id": "D02",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    0.0,
+    -7.7942
+   ],
+   "normal": [
+    0.0,
+    -1.0
+   ],
+   "width_m": 1.83,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "pair",
+   "between": [
+    "HC-ENT",
+    "ext:front"
+   ],
+   "source_id": null
+  },
+  {
+   "id": "D03",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    2.25,
+    -1.299
+   ],
+   "normal": [
+    0.866025,
+    -0.5
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "HC-COURT",
+    "HC-T1"
+   ],
+   "source_id": null
+  },
+  {
+   "id": "D04",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    6.75,
+    -3.8971
+   ],
+   "normal": [
+    0.866027,
+    -0.499997
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "HC-T1",
+    "ext:garden"
+   ],
+   "source_id": null
+  },
+  {
+   "id": "D05",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    2.25,
+    1.299
+   ],
+   "normal": [
+    0.866025,
+    0.5
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "HC-COURT",
+    "HC-T2"
+   ],
+   "source_id": null
+  },
+  {
+   "id": "D06",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    6.75,
+    3.8971
+   ],
+   "normal": [
+    0.866027,
+    0.499997
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "HC-T2",
+    "ext:garden"
+   ],
+   "source_id": null
+  },
+  {
+   "id": "D07",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    0.0,
+    2.5981
+   ],
+   "normal": [
+    0.0,
+    1.0
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "HC-COURT",
+    "HC-CON"
+   ],
+   "source_id": null
+  },
+  {
+   "id": "D08",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -2.25,
+    1.299
+   ],
+   "normal": [
+    -0.866025,
+    0.5
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "hinged",
+   "between": [
+    "HC-COURT",
+    "HC-T3"
+   ],
+   "source_id": null
+  },
+  {
+   "id": "D09",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -6.75,
+    3.8971
+   ],
+   "normal": [
+    -0.866027,
+    0.499997
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "sliding",
+   "between": [
+    "HC-T3",
+    "ext:garden"
+   ],
+   "source_id": null
+  },
+  {
+   "id": "D10",
+   "type": "door",
+   "level": 0,
+   "at_xy": [
+    -2.25,
+    -1.299
+   ],
+   "normal": [
+    -0.866025,
+    -0.5
+   ],
+   "width_m": 0.915,
+   "z0_m": 0.0,
+   "z1_m": 2.1,
+   "leaf": "pocket",
+   "between": [
+    "HC-COURT",
+    "HC-WC"
+   ],
+   "source_id": null
+  },
+  {
+   "id": "W01",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    2.25,
+    -6.4952
+   ],
+   "normal": [
+    0.866019,
+    -0.500011
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.75,
+   "z1_m": 2.2,
+   "room": "HC-ENT"
+  },
+  {
+   "id": "W02",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -2.25,
+    -6.4952
+   ],
+   "normal": [
+    -0.866019,
+    -0.500011
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.75,
+   "z1_m": 2.2,
+   "room": "HC-ENT"
+  },
+  {
+   "id": "W03",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    6.75,
+    -1.2991
+   ],
+   "normal": [
+    0.866027,
+    0.499997
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.75,
+   "z1_m": 2.2,
+   "room": "HC-T1"
+  },
+  {
+   "id": "W04",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    4.5,
+    -5.1962
+   ],
+   "normal": [
+    0.0,
+    -1.0
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.75,
+   "z1_m": 2.2,
+   "room": "HC-T1"
+  },
+  {
+   "id": "W05",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    4.5,
+    5.1962
+   ],
+   "normal": [
+    0.0,
+    1.0
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.75,
+   "z1_m": 2.2,
+   "room": "HC-T2"
+  },
+  {
+   "id": "W06",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    6.75,
+    1.2991
+   ],
+   "normal": [
+    0.866027,
+    -0.499997
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.75,
+   "z1_m": 2.2,
+   "room": "HC-T2"
+  },
+  {
+   "id": "W07",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    0.0,
+    7.7942
+   ],
+   "normal": [
+    0.0,
+    1.0
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.75,
+   "z1_m": 2.2,
+   "room": "HC-CON"
+  },
+  {
+   "id": "W08",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -2.25,
+    6.4952
+   ],
+   "normal": [
+    -0.866019,
+    0.500011
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.75,
+   "z1_m": 2.2,
+   "room": "HC-CON"
+  },
+  {
+   "id": "W09",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    2.25,
+    6.4952
+   ],
+   "normal": [
+    0.866019,
+    0.500011
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.75,
+   "z1_m": 2.2,
+   "room": "HC-CON"
+  },
+  {
+   "id": "W10",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -6.75,
+    1.2991
+   ],
+   "normal": [
+    -0.866027,
+    -0.499997
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.75,
+   "z1_m": 2.2,
+   "room": "HC-T3"
+  },
+  {
+   "id": "W11",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -4.5,
+    5.1962
+   ],
+   "normal": [
+    0.0,
+    1.0
+   ],
+   "width_m": 1.2,
+   "z0_m": 0.75,
+   "z1_m": 2.2,
+   "room": "HC-T3"
+  },
+  {
+   "id": "W12",
+   "type": "window",
+   "level": 0,
+   "at_xy": [
+    -6.75,
+    -3.8971
+   ],
+   "normal": [
+    -0.866027,
+    -0.499997
+   ],
+   "width_m": 0.9,
+   "z0_m": 1.5,
+   "z1_m": 2.1,
+   "room": "HC-WC"
+  }
+ ],
+ "roof_faces": [
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -0.8072,
+     -2.5981,
+     2.52
+    ],
+    [
+     -2.6536,
+     0.6,
+     2.52
+    ],
+    [
+     -4.5,
+     -2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -2.6536,
+     0.6,
+     2.52
+    ],
+    [
+     -6.3464,
+     0.6,
+     2.52
+    ],
+    [
+     -4.5,
+     -2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -6.3464,
+     0.6,
+     2.52
+    ],
+    [
+     -8.1928,
+     -2.5981,
+     2.52
+    ],
+    [
+     -4.5,
+     -2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -8.1928,
+     -2.5981,
+     2.52
+    ],
+    [
+     -6.3464,
+     -5.7962,
+     2.52
+    ],
+    [
+     -4.5,
+     -2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -6.3464,
+     -5.7962,
+     2.52
+    ],
+    [
+     -2.6536,
+     -5.7962,
+     2.52
+    ],
+    [
+     -4.5,
+     -2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -2.6536,
+     -5.7962,
+     2.52
+    ],
+    [
+     -0.8072,
+     -2.5981,
+     2.52
+    ],
+    [
+     -4.5,
+     -2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -0.8072,
+     2.5981,
+     2.52
+    ],
+    [
+     -2.6536,
+     5.7962,
+     2.52
+    ],
+    [
+     -4.5,
+     2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -2.6536,
+     5.7962,
+     2.52
+    ],
+    [
+     -6.3464,
+     5.7962,
+     2.52
+    ],
+    [
+     -4.5,
+     2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -6.3464,
+     5.7962,
+     2.52
+    ],
+    [
+     -8.1928,
+     2.5981,
+     2.52
+    ],
+    [
+     -4.5,
+     2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -8.1928,
+     2.5981,
+     2.52
+    ],
+    [
+     -6.3464,
+     -0.6,
+     2.52
+    ],
+    [
+     -4.5,
+     2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -6.3464,
+     -0.6,
+     2.52
+    ],
+    [
+     -2.6536,
+     -0.6,
+     2.52
+    ],
+    [
+     -4.5,
+     2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -2.6536,
+     -0.6,
+     2.52
+    ],
+    [
+     -0.8072,
+     2.5981,
+     2.52
+    ],
+    [
+     -4.5,
+     2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     3.6928,
+     -5.1962,
+     2.52
+    ],
+    [
+     1.8464,
+     -1.9981,
+     2.52
+    ],
+    [
+     -0.0,
+     -5.1962,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     1.8464,
+     -1.9981,
+     2.52
+    ],
+    [
+     -1.8464,
+     -1.9981,
+     2.52
+    ],
+    [
+     -0.0,
+     -5.1962,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -1.8464,
+     -1.9981,
+     2.52
+    ],
+    [
+     -3.6928,
+     -5.1962,
+     2.52
+    ],
+    [
+     -0.0,
+     -5.1962,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -3.6928,
+     -5.1962,
+     2.52
+    ],
+    [
+     -1.8464,
+     -8.3943,
+     2.52
+    ],
+    [
+     -0.0,
+     -5.1962,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -1.8464,
+     -8.3943,
+     2.52
+    ],
+    [
+     1.8464,
+     -8.3943,
+     2.52
+    ],
+    [
+     -0.0,
+     -5.1962,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     1.8464,
+     -8.3943,
+     2.52
+    ],
+    [
+     3.6928,
+     -5.1962,
+     2.52
+    ],
+    [
+     -0.0,
+     -5.1962,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     3.6928,
+     5.1962,
+     2.52
+    ],
+    [
+     1.8464,
+     8.3943,
+     2.52
+    ],
+    [
+     0.0,
+     5.1962,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     1.8464,
+     8.3943,
+     2.52
+    ],
+    [
+     -1.8464,
+     8.3943,
+     2.52
+    ],
+    [
+     0.0,
+     5.1962,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -1.8464,
+     8.3943,
+     2.52
+    ],
+    [
+     -3.6928,
+     5.1962,
+     2.52
+    ],
+    [
+     0.0,
+     5.1962,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -3.6928,
+     5.1962,
+     2.52
+    ],
+    [
+     -1.8464,
+     1.9981,
+     2.52
+    ],
+    [
+     0.0,
+     5.1962,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -1.8464,
+     1.9981,
+     2.52
+    ],
+    [
+     1.8464,
+     1.9981,
+     2.52
+    ],
+    [
+     0.0,
+     5.1962,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     1.8464,
+     1.9981,
+     2.52
+    ],
+    [
+     3.6928,
+     5.1962,
+     2.52
+    ],
+    [
+     0.0,
+     5.1962,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     8.1928,
+     -2.5981,
+     2.52
+    ],
+    [
+     6.3464,
+     0.6,
+     2.52
+    ],
+    [
+     4.5,
+     -2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     6.3464,
+     0.6,
+     2.52
+    ],
+    [
+     2.6536,
+     0.6,
+     2.52
+    ],
+    [
+     4.5,
+     -2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     2.6536,
+     0.6,
+     2.52
+    ],
+    [
+     0.8072,
+     -2.5981,
+     2.52
+    ],
+    [
+     4.5,
+     -2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     0.8072,
+     -2.5981,
+     2.52
+    ],
+    [
+     2.6536,
+     -5.7962,
+     2.52
+    ],
+    [
+     4.5,
+     -2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     2.6536,
+     -5.7962,
+     2.52
+    ],
+    [
+     6.3464,
+     -5.7962,
+     2.52
+    ],
+    [
+     4.5,
+     -2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     6.3464,
+     -5.7962,
+     2.52
+    ],
+    [
+     8.1928,
+     -2.5981,
+     2.52
+    ],
+    [
+     4.5,
+     -2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     8.1928,
+     2.5981,
+     2.52
+    ],
+    [
+     6.3464,
+     5.7962,
+     2.52
+    ],
+    [
+     4.5,
+     2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     6.3464,
+     5.7962,
+     2.52
+    ],
+    [
+     2.6536,
+     5.7962,
+     2.52
+    ],
+    [
+     4.5,
+     2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     2.6536,
+     5.7962,
+     2.52
+    ],
+    [
+     0.8072,
+     2.5981,
+     2.52
+    ],
+    [
+     4.5,
+     2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     0.8072,
+     2.5981,
+     2.52
+    ],
+    [
+     2.6536,
+     -0.6,
+     2.52
+    ],
+    [
+     4.5,
+     2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     2.6536,
+     -0.6,
+     2.52
+    ],
+    [
+     6.3464,
+     -0.6,
+     2.52
+    ],
+    [
+     4.5,
+     2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     6.3464,
+     -0.6,
+     2.52
+    ],
+    [
+     8.1928,
+     2.5981,
+     2.52
+    ],
+    [
+     4.5,
+     2.5981,
+     5.4
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     3.0,
+     0.0,
+     4.8
+    ],
+    [
+     1.5,
+     2.5981,
+     4.8
+    ],
+    [
+     0.45,
+     0.7794,
+     7.8
+    ],
+    [
+     0.9,
+     0.0,
+     7.8
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     1.5,
+     2.5981,
+     4.8
+    ],
+    [
+     -1.5,
+     2.5981,
+     4.8
+    ],
+    [
+     -0.45,
+     0.7794,
+     7.8
+    ],
+    [
+     0.45,
+     0.7794,
+     7.8
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -1.5,
+     2.5981,
+     4.8
+    ],
+    [
+     -3.0,
+     0.0,
+     4.8
+    ],
+    [
+     -0.9,
+     0.0,
+     7.8
+    ],
+    [
+     -0.45,
+     0.7794,
+     7.8
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -3.0,
+     0.0,
+     4.8
+    ],
+    [
+     -1.5,
+     -2.5981,
+     4.8
+    ],
+    [
+     -0.45,
+     -0.7794,
+     7.8
+    ],
+    [
+     -0.9,
+     0.0,
+     7.8
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     -1.5,
+     -2.5981,
+     4.8
+    ],
+    [
+     1.5,
+     -2.5981,
+     4.8
+    ],
+    [
+     0.45,
+     -0.7794,
+     7.8
+    ],
+    [
+     -0.45,
+     -0.7794,
+     7.8
+    ]
+   ]
+  },
+  {
+   "kind": "roof",
+   "pts3": [
+    [
+     1.5,
+     -2.5981,
+     4.8
+    ],
+    [
+     3.0,
+     0.0,
+     4.8
+    ],
+    [
+     0.9,
+     0.0,
+     7.8
+    ],
+    [
+     0.45,
+     -0.7794,
+     7.8
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "exterior_wall": "clay plaster",
+  "roof": "zinc standing seam",
+  "interior_wall": "clay plaster on timber stud",
+  "floor": "limecrete / oak, radiant",
+  "spec": [
+   {
+    "material": "clay plaster",
+    "assembly": "clay or lime plaster on mineral board / masonry",
+    "wui": "non-combustible finish",
+    "note": "vapour-open; breathable interior finish",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "straw-bale infill",
+    "assembly": "straw-bale or hempcrete infill with lime render",
+    "wui": "plastered straw bale per CRC Appendix AS; verify WUI acceptance",
+    "note": "low embodied carbon",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "oak glulam",
+    "assembly": "timber frame or glulam (FSC); exterior wood only as ignition-resistant or heavy timber",
+    "wui": "Title 24 Part 7 (WUI Code) compliant product or heavy timber dimensions",
+    "note": "reclaimed ranch oak only where arborist-approved",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "zinc standing seam",
+    "assembly": "standing-seam or sheet metal roof / cladding on solid deck",
+    "wui": "Class A roof assembly",
+    "note": "ember-resistant vents (ASTM E2886) at eaves",
+    "status": "design objective; product selection by the design team"
+   },
+   {
+    "material": "limecrete floor",
+    "assembly": "clay or lime plaster on mineral board / masonry",
+    "wui": "non-combustible finish",
+    "note": "vapour-open; breathable interior finish",
+    "status": "design objective; product selection by the design team"
+   }
+  ]
+ },
+ "entrances": [
+  {
+   "door": "D02",
+   "room": "HC-ENT",
+   "main": true,
+   "clear_width_m": 1.83,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.245,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.55
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D04",
+   "room": "HC-T1",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D06",
+   "room": "HC-T2",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  },
+  {
+   "door": "D09",
+   "room": "HC-T3",
+   "main": false,
+   "clear_width_m": 0.915,
+   "clear_height_m": 2.1,
+   "transom": {
+    "type": "segmental arc, radius = span (vesica generating radius)",
+    "rise_m": 0.123,
+    "fits": true
+   },
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "threshold": "step-free, max 13 mm bevelled (CBC 11B-404.2.5); 1.5 x 1.5 m level landing, <= 2 % slope",
+   "material": "heavy-timber posts and zinc canopy (WUI ignition-resistant); limestone threshold and landing"
+  }
+ ],
+ "stacked_doors": [],
+ "extension": "l60",
+ "identity": {
+  "type_id": "bmt:bm-l58/healing/cluster@b6ae223fe955",
+  "type_key": "b6ae223fe955",
+  "model_id": "bm-l58/healing/cluster",
+  "instances": [
+   "bm-l58/healing/cluster"
+  ],
+  "alternative": null,
+  "v41_id": null,
+  "founder_name": null
+ },
+ "local_frame": {
+  "origin": "footprint centre at FFL L0",
+  "units": "m",
+  "axes": "X right, Y back (front = -Y), Z up",
+  "gltf": "(x, z, -y)",
+  "georeferenced": false,
+  "plinth_m": 0.0
+ },
+ "envelope": {
+  "W_m": 15.0,
+  "D_m": 15.588457268119894,
+  "levels": 1,
+  "floor_to_floor_m": 3.4,
+  "eave_m": 3.0,
+  "top_m": 7.8,
+  "roof": {
+   "type": "composite",
+   "items": [
+    {
+     "type": "pyramid",
+     "sides": 6,
+     "c": [
+      -4.5,
+      -2.5981
+     ],
+     "eave_circumradius": 3.0,
+     "overhang": 0.6,
+     "eave": 3.0,
+     "apex": 5.4,
+     "rot_deg": 0
+    },
+    {
+     "type": "pyramid",
+     "sides": 6,
+     "c": [
+      -4.5,
+      2.5981
+     ],
+     "eave_circumradius": 3.0,
+     "overhang": 0.6,
+     "eave": 3.0,
+     "apex": 5.4,
+     "rot_deg": 0
+    },
+    {
+     "type": "pyramid",
+     "sides": 6,
+     "c": [
+      -0.0,
+      -5.1962
+     ],
+     "eave_circumradius": 3.0,
+     "overhang": 0.6,
+     "eave": 3.0,
+     "apex": 5.4,
+     "rot_deg": 0
+    },
+    {
+     "type": "pyramid",
+     "sides": 6,
+     "c": [
+      0.0,
+      5.1962
+     ],
+     "eave_circumradius": 3.0,
+     "overhang": 0.6,
+     "eave": 3.0,
+     "apex": 5.4,
+     "rot_deg": 0
+    },
+    {
+     "type": "pyramid",
+     "sides": 6,
+     "c": [
+      4.5,
+      -2.5981
+     ],
+     "eave_circumradius": 3.0,
+     "overhang": 0.6,
+     "eave": 3.0,
+     "apex": 5.4,
+     "rot_deg": 0
+    },
+    {
+     "type": "pyramid",
+     "sides": 6,
+     "c": [
+      4.5,
+      2.5981
+     ],
+     "eave_circumradius": 3.0,
+     "overhang": 0.6,
+     "eave": 3.0,
+     "apex": 5.4,
+     "rot_deg": 0
+    },
+    {
+     "type": "pyramid",
+     "sides": 6,
+     "c": [
+      0,
+      0
+     ],
+     "eave_circumradius": 3.0,
+     "overhang": 0.0,
+     "eave": 4.8,
+     "apex": 7.8,
+     "oculus_r": 0.9,
+     "rot_deg": 0
+    }
+   ]
+  }
+ },
+ "rooms": [
+  {
+   "id": "HC-COURT",
+   "name": "Skylit centre (waiting and tea)",
+   "kind": "circulation",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 3.0,
+   "area_m2": 23.383,
+   "schedule_m2": 23.38,
+   "l60_addition": false,
+   "use": "Skylit centre (waiting and tea)",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "HC-ENT",
+   "name": "Entry and reception",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 3.0,
+   "area_m2": 23.382,
+   "schedule_m2": 23.38,
+   "l60_addition": false,
+   "use": "Entry and reception",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "HC-T1",
+   "name": "Treatment room 1",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 3.0,
+   "area_m2": 23.383,
+   "schedule_m2": 23.38,
+   "l60_addition": false,
+   "use": "Treatment room 1",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "HC-T2",
+   "name": "Treatment room 2",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 3.0,
+   "area_m2": 23.383,
+   "schedule_m2": 23.38,
+   "l60_addition": false,
+   "use": "Treatment room 2",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "HC-CON",
+   "name": "Consultation and quiet room",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 3.0,
+   "area_m2": 23.382,
+   "schedule_m2": 23.38,
+   "l60_addition": false,
+   "use": "Consultation and quiet room",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "HC-T3",
+   "name": "Treatment room 3",
+   "kind": "room",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 3.0,
+   "area_m2": 23.383,
+   "schedule_m2": 23.38,
+   "l60_addition": false,
+   "use": "Treatment room 3",
+   "finishes": {
+    "floor": "oak or limecrete with radiant heat",
+    "walls": "clay plaster",
+    "ceiling": "exposed timber / lime plaster"
+   }
+  },
+  {
+   "id": "HC-WC",
+   "name": "Restroom and shower (accessible)",
+   "kind": "wet",
+   "level": 0,
+   "ffl_z_m": 0.0,
+   "ceiling_z_m": 3.0,
+   "area_m2": 23.383,
+   "schedule_m2": 23.38,
+   "l60_addition": false,
+   "use": "Restroom and shower (accessible)",
+   "finishes": {
+    "floor": "slip-resistant stone or tile",
+    "walls": "lime plaster / tile to 2.1 m",
+    "ceiling": "moisture-resistant lime plaster"
+   }
+  }
+ ],
+ "stairs": [],
+ "furniture_items": [
+  {
+   "id": "HC-COURT:seat:1",
+   "room": "HC-COURT",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    1.02,
+    -2.478,
+    1.52,
+    -1.978
+   ]
+  },
+  {
+   "id": "HC-COURT:seat:2",
+   "room": "HC-COURT",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -0.071,
+    0.324,
+    0.429,
+    0.824
+   ]
+  },
+  {
+   "id": "HC-COURT:seat:3",
+   "room": "HC-COURT",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -1.38,
+    1.978,
+    -0.88,
+    2.478
+   ]
+  },
+  {
+   "id": "HC-COURT:seat:4",
+   "room": "HC-COURT",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -1.53,
+    -2.478,
+    -1.03,
+    -1.978
+   ]
+  },
+  {
+   "id": "HC-COURT:seat:5",
+   "room": "HC-COURT",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    -0.429,
+    -0.824,
+    0.071,
+    -0.324
+   ]
+  },
+  {
+   "id": "HC-COURT:seat:6",
+   "room": "HC-COURT",
+   "kind": "seat",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak and wool",
+   "bbox_m": [
+    0.87,
+    1.978,
+    1.37,
+    2.478
+   ]
+  },
+  {
+   "id": "HC-ENT:desk:1",
+   "room": "HC-ENT",
+   "kind": "desk",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.75,
+   "material": "oak",
+   "bbox_m": [
+    0.6,
+    -5.496,
+    2.0,
+    -4.796
+   ]
+  },
+  {
+   "id": "HC-ENT:bench:2",
+   "room": "HC-ENT",
+   "kind": "bench",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.45,
+   "material": "oak",
+   "bbox_m": [
+    -1.23,
+    -4.218,
+    -0.78,
+    -2.718
+   ]
+  },
+  {
+   "id": "HC-T1:treatment-table:1",
+   "room": "HC-T1",
+   "kind": "treatment-table",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.8,
+   "material": "oak",
+   "bbox_m": [
+    4.283,
+    -3.798,
+    4.983,
+    -1.898
+   ]
+  },
+  {
+   "id": "HC-T2:treatment-table:1",
+   "room": "HC-T2",
+   "kind": "treatment-table",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.8,
+   "material": "oak",
+   "bbox_m": [
+    4.283,
+    1.898,
+    4.983,
+    3.798
+   ]
+  },
+  {
+   "id": "HC-CON:armchair:1",
+   "room": "HC-CON",
+   "kind": "armchair",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.85,
+   "material": "oak frame, wool",
+   "bbox_m": [
+    0.6,
+    5.496,
+    1.2,
+    6.096
+   ]
+  },
+  {
+   "id": "HC-CON:armchair:2",
+   "room": "HC-CON",
+   "kind": "armchair",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.85,
+   "material": "oak frame, wool",
+   "bbox_m": [
+    -1.2,
+    5.496,
+    -0.6,
+    6.096
+   ]
+  },
+  {
+   "id": "HC-T3:treatment-table:1",
+   "room": "HC-T3",
+   "kind": "treatment-table",
+   "level": 0,
+   "z0_m": 0.0,
+   "z1_m": 0.8,
+   "material": "oak",
+   "bbox_m": [
+    -4.983,
+    1.898,
+    -4.283,
+    3.798
+   ]
+  }
+ ],
+ "education_anchors": [
+  {
+   "id": "EA-01",
+   "topic": "sustainable-construction",
+   "room": "envelope",
+   "component": "envelope: clay plaster",
+   "at_m": [
+    0.0,
+    -9.794,
+    1.5
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "door": "D02",
+   "level": 0,
+   "name": "front",
+   "main": true,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      0.0,
+      -13.794,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      0.0,
+      -8.544,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      0.0,
+      -7.7942,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 1.83
+    },
+    {
+     "step": "room",
+     "room": "HC-ENT",
+     "at_m": [
+      0.0,
+      -6.594,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 3.03,
+    "depth_m": 1.8,
+    "soffit_z_m": 2.55
+   },
+   "note": "main entrance, covered by the cell overhang"
+  },
+  {
+   "door": "D04",
+   "level": 0,
+   "name": "garden",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      11.946,
+      -6.897,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      7.4,
+      -4.272,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      6.75,
+      -3.8971,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 0.915
+    },
+    {
+     "step": "room",
+     "room": "HC-T1",
+     "at_m": [
+      5.711,
+      -3.297,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "note": "private healing garden"
+  },
+  {
+   "door": "D06",
+   "level": 0,
+   "name": "garden",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      11.946,
+      6.897,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      7.4,
+      4.272,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      6.75,
+      3.8971,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 0.915
+    },
+    {
+     "step": "room",
+     "room": "HC-T2",
+     "at_m": [
+      5.711,
+      3.297,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "note": "private healing garden"
+  },
+  {
+   "door": "D09",
+   "level": 0,
+   "name": "garden",
+   "main": false,
+   "sequence": [
+    {
+     "step": "approach",
+     "at_m": [
+      -11.946,
+      6.897,
+      0.0
+     ]
+    },
+    {
+     "step": "landing",
+     "at_m": [
+      -7.4,
+      4.272,
+      0.0
+     ],
+     "size_m": [
+      1.5,
+      1.5
+     ],
+     "max_slope": 0.02
+    },
+    {
+     "step": "threshold",
+     "at_m": [
+      -6.75,
+      3.8971,
+      0.0
+     ],
+     "max_step_m": 0.013,
+     "clear_width_m": 0.915
+    },
+    {
+     "step": "room",
+     "room": "HC-T3",
+     "at_m": [
+      -5.711,
+      3.297,
+      0.0
+     ]
+    }
+   ],
+   "canopy": {
+    "width_m": 2.12,
+    "depth_m": 1.2,
+    "soffit_z_m": 2.52
+   },
+   "note": "private healing garden"
+  }
+ ],
+ "navigation": {
+  "nodes": [
+   {
+    "id": "HC-COURT",
+    "level": 0,
+    "kind": "circulation",
+    "z_m": 0.0,
+    "c_m": [
+     0.0,
+     0.0
+    ],
+    "walkable": true
+   },
+   {
+    "id": "HC-ENT",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     0.0,
+     -5.196
+    ],
+    "walkable": true
+   },
+   {
+    "id": "HC-T1",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     4.5,
+     -2.598
+    ],
+    "walkable": true
+   },
+   {
+    "id": "HC-T2",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     4.5,
+     2.598
+    ],
+    "walkable": true
+   },
+   {
+    "id": "HC-CON",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     0.0,
+     5.196
+    ],
+    "walkable": true
+   },
+   {
+    "id": "HC-T3",
+    "level": 0,
+    "kind": "room",
+    "z_m": 0.0,
+    "c_m": [
+     -4.5,
+     2.598
+    ],
+    "walkable": true
+   },
+   {
+    "id": "HC-WC",
+    "level": 0,
+    "kind": "wet",
+    "z_m": 0.0,
+    "c_m": [
+     -4.5,
+     -2.598
+    ],
+    "walkable": true
+   }
+  ],
+  "edges": [
+   {
+    "door": "D01",
+    "a": "HC-COURT",
+    "b": "HC-ENT",
+    "at_m": [
+     -0.0,
+     -2.5981,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D02",
+    "a": "HC-ENT",
+    "b": "ext:front",
+    "at_m": [
+     0.0,
+     -7.7942,
+     0.0
+    ],
+    "clear_width_m": 1.83,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D03",
+    "a": "HC-COURT",
+    "b": "HC-T1",
+    "at_m": [
+     2.25,
+     -1.299,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D04",
+    "a": "HC-T1",
+    "b": "ext:garden",
+    "at_m": [
+     6.75,
+     -3.8971,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D05",
+    "a": "HC-COURT",
+    "b": "HC-T2",
+    "at_m": [
+     2.25,
+     1.299,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D06",
+    "a": "HC-T2",
+    "b": "ext:garden",
+    "at_m": [
+     6.75,
+     3.8971,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D07",
+    "a": "HC-COURT",
+    "b": "HC-CON",
+    "at_m": [
+     0.0,
+     2.5981,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D08",
+    "a": "HC-COURT",
+    "b": "HC-T3",
+    "at_m": [
+     -2.25,
+     1.299,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D09",
+    "a": "HC-T3",
+    "b": "ext:garden",
+    "at_m": [
+     -6.75,
+     3.8971,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   },
+   {
+    "door": "D10",
+    "a": "HC-COURT",
+    "b": "HC-WC",
+    "at_m": [
+     -2.25,
+     -1.299,
+     0.0
+    ],
+    "clear_width_m": 0.915,
+    "clear_height_m": 2.1,
+    "probe_rule": "hit only if z_m <= probe_z <= z_m + clear_height_m"
+   }
+  ],
+  "start": "HC-ENT",
+  "entrances": [
+   "HC-ENT",
+   "HC-T1",
+   "HC-T2",
+   "HC-T3"
+  ],
+  "unreached_from_main_entrance": [],
+  "rule": "unreached = walkable rooms with no door path from any exterior door (stairs count as edges)"
+ },
+ "review_views": [
+  {
+   "id": "V-EXT-1",
+   "kind": "exterior",
+   "label": "front-left",
+   "eye_m": [
+    -16.53,
+    -16.53,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    -16.53,
+    1.6,
+    16.53
+   ],
+   "target_gltf": [
+    0.0,
+    1.5,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-2",
+   "kind": "exterior",
+   "label": "front-right",
+   "eye_m": [
+    16.53,
+    -16.53,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    16.53,
+    1.6,
+    16.53
+   ],
+   "target_gltf": [
+    0.0,
+    1.5,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-3",
+   "kind": "exterior",
+   "label": "back-right",
+   "eye_m": [
+    16.53,
+    16.53,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    16.53,
+    1.6,
+    -16.53
+   ],
+   "target_gltf": [
+    0.0,
+    1.5,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-EXT-4",
+   "kind": "exterior",
+   "label": "back-left",
+   "eye_m": [
+    -16.53,
+    16.53,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "fov_deg": 50,
+   "eye_gltf": [
+    -16.53,
+    1.6,
+    -16.53
+   ],
+   "target_gltf": [
+    0.0,
+    1.5,
+    -0.0
+   ]
+  },
+  {
+   "id": "V-ENT-D02",
+   "kind": "arrival",
+   "eye_m": [
+    0.0,
+    -16.79,
+    1.6
+   ],
+   "target_m": [
+    0.0,
+    -7.7942,
+    1.8
+   ],
+   "fov_deg": 55,
+   "eye_gltf": [
+    0.0,
+    1.6,
+    16.79
+   ],
+   "target_gltf": [
+    0.0,
+    1.8,
+    7.7942
+   ]
+  },
+  {
+   "id": "V-ENT-D04",
+   "kind": "arrival",
+   "eye_m": [
+    14.54,
+    -8.4,
+    1.6
+   ],
+   "target_m": [
+    6.75,
+    -3.8971,
+    1.8
+   ],
+   "fov_deg": 55,
+   "eye_gltf": [
+    14.54,
+    1.6,
+    8.4
+   ],
+   "target_gltf": [
+    6.75,
+    1.8,
+    3.8971
+   ]
+  },
+  {
+   "id": "V-INT-HC-T1",
+   "kind": "interior",
+   "room": "HC-T1",
+   "eye_m": [
+    3.0,
+    -3.9,
+    1.6
+   ],
+   "target_m": [
+    6.3,
+    -1.04,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    3.0,
+    1.6,
+    3.9
+   ],
+   "target_gltf": [
+    6.3,
+    1.4,
+    1.04
+   ]
+  },
+  {
+   "id": "V-INT-HC-T2",
+   "kind": "interior",
+   "room": "HC-T2",
+   "eye_m": [
+    3.0,
+    1.3,
+    1.6
+   ],
+   "target_m": [
+    6.3,
+    4.16,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    3.0,
+    1.6,
+    -1.3
+   ],
+   "target_gltf": [
+    6.3,
+    1.4,
+    -4.16
+   ]
+  },
+  {
+   "id": "V-INT-HC-T3",
+   "kind": "interior",
+   "room": "HC-T3",
+   "eye_m": [
+    -6.0,
+    1.3,
+    1.6
+   ],
+   "target_m": [
+    -2.7,
+    4.16,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    -6.0,
+    1.6,
+    -1.3
+   ],
+   "target_gltf": [
+    -2.7,
+    1.4,
+    -4.16
+   ]
+  },
+  {
+   "id": "V-INT-HC-ENT",
+   "kind": "interior",
+   "room": "HC-ENT",
+   "eye_m": [
+    -1.5,
+    -6.5,
+    1.6
+   ],
+   "target_m": [
+    1.8,
+    -3.64,
+    1.4
+   ],
+   "fov_deg": 70,
+   "eye_gltf": [
+    -1.5,
+    1.6,
+    6.5
+   ],
+   "target_gltf": [
+    1.8,
+    1.4,
+    3.64
+   ]
+  }
+ ],
+ "landscape_features": [],
+ "geometry_language": {
+  "overlay_primitives": 8,
+  "geometry": {
+   "construction": "seven hexagonal cells of side 3.0 m (5F) on the seed-of-life lattice: cell centres are the seven seed-of-life circle centres (spacing 5.196 m = 3.0 x sqrt3)",
+   "cell_m2": 23.38,
+   "total_m2": 163.68,
+   "lantern": {
+    "eave_m": 4.8,
+    "apex_m": 7.8,
+    "oculus_r_m": 0.9
+   },
+   "petal_roofs_apex_m": 5.4
+  },
+  "notes": [
+   "Seven 3.0 m hexagonal cells (23.4 m\u00b2 each, 163.7 m\u00b2 total) on the seed-of-life lattice; every cell opens from the skylit centre.",
+   "Gold: the seven seed-of-life circles (r 5.196 m) whose centres are the cell centres; outer bound r 10.39 m.",
+   "Each treatment room has its own garden door on the outward face; privacy by plan, not by corridors.",
+   "Centre lantern: eave 4.8 m, apex 7.8 m, oculus r 0.9 m; petal roofs apex 5.4 m. Daylight objective only."
+  ]
+ },
+ "deviations": [],
+ "status": "concept design for review; not approved, placed or permitted",
+ "overhang_alternative": {
+  "id": "OH-R1",
+  "status": "check corrected",
+  "drawn_overhang_m": 0.6,
+  "required_m": 0.438,
+  "ok_with_own_overhang": true,
+  "note": "L59 checked composite roofs against the 0.60 m default; this roof's own pyramid overhang is used instead"
+ }
+}
