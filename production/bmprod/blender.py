@@ -25,7 +25,7 @@ RUNNER = PRODUCTION_ROOT / "bmtk" / "_runner.py"
 
 # (minimum Blender major.minor, regex, replacement, reason). Applied to copies only.
 COMPAT = [
-    ((4, 2), r"(['\"])BLENDER_EEVEE_NEXT\1", r"\1BLENDER_EEVEE\1",
+    ((5, 0), r"(['\"])BLENDER_EEVEE_NEXT\1", r"\1BLENDER_EEVEE\1",
      "EEVEE Next became the only EEVEE engine and took the BLENDER_EEVEE identifier"),
     ((4, 5), r"(['\"])NISHITA\1", r"\1MULTIPLE_SCATTERING\1",
      "Sky texture 'Nishita' model renamed to 'Multiple Scattering'"),

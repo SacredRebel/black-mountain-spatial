@@ -220,6 +220,8 @@ def cmd_images(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="bmprod", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
+    from . import atlas
+    atlas.install(sub)
     sub.add_parser("doctor").set_defaults(func=cmd_doctor)
     p = sub.add_parser("stages"); p.add_argument("production"); p.set_defaults(func=cmd_stages)
     p = sub.add_parser("run"); p.add_argument("production"); p.add_argument("--stage", action="append")
