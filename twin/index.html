@@ -54,9 +54,10 @@ body.in-study :is(#mini,#left,#right,#layersBtn,#scenDesc,#top,#bottom){visibili
 @media(max-width:760px){#study-ui{bottom:134px;width:min(244px,calc(100% - 24px))}}
 </style>
 <header id="top" class="panel">
+  <button class="btn" id="aboutBtn" type="button" aria-expanded="false" aria-label="About this map">i</button>
   <h1>Black Mountain Ranch · living twin</h1>
   <div class="small">3,380 acres · 63 parcels · Upper Ojai, Ventura County. Mapped ground (USGS 3DEP, county record); displayed structures are concepts. Existing building inventory incomplete.</div>
-  <span class="tag">Proposal · not surveyed · not entitled</span><div><a style="color:var(--gold)" href="explore.html">Text-based explorer</a></div>
+  <span class="tag">Proposal · not surveyed · not entitled</span><div class="explore"><a style="color:var(--gold)" href="explore.html">Text-based explorer</a></div>
   <div class="back no-frame"><a href="https://playground-app-main.vercel.app/enter/lemuria">← Back to the Lemuria dashboard</a></div>
   <div class="small links">Part of Lemuria: <a href="https://lemuria.life/black-mountain">land plan</a><span class="no-frame"> · <a href="https://playground-app-main.vercel.app/node/black-mountain-ranch">Playground globe</a></span> · <a href="https://lemuria-worlds.vercel.app/worlds/black-mountain">Lemuria Worlds</a></div>
 </header>
@@ -192,6 +193,33 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
   #floor{right:8px;bottom:auto;top:212px;flex-wrap:wrap}
   #joy{bottom:120px}
 }
+/* on foot the land comes first: layers, details and the long text fold to buttons, the status line and the way back stay */
+#aboutBtn,#infoBtn{display:none}
+.walking :is(.btn,#scen button,#bottom select){min-height:44px}
+.walking #top{padding:6px 10px;max-width:320px}
+.walking #top:not(.open) :is(h1,.small,.explore){display:none}
+.walking #top .tag{margin:0}
+.walking #top .back{margin:0}.walking #top .back a{display:inline-flex;align-items:center;min-height:44px}
+.walking #aboutBtn{display:block;float:right;min-width:44px;margin-left:8px;padding:0}
+.walking #left:not(.open){display:none}.walking #left{top:178px;max-height:calc(100% - 440px)}
+.walking #layersBtn{display:block!important;left:12px;right:auto!important;top:124px!important}
+.walking #right.collapsed .tabbody{display:none}
+.walking #prompt{top:auto;bottom:108px;left:calc(50% + 80px);transform:none}
+.walking #top.open{z-index:9}
+.in-study :is(#infoBtn,#aboutBtn){display:none!important}
+@media(max-width:760px){
+  .walking #top{max-width:calc(100% - 16px);right:8px}
+  .walking #scen{top:88px;padding:2px}
+  .walking #layersBtn{left:auto;right:8px!important;top:142px!important}
+  .walking #infoBtn{display:block;position:fixed;right:8px;top:192px;background:var(--glass)}
+  .walking #right.collapsed{display:none}
+  .walking #left.open{top:246px;max-height:calc(100% - 330px)}
+  .walking:has(#right:not(.collapsed),#left.open) :is(#joy,#prompt,#here,#hud){visibility:hidden}
+  .walking #scenDesc{display:block;top:142px;left:8px;right:92px;transform:none;padding:5px 10px;font-size:12px;line-height:1.35;text-align:left}
+  .walking #here{top:auto;bottom:66px;font-size:12px;padding:4px 10px}
+  .walking #prompt{bottom:100px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px)}
+  .walking #floor{top:246px}
+}
 </style>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt">
   <form class="panel" id="noteForm">
@@ -205,6 +233,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
   </form>
 </div>
 <button class="btn" id="layersBtn" style="position:fixed;right:8px;top:70px;display:none;background:var(--glass)">Layers</button>
+<button class="btn" id="infoBtn" type="button">Details</button>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
@@ -213,7 +242,11 @@ import {MapControls} from 'three/addons/controls/MapControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {readStudyPack, studyPackURL} from './study-pack.mjs';
 import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
-import {characterFromHash,visitorLook,buildVisitor} from './visitor.mjs';
+import {characterFromHash,visitorLook,buildVisitor,poseVisitor} from './visitor.mjs';
+import {clearArm,ease,gait,stride,trail,walk,wrap} from './walk-motion.mjs';
+import {createNature} from './walk-nature.mjs';
+import {createBench} from './retreat-bench.mjs';
+import {ARRIVAL,PLANTING} from './retreat-plan.mjs';
 import {L59,architectureContext,captureReturn,resolveReturn} from './l59-map-context.mjs';
 import {captureView,restoreView,resolveDestination} from './geographic-context.mjs';
 const T0 = performance.now();
@@ -256,6 +289,12 @@ function hAt(x, y){
   const i=Math.floor(fi), j=Math.floor(fj), a=fi-i, b=fj-j, n=G.nx, H=G.H, g=k=>TR.zmin + H[k]/65535*ZR;
   return g(i*n+j)*(1-a)*(1-b)+g(i*n+j+1)*(1-a)*b+g((i+1)*n+j)*a*(1-b)+g((i+1)*n+j+1)*a*b;
 }
+// the drawn ground itself: two flat triangles per cell. Feet, plants and paths stand on this, so nothing floats or sinks
+function meshAt(x, y){
+  const fi = Math.min(Math.max((G.ytop - y)/G.step, 0), G.ny-1.001), fj = Math.min(Math.max((x - G.x0)/G.step, 0), G.nx-1.001);
+  const i=Math.floor(fi), j=Math.floor(fj), t=fi-i, s=fj-j, k=i*G.nx+j, h=n=>TR.zmin + G.H[n]/65535*ZR, b=h(k+1), c=h(k+G.nx);
+  if (s+t<=1){ const a=h(k); return a+(b-a)*s+(c-a)*t; } const d=h(k+G.nx+1); return d+(c-d)*(1-s)+(b-d)*(1-t);
+}
 function slopeAt(x,y){ const d=5; return Math.hypot(hAt(x+d,y)-hAt(x-d,y), hAt(x,y+d)-hAt(x,y-d))/(2*d)*100; }
 
 // ------------------------------------------------------------------ scene
@@ -263,18 +302,20 @@ const renderer = new THREE.WebGLRenderer({canvas:$('gl'), antialias:!mobile, pow
 renderer.setPixelRatio(Math.min(devicePixelRatio, mobile?1.25:2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;   // only the walker's sun casts, see walk-nature.mjs
 const scene = new THREE.Scene();
 const SKY = new THREE.Color('#bcd3dd');
 scene.background = SKY; scene.fog = new THREE.Fog(SKY, 2500, 11000);
 const camera = new THREE.PerspectiveCamera(55, 1, 0.3, 30000);
-scene.add(new THREE.HemisphereLight('#dfeaf2', '#5a4a30', 1.15));
+const hemi = new THREE.HemisphereLight('#dfeaf2', '#5a4a30', 1.15); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#fff1d6', 2.1); sun.position.set(-2500, 3200, 1800); scene.add(sun);
+let skyDome;
 { // sky dome
   const g = new THREE.SphereGeometry(20000, 32, 16), c = new THREE.Color();
   const col = []; const p = g.attributes.position;
   for (let i=0;i<p.count;i++){ const t = Math.max(0, p.getY(i)/20000); c.set('#e8eef0').lerp(new THREE.Color('#6f9ec2'), Math.pow(t,.55)); col.push(c.r,c.g,c.b); }
   g.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
-  scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.BackSide, fog:false, depthWrite:false})));
+  skyDome = new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.BackSide, fog:false, depthWrite:false})); scene.add(skyDome);
 }
 // terrain
 function terrainGeo(H, nx, ny, x0, ytop, step){
@@ -323,7 +364,7 @@ for (let row=0; row<terrainRows-1; row+=rowsPerTile){
     geometry.setIndex(new THREE.BufferAttribute(index,1));
     geometry.boundingBox=bounds;
     geometry.boundingSphere=bounds.getBoundingSphere(new THREE.Sphere());
-    terrain.add(new THREE.Mesh(geometry,tmat));
+    const tile=new THREE.Mesh(geometry,tmat); tile.receiveShadow=true; terrain.add(tile);
   }
 }
 tgeo.setIndex(null);
@@ -343,8 +384,11 @@ scene.add(terrain);
 const OC = document.createElement('canvas'); OC.width = mobile?1536:2560; OC.height = Math.round(OC.width*TR.height/TR.width);
 const ox = OC.getContext('2d'); const otex = new THREE.CanvasTexture(OC); otex.colorSpace = THREE.SRGBColorSpace; otex.anisotropy=8;
 // the layer canvas is blended inside the terrain shader after lighting: one mesh, one draw call, overlays stay legible on shaded slopes
-tmat.onBeforeCompile = sh => { sh.uniforms.ovMap = {value: otex};
-  sh.fragmentShader = 'uniform sampler2D ovMap;\n' + sh.fragmentShader.replace('#include <tonemapping_fragment>', '{ vec4 ov = texture2D(ovMap, vMapUv); gl_FragColor.rgb = mix(gl_FragColor.rgb, ov.rgb * 0.92, ov.a); }\n#include <tonemapping_fragment>'); };
+tmat.onBeforeCompile = sh => { nature.terrainPatch(sh); sh.uniforms.ovMap = {value: otex};
+  sh.fragmentShader = 'uniform sampler2D ovMap;\n' + sh.fragmentShader.replace('#include <tonemapping_fragment>', '{ vec4 ov = texture2D(ovMap, vMapUv);\n' +
+    // the guided route is a cyan line from the air; under your feet it is a trodden path, not a stream
+    'if (uWalk > .5 && ov.r < ov.b*.155 && ov.g > ov.b*.5) { gl_FragColor.rgb *= 1. + .3*ov.a; ov.a = 0.; }\n' +
+    ' gl_FragColor.rgb = mix(gl_FragColor.rgb, ov.rgb * 0.92, ov.a); }\n#include <tonemapping_fragment>'); };
 tmat.customProgramCacheKey = () => 'terrain-overlay';
 
 // ------------------------------------------------------------------ layers
@@ -442,20 +486,24 @@ const trees = [];
     f.c.forEach((pg,pi)=>{ const [a,b,c,e]=f.bb[pi]; const n=Math.round((c-a)*(e-b)*d);
       for (let k=0;k<n;k++){ const x=a+rnd()*(c-a), y=b+rnd()*(e-b); if (pip([x,y],pg)) trees.push({x,y,v:f.v,s:.7+rnd()*.7}); } }); }
 }
-const canopyG = new THREE.IcosahedronGeometry(1, 0), trunkG = new THREE.CylinderGeometry(.25,.35,1,5);
+const canopyG = new THREE.IcosahedronGeometry(1, 0), trunkG = new THREE.CylinderGeometry(.25,.35,1,5), trunkFar = new THREE.CylinderGeometry(.25,.35,1,3,1,true);
 const canopy = new THREE.InstancedMesh(canopyG, new THREE.MeshLambertMaterial({color:'#ffffff'}), trees.length);
 const trunks = new THREE.InstancedMesh(trunkG, new THREE.MeshLambertMaterial({color:'#4a3a28'}), trees.length);
+const treeM = new THREE.Matrix4(), treeQ = new THREE.Quaternion(), treeP = new THREE.Vector3(), treeS = new THREE.Vector3();
+function setTree(i, shown){
+  const t=trees[i], [sx,sz] = S(t.x,t.y), z = hAt(t.x,t.y), sc = shown&&!t.hit?t.s:0.0001, m=treeM, q=treeQ;
+  const R = t.v==='chaparral'? 1.6 : t.v==='riparian'? 3.6 : 4.6, Hh = t.v==='chaparral'? 1.6 : 3.2;
+  m.compose(treeP.set(sx, z + (t.v==='chaparral'?0.9:Hh+R*.55)*sc, sz), q, treeS.set(R*sc, R*(t.v==='chaparral'?.6:.72)*sc, R*sc)); canopy.setMatrixAt(i, m);
+  m.compose(treeP.set(sx, z + Hh*sc/2, sz), q, treeS.set(sc, Hh*sc, sc)); trunks.setMatrixAt(i, m);
+}
 function placeTrees(){
   const blocked = T.buildings.filter(inScen); const grid = new Map(), cell=60;
   for (const b of blocked){ const r=Math.max(b.w,b.d)/2+6; for (let gx=Math.floor((b.x-r)/cell); gx<=Math.floor((b.x+r)/cell); gx++) for (let gy=Math.floor((b.y-r)/cell); gy<=Math.floor((b.y+r)/cell); gy++){ const k=gx+','+gy; (grid.get(k)||grid.set(k,[]).get(k)).push(b); } }
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
+  const c = new THREE.Color();
   trees.forEach((t,i)=>{
     const near = grid.get(Math.floor(t.x/cell)+','+Math.floor(t.y/cell)) || [];
-    const hit = near.some(b=>{ const dx=t.x-b.x, dy=t.y-b.y, cc=Math.cos(b.rot), ss=Math.sin(b.rot); return Math.abs(dx*cc+dy*ss)<b.w/2+5 && Math.abs(-dx*ss+dy*cc)<b.d/2+5; });
-    const [sx,sz] = S(t.x,t.y), z = hAt(t.x,t.y), sc = hit?0.0001:t.s;
-    const R = t.v==='chaparral'? 1.6 : t.v==='riparian'? 3.6 : 4.6, Hh = t.v==='chaparral'? 1.6 : 3.2;
-    m.compose(new THREE.Vector3(sx, z + (t.v==='chaparral'?0.9:Hh+R*.55)*sc, sz), q, new THREE.Vector3(R*sc, R*(t.v==='chaparral'?.6:.72)*sc, R*sc)); canopy.setMatrixAt(i, m);
-    m.compose(new THREE.Vector3(sx, z + Hh*sc/2, sz), q, new THREE.Vector3(sc, Hh*sc, sc)); trunks.setMatrixAt(i, m);
+    t.hit = near.some(b=>{ const dx=t.x-b.x, dy=t.y-b.y, cc=Math.cos(b.rot), ss=Math.sin(b.rot); return Math.abs(dx*cc+dy*ss)<b.w/2+5 && Math.abs(-dx*ss+dy*cc)<b.d/2+5; });
+    setTree(i, true);
     if (!t.cset){ c.set(t.v==='oak'?'#3d5a26':t.v==='riparian'?'#4f7a3a':'#6b6a3a').offsetHSL((rnd()-.5)*.03,(rnd()-.5)*.08,(rnd()-.5)*.08); canopy.setColorAt(i,c); t.cset=1; }
   });
   canopy.instanceMatrix.needsUpdate = trunks.instanceMatrix.needsUpdate = true; if (canopy.instanceColor) canopy.instanceColor.needsUpdate = true;
@@ -559,7 +607,7 @@ function furnish(g, r, y){
 }
 const isDoor = am => Math.abs(((am - Math.PI/2 + Math.PI*3)%(Math.PI*2))-Math.PI) > Math.PI-0.16;
 function detailBuilding(b){
-  const grp=new THREE.Group(), H=b.storeys*b.storey_h, mat=wallMat(b.color,b.glass), P=plan(b);
+  const grp=new THREE.Group(), H=b.storeys*b.storey_h, mat=wallMat(b.color,b.glass), P=plan(b), dressed=bench.has(b);   // a dressed building brings its own outside
   b.plan = P;
   if (b.round){
     const R=b.w/2, seg=40, door=0.16;
@@ -572,15 +620,26 @@ function detailBuilding(b){
   }
   P.forEach((st, s)=>{
     const y = s*b.storey_h;
-    grp.add(box(b.w,.2,b.d,floorMat,0,y+.1,0)); if (!b.glass && !b.open_sides) grp.add(box(b.w-.4,.12,b.d-.4,ceilMat,0,y+b.storey_h-.02,0));
+    const inset=dressed?.3:0; grp.add(box(b.w-inset,.2,b.d-inset,floorMat,0,y+.1,0)); if (!b.glass && !b.open_sides) grp.add(box(b.w-.4,.12,b.d-.4,ceilMat,0,y+b.storey_h-.02,0));
     for (const [u0,u1,v0,v1] of st.walls){ const w=u1-u0, d=v1-v0, ext = (w>b.w-.5 || d>b.d-.5 || Math.abs(v0+b.d/2)<.3 || Math.abs(v1-b.d/2)<.3 || Math.abs(u0+b.w/2)<.3 || Math.abs(u1-b.w/2)<.3);
-      if (b.open_sides && ext) continue;
+      if ((b.open_sides || dressed) && ext) continue;
       grp.add(box(w, b.storey_h-.2, d, ext?mat:partMat, (u0+u1)/2, y+.2+(b.storey_h-.2)/2, -(v0+v1)/2, ext?[4,b.storey_h]:null)); }
     for (const r of st.rooms){ furnish(grp, r, y+.2); const l=label(r.name,24); l.position.set((r.u0+r.u1)/2, y+Math.min(2.7,b.storey_h-.35), -(r.v0+r.v1)/2); l.scale.multiplyScalar(.9); grp.add(l); }
     if (s>0) grp.add(box(1.2, b.storey_h, 3.2, furnMat.wood, -b.w/2+1.2, y-b.storey_h/2+.2, b.d/2-2)); // stair block
   });
-  grp.add(roofOf(b,H)); extras(b, grp);
+  if (!dressed){ grp.add(roofOf(b,H)); extras(b, grp); }
   return grp;
+}
+// one mesh per material instead of one per wall and table; labels stay as they are
+function interior(b){
+  const src=detailBuilding(b), out=new THREE.Group(), by=new Map(), keep=[]; src.updateMatrixWorld(true);
+  src.traverse(o=>{ if (o.isSprite) keep.push(o); if (!o.isMesh) return;
+    const g=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(o.matrixWorld); for (const a of Object.keys(g.attributes)) if (!['position','normal','uv'].includes(a)) g.deleteAttribute(a);
+    if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));
+    (by.get(o.material)||by.set(o.material,[]).get(o.material)).push(g); });
+  for (const [m,gs] of by){ const o=new THREE.Mesh(mergeGeometries(gs,false),m); o.receiveShadow=!m.transparent; o.castShadow=!m.transparent&&!bench.has(b); out.add(o); }
+  for (const o of keep) out.attach(o);
+  return out;
 }
 // ---- far buildings are batched: one merged mesh per scenario and material (a few dozen draw calls for all 199),
 // each vertex carries its building index so a single building can be hidden when its walk-in interior is shown
@@ -648,13 +707,32 @@ const batchMeshes = [];
 for (const {s, key, src, geos} of batches.values()){
   const m = new THREE.Mesh(mergeGeometries(geos, false), batchMat(key, src)); m.userData.batch = s; m.frustumCulled = true; m.geometry.computeBoundingSphere(); bRoot.add(m); batchMeshes.push(m); }
 // drives as gravel ribbons
-const driveMat = new THREE.MeshLambertMaterial({color:'#d2c3a0'});
+const driveMat = new THREE.MeshLambertMaterial({color:'#d2c3a0'}); driveMat.onBeforeCompile = sh => nature.gravelPatch(sh);
 for (const d of T.drives){ const pts=d.p, pos=[], idx=[]; let k=0;
   for (let i=0;i<pts.length-1;i++){ const [x0,y0]=pts[i],[x1,y1]=pts[i+1], len=Math.hypot(x1-x0,y1-y0), n=Math.max(1,Math.ceil(len/5));
     for (let s=0;s<=n;s++){ if(i>0&&s===0) continue; const t=s/n, x=x0+(x1-x0)*t, y=y0+(y1-y0)*t, nx=-(y1-y0)/len*2.8, ny=(x1-x0)/len*2.8;
       for (const sg of [1,-1]){ const [a,b]=S(x+nx*sg,y+ny*sg); pos.push(a, hAt(x+nx*sg,y+ny*sg)+.35, b); } if (k>0) idx.push(2*k-2,2*k-1,2*k, 2*k-1,2*k+1,2*k); k++; } }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
-  d.mesh = new THREE.Mesh(g, driveMat); scene.add(d.mesh); }
+  d.mesh = new THREE.Mesh(g, driveMat); d.mesh.receiveShadow = true; scene.add(d.mesh); }
+// from the air a drive stands clear of the ground; on foot it lies on the drawn ground, with enough points to follow it
+function lieDown(on){
+  for (const d of T.drives){ if (!d.lying){ if (!on) continue; const pos=[], uv=[], idx=[]; let k=0, far=0;
+      for (let i=0;i<d.p.length-1;i++){ const [x0,y0]=d.p[i],[x1,y1]=d.p[i+1], len=Math.hypot(x1-x0,y1-y0), n=Math.ceil(len/2.5);
+        for (let s=i?1:0;s<=n;s++,k++){ const t=s/n, x=x0+(x1-x0)*t, y=y0+(y1-y0)*t; for (let c=-2;c<=2;c++){ const X=x-(y1-y0)/len*1.45*c, Y=y+(x1-x0)/len*1.45*c, [a,b]=S(X,Y); pos.push(a,meshAt(X,Y)+.05,b); uv.push(c/2,far+len*t);
+            if (k&&c<2){ const q=k*5+c+2; idx.push(q-5,q,q-4, q-4,q,q+1); } } } far+=len; }
+      d.lying=new THREE.BufferGeometry(); d.lying.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); d.lying.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); d.lying.setIndex(idx); d.lying.computeVertexNormals(); d.flat=d.mesh.geometry; }
+    d.mesh.geometry = on?d.lying:d.flat; }
+  groundRoot.position.y = on?-.2:0; trunks.geometry = on?trunkFar:trunkG;   // on foot the near trees are other meshes, these stand far off
+}
+// the walker's surroundings and the retreat bench seen up close: pictures over the same record, only in Walk
+const bench = createBench({THREE, scene, S, heightAt:meshAt, buildings:T.buildings, compact:mobile});
+const near=(p,x,y,far)=>{ for (let i=0;i<p.length-1;i++){ const [x0,y0]=p[i], dx=p[i+1][0]-x0, dy=p[i+1][1]-y0, t=Math.max(0,Math.min(1,((x-x0)*dx+(y-y0)*dy)/(dx*dx+dy*dy||1))); if (Math.hypot(x-x0-dx*t,y-y0-dy*t)<far) return true; } return false; };
+const onRoute=(x,y)=>near(T.walk_route.p,x,y,1.1);
+function onDrive(x,y){ for (const d of T.drives){ if (!d.mesh.visible) continue; if (near(d.p,x,y,3.2)) return true; } return false; }
+function onBuilding(x,y){ for (const b of T.buildings){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w || !inScen(b)) continue; const [u,v]=local(b,x,y); if (b.round? Math.hypot(u,v)<b.w/2+.9 : Math.abs(u)<b.w/2+.9 && Math.abs(v)<b.d/2+.9) return true; } return false; }
+const nature = createNature({THREE, scene, S, heightAt:meshAt, sun, hemi, sky:skyDome, trees, compact:mobile, treeHidden:i=>trees[i].hit, hideFar:(i,on)=>setTree(i,!on),
+  farChanged:()=>{ canopy.instanceMatrix.needsUpdate=trunks.instanceMatrix.needsUpdate=true; }, bare:(x,y)=>onBuilding(x,y)||onDrive(x,y)||onRoute(x,y)||bench.bare(x,y), plantingOn:()=>bench.root.visible});
+nature.planting(PLANTING);
 // territory markers
 const markers = new THREE.Group(); scene.add(markers);
 const markersFar = new THREE.Group(); scene.add(markersFar);
@@ -679,7 +757,7 @@ function applyScenario(i){
   for (const d of T.drives) d.mesh.visible = SCN.indexOf(d.scenario) <= scenIdx;
   document.querySelectorAll('#scen button').forEach((el,k)=>el.setAttribute('aria-pressed', k===i));
   const s = T.scenarios[i]; $('scenDesc').innerHTML = `<b>${esc(scenarioTitle(s))}.</b> ${i===0?'Existing buildings are not yet in the verified inventory.':'All displayed development is conceptual; siting and approvals are unconfirmed.'}`;
-  placeTrees(); redrawOverlay(); renderMetrics(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
+  placeTrees(); nature.refresh(); showBench(); redrawOverlay(); renderMetrics(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
 }
 $('scen').innerHTML = T.scenarios.map((s,i)=>`<button aria-pressed="false" data-i="${i}" title="${esc(scenarioTitle(s))}"><i style="background:${SC_COL[s.id]}"></i>${esc(s.name)}</button>`).join('');
 $('scen').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) applyScenario(+b.dataset.i); });
@@ -776,7 +854,7 @@ function inspectBuilding(b){
   showTab('ins');
 }
 function showTab(k){ for (const t of ['ins','met','not','dat','ask']){ $('t-'+t).setAttribute('aria-selected', t===k); $('b-'+t).hidden = t!==k; } $('right').classList.remove('collapsed'); if(k==='ask') resetGuidePanel(); }
-for (const t of ['ins','met','not','dat','ask']) $('t-'+t).onclick = () => { if (mobile && $('t-'+t).getAttribute('aria-selected')==='true') $('right').classList.toggle('collapsed'); else showTab(t); };
+for (const t of ['ins','met','not','dat','ask']) $('t-'+t).onclick = () => { if ((mobile || mode!=='fly') && $('t-'+t).getAttribute('aria-selected')==='true') $('right').classList.toggle('collapsed'); else showTab(t); };
 
 // The same deterministic guide contract used by the accessible explorer.
 let guideContext=null;
@@ -827,7 +905,17 @@ fly.enableDamping = true; fly.maxPolarAngle = Math.PI*0.47; fly.minDistance = 25
 let mode='fly', yaw=0, pitch=0, walkPos={x:0,y:0,z:0}, keys={}, inside=null, floorN=0, guide=null, run=false;
 const EYE=1.7;
 // the visitor's own figure in Walk: appearance only, from the Playground's #character= card; a plain neutral figure without one
-const visitor=buildVisitor(THREE, visitorLook(characterFromHash(location.hash))); visitor.visible=false; scene.add(visitor);
+const look=visitorLook(characterFromHash(location.hash)), 
+  // without a card the visitor is still a person, not a mannequin
+  visitor=buildVisitor(THREE, look.body==='neutral'?{...look, skin:'#b97a57', hair:'#33251d', outfit:'#3f6f62', legs:'#5a4c3c', eyes:'#493525'}:look); visitor.visible=false; scene.add(visitor);
+let pose=p=>poseVisitor(visitor,p), personAsked=false;
+// a real person on laptops (4.7 MB from Lemuria Worlds); phones, data savers and any failure keep the figure above
+function callPerson(){
+  if (personAsked || mobile || navigator.connection?.saveData || !globalThis.crypto?.subtle || look.body==='figure') return; personAsked=true;
+  import('./visitor-person.mjs').then(m=>m.loadPerson(THREE, look.body==='neutral'?'aarav':look.body, look.body==='neutral'?{}:look))
+    .then(person=>{ for (const part of [...visitor.children]) part.visible=false; visitor.add(person); visitor.userData.person=person.userData.body; pose=person.userData.pose; })
+    .catch(()=>{});
+}
 let studies = null;
 let studySession = null;
 let studyRequest = 0;
@@ -948,6 +1036,15 @@ async function configureStudies() {
     if (error.message !== 'Study pack unavailable') console.warn('Study catalog unavailable:', error.message);
   }
 }
+// on foot the panels fold to buttons; from the air they are as they were
+function foldPanels(on){
+  $('left').classList.remove('open'); $('top').classList.remove('open'); $('aboutBtn').setAttribute('aria-expanded','false');
+  $('right').classList.toggle('collapsed', on || matchMedia('(max-width:760px)').matches);
+}
+$('aboutBtn').onclick = () => $('aboutBtn').setAttribute('aria-expanded', $('top').classList.toggle('open'));
+$('infoBtn').onclick = () => $('right').classList.toggle('collapsed');
+const vel={x:0,y:0}; let face=0, phase=0, speed=0, arm=9, walked=0, lookedAt=-1e9, flown=/[?&](building|scenario|destination|community|map-\w+)=/.test(location.search);   // a link that names a place keeps its place
+fly.addEventListener('start', ()=>{ flown=true; });
 function setMode(m){
   resetInput(); clearDoor();
   mode=m; fly.enabled = m==='fly';
@@ -955,7 +1052,14 @@ function setMode(m){
   $('hud').style.display = m==='fly'?'none':'block'; $('here').style.display = m==='fly'?'none':'block';
   $('joy').style.display = (m==='walk' && mobile)?'block':'none';
   scene.fog.near = m==='fly'?2500:350; scene.fog.far = m==='fly'?11000:4500; camera.near = m==='fly'?1:0.1; camera.updateProjectionMatrix();
-  visitor.visible=false;
+  visitor.visible=false; vel.x=vel.y=0; speed=0; arm=9; face=yaw;
+  const onFoot = m!=='fly' && !studySession;   // study grounds keep their own light and air
+  if (onFoot!==document.body.classList.contains('walking')){
+    document.body.classList.toggle('walking', onFoot); foldPanels(onFoot);
+    lieDown(onFoot);
+  }
+  nature.setActive(onFoot); if (onFoot){ scene.fog.near=60; scene.fog.far=3400; callPerson(); }
+  showBench(); updateLOD();
   if (m==='fly'){ if (document.pointerLockElement) document.exitPointerLock(); exitBuilding(true);
     const [sx,sz]=S(walkPos.x,walkPos.y); fly.target.set(sx, walkPos.z, sz); camera.position.set(sx+260, walkPos.z+320, sz+380); fly.update(); }
 }
@@ -965,15 +1069,18 @@ function startWalk(x, y, heading){
     return;
   }
   exitBuilding(true);
-  walkPos = {x, y, z:hAt(x,y)}; yaw = heading!=null ? -heading*Math.PI/180 : yaw; pitch = 0; guide=null; setMode('walk');
+  walkPos = {x, y, z:meshAt(x,y)}; yaw = heading!=null ? -heading*Math.PI/180 : yaw; pitch = 0; guide=null; setMode('walk'); walkPos.z = groundAt(x,y).z;
 }
 $('m-fly').onclick = () => { if (studySession) {leaveStudy();if(mode==='fly')return;} guide=null; setMode('fly'); };
-$('m-walk').onclick = () => { if (mode==='walk') return; const [mx,my]=M(fly.target.x, fly.target.z); startWalk(mode==='fly'?mx:walkPos.x, mode==='fly'?my:walkPos.y); };
+$('m-walk').onclick = () => { if (mode==='walk') return;
+  // straight from the opening view the walk begins at the retreat bench; whoever has flown somewhere lands there
+  if (mode==='fly' && !flown && scenIdx>=2) return startWalk(...ARRIVAL);
+  const [mx,my]=M(fly.target.x, fly.target.z); startWalk(mode==='fly'?mx:walkPos.x, mode==='fly'?my:walkPos.y); };
 $('m-guide').onclick = () => { if(studySession)leaveStudy();const p=T.walk_route.p; startWalk(p[0][0],p[0][1]); setMode('guide'); guide={i:0,t:0}; };
 $('tours').innerHTML += T.tours.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');
 $('tours').onchange = e => { const t=T.tours[+e.target.value]; e.target.value=''; if(!t) return; if (mode==='fly'){ flyTo(t.at[0],t.at[1]); } else startWalk(t.at[0],t.at[1],t.heading); };
 let flyAnim=null;
-function flyTo(x,y){ const [sx,sz]=S(x,y), z=hAt(x,y); flyAnim={t0:performance.now(), fromT:fly.target.clone(), toT:new THREE.Vector3(sx,z,sz), fromC:camera.position.clone(), toC:new THREE.Vector3(sx+300,z+380,sz+420)}; }
+function flyTo(x,y){ flown=true; const [sx,sz]=S(x,y), z=hAt(x,y); flyAnim={t0:performance.now(), fromT:fly.target.clone(), toT:new THREE.Vector3(sx,z,sz), fromC:camera.position.clone(), toC:new THREE.Vector3(sx+300,z+380,sz+420)}; }
 addEventListener('keydown', e => {
   if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])') || $('dlg').style.display==='grid') return;
   if (e.repeat && /^(Key[VEN]|Digit[1-4])$/.test(e.code)) return;
@@ -987,11 +1094,11 @@ addEventListener('keyup', e => { keys[e.code]=false; });
 renderer.domElement.addEventListener('click', e => {
   if (mode!=='fly' && !mobile && !document.pointerLockElement && !noteMode){ renderer.domElement.requestPointerLock?.()?.catch?.(()=>{}); return; }
 });
-addEventListener('mousemove', e => { if (document.pointerLockElement===renderer.domElement && mode==='walk'){ yaw -= e.movementX*0.0022; pitch = Math.max(-1.3, Math.min(1.3, pitch - e.movementY*0.0022)); } });
+addEventListener('mousemove', e => { if (document.pointerLockElement===renderer.domElement && mode==='walk'){ lookedAt=performance.now(); yaw -= e.movementX*0.0022; pitch = Math.max(-1.3, Math.min(1.3, pitch - e.movementY*0.0022)); } });
 // drag-look without pointer lock (and on touch)
 let drag=null;
 renderer.domElement.addEventListener('pointerdown', e => { down={x:e.clientX,y:e.clientY,t:performance.now()}; if (mode!=='fly' && !document.pointerLockElement) drag={x:e.clientX,y:e.clientY,id:e.pointerId}; });
-addEventListener('pointermove', e => { if (drag && e.pointerId===drag.id){ yaw -= (e.clientX-drag.x)*0.005; pitch=Math.max(-1.3,Math.min(1.3,pitch-(e.clientY-drag.y)*0.005)); drag.x=e.clientX; drag.y=e.clientY; } });
+addEventListener('pointermove', e => { if (drag && e.pointerId===drag.id){ lookedAt=performance.now(); yaw -= (e.clientX-drag.x)*0.005; pitch=Math.max(-1.3,Math.min(1.3,pitch-(e.clientY-drag.y)*0.005)); drag.x=e.clientX; drag.y=e.clientY; } });
 const releaseDrag=e=>{ if (drag && e.pointerId===drag.id) drag=null; };
 addEventListener('pointerup', releaseDrag);
 addEventListener('pointercancel', releaseDrag);
@@ -1042,6 +1149,7 @@ let nearDoor=null;
 function clearDoor(){ nearDoor=null; $('prompt').style.display='none'; $('prompt').onclick=null; }
 function local(b, x, y){ const dx=x-b.x, dy=y-b.y, c=Math.cos(b.rot), s=Math.sin(b.rot); return [dx*c+dy*s, -dx*s+dy*c]; }
 function blocked(x, y){
+  if (bench.solid(x,y) || nature.trunk(x,y)) return true;
   for (const b of T.buildings){ if (!inScen(b)) continue; const R=Math.max(b.w,b.d); if (Math.abs(x-b.x)>R || Math.abs(y-b.y)>R) continue;
     const [u,v]=local(b,x,y), r=.32;
     if (b.round){ const d=Math.hypot(u,v), R2=b.w/2; if (!b.enterable){ if (d<R2+r) return true; continue; }
@@ -1054,23 +1162,23 @@ function blocked(x, y){
 }
 function groundAt(x,y){
   for (const b of T.buildings){ if (!inScen(b) || !b.enterable) continue; if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w) continue;
-    const [u,v]=local(b,x,y); const on = b.round ? Math.hypot(u,v)<b.w/2+.6 : (Math.abs(u)<b.w/2+.6 && Math.abs(v)<b.d/2+.6);
+    const [u,v]=local(b,x,y), e = bench.root.visible&&bench.has(b)?.1:.6, on = b.round ? Math.hypot(u,v)<b.w/2+e : (Math.abs(u)<b.w/2+e && Math.abs(v)<b.d/2+e);
     const ins = b.round ? Math.hypot(u,v)<b.w/2-.3 : (Math.abs(u)<b.w/2-.2 && Math.abs(v)<b.d/2-.2);
     if (on) return {z:b.pad_z+.2+(inside===b?floorN*b.storey_h:0), b: ins?b:null}; }
-  return {z:hAt(x,y), b:null};
+  return {z:bench.surface(x,y)??meshAt(x,y)+(onDrive(x,y)?.05:0), b:null};
 }
 function enterBuilding(b){
   if (!T.buildings.includes(b) || !b.enterable || !inScen(b)) return;
   resetInput(); clearDoor();
-  if (!b.det){ b.det=detailBuilding(b); b.g.add(b.det); } hide(b,true); b.det.visible=true;
+  if (!b.det){ b.det=interior(b); b.g.add(b.det); } hide(b,true); b.det.visible=true;
   const c=Math.cos(b.rot), s=Math.sin(b.rot), v=b.round? -b.w/2+2 : -b.d/2+1.2, x=b.x+(-v*s), y=b.y+(v*c);
   inside=b; floorN=0; walkPos={x, y, z:b.pad_z+.2};
   yaw = b.rot; pitch = -0.05; if (mode==='fly') setMode('walk'); else mode==='guide' && setMode('walk');
-  renderFloor(); inspectBuilding(b);
+  renderFloor(); inspectBuilding(b); $('right').classList.add('collapsed');
 }
 function exitBuilding(silent){
   if (!inside) return; const b=inside; inside=null; floorN=0; $('floor').style.display='none';
-  if (!silent){ const c=Math.cos(b.rot), s=Math.sin(b.rot), v=-(b.round?b.w/2:b.d/2)-3; walkPos={x:b.x-v*s, y:b.y+v*c, z:hAt(b.x-v*s, b.y+v*c)}; yaw=b.rot+Math.PI; }
+  if (!silent){ const c=Math.cos(b.rot), s=Math.sin(b.rot), v=-(b.round?b.w/2:b.d/2)-3; walkPos={x:b.x-v*s, y:b.y+v*c, z:0}; walkPos.z=groundAt(walkPos.x,walkPos.y).z; yaw=face=b.rot+Math.PI+1.1; arm=9; vel.x=vel.y=0; }   // look along the front: straight ahead, the wall leaves the camera no room behind you
 }
 function renderFloor(){
   const b=inside; if (!b){ $('floor').style.display='none'; return; }
@@ -1079,24 +1187,36 @@ function renderFloor(){
   $('floor').querySelectorAll('[data-f]').forEach(el=>el.onclick=()=>{ floorN=+el.dataset.f; const r=b.plan[floorN].rooms[0]; const [u,v]=[(r.u0+r.u1)/2,(r.v0+r.v1)/2], c=Math.cos(b.rot), s=Math.sin(b.rot); walkPos.x=b.x+u*c-v*s; walkPos.y=b.y+u*s+v*c; renderFloor(); });
   $('f-exit').onclick = () => exitBuilding();
 }
+function showBench(){
+  const on = mode!=='fly' && !studySession && scenIdx>=2 && bench.list.some(b=>Math.hypot(b.x-walkPos.x,b.y-walkPos.y)<150);
+  if (on===bench.root.visible) return; if (on) bench.build(); bench.root.visible=on; nature.refresh();
+  for (const b of bench.list) hide(b, on || !!b.det?.visible);
+}
 function updateLOD(){
   for (const b of T.buildings){ if (!b.enterable || !inScen(b)) continue;
     const d = Math.hypot(walkPos.x-b.x, walkPos.y-b.y), want = mode!=='fly' && d < 70;
-    if (want && !b.det){ b.det=detailBuilding(b); b.det.visible=false; b.g.add(b.det); }
-    if (b.det && b.det.visible!==want){ b.det.visible=want; hide(b,want); } }
+    if (want && !b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); }
+    if (b.det && b.det.visible!==want){ b.det.visible=want; hide(b, want || bench.root.visible&&bench.has(b)); } }
 }
 const fwd = new THREE.Vector3();
+/** Where the camera behind the walker may not be: under the ground, in a wall, a roof, a post or a trunk. */
+function camSolid(sx, z, sz){
+  const [x,y]=M(sx,sz); if (z < meshAt(x,y)+.3 || z < walkPos.z+3 && (bench.solid(x,y,.2,true) || nature.trunk(x,y)) || bench.roofed(x,y,z)) return true;
+  for (const b of T.buildings){ if (b.ground || b.open_sides || b.roof==='panel' || Math.abs(x-b.x)>b.w+1 || Math.abs(y-b.y)>b.w+1 || !inScen(b)) continue; const [u,v]=local(b,x,y), top=b.pad_z+b.storeys*b.storey_h+1.2;
+    if (z<top && (b.round? Math.hypot(u,v)<b.w/2+.35 : Math.abs(u)<b.w/2+.35 && Math.abs(v)<b.d/2+.35)) return true; }
+  return false;
+}
 let lastHere=0;
 function stepWalk(dt){
-  let mvx=0, mvy=0;
+  let mvx=0, mvy=0, moved=0;
   if (mode==='guide' && guide){ const p=T.walk_route.p; const sp=(keys.ShiftLeft?4:1)*1.4*3;
-    let rem = sp*dt; while (rem>0 && guide.i<p.length-1){ const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1], L_=Math.hypot(x1-x0,y1-y0), left=(1-guide.t)*L_;
+    let rem = moved = sp*dt; while (rem>0 && guide.i<p.length-1){ const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1], L_=Math.hypot(x1-x0,y1-y0), left=(1-guide.t)*L_;
       if (rem<left){ guide.t+=rem/L_; rem=0; } else { rem-=left; guide.i++; guide.t=0; } }
     if (guide.i>=p.length-1){ guide=null; setMode('walk'); $('prompt').style.display='block'; $('prompt').textContent='You have arrived at the ceremonial bench.'; setTimeout(()=>$('prompt').style.display='none',4000); }
-    else { const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1]; walkPos.x=x0+(x1-x0)*guide.t; walkPos.y=y0+(y1-y0)*guide.t; const ty=Math.atan2(y1-y0, x1-x0)-Math.PI/2; let dy=ty-yaw; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); yaw+=dy*Math.min(1,dt*2); } }
+    else { const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1]; walkPos.x=x0+(x1-x0)*guide.t; walkPos.y=y0+(y1-y0)*guide.t; const ty=Math.atan2(y1-y0, x1-x0)-Math.PI/2; let dy=ty-yaw; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); yaw+=dy*Math.min(1,dt*2); face+=wrap(ty-face)*Math.min(1,dt*6); } }
   else {
     const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y, s_=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;
-    if (keys.KeyQ) yaw+=dt*1.6; if (keys.KeyR) yaw-=dt*1.6;
+    if (keys.KeyQ) yaw+=dt*1.6; if (keys.KeyR) yaw-=dt*1.6; if (keys.KeyQ||keys.KeyR) lookedAt=performance.now();
     const sp = (keys.ShiftLeft||keys.ShiftRight||Math.hypot(joy.x,joy.y)>.95 ? 5.5 : 1.6) * (inside?0.8:1);
     // yaw 0 faces map north; forward vector in map = (-sin yaw, cos yaw)
     mvx = (f*-Math.sin(yaw) + s_*Math.cos(yaw))*sp*dt; mvy = (f*Math.cos(yaw) + s_*Math.sin(yaw))*sp*dt;
@@ -1112,26 +1232,34 @@ function stepWalk(dt){
       $('here').textContent=study.site.name+' · synthetic study';
       return;
     }
-    if (mvx||mvy){ const nx=walkPos.x+mvx, ny=walkPos.y+mvy;
-      if (!blocked(nx,ny)){ walkPos.x=nx; walkPos.y=ny; } else if (!blocked(nx,walkPos.y)) walkPos.x=nx; else if (!blocked(walkPos.x,ny)) walkPos.y=ny; }
+    const push=Math.max(1,Math.hypot(f,s_)), k=dt>0?1/(push*dt):0; ease(vel, mvx*k, mvy*k, dt);
+    moved = walk(walkPos, vel, dt, blocked(walkPos.x,walkPos.y) ? ()=>false : blocked);   // whoever starts inside something may walk out of it
+    if (moved>.1*dt) face += wrap(Math.atan2(-vel.x,vel.y)-face)*Math.min(1,dt*9);
+    walked = f>.3 && moved>.1*dt ? walked+dt*1000 : 0; yaw = trail(yaw, face, dt, walked, performance.now()-lookedAt);
   }
   walkPos.x=Math.max(5,Math.min(TR.width-5,walkPos.x)); walkPos.y=Math.max(5,Math.min(TR.height-5,walkPos.y));
   const g = groundAt(walkPos.x, walkPos.y); const target=g.z;
   walkPos.z += (target-walkPos.z)*Math.min(1, dt*10);
   if (g.b && !inside && g.b.det){ inside=g.b; floorN=0; renderFloor(); } else if (!g.b && inside){ inside=null; renderFloor(); }
   const [sx,sz]=S(walkPos.x,walkPos.y); camera.position.set(sx, walkPos.z+EYE, sz);
-  // outdoors the view stands 3.2 m (4.6 m on a tall screen) behind the figure so the visitor sees it; indoors (close walls) it stays first person
-  visitor.visible=!inside;
-  if (visitor.visible){ visitor.position.set(sx, walkPos.z, sz); visitor.rotation.y=yaw;
-    const back=camera.aspect<1?4.6:3.2, bx=sx+Math.sin(yaw)*back, bz=sz+Math.cos(yaw)*back, [mx,my]=M(bx,bz); camera.position.set(bx, Math.max(walkPos.z+EYE+.6, hAt(mx,my)+.8), bz); }
-  fwd.set(-Math.sin(yaw)*Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw)*Math.cos(pitch)); camera.lookAt(camera.position.clone().add(fwd));
+  if (dt>0) speed += (Math.min(6,moved/dt)-speed)*Math.min(1,dt*10); phase += moved/stride(speed)*Math.PI*2;
+  // outdoors the view stays low behind the right shoulder and comes closer where a wall, post, trunk or slope is in the way; on tall screens it is the left shoulder, clear of the joystick; indoors it is first person
+  const tilt = inside ? pitch : Math.max(-1.1, Math.min(.5, pitch-.07)); fwd.set(-Math.sin(yaw)*Math.cos(tilt), Math.sin(tilt), -Math.cos(yaw)*Math.cos(tilt));
+  if (!inside){
+    visitor.position.set(sx, walkPos.z, sz); visitor.rotation.y=face; pose(gait(phase, speed));
+    const tall=camera.aspect<1, side=tall?-.32:.42, back=tall?4.8:4.3, from=[sx+Math.cos(yaw)*side, walkPos.z+1.52, sz-Math.sin(yaw)*side], to=from.map((c,i)=>c-fwd.getComponent(i)*back);
+    const free=clearArm(from,to,camSolid)*back; arm = arm>free ? free : arm+(free-arm)*Math.min(1,dt*3);
+    camera.position.set(from[0]-fwd.x*arm, from[1]-fwd.y*arm, from[2]-fwd.z*arm);
+  }
+  visitor.visible = !inside && arm>.8;
+  camera.lookAt(fwd.add(camera.position));
   nearDoor=null;
   if (!inside) for (const b of T.buildings){ if (!b.enterable || !inScen(b)) continue; const [u,v]=local(b,walkPos.x,walkPos.y);
     const dd = b.round ? Math.abs(Math.hypot(u,v)-b.w/2) : (Math.abs(u)<2.5 ? Math.abs(v+b.d/2) : 99); if (dd<4){ nearDoor=b; break; } }
   $('prompt').style.display = nearDoor ? 'block':'none'; if (nearDoor){ $('prompt').textContent = (mobile?'Tap ':'Press E or tap ')+'to enter: '+nearDoor.label; $('prompt').onclick=()=>enterBuilding(nearDoor); $('prompt').style.pointerEvents='auto'; }
   const now=performance.now(); if (now-lastHere>400){ lastHere=now; const par=fNear('parcels',walkPos.x,walkPos.y)[0], ter=fNear('territories',walkPos.x,walkPos.y)[0];
     $('here').textContent = `${fmt(walkPos.z*3.28084)} ft · ${fmt(slopeAt(walkPos.x,walkPos.y))} % · ${inside? inside.label+(inside.storeys>1?' · '+(floorN?'level '+(floorN+1):'ground'):'') : par? 'parcel '+par.p.apn : 'outside the ranch'}${ter&&!inside?' · '+ter.p.letter+' '+ter.p.name:''}`;
-    updateLOD(); sendPresence(); drawMini(); }
+    showBench(); updateLOD(); sendPresence(); drawMini(); }
 }
 
 // ------------------------------------------------------------------ minimap
@@ -1242,7 +1370,7 @@ function frame(now){
     const [mx,my]=M(camera.position.x,camera.position.z); const g=hAt(mx,my)+8; if (camera.position.y<g) camera.position.y=g;
     const d=camera.position.distanceTo(fly.target); markers.visible = d>350 && d<2600; markersFar.visible = d>=2600;
     if (now-lastHere>500){ lastHere=now; drawMini(); }
-  } else { markers.visible=markersFar.visible=false; stepWalk(dt); }
+  } else { markers.visible=markersFar.visible=false; stepWalk(dt); nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   renderer.render(scene, camera); requestAnimationFrame(frame);
 }
 
@@ -1295,7 +1423,7 @@ if(mapDestination){const b=T.buildings.find(b=>b.id===mapDestination.id);setMode
 void configureStudies();
 $('loading').style.display='none'; const READY = performance.now();
 requestAnimationFrame(frame);
-window.__twin = {renderer, scene, visitor, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, get mode(){return mode}, get walkPos(){return walkPos}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
+window.__twin = {renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;lookedAt=performance.now();}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
 }
 </script>
 </body>
