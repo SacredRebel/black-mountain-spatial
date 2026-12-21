@@ -216,6 +216,7 @@ import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 import {characterFromHash,visitorLook,buildVisitor} from './visitor.mjs';
 import {L59,architectureContext,captureReturn,resolveReturn} from './l59-map-context.mjs';
 import {captureView,restoreView,resolveDestination} from './geographic-context.mjs';
+import {worldsDestination,resolveWorldsReturn} from './worlds-transition.mjs';
 const T0 = performance.now();
 {
 const $ = id => document.getElementById(id);
@@ -763,7 +764,7 @@ function inspectBuilding(b){
    <dt>Permit path</dt><dd>${esc(b.permit_path)}</dd>${svc(b)}${b.rooms.length?`<dt>Rooms</dt><dd>${esc(b.rooms.join(', '))}</dd>`:''}</dl>
    ${b.vhfhsz?'<span class="chip warn">Very High fire zone: Ch. 7A materials, 100-ft fuel modification</span>':''}${b.landslide?'<span class="chip warn">On a mapped landslide deposit: geotechnical study first</span>':''}${b.oak?'<span class="chip warn">Sits in mapped oak woodland: Tree Protection review</span>':''}
    <div class="small" style="margin-top:6px">Conceptual massing placed by script on the territory's gentle ground — not a design, not surveyed, not entitled.</div></div>
-   ${b.enterable?'<button class="btn gold" id="b-enter">Walk inside massing</button>':''} <button class="btn" id="b-note">Add a note here</button>`;
+   ${b.enterable?'<button class="btn gold" id="b-enter">Walk inside massing</button>':''} <button class="btn" id="b-note">Add a note here</button> <a class="btn" id="b-worlds">Open in Lemuria Worlds (concept context)</a>`;
   const arch=architectureContext(b,L59);
    const panel=document.createElement('div'); panel.className='card'; panel.id='l59-architecture';
    const heading=document.createElement('h3'); heading.textContent='L59 architecture · territory reference'; panel.append(heading);
@@ -773,6 +774,10 @@ function inspectBuilding(b){
    const study=document.createElement('button');study.type='button';study.className='btn';study.textContent='Browse separate unplaced model studies';study.onclick=()=>{if(!$('study-ui').hidden){$('study-ui').open=true;$('study-destination').focus();}else{study.textContent='Study pack unavailable; massing retained';}};panel.append(study);$('b-ins').append(panel);
    if (b.enterable) $('b-enter').onclick = () => enterBuilding(b);
   $('b-note').onclick = () => { if (inScen(b)) openNote(b.x, b.y, b.id); };
+  const worlds=$('b-worlds');
+  const destination=()=>worldsDestination(T,SCN[scenIdx],b.id,inside===b?'inside':mode==='walk'?'walk':'inspect',characterFromHash(location.hash)?location.hash:'');
+  const href=destination(); if(href)worlds.href=href;else worlds.hidden=true;
+  worlds.addEventListener('click',e=>{const url=destination();if(!url){e.preventDefault();return;}worlds.href=url;});
   showTab('ins');
 }
 function showTab(k){ for (const t of ['ins','met','not','dat','ask']){ $('t-'+t).setAttribute('aria-selected', t===k); $('b-'+t).hidden = t!==k; } $('right').classList.remove('collapsed'); if(k==='ask') resetGuidePanel(); }
@@ -1289,9 +1294,12 @@ let si=2; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localS
 const mapParams=new URLSearchParams(location.search);
 const mapKeys=['map-property','map-generated','map-phase','map-object'];
 const mapDestination=mapKeys.every(k=>mapParams.getAll(k).length===1)?resolveDestination(T,Object.fromEntries(mapKeys.map(k=>[k,mapParams.get(k)]))):null;
+const worldReturn=resolveWorldsReturn(T,location.search);
 if(mapDestination)si=SCN.indexOf(mapDestination.scenario);
+else if(worldReturn)si=SCN.indexOf(worldReturn.scenario);
 applyScenario(si); renderPins();
 if(mapDestination){const b=T.buildings.find(b=>b.id===mapDestination.id);setMode('fly');flyTo(b.x,b.y);inspectBuilding(b);}
+else if(worldReturn){const b=T.buildings.find(b=>b.id===worldReturn.building);setMode('fly');if(worldReturn.enter)enterBuilding(b);else{flyTo(b.x,b.y);inspectBuilding(b);}window.__twinArrival={building:b.id,scenario:SCN[si],inside:inside===b};}
 void configureStudies();
 $('loading').style.display='none'; const READY = performance.now();
 requestAnimationFrame(frame);
