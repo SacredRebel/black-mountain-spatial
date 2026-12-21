@@ -118,13 +118,14 @@ export function createNature(host) {
   function field({ geo, material, cell, radius, keep, size, colour, seed, shadow = false }) {
     const n = Math.ceil(radius * 2 / cell), few = n < 40, mesh = new THREE.InstancedMesh(geo, material, n * n), at = new Int32Array(n * n * 2).fill(1 << 30); mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.castShadow = shadow; root.add(mesh);
     mesh.setColorAt(0, C.set('#fff')); let lx = null, ly = null;
-    const f = { reset() { at.fill(1 << 30); lx = null; }, update(x, y) { const cx = Math.floor(x / cell), cy = Math.floor(y / cell); if (cx === lx && cy === ly) return; lx = cx; ly = cy; let changed = few, count = 0;
-      for (let j = cy - (n >> 1); j < cy - (n >> 1) + n; j++) for (let i = cx - (n >> 1); i < cx - (n >> 1) + n; i++) { let k = mod(j, n) * n + mod(i, n); if (!few) { if (at[k * 2] === i && at[k * 2 + 1] === j) continue; at[k * 2] = i; at[k * 2 + 1] = j; changed = true; }
-        const px = (i + rand(i, j, seed)) * cell, py = (j + rand(i, j, seed + 1)) * cell, on = rand(i, j, seed + 2) < keep(px, py) && !host.bare(px, py); if (few) { if (!on) continue; k = count++; }   // sparse fields are packed, so empty cells cost nothing
+    const f = { reset() { at.fill(1 << 30); lx = null; }, update(x, y, budget = 1e9) { const cx = Math.floor(x / cell), cy = Math.floor(y / cell); if (cx === lx && cy === ly) return 0; lx = cx; ly = cy; let changed = few, count = 0, wrote = 0;
+      // past the budget the rest is planted on the next frames
+      cells: for (let j = cy - (n >> 1); j < cy - (n >> 1) + n; j++) for (let i = cx - (n >> 1); i < cx - (n >> 1) + n; i++) { let k = mod(j, n) * n + mod(i, n); if (!few) { if (at[k * 2] === i && at[k * 2 + 1] === j) continue; if (wrote >= budget) { lx = null; break cells; } at[k * 2] = i; at[k * 2 + 1] = j; changed = true; }
+        wrote++; const px = (i + rand(i, j, seed)) * cell, py = (j + rand(i, j, seed + 1)) * cell, on = rand(i, j, seed + 2) < keep(px, py) && !host.bare(px, py); if (few) { if (!on) continue; k = count++; }   // sparse fields are packed, so empty cells cost nothing
         const s = on ? size(i, j) : 0, [sx, sz] = S(px, py);
         M4.compose(P.set(sx, on ? heightAt(px, py) : -9999, sz), Q.setFromAxisAngle(Y, rand(i, j, seed + 3) * 6.283), K.set(s, s * (.8 + rand(i, j, seed + 4) * .45), s)); mesh.setMatrixAt(k, M4); if (on) mesh.setColorAt(k, colour(C, px, py, rand(i, j, seed + 5))); }
       if (few) mesh.count = count;
-      if (changed) { mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; } } };
+      if (changed) { mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; } return wrote; } };
     fields.push(f); return f;
   }
   const patch = (x, y) => { const f = (a, b) => rand(a, b, 77), u = x / 19, v = y / 19, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j; return (f(i, j) * (1 - a) + f(i + 1, j) * a) * (1 - b) + (f(i, j + 1) * (1 - a) + f(i + 1, j + 1) * a) * b; };
@@ -162,6 +163,8 @@ export function createNature(host) {
   const sunDir = new THREE.Vector3(-.80, .47, -.42).normalize(), HAZE = new THREE.Color('#dccdb0'), sun = host.sun, hemi = host.hemi, fly = { pos: sun.position.clone(), color: sun.color.clone(), intensity: sun.intensity, sky: hemi.color.clone(), ground: hemi.groundColor.clone(), hemi: hemi.intensity, fog: scene.fog.color.clone() };
   const span = compact ? 22 : 30, map = compact ? 1024 : 1536; scene.add(sun.target);
   Object.assign(sun.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 1, far: 260 }); sun.shadow.mapSize.set(map, map); sun.shadow.bias = -.00025; sun.shadow.normalBias = .04; sun.shadow.autoUpdate = false;
+  // the sun always casts: switching that on at the first step recompiled every lit shader (a 1 s freeze). From the air the map is redrawn once with nothing in reach, so it shades nothing.
+  sun.castShadow = true;
   const dome = new THREE.Mesh(new THREE.SphereGeometry(19000, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { uSun: { value: sunDir }, uHaze: { value: HAZE }, uTime: U.uTime, uGrain: U.uGrain },
     vertexShader: 'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: `varying vec3 d; uniform vec3 uSun,uHaze; uniform float uTime; uniform sampler2D uGrain;
@@ -176,7 +179,7 @@ void main(){ vec3 n=normalize(d); float h=max(0.,n.y), s=max(0.,dot(n,uSun));
   const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), sunDir).normalize(), up = new THREE.Vector3().crossVectors(sunDir, right);
   let turn = 0, active = false;
   function light(on) {
-    dome.visible = on; host.sky.visible = !on; sun.castShadow = on; U.uWalk.value = on ? 1 : 0;
+    dome.visible = on; host.sky.visible = !on; sun.shadow.needsUpdate = true; U.uWalk.value = on ? 1 : 0;
     sun.color.set(on ? '#ffd9a3' : fly.color); sun.intensity = on ? 3.2 : fly.intensity; hemi.color.set(on ? '#c6d6e6' : fly.sky); hemi.groundColor.set(on ? '#a08762' : fly.ground); hemi.intensity = on ? 2.3 : fly.hemi;
     scene.fog.color.copy(on ? HAZE : fly.fog); if (!on) { sun.position.copy(fly.pos); sun.target.position.set(0, 0, 0); sun.target.updateMatrixWorld(); }
   }
@@ -187,7 +190,7 @@ void main(){ vec3 n=normalize(d); float h=max(0.,n.y), s=max(0.,dot(n,uSun));
     refresh() { swapped = []; tx = null; for (const f of fields) f.reset(); },
     trunk(x, y) { for (const [a, b, r] of trunks) if (Math.abs(x - a) < r && Math.hypot(x - a, y - b) < r) return true; return false; },
     update(x, y, z, dt) {
-      if (!active) return; U.uTime.value += dt; const [sx, sz] = S(x, y); U.uEye.value.set(sx, z, sz); for (const f of fields) f.update(x, y); if (tx === null || Math.hypot(x - tx, y - ty) > 9) placeTrees(x, y);
+      if (!active) return; U.uTime.value += dt; const [sx, sz] = S(x, y); U.uEye.value.set(sx, z, sz); let work = 2500; for (const f of fields) if (work > 0) work -= f.update(x, y, work);   // a fresh field is planted over a few frames, not in one long one if (tx === null || Math.hypot(x - tx, y - ty) > 9) placeTrees(x, y);
       // the shadow square moves in whole texels, otherwise every edge would crawl
       const px = span * 2 / map, c = P.set(sx, z, sz), a = Math.round(c.dot(right) / px) * px, b = Math.round(c.dot(up) / px) * px, along = c.dot(sunDir);
       if (turn++ % 2 === 0) { sun.target.position.copy(right).multiplyScalar(a).addScaledVector(up, b).addScaledVector(sunDir, along); sun.position.copy(sun.target.position).addScaledVector(sunDir, 130); sun.target.updateMatrixWorld(); sun.shadow.needsUpdate = true; }

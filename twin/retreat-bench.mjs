@@ -192,7 +192,8 @@ export function createBench(host) {
     for (let i = 0; i < 60; i++) { const a = i / 60 * 6.283, x = fx + Math.cos(a) * (fr + .15), y = fy + Math.sin(a) * (fr + .15); if (!lines.some(([h, p]) => p.some(q => Math.hypot(q[0] - x, q[1] - y) < h + .3))) box('stone', .92, .34, .34, ...at(x, y, .06), 0, a + Math.PI / 2); }
   }
 
-  const onPath = (x, y, more) => lines.some(([h, p]) => p.some(q => Math.abs(q[0] - x) < h + 1 && Math.abs(q[1] - y) < h + 1 && Math.hypot(q[0] - x, q[1] - y) < h + more));
+  const extent = p => p.box ??= p.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [1e9, 1e9, -1e9, -1e9]);
+  const onPath = (x, y, more) => lines.some(([h, p]) => { const b = extent(p), r = h + Math.max(1, more); return x > b[0] - r && x < b[2] + r && y > b[1] - r && y < b[3] + r && p.some(q => Math.abs(q[0] - x) < h + 1 && Math.abs(q[1] - y) < h + 1 && Math.hypot(q[0] - x, q[1] - y) < h + more); });
   const near = (set, x, y, hit) => { if (root.visible) for (const e of set) { const dx = x - e.b.x, dy = y - e.b.y; if (Math.abs(dx) > e.r || Math.abs(dy) > e.r) continue; const c = Math.cos(e.b.rot), s = Math.sin(e.b.rot); if (hit(e, dx * c + dy * s, dx * s - dy * c)) return true; } return false; };
   return {
     list, root, has: b => list.includes(b),
