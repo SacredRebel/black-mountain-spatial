@@ -215,6 +215,7 @@ import {readStudyPack, studyPackURL} from './study-pack.mjs';
 import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 import {characterFromHash,visitorLook,buildVisitor} from './visitor.mjs';
 import {L59,architectureContext,captureReturn,resolveReturn} from './l59-map-context.mjs';
+import {captureView,restoreView,resolveDestination} from './geographic-context.mjs';
 const T0 = performance.now();
 {
 const $ = id => document.getElementById(id);
@@ -857,8 +858,13 @@ function leaveStudy(message='Returned to recorded terrain.') {
   $('study-status').textContent=message;
   if (session.entered) {
      const saved=resolveReturn(T,SCN[scenIdx],session.returnTo);
-     if(saved){setMode('fly');flyTo(saved.x,saved.y);inspectBuilding(T.buildings.find(b=>b.id===saved.id));}
+     const view=restoreView(T,SCN[scenIdx],session.view);
+     flyAnim=null; guide=null;
+     if(view?.mode==='fly'){setMode('fly');camera.position.fromArray(view.camera);fly.target.fromArray(view.target);fly.update();}
+     else if(view?.mode==='walk'){startWalk(view.x,view.y);yaw=view.yaw;pitch=view.pitch;}
+     else if(saved){setMode('fly');flyTo(saved.x,saved.y);}
      else startWalk(T.spawn.x,T.spawn.y,T.spawn.heading);
+     if(saved)inspectBuilding(T.buildings.find(b=>b.id===saved.id));
    }
 }
 function usesSoftwareGraphics() {
@@ -903,14 +909,16 @@ async function configureStudies() {
       if (!site) return;
       if (studySession) leaveStudy();
       const request=++studyRequest;
-      studySession={entered:false,returnTo:captureReturn(T,SCN[scenIdx],$('b-ins').querySelector('[data-guide-object]')?.dataset.guideObject)};
+      studySession={entered:false,returnTo:captureReturn(T,SCN[scenIdx],$('b-ins').querySelector('[data-guide-object]')?.dataset.guideObject),
+        view:captureView(T,SCN[scenIdx],{mode,camera:camera.position.toArray(),target:fly.target.toArray(),inside:!!inside,x:walkPos.x,y:walkPos.y,yaw,pitch})};
       clearStudyInteraction();
       $('study-enter').disabled=true;
       $('study-return').hidden=false;
       $('study-status').textContent='Verifying ' + site.name + '…';
       const quality=$('study-quality').value;
       const compact=quality==='compact'||quality==='auto'&&(mobile||usesSoftwareGraphics());
-      const ready=await studies.enter(pack,site,compact);
+      let ready=false;
+      try{ready=await studies.enter(pack,site,compact);}catch{ /* Preserve the map when the optional study fails. */ }
       if (request!==studyRequest) return;
       if (!ready) {
         leaveStudy('Study unavailable. The landscape remains available. Select Visit to retry.');
@@ -959,9 +967,9 @@ function startWalk(x, y, heading){
   exitBuilding(true);
   walkPos = {x, y, z:hAt(x,y)}; yaw = heading!=null ? -heading*Math.PI/180 : yaw; pitch = 0; guide=null; setMode('walk');
 }
-$('m-fly').onclick = () => { if (studySession) leaveStudy(); guide=null; setMode('fly'); };
+$('m-fly').onclick = () => { if (studySession) {leaveStudy();if(mode==='fly')return;} guide=null; setMode('fly'); };
 $('m-walk').onclick = () => { if (mode==='walk') return; const [mx,my]=M(fly.target.x, fly.target.z); startWalk(mode==='fly'?mx:walkPos.x, mode==='fly'?my:walkPos.y); };
-$('m-guide').onclick = () => { const p=T.walk_route.p; startWalk(p[0][0],p[0][1]); setMode('guide'); guide={i:0,t:0}; };
+$('m-guide').onclick = () => { if(studySession)leaveStudy();const p=T.walk_route.p; startWalk(p[0][0],p[0][1]); setMode('guide'); guide={i:0,t:0}; };
 $('tours').innerHTML += T.tours.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');
 $('tours').onchange = e => { const t=T.tours[+e.target.value]; e.target.value=''; if(!t) return; if (mode==='fly'){ flyTo(t.at[0],t.at[1]); } else startWalk(t.at[0],t.at[1],t.heading); };
 let flyAnim=null;
@@ -1278,7 +1286,13 @@ if(location.hash==='#perf'){
 }
 
 let si=2; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
-applyScenario(si); renderPins(); void configureStudies();
+const mapParams=new URLSearchParams(location.search);
+const mapKeys=['map-property','map-generated','map-phase','map-object'];
+const mapDestination=mapKeys.every(k=>mapParams.getAll(k).length===1)?resolveDestination(T,Object.fromEntries(mapKeys.map(k=>[k,mapParams.get(k)]))):null;
+if(mapDestination)si=SCN.indexOf(mapDestination.scenario);
+applyScenario(si); renderPins();
+if(mapDestination){const b=T.buildings.find(b=>b.id===mapDestination.id);setMode('fly');flyTo(b.x,b.y);inspectBuilding(b);}
+void configureStudies();
 $('loading').style.display='none'; const READY = performance.now();
 requestAnimationFrame(frame);
 window.__twin = {renderer, scene, visitor, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, get mode(){return mode}, get walkPos(){return walkPos}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
