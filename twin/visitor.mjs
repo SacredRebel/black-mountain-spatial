@@ -35,23 +35,49 @@ export function visitorLook(card) {
   return { body, skin: c.skin, hair: c.hair, outfit: c.outfit, eyes: c.eyes, shoulders: body === 'aarav' ? 1.15 : 0.92, longHair: body === 'ananya' };
 }
 
-/** A low-poly figure about 1.78 m tall, standing at the origin and facing -z (a handful of meshes, no model download). */
+/** A jointed figure about 1.78 m tall, standing at the origin and facing -z: no model download. poseVisitor moves it. */
 export function buildVisitor(THREE, look) {
   const g = new THREE.Group(); g.name = 'visitor'; g.userData.body = look.body;
-  const mat = hex => new THREE.MeshStandardMaterial({ color: hex, roughness: .85 });
-  const outfit = mat(look.outfit), skin = mat(look.skin), legs = mat(new THREE.Color(look.outfit).multiplyScalar(.62));
-  const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; };
-  const torso = add(new THREE.CapsuleGeometry(.19, .46, 3, 10), outfit, 0, 1.13, 0); torso.scale.set(look.shoulders, 1, .72);
-  const legG = new THREE.CylinderGeometry(.075, .065, .74, 7);
-  add(legG, legs, -.095, .37, 0); add(legG, legs, .095, .37, 0);
-  const armG = new THREE.CapsuleGeometry(.055, .5, 2, 6), ax = .19 * look.shoulders + .07;
-  add(armG, outfit, -ax, 1.12, 0).rotation.z = -.06; add(armG, outfit, ax, 1.12, 0).rotation.z = .06;
-  add(new THREE.SphereGeometry(.12, 12, 9), skin, 0, 1.66, 0);
+  const mat = (hex, roughness = .85) => new THREE.MeshStandardMaterial({ color: hex, roughness }), shade = k => new THREE.Color(look.outfit).multiplyScalar(k);
+  const top = mat(look.outfit), skin = mat(look.skin, .65), cloth = mat(look.legs ?? shade(.5)), dark = mat('#2c241d');
+  const joint = (parent, x, y, z) => { const o = new THREE.Group(); o.position.set(x, y, z); parent.add(o); return o; };
+  const add = (parent, geo, m, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); parent.add(o); return o; };
+  const ball = new THREE.SphereGeometry(1, 14, 10), limb = (r0, r1, len) => { const c = new THREE.CylinderGeometry(r0, r1, len, 10); c.translate(0, -len / 2, 0); return c; };
+  const w = look.shoulders, hips = joint(g, 0, .95, 0), spine = joint(hips, 0, .04, 0), j = { hips, spine };
+  add(hips, ball, cloth, 0, -.01, 0, .155 * Math.sqrt(1 / w), .115, .105);
+  // chest, waist and hem from one profile, flattened front to back
+  const profile = [[.198, -.14], [.174, -.04], [.136, .10], [.146, .22], [.176, .34], [.186, .40], [.180, .44], [.150, .48], [.100, .51], [.060, .545], [.050, .56]].map(([r, y]) => new THREE.Vector2(r * (y > .15 ? w : 1), y));
+  add(spine, new THREE.LatheGeometry(profile, 18), top, 0, 0, 0, 1, 1, .66).material.side = THREE.DoubleSide;
+  add(spine, limb(.046, .05, .12), skin, 0, .64, .004);
+  const head = joint(spine, 0, .64, 0); j.head = head;
+  add(head, ball, skin, 0, .10, 0, .078, .105, .095); add(head, ball, skin, 0, .045, -.018, .058, .062, .07);
+  add(head, ball, skin, 0, .085, -.095, .013, .022, .018);
+  for (const s of [-1, 1]) add(head, ball, skin, s * .079, .09, .008, .012, .026, .018);
   if (look.hair) {
-    add(new THREE.SphereGeometry(.128, 12, 7, 0, Math.PI * 2, 0, Math.PI * .52), mat(look.hair), 0, 1.675, .006);
-    if (look.longHair) add(new THREE.BoxGeometry(.22, .3, .07), mat(look.hair), 0, 1.5, .09);
+    const hair = mat(look.hair, .95);
+    add(head, new THREE.SphereGeometry(1, 16, 10, 0, Math.PI * 2, 0, Math.PI * .56), hair, 0, .108, .010, .088, .112, .106).rotation.x = .28;
+    if (look.longHair) add(head, ball, hair, 0, -.01, .062, .082, .17, .05);
   }
-  if (look.eyes) { const eG = new THREE.SphereGeometry(.018, 6, 4), eM = mat(look.eyes); add(eG, eM, -.042, 1.68, -.112); add(eG, eM, .042, 1.68, -.112); }
-  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  if (look.eyes) for (const s of [-1, 1]) add(head, ball, mat(look.eyes, .3), s * .031, .108, -.084, .010, .008, .008);
+  for (const [side, s] of [['L', -1], ['R', 1]]) {
+    const thigh = joint(hips, s * .088, 0, 0), shin = joint(thigh, 0, -.43, 0), foot = joint(shin, 0, -.45, 0);
+    add(thigh, limb(.086, .058, .43), cloth); add(shin, ball, cloth, 0, 0, 0, .058, .058, .058); add(shin, limb(.058, .042, .42), cloth);
+    add(foot, ball, dark, 0, -.028, -.045, .046, .042, .125);
+    const arm = joint(spine, s * (.168 * w + .004), .415, 0), fore = joint(arm, 0, -.28, 0);
+    add(arm, ball, top, 0, 0, 0, .060, .058, .060); add(arm, limb(.056, .046, .28), top); add(fore, ball, top, 0, 0, 0, .045, .045, .045);
+    add(fore, limb(.040, .029, .24), skin); add(fore, ball, skin, 0, -.285, -.006, .022, .055, .036); arm.rotation.z = s * .1;
+    Object.assign(j, { ['thigh' + side]: thigh, ['shin' + side]: shin, ['foot' + side]: foot, ['arm' + side]: arm, ['fore' + side]: fore });
+  }
+  g.userData.joints = j; g.traverse(o => { if (o.isMesh) o.castShadow = true; });
   return g;
+}
+
+/** Sets the joints from walk-motion's gait(). */
+export function poseVisitor(g, p) {
+  const j = g.userData.joints; if (!j) return;
+  for (const [side, leg, arm] of [['L', p.left, p.armL], ['R', p.right, p.armR]]) {
+    j['thigh' + side].rotation.x = leg.hip; j['shin' + side].rotation.x = -leg.knee; j['foot' + side].rotation.x = leg.ankle;
+    j['arm' + side].rotation.x = arm; j['fore' + side].rotation.x = p.elbow;
+  }
+  j.hips.position.y = .95 - p.drop; j.spine.rotation.set(-p.lean, p.twist, 0); j.head.rotation.set(p.lean, -p.twist, 0);
 }
