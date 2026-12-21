@@ -23,6 +23,7 @@ const T={buildings:[b],drives:[],scenarios:SCN.map(name=>({name}))};
 const elements={};const $=id=>elements[id]??=({style:{},classList:{add(){},remove(){}},firstChild:{style:{}}});
 const vel={x:0,y:0},nature={refresh(){}},showBench=()=>{},meshAt=()=>0,groundAt=()=>({z:0});let face=0,phase=0,speed=0,arm=0,walked=0,lookedAt=0,flown=false;
 const document={querySelectorAll(){return []}},batchMeshes=[];
+const L={},ARRIVAL=[50,60,0],ranchHas=(L,x,y)=>x<100;   // the stub ranch is everything west of x=100
 const esc=x=>x,scenarioTitle=x=>x.name,inScen=b=>SCN.indexOf(b.scenario)<=scenIdx;
 let exited=0,entered=0;
 const exitBuilding=()=>{exited++;inside=null;floorN=0};
@@ -36,3 +37,4 @@ verify('invalid scenario ignored','applyScenario(99);return scenIdx===1&&b.g.vis
 verify('interruption clears held movement','resetInput();return keys.KeyW===false&&joy.id===null&&joy.x===0&&joy.y===0&&drag===null&&down===null;');
 verify('guided movement stops on interruption','mode="guide";guide={i:1};interruptWalk();return mode==="walk"&&guide===null&&keys.KeyW===false;');
 verify('startWalk clears previous interior','inside=b;floorN=1;startWalk(2,3);return inside===null&&floorN===0&&walkPos.x===2&&walkPos.y===3;');
+verify('a walk asked for off the ranch starts at the arrival','startWalk(500,3);return walkPos.x===50&&walkPos.y===60;');
