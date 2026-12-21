@@ -153,12 +153,16 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 #loading div{width:min(360px,80vw);text-align:center}
 #prog{height:4px;background:var(--line);border-radius:2px;margin-top:12px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:var(--gold)}
 #joy{position:fixed;left:24px;bottom:110px;width:120px;height:120px;border-radius:50%;border:2px solid rgba(239,232,214,.35);background:rgba(16,26,20,.35);display:none;touch-action:none;z-index:4}
+#jumpb{position:fixed;right:24px;bottom:150px;width:76px;height:76px;border-radius:50%;display:none;touch-action:none;z-index:4;background:rgba(16,26,20,.45);border:2px solid rgba(239,232,214,.45)}
+#m-sound{display:none}.walking #m-sound{display:inline-block}
+#found{position:fixed;left:50%;top:18%;transform:translateX(-50%);padding:10px 18px;border:1px solid var(--gold);display:none;z-index:6;pointer-events:none;text-align:center}
 #joy i{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(239,232,214,.55)}
 </style>
 <div id="bottom" class="panel" role="toolbar" aria-label="Modes">
   <button class="btn" id="m-fly" aria-pressed="true">Fly over</button>
   <button class="btn" id="m-walk" aria-pressed="false">Walk</button>
   <button class="btn" id="m-guide" aria-pressed="false" title="Walk the 1.5 km path from the arrival lot to the ceremonial bench">Guided walk</button>
+  <button class="btn" id="m-sound" aria-pressed="true" title="Wind, crickets towards evening and footsteps, made in code (M)">Sound on</button>
   <select id="tours" aria-label="Go to a place"><option value="">Go to…</option></select>
   <button class="btn gold" id="m-note">Add a note</button>
 </div>
@@ -168,6 +172,8 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 <div id="prompt" class="panel"></div>
 <div id="floor" class="panel"></div>
 <div id="joy"><i></i></div>
+<button class="btn" id="jumpb" aria-label="Jump">Jump</button>
+<div id="found" class="panel" role="status" aria-live="polite"></div>
 <div id="loading" class="panel"><div><h1>Black Mountain Ranch</h1><div class="small" id="lmsg">Loading the ground…</div><div id="prog"><i></i></div><p><a style="color:var(--gold)" href="explore.html">Use the text-based explorer instead</a></p></div></div>
 
 <style>
@@ -214,7 +220,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
   .walking #infoBtn{display:block;position:fixed;right:8px;top:192px;background:var(--glass)}
   .walking #right.collapsed{display:none}
   .walking #left.open{top:246px;max-height:calc(100% - 330px)}
-  .walking:has(#right:not(.collapsed),#left.open) :is(#joy,#prompt,#here,#hud){visibility:hidden}
+  .walking:has(#right:not(.collapsed),#left.open) :is(#joy,#jumpb,#prompt,#here,#hud){visibility:hidden}
   .walking #scenDesc{display:block;top:142px;left:8px;right:92px;transform:none;padding:5px 10px;font-size:12px;line-height:1.35;text-align:left}
   .walking #here{top:auto;bottom:66px;font-size:12px;padding:4px 10px}
   .walking #prompt{bottom:100px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px)}
@@ -243,7 +249,8 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {readStudyPack, studyPackURL} from './study-pack.mjs';
 import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 import {characterFromHash,visitorLook,buildVisitor,poseVisitor} from './visitor.mjs';
-import {clearArm,ease,gait,stride,trail,walk,wrap} from './walk-motion.mjs';
+import {clearArm,ease,fall,gait,stride,trail,walk,wrap} from './walk-motion.mjs';
+import {createSound} from './walk-sound.mjs';
 import {createNature} from './walk-nature.mjs';
 import {createBench} from './retreat-bench.mjs';
 import {ARRIVAL,PLANTING} from './retreat-plan.mjs';
@@ -746,7 +753,7 @@ const onRoute=(x,y)=>near(T.walk_route.p,x,y,1.1);
 for (const d of T.drives){ const xs=d.p.map(p=>p[0]), ys=d.p.map(p=>p[1]); d.bb=[Math.min(...xs)-4,Math.min(...ys)-4,Math.max(...xs)+4,Math.max(...ys)+4]; }
 function onDrive(x,y){ for (const d of T.drives){ if (!d.mesh.visible || x<d.bb[0] || y<d.bb[1] || x>d.bb[2] || y>d.bb[3]) continue; if (near(d.p,x,y,3.2)) return true; } return false; }
 function onBuilding(x,y){ for (const b of T.buildings){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w || !inScen(b)) continue; const [u,v]=local(b,x,y); if (b.round? Math.hypot(u,v)<b.w/2+.9 : Math.abs(u)<b.w/2+.9 && Math.abs(v)<b.d/2+.9) return true; } return false; }
-const nature = createNature({THREE, scene, S, heightAt:meshAt, sun, hemi, sky:skyDome, trees, compact:mobile, treeHidden:i=>trees[i].hit, hideFar:(i,on)=>setTree(i,!on),
+const nature = createNature({THREE, scene, S, heightAt:meshAt, sun, hemi, sky:skyDome, trees, compact:mobile, still:matchMedia('(prefers-reduced-motion:reduce)').matches, treeHidden:i=>trees[i].hit, hideFar:(i,on)=>setTree(i,!on),
   farChanged:()=>{ canopy.instanceMatrix.needsUpdate=trunks.instanceMatrix.needsUpdate=true; nearForest(true); }, bare:(x,y)=>onBuilding(x,y)||onDrive(x,y)||onRoute(x,y)||bench.bare(x,y), plantingOn:()=>bench.root.visible});
 nature.planting(PLANTING);
 // territory markers
@@ -921,6 +928,21 @@ fly.enableDamping = true; fly.maxPolarAngle = Math.PI*0.47; fly.minDistance = 25
 { const [ax,az]=S(T.spawn.x-600, T.spawn.y-900); fly.target.set(ax, hAt(T.spawn.x-600,T.spawn.y-900), az); camera.position.set(ax+1600, 2300, az+2400); fly.update(); }
 let mode='fly', yaw=0, pitch=0, walkPos={x:0,y:0,z:0}, keys={}, inside=null, floorN=0, guide=null, run=false;
 const EYE=1.7;
+// game feel: a body that can jump, a head that bobs with the stride and dips on landing, a view that follows the mouse a touch behind,
+// a slightly wider view when running; reduced motion keeps the head still
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches, body={z:0,vz:0,air:false}, sound=createSound();
+let dip=0, fovNow=55, syaw=0, spitch=0, routeYaw=null, duskV=0, touchy=matchMedia('(pointer:coarse)').matches;
+function jump(){ if (mode==='walk' && !inside && !studies?.active && !body.air){ body.vz=4.9; body.air=true; } }
+function say(text, ms=4000){ const f=$('found'); f.textContent=text; f.style.display='block'; clearTimeout(say.t); say.t=setTimeout(()=>f.style.display='none', ms); }
+function setSound(on){ sound.start(); sound.setMuted(!on); $('m-sound').textContent=on?'Sound on':'Sound off'; $('m-sound').setAttribute('aria-pressed', on); }
+// Stroll (F): walks the arrival path from the nearest point at a walking pace while the view stays free; any move key takes over again
+function setStroll(on){
+  if (on){ const p=T.walk_route.p; let i0=0, bd=1e9; for (let i=0;i<p.length-1;i++){ const d=Math.hypot(p[i][0]-walkPos.x,p[i][1]-walkPos.y); if (d<bd){ bd=d; i0=i; } }
+    if (bd>40) return say(`The walking path is ${fmt(bd)} m away. Guided walk starts at its beginning.`);
+    guide={i:i0,t:0}; routeYaw=null; }
+  else guide=null;
+  mode=on?'guide':'walk'; for (const k of ['fly','walk','guide']) $('m-'+k).setAttribute('aria-pressed', mode===k);
+}
 // the visitor's own figure in Walk: appearance only, from the Playground's #character= card; a plain neutral figure without one
 const look=visitorLook(characterFromHash(location.hash)), 
   // without a card the visitor is still a person, not a mannequin
@@ -1069,7 +1091,8 @@ function setMode(m){
   mode=m; fly.enabled = m==='fly'; nearForest(true);
   $('m-fly').setAttribute('aria-pressed', m==='fly'); $('m-walk').setAttribute('aria-pressed', m==='walk'); $('m-guide').setAttribute('aria-pressed', m==='guide');
   $('hud').style.display = m==='fly'?'none':'block'; $('here').style.display = m==='fly'?'none':'block';
-  $('joy').style.display = (m==='walk' && mobile)?'block':'none';
+  $('joy').style.display = (m!=='fly' && mobile)?'block':'none'; $('jumpb').style.display = (m==='walk' && touchy)?'block':'none';
+  if (m==='fly' && camera.fov!==55){ camera.fov=fovNow=55; } body.z=body.vz=0; body.air=false; dip=0;
   scene.fog.near = m==='fly'?2500:350; scene.fog.far = m==='fly'?11000:4500; camera.near = m==='fly'?1:0.1; camera.updateProjectionMatrix();
   visitor.visible=false; vel.x=vel.y=0; speed=0; arm=9; face=yaw;
   const onFoot = m!=='fly' && !studySession;   // study grounds keep their own light and air
@@ -1096,7 +1119,7 @@ $('m-walk').onclick = () => { if (mode==='walk') return;
   // straight from the opening view the walk begins at the retreat bench; whoever has flown somewhere lands there
   if (mode==='fly' && !flown && scenIdx>=2) return startWalk(...ARRIVAL);
   const [mx,my]=M(fly.target.x, fly.target.z); startWalk(mode==='fly'?mx:walkPos.x, mode==='fly'?my:walkPos.y); };
-$('m-guide').onclick = () => { if(studySession)leaveStudy();const p=T.walk_route.p; startWalk(p[0][0],p[0][1]); setMode('guide'); guide={i:0,t:0}; };
+$('m-guide').onclick = () => { if(studySession)leaveStudy();const p=T.walk_route.p; startWalk(p[0][0],p[0][1]); setMode('guide'); guide={i:0,t:0,pace:4.2}; routeYaw=null; };   // the tour's pace; F strolls at 1.6
 $('tours').innerHTML += T.tours.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');
 $('tours').onchange = e => { const t=T.tours[+e.target.value]; e.target.value=''; if(!t) return; if (mode==='fly'){ flyTo(t.at[0],t.at[1]); } else startWalk(t.at[0],t.at[1],t.heading); };
 let flyAnim=null;
@@ -1105,6 +1128,10 @@ addEventListener('keydown', e => {
   if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])') || $('dlg').style.display==='grid') return;
   if (e.repeat && /^(Key[VEN]|Digit[1-4])$/.test(e.code)) return;
   keys[e.code]=true;
+  if (mode!=='fly' && !studySession){ sound.start();
+    if (e.code==='Space'){ e.preventDefault(); if (!e.repeat) jump(); }
+    if (e.code==='KeyF' && !e.repeat) setStroll(mode!=='guide');
+    if (e.code==='KeyM' && !e.repeat) setSound(sound.muted); }
   if (e.code==='KeyV') mode==='fly'?$('m-walk').click():$('m-fly').click();
   if (studySession && e.code==='KeyN') return;
   if (e.code==='KeyE' && nearDoor) enterBuilding(nearDoor); else if (e.code==='KeyE' && inside) exitBuilding();
@@ -1112,12 +1139,16 @@ addEventListener('keydown', e => {
   if (e.code==='KeyN') openNote(walkPos.x, walkPos.y); });
 addEventListener('keyup', e => { keys[e.code]=false; });
 renderer.domElement.addEventListener('click', e => {
+  if (mode!=='fly') sound.start();
   if (mode!=='fly' && !mobile && !document.pointerLockElement && !noteMode){ renderer.domElement.requestPointerLock?.()?.catch?.(()=>{}); return; }
 });
-addEventListener('mousemove', e => { if (document.pointerLockElement===renderer.domElement && mode==='walk'){ lookedAt=performance.now(); yaw -= e.movementX*0.0022; pitch = Math.max(-1.3, Math.min(1.3, pitch - e.movementY*0.0022)); } });
+addEventListener('mousemove', e => { if (document.pointerLockElement===renderer.domElement && mode!=='fly'){ lookedAt=performance.now(); yaw -= e.movementX*0.0022; pitch = Math.max(-1.3, Math.min(1.3, pitch - e.movementY*0.0022)); } });
 // drag-look without pointer lock (and on touch)
 let drag=null;
-renderer.domElement.addEventListener('pointerdown', e => { down={x:e.clientX,y:e.clientY,t:performance.now()}; if (mode!=='fly' && !document.pointerLockElement) drag={x:e.clientX,y:e.clientY,id:e.pointerId}; });
+renderer.domElement.addEventListener('pointerdown', e => {
+  if (mode!=='fly' && e.pointerType==='touch'){ sound.start(); if (!touchy){ touchy=true; $('jumpb').style.display=mode==='walk'?'block':'none'; }
+    if (joy.id===null && e.clientX<innerWidth*.45){ const j=$('joy'); j.style.display='block'; j.style.left=e.clientX-60+'px'; j.style.top=e.clientY-60+'px'; j.style.bottom='auto'; j.setPointerCapture(e.pointerId); joy.id=e.pointerId; joyMove(e); return; } }
+  down={x:e.clientX,y:e.clientY,t:performance.now()}; if (mode!=='fly' && !document.pointerLockElement) drag={x:e.clientX,y:e.clientY,id:e.pointerId}; });
 addEventListener('pointermove', e => { if (drag && e.pointerId===drag.id){ lookedAt=performance.now(); yaw -= (e.clientX-drag.x)*0.005; pitch=Math.max(-1.3,Math.min(1.3,pitch-(e.clientY-drag.y)*0.005)); drag.x=e.clientX; drag.y=e.clientY; } });
 const releaseDrag=e=>{ if (drag && e.pointerId===drag.id) drag=null; };
 addEventListener('pointerup', releaseDrag);
@@ -1128,14 +1159,17 @@ $('joy').addEventListener('pointerdown', e=>{ joy.id=e.pointerId; $('joy').setPo
 $('joy').addEventListener('pointermove', e=>{ if(joy.id===e.pointerId) joyMove(e); });
 function resetInput(){
   for (const key of Object.keys(keys)) keys[key]=false;
-  drag=null; down=null; joy.id=null; joy.x=joy.y=0;
-  $('joy').firstChild.style.transform='';
+  drag=null; down=null; joy.id=null; joy.x=joy.y=0; restJoy();
 }
 function interruptWalk(){
   resetInput();
-  if (mode==='guide'){ guide=null; setMode('walk'); }
+  if (mode==='guide') setStroll(false);
 }
-$('joy').addEventListener('pointerup', e=>{ if (joy.id===e.pointerId){ joy.id=null; joy.x=joy.y=0; $('joy').firstChild.style.transform=''; } });
+$('joy').addEventListener('pointerup', e=>{ if (joy.id===e.pointerId){ joy.id=null; joy.x=joy.y=0; restJoy(); } });
+function restJoy(){ const j=$('joy'); j.style.left=j.style.top=j.style.bottom=''; j.firstChild.style.transform=''; }
+$('jumpb').addEventListener('pointerdown', e=>{ e.preventDefault(); jump(); });
+$('m-sound').onclick=()=>setSound(sound.muted||!sound.on);
+$('m-sound').textContent=sound.muted?'Sound off':'Sound on'; $('m-sound').setAttribute('aria-pressed', !sound.muted);
 $('joy').addEventListener('lostpointercapture', e=>{ if (joy.id===e.pointerId) resetInput(); });
 addEventListener('pointercancel', resetInput);
 addEventListener('blur', interruptWalk);
@@ -1230,11 +1264,15 @@ function camSolid(sx, z, sz){
 let lastHere=0;
 function stepWalk(dt){
   let mvx=0, mvy=0, moved=0;
-  if (mode==='guide' && guide){ const p=T.walk_route.p; const sp=(keys.ShiftLeft?4:1)*1.4*3;
-    let rem = moved = sp*dt; while (rem>0 && guide.i<p.length-1){ const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1], L_=Math.hypot(x1-x0,y1-y0), left=(1-guide.t)*L_;
+  if (mode==='guide' && guide && ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys[k]) || mode==='guide' && Math.hypot(joy.x,joy.y)>.2) setStroll(false);
+  if (mode==='guide' && guide){ const p=T.walk_route.p, sp=(guide.pace||1.6)*(keys.ShiftLeft||keys.ShiftRight?3.4:1);
+    let rem=sp*dt; while (rem>0 && guide.i<p.length-1){ const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1], L_=Math.hypot(x1-x0,y1-y0), left=(1-guide.t)*L_;
       if (rem<left){ guide.t+=rem/L_; rem=0; } else { rem-=left; guide.i++; guide.t=0; } }
-    if (guide.i>=p.length-1){ guide=null; setMode('walk'); $('prompt').style.display='block'; $('prompt').textContent='You have arrived at the ceremonial bench.'; setTimeout(()=>$('prompt').style.display='none',4000); }
-    else { const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1]; walkPos.x=x0+(x1-x0)*guide.t; walkPos.y=y0+(y1-y0)*guide.t; const ty=Math.atan2(y1-y0, x1-x0)-Math.PI/2; let dy=ty-yaw; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); yaw+=dy*Math.min(1,dt*2); face+=wrap(ty-face)*Math.min(1,dt*6); } }
+    if (guide.i>=p.length-1){ setStroll(false); say('You have arrived at the ceremonial bench.'); }
+    else { const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1], ox=walkPos.x, oy=walkPos.y, k=Math.min(1,dt*4), ty=Math.atan2(y1-y0, x1-x0)-Math.PI/2;
+      walkPos.x+=(x0+(x1-x0)*guide.t-walkPos.x)*k; walkPos.y+=(y0+(y1-y0)*guide.t-walkPos.y)*k; moved=Math.hypot(walkPos.x-ox,walkPos.y-oy);   // the body follows a point on the path, so it never jumps onto it
+      const was=routeYaw; routeYaw = was==null ? yaw : was+wrap(ty-was)*Math.min(1,dt*2.2); yaw+=wrap(routeYaw-(was??routeYaw));   // the view turns with the path; where the walker looks on top of that stays theirs
+      face+=wrap(ty-face)*Math.min(1,dt*6); vel.x=vel.y=0; } }
   else {
     const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y, s_=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;
     if (keys.KeyQ) yaw+=dt*1.6; if (keys.KeyR) yaw-=dt*1.6; if (keys.KeyQ||keys.KeyR) lookedAt=performance.now();
@@ -1253,7 +1291,7 @@ function stepWalk(dt){
       $('here').textContent=study.site.name+' · synthetic study';
       return;
     }
-    const push=Math.max(1,Math.hypot(f,s_)), k=dt>0?1/(push*dt):0; ease(vel, mvx*k, mvy*k, dt);
+    const push=Math.max(1,Math.hypot(f,s_)), k=dt>0?1/(push*dt):0; ease(vel, mvx*k, mvy*k, dt, body.air);
     moved = walk(walkPos, vel, dt, blocked(walkPos.x,walkPos.y) ? ()=>false : blocked);   // whoever starts inside something may walk out of it
     if (moved>.1*dt) face += wrap(Math.atan2(-vel.x,vel.y)-face)*Math.min(1,dt*9);
     walked = f>.3 && moved>.1*dt ? walked+dt*1000 : 0; yaw = trail(yaw, face, dt, walked, performance.now()-lookedAt);
@@ -1261,18 +1299,23 @@ function stepWalk(dt){
   walkPos.x=Math.max(5,Math.min(TR.width-5,walkPos.x)); walkPos.y=Math.max(5,Math.min(TR.height-5,walkPos.y));
   const g = groundAt(walkPos.x, walkPos.y); const target=g.z;
   walkPos.z += (target-walkPos.z)*Math.min(1, dt*10);
+  const landed=fall(body,0,dt); if (landed){ dip=still?0:landed; sound.step(onDrive(walkPos.x,walkPos.y), landed*6); } dip*=Math.exp(-8*dt); const hz=walkPos.z+body.z;
   if (g.b && !inside && g.b.det){ inside=g.b; floorN=0; renderFloor(); } else if (!g.b && inside){ inside=null; renderFloor(); }
-  const [sx,sz]=S(walkPos.x,walkPos.y); camera.position.set(sx, walkPos.z+EYE, sz);
-  if (dt>0) speed += (Math.min(6,moved/dt)-speed)*Math.min(1,dt*10); phase += moved/stride(speed)*Math.PI*2;
+  const [sx,sz]=S(walkPos.x,walkPos.y); camera.position.set(sx, hz+EYE, sz);
+  const ph0=phase; if (dt>0) speed += (Math.min(6,moved/dt)-speed)*Math.min(1,dt*10); if (!body.air) phase += moved/stride(speed)*Math.PI*2;
+  if (Math.floor(phase/Math.PI)!==Math.floor(ph0/Math.PI) && speed>.4) sound.step(onDrive(walkPos.x,walkPos.y), Math.min(1,speed/3));
+  const e=1-Math.exp(-(still?60:22)*dt); if (Math.abs(wrap(yaw-syaw))>1.2){ syaw=yaw; spitch=pitch; } syaw+=wrap(yaw-syaw)*e; spitch+=(pitch-spitch)*e;
   // outdoors the view stays low behind the right shoulder and comes closer where a wall, post, trunk or slope is in the way; on tall screens it is the left shoulder, clear of the joystick; indoors it is first person
-  const tilt = inside ? pitch : Math.max(-1.1, Math.min(.5, pitch-.07)); fwd.set(-Math.sin(yaw)*Math.cos(tilt), Math.sin(tilt), -Math.cos(yaw)*Math.cos(tilt));
+  const tilt = inside ? spitch : Math.max(-1.1, Math.min(.5, spitch-.07)); fwd.set(-Math.sin(syaw)*Math.cos(tilt), Math.sin(tilt), -Math.cos(syaw)*Math.cos(tilt));
   if (!inside){
-    visitor.position.set(sx, walkPos.z, sz); visitor.rotation.y=face; pose(gait(phase, speed));
-    const tall=camera.aspect<1, side=tall?-.32:.42, back=tall?4.8:4.3, from=[sx+Math.cos(yaw)*side, walkPos.z+1.52, sz-Math.sin(yaw)*side], to=from.map((c,i)=>c-fwd.getComponent(i)*back);
+    visitor.position.set(sx, hz, sz); visitor.rotation.y=face; pose(gait(phase, speed));
+    const tall=camera.aspect<1, side=tall?-.32:.42, back=tall?4.8:4.3, from=[sx+Math.cos(syaw)*side, hz+1.52, sz-Math.sin(syaw)*side], to=from.map((c,i)=>c-fwd.getComponent(i)*back);
     const free=clearArm(from,to,camSolid)*back; arm = arm>free ? free : arm+(free-arm)*Math.min(1,dt*3);
     camera.position.set(from[0]-fwd.x*arm, from[1]-fwd.y*arm, from[2]-fwd.z*arm);
   }
   visitor.visible = !inside && arm>.8;
+  const amp=still||body.air?0:Math.min(1,speed/3); camera.position.y += Math.cos(phase*2)*.03*amp-dip;   // one bob a step
+  const tf=55+(still?0:6*Math.max(0,Math.min(1,(speed-2.5)/2.5))); if (Math.abs(tf-fovNow)>.02){ fovNow+=(tf-fovNow)*(1-Math.exp(-5*dt)); camera.fov=fovNow; camera.updateProjectionMatrix(); }
   camera.lookAt(fwd.add(camera.position));
   nearDoor=null;
   if (!inside) for (const b of T.buildings){ if (!b.enterable || !inScen(b)) continue; const [u,v]=local(b,walkPos.x,walkPos.y);
@@ -1280,7 +1323,8 @@ function stepWalk(dt){
   $('prompt').style.display = nearDoor ? 'block':'none'; if (nearDoor){ $('prompt').textContent = (mobile?'Tap ':'Press E or tap ')+'to enter: '+nearDoor.label; $('prompt').onclick=()=>enterBuilding(nearDoor); $('prompt').style.pointerEvents='auto'; }
   const now=performance.now(); if (now-lastHere>400){ lastHere=now; const par=fNear('parcels',walkPos.x,walkPos.y)[0], ter=fNear('territories',walkPos.x,walkPos.y)[0];
     $('here').textContent = `${fmt(walkPos.z*3.28084)} ft · ${fmt(slopeAt(walkPos.x,walkPos.y))} % · ${inside? inside.label+(inside.storeys>1?' · '+(floorN?'level '+(floorN+1):'ground'):'') : par? 'parcel '+par.p.apn : 'outside the ranch'}${ter&&!inside?' · '+ter.p.letter+' '+ter.p.name:''}`;
-    showBench(); updateLOD(); sendPresence(); drawMini(); }
+    showBench(); updateLOD(); sendPresence(); drawMini(); discover();
+    const hr=new Date().getHours()+new Date().getMinutes()/60; duskV=hr>=18.5||hr<5.5?1:hr>=17.5?hr-17.5:hr<6.5?6.5-hr:0; }
 }
 
 // ------------------------------------------------------------------ minimap
@@ -1392,7 +1436,18 @@ function frame(now){
     const d=camera.position.distanceTo(fly.target); markers.visible = d>350 && d<2600; markersFar.visible = d>=2600;
     if (now-lastHere>500){ lastHere=now; drawMini(); }
   } else { markers.visible=markersFar.visible=false; stepWalk(dt); nearForest(); nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
-  modelLOD(); renderer.render(scene, camera); requestAnimationFrame(frame);
+  sound.update(dt, duskV, mode!=='fly'); if (burst.visible) burstTick(dt);
+  modelLOD(); const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); requestAnimationFrame(frame);
+}
+// On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
+// the map from the air keeps full size. Steps are slow so the picture does not pump.
+const BASE_PR=renderer.getPixelRatio(); let scale=1, slow=0, quick=0, lastFit=0;
+function fitScale(ms, now){
+  const q=$('study-quality').value, want = mode==='fly'||q==='detailed' ? 1 : q==='compact' ? .75 : scale;
+  if (mode!=='fly' && q==='auto'){ slow = ms>(mobile?8:14) ? slow+1 : Math.max(0,slow-1); quick = ms<(mobile?5:8) ? quick+1 : 0; }   // budgets: 10 ms on a phone, 20 on a laptop, with room
+  let next = want;
+  if (mode!=='fly' && q==='auto' && now-lastFit>500){ if (slow>12) next=Math.max(.7,scale-.1); else if (quick>90) next=Math.min(1,scale+.1); }
+  if (Math.abs(next-scale)>.01 || (want!==scale && q!=='auto') || (mode==='fly' && scale!==1)){ scale=next; slow=quick=0; lastFit=now; renderer.setPixelRatio(BASE_PR*scale); resize(); }
 }
 
 function frameSummary(samples){
@@ -1456,6 +1511,23 @@ const placing=fetch('data/placements.json').then(r=>r.json()).then(({placements}
     g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); b.g.add(g);
     b.model={w,d,row,g,n,f,tag}; hide(b,true); placed.push(b); }
 }).catch(e=>console.warn('placement model missing, the block stays:',row.model,e.message))))).catch(e=>console.warn('placement list:',e.message));
+// Discovery: the first time the walker reaches the lodge or a building with a placement, a burst of light, a chime and a card.
+// What was found is kept in this browser. shortcut: the list is fixed here, a placement row could carry it once there are more.
+const found=new Set(JSON.parse(localStorage.getItem('twin.found')||'[]')), BN=90, burstV=new Float32Array(BN*3);
+const burst=new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(BN*3),3)), new THREE.PointsMaterial({color:'#ffd77a', size:.6, map:canvasTex((g,n)=>{ const r=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2); r.addColorStop(0,'#fff'); r.addColorStop(.35,'rgba(255,255,255,.5)'); r.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=r; g.fillRect(0,0,n,n); },32), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, fog:false}));
+burst.frustumCulled=false; burst.visible=false; burst.t=0; scene.add(burst);
+function discover(){ if (inside) return;
+  for (const b of [T.buildings.find(b=>b.id==='b057'), ...placed]){ if (!b || !inScen(b) || found.has(b.label)) continue;
+    const [u,v]=local(b,walkPos.x,walkPos.y), w=b.model?.w ?? b.w, d=b.model?.d ?? b.d; if (Math.abs(u)>w/2+8 || Math.abs(v)>d/2+8) continue;
+    found.add(b.label); localStorage.setItem('twin.found', JSON.stringify([...found])); sound.chime(); say(`Found: ${b.label}, Concept · not permitted`, 5000);
+    const [bx,bz]=S(b.x,b.y), y0=meshAt(b.x,b.y)+(b.model?.row.height ?? 6)*.6, pos=burst.geometry.attributes.position;
+    for (let i=0;i<BN;i++){ const th=Math.random()*6.28, ph=Math.acos(Math.random()*2-1), r=.5+Math.random()*2, sp=1.5+Math.random()*3.5;
+      pos.setXYZ(i, bx+Math.sin(ph)*Math.cos(th)*r, y0+Math.cos(ph)*r*.6, bz+Math.sin(ph)*Math.sin(th)*r);
+      burstV.set([Math.sin(ph)*Math.cos(th)*sp, Math.abs(Math.cos(ph))*sp*.8+1.5, Math.sin(ph)*Math.sin(th)*sp], i*3); }
+    pos.needsUpdate=true; burst.t=0; burst.visible=true; return; } }
+function burstTick(dt){ burst.t+=dt; const pos=burst.geometry.attributes.position, a=pos.array, k=Math.exp(-1.1*dt);
+  for (let i=0;i<BN*3;i+=3){ burstV[i]*=k; burstV[i+2]*=k; burstV[i+1]=burstV[i+1]*k-.6*dt; a[i]+=burstV[i]*dt; a[i+1]+=burstV[i+1]*dt; a[i+2]+=burstV[i+2]*dt; }
+  pos.needsUpdate=true; burst.material.opacity=Math.min(1,burst.t*5)*Math.max(0,1-burst.t/4); if (burst.t>4) burst.visible=false; }
 function modelLOD(){ for (const b of placed){ const m=b.model, on=inScen(b); m.g.visible=on; if (!on) continue;
   const d=camera.position.distanceTo(b.g.position); m.n.visible=d<160; m.f.visible=!m.n.visible; m.tag.visible=d<260; } }
 function modelCard(b){ const m=b.model, c=document.createElement('div'); c.className='card';
@@ -1473,16 +1545,17 @@ function warmWalk(){
   const kinds=new Map(); for (const b of T.buildings) if (b.det && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b);   // one inside of each kind, for its materials and name plates
   for (const b of kinds.values()) b.det.visible=true;
   const empty=[], culled=[]; scene.traverse(o=>{ if (o.isInstancedMesh && !o.count){ o.count=1; empty.push(o); } if (o.castShadow && o.frustumCulled){ o.frustumCulled=false; culled.push(o); } });
+  burst.visible=true; burst.position.set(sx,meshAt(ax,ay),sz);
   for (const b of placed){ const m=b.model; m.g.visible=m.n.visible=m.f.visible=true; m.g.traverse(o=>{ if (o.frustumCulled){ o.frustumCulled=false; culled.push(o); } }); }   // every placed model, near and far copy, whatever the phase shown
   // on the screen itself, one pixel of it: a render target would compile other variants (its colour space), and the next frame paints over the pixel
-  renderer.setScissorTest(true); renderer.setScissor(0,0,1,1); renderer.render(scene,camera); renderer.setScissorTest(false); for (const o of empty) o.count=0; for (const o of culled) o.frustumCulled=true; for (const b of kinds.values()) b.det.visible=false; visitor.position.copy(at); on(false);
+  sun.shadow.needsUpdate=true; renderer.setScissorTest(true); renderer.setScissor(0,0,1,1); renderer.render(scene,camera); renderer.setScissorTest(false); renderer.setScissor(0,0,innerWidth,innerHeight);   // with the shadow pass, so its depth shaders are ready too; three keeps the pixel's scissor after a shadow pass, so the rectangle goes back to the whole screen for (const o of empty) o.count=0; for (const o of culled) o.frustumCulled=true; for (const b of kinds.values()) b.det.visible=false; visitor.position.copy(at); on(false); burst.visible=false; burst.position.set(0,0,0);
 }
 // the insides are built a kind at a time while the map is idle (each takes a few ms), then compiled and drawn once
 function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=left.pop(); if (!b) return renderer.compileAsync(scene,camera).then(warmWalk);
   if (!b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); } setTimeout(()=>buildInsides(left), 40); }
 setTimeout(()=>Promise.race([placing,new Promise(r=>setTimeout(r,6000))]).then(()=>{ if (mode!=='fly'||studySession) return; if (scenIdx>=2) bench.build(); const kinds=new Map(); for (const b of T.buildings) if (b.enterable && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b); buildInsides([...kinds.values()]); }), 1200); setTimeout(callPerson, 1200);
 requestAnimationFrame(frame);
-window.__twin = {renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;lookedAt=performance.now();}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
+window.__twin = {renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;lookedAt=performance.now();}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
 }
 </script>
 </body>
