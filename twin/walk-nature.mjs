@@ -105,11 +105,12 @@ export function createNature(host) {
   const breeze = still ? 0 : 1;
 
   // plants shrink into the ground towards the edge of their field, so nothing pops up in front of the walker
-  const plant = (options, radius, bend, tag, solid = false) => { const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: solid ? THREE.FrontSide : THREE.DoubleSide, ...options });
+  const plant = (options, radius, bend, tag, solid = false, push = 0) => { const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: solid ? THREE.FrontSide : THREE.DoubleSide, ...options });
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
       sh.vertexShader = 'uniform float uTime;uniform vec3 uEye;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
 { vec3 c=instanceMatrix[3].xyz; ${radius ? `transformed*=1.-smoothstep(${(radius * .72).toFixed(1)},${radius.toFixed(1)},distance(c.xz,uEye.xz));` : ''}
-  float w=sin(uTime*1.5+c.x*.21+c.z*.17)+.5*sin(uTime*3.3+c.x*.9${bend < .05 ? '+position.x*1.7+position.z*1.3' : ''}); float b=${bend.toFixed(3)}*max(0.,position.y)*position.y*w*${breeze.toFixed(1)}; transformed.x+=b; transformed.z+=b*.45; }`);
+  float w=sin(uTime*1.5+c.x*.21+c.z*.17)+.5*sin(uTime*3.3+c.x*.9${bend < .05 ? '+position.x*1.7+position.z*1.3' : ''}); float b=${bend.toFixed(3)}*max(0.,position.y)*position.y*w*${breeze.toFixed(1)}; transformed.x+=b; transformed.z+=b*.45;${push ? `
+  vec2 dp=c.xz-uEye.xz; float dd=length(dp)+1e-4, pk=(1.-smoothstep(.15,1.1,dd))*${push.toFixed(2)}*max(0.,position.y); vec3 ld=vec3(dp.x/dd,0.,dp.y/dd)*mat3(instanceMatrix); transformed.xz+=ld.xz*pk; transformed.y-=pk*.4;` : ''} }`);   // the walker's legs part the grass
       if (!solid) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);'); };   // both sides of a blade take the light of its upper side
     m.customProgramCacheKey = () => 'plant' + tag; return m; };
 
@@ -131,10 +132,10 @@ export function createNature(host) {
   const patch = (x, y) => { const f = (a, b) => rand(a, b, 77), u = x / 19, v = y / 19, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j; return (f(i, j) * (1 - a) + f(i + 1, j) * a) * (1 - b) + (f(i, j + 1) * (1 - a) + f(i + 1, j + 1) * a) * b; };
   const straw = (c, x, y, k) => { const p = patch(x, y); return c.setRGB(.60 + k * .10 - p * .06, .47 + k * .08 - p * .01, .235 + k * .05 - p * .03); };
   { const near = compact ? 9 : 14, far = compact ? 28 : 46;
-    field({ geo: tuft(THREE, 10, .24, 1), material: plant({}, near, .07, 'g1'), cell: compact ? .5 : .44, radius: near, keep: (x, y) => .5 + patch(x, y) * .5, size: (i, j) => .3 + rand(i, j, 21) * .3, colour: straw, seed: 1 });
-    field({ geo: tuft(THREE, 10, .5, 2), material: plant({}, far, .05, 'g2'), cell: compact ? 1.1 : 1, radius: far, keep: (x, y) => .45 + patch(x, y) * .55, size: (i, j) => .5 + rand(i, j, 22) * .35, colour: straw, seed: 11 });
+    field({ geo: tuft(THREE, 10, .24, 1), material: plant({}, near, .07, 'g1', false, 1.6), cell: compact ? .5 : .44, radius: near, keep: (x, y) => .5 + patch(x, y) * .5, size: (i, j) => .3 + rand(i, j, 21) * .3, colour: straw, seed: 1 });
+    field({ geo: tuft(THREE, 10, .5, 2), material: plant({}, far, .05, 'g2', false, 1.1), cell: compact ? 1.1 : 1, radius: far, keep: (x, y) => .45 + patch(x, y) * .55, size: (i, j) => .5 + rand(i, j, 22) * .35, colour: straw, seed: 11 });
     field({ geo: stone(THREE, 3), material: plant({}, 45, 0, 'st', true), cell: 5.5, radius: 45, keep: () => .3, size: (i, j) => .06 + rand(i, j, 23) ** 4 * .42, colour: (c, x, y, k) => c.setRGB(.5 + k * .12, .46 + k * .1, .39 + k * .08), seed: 31, shadow: true });
-    field({ geo: shrub(THREE, compact ? 90 : 150, 5), material: plant({}, compact ? 60 : 95, .012, 'sh'), cell: 8.5, radius: compact ? 60 : 95, keep: (x, y) => patch(x + 400, y) > .55 ? .55 : .1, size: (i, j) => .75 + rand(i, j, 24) * .9, colour: (c, x, y, k) => k > .6 ? c.setRGB(.30, .33, .20) : c.setRGB(.24 + k * .06, .27 + k * .05, .12), seed: 41, shadow: true }); }
+    field({ geo: shrub(THREE, compact ? 90 : 150, 5), material: plant({}, compact ? 60 : 95, .012, 'sh', false, .12), cell: 8.5, radius: compact ? 60 : 95, keep: (x, y) => patch(x + 400, y) > .55 ? .55 : .1, size: (i, j) => .75 + rand(i, j, 24) * .9, colour: (c, x, y, k) => k > .6 ? c.setRGB(.30, .33, .20) : c.setRGB(.24 + k * .06, .27 + k * .05, .12), seed: 41, shadow: true }); }
 
   // ---- trees: full near the walker, lumps further out, the map's own blocks beyond
   const leafMat = plant({ map: sprigTexture(THREE), alphaTest: .42 }, 0, .0016, 'leaf'), solidMat = plant({}, 0, .0016, 'in', true), woodMat = plant({}, 0, .0004, 'wood', true), farMat = plant({}, 0, .0008, 'far', true);
@@ -190,7 +191,7 @@ void main(){ vec3 n=normalize(d); float h=max(0.,n.y), s=max(0.,dot(n,uSun));
     refresh() { swapped = []; tx = null; for (const f of fields) f.reset(); },
     trunk(x, y) { for (const [a, b, r] of trunks) if (Math.abs(x - a) < r && Math.hypot(x - a, y - b) < r) return true; return false; },
     update(x, y, z, dt) {
-      if (!active) return; U.uTime.value += dt; const [sx, sz] = S(x, y); U.uEye.value.set(sx, z, sz); let work = 2500; for (const f of fields) if (work > 0) work -= f.update(x, y, work);   // a fresh field is planted over a few frames, not in one long one if (tx === null || Math.hypot(x - tx, y - ty) > 9) placeTrees(x, y);
+      if (!active) return; if (!host.still) U.uTime.value += dt; const [sx, sz] = S(x, y); U.uEye.value.set(sx, z, sz); let work = 2500; for (const f of fields) if (work > 0) work -= f.update(x, y, work);   // a fresh field is planted over a few frames, not in one long one if (tx === null || Math.hypot(x - tx, y - ty) > 9) placeTrees(x, y);
       // the shadow square moves in whole texels, otherwise every edge would crawl
       const px = span * 2 / map, c = P.set(sx, z, sz), a = Math.round(c.dot(right) / px) * px, b = Math.round(c.dot(up) / px) * px, along = c.dot(sunDir);
       if (turn++ % 2 === 0) { sun.target.position.copy(right).multiplyScalar(a).addScaledVector(up, b).addScaledVector(sunDir, along); sun.position.copy(sun.target.position).addScaledVector(sunDir, 130); sun.target.updateMatrixWorld(); sun.shadow.needsUpdate = true; }

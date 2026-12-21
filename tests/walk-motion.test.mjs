@@ -1,11 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clearArm, ease, gait, stride, trail, walk, wrap } from '../twin/walk-motion.mjs';
+import { clearArm, ease, fall, gait, stride, trail, walk, wrap } from '../twin/walk-motion.mjs';
 
 test('a walk starts and stops softly, and quickly enough', () => {
-  const v = { x: 0, y: 0 }; ease(v, 0, 1.6, .016); assert.ok(v.y > 0 && v.y < .2);
-  for (let i = 0; i < 20; i++) ease(v, 0, 1.6, .016); assert.equal(v.y, 1.6);
-  ease(v, 0, 0, .016); assert.ok(v.y > 1.3); for (let i = 0; i < 12; i++) ease(v, 0, 0, .016); assert.equal(v.y, 0);
+  const v = { x: 0, y: 0 }; ease(v, 0, 1.6, .016); assert.ok(v.y > 0 && v.y < .25);
+  for (let i = 0; i < 40; i++) ease(v, 0, 1.6, .016); assert.equal(v.y, 1.6);
+  ease(v, 0, 0, .016); assert.ok(v.y > 1.3); for (let i = 0; i < 40; i++) ease(v, 0, 0, .016); assert.equal(v.y, 0);
+  const run = { x: 0, y: 0 }; for (let i = 0; i < 20; i++) ease(run, 0, 5.5, .016); assert.ok(run.y > 5);   // a run is up to speed in a third of a second
+  const a = { x: 0, y: 0 }, b = { x: 0, y: 0 }; for (let i = 0; i < 10; i++) ease(a, 0, 3, .01); for (let i = 0; i < 2; i++) ease(b, 0, 3, .05);
+  assert.ok(Math.abs(a.y - b.y) < 1e-9);   // the same at 100 and 20 frames a second
+  const air = { x: 0, y: 0 }; ease(air, 0, 3, .1, true); assert.ok(air.y < .5);
+});
+
+test('a jump rises about 0.8 m and lands with a small dip', () => {
+  const body = { z: 0, vz: 4.9, air: true }; let top = 0, dip = 0, t = 0;
+  while (body.air && t < 2) { dip = fall(body, 0, .01); top = Math.max(top, body.z); t += .01; }
+  assert.ok(top > .7 && top < .9 && t > .55 && t < .75 && dip > .1 && dip <= .16 && body.z === 0);
+  assert.equal(fall({ z: 0, vz: 0, air: false }, 0, .01), 0);
 });
 
 test('nobody passes a thin wall, even running in slow frames, and a slanted wall is slid along', () => {

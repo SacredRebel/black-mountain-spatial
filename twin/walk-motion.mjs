@@ -3,11 +3,21 @@
 
 export const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 
-/** Moves velocity v (m/s) towards the wanted one: 7 m/s² to get going, 11 m/s² to stop, so a step starts and ends softly. */
-export function ease(v, wantX, wantY, dt) {
-  const dx = wantX - v.x, dy = wantY - v.y, gap = Math.hypot(dx, dy), step = (wantX || wantY ? 7 : 11) * dt;
-  if (gap <= step) { v.x = wantX; v.y = wantY; } else { v.x += dx / gap * step; v.y += dy / gap * step; }
+/** Moves velocity v (m/s) towards the wanted one by the same share each second whatever the frame rate: quick to get going (9/s),
+ *  quicker to stop (12/s), and barely steerable in the air (1.5/s). Walking and running both reach speed in about a third of a second. */
+export function ease(v, wantX, wantY, dt, air = false) {
+  const k = 1 - Math.exp(-(air ? 1.5 : wantX || wantY ? 9 : 12) * dt);
+  v.x += (wantX - v.x) * k; v.y += (wantY - v.y) * k;
+  if (Math.hypot(wantX - v.x, wantY - v.y) < .01) { v.x = wantX; v.y = wantY; }
   return v;
+}
+
+/** A jump: up at 4.9 m/s, gravity 15 m/s², so about 0.8 m high and 0.65 s in the air. Returns the landing dip (m) once it lands, else 0. */
+export function fall(body, ground, dt) {
+  if (!body.air) return 0;
+  body.vz -= 15 * dt; body.z += body.vz * dt;
+  if (body.z > ground || body.vz > 0) return 0;
+  const dip = Math.min(.16, -body.vz * .024); body.z = ground; body.vz = 0; body.air = false; return dip;
 }
 
 /** Walks p along v for dt. Short sub-steps never jump through a thin wall; a blocked step slides along whatever it met. */
