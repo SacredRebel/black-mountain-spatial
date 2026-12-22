@@ -64,7 +64,8 @@ def furnish():
     # Entry (k=0, south): bench and coat cupboard on the side walls
     x, y, r = side(0, 7.2, +1, .25); piece("Entry bench", "ENT", x, y, 1.8, .45, .45, r, "glulam")
     x, y, r = side(0, 7.0, -1, .35); piece("Coat cupboard", "ENT", x, y, 1.6, .6, 2.1, r, "cedar")
-    x, y, a = at(0, 9.2, 0); piece("Console", "ENT", x, y + 0, 1.6, .4, .8, a + math.pi / 2, "glulam")
+    # Console under the west front window, clear of the line from the front door to the hall
+    x, y, a = at(0, 10.45, -2.6); piece("Console", "ENT", x, y, 1.6, .4, .8, a + math.pi / 2, "glulam")
     # Kitchen (k=1, south-east): counter on the outer wall, island, dining table and six chairs
     x, y, a = at(1, A_RING - .55, 0); piece("Kitchen counter", "K", x, y, 5.6, .65, .9, a + math.pi / 2, "limestone")
     x, y, a = at(1, A_RING - .55, 0); piece("Counter base", "K", x, y, 5.6, .6, .86, a + math.pi / 2, "cedar")
@@ -95,6 +96,13 @@ def furnish():
     x, y, r = side(7, 7.0, -1, .25); piece("Bookshelves", "ST", x, y, 2.8, .35, 2.1, r, "cedar")
     # Terraces (k=2 east, k=6 west): outdoor dining east, loungers west
     x, y, a = at(2, 7.6, 0); piece("Outdoor table", "T2", x, y, 2.2, 1.0, .75, a + math.pi / 2, "glulam")
+    for dr in (-.85, .85):
+        for s_ in (-.6, .6): x, y, a = at(2, 7.6 + dr, s_); piece("Outdoor chair", "T2", x, y, .45, .45, .45, a, "cedar")
+    # Olive planters at the open edge of both terraces
+    for k, rid in ((2, "T2"), (6, "T6")):
+        for s_ in (-3.0, 3.0):
+            x, y, a = at(k, 9.9, s_); piece("Planter", rid, x, y, .9, .9, .5, 0, "terracotta", kind="cyl")
+            piece("Olive in planter", rid, x, y, .8, .8, .9, 0, "leaf_olive", z0=.5, kind="cyl")
     for s in (-1.6, 1.6): x, y, a = at(6, 8.0, s); piece("Lounger", "T6", x, y, .7, 1.9, .35, a, "cedar")
     # Light in every room for the renders
     for k, rid in ((0, "ENT"), (1, "K"), (3, "B1"), (4, "BA"), (5, "B2"), (7, "ST")):
@@ -139,7 +147,7 @@ def check_furniture(D, F):
 # ------------------------------------------------------------------ Worlds source (Lemuria Worlds frame)
 WMAT = {"rammed_earth": "rammed_earth", "lime": "plaster", "zinc": "roof_metal", "glass": "glass", "oak_floor": "timber_light", "travertine": "limestone",
         "limestone": "limestone", "cedar": "timber", "glulam": "timber_light", "bronze": "bronze", "linen": "linen", "water": "water", "poolbed": "fieldstone",
-        "warm_light": "linen", "steel": "bronze", "meadow": "chaparral", "terracotta": "limestone", "copper": "roof_metal", "sedum": "roof_sod"}
+        "warm_light": "linen", "steel": "bronze", "meadow": "chaparral", "terracotta": "limestone", "copper": "roof_metal", "sedum": "roof_sod", "leaf_olive": "oak_leaf"}
 FLOOR = .30
 def W(x, y, z=0.): return [round(x, 4), round(z + FLOOR, 4), round(-y, 4)]   # plan (x, y, z above FFL) -> Worlds (x, Y up, z = -y)
 
