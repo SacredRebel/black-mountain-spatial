@@ -73,6 +73,11 @@ try{
     await page.locator('#b-enter').click();
     await page.waitForFunction(()=>window.__twin.mode==='walk');
     assert.equal(await page.locator('#floor').isVisible(),true);
+    const outbound=new URL(await page.locator('#b-worlds').getAttribute('href'));
+    assert.equal(outbound.origin,'https://lemuria-worlds.vercel.app');
+    assert.equal(outbound.searchParams.get('twin'),'b001');
+    assert.equal(outbound.searchParams.get('phase'),'phase1');
+    assert.equal(outbound.searchParams.get('from'),'inside');
     await page.screenshot({path:join(out,'estate-concept-desktop.png')});
     await page.locator('#scen button[data-i="0"]').click();
     assert.equal(await page.locator('#floor').isVisible(),false);
@@ -84,6 +89,15 @@ try{
     await page.screenshot({path:join(out,'3d-guide-desktop.png')});
     assert.equal(errors.length,0,errors.join('\n'));
    }
+   // Actual twin return at both viewports; no external navigation or real account.
+   await page.goto(base+'/twin/?building=b029&scenario=phase1&enter=1');
+   await page.waitForFunction(()=>!!window.__twin,{timeout:90000});
+   assert.deepEqual(await page.evaluate(()=>window.__twinArrival),{building:'b029',scenario:'phase1',inside:true});
+   const backLink=new URL(await page.locator('#b-worlds').getAttribute('href'));
+   assert.equal(backLink.searchParams.get('twin'),'b029');
+   assert.equal(backLink.searchParams.get('from'),'inside');
+   await page.screenshot({path:join(out,mobile?'worlds-return-phone.png':'worlds-return-desktop.png')});
+   assert.equal(errors.length,0,errors.join('\n'));
    console.log((mobile?'Mobile viewport':'Desktop')+' browser smoke passed');
   }catch(e){await page.screenshot({path:join(out,mobile?'failure-phone.png':'failure-desktop.png')}).catch(()=>{});throw e;}
   finally{await context.close();}

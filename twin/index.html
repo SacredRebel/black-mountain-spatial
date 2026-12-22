@@ -258,6 +258,7 @@ import {L59,architectureContext,captureReturn,resolveReturn} from './l59-map-con
 import {captureView,restoreView,resolveDestination} from './geographic-context.mjs';
 import {screen,onRanch as ranchHas} from './placements.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {WORLDS_ORIGIN,worldsEntry,worldsReturn} from './worlds-transition.mjs';
 const T0 = performance.now();
 {
 const $ = id => document.getElementById(id);
@@ -853,6 +854,10 @@ function svc(b){
    + (w?`<dt>Water</dt><dd>${fmt(w.length_m)} m main from well ${esc(w.source)} (concept; yield and rights unknown)</dd>`:un?`<dt>Water</dt><dd><span class="chip warn">unresolved</span> ${esc(un.note)}</dd>`:'')
    + (pw?`<dt>Power</dt><dd>${fmt(pw.length_m)} m microgrid feeder (concept)</dd>`:'');
 }
+function worldsLink(b){
+ const entry=worldsEntry(T,SCN[scenIdx],b.id,inside===b?'inside':mode==='walk'?'walk':'inspect');
+ return entry?WORLDS_ORIGIN+'/worlds/black-mountain?'+new URLSearchParams(entry).toString()+(characterFromHash(location.hash)?location.hash:''):null;
+}
 function inspectBuilding(b){
   if (!T.buildings.includes(b) || !inScen(b)) return;
   const gfa = b.w*b.d*b.storeys*10.7639, H=b.storeys*b.storey_h;
@@ -873,6 +878,9 @@ function inspectBuilding(b){
    if(arch.unplaced.length){const p=document.createElement('p');p.className='small';p.textContent='Unplaced studies: '+arch.unplaced.map(t=>t.id).join(', ');panel.append(p);}
    const study=document.createElement('button');study.type='button';study.className='btn';study.textContent='Browse separate unplaced model studies';study.onclick=()=>{if(!$('study-ui').hidden){$('study-ui').open=true;$('study-destination').focus();}else{study.textContent='Study pack unavailable; massing retained';}};panel.append(study);$('b-ins').append(panel);
    if (b.model) $('b-ins').append(modelCard(b));
+   const href=worldsLink(b);
+    if(href){const link=document.createElement('a');link.className='btn';link.id='b-worlds';link.href=href;link.textContent='Open in Lemuria Worlds';link.onclick=e=>{const current=worldsLink(b);if(!current||studySession){e.preventDefault();return;}link.href=current;};panel.append(link);
+      const hint=document.createElement('p');hint.className='small';hint.textContent='Concept exploration only. Worlds verifies its own model mapping; no physical access or detailed residence match is implied.';panel.append(hint);}
    if (b.enterable&&!b.model) $('b-enter').onclick = () => enterBuilding(b);
   $('b-note').onclick = () => { if (inScen(b)) openNote(b.x, b.y, b.id); };
   showTab('ins');
@@ -1492,10 +1500,17 @@ if(location.hash==='#perf'){
 let si=2; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
 const mapParams=new URLSearchParams(location.search);
 const mapKeys=['map-property','map-generated','map-phase','map-object'];
-const mapDestination=mapKeys.every(k=>mapParams.getAll(k).length===1)?resolveDestination(T,Object.fromEntries(mapKeys.map(k=>[k,mapParams.get(k)]))):null;
-if(mapDestination)si=SCN.indexOf(mapDestination.scenario);
+const hasWorldsReturn=['building','scenario','enter'].some(k=>mapParams.has(k));
+const arrival=hasWorldsReturn?worldsReturn(T,[...mapParams]):null;
+const mapDestination=!hasWorldsReturn&&mapKeys.every(k=>mapParams.getAll(k).length===1)?resolveDestination(T,Object.fromEntries(mapKeys.map(k=>[k,mapParams.get(k)]))):null;
+if(arrival||mapDestination)si=SCN.indexOf((arrival||mapDestination).scenario);
 applyScenario(si); renderPins();
-if(mapDestination){const b=T.buildings.find(b=>b.id===mapDestination.id);setMode('fly');flyTo(b.x,b.y);inspectBuilding(b);}
+if(arrival||mapDestination){
+ const b=T.buildings.find(b=>b.id===(arrival?arrival.building:mapDestination.id));
+ setMode('fly');flyTo(b.x,b.y);inspectBuilding(b);
+ if(arrival?.enter){flyAnim=null;enterBuilding(b);}
+ if(arrival)window.__twinArrival={building:b.id,scenario:SCN[scenIdx],inside:inside===b};
+}
 void configureStudies();
 $('loading').style.display='none'; const READY = performance.now();
 // Building models from the placement list sit on their building's spot and pad, flat on a plinth like the block they replace.
