@@ -155,6 +155,9 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 #joy{position:fixed;left:24px;bottom:110px;width:120px;height:120px;border-radius:50%;border:2px solid rgba(239,232,214,.35);background:rgba(16,26,20,.35);display:none;touch-action:none;z-index:4}
 #jumpb{position:fixed;right:24px;bottom:150px;width:76px;height:76px;border-radius:50%;display:none;touch-action:none;z-index:4;background:rgba(16,26,20,.45);border:2px solid rgba(239,232,214,.45)}
 #m-sound{display:none}.walking #m-sound{display:inline-block}
+.pad{position:fixed;width:60px;height:60px;border-radius:50%;display:none;touch-action:none;z-index:4;padding:0;font-size:12px;background:rgba(16,26,20,.45);border:2px solid rgba(239,232,214,.45)}
+#sprintb{right:112px;bottom:158px}#dashb{right:32px;bottom:240px}#camb{right:112px;bottom:240px}
+#streak{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:3;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 4deg,rgba(255,255,255,.22) 4deg 4.6deg);-webkit-mask:radial-gradient(circle,transparent 38%,#000 80%);mask:radial-gradient(circle,transparent 38%,#000 80%)}
 #found{position:fixed;left:50%;top:18%;transform:translateX(-50%);padding:10px 18px;border:1px solid var(--gold);display:none;z-index:6;pointer-events:none;text-align:center}
 #joy i{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(239,232,214,.55)}
 </style>
@@ -173,6 +176,10 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 <div id="floor" class="panel"></div>
 <div id="joy"><i></i></div>
 <button class="btn" id="jumpb" aria-label="Jump">Jump</button>
+<button class="btn pad" id="sprintb" aria-label="Sprint (hold)">Sprint</button>
+<button class="btn pad" id="dashb" aria-label="Dash">Dash</button>
+<button class="btn pad" id="camb" aria-label="Change camera">Camera</button>
+<div id="streak" aria-hidden="true"></div>
 <div id="found" class="panel" role="status" aria-live="polite"></div>
 <div id="loading" class="panel"><div><h1>Black Mountain Ranch</h1><div class="small" id="lmsg">Loading the ground…</div><div id="prog"><i></i></div><p><a style="color:var(--gold)" href="explore.html">Use the text-based explorer instead</a></p></div></div>
 
@@ -220,7 +227,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
   .walking #infoBtn{display:block;position:fixed;right:8px;top:192px;background:var(--glass)}
   .walking #right.collapsed{display:none}
   .walking #left.open{top:246px;max-height:calc(100% - 330px)}
-  .walking:has(#right:not(.collapsed),#left.open) :is(#joy,#jumpb,#prompt,#here,#hud){visibility:hidden}
+  .walking:has(#right:not(.collapsed),#left.open) :is(#joy,#jumpb,.pad,#prompt,#here,#hud){visibility:hidden}
   .walking #scenDesc{display:block;top:142px;left:8px;right:92px;transform:none;padding:5px 10px;font-size:12px;line-height:1.35;text-align:left}
   .walking #here{top:auto;bottom:66px;font-size:12px;padding:4px 10px}
   .walking #prompt{bottom:100px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px)}
@@ -249,7 +256,8 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {readStudyPack, studyPackURL} from './study-pack.mjs';
 import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 import {characterFromHash,visitorLook,buildVisitor,poseVisitor} from './visitor.mjs';
-import {clearArm,ease,fall,gait,stride,trail,walk,wrap} from './walk-motion.mjs';
+import {ease,gait,stride,trail,walk,wrap} from './walk-motion.mjs';
+import {createInput,createMover,stepMover,createRig,cycleCamera,snapRig,stepRig,feel,MODE_NAMES,TUNE} from './play/index.mjs';
 import {createSound} from './walk-sound.mjs';
 import {createNature} from './walk-nature.mjs';
 import {createBench} from './retreat-bench.mjs';
@@ -934,13 +942,18 @@ $('scen').addEventListener('click',()=>{if(!$('b-ask').hidden)resetGuidePanel();
 const fly = new MapControls(camera, renderer.domElement);
 fly.enableDamping = true; fly.maxPolarAngle = Math.PI*0.47; fly.minDistance = 25; fly.maxDistance = 14000; fly.screenSpacePanning = false;
 { const [ax,az]=S(T.spawn.x-600, T.spawn.y-900); fly.target.set(ax, hAt(T.spawn.x-600,T.spawn.y-900), az); camera.position.set(ax+1600, 2300, az+2400); fly.update(); }
-let mode='fly', yaw=0, pitch=0, walkPos={x:0,y:0,z:0}, keys={}, inside=null, floorN=0, guide=null, run=false;
+// the play kit (twin/play): keyboard, mouse, gamepad and touch as one action map; the body's moves; the five cameras
+const play=createInput({accept:e=>!(e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])') || $('dlg').style.display==='grid')}), rig=createRig(), joy=play.stick;
+play.enabled=false;
+let mode='fly', yaw=0, pitch=0, walkPos={x:0,y:0,z:0}, keys=play.keys, inside=null, floorN=0, guide=null, run=false;
 const EYE=1.7;
 // game feel: a body that can jump, a head that bobs with the stride and dips on landing, a view that follows the mouse a touch behind,
 // a slightly wider view when running; reduced motion keeps the head still
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches, body={z:0,vz:0,air:false}, sound=createSound();
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches, body=createMover(), sound=createSound();
 let dip=0, fovNow=55, syaw=0, spitch=0, routeYaw=null, duskV=0, touchy=matchMedia('(pointer:coarse)').matches;
-function jump(){ if (mode==='walk' && !inside && !studies?.active && !body.air){ body.vz=4.9; body.air=true; } }
+function jump(){ play.press('jump'); }   // the body decides on the next frame: on foot, outdoors, once more in the air
+// the phone's buttons: Jump only on a free walk, Sprint, Dash and Camera on foot
+function pads(){ const on=touchy && mode!=='fly' && !studySession; $('jumpb').style.display=on && mode==='walk'?'block':'none'; for (const id of ['sprintb','dashb','camb']) $(id).style.display=on && (id!=='dashb' || mode==='walk')?'block':'none'; }
 function say(text, ms=4000){ const f=$('found'); f.textContent=text; f.style.display='block'; clearTimeout(say.t); say.t=setTimeout(()=>f.style.display='none', ms); }
 function setSound(on){ sound.start(); sound.setMuted(!on); $('m-sound').textContent=on?'Sound on':'Sound off'; $('m-sound').setAttribute('aria-pressed', on); }
 // Stroll (F): walks the arrival path from the nearest point at a walking pace while the view stays free; any move key takes over again
@@ -949,7 +962,7 @@ function setStroll(on){
     if (bd>40) return say(`The walking path is ${fmt(bd)} m away. Guided walk starts at its beginning.`);
     guide={i:i0,t:0}; routeYaw=null; }
   else guide=null;
-  mode=on?'guide':'walk'; for (const k of ['fly','walk','guide']) $('m-'+k).setAttribute('aria-pressed', mode===k);
+  mode=on?'guide':'walk'; for (const k of ['fly','walk','guide']) $('m-'+k).setAttribute('aria-pressed', mode===k); pads();
 }
 // the visitor's own figure in Walk: appearance only, from the Playground's #character= card; a plain neutral figure without one
 const look=visitorLook(characterFromHash(location.hash)), 
@@ -1092,17 +1105,17 @@ function foldPanels(on){
 }
 $('aboutBtn').onclick = () => $('aboutBtn').setAttribute('aria-expanded', $('top').classList.toggle('open'));
 $('infoBtn').onclick = () => $('right').classList.toggle('collapsed');
-const vel={x:0,y:0}; let face=0, phase=0, speed=0, arm=9, walked=0, lookedAt=-1e9, flown=/[?&](building|scenario|destination|community|map-\w+)=/.test(location.search);   // a link that names a place keeps its place
+const vel={x:0,y:0}; let face=0, phase=0, speed=0, walked=0, lookedAt=-1e9, flown=/[?&](building|scenario|destination|community|map-\w+)=/.test(location.search);   // a link that names a place keeps its place
 fly.addEventListener('start', ()=>{ flown=true; });
 function setMode(m){
   resetInput(); clearDoor();
-  mode=m; fly.enabled = m==='fly'; nearForest(true);
+  mode=m; fly.enabled = m==='fly'; play.enabled = m!=='fly'; nearForest(true);
   $('m-fly').setAttribute('aria-pressed', m==='fly'); $('m-walk').setAttribute('aria-pressed', m==='walk'); $('m-guide').setAttribute('aria-pressed', m==='guide');
   $('hud').style.display = m==='fly'?'none':'block'; $('here').style.display = m==='fly'?'none':'block';
-  $('joy').style.display = (m!=='fly' && mobile)?'block':'none'; $('jumpb').style.display = (m==='walk' && touchy)?'block':'none';
-  if (m==='fly' && camera.fov!==55){ camera.fov=fovNow=55; } body.z=body.vz=0; body.air=false; dip=0;
+  $('joy').style.display = (m!=='fly' && mobile)?'block':'none'; pads();
+  if (m==='fly' && camera.fov!==55){ camera.fov=fovNow=55; } body.z=body.vz=0; body.air=false; body.jumps=0; dip=0;
   scene.fog.near = m==='fly'?2500:350; scene.fog.far = m==='fly'?11000:4500; camera.near = m==='fly'?1:0.1; camera.updateProjectionMatrix();
-  visitor.visible=false; vel.x=vel.y=0; speed=0; arm=9; face=yaw;
+  visitor.visible=false; vel.x=vel.y=0; speed=0; snapRig(rig); face=yaw;
   const onFoot = m!=='fly' && !studySession;   // study grounds keep their own light and air
   if (onFoot!==document.body.classList.contains('walking')){
     document.body.classList.toggle('walking', onFoot); foldPanels(onFoot);
@@ -1137,12 +1150,11 @@ addEventListener('keydown', e => {
   if (e.repeat && /^(Key[VEN]|Digit[1-4])$/.test(e.code)) return;
   keys[e.code]=true;
   if (mode!=='fly' && !studySession){ sound.start();
-    if (e.code==='Space'){ e.preventDefault(); if (!e.repeat) jump(); }
+    if (e.code==='Space') e.preventDefault();   // the kit jumps
     if (e.code==='KeyF' && !e.repeat) setStroll(mode!=='guide');
     if (e.code==='KeyM' && !e.repeat) setSound(sound.muted); }
   if (e.code==='KeyV') mode==='fly'?$('m-walk').click():$('m-fly').click();
   if (studySession && e.code==='KeyN') return;
-  if (e.code==='KeyE' && nearDoor) enterBuilding(nearDoor); else if (e.code==='KeyE' && inside) exitBuilding();
   if (/Digit[1-4]/.test(e.code)) applyScenario(+e.code.slice(5)-1);
   if (e.code==='KeyN') openNote(walkPos.x, walkPos.y); });
 addEventListener('keyup', e => { keys[e.code]=false; });
@@ -1150,40 +1162,24 @@ renderer.domElement.addEventListener('click', e => {
   if (mode!=='fly') sound.start();
   if (mode!=='fly' && !mobile && !document.pointerLockElement && !noteMode){ renderer.domElement.requestPointerLock?.()?.catch?.(()=>{}); return; }
 });
-addEventListener('mousemove', e => { if (document.pointerLockElement===renderer.domElement && mode!=='fly'){ lookedAt=performance.now(); yaw -= e.movementX*0.0022; pitch = Math.max(-1.3, Math.min(1.3, pitch - e.movementY*0.0022)); } });
-// drag-look without pointer lock (and on touch)
-let drag=null;
-renderer.domElement.addEventListener('pointerdown', e => {
-  if (mode!=='fly' && e.pointerType==='touch'){ sound.start(); if (!touchy){ touchy=true; $('jumpb').style.display=mode==='walk'?'block':'none'; }
-    if (joy.id===null && e.clientX<innerWidth*.45){ const j=$('joy'); j.style.display='block'; j.style.left=e.clientX-60+'px'; j.style.top=e.clientY-60+'px'; j.style.bottom='auto'; j.setPointerCapture(e.pointerId); joy.id=e.pointerId; joyMove(e); return; } }
-  down={x:e.clientX,y:e.clientY,t:performance.now()}; if (mode!=='fly' && !document.pointerLockElement) drag={x:e.clientX,y:e.clientY,id:e.pointerId}; });
-addEventListener('pointermove', e => { if (drag && e.pointerId===drag.id){ lookedAt=performance.now(); yaw -= (e.clientX-drag.x)*0.005; pitch=Math.max(-1.3,Math.min(1.3,pitch-(e.clientY-drag.y)*0.005)); drag.x=e.clientX; drag.y=e.clientY; } });
-const releaseDrag=e=>{ if (drag && e.pointerId===drag.id) drag=null; };
-addEventListener('pointerup', releaseDrag);
-addEventListener('pointercancel', releaseDrag);
-// joystick
-const joy={x:0,y:0,id:null};
-$('joy').addEventListener('pointerdown', e=>{ joy.id=e.pointerId; $('joy').setPointerCapture(e.pointerId); joyMove(e); });
-$('joy').addEventListener('pointermove', e=>{ if(joy.id===e.pointerId) joyMove(e); });
+play.attach({surface: renderer.domElement, stick: $('joy')});
+play.onTouch=()=>{ touchy=true; pads(); try{ if (!localStorage.getItem('bmr-play-hint')){ localStorage.setItem('bmr-play-hint','1'); say('Left thumb walks · drag on the right to look · Jump, Sprint, Dash and Camera on the right', 5000); } }catch{} };
+for (const [id,a] of [['jumpb','jump'],['sprintb','sprint'],['dashb','dash'],['camb','camera']]) play.button($(id), a);
+renderer.domElement.addEventListener('pointerdown', e => { if (mode!=='fly' && e.pointerType==='touch') sound.start(); down={x:e.clientX,y:e.clientY,t:performance.now()}; });
 function resetInput(){
   for (const key of Object.keys(keys)) keys[key]=false;
-  drag=null; down=null; joy.id=null; joy.x=joy.y=0; restJoy();
+  down=null; play.reset();
 }
 function interruptWalk(){
   resetInput();
   if (mode==='guide') setStroll(false);
 }
-$('joy').addEventListener('pointerup', e=>{ if (joy.id===e.pointerId){ joy.id=null; joy.x=joy.y=0; restJoy(); } });
-function restJoy(){ const j=$('joy'); j.style.left=j.style.top=j.style.bottom=''; j.firstChild.style.transform=''; }
-$('jumpb').addEventListener('pointerdown', e=>{ e.preventDefault(); jump(); });
 $('m-sound').onclick=()=>setSound(sound.muted||!sound.on);
 $('m-sound').textContent=sound.muted?'Sound off':'Sound on'; $('m-sound').setAttribute('aria-pressed', !sound.muted);
-$('joy').addEventListener('lostpointercapture', e=>{ if (joy.id===e.pointerId) resetInput(); });
 addEventListener('pointercancel', resetInput);
 addEventListener('blur', interruptWalk);
 document.addEventListener('visibilitychange', ()=>{ if (document.hidden) interruptWalk(); });
 document.addEventListener('pointerlockchange', ()=>{ if (!document.pointerLockElement) resetInput(); });
-function joyMove(e){ const r=$('joy').getBoundingClientRect(); let x=(e.clientX-r.left-60)/50, y=(e.clientY-r.top-60)/50; const l=Math.hypot(x,y); if(l>1){x/=l;y/=l;} joy.x=x; joy.y=y; $('joy').firstChild.style.transform=`translate(${x*40}px,${y*40}px)`; }
 
 // ------------------------------------------------------------------ picking
 const ray = new THREE.Raycaster(); let down=null, noteMode=false;
@@ -1270,10 +1266,19 @@ function camSolid(sx, z, sz){
   return false;
 }
 let lastHere=0;
+const sceneFloor=(x,z)=>{ const [a,b]=M(x,z); return meshAt(a,b); }, lookAt3=new THREE.Vector3();
 function stepWalk(dt){
   let mvx=0, mvy=0, moved=0;
-  if (mode==='guide' && guide && ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys[k]) || mode==='guide' && Math.hypot(joy.x,joy.y)>.2) setStroll(false);
-  if (mode==='guide' && guide){ const p=T.walk_route.p, sp=(guide.pace||1.6)*(keys.ShiftLeft||keys.ShiftRight?3.4:1);
+  const now=performance.now(), a=play.frame(now, dt), study=studies?.active;
+  if (a.look.dx||a.look.dy){ lookedAt=now; yaw-=a.look.dx; pitch=Math.max(-1.3,Math.min(1.3,pitch-a.look.dy)); }
+  if (a.camera && !study && !inside){ const {drop}=cycleCamera(rig); say('Camera: '+MODE_NAMES[rig.mode], 1500);
+    if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } }   // leaving free fly sets you down under it
+  const flying=rig.mode==='fly' && !inside && !study, f=flying?0:a.move.y, s_=flying?0:a.move.x, outdoors=mode==='walk' && !inside && !study;
+  if (a.use && !flying){ if (nearDoor) enterBuilding(nearDoor); else if (inside) exitBuilding(); }
+  const res=stepMover(body, {amount:flying?0:a.amount, run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, dt);
+  feel(rig, res.events, still);
+  if (mode==='guide' && guide && !flying && a.amount>.2) setStroll(false);
+  if (mode==='guide' && guide){ const p=T.walk_route.p, sp=(guide.pace||1.6)*(a.sprint?3.4:1);
     let rem=sp*dt; while (rem>0 && guide.i<p.length-1){ const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1], L_=Math.hypot(x1-x0,y1-y0), left=(1-guide.t)*L_;
       if (rem<left){ guide.t+=rem/L_; rem=0; } else { rem-=left; guide.i++; guide.t=0; } }
     if (guide.i>=p.length-1){ setStroll(false); say('You have arrived at the ceremonial bench.'); }
@@ -1282,12 +1287,10 @@ function stepWalk(dt){
       const was=routeYaw; routeYaw = was==null ? yaw : was+wrap(ty-was)*Math.min(1,dt*2.2); yaw+=wrap(routeYaw-(was??routeYaw));   // the view turns with the path; where the walker looks on top of that stays theirs
       face+=wrap(ty-face)*Math.min(1,dt*6); vel.x=vel.y=0; } }
   else {
-    const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y, s_=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;
-    if (keys.KeyQ) yaw+=dt*1.6; if (keys.KeyR) yaw-=dt*1.6; if (keys.KeyQ||keys.KeyR) lookedAt=performance.now();
-    const sp = (keys.ShiftLeft||keys.ShiftRight||Math.hypot(joy.x,joy.y)>.95 ? 5.5 : 1.6) * (inside?0.8:1);
+    if (!flying){ if (keys.KeyQ) yaw+=dt*1.6; if (keys.KeyR) yaw-=dt*1.6; if (keys.KeyQ||keys.KeyR) lookedAt=now; }
+    const sp = res.speed * (inside?0.8:1);
     // yaw 0 faces map north; forward vector in map = (-sin yaw, cos yaw)
     mvx = (f*-Math.sin(yaw) + s_*Math.cos(yaw))*sp*dt; mvy = (f*Math.cos(yaw) + s_*Math.sin(yaw))*sp*dt;
-    const study=studies?.active;
     if (study) {
       const scale=Math.max(1,Math.hypot(f,s_));
       study.physics.move(study.position,mvx/scale,-mvy/scale);
@@ -1299,7 +1302,9 @@ function stepWalk(dt){
       $('here').textContent=study.site.name+' · synthetic study';
       return;
     }
-    const push=Math.max(1,Math.hypot(f,s_)), k=dt>0?1/(push*dt):0; ease(vel, mvx*k, mvy*k, dt, body.air);
+    const push=Math.max(1,Math.hypot(f,s_)), k=dt>0?1/(push*dt):0, l=Math.hypot(mvx,mvy);
+    if (body.state==='dash'){ vel.x = l>1e-9 ? mvx/l*sp : -Math.sin(face)*sp; vel.y = l>1e-9 ? mvy/l*sp : Math.cos(face)*sp; }   // a burst where you push, else where you face
+    else ease(vel, mvx*k, mvy*k, dt, body.air);
     moved = walk(walkPos, vel, dt, blocked(walkPos.x,walkPos.y) ? ()=>false : blocked);   // whoever starts inside something may walk out of it
     if (moved>.1*dt) face += wrap(Math.atan2(-vel.x,vel.y)-face)*Math.min(1,dt*9);
     walked = f>.3 && moved>.1*dt ? walked+dt*1000 : 0; yaw = trail(yaw, face, dt, walked, performance.now()-lookedAt);
@@ -1307,29 +1312,29 @@ function stepWalk(dt){
   walkPos.x=Math.max(5,Math.min(TR.width-5,walkPos.x)); walkPos.y=Math.max(5,Math.min(TR.height-5,walkPos.y));
   const g = groundAt(walkPos.x, walkPos.y); const target=g.z;
   walkPos.z += (target-walkPos.z)*Math.min(1, dt*10);
-  const landed=fall(body,0,dt); if (landed){ dip=still?0:landed; sound.step(onDrive(walkPos.x,walkPos.y), landed*6); } dip*=Math.exp(-8*dt); const hz=walkPos.z+body.z;
+  if (res.landed){ dip=still?0:res.landed; sound.step(onDrive(walkPos.x,walkPos.y), res.landed*6); } dip*=Math.exp(-8*dt); const hz=walkPos.z+body.z;
   if (g.b && !inside && g.b.det){ inside=g.b; floorN=0; renderFloor(); } else if (!g.b && inside){ inside=null; renderFloor(); }
-  const [sx,sz]=S(walkPos.x,walkPos.y); camera.position.set(sx, hz+EYE, sz);
+  const [sx,sz]=S(walkPos.x,walkPos.y);
   const ph0=phase; if (dt>0) speed += (Math.min(6,moved/dt)-speed)*Math.min(1,dt*10); if (!body.air) phase += moved/stride(speed)*Math.PI*2;
   if (Math.floor(phase/Math.PI)!==Math.floor(ph0/Math.PI) && speed>.4) sound.step(onDrive(walkPos.x,walkPos.y), Math.min(1,speed/3));
   const e=1-Math.exp(-(still?60:22)*dt); if (Math.abs(wrap(yaw-syaw))>1.2){ syaw=yaw; spitch=pitch; } syaw+=wrap(yaw-syaw)*e; spitch+=(pitch-spitch)*e;
-  // outdoors the view stays low behind the right shoulder and comes closer where a wall, post, trunk or slope is in the way; on tall screens it is the left shoulder, clear of the joystick; indoors it is first person
-  const tilt = inside ? spitch : Math.max(-1.1, Math.min(.5, spitch-.07)); fwd.set(-Math.sin(syaw)*Math.cos(tilt), Math.sin(tilt), -Math.cos(syaw)*Math.cos(tilt));
-  if (!inside){
-    visitor.position.set(sx, hz, sz); visitor.rotation.y=face; pose(gait(phase, speed));
-    const tall=camera.aspect<1, side=tall?-.32:.42, back=tall?4.8:4.3, from=[sx+Math.cos(syaw)*side, hz+1.52, sz-Math.sin(syaw)*side], to=from.map((c,i)=>c-fwd.getComponent(i)*back);
-    const free=clearArm(from,to,camSolid)*back; arm = arm>free ? free : arm+(free-arm)*Math.min(1,dt*3);
-    camera.position.set(from[0]-fwd.x*arm, from[1]-fwd.y*arm, from[2]-fwd.z*arm);
-  }
-  visitor.visible = !inside && arm>.8;
-  const amp=still||body.air?0:Math.min(1,speed/3); camera.position.y += Math.cos(phase*2)*.03*amp-dip;   // one bob a step
-  const tf=55+(still?0:6*Math.max(0,Math.min(1,(speed-2.5)/2.5))); if (Math.abs(tf-fovNow)>.02){ fovNow+=(tf-fovNow)*(1-Math.exp(-5*dt)); camera.fov=fovNow; camera.updateProjectionMatrix(); }
-  camera.lookAt(fwd.add(camera.position));
+  // the view is the kit's camera: behind the shoulder by default (it comes closer where a wall, post, trunk or slope is in the way; the left shoulder
+  // on tall screens, clear of the stick), first person, bird's-eye, fly-around or free fly with C or the Camera button; indoors always first person
+  const tilt = inside || rig.mode!=='third' ? spitch : Math.max(-1.1, Math.min(.5, spitch-.07));
+  if (!inside){ visitor.position.set(sx, hz, sz); visitor.rotation.y=face; pose(gait(phase, speed)); }
+  const cam=stepRig(rig, {feet:[sx,hz,sz], eye:body.state==='crouch'?TUNE.crouchEye:TUNE.eye, yaw:syaw, pitch:tilt, tall:camera.aspect<1, solid:camSolid, floor:sceneFloor,
+    force:inside?'first':null, still, zoom:a.zoom, move:{f:a.move.y, s:a.move.x, u:(a.up?1:0)-(a.down?1:0), fast:a.sprint}}, dt);
+  visitor.visible = !inside && cam.body;
+  const amp=still||body.air?0:Math.min(1,speed/3), lift = cam.view==='first'||cam.view==='third' ? Math.cos(phase*2)*.03*amp-dip : 0;   // one bob a step
+  camera.position.set(cam.pos[0], cam.pos[1]+lift, cam.pos[2]);
+  const tf=55+(still?0:6*Math.max(0,Math.min(1,(speed-2.5)/2.5))+cam.fovAdd); if (Math.abs(tf-fovNow)>.02){ fovNow+=(tf-fovNow)*(1-Math.exp(-5*dt)); camera.fov=fovNow; camera.updateProjectionMatrix(); }
+  const sv=still?0:rig.streak; if (Math.abs(sv-(stepWalk.sv||0))>.02 || sv===0 && stepWalk.sv){ stepWalk.sv=sv>.02?sv:0; $('streak').style.opacity=(stepWalk.sv*.8).toFixed(2); }
+  camera.lookAt(lookAt3.set(cam.look[0], cam.look[1]+lift, cam.look[2]));
   nearDoor=null;
   if (!inside) for (const b of T.buildings){ if (!b.enterable || !inScen(b)) continue; const [u,v]=local(b,walkPos.x,walkPos.y);
     const dd = b.round ? Math.abs(Math.hypot(u,v)-b.w/2) : (Math.abs(u)<2.5 ? Math.abs(v+b.d/2) : 99); if (dd<4){ nearDoor=b; break; } }
   $('prompt').style.display = nearDoor ? 'block':'none'; if (nearDoor){ $('prompt').textContent = (mobile?'Tap ':'Press E or tap ')+'to enter: '+nearDoor.label; $('prompt').onclick=()=>enterBuilding(nearDoor); $('prompt').style.pointerEvents='auto'; }
-  const now=performance.now(); if (now-lastHere>400){ lastHere=now; const par=fNear('parcels',walkPos.x,walkPos.y)[0], ter=fNear('territories',walkPos.x,walkPos.y)[0];
+  if (now-lastHere>400){ lastHere=now; const par=fNear('parcels',walkPos.x,walkPos.y)[0], ter=fNear('territories',walkPos.x,walkPos.y)[0];
     $('here').textContent = `${fmt(walkPos.z*3.28084)} ft · ${fmt(slopeAt(walkPos.x,walkPos.y))} % · ${inside? inside.label+(inside.storeys>1?' · '+(floorN?'level '+(floorN+1):'ground'):'') : par? 'parcel '+par.p.apn : 'outside the ranch'}${ter&&!inside?' · '+ter.p.letter+' '+ter.p.name:''}`;
     showBench(); updateLOD(); sendPresence(); drawMini(); discover();
     const hr=new Date().getHours()+new Date().getMinutes()/60; duskV=hr>=18.5||hr<5.5?1:hr>=17.5?hr-17.5:hr<6.5?6.5-hr:0; }
@@ -1571,7 +1576,7 @@ function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=lef
   if (!b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); } setTimeout(()=>buildInsides(left), 40); }
 setTimeout(()=>Promise.race([placing,new Promise(r=>setTimeout(r,6000))]).then(()=>{ if (mode!=='fly'||studySession) return; if (scenIdx>=2) bench.build(); const kinds=new Map(); for (const b of T.buildings) if (b.enterable && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b); buildInsides([...kinds.values()]); }), 1200); setTimeout(callPerson, 1200);
 requestAnimationFrame(frame);
-window.__twin = {renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;lookedAt=performance.now();}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
+window.__twin = {renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;lookedAt=performance.now();}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
 }
 </script>
 </body>
