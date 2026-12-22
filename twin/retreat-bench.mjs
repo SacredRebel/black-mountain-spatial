@@ -203,6 +203,12 @@ export function createBench(host) {
       parts.clear();
       const b = list.find(q => q.id === POOL); if (b) { const [x, z] = S(b.x, b.y); water = new THREE.Mesh(new THREE.PlaneGeometry(b.w - 1, b.d - 1).rotateX(-Math.PI / 2), waterMaterial(THREE)); water.position.set(x, b.pad_z + .33, z); water.rotation.y = b.rot; root.add(water); }
     },
+    /** Build again on ground that changed (a streamed lidar tile came in): paths and steps lie on heightAt. */
+    reground() {
+      if (!mat) return;
+      for (const c of [...root.children]) { root.remove(c); c.geometry?.dispose(); if (c === water) c.material.dispose(); }
+      for (const m of Object.values(mat)) m.dispose?.(); mat = null; water = null; this.build();
+    },
     /** Height of a porch, step, terrace or path at a map point, or null on open ground. */
     surface(x, y) { let top = null; near(walks, x, y, ({ b, flat }, u, v) => { for (const f of flat) if (u >= f.x0 && u <= f.x1 && v >= f.z0 && v <= f.z1) top = Math.max(top ?? -1e9, b.pad_z + f.y); });
       return top ?? (root.visible && Math.hypot(x - FORECOURT[0], y - FORECOURT[1]) < FORECOURT[2] ? heightAt(x, y) + .05 : root.visible && onPath(x, y, 0) ? heightAt(x, y) + .035 : null); },

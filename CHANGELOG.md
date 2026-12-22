@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-22 (L63 living earth)
+- Ground: twin heights and drape rebuilt from the USGS 2018 1 m lidar (they sat about 6 m off, with invented fill at the edges); 130 squares streamed at 5 m and 2 m. No structure moved.
+- New layers: `boundary`, `circulation`, `existing-buildings`, `landforms`, `zones`, `waterscape`, each feature with its status.
+- `structure-registry.json`: stable identities and design status for the 199 records, none approved; seven overlap existing buildings.
+- Twin: living layers, design preview at true size, Places tab, `?place=` links. `destination.json` for discovery.
+- `pack.json` 0.4.0: reconciliation `acreage-3600`, `ground-registration-6m`, `trail-length`, `structure-designs`, `concepts-on-existing-buildings`, `pads-on-lidar`. See `docs/l63-living-earth-engine.md`.
+
 ## 0.3.0 — 2026-12-06 (T2 twin)
 - Circulation: 20 m grade segments for roads and drives with accessibility and fire-apparatus classes; arrival → ceremonial bench route tests at 8.33 / 12 / 20 %.
 - Conceptual water mains from active ranch wells and microgrid feeders from the K hub; unresolved water marked for B and Q.

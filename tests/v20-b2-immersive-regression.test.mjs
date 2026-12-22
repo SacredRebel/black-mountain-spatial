@@ -29,6 +29,7 @@ const fmt=x=>x,say=()=>{};
 const L={},ARRIVAL=[50,60,0],ranchHas=(L,x,y)=>x<100;   // the stub ranch is everything west of x=100
 const esc=x=>x,scenarioTitle=x=>x.name,inScen=b=>SCN.indexOf(b.scenario)<=scenIdx;
 let exited=0,entered=0;
+const endPreview=()=>{},regions=null,TODAY_NOTE='';
 const exitBuilding=()=>{exited++;inside=null;floorN=0};
 const hide=()=>{entered++},renderFloor=()=>{},inspectBuilding=()=>{},setMode=m=>mode=m,placeTrees=()=>{},redrawOverlay=()=>{},renderMetrics=()=>{},hAt=()=>0;
 `;

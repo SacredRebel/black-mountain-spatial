@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "0.3.0",
+ "version": "0.4.0",
  "id": "black-mountain",
  "name": "Black Mountain Ranch",
  "apn": "63 parcels: 035-0-020-010; 035-0-030-055 … -345; 035-0-350-015 … -335 (see parcels.csv)",
@@ -305,6 +305,95 @@
    "units": "pack-frame metres",
    "generator": "scripts/build_twin.py",
    "what": "the walkable-twin bundle read by twin/index.html: simplified layers in pack-frame metres, 10 m and 20 m height grids (twin/data/terrain10.png, terrain20.png; v = R*256 + G), a derived cartographic drape (vegetation × hillshade, water, roads — no imagery), buildings, drives, the walk route, scenarios and tours"
+  },
+  "boundary": {
+   "file": "boundary.geojson",
+   "authority": "county",
+   "kind": "vector",
+   "evidence": "measured",
+   "units": "acres",
+   "generator": "scripts/l63/build_living_earth.py",
+   "what": "the ranch outline: 63 county parcel rings dissolved into 3 parts, with checks and the acreage finding. Not a survey"
+  },
+  "circulation": {
+   "file": "circulation.geojson",
+   "authority": "OpenStreetMap contributors / Microsoft, ODbL 1.0, via Overture Maps",
+   "kind": "vector",
+   "evidence": "mapped",
+   "units": "m, %",
+   "generator": "scripts/l63/build_living_earth.py",
+   "what": "existing roads and tracks on public maps with lidar grades, and where they cross the boundary. Not field checked; legal access unknown"
+  },
+  "existing_buildings": {
+   "file": "existing-buildings.geojson",
+   "authority": "OpenStreetMap contributors / Microsoft, ODbL 1.0, via Overture Maps",
+   "kind": "vector",
+   "evidence": "mapped",
+   "units": "m2",
+   "generator": "scripts/l63/build_living_earth.py",
+   "what": "14 existing footprints seen from the air inside the ranch; use, condition and permits unknown"
+  },
+  "ridges_valleys": {
+   "file": "landforms.geojson",
+   "authority": "derived",
+   "kind": "vector",
+   "evidence": "modelled",
+   "units": "m",
+   "generator": "scripts/l63/build_living_earth.py",
+   "what": "ridge and valley lines from the 2018 lidar. Not the county protected ridgelines and not a stream record"
+  },
+  "zones": {
+   "file": "zones.geojson",
+   "authority": "proposal",
+   "kind": "vector",
+   "evidence": "derived",
+   "units": "acres",
+   "generator": "scripts/l63/build_living_earth.py",
+   "what": "the 18 program territories grouped by proposed use. A scenario, not county zoning and not approved"
+  },
+  "waterscape": {
+   "file": "waterscape.geojson",
+   "authority": "USFWS / OpenStreetMap contributors / proposal",
+   "kind": "vector",
+   "evidence": "mixed: see each feature",
+   "units": "acres, m",
+   "generator": "scripts/l63/build_living_earth.py",
+   "what": "water with a status on every feature: existing, unidentified or proposed. The concept lake is listed as not established and is not drawn"
+  },
+  "ground_regions": {
+   "file": "twin/data/regions.json",
+   "authority": "derived",
+   "kind": "bundle",
+   "evidence": "measured",
+   "units": "m, NAVD88",
+   "generator": "scripts/l63/build_ground.py",
+   "what": "130 squares of 500 m from the 2018 1 m lidar, at 5 m and 2 m cells, streamed by the twin"
+  },
+  "structure_registry": {
+   "file": "structure-registry.json",
+   "authority": "proposal",
+   "kind": "table",
+   "evidence": "modelled",
+   "units": "pack-frame metres",
+   "generator": "scripts/l63/build_registry.py",
+   "what": "one row for each of the 199 structure records: stable identity, position, ground check, parcel and design status. No record has an approval"
+  },
+  "design_shells": {
+   "file": "twin/data/design-shells.json",
+   "authority": "proposal",
+   "kind": "bundle",
+   "evidence": "derived",
+   "units": "m",
+   "generator": "scripts/l63/build_registry.py",
+   "what": "outside walls, openings and roofs of 24 drawn building types, for preview only"
+  },
+  "destination": {
+   "file": "destination.json",
+   "authority": "derived",
+   "kind": "table",
+   "evidence": "derived",
+   "units": "degrees, acres",
+   "what": "how this land describes itself to a finder (docs/destination-discovery.md)"
   }
  },
  "sources": [
@@ -337,6 +426,20 @@
    "name": "Lemuria Life Network — Black Mountain Ranch master plan concept boards (September 2026): the 17 program elements and the 63 conceptual lot roles",
    "date": "2026-09",
    "note": "illustrative geometry; not kept in this repository"
+  },
+  {
+   "id": "usgs-lidar-2018",
+   "name": "USGS 3DEP 1 m bare-earth lidar DEM, CA_SoCal_Wildfires_B3_2018, tiles x29y381 and x29y382",
+   "date": "read 2026-12-21",
+   "url": "https://prd-tnm.s3.amazonaws.com/index.html?prefix=StagedProducts/Elevation/1m/Projects/CA_SoCal_Wildfires_B3_2018/",
+   "licence": "public domain"
+  },
+  {
+   "id": "overture",
+   "name": "Overture Maps 2026-12-16.0: transportation, buildings, water (OpenStreetMap contributors; Microsoft ML Buildings)",
+   "date": "read 2026-12-21",
+   "url": "https://docs.overturemaps.org/attribution/",
+   "licence": "ODbL 1.0"
   }
  ],
  "reconciliation": [
@@ -393,7 +496,7 @@
   {
    "id": "fire-access-limit",
    "status": "open",
-   "what": "drive grades are classed against the California Fire Code Appendix D default (10 %); the Ventura County Fire Apparatus Access Code (VCFPD Ord. 29, Standard 501) governs and was not retrievable in this pass \u2014 confirm the limit with VCFD. 39\u201356 % of proposed drive length is steeper than 10 %, 5\u201321 % steeper than 15 %"
+   "what": "drive grades are classed against the California Fire Code Appendix D default (10 %); the Ventura County Fire Apparatus Access Code (VCFPD Ord. 29, Standard 501) governs and was not retrievable in this pass — confirm the limit with VCFD. 39–56 % of proposed drive length is steeper than 10 %, 5–21 % steeper than 15 %"
   },
   {
    "id": "water-source",
@@ -403,12 +506,42 @@
   {
    "id": "hub-distance",
    "status": "noted",
-   "what": "the K energy hub is about 6 km from the valley clusters; a single microgrid from K needs ~7.5 km of feeders in Phase 1 alone \u2014 per-cluster solar with a later tie may be the better first step"
+   "what": "the K energy hub is about 6 km from the valley clusters; a single microgrid from K needs ~7.5 km of feeders in Phase 1 alone — per-cluster solar with a later tie may be the better first step"
+  },
+  {
+   "id": "acreage-3600",
+   "status": "open",
+   "what": "The property is described as about 3,600 acres. The 63 parcels of record come to 3,380.2 acres on the roll and 3,366.2 mapped. Published listings say 3,600 and also 63 parcels, so the extra 219.8 acres have no located land and none is drawn. A title report or survey settles it."
+  },
+  {
+   "id": "ground-registration-6m",
+   "status": "partly resolved",
+   "what": "The 2026-12-06 height grids sat about 6 m off the lidar, with invented fill in the outer 200 m. The twin heights and drape are rebuilt from the 1 m lidar. analysis/grids, benches, contours and drainage still carry the shift; rebuilding them would move scripted structures, so it needs a decision."
   },
   {
    "id": "existing-structures",
+   "status": "partly resolved",
+   "what": "14 existing footprints are mapped from public data (existing-buildings.geojson). Their use, condition and permits are unknown, and a missing outline is not a missing building. A site visit or owner inventory is still needed."
+  },
+  {
+   "id": "trail-length",
    "status": "open",
-   "what": "The county layers and Today scenario do not inventory the existing ranch buildings. No measured footprints or approved placements are available in this pack; zero modeled existing buildings is not zero actual buildings."
+   "what": "Listings claim 35 miles of private trails. Public maps show 35.0 km (21.7 miles) of roads and tracks inside the boundary. The rest needs a field or owner source."
+  },
+  {
+   "id": "structure-designs",
+   "status": "open",
+   "what": "Of 199 records, 72 match a drawn type in programme and size, 4 match in programme only, 10 estate homes have nine drawn designs but no assignment, 99 are massing only and 14 are ground features. None is approved."
+  },
+  {
+   "id": "concepts-on-existing-buildings",
+   "status": "open",
+   "what": "7 concept structures overlap existing footprints on public maps: b071 and b113 (retreat, C), b152, b154, b159, b165 and b166 (estates, A). The scripted placement ran before any existing building was mapped. Nothing was moved; the master plan needs to resolve it."
+  },
+  {
+   "id": "pads-on-lidar",
+   "status": "open",
+   "what": "8 structure pads sit up to 0.7 m below the highest lidar ground under them, and 2 footprints cross a parcel line. Positions are unchanged; see structure-registry.json."
   }
  ],
  "rules": [
