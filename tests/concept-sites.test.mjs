@@ -10,7 +10,7 @@ import {onRanch} from '../twin/placements.mjs';
 const read = p => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
 const T = read('../twin/data/twin.json'), C = read('../docs/master-plan/l63/collection-l63.json').concepts;
 const D = read('../twin/data/concept-sites.json'), S = D.sites;
-const SG = read('../twin/data/placements.json').placements.filter(r => r.site);
+const SITES = read('../twin/data/placements.json').placements.filter(r => r.site), SG = SITES.filter(r => /^s-l63-sg/.test(r.site.id));
 const terr = L => [T.layers.territories[T.vision.findIndex(v => v.letter === L)]];
 
 test('every concept of the collection is on the map, SG-01 on Mark\'s own site', () => {
@@ -72,4 +72,13 @@ test('each site is labelled a concept, marks the simple ones and points at Mark\
   const page = fs.readFileSync(new URL('../twin/index.html', import.meta.url), 'utf8');
   assert.match(page, /const STATUS='Concept · candidate site · not surveyed, not permitted'/);
   assert.match(page, /data\/concept-sites\.json/);
+});
+
+test('Oak Sanctuary, on its own candidate site, overlaps no concept and is centred on its footprint', () => {
+  const o = SITES.find(r => r.site.id === 's-l65-oak'), [w, d] = o.footprint;
+  for (const s of S) assert.ok(Math.hypot(s.x - o.site.x, s.y - o.site.y) > Math.hypot(s.w, s.d) / 2 + Math.max(w, d) / 2 + 5, s.name);
+  assert.equal(o.near_on_approach, true);
+  assert.ok(o.offset.every(v => Math.abs(v) < 6));
+  assert.match(o.source, /not the R10 Blender file/);
+  assert.match(o.site.why, /No survey, no approval and no assigned place/);
 });

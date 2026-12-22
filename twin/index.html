@@ -1620,18 +1620,22 @@ $('loading').style.display='none'; const READY = performance.now();
 // Building models from the placement list sit on their building's spot and pad, flat on a plinth like the block they replace.
 // A model that does not load leaves the block as it was. The far copy is the light one, the near copy has the detail.
 const placed=[], gltf=new GLTFLoader(), loaded=new Map();
+const offsetModel=(m,[x,z])=>{ const g=new THREE.Group(), c=m.clone(); c.position.set(x,0,z); g.add(c); return g; };
 const model=url=>{ if (!loaded.has(url)) loaded.set(url, gltf.loadAsync(url).then(g=>g.scene)); return loaded.get(url); };
-const placing=fetch('data/placements.json').then(r=>r.json()).then(({placements})=>Promise.all(placements.map(row=>Promise.all([model(row.file),model(row.far)]).then(([near,far])=>{
+const placing=fetch('data/placements.json').then(r=>r.json()).then(({placements})=>Promise.all(placements.map(row=>Promise.all([row.near_on_approach?new THREE.Group():model(row.file),model(row.far)]).then(([near,far])=>{
+  // `offset`: metres from the model's own origin to the centre of its footprint, for a model whose garden is not centred on its walls.
+  if (row.offset) [near,far]=[near,far].map(m=>offsetModel(m,row.offset));
   // A candidate-site row (no twin building is its size) gets a stand-in record and its own group on the ground; it is
   // never one of T.buildings, so the building inspector, notes and massing stay as they were.
-  if (row.site){ const s=row.site, [w,d]=row.footprint, c=Math.cos(s.rot), sn=Math.sin(s.rot), zs=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>meshAt(s.x+u*w/2*c-v*d/2*sn, s.y+u*w/2*sn+v*d/2*c));
+  if (row.site){ const s=row.site, [w,d]=row.footprint, c=Math.cos(s.rot), sn=Math.sin(s.rot), zs=[], nu=w>30?Math.ceil(w/8):1, nv=d>30?Math.ceil(d/8):1;   // a wide one also asks the ground between its corners
+    for (let a=0;a<=nu;a++) for (let q=0;q<=nv;q++){ const u=(a/nu-.5)*w, v=(q/nv-.5)*d; zs.push(meshAt(s.x+u*c-v*sn, s.y+u*sn+v*c)); }
     const b={id:s.id, type:row.type, label:row.name, territory:s.territory, territory_name:s.territory_name, scenario:s.scenario, x:s.x, y:s.y, rot:s.rot, w, d, pad_z:Math.max(...zs), base_z:Math.min(...zs), site:true};
     const g=new THREE.Group(), [sx,sz]=S(b.x,b.y); g.position.set(sx,b.pad_z,sz); g.rotation.y=b.rot; g.userData.site=b; b.g=g; bRoot.add(g); row.ids=[];
     const ph=b.pad_z-b.base_z+.6, n=near.clone(), f=far.clone(), tag=label(STATUS,26,'#1b1406','rgba(230,192,74,.92)');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+1.4; tag.scale.multiplyScalar(2.2);
-    g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); }
+    g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b); }
   for (const id of row.ids){ const b=T.buildings.find(x=>x.id===id); if (!b || b.ground) continue;
     const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=label('Concept · not permitted',26,'#1b1406','rgba(230,192,74,.92)');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
@@ -1666,11 +1670,12 @@ const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json
     M4.compose(new THREE.Vector3(sx,pad,sz), Q, new THREE.Vector3(s.w,s.h,s.d)); blocks.setMatrixAt(i,M4); blocks.setColorAt(i, col.set(CAT_COL[s.category]||'#ddd'));
     M4.compose(new THREE.Vector3(sx,base-2.4,sz), Q, new THREE.Vector3(s.w+1.2,pad-base+2.4,s.d+1.2)); plinths.setMatrixAt(i,M4);   // 2.4 m into the ground: no gap on any ground
     const t=tag2(s.name, (s.early?'Early concept · ':'')+STATUS); t.position.set(sx,pad+s.h+2+s.h*Math.max(s.w,s.d)/60,sz); /* higher over big, tall blocks, so the front edge never hides it from a walker 25 m off */ t.visible=false; concepts.tags.add(t); b.tag=t;
-    concepts.list.push(b); SITED.push(b);
-    const r=Math.max(s.w,s.d)*.71+2; for (let gi=Math.floor((s.x-r)/50);gi<=Math.floor((s.x+r)/50);gi++) for (let gj=Math.floor((s.y-r)/50);gj<=Math.floor((s.y+r)/50);gj++){ const k=gi*1000+gj; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } });
+    concepts.list.push(b); keepClear(b); });
   blocks.userData.sites=plinths.userData.sites=concepts.list; blocks.computeBoundingSphere(); plinths.computeBoundingSphere();
   concepts.blocks=blocks; concepts.plinths=plinths; bRoot.add(blocks, plinths); day.adoptAll(blocks); day.adoptAll(plinths,{cast:false}); day.touch(); placeTrees(); nature.refresh(); regions?.refresh();
 }).catch(e=>console.warn('concept sites:',e.message));
+/** Trees, grass and the drawn ground keep off a structure on a candidate site. */
+function keepClear(b){ SITED.push(b); const r=Math.max(b.w,b.d)*.71+2; for (let i=Math.floor((b.x-r)/50);i<=Math.floor((b.x+r)/50);i++) for (let j=Math.floor((b.y-r)/50);j<=Math.floor((b.y+r)/50);j++){ const k=i*1000+j; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } }
 function conceptLOD(){ if (!concepts.blocks) return; const on=inScen(concepts.list[0]); concepts.blocks.visible=concepts.plinths.visible=concepts.tags.visible=on; if (!on) return;
   for (const b of concepts.list){ const dx=camera.position.x-b.tag.position.x, dz=camera.position.z-b.tag.position.z; b.tag.visible=dx*dx+dz*dz<260*260; } }
 // Discovery: the first time the walker reaches the lodge or a building with a placement, a burst of light, a chime and a card.
@@ -1691,7 +1696,11 @@ function burstTick(dt){ burst.t+=dt; const pos=burst.geometry.attributes.positio
   for (let i=0;i<BN*3;i+=3){ burstV[i]*=k; burstV[i+2]*=k; burstV[i+1]=burstV[i+1]*k-.6*dt; a[i]+=burstV[i]*dt; a[i+1]+=burstV[i+1]*dt; a[i+2]+=burstV[i+2]*dt; }
   pos.needsUpdate=true; burst.material.opacity=Math.min(1,burst.t*5)*Math.max(0,1-burst.t/4); if (burst.t>4) burst.visible=false; }
 function modelLOD(){ for (const b of placed){ const m=b.model, on=inScen(b); m.g.visible=on; if (!on) continue;
-  const d=camera.position.distanceTo(b.g.position); m.n.visible=d<160; m.f.visible=!m.n.visible; m.tag.visible=d<260; } }
+  const d=camera.position.distanceTo(b.g.position); m.n.visible=d<160&&!m.waiting; m.f.visible=!m.n.visible; m.tag.visible=d<260;
+  if (m.row.near_on_approach && !m.asked && d<320) nearModel(m); } }
+// A large model (row.near_on_approach) sends for its detailed copy only when someone comes near; until it is here, and if it never comes, the light copy stays.
+function nearModel(m){ m.asked=m.waiting=true; model(m.row.file).then(g=>{ const c=m.row.offset?offsetModel(g,m.row.offset):g.clone(); c.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; }); m.n.add(c); day.adoptAll(c); day.touch(); m.waiting=false; })
+  .catch(e=>console.warn('detailed model missing, the light copy stays:',m.row.model,e.message)); }
 function modelCard(b){ const m=b.model, c=document.createElement('div'); c.className='card';
   const rows=screen(T,b,m.row,meshAt).map(([n,v,why])=>`<dt>${esc(n)}</dt><dd><span class="chip${v==='fail'?' warn':''}">${v}</span> ${esc(why)}</dd>`).join('');
   c.innerHTML=`<h3>Concept · not permitted</h3><p class="small">${esc(m.row.model)} (${m.row.footprint.join(' × ')} m, ${fmt(m.row.height,1)} m high) from ${esc(m.row.source)}, ${b.site?'shown on a candidate site found by script, not a placement':'placed on this building\'s spot'}. Checked against mapped rules, not permitted.</p><dl class="kv">${rows}</dl>`;
