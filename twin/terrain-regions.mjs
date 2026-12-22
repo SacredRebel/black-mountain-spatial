@@ -28,7 +28,7 @@ export function createRegions({THREE, manifest, baseURL, decode, scene, material
   const root = new THREE.Group(); scene.add(root);
   const tiles = new Map(), busy = new Map(), failed = new Map(); let want = new Map(), last = -1e9, fetched = 0, enabled = true;
   const mask = new Uint8Array(M.cols*M.rows*4), maskTex = new THREE.DataTexture(mask, M.cols, M.rows, THREE.RGBAFormat); maskTex.needsUpdate = true;
-  const detail = material.clone(); detail.onBeforeCompile = material.onBeforeCompile; detail.customProgramCacheKey = material.customProgramCacheKey;
+  const detail = material.clone(); detail.onBeforeCompile = material.onBeforeCompile; detail.customProgramCacheKey = material.customProgramCacheKey; if (material.defines) detail.defines = {...material.defines}; // clone() leaves these behind
   { const before = material.onBeforeCompile, key = material.customProgramCacheKey();
     material.onBeforeCompile = (sh, r) => { before(sh, r); sh.uniforms.regionMask = {value:maskTex};
       sh.fragmentShader = 'uniform sampler2D regionMask;\n' + sh.fragmentShader.replace('#include <map_fragment>',
@@ -67,7 +67,7 @@ export function createRegions({THREE, manifest, baseURL, decode, scene, material
     let o=0; for (let i=0;i<ny-1;i++) for (let j=0;j<nx-1;j++){ const a=i*nx+j,b=a+1,c=a+nx,d=c+1; idx[o++]=a;idx[o++]=c;idx[o++]=b;idx[o++]=b;idx[o++]=c;idx[o++]=d; }
     for (let s=0;s<t.rim.length-1;s++){ const a=t.rim[s],b=t.rim[s+1],c=nx*ny+s,d=c+1; idx[o++]=a;idx[o++]=b;idx[o++]=c;idx[o++]=b;idx[o++]=d;idx[o++]=c; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3)); g.setAttribute('normal', new THREE.BufferAttribute(nor,3)); g.setAttribute('uv', new THREE.BufferAttribute(uv,2)); g.setIndex(new THREE.BufferAttribute(idx,1)); g.computeBoundingSphere();
-    t.mesh = new THREE.Mesh(g, detail); t.mesh.userData.region = r.id; return t;
+    t.mesh = new THREE.Mesh(g, detail); t.mesh.userData.region = r.id; t.mesh.receiveShadow = true; return t;
   }
   const around = r => { const out=[]; for (let c=-1;c<2;c++) for (let q=-1;q<2;q++) if (c||q){ const n=at(r.c+c, r.r+q), t=n&&tiles.get(n.id); if (t) out.push(t); } return out; };
   let dirty = [], flushAt = 0;
@@ -78,8 +78,10 @@ export function createRegions({THREE, manifest, baseURL, decode, scene, material
     try { const res = await fetchFn(baseURL+M.path.replace('{level}', level).replace('{id}', id), {signal:abort.signal}); if (!res.ok) throw Error(res.status);
       const H = await decode(await res.arrayBuffer()); fetched++; if ((want.get(id)||0)===level) swap(r, build(r, level, H)); failed.delete(key);
     } catch (e) { if (!abort.signal.aborted) failed.set(key, performance.now()); }
-    finally { busy.delete(id); }
+    finally { busy.delete(id); pump(); }
   }
+  function pump(now=performance.now()){ if (!enabled) return; // the next square starts as soon as one lands, whatever the frame rate
+    for (const [id, level] of want){ if (busy.size>=budget.parallel) break; if (busy.has(id) || tiles.get(id)?.level===level) continue; const f = failed.get(id+'/'+level); if (f && now-f<15000) continue; void load(id, level); } }
   return {
     root,
     at(x, y){ const r = x>=0&&y>=0&&x<M.extent[0]&&y<M.extent[1] ? at(Math.floor(x/size), Math.floor(y/size)) : null, t = r&&tiles.get(r.id); return t?sampleTile(t, x, y):null; },
@@ -89,8 +91,9 @@ export function createRegions({THREE, manifest, baseURL, decode, scene, material
       want = planRegions(M.regions, eye, budget, new Map([...tiles].map(([k,t])=>[k,t.level])));
       for (const [id, b] of busy) if (want.get(id)!==b.level) b.abort.abort();
       for (const id of [...tiles.keys()]) if (!want.has(id)) swap(byId.get(id), null);
-      for (const [id, level] of want){ if (busy.size>=budget.parallel) break; if (busy.has(id) || tiles.get(id)?.level===level) continue; const f = failed.get(id+'/'+level); if (f && now-f<15000) continue; void load(id, level); }
+      pump(now);
     },
+    setMap(t){ detail.map = t; },
     refresh(){ for (const t of tiles.values()) fill(t); },     // after a scenario change: other pads are showing
     stop(){ enabled=false; want=new Map(); for (const b of busy.values()) b.abort.abort(); for (const id of [...tiles.keys()]) swap(byId.get(id), null); },
     get stats(){ let fine=0; for (const t of tiles.values()) fine += t.level===2; return {held:tiles.size, fine, mid:tiles.size-fine, wanted:want.size, loading:busy.size, fetched, failed:failed.size, settled:!busy.size && [...want].every(([k,l])=>tiles.get(k)?.level===l)}; },
