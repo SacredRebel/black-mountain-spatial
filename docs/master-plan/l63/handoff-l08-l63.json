@@ -1,0 +1,2077 @@
+{
+ "schema": "bm-arch-handoff/2",
+ "extension": "l63",
+ "consumer": "L08 Codex (Blender modelling and rendering)",
+ "revision": "L63",
+ "source": "L63-06 architecture lane (L06)",
+ "status": "CONCEPT DESIGN. Not placed, not permit-ready, not structurally certified, not engineered. For founder review and modelling only.",
+ "integration_authority": "Paul (per lemuria-life#33)",
+ "do_not": [
+  "place, rotate or scale any asset onto the terrain (L02 sites, Paul integrates)",
+  "present any render or film as an approved, permitted or engineered design",
+  "make healing, energetic or medical claims for any building or garden",
+  "use Indigenous or religious symbols, or model the White Buffalo Temple (consultation only)",
+  "overwrite or restyle founder-selected architecture or the Oak lineages (D1 open)",
+  "change setting-out ratios, radii or angles"
+ ],
+ "frame": "metres; plan X east, Y north, Z up; glTF Y-up = (x, z, -y); every asset at its own local origin",
+ "first": [
+  "L63-SG-01 Octave Hearth House",
+  "L63-SG-09 Ring House"
+ ],
+ "first_rule": "One genuine house before expansion (L61-00); founder chooses (L63-D27).",
+ "deliver_back": [
+  "source commit and sha256 of the spec used",
+  ".blend, GLB, LOD and collision hashes; triangle counts; bounds in metres",
+  "Cycles renders as PNG with the .blend hash",
+  "any deviation from the spec listed with reason"
+ ],
+ "assets": [
+  {
+   "asset_id": "L63-SG-01",
+   "name": "Octave Hearth House",
+   "glb": "concepts/sacred_residence/l63-sg-01-octave-hearth-house/model-l63.glb",
+   "glb_sha256": "f1afe236c4ec69202afcc2b55af6bfd8535917de55fe2cfcde1e620a354dd751",
+   "spec": "concepts/sacred_residence/l63-sg-01-octave-hearth-house/spec-l63.json",
+   "spec_sha256": "67c7b1af5c5ae3df10dc3ea1e051a0dedc21bd8447c42b189ecdd1d4c1a79e28",
+   "plan_dxf": "concepts/sacred_residence/l63-sg-01-octave-hearth-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/sacred_residence/l63-sg-01-octave-hearth-house/A-100.svg",
+    "concepts/sacred_residence/l63-sg-01-octave-hearth-house/A-500.svg"
+   ],
+   "materials": [
+    "rammed_earth",
+    "zinc",
+    "glass",
+    "oak_floor",
+    "lime",
+    "cedar",
+    "travertine",
+    "water"
+   ],
+   "gfa_m2": 308.7,
+   "height_m": 9.01,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Domes are modelled as spherical caps with 40 segments; use at least 128 and a real rib or gridshell pattern in production.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SG-02",
+   "name": "Pentagram Court House",
+   "glb": "concepts/sacred_residence/l63-sg-02-pentagram-court-house/model-l63.glb",
+   "glb_sha256": "619f8fb6986390b581ff3fdf96b8ac15474a99ee8943fb8c4fa7fecdbc28d616",
+   "spec": "concepts/sacred_residence/l63-sg-02-pentagram-court-house/spec-l63.json",
+   "spec_sha256": "fc62e5460c43d4a490c22106dd8bd7c6461d5f9e1227117ca78bc40b07b2ccba",
+   "plan_dxf": "concepts/sacred_residence/l63-sg-02-pentagram-court-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/sacred_residence/l63-sg-02-pentagram-court-house/A-100.svg",
+    "concepts/sacred_residence/l63-sg-02-pentagram-court-house/A-500.svg"
+   ],
+   "materials": [
+    "lime",
+    "sedum",
+    "glulam",
+    "glass",
+    "oak_floor",
+    "limestone",
+    "travertine",
+    "meadow"
+   ],
+   "gfa_m2": 348.0,
+   "height_m": 5.2,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SG-03",
+   "name": "Honeycomb Court House",
+   "glb": "concepts/sacred_residence/l63-sg-03-honeycomb-court-house/model-l63.glb",
+   "glb_sha256": "7a77659f9b0201518c25e740c608696dcec9db038bd779aa58775e2438aa09db",
+   "spec": "concepts/sacred_residence/l63-sg-03-honeycomb-court-house/spec-l63.json",
+   "spec_sha256": "8db392e26694b1032e4cdcf97fc37f46fc8677175d0fd76c2a4e5d02389f834c",
+   "plan_dxf": "concepts/sacred_residence/l63-sg-03-honeycomb-court-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/sacred_residence/l63-sg-03-honeycomb-court-house/A-100.svg",
+    "concepts/sacred_residence/l63-sg-03-honeycomb-court-house/A-500.svg"
+   ],
+   "materials": [
+    "rammed_earth",
+    "copper",
+    "cedar",
+    "glass",
+    "oak_floor",
+    "travertine",
+    "lime"
+   ],
+   "gfa_m2": 275.0,
+   "height_m": 6.4,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SG-04",
+   "name": "Golden Spiral House",
+   "glb": "concepts/sacred_residence/l63-sg-04-golden-spiral-house/model-l63.glb",
+   "glb_sha256": "87b1aa83efefa62b015f639ccf50965f20a1ac6e207affe0e7b46c7f15b7ec44",
+   "spec": "concepts/sacred_residence/l63-sg-04-golden-spiral-house/spec-l63.json",
+   "spec_sha256": "044c828b4bfb0ab31d7f08a00580fefca495ec2c3158d2c65f9b18c97884144c",
+   "plan_dxf": "concepts/sacred_residence/l63-sg-04-golden-spiral-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/sacred_residence/l63-sg-04-golden-spiral-house/A-100.svg",
+    "concepts/sacred_residence/l63-sg-04-golden-spiral-house/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "zinc",
+    "glass",
+    "oak_floor",
+    "rammed_earth",
+    "gravel",
+    "lime"
+   ],
+   "gfa_m2": 231.8,
+   "height_m": 6.24,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SG-05",
+   "name": "Vesica House",
+   "glb": "concepts/sacred_residence/l63-sg-05-vesica-house/model-l63.glb",
+   "glb_sha256": "e97231994f7b3d10d1456c95c1c960679faac84efdd73aa158f397d1802fc347",
+   "spec": "concepts/sacred_residence/l63-sg-05-vesica-house/spec-l63.json",
+   "spec_sha256": "dc4748fbf7362a8a0ae44b3f099667238dfa6ae7712fcacdd4f2af618c053905",
+   "plan_dxf": "concepts/sacred_residence/l63-sg-05-vesica-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/sacred_residence/l63-sg-05-vesica-house/A-100.svg",
+    "concepts/sacred_residence/l63-sg-05-vesica-house/A-500.svg"
+   ],
+   "materials": [
+    "cob",
+    "sedum",
+    "copper",
+    "glass",
+    "glulam",
+    "oak_floor",
+    "rammed_earth",
+    "water"
+   ],
+   "gfa_m2": 320.2,
+   "height_m": 7.0,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SG-06",
+   "name": "Sun Wheel House",
+   "glb": "concepts/sacred_residence/l63-sg-06-sun-wheel-house/model-l63.glb",
+   "glb_sha256": "84f5e763f8b310f28aff8876415cc4f4489c0e624064a25e22c02582c1a9d83b",
+   "spec": "concepts/sacred_residence/l63-sg-06-sun-wheel-house/spec-l63.json",
+   "spec_sha256": "17f8b5199174abb5878cad7e828dc34b6f546ef4e97ad89a69e34c00998418a8",
+   "plan_dxf": "concepts/sacred_residence/l63-sg-06-sun-wheel-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/sacred_residence/l63-sg-06-sun-wheel-house/A-100.svg",
+    "concepts/sacred_residence/l63-sg-06-sun-wheel-house/A-500.svg"
+   ],
+   "materials": [
+    "rammed_earth",
+    "zinc",
+    "lime",
+    "glass",
+    "travertine",
+    "oak_floor",
+    "bronze",
+    "limestone"
+   ],
+   "gfa_m2": 217.1,
+   "height_m": 7.0,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Domes are modelled as spherical caps with 40 segments; use at least 128 and a real rib or gridshell pattern in production.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SG-07",
+   "name": "Ad Quadratum House",
+   "glb": "concepts/sacred_residence/l63-sg-07-ad-quadratum-house/model-l63.glb",
+   "glb_sha256": "18b81cb4d2d8b13125d107d0c118f8fa132c951a7e444bdacea0eaa7823898cd",
+   "spec": "concepts/sacred_residence/l63-sg-07-ad-quadratum-house/spec-l63.json",
+   "spec_sha256": "0e1f8a2746954e0181b80f9efce2747d530f6dd81516d35f7c3e030fe361ea5c",
+   "plan_dxf": "concepts/sacred_residence/l63-sg-07-ad-quadratum-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/sacred_residence/l63-sg-07-ad-quadratum-house/A-100.svg",
+    "concepts/sacred_residence/l63-sg-07-ad-quadratum-house/A-500.svg"
+   ],
+   "materials": [
+    "limestone",
+    "terracotta",
+    "glass",
+    "lime",
+    "oak_floor",
+    "glulam",
+    "travertine"
+   ],
+   "gfa_m2": 324.0,
+   "height_m": 8.6,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SG-08",
+   "name": "Sunflower Pavilions",
+   "glb": "concepts/sacred_residence/l63-sg-08-sunflower-pavilions/model-l63.glb",
+   "glb_sha256": "d91d7ce81e454faec1dae1d4af5b176ffd13d30450983647cdd1c25d56056938",
+   "spec": "concepts/sacred_residence/l63-sg-08-sunflower-pavilions/spec-l63.json",
+   "spec_sha256": "2c5f9b39d6f81aed3d0ffe968e216c2f8350d57cc09896ac6bd8c74bc2183c7f",
+   "plan_dxf": "concepts/sacred_residence/l63-sg-08-sunflower-pavilions/plan-l63.dxf",
+   "sheets": [
+    "concepts/sacred_residence/l63-sg-08-sunflower-pavilions/A-100.svg",
+    "concepts/sacred_residence/l63-sg-08-sunflower-pavilions/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "sedum",
+    "glass",
+    "oak_floor",
+    "gravel",
+    "glulam"
+   ],
+   "gfa_m2": 204.5,
+   "height_m": 4.91,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SG-09",
+   "name": "Ring House",
+   "glb": "concepts/sacred_residence/l63-sg-09-ring-house/model-l63.glb",
+   "glb_sha256": "e62d99328d0e1b1187728c6f93d7cb482cba06793b820bb559188ce1b5e51c36",
+   "spec": "concepts/sacred_residence/l63-sg-09-ring-house/spec-l63.json",
+   "spec_sha256": "41b0a97fb9186d0e90d1c50739aae025815ed2f2fbd6f7cf1270ea963c033338",
+   "plan_dxf": "concepts/sacred_residence/l63-sg-09-ring-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/sacred_residence/l63-sg-09-ring-house/A-100.svg",
+    "concepts/sacred_residence/l63-sg-09-ring-house/A-500.svg"
+   ],
+   "materials": [
+    "lime",
+    "zinc",
+    "glass",
+    "glulam",
+    "oak_floor",
+    "meadow",
+    "travertine"
+   ],
+   "gfa_m2": 227.6,
+   "height_m": 5.2,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SG-10",
+   "name": "Pentagonal Tower House",
+   "glb": "concepts/sacred_residence/l63-sg-10-pentagonal-tower-house/model-l63.glb",
+   "glb_sha256": "400f5787c219f53191793b9091d746acfd08947891017c5f46aad74e5acc7f72",
+   "spec": "concepts/sacred_residence/l63-sg-10-pentagonal-tower-house/spec-l63.json",
+   "spec_sha256": "3cd7e7da724c5a8b6e653f9e8807cfa5b5c7ce3bc859d4481e10551d4fafa8f2",
+   "plan_dxf": "concepts/sacred_residence/l63-sg-10-pentagonal-tower-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/sacred_residence/l63-sg-10-pentagonal-tower-house/A-100.svg",
+    "concepts/sacred_residence/l63-sg-10-pentagonal-tower-house/A-500.svg"
+   ],
+   "materials": [
+    "limestone",
+    "copper",
+    "cedar",
+    "sedum",
+    "glass",
+    "oak_floor",
+    "lime"
+   ],
+   "gfa_m2": 202.1,
+   "height_m": 10.5,
+   "levels": 2,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SG-11",
+   "name": "Isometric Hex House",
+   "glb": "concepts/sacred_residence/l63-sg-11-isometric-hex-house/model-l63.glb",
+   "glb_sha256": "25907328fcae109aa934ab16c7f458a976bbe5721d78dacd9a00ffda01e45d30",
+   "spec": "concepts/sacred_residence/l63-sg-11-isometric-hex-house/spec-l63.json",
+   "spec_sha256": "9a2d3fd3491feeb6a457d9dc921cf6a7671884652d67b3ab7c9cf819a725473d",
+   "plan_dxf": "concepts/sacred_residence/l63-sg-11-isometric-hex-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/sacred_residence/l63-sg-11-isometric-hex-house/A-100.svg",
+    "concepts/sacred_residence/l63-sg-11-isometric-hex-house/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "lime",
+    "zinc",
+    "glass",
+    "oak_floor",
+    "gravel"
+   ],
+   "gfa_m2": 93.5,
+   "height_m": 4.8,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SG-12",
+   "name": "Spiral Ramp Observatory House",
+   "glb": "concepts/sacred_residence/l63-sg-12-spiral-ramp-observatory-house/model-l63.glb",
+   "glb_sha256": "cd7d9a4ed540d82dccc4ba861bc7dfbf7c095d240841a105dca874dbddcb3090",
+   "spec": "concepts/sacred_residence/l63-sg-12-spiral-ramp-observatory-house/spec-l63.json",
+   "spec_sha256": "a9fac98fc08ab76b6cc273164a99cab4ee79fd0896333c4b4b23f67fd2650db8",
+   "plan_dxf": "concepts/sacred_residence/l63-sg-12-spiral-ramp-observatory-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/sacred_residence/l63-sg-12-spiral-ramp-observatory-house/A-100.svg",
+    "concepts/sacred_residence/l63-sg-12-spiral-ramp-observatory-house/A-500.svg"
+   ],
+   "materials": [
+    "rammed_earth",
+    "copper",
+    "bronze",
+    "travertine",
+    "glass",
+    "oak_floor",
+    "lime"
+   ],
+   "gfa_m2": 223.6,
+   "height_m": 8.8,
+   "levels": 2,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Domes are modelled as spherical caps with 40 segments; use at least 128 and a real rib or gridshell pattern in production.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LE-01",
+   "name": "Golden Cloister Estate",
+   "glb": "concepts/luxury_estate/l63-le-01-golden-cloister-estate/model-l63.glb",
+   "glb_sha256": "c5fac291af9c83e8e86c3970a8d3074e5edce0aded1379bf405e58c11490cc2f",
+   "spec": "concepts/luxury_estate/l63-le-01-golden-cloister-estate/spec-l63.json",
+   "spec_sha256": "bff117e0aac98fa62f4fd21d5b3b63944bbcacdf5f58af31265bc08f21955e53",
+   "plan_dxf": "concepts/luxury_estate/l63-le-01-golden-cloister-estate/plan-l63.dxf",
+   "sheets": [
+    "concepts/luxury_estate/l63-le-01-golden-cloister-estate/A-100.svg",
+    "concepts/luxury_estate/l63-le-01-golden-cloister-estate/A-500.svg"
+   ],
+   "materials": [
+    "limestone",
+    "lime",
+    "sedum",
+    "glulam",
+    "glass",
+    "travertine",
+    "oak_floor",
+    "water"
+   ],
+   "gfa_m2": 672.0,
+   "height_m": 4.0,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LE-02",
+   "name": "Amphitheatre Estate",
+   "glb": "concepts/luxury_estate/l63-le-02-amphitheatre-estate/model-l63.glb",
+   "glb_sha256": "0040cff2038409c7bdc350aa584248e644427c33881b826716ec4e9722becae3",
+   "spec": "concepts/luxury_estate/l63-le-02-amphitheatre-estate/spec-l63.json",
+   "spec_sha256": "4e6d4985bb191977347295908b4ae1db53dc684788fc441a2a8747aa4ad37d8b",
+   "plan_dxf": "concepts/luxury_estate/l63-le-02-amphitheatre-estate/plan-l63.dxf",
+   "sheets": [
+    "concepts/luxury_estate/l63-le-02-amphitheatre-estate/A-100.svg",
+    "concepts/luxury_estate/l63-le-02-amphitheatre-estate/A-500.svg"
+   ],
+   "materials": [
+    "limestone",
+    "sedum",
+    "glass",
+    "glulam",
+    "travertine",
+    "oak_floor",
+    "water"
+   ],
+   "gfa_m2": 204.8,
+   "height_m": 3.6,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LE-03",
+   "name": "Windmill Court Estate",
+   "glb": "concepts/luxury_estate/l63-le-03-windmill-court-estate/model-l63.glb",
+   "glb_sha256": "f724e8e31ff539a04ad16e8c3642cf24c3992014754558dad464c226bd651444",
+   "spec": "concepts/luxury_estate/l63-le-03-windmill-court-estate/spec-l63.json",
+   "spec_sha256": "b46b19aa5644c4b99bc55278b6cefc3b5672bc960e2ec44c6f3327e03ab31ea0",
+   "plan_dxf": "concepts/luxury_estate/l63-le-03-windmill-court-estate/plan-l63.dxf",
+   "sheets": [
+    "concepts/luxury_estate/l63-le-03-windmill-court-estate/A-100.svg",
+    "concepts/luxury_estate/l63-le-03-windmill-court-estate/A-500.svg"
+   ],
+   "materials": [
+    "limestone",
+    "cedar",
+    "sedum",
+    "glass",
+    "travertine",
+    "oak_floor",
+    "water"
+   ],
+   "gfa_m2": 576.0,
+   "height_m": 3.6,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LE-04",
+   "name": "Terraced Hillside Estate",
+   "glb": "concepts/luxury_estate/l63-le-04-terraced-hillside-estate/model-l63.glb",
+   "glb_sha256": "6c74eb255bab7552ff06f1a5f4257d2646e13b90b27f8628f4d7657a43e73a15",
+   "spec": "concepts/luxury_estate/l63-le-04-terraced-hillside-estate/spec-l63.json",
+   "spec_sha256": "2311a31ff92ac51656a362d35a874e69613a65039c2fa79e45429c1f4fa1b9a7",
+   "plan_dxf": "concepts/luxury_estate/l63-le-04-terraced-hillside-estate/plan-l63.dxf",
+   "sheets": [
+    "concepts/luxury_estate/l63-le-04-terraced-hillside-estate/A-100.svg",
+    "concepts/luxury_estate/l63-le-04-terraced-hillside-estate/A-500.svg"
+   ],
+   "materials": [
+    "rammed_earth",
+    "sedum",
+    "glass",
+    "travertine",
+    "oak_floor",
+    "lime",
+    "water"
+   ],
+   "gfa_m2": 544.0,
+   "height_m": 3.6,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LE-05",
+   "name": "Octagon Atrium Estate",
+   "glb": "concepts/luxury_estate/l63-le-05-octagon-atrium-estate/model-l63.glb",
+   "glb_sha256": "f1b77a3286f1691fcb97663002790f53b0f3105e1a013909ab46e9fbf4686eb1",
+   "spec": "concepts/luxury_estate/l63-le-05-octagon-atrium-estate/spec-l63.json",
+   "spec_sha256": "75c61bd46bdb5c18cce84fcfb9be1282c2d295c98599ddac9ba898a7878f9dc9",
+   "plan_dxf": "concepts/luxury_estate/l63-le-05-octagon-atrium-estate/plan-l63.dxf",
+   "sheets": [
+    "concepts/luxury_estate/l63-le-05-octagon-atrium-estate/A-100.svg",
+    "concepts/luxury_estate/l63-le-05-octagon-atrium-estate/A-500.svg"
+   ],
+   "materials": [
+    "limestone",
+    "terracotta",
+    "glass",
+    "travertine",
+    "oak_floor",
+    "lime",
+    "water",
+    "glulam"
+   ],
+   "gfa_m2": 618.5,
+   "height_m": 4.9,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LE-06",
+   "name": "Three Courts Estate",
+   "glb": "concepts/luxury_estate/l63-le-06-three-courts-estate/model-l63.glb",
+   "glb_sha256": "c8e7412f21618949d245137aed0286639a92f77667fdb9c7ede1e2287b34e2fc",
+   "spec": "concepts/luxury_estate/l63-le-06-three-courts-estate/spec-l63.json",
+   "spec_sha256": "a373f17ae562754b2035b8272343b7c6777d664c53616c6ca3b63ef5da5caec4",
+   "plan_dxf": "concepts/luxury_estate/l63-le-06-three-courts-estate/plan-l63.dxf",
+   "sheets": [
+    "concepts/luxury_estate/l63-le-06-three-courts-estate/A-100.svg",
+    "concepts/luxury_estate/l63-le-06-three-courts-estate/A-500.svg"
+   ],
+   "materials": [
+    "lime",
+    "cedar",
+    "sedum",
+    "glass",
+    "oak_floor",
+    "gravel",
+    "travertine",
+    "water"
+   ],
+   "gfa_m2": 473.3,
+   "height_m": 3.8,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LE-07",
+   "name": "Canopy Estate",
+   "glb": "concepts/luxury_estate/l63-le-07-canopy-estate/model-l63.glb",
+   "glb_sha256": "facc5c1e1e21de4575473a1bf5ef0a6660d061279ecf13fa87d717d0db21a232",
+   "spec": "concepts/luxury_estate/l63-le-07-canopy-estate/spec-l63.json",
+   "spec_sha256": "5e468c8a6e19e5b074178a91a67293257404e12e69207d5e52adb54d3eca52d0",
+   "plan_dxf": "concepts/luxury_estate/l63-le-07-canopy-estate/plan-l63.dxf",
+   "sheets": [
+    "concepts/luxury_estate/l63-le-07-canopy-estate/A-100.svg",
+    "concepts/luxury_estate/l63-le-07-canopy-estate/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "zinc",
+    "steel",
+    "glass",
+    "oak_floor",
+    "glulam"
+   ],
+   "gfa_m2": 414.7,
+   "height_m": 7.9,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LE-08",
+   "name": "Quatrefoil Estate",
+   "glb": "concepts/luxury_estate/l63-le-08-quatrefoil-estate/model-l63.glb",
+   "glb_sha256": "01b09d95f7450f0a7f4cd8cdded93fde05cab9847d9593e122d50bf0ddb5cb5a",
+   "spec": "concepts/luxury_estate/l63-le-08-quatrefoil-estate/spec-l63.json",
+   "spec_sha256": "954c23518ecf3befb8e60e1c4861dc45bdae6e572b5c3b224267e59587cd356c",
+   "plan_dxf": "concepts/luxury_estate/l63-le-08-quatrefoil-estate/plan-l63.dxf",
+   "sheets": [
+    "concepts/luxury_estate/l63-le-08-quatrefoil-estate/A-100.svg",
+    "concepts/luxury_estate/l63-le-08-quatrefoil-estate/A-500.svg"
+   ],
+   "materials": [
+    "rammed_earth",
+    "copper",
+    "glulam",
+    "glass",
+    "oak_floor",
+    "travertine",
+    "water",
+    "zinc"
+   ],
+   "gfa_m2": 365.8,
+   "height_m": 8.0,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Domes are modelled as spherical caps with 40 segments; use at least 128 and a real rib or gridshell pattern in production.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-EV-01",
+   "name": "Rhombic Hex Cottage",
+   "glb": "concepts/eco_village/l63-ev-01-rhombic-hex-cottage/model-l63.glb",
+   "glb_sha256": "76c94e7731708d4868a9d974d92eb2ebd696f425e4ec0b47f69d955325edf38a",
+   "spec": "concepts/eco_village/l63-ev-01-rhombic-hex-cottage/spec-l63.json",
+   "spec_sha256": "6ba551c66b4f7863228d07001fe18167591e4d9d7d4d6fca2a0137517bcc36e1",
+   "plan_dxf": "concepts/eco_village/l63-ev-01-rhombic-hex-cottage/plan-l63.dxf",
+   "sheets": [
+    "concepts/eco_village/l63-ev-01-rhombic-hex-cottage/A-100.svg",
+    "concepts/eco_village/l63-ev-01-rhombic-hex-cottage/A-500.svg"
+   ],
+   "materials": [
+    "lime",
+    "cob",
+    "zinc",
+    "glass",
+    "oak_floor",
+    "gravel"
+   ],
+   "gfa_m2": 52.6,
+   "height_m": 5.15,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-EV-02",
+   "name": "Golden Row Homes",
+   "glb": "concepts/eco_village/l63-ev-02-golden-row-homes/model-l63.glb",
+   "glb_sha256": "eb4edc1da5cd234bbc8cc04d9ed2911599b74c533eb18f077e7c1e2f3a682220",
+   "spec": "concepts/eco_village/l63-ev-02-golden-row-homes/spec-l63.json",
+   "spec_sha256": "55faffe36df4c7e1b0468f114b1bb26eda96effd8a52791d00ad97479412f2da",
+   "plan_dxf": "concepts/eco_village/l63-ev-02-golden-row-homes/plan-l63.dxf",
+   "sheets": [
+    "concepts/eco_village/l63-ev-02-golden-row-homes/A-100.svg",
+    "concepts/eco_village/l63-ev-02-golden-row-homes/A-500.svg"
+   ],
+   "materials": [
+    "lime",
+    "zinc",
+    "terracotta",
+    "glass",
+    "oak_floor",
+    "cedar"
+   ],
+   "gfa_m2": 582.5,
+   "height_m": 7.5,
+   "levels": 2,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-EV-03",
+   "name": "Phyllotaxis Hamlet",
+   "glb": "concepts/eco_village/l63-ev-03-phyllotaxis-hamlet/model-l63.glb",
+   "glb_sha256": "0b4738b7e30bd3154ba0da6cc88ce695beaf700038dd66eba6ca84f52cb85390",
+   "spec": "concepts/eco_village/l63-ev-03-phyllotaxis-hamlet/spec-l63.json",
+   "spec_sha256": "932f4436673b861824d0b4a5967431415c4cc75e43537a6db6510edc1bdce39a",
+   "plan_dxf": "concepts/eco_village/l63-ev-03-phyllotaxis-hamlet/plan-l63.dxf",
+   "sheets": [
+    "concepts/eco_village/l63-ev-03-phyllotaxis-hamlet/A-100.svg",
+    "concepts/eco_village/l63-ev-03-phyllotaxis-hamlet/A-500.svg"
+   ],
+   "materials": [
+    "lime",
+    "cob",
+    "zinc",
+    "glass",
+    "oak_floor",
+    "gravel",
+    "glulam"
+   ],
+   "gfa_m2": 738.6,
+   "height_m": 7.99,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Domes are modelled as spherical caps with 40 segments; use at least 128 and a real rib or gridshell pattern in production.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-EV-04",
+   "name": "Cohousing Square",
+   "glb": "concepts/eco_village/l63-ev-04-cohousing-square/model-l63.glb",
+   "glb_sha256": "f2fc8d07018c5f8686377e8c8bccbe1d0f1e1d3743a0dccb1c609d749a67c237",
+   "spec": "concepts/eco_village/l63-ev-04-cohousing-square/spec-l63.json",
+   "spec_sha256": "8c0693509837e39ae4e32ddac9dc3ecbb64666cf4aacff3a696bcd86455e5f2c",
+   "plan_dxf": "concepts/eco_village/l63-ev-04-cohousing-square/plan-l63.dxf",
+   "sheets": [
+    "concepts/eco_village/l63-ev-04-cohousing-square/A-100.svg",
+    "concepts/eco_village/l63-ev-04-cohousing-square/A-500.svg"
+   ],
+   "materials": [
+    "lime",
+    "cedar",
+    "sedum",
+    "zinc",
+    "glass",
+    "oak_floor",
+    "meadow"
+   ],
+   "gfa_m2": 682.0,
+   "height_m": 6.8,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-EV-05",
+   "name": "Grow-Home",
+   "glb": "concepts/eco_village/l63-ev-05-grow-home/model-l63.glb",
+   "glb_sha256": "008ab5afbc898d772f64c1e0bc8ce49b9427e41240ffa1ccc1ae17ce081e63ac",
+   "spec": "concepts/eco_village/l63-ev-05-grow-home/spec-l63.json",
+   "spec_sha256": "656fe63cf0f443a22a5cf7d3bc58819934fe7543d1bf1636d8f251b7c1bd9a26",
+   "plan_dxf": "concepts/eco_village/l63-ev-05-grow-home/plan-l63.dxf",
+   "sheets": [
+    "concepts/eco_village/l63-ev-05-grow-home/A-100.svg",
+    "concepts/eco_village/l63-ev-05-grow-home/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "zinc",
+    "glass",
+    "oak_floor",
+    "gravel"
+   ],
+   "gfa_m2": 103.7,
+   "height_m": 4.1,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-EV-06",
+   "name": "Multigenerational Courtyard House",
+   "glb": "concepts/eco_village/l63-ev-06-multigenerational-courtyard-house/model-l63.glb",
+   "glb_sha256": "002550e57ba23268825b9af2fc6938774eb0aa371906c9263e455f25773f8f82",
+   "spec": "concepts/eco_village/l63-ev-06-multigenerational-courtyard-house/spec-l63.json",
+   "spec_sha256": "32ac15bb1139227048adf424d581f0b745a47c15153f59c99b036643767bd209",
+   "plan_dxf": "concepts/eco_village/l63-ev-06-multigenerational-courtyard-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/eco_village/l63-ev-06-multigenerational-courtyard-house/A-100.svg",
+    "concepts/eco_village/l63-ev-06-multigenerational-courtyard-house/A-500.svg"
+   ],
+   "materials": [
+    "cob",
+    "terracotta",
+    "cedar",
+    "glass",
+    "oak_floor",
+    "travertine"
+   ],
+   "gfa_m2": 233.4,
+   "height_m": 5.44,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-EV-07",
+   "name": "Tiny Home Circle",
+   "glb": "concepts/eco_village/l63-ev-07-tiny-home-circle/model-l63.glb",
+   "glb_sha256": "d117acc859fa1ccb741198ccf5ce7c9b58917f88dd00f876ad1631020da8ecba",
+   "spec": "concepts/eco_village/l63-ev-07-tiny-home-circle/spec-l63.json",
+   "spec_sha256": "186641d28c817182699128a761bac7081e185bf93fd4ad31aa4775f839af9e84",
+   "plan_dxf": "concepts/eco_village/l63-ev-07-tiny-home-circle/plan-l63.dxf",
+   "sheets": [
+    "concepts/eco_village/l63-ev-07-tiny-home-circle/A-100.svg",
+    "concepts/eco_village/l63-ev-07-tiny-home-circle/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "zinc",
+    "sedum",
+    "glass",
+    "oak_floor",
+    "gravel"
+   ],
+   "gfa_m2": 185.6,
+   "height_m": 5.55,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Domes are modelled as spherical caps with 40 segments; use at least 128 and a real rib or gridshell pattern in production.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-EV-08",
+   "name": "Communal Longhouse",
+   "glb": "concepts/eco_village/l63-ev-08-communal-longhouse/model-l63.glb",
+   "glb_sha256": "6870d7c685cae506c04fb0031c0d9b4b457aa345ea9cbce7ce342d9c7e736db9",
+   "spec": "concepts/eco_village/l63-ev-08-communal-longhouse/spec-l63.json",
+   "spec_sha256": "496db645b62c0664baaf0e14c51714d26b1cffa23e0c0e79d6f0c39607418b12",
+   "plan_dxf": "concepts/eco_village/l63-ev-08-communal-longhouse/plan-l63.dxf",
+   "sheets": [
+    "concepts/eco_village/l63-ev-08-communal-longhouse/A-100.svg",
+    "concepts/eco_village/l63-ev-08-communal-longhouse/A-500.svg"
+   ],
+   "materials": [
+    "cob",
+    "zinc",
+    "glulam",
+    "glass",
+    "oak_floor",
+    "lime"
+   ],
+   "gfa_m2": 645.8,
+   "height_m": 7.94,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SA-01",
+   "name": "Sanctuary of Stillness",
+   "glb": "concepts/sanctuary/l63-sa-01-sanctuary-of-stillness/model-l63.glb",
+   "glb_sha256": "7f09b96ae7f81f984d84e537d5d21dbbbc00ba53cad5acb6f430bcfb60fa167d",
+   "spec": "concepts/sanctuary/l63-sa-01-sanctuary-of-stillness/spec-l63.json",
+   "spec_sha256": "4dc9ca5fe38845922c2d12df0cae78ace0a9bedcd50844327549fa679f8ba9b3",
+   "plan_dxf": "concepts/sanctuary/l63-sa-01-sanctuary-of-stillness/plan-l63.dxf",
+   "sheets": [
+    "concepts/sanctuary/l63-sa-01-sanctuary-of-stillness/A-100.svg",
+    "concepts/sanctuary/l63-sa-01-sanctuary-of-stillness/A-500.svg"
+   ],
+   "materials": [
+    "rammed_earth",
+    "lime",
+    "limestone",
+    "travertine",
+    "bronze",
+    "water",
+    "glass"
+   ],
+   "gfa_m2": 654.8,
+   "height_m": 11.67,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Domes are modelled as spherical caps with 40 segments; use at least 128 and a real rib or gridshell pattern in production.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SA-02",
+   "name": "Garden of Seven Rooms",
+   "glb": "concepts/sanctuary/l63-sa-02-garden-of-seven-rooms/model-l63.glb",
+   "glb_sha256": "3a6b1a50869e069cd58556ea9501b92c0fd0fea95589e29f2cc5bcac4752d685",
+   "spec": "concepts/sanctuary/l63-sa-02-garden-of-seven-rooms/spec-l63.json",
+   "spec_sha256": "baede74a32dc899cacd9b0a9e8dab97b5f759c58634ead68af57eb0cb3d1e702",
+   "plan_dxf": "concepts/sanctuary/l63-sa-02-garden-of-seven-rooms/plan-l63.dxf",
+   "sheets": [
+    "concepts/sanctuary/l63-sa-02-garden-of-seven-rooms/A-100.svg",
+    "concepts/sanctuary/l63-sa-02-garden-of-seven-rooms/A-500.svg"
+   ],
+   "materials": [
+    "rammed_earth",
+    "gravel",
+    "meadow",
+    "glulam",
+    "limestone",
+    "water"
+   ],
+   "gfa_m2": 0,
+   "height_m": 3.4,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit."
+   ]
+  },
+  {
+   "asset_id": "L63-SA-03",
+   "name": "Woodland Cells",
+   "glb": "concepts/sanctuary/l63-sa-03-woodland-cells/model-l63.glb",
+   "glb_sha256": "7b89a6df8c415f669618b0c65b9d85b77b10616c384b2c4835b20518f6887b77",
+   "spec": "concepts/sanctuary/l63-sa-03-woodland-cells/spec-l63.json",
+   "spec_sha256": "23c926de29a02f6651e6e18dbc30f8060763e63e6a8e4338f0929600dce0fbc2",
+   "plan_dxf": "concepts/sanctuary/l63-sa-03-woodland-cells/plan-l63.dxf",
+   "sheets": [
+    "concepts/sanctuary/l63-sa-03-woodland-cells/A-100.svg",
+    "concepts/sanctuary/l63-sa-03-woodland-cells/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "zinc",
+    "glass",
+    "glulam",
+    "gravel"
+   ],
+   "gfa_m2": 27.0,
+   "height_m": 3.6,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SA-04",
+   "name": "Dawn Terrace",
+   "glb": "concepts/sanctuary/l63-sa-04-dawn-terrace/model-l63.glb",
+   "glb_sha256": "5e0d4744079a6df182338a47bf5dccb3a25ac7837f974fb631b1935f21123b9e",
+   "spec": "concepts/sanctuary/l63-sa-04-dawn-terrace/spec-l63.json",
+   "spec_sha256": "ffa0e96974a62b9606eea0f46f4136ac2a572d2297352ab1675d66694ced6120",
+   "plan_dxf": "concepts/sanctuary/l63-sa-04-dawn-terrace/plan-l63.dxf",
+   "sheets": [
+    "concepts/sanctuary/l63-sa-04-dawn-terrace/A-100.svg",
+    "concepts/sanctuary/l63-sa-04-dawn-terrace/A-500.svg"
+   ],
+   "materials": [
+    "limestone",
+    "glulam",
+    "gravel",
+    "meadow"
+   ],
+   "gfa_m2": 0,
+   "height_m": 3.8,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SA-05",
+   "name": "Light Well Chamber",
+   "glb": "concepts/sanctuary/l63-sa-05-light-well-chamber/model-l63.glb",
+   "glb_sha256": "d665e8b251ee0b38d4b81e157ce4c045c03c5803a5e3dc50e239251e2860d3b9",
+   "spec": "concepts/sanctuary/l63-sa-05-light-well-chamber/spec-l63.json",
+   "spec_sha256": "3fdf932a6c1151a0e1237d724b1126db78c86551b2774e31c9718e7eea38374e",
+   "plan_dxf": "concepts/sanctuary/l63-sa-05-light-well-chamber/plan-l63.dxf",
+   "sheets": [
+    "concepts/sanctuary/l63-sa-05-light-well-chamber/A-100.svg",
+    "concepts/sanctuary/l63-sa-05-light-well-chamber/A-500.svg"
+   ],
+   "materials": [
+    "limestone",
+    "lime",
+    "meadow",
+    "bronze",
+    "travertine"
+   ],
+   "gfa_m2": 52.3,
+   "height_m": 4.4,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Domes are modelled as spherical caps with 40 segments; use at least 128 and a real rib or gridshell pattern in production.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-SA-06",
+   "name": "Grove Circle",
+   "glb": "concepts/sanctuary/l63-sa-06-grove-circle/model-l63.glb",
+   "glb_sha256": "7d4e3aea615cda8917026569b52d04c9f4d400d488113d5e814218f630bc0d2e",
+   "spec": "concepts/sanctuary/l63-sa-06-grove-circle/spec-l63.json",
+   "spec_sha256": "ba85da259ce444ecabb9117858715aaf0e6015ba552662828f10a8494d29c6bc",
+   "plan_dxf": "concepts/sanctuary/l63-sa-06-grove-circle/plan-l63.dxf",
+   "sheets": [
+    "concepts/sanctuary/l63-sa-06-grove-circle/A-100.svg",
+    "concepts/sanctuary/l63-sa-06-grove-circle/A-500.svg"
+   ],
+   "materials": [
+    "limestone",
+    "gravel",
+    "meadow"
+   ],
+   "gfa_m2": 0,
+   "height_m": 3.2,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-WR-01",
+   "name": "Thermal Bath House",
+   "glb": "concepts/wellness/l63-wr-01-thermal-bath-house/model-l63.glb",
+   "glb_sha256": "d034169c8b1df4a5f077fdc0812e3ae260b859ce75f8e18fdb91b3159a6b650e",
+   "spec": "concepts/wellness/l63-wr-01-thermal-bath-house/spec-l63.json",
+   "spec_sha256": "da5ba68e31a3df124dbf05fa8b3fe25c7c349066e6cb91c5c6957981e8f91df6",
+   "plan_dxf": "concepts/wellness/l63-wr-01-thermal-bath-house/plan-l63.dxf",
+   "sheets": [
+    "concepts/wellness/l63-wr-01-thermal-bath-house/A-100.svg",
+    "concepts/wellness/l63-wr-01-thermal-bath-house/A-500.svg"
+   ],
+   "materials": [
+    "rammed_earth",
+    "sedum",
+    "limestone",
+    "travertine",
+    "water",
+    "glulam",
+    "glass"
+   ],
+   "gfa_m2": 364.0,
+   "height_m": 5.0,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-WR-02",
+   "name": "Movement Hall",
+   "glb": "concepts/wellness/l63-wr-02-movement-hall/model-l63.glb",
+   "glb_sha256": "8ec6bdea784f6b88f42b32a0d6bd3bd9dab9e130ef7512587399f87db3ff37fb",
+   "spec": "concepts/wellness/l63-wr-02-movement-hall/spec-l63.json",
+   "spec_sha256": "7302e8bfcb5326a17cfae0eb097eddec2ea39c70c6305e8c5aa5c4278c90ded3",
+   "plan_dxf": "concepts/wellness/l63-wr-02-movement-hall/plan-l63.dxf",
+   "sheets": [
+    "concepts/wellness/l63-wr-02-movement-hall/A-100.svg",
+    "concepts/wellness/l63-wr-02-movement-hall/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "zinc",
+    "glulam",
+    "glass",
+    "oak_floor"
+   ],
+   "gfa_m2": 261.6,
+   "height_m": 7.82,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-WR-03",
+   "name": "Spiral Rest Cabins",
+   "glb": "concepts/wellness/l63-wr-03-spiral-rest-cabins/model-l63.glb",
+   "glb_sha256": "2c6a153a86f81ed725243714db794a8126b9e366b4e2dcfbb79c55b4d4124b3f",
+   "spec": "concepts/wellness/l63-wr-03-spiral-rest-cabins/spec-l63.json",
+   "spec_sha256": "5852f94938db8fb34e8915be3a5e29b139d03972a750039702a403753da40180",
+   "plan_dxf": "concepts/wellness/l63-wr-03-spiral-rest-cabins/plan-l63.dxf",
+   "sheets": [
+    "concepts/wellness/l63-wr-03-spiral-rest-cabins/A-100.svg",
+    "concepts/wellness/l63-wr-03-spiral-rest-cabins/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "zinc",
+    "glass",
+    "oak_floor",
+    "gravel"
+   ],
+   "gfa_m2": 208.0,
+   "height_m": 3.7,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-WR-04",
+   "name": "Sensory Garden Shelter",
+   "glb": "concepts/wellness/l63-wr-04-sensory-garden-shelter/model-l63.glb",
+   "glb_sha256": "61d7947a978d43ab08c4d30d173b621e43f758d7ce48515689ffdb258b1aa0ce",
+   "spec": "concepts/wellness/l63-wr-04-sensory-garden-shelter/spec-l63.json",
+   "spec_sha256": "3f07cebf3452d0f25fcca94a349eb12b01dd192ab3f79d6690d7019dd625d82a",
+   "plan_dxf": "concepts/wellness/l63-wr-04-sensory-garden-shelter/plan-l63.dxf",
+   "sheets": [
+    "concepts/wellness/l63-wr-04-sensory-garden-shelter/A-100.svg",
+    "concepts/wellness/l63-wr-04-sensory-garden-shelter/A-500.svg"
+   ],
+   "materials": [
+    "glulam",
+    "limestone",
+    "gravel",
+    "meadow",
+    "water"
+   ],
+   "gfa_m2": 0,
+   "height_m": 3.2,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-WR-05",
+   "name": "Guest Lodge of Three Courts",
+   "glb": "concepts/wellness/l63-wr-05-guest-lodge-of-three-courts/model-l63.glb",
+   "glb_sha256": "23e6082f6eb372e140284afd2bf821f4c69cf1d5e6f1841c702ee5f822a95f63",
+   "spec": "concepts/wellness/l63-wr-05-guest-lodge-of-three-courts/spec-l63.json",
+   "spec_sha256": "a4af2562543a6bec13eb99003ed69f3cff55a9624f39ec95f54ca692e4dba653",
+   "plan_dxf": "concepts/wellness/l63-wr-05-guest-lodge-of-three-courts/plan-l63.dxf",
+   "sheets": [
+    "concepts/wellness/l63-wr-05-guest-lodge-of-three-courts/A-100.svg",
+    "concepts/wellness/l63-wr-05-guest-lodge-of-three-courts/A-500.svg"
+   ],
+   "materials": [
+    "cob",
+    "sedum",
+    "glass",
+    "oak_floor",
+    "travertine",
+    "glulam"
+   ],
+   "gfa_m2": 296.0,
+   "height_m": 5.2,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-WR-06",
+   "name": "Sauna and Plunge Pavilion",
+   "glb": "concepts/wellness/l63-wr-06-sauna-and-plunge-pavilion/model-l63.glb",
+   "glb_sha256": "ce901ff170c0d0324adb9f47194a4bdd0c80afdd7d42f84d4e421dbdce955a23",
+   "spec": "concepts/wellness/l63-wr-06-sauna-and-plunge-pavilion/spec-l63.json",
+   "spec_sha256": "6cd6f60c08911cc764a31412262004c1f82c9f46c9ae324d1b078f3cf9760acd",
+   "plan_dxf": "concepts/wellness/l63-wr-06-sauna-and-plunge-pavilion/plan-l63.dxf",
+   "sheets": [
+    "concepts/wellness/l63-wr-06-sauna-and-plunge-pavilion/A-100.svg",
+    "concepts/wellness/l63-wr-06-sauna-and-plunge-pavilion/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "zinc",
+    "limestone",
+    "water",
+    "glass"
+   ],
+   "gfa_m2": 69.2,
+   "height_m": 6.27,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-CE-01",
+   "name": "Lemuria Headquarters",
+   "glb": "concepts/community/l63-ce-01-lemuria-headquarters/model-l63.glb",
+   "glb_sha256": "c3d598c3a8a96596aeb8ece21df0ffa8767a4284456b54f3cbe44f07a994bdd7",
+   "spec": "concepts/community/l63-ce-01-lemuria-headquarters/spec-l63.json",
+   "spec_sha256": "34b6768039b7abde201e37627ec67f20fd5aaca9dc87190e694bf78d4df6abf6",
+   "plan_dxf": "concepts/community/l63-ce-01-lemuria-headquarters/plan-l63.dxf",
+   "sheets": [
+    "concepts/community/l63-ce-01-lemuria-headquarters/A-100.svg",
+    "concepts/community/l63-ce-01-lemuria-headquarters/A-500.svg"
+   ],
+   "materials": [
+    "rammed_earth",
+    "sedum",
+    "glulam",
+    "glass",
+    "oak_floor",
+    "travertine",
+    "cedar"
+   ],
+   "gfa_m2": 1369.5,
+   "height_m": 7.25,
+   "levels": 2,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-CE-02",
+   "name": "Learning Commons",
+   "glb": "concepts/community/l63-ce-02-learning-commons/model-l63.glb",
+   "glb_sha256": "9f9eab1e683b93756c42455802b0afc672ef3b5206bacfd5c09b15aeadebdba3",
+   "spec": "concepts/community/l63-ce-02-learning-commons/spec-l63.json",
+   "spec_sha256": "3840fa50f5459aa4006011924dce4263eb694788fed845510d01a262f3ea9539",
+   "plan_dxf": "concepts/community/l63-ce-02-learning-commons/plan-l63.dxf",
+   "sheets": [
+    "concepts/community/l63-ce-02-learning-commons/A-100.svg",
+    "concepts/community/l63-ce-02-learning-commons/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "sedum",
+    "glass",
+    "glulam",
+    "oak_floor",
+    "rammed_earth",
+    "gravel"
+   ],
+   "gfa_m2": 289.9,
+   "height_m": 3.6,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-CE-03",
+   "name": "Gathering Hall",
+   "glb": "concepts/community/l63-ce-03-gathering-hall/model-l63.glb",
+   "glb_sha256": "f087487cf0a15a577b9f70b722efd980f29ea8c065d5ace8a96169767479afd1",
+   "spec": "concepts/community/l63-ce-03-gathering-hall/spec-l63.json",
+   "spec_sha256": "cde03f895d990ceeca324257244ad7fc1ab7f6a6eb7ecb85e5daea29ed7a6460",
+   "plan_dxf": "concepts/community/l63-ce-03-gathering-hall/plan-l63.dxf",
+   "sheets": [
+    "concepts/community/l63-ce-03-gathering-hall/A-100.svg",
+    "concepts/community/l63-ce-03-gathering-hall/A-500.svg"
+   ],
+   "materials": [
+    "glulam",
+    "zinc",
+    "rammed_earth",
+    "glass",
+    "oak_floor",
+    "travertine"
+   ],
+   "gfa_m2": 882.0,
+   "height_m": 11.4,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-CE-04",
+   "name": "Makers' Barn",
+   "glb": "concepts/community/l63-ce-04-makers-barn/model-l63.glb",
+   "glb_sha256": "e7cee62c22d45ba2f508ab0fbbe60df51de8cc0e1b5a1d0f14ead753a856bcae",
+   "spec": "concepts/community/l63-ce-04-makers-barn/spec-l63.json",
+   "spec_sha256": "496bcab3928d14093d402536372d0e799534c524af71b1044269fff831b4d101",
+   "plan_dxf": "concepts/community/l63-ce-04-makers-barn/plan-l63.dxf",
+   "sheets": [
+    "concepts/community/l63-ce-04-makers-barn/A-100.svg",
+    "concepts/community/l63-ce-04-makers-barn/A-500.svg"
+   ],
+   "materials": [
+    "zinc",
+    "cedar",
+    "glass",
+    "glulam",
+    "terracotta",
+    "steel"
+   ],
+   "gfa_m2": 555.0,
+   "height_m": 6.6,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-CE-05",
+   "name": "Library Rotunda",
+   "glb": "concepts/community/l63-ce-05-library-rotunda/model-l63.glb",
+   "glb_sha256": "4c9802258c932f773a84531e696ef7821bb00dd36b7f04449edec432a156637f",
+   "spec": "concepts/community/l63-ce-05-library-rotunda/spec-l63.json",
+   "spec_sha256": "67db335f61fd7d3487c9d4a73156bdf7054f5b7e3cefa4b7947d909920e6b39c",
+   "plan_dxf": "concepts/community/l63-ce-05-library-rotunda/plan-l63.dxf",
+   "sheets": [
+    "concepts/community/l63-ce-05-library-rotunda/A-100.svg",
+    "concepts/community/l63-ce-05-library-rotunda/A-500.svg"
+   ],
+   "materials": [
+    "limestone",
+    "copper",
+    "glulam",
+    "glass",
+    "oak_floor",
+    "lime"
+   ],
+   "gfa_m2": 624.3,
+   "height_m": 10.62,
+   "levels": 2,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Domes are modelled as spherical caps with 40 segments; use at least 128 and a real rib or gridshell pattern in production.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-CE-06",
+   "name": "Community Kitchen and Food Hall",
+   "glb": "concepts/community/l63-ce-06-community-kitchen-and-food-hall/model-l63.glb",
+   "glb_sha256": "132e4c5f950960635a3448e4b8d9820ce3c1a7f885be45cf30deb3a3e8fd9508",
+   "spec": "concepts/community/l63-ce-06-community-kitchen-and-food-hall/spec-l63.json",
+   "spec_sha256": "f273e1eb9504b7e7255b93e762bc5c6bddee33c55c34cee3ff2920a2ddc1b88b",
+   "plan_dxf": "concepts/community/l63-ce-06-community-kitchen-and-food-hall/plan-l63.dxf",
+   "sheets": [
+    "concepts/community/l63-ce-06-community-kitchen-and-food-hall/A-100.svg",
+    "concepts/community/l63-ce-06-community-kitchen-and-food-hall/A-500.svg"
+   ],
+   "materials": [
+    "lime",
+    "terracotta",
+    "glulam",
+    "glass",
+    "terracotta",
+    "travertine",
+    "oak_floor"
+   ],
+   "gfa_m2": 220.0,
+   "height_m": 5.08,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-AG-01",
+   "name": "Seed Vault and Seed Library",
+   "glb": "concepts/agriculture/l63-ag-01-seed-vault-and-seed-library/model-l63.glb",
+   "glb_sha256": "67ed1ec438c954ea99dd372c7344adc80438b4dfbe25853be9ad9cf2d2333289",
+   "spec": "concepts/agriculture/l63-ag-01-seed-vault-and-seed-library/spec-l63.json",
+   "spec_sha256": "7d91f4bb9a746fdac888f8671c7d5d1695d788bd9ff1865c6531156fc559c605",
+   "plan_dxf": "concepts/agriculture/l63-ag-01-seed-vault-and-seed-library/plan-l63.dxf",
+   "sheets": [
+    "concepts/agriculture/l63-ag-01-seed-vault-and-seed-library/A-100.svg",
+    "concepts/agriculture/l63-ag-01-seed-vault-and-seed-library/A-500.svg"
+   ],
+   "materials": [
+    "limestone",
+    "sedum",
+    "glulam",
+    "glass",
+    "terracotta",
+    "lime"
+   ],
+   "gfa_m2": 220.0,
+   "height_m": 5.4,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-AG-02",
+   "name": "Climate Dome Nursery",
+   "glb": "concepts/agriculture/l63-ag-02-climate-dome-nursery/model-l63.glb",
+   "glb_sha256": "79751a22b10cf3a8171e974b3d350107f96700d656de6a78830ca0ce4612518d",
+   "spec": "concepts/agriculture/l63-ag-02-climate-dome-nursery/spec-l63.json",
+   "spec_sha256": "34607323e171f0c4808ea4bc24cb5da1896034c99e96581f928bed1da9e864a4",
+   "plan_dxf": "concepts/agriculture/l63-ag-02-climate-dome-nursery/plan-l63.dxf",
+   "sheets": [
+    "concepts/agriculture/l63-ag-02-climate-dome-nursery/A-100.svg",
+    "concepts/agriculture/l63-ag-02-climate-dome-nursery/A-500.svg"
+   ],
+   "materials": [
+    "polycarb",
+    "bronze",
+    "limestone",
+    "cedar",
+    "zinc",
+    "gravel"
+   ],
+   "gfa_m2": 58.2,
+   "height_m": 7.48,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Domes are modelled as spherical caps with 40 segments; use at least 128 and a real rib or gridshell pattern in production.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-AG-03",
+   "name": "Sunken Earth Greenhouse",
+   "glb": "concepts/agriculture/l63-ag-03-sunken-earth-greenhouse/model-l63.glb",
+   "glb_sha256": "d83d797528b3eb7677fbfa6aee20077caa81cbf375c3cbe73f9877f89f90d560",
+   "spec": "concepts/agriculture/l63-ag-03-sunken-earth-greenhouse/spec-l63.json",
+   "spec_sha256": "85e75e621bcee9eb59babda9a2c83b77f34783f07736d77f72fb0db8cc4d4fca",
+   "plan_dxf": "concepts/agriculture/l63-ag-03-sunken-earth-greenhouse/plan-l63.dxf",
+   "sheets": [
+    "concepts/agriculture/l63-ag-03-sunken-earth-greenhouse/A-100.svg",
+    "concepts/agriculture/l63-ag-03-sunken-earth-greenhouse/A-500.svg"
+   ],
+   "materials": [
+    "rammed_earth",
+    "polycarb",
+    "glulam",
+    "sedum",
+    "gravel"
+   ],
+   "gfa_m2": 168.0,
+   "height_m": 3.0,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-AG-04",
+   "name": "Fibonacci Propagation Range",
+   "glb": "concepts/agriculture/l63-ag-04-fibonacci-propagation-range/model-l63.glb",
+   "glb_sha256": "87ad37884b4bd1a817d58529138f0d0c4cede174b56ec53d8cf9e80c27e63d9d",
+   "spec": "concepts/agriculture/l63-ag-04-fibonacci-propagation-range/spec-l63.json",
+   "spec_sha256": "6cb8d75da7522ccd2aeaa4345c61a560a80c317bdb5a51312ffacf8e2eaf7040",
+   "plan_dxf": "concepts/agriculture/l63-ag-04-fibonacci-propagation-range/plan-l63.dxf",
+   "sheets": [
+    "concepts/agriculture/l63-ag-04-fibonacci-propagation-range/A-100.svg",
+    "concepts/agriculture/l63-ag-04-fibonacci-propagation-range/A-500.svg"
+   ],
+   "materials": [
+    "polycarb",
+    "glulam",
+    "gravel",
+    "zinc"
+   ],
+   "gfa_m2": 609.0,
+   "height_m": 8.2,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-AG-05",
+   "name": "Food Forest Field Station",
+   "glb": "concepts/agriculture/l63-ag-05-food-forest-field-station/model-l63.glb",
+   "glb_sha256": "1986c0f9f06d5a9238e5a592a94d25ca7770f8c069b1c8575659b184aa4f3fec",
+   "spec": "concepts/agriculture/l63-ag-05-food-forest-field-station/spec-l63.json",
+   "spec_sha256": "6c2934f931f6a40008230a9245e54953f0af3ba0af8f96f5bbf76cc2aab6a487",
+   "plan_dxf": "concepts/agriculture/l63-ag-05-food-forest-field-station/plan-l63.dxf",
+   "sheets": [
+    "concepts/agriculture/l63-ag-05-food-forest-field-station/A-100.svg",
+    "concepts/agriculture/l63-ag-05-food-forest-field-station/A-500.svg"
+   ],
+   "materials": [
+    "glulam",
+    "zinc",
+    "cedar",
+    "gravel",
+    "terracotta"
+   ],
+   "gfa_m2": 168.0,
+   "height_m": 6.75,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit."
+   ]
+  },
+  {
+   "asset_id": "L63-AG-06",
+   "name": "Soil and Compost Lab",
+   "glb": "concepts/agriculture/l63-ag-06-soil-and-compost-lab/model-l63.glb",
+   "glb_sha256": "82bd224d507be6aa261da7e8e32df9729525d16eaf6419608269847ec1a8b3ac",
+   "spec": "concepts/agriculture/l63-ag-06-soil-and-compost-lab/spec-l63.json",
+   "spec_sha256": "c680c61449f3b16241dae67545f105bb7b4b7da395f02b6b48d3a9f1ec5ab5a3",
+   "plan_dxf": "concepts/agriculture/l63-ag-06-soil-and-compost-lab/plan-l63.dxf",
+   "sheets": [
+    "concepts/agriculture/l63-ag-06-soil-and-compost-lab/A-100.svg",
+    "concepts/agriculture/l63-ag-06-soil-and-compost-lab/A-500.svg"
+   ],
+   "materials": [
+    "glulam",
+    "zinc",
+    "rammed_earth",
+    "glass",
+    "gravel",
+    "terracotta"
+   ],
+   "gfa_m2": 104.0,
+   "height_m": 5.96,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LP-01",
+   "name": "Ridge Viewpoint",
+   "glb": "concepts/landscape_pavilion/l63-lp-01-ridge-viewpoint/model-l63.glb",
+   "glb_sha256": "39027b5a447601337e92d481794eee37aeadab1a0f05819ce6a82584607c42ba",
+   "spec": "concepts/landscape_pavilion/l63-lp-01-ridge-viewpoint/spec-l63.json",
+   "spec_sha256": "d2845b1497c65e03eb5d05851fce83f76ef3594c27a63e9670c92495e8f3e84f",
+   "plan_dxf": "concepts/landscape_pavilion/l63-lp-01-ridge-viewpoint/plan-l63.dxf",
+   "sheets": [
+    "concepts/landscape_pavilion/l63-lp-01-ridge-viewpoint/A-100.svg",
+    "concepts/landscape_pavilion/l63-lp-01-ridge-viewpoint/A-500.svg"
+   ],
+   "materials": [
+    "steel",
+    "cedar",
+    "glass",
+    "bronze",
+    "gravel"
+   ],
+   "gfa_m2": 0,
+   "height_m": 3.2,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LP-02",
+   "name": "Vesica Garden Shelter",
+   "glb": "concepts/landscape_pavilion/l63-lp-02-vesica-garden-shelter/model-l63.glb",
+   "glb_sha256": "1fac06bd751c014673102a3e4b2d98daa9a9edb921bcd4baa822f60875603dd6",
+   "spec": "concepts/landscape_pavilion/l63-lp-02-vesica-garden-shelter/spec-l63.json",
+   "spec_sha256": "62f8929686bba911e2be0038940425f6541c5a6e6d0bbce1dfd846f79d2eb789",
+   "plan_dxf": "concepts/landscape_pavilion/l63-lp-02-vesica-garden-shelter/plan-l63.dxf",
+   "sheets": [
+    "concepts/landscape_pavilion/l63-lp-02-vesica-garden-shelter/A-100.svg",
+    "concepts/landscape_pavilion/l63-lp-02-vesica-garden-shelter/A-500.svg"
+   ],
+   "materials": [
+    "copper",
+    "glulam",
+    "limestone",
+    "gravel"
+   ],
+   "gfa_m2": 0,
+   "height_m": 3.2,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit."
+   ]
+  },
+  {
+   "asset_id": "L63-LP-03",
+   "name": "Rain Gathering Shelter",
+   "glb": "concepts/landscape_pavilion/l63-lp-03-rain-gathering-shelter/model-l63.glb",
+   "glb_sha256": "635ec7030f0e425e95d78d7dde84307f3002d034fa8481a28ac0bf69364ef12b",
+   "spec": "concepts/landscape_pavilion/l63-lp-03-rain-gathering-shelter/spec-l63.json",
+   "spec_sha256": "ab82f8dc188e88ffe7dde2511e11a37d2529ef82f58e81765a00c0d5a533cf63",
+   "plan_dxf": "concepts/landscape_pavilion/l63-lp-03-rain-gathering-shelter/plan-l63.dxf",
+   "sheets": [
+    "concepts/landscape_pavilion/l63-lp-03-rain-gathering-shelter/A-100.svg",
+    "concepts/landscape_pavilion/l63-lp-03-rain-gathering-shelter/A-500.svg"
+   ],
+   "materials": [
+    "zinc",
+    "glulam",
+    "limestone",
+    "water",
+    "gravel"
+   ],
+   "gfa_m2": 0,
+   "height_m": 3.98,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit."
+   ]
+  },
+  {
+   "asset_id": "L63-LP-04",
+   "name": "Oak Grove Pergola",
+   "glb": "concepts/landscape_pavilion/l63-lp-04-oak-grove-pergola/model-l63.glb",
+   "glb_sha256": "fe0b4ddebfe3a2a146b39864a7df84a46e5508b3ec26e72ce824e64ae5dfcbde",
+   "spec": "concepts/landscape_pavilion/l63-lp-04-oak-grove-pergola/spec-l63.json",
+   "spec_sha256": "c6b537f80d24a855b23cb371ba408ceaa668a11f3630b7172edb6ed3ae17cb9a",
+   "plan_dxf": "concepts/landscape_pavilion/l63-lp-04-oak-grove-pergola/plan-l63.dxf",
+   "sheets": [
+    "concepts/landscape_pavilion/l63-lp-04-oak-grove-pergola/A-100.svg",
+    "concepts/landscape_pavilion/l63-lp-04-oak-grove-pergola/A-500.svg"
+   ],
+   "materials": [
+    "glulam",
+    "gravel",
+    "limestone"
+   ],
+   "gfa_m2": 0,
+   "height_m": 3.2,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LP-05",
+   "name": "Spiral Overlook",
+   "glb": "concepts/landscape_pavilion/l63-lp-05-spiral-overlook/model-l63.glb",
+   "glb_sha256": "2d0e8be894fbe8f85124f8b80f062688378745d323ef9a9e9edc100b8ee9bd96",
+   "spec": "concepts/landscape_pavilion/l63-lp-05-spiral-overlook/spec-l63.json",
+   "spec_sha256": "80c281194689b48d3fe795b8b4aff64f7402fe059b6c77e1beef040d4a50d001",
+   "plan_dxf": "concepts/landscape_pavilion/l63-lp-05-spiral-overlook/plan-l63.dxf",
+   "sheets": [
+    "concepts/landscape_pavilion/l63-lp-05-spiral-overlook/A-100.svg",
+    "concepts/landscape_pavilion/l63-lp-05-spiral-overlook/A-500.svg"
+   ],
+   "materials": [
+    "limestone",
+    "gravel",
+    "meadow"
+   ],
+   "gfa_m2": 0,
+   "height_m": 3.2,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LP-06",
+   "name": "Pond Bird Hide",
+   "glb": "concepts/landscape_pavilion/l63-lp-06-pond-bird-hide/model-l63.glb",
+   "glb_sha256": "7f4fd3bb913cb678fa41137d91e14d3e366c12d3b95356d124f50685c5e7f561",
+   "spec": "concepts/landscape_pavilion/l63-lp-06-pond-bird-hide/spec-l63.json",
+   "spec_sha256": "d3a1c9dc1b21b83e25c22f75a80b24f686cff523768c1396a39f8082efb657f1",
+   "plan_dxf": "concepts/landscape_pavilion/l63-lp-06-pond-bird-hide/plan-l63.dxf",
+   "sheets": [
+    "concepts/landscape_pavilion/l63-lp-06-pond-bird-hide/A-100.svg",
+    "concepts/landscape_pavilion/l63-lp-06-pond-bird-hide/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "sedum",
+    "thatch_reed",
+    "gravel"
+   ],
+   "gfa_m2": 14.4,
+   "height_m": 2.4,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LP-07",
+   "name": "Star Deck",
+   "glb": "concepts/landscape_pavilion/l63-lp-07-star-deck/model-l63.glb",
+   "glb_sha256": "ffac439623a475bdd585177cca6123f30450d6cc6cab1c726cc6f7e67d757991",
+   "spec": "concepts/landscape_pavilion/l63-lp-07-star-deck/spec-l63.json",
+   "spec_sha256": "64c0f12f71fc775fcc371e480d79e39a42d82fa0db7e0dbfe5e406f225bd8134",
+   "plan_dxf": "concepts/landscape_pavilion/l63-lp-07-star-deck/plan-l63.dxf",
+   "sheets": [
+    "concepts/landscape_pavilion/l63-lp-07-star-deck/A-100.svg",
+    "concepts/landscape_pavilion/l63-lp-07-star-deck/A-500.svg"
+   ],
+   "materials": [
+    "cedar",
+    "limestone",
+    "gravel"
+   ],
+   "gfa_m2": 0,
+   "height_m": 3.2,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  },
+  {
+   "asset_id": "L63-LP-08",
+   "name": "Arroyo Bridge Pavilion",
+   "glb": "concepts/landscape_pavilion/l63-lp-08-arroyo-bridge-pavilion/model-l63.glb",
+   "glb_sha256": "3aace504c48757a7fdf4f13edc293f765421de3a4b0844c1c6ddeaab8ecc5212",
+   "spec": "concepts/landscape_pavilion/l63-lp-08-arroyo-bridge-pavilion/spec-l63.json",
+   "spec_sha256": "046f10d9f903ba852ab663531295a56c91e42983d7c9b6ee730fb9dd11ad4e80",
+   "plan_dxf": "concepts/landscape_pavilion/l63-lp-08-arroyo-bridge-pavilion/plan-l63.dxf",
+   "sheets": [
+    "concepts/landscape_pavilion/l63-lp-08-arroyo-bridge-pavilion/A-100.svg",
+    "concepts/landscape_pavilion/l63-lp-08-arroyo-bridge-pavilion/A-500.svg"
+   ],
+   "materials": [
+    "glulam",
+    "zinc",
+    "cedar",
+    "steel",
+    "boulder"
+   ],
+   "gfa_m2": 0,
+   "height_m": 4.5,
+   "levels": 1,
+   "modeling_instructions": [
+    "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+    "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+    "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+    "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+    "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+    "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+    "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+    "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4291 @@
+{
+ "schema": "bm-cine-handoff/1",
+ "consumer": "L10 cinematic production",
+ "revision": "L63",
+ "source": "L63-06 architecture lane (L06)",
+ "status": "CONCEPT DESIGN. Not placed, not permit-ready, not structurally certified, not engineered. For founder review and modelling only.",
+ "integration_authority": "Paul (per lemuria-life#33)",
+ "do_not": [
+  "place, rotate or scale any asset onto the terrain (L02 sites, Paul integrates)",
+  "present any render or film as an approved, permitted or engineered design",
+  "make healing, energetic or medical claims for any building or garden",
+  "use Indigenous or religious symbols, or model the White Buffalo Temple (consultation only)",
+  "overwrite or restyle founder-selected architecture or the Oak lineages (D1 open)",
+  "change setting-out ratios, radii or angles"
+ ],
+ "frame": "metres; plan X east, Y north, Z up; glTF Y-up = (x, z, -y); every asset at its own local origin",
+ "stills_note": "Stills are review renders from the L06 CPU path tracer (render/pt.c), not Blender finals; use for boards and timing, replace with L08 Cycles renders.",
+ "sequence": [
+  "Landscape opening on MP-L63-LANDSCAPE corridors and conservation core (map animation, no aerial of real neighbours)",
+  "Sacred geometry residences",
+  "Estates",
+  "Village and community",
+  "Sanctuaries (quiet, no ritual staging)",
+  "Wellness",
+  "Learning and headquarters",
+  "Food and seed",
+  "Pavilions at dusk, dark-sky"
+ ],
+ "assets": [
+  {
+   "asset_id": "L63-SG-01",
+   "name": "Octave Hearth House",
+   "logline": "Three-bedroom family residence around a lantern-lit hearth hall.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -20.23,
+      -36.74,
+      7.63
+     ],
+     "target_local_m": [
+      0.0,
+      -4.37,
+      3.15
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sacred_residence/l63-sg-01-octave-hearth-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -0.0,
+      2.66,
+      1.55
+     ],
+     "target_local_m": [
+      -0.0,
+      -8.31,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sacred_residence/l63-sg-01-octave-hearth-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4004.37,
+      4.06
+     ],
+     "target_local_m": [
+      0.0,
+      -4.37,
+      4.06
+     ],
+     "vertical_fov_deg": 0.271,
+     "focal_mm_full_frame": 5078.8,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sacred_residence/l63-sg-01-octave-hearth-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "Low ochre rammed-earth ring under a shallow zinc skirt roof, rising to a steeper zinc cone and a glazed lantern. Deep 0.9 m eaves on all eight faces.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SG-02",
+   "name": "Pentagram Court House",
+   "logline": "Courtyard residence for a family of five around an open pentagonal court.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -22.01,
+      -37.01,
+      8.31
+     ],
+     "target_local_m": [
+      0.0,
+      -1.78,
+      1.82
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sacred_residence/l63-sg-02-pentagram-court-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -7.42,
+      1.59,
+      1.55
+     ],
+     "target_local_m": [
+      -7.42,
+      -17.05,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sacred_residence/l63-sg-02-pentagram-court-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4001.78,
+      2.34
+     ],
+     "target_local_m": [
+      0.0,
+      -1.78,
+      2.34
+     ],
+     "vertical_fov_deg": 0.392,
+     "focal_mm_full_frame": 3507.2,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sacred_residence/l63-sg-02-pentagram-court-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "Five pale lime-rendered wings with sedum roofs sloping inward to the court, so rain falls to a central rill; the star points are low planted gardens edged in limestone.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SG-03",
+   "name": "Honeycomb Court House",
+   "logline": "Four-bedroom home built from six hexagonal rooms around a hexagonal court.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -15.27,
+      -24.44,
+      5.76
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.24
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sacred_residence/l63-sg-03-honeycomb-court-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      -4.95,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -14.55,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sacred_residence/l63-sg-03-honeycomb-court-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      2.88
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.88
+     ],
+     "vertical_fov_deg": 0.258,
+     "focal_mm_full_frame": 5330.9,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sacred_residence/l63-sg-03-honeycomb-court-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "Six cedar-and-earth hex pavilions, each with its own six-sided pyramid roof in patinated copper, stepping in height around the court.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SG-04",
+   "name": "Golden Spiral House",
+   "logline": "One-bedroom retreat for a couple, growing room by room along a golden spiral.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -14.15,
+      -22.64,
+      5.34
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.18
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sacred_residence/l63-sg-04-golden-spiral-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      3.75,
+      3.84,
+      1.55
+     ],
+     "target_local_m": [
+      3.75,
+      -12.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sacred_residence/l63-sg-04-golden-spiral-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      2.81
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.81
+     ],
+     "vertical_fov_deg": 0.243,
+     "focal_mm_full_frame": 5650.4,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sacred_residence/l63-sg-04-golden-spiral-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "Six cedar-clad volumes each a step higher than the last, under standing-seam zinc mono-pitches, ending in the tall great room facing the view.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SG-05",
+   "name": "Vesica House",
+   "logline": "Three-bedroom house of two circular wings joined by a lens-shaped hall.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -15.9,
+      -28.69,
+      6.0
+     ],
+     "target_local_m": [
+      0.0,
+      -3.25,
+      2.45
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sacred_residence/l63-sg-05-vesica-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      3.84,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -12.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sacred_residence/l63-sg-05-vesica-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4003.25,
+      3.15
+     ],
+     "target_local_m": [
+      0.0,
+      -3.25,
+      3.15
+     ],
+     "vertical_fov_deg": 0.276,
+     "focal_mm_full_frame": 4974.1,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sacred_residence/l63-sg-05-vesica-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "Two low earth-plastered crescents with living roofs, and between them a tall copper-roofed lens hall glazed at both ends, set on the north-south axis so it frames sunrise and sunset light through the sides.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SG-06",
+   "name": "Sun Wheel House",
+   "logline": "Four-bedroom house around a domed atrium with an oculus.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -13.93,
+      -22.29,
+      5.26
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.45
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sacred_residence/l63-sg-06-sun-wheel-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -0.0,
+      2.23,
+      1.55
+     ],
+     "target_local_m": [
+      -0.0,
+      -6.95,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sacred_residence/l63-sg-06-sun-wheel-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      3.15
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      3.15
+     ],
+     "vertical_fov_deg": 0.239,
+     "focal_mm_full_frame": 5748.8,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sacred_residence/l63-sg-06-sun-wheel-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "Twelve narrow rammed-earth bays under one continuous shallow cone of zinc, with a lime-plastered dome and bronze oculus ring rising from the centre.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SG-07",
+   "name": "Ad Quadratum House",
+   "logline": "Two-bedroom house with study, set out by the masons' rule of the rotated square.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -13.35,
+      -21.37,
+      5.04
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      3.01
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sacred_residence/l63-sg-07-ad-quadratum-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      4.0,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -18.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sacred_residence/l63-sg-07-ad-quadratum-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      3.87
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      3.87
+     ],
+     "vertical_fov_deg": 0.228,
+     "focal_mm_full_frame": 6022.6,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sacred_residence/l63-sg-07-ad-quadratum-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "A square of limestone with four triangular corner pavilions under hipped terracotta, and a stepped square lantern above the centre.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SG-08",
+   "name": "Sunflower Pavilions",
+   "logline": "A family dwelling as seven round room-pavilions set by the golden angle.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -20.34,
+      -32.35,
+      7.62
+     ],
+     "target_local_m": [
+      -0.15,
+      -0.02,
+      1.72
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sacred_residence/l63-sg-08-sunflower-pavilions/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.64,
+      -5.61,
+      1.55
+     ],
+     "target_local_m": [
+      0.64,
+      -12.68,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sacred_residence/l63-sg-08-sunflower-pavilions/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      -0.15,
+      -4000.02,
+      2.21
+     ],
+     "target_local_m": [
+      -0.15,
+      -0.02,
+      2.21
+     ],
+     "vertical_fov_deg": 0.308,
+     "focal_mm_full_frame": 4470.9,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sacred_residence/l63-sg-08-sunflower-pavilions/elevation-south.jpg"
+    }
+   ],
+   "mood": "Seven small cedar octagons with conical sedum roofs, scattered as if grown, each looking a different way.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SG-09",
+   "name": "Ring House",
+   "logline": "Accessible single-storey family home wrapped around a round garden.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -15.99,
+      -25.59,
+      6.04
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.82
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sacred_residence/l63-sg-09-ring-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      8.46,
+      5.08,
+      1.55
+     ],
+     "target_local_m": [
+      8.46,
+      -1.42,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sacred_residence/l63-sg-09-ring-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      2.34
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.34
+     ],
+     "vertical_fov_deg": 0.278,
+     "focal_mm_full_frame": 4942.0,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sacred_residence/l63-sg-09-ring-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "A continuous low ring of lime render and timber, its roof sloping in, so from outside it reads as a calm level eave line.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SG-10",
+   "name": "Pentagonal Tower House",
+   "logline": "Two-storey house with a pentagonal tower study above a single-storey ring.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -10.22,
+      -20.63,
+      4.62
+     ],
+     "target_local_m": [
+      2.02,
+      -1.06,
+      3.67
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sacred_residence/l63-sg-10-pentagonal-tower-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      -4.57,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -11.48,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sacred_residence/l63-sg-10-pentagonal-tower-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      2.02,
+      -4001.06,
+      4.73
+     ],
+     "target_local_m": [
+      2.02,
+      -1.06,
+      4.73
+     ],
+     "vertical_fov_deg": 0.207,
+     "focal_mm_full_frame": 6640.2,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sacred_residence/l63-sg-10-pentagonal-tower-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "A slender limestone pentagonal tower with a copper pyramid, rising from a low ring of cedar rooms with green roofs.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SG-11",
+   "name": "Isometric Hex House",
+   "logline": "Compact two-bedroom home assembled from 24 equilateral triangles.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -10.49,
+      -16.79,
+      3.96
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.68
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sacred_residence/l63-sg-11-isometric-hex-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      1.66,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -5.2,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sacred_residence/l63-sg-11-isometric-hex-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      2.16
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.16
+     ],
+     "vertical_fov_deg": 0.174,
+     "focal_mm_full_frame": 7894.7,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sacred_residence/l63-sg-11-isometric-hex-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "A crisp hexagon in charred timber and lime, roofed by six identical triangular roof panels pitched to a central skylight point.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SG-12",
+   "name": "Spiral Ramp Observatory House",
+   "logline": "Two-level house where an accessible spiral ramp, not a stair, connects every level and the roof observatory.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -9.54,
+      -15.26,
+      3.6
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      3.08
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sacred_residence/l63-sg-12-spiral-ramp-observatory-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -0.0,
+      3.84,
+      1.55
+     ],
+     "target_local_m": [
+      -0.0,
+      -12.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sacred_residence/l63-sg-12-spiral-ramp-observatory-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      3.96
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      3.96
+     ],
+     "vertical_fov_deg": 0.156,
+     "focal_mm_full_frame": 8807.3,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sacred_residence/l63-sg-12-spiral-ramp-observatory-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "A round tower in rammed earth with a bronze-railed ramp wrapping it like a vine, topped by a shallow copper dome over an open observation ring.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LE-01",
+   "name": "Golden Cloister Estate",
+   "logline": "Five-bedroom estate around a golden-rectangle cloister with a natural pool on the view side.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -24.38,
+      -45.51,
+      9.2
+     ],
+     "target_local_m": [
+      0.0,
+      -6.5,
+      1.4
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/luxury_estate/l63-le-01-golden-cloister-estate/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -3.0,
+      -7.76,
+      1.55
+     ],
+     "target_local_m": [
+      -3.0,
+      -17.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/luxury_estate/l63-le-01-golden-cloister-estate/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4006.5,
+      1.8
+     ],
+     "target_local_m": [
+      0.0,
+      -6.5,
+      1.8
+     ],
+     "vertical_fov_deg": 0.387,
+     "focal_mm_full_frame": 3555.6,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/luxury_estate/l63-le-01-golden-cloister-estate/elevation-south.jpg"
+    }
+   ],
+   "mood": "Four limestone and lime wings with living roofs, cloister arcade in glulam on all sides, the south side left as a pergola so the court opens to the view.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LE-02",
+   "name": "Amphitheatre Estate",
+   "logline": "Four-bedroom estate whose rooms fan around a semicircular pool terrace facing the panorama.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -19.46,
+      -23.46,
+      7.34
+     ],
+     "target_local_m": [
+      0.0,
+      7.68,
+      1.26
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/luxury_estate/l63-le-02-amphitheatre-estate/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      13.73,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      6.21,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/luxury_estate/l63-le-02-amphitheatre-estate/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -3992.32,
+      1.62
+     ],
+     "target_local_m": [
+      0.0,
+      7.68,
+      1.62
+     ],
+     "vertical_fov_deg": 0.344,
+     "focal_mm_full_frame": 3998.8,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/luxury_estate/l63-le-02-amphitheatre-estate/elevation-south.jpg"
+    }
+   ],
+   "mood": "Nine radial bays of stone piers and glass under a fan of green roofs that rise toward the view, like seating in a small theatre turned to the landscape.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LE-03",
+   "name": "Windmill Court Estate",
+   "logline": "Six-bedroom estate of four wings turning around a square water court.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -17.4,
+      -27.84,
+      6.57
+     ],
+     "target_local_m": [
+      -0.0,
+      0.0,
+      1.26
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/luxury_estate/l63-le-03-windmill-court-estate/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      7.01,
+      -7.33,
+      1.55
+     ],
+     "target_local_m": [
+      7.01,
+      -17.12,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/luxury_estate/l63-le-03-windmill-court-estate/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      -0.0,
+      -4000.0,
+      1.62
+     ],
+     "target_local_m": [
+      -0.0,
+      0.0,
+      1.62
+     ],
+     "vertical_fov_deg": 0.305,
+     "focal_mm_full_frame": 4510.6,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/luxury_estate/l63-le-03-windmill-court-estate/elevation-south.jpg"
+    }
+   ],
+   "mood": "Four flat-roofed limestone wings with deep cedar soffits; each wing ends in a fully glazed room looking out one of the four directions.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LE-04",
+   "name": "Terraced Hillside Estate",
+   "logline": "Five-bedroom split-level estate stepping down a slope in three garden-roofed terraces.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -21.2,
+      -32.92,
+      8.0
+     ],
+     "target_local_m": [
+      0.0,
+      1.0,
+      1.26
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/luxury_estate/l63-le-04-terraced-hillside-estate/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -6.0,
+      6.56,
+      1.55
+     ],
+     "target_local_m": [
+      -6.0,
+      -4.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/luxury_estate/l63-le-04-terraced-hillside-estate/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -3999.0,
+      1.62
+     ],
+     "target_local_m": [
+      0.0,
+      1.0,
+      1.62
+     ],
+     "vertical_fov_deg": 0.377,
+     "focal_mm_full_frame": 3650.2,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/luxury_estate/l63-le-04-terraced-hillside-estate/elevation-south.jpg"
+    }
+   ],
+   "mood": "Long horizontal bands of rammed earth and glass with planted roofs, so from the valley the house reads as three planted terraces in the hillside.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LE-05",
+   "name": "Octagon Atrium Estate",
+   "logline": "Five-bedroom estate around an octagonal atrium with an impluvium pool, set in a square.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -19.71,
+      -31.55,
+      7.44
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.72
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/luxury_estate/l63-le-05-octagon-atrium-estate/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      11.98,
+      3.98,
+      1.55
+     ],
+     "target_local_m": [
+      11.98,
+      -12.43,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/luxury_estate/l63-le-05-octagon-atrium-estate/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      2.21
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.21
+     ],
+     "vertical_fov_deg": 0.349,
+     "focal_mm_full_frame": 3944.1,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/luxury_estate/l63-le-05-octagon-atrium-estate/elevation-south.jpg"
+    }
+   ],
+   "mood": "A square of honey limestone with terracotta roofs pitched inward to the atrium (compluvium), so the outside is a plain dignified block and all life faces in.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LE-06",
+   "name": "Three Courts Estate",
+   "logline": "Six-bedroom estate threaded through three courts that shrink by φ: arrival, garden and pool.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -4.62,
+      -30.79,
+      10.8
+     ],
+     "target_local_m": [
+      24.0,
+      15.0,
+      1.33
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/luxury_estate/l63-le-06-three-courts-estate/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      22.5,
+      28.92,
+      1.55
+     ],
+     "target_local_m": [
+      22.5,
+      21.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/luxury_estate/l63-le-06-three-courts-estate/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      24.0,
+      -3985.0,
+      1.71
+     ],
+     "target_local_m": [
+      24.0,
+      15.0,
+      1.71
+     ],
+     "vertical_fov_deg": 0.517,
+     "focal_mm_full_frame": 2659.3,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/luxury_estate/l63-le-06-three-courts-estate/elevation-south.jpg"
+    }
+   ],
+   "mood": "Low lime-washed wings with timber screens and green roofs; each court has a different floor: gravel and oaks, a planted garden, then a pool.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LE-07",
+   "name": "Canopy Estate",
+   "logline": "Four-bedroom estate raised on slender piers among existing oaks, wrapped around a heritage tree.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -15.16,
+      -24.25,
+      5.72
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.76
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/luxury_estate/l63-le-07-canopy-estate/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      7.2,
+      9.5,
+      5.15
+     ],
+     "target_local_m": [
+      7.2,
+      -0.0,
+      4.95
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/luxury_estate/l63-le-07-canopy-estate/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      3.55
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      3.55
+     ],
+     "vertical_fov_deg": 0.262,
+     "focal_mm_full_frame": 5240.2,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/luxury_estate/l63-le-07-canopy-estate/elevation-south.jpg"
+    }
+   ],
+   "mood": "Cedar pavilions on steel piers, in the canopy layer, under thin zinc roofs; from the ground the oaks read first and the house second.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LE-08",
+   "name": "Quatrefoil Estate",
+   "logline": "Four-suite estate: a square hall with four round pavilions on its sides, one of them a pool.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -16.96,
+      -27.14,
+      6.4
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.8
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/luxury_estate/l63-le-08-quatrefoil-estate/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      4.0,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -13.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/luxury_estate/l63-le-08-quatrefoil-estate/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      3.6
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      3.6
+     ],
+     "vertical_fov_deg": 0.297,
+     "focal_mm_full_frame": 4637.7,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/luxury_estate/l63-le-08-quatrefoil-estate/elevation-south.jpg"
+    }
+   ],
+   "mood": "A tall timber-roofed square hall with four low round lobes of rammed earth under copper half-domes; the south lobe is open water.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-EV-01",
+   "name": "Rhombic Hex Cottage",
+   "logline": "Compact one-bedroom home (52.6 m²) for singles, couples or elders.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -8.68,
+      -13.9,
+      3.28
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.8
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/eco_village/l63-ev-01-rhombic-hex-cottage/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      1.95,
+      1.04,
+      1.55
+     ],
+     "target_local_m": [
+      1.95,
+      -7.88,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/eco_village/l63-ev-01-rhombic-hex-cottage/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      2.32
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.32
+     ],
+     "vertical_fov_deg": 0.126,
+     "focal_mm_full_frame": 10914.1,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/eco_village/l63-ev-01-rhombic-hex-cottage/elevation-south.jpg"
+    }
+   ],
+   "mood": "Lime-plastered straw-bale walls under a six-sided zinc roof with deep eaves; a single porch post at the entry.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-EV-02",
+   "name": "Golden Row Homes",
+   "logline": "Five two-storey family homes in a shared-wall row with south gardens.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -19.5,
+      -31.21,
+      7.36
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.62
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/eco_village/l63-ev-02-golden-row-homes/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      0.48,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -8.11,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/eco_village/l63-ev-02-golden-row-homes/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      3.38
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      3.38
+     ],
+     "vertical_fov_deg": 0.345,
+     "focal_mm_full_frame": 3990.0,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/eco_village/l63-ev-02-golden-row-homes/elevation-south.jpg"
+    }
+   ],
+   "mood": "Lime-plastered row with timber porches; alternate gables in zinc and terracotta.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-EV-03",
+   "name": "Phyllotaxis Hamlet",
+   "logline": "Thirteen compact homes on a golden-angle spiral around a common house and orchard.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -39.92,
+      -66.79,
+      16.1
+     ],
+     "target_local_m": [
+      2.74,
+      1.46,
+      2.8
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/eco_village/l63-ev-03-phyllotaxis-hamlet/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      1.89,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -5.91,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/eco_village/l63-ev-03-phyllotaxis-hamlet/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      2.74,
+      -3998.54,
+      3.59
+     ],
+     "target_local_m": [
+      2.74,
+      1.46,
+      3.59
+     ],
+     "vertical_fov_deg": 0.783,
+     "focal_mm_full_frame": 1756.9,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/eco_village/l63-ev-03-phyllotaxis-hamlet/elevation-south.jpg"
+    }
+   ],
+   "mood": "A loose cluster of hexagonal rhombic cottages in earth plaster with zinc roofs around a taller octagonal common house with a lantern.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-EV-04",
+   "name": "Cohousing Square",
+   "logline": "Eight homes and a common house around a shared square green.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -26.19,
+      -37.06,
+      9.88
+     ],
+     "target_local_m": [
+      0.0,
+      4.85,
+      2.38
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/eco_village/l63-ev-04-cohousing-square/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -1.0,
+      19.38,
+      1.55
+     ],
+     "target_local_m": [
+      -1.0,
+      7.5,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/eco_village/l63-ev-04-cohousing-square/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -3995.15,
+      3.06
+     ],
+     "target_local_m": [
+      0.0,
+      4.85,
+      3.06
+     ],
+     "vertical_fov_deg": 0.471,
+     "focal_mm_full_frame": 2918.7,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/eco_village/l63-ev-04-cohousing-square/elevation-south.jpg"
+    }
+   ],
+   "mood": "Single-storey homes in timber and lime with sedum roofs; a taller common house with a gabled zinc roof and a deep porch onto the green.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-EV-05",
+   "name": "Grow-Home",
+   "logline": "Adaptable family home that grows in Fibonacci steps from one module to eight.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -11.45,
+      -18.32,
+      4.32
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.43
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/eco_village/l63-ev-05-grow-home/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -5.4,
+      2.95,
+      1.55
+     ],
+     "target_local_m": [
+      -5.4,
+      -1.8,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/eco_village/l63-ev-05-grow-home/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      1.84
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.84
+     ],
+     "vertical_fov_deg": 0.192,
+     "focal_mm_full_frame": 7153.5,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/eco_village/l63-ev-05-grow-home/elevation-south.jpg"
+    }
+   ],
+   "mood": "Simple timber boxes with mono-pitch roofs that line up stage to stage; corrugated or standing-seam metal; the newest module can be a different cladding colour.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-EV-06",
+   "name": "Multigenerational Courtyard House",
+   "logline": "Five-bedroom family house with a separate accessible elder suite around a √2 court.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -11.05,
+      -13.41,
+      5.68
+     ],
+     "target_local_m": [
+      4.0,
+      10.68,
+      1.9
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/eco_village/l63-ev-06-multigenerational-courtyard-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      5.0,
+      19.88,
+      1.55
+     ],
+     "target_local_m": [
+      5.0,
+      10.64,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/eco_village/l63-ev-06-multigenerational-courtyard-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      4.0,
+      -3989.32,
+      2.45
+     ],
+     "target_local_m": [
+      4.0,
+      10.68,
+      2.45
+     ],
+     "vertical_fov_deg": 0.26,
+     "focal_mm_full_frame": 5280.5,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/eco_village/l63-ev-06-multigenerational-courtyard-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "Earth-plastered walls, timber screens and terracotta roofs, two scales of building around one shared garden.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-EV-07",
+   "name": "Tiny Home Circle",
+   "logline": "Six tiny homes (24 m² each) around a shared hexagonal bath, laundry and kitchen house.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -20.67,
+      -33.07,
+      7.8
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.94
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/eco_village/l63-ev-07-tiny-home-circle/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      1.11,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -3.46,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/eco_village/l63-ev-07-tiny-home-circle/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      2.5
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.5
+     ],
+     "vertical_fov_deg": 0.367,
+     "focal_mm_full_frame": 3750.0,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/eco_village/l63-ev-07-tiny-home-circle/elevation-south.jpg"
+    }
+   ],
+   "mood": "Small timber homes with shed roofs on skids or piles; a hexagonal common house with a sedum roof and a central lantern.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-EV-08",
+   "name": "Communal Longhouse",
+   "logline": "Shared longhouse for 14 to 20 people: private sleeping rooms along a common hearth hall.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -31.83,
+      -51.73,
+      12.2
+     ],
+     "target_local_m": [
+      0.5,
+      0.0,
+      2.78
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/eco_village/l63-ev-08-communal-longhouse/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      2.56,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -8.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/eco_village/l63-ev-08-communal-longhouse/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.5,
+      -4000.0,
+      3.57
+     ],
+     "target_local_m": [
+      0.5,
+      0.0,
+      3.57
+     ],
+     "vertical_fov_deg": 0.587,
+     "focal_mm_full_frame": 2341.5,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/eco_village/l63-ev-08-communal-longhouse/elevation-south.jpg"
+    }
+   ],
+   "mood": "A long earth-plastered building with a single continuous vaulted roof in zinc and a row of chimneys.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SA-01",
+   "name": "Sanctuary of Stillness",
+   "logline": "Central non-denominational ceremonial sanctuary for gatherings of up to 240 seated, open to every tradition and none.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -26.69,
+      -49.53,
+      10.07
+     ],
+     "target_local_m": [
+      0.0,
+      -6.82,
+      4.08
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sanctuary/l63-sa-01-sanctuary-of-stillness/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -0.0,
+      4.0,
+      1.55
+     ],
+     "target_local_m": [
+      -0.0,
+      -23.18,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sanctuary/l63-sa-01-sanctuary-of-stillness/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4006.82,
+      5.25
+     ],
+     "target_local_m": [
+      0.0,
+      -6.82,
+      5.25
+     ],
+     "vertical_fov_deg": 0.344,
+     "focal_mm_full_frame": 3999.7,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sanctuary/l63-sa-01-sanctuary-of-stillness/elevation-south.jpg"
+    }
+   ],
+   "mood": "A broad low dome in lime plaster over a twelve-sided wall of rammed earth, with deep alcove niches between buttresses, approached across still water.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SA-02",
+   "name": "Garden of Seven Rooms",
+   "logline": "Contemplative walled garden: seven open-air rooms in a φ sequence, each for a different kind of quiet.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -4.13,
+      -18.8,
+      7.53
+     ],
+     "target_local_m": [
+      15.84,
+      13.14,
+      1.2
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sanctuary/l63-sa-02-garden-of-seven-rooms/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      6.5,
+      10.5,
+      1.55
+     ],
+     "target_local_m": [
+      6.5,
+      -6.5,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sanctuary/l63-sa-02-garden-of-seven-rooms/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      15.84,
+      -3986.86,
+      1.53
+     ],
+     "target_local_m": [
+      15.84,
+      13.14,
+      1.53
+     ],
+     "vertical_fov_deg": 0.353,
+     "focal_mm_full_frame": 3891.3,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sanctuary/l63-sa-02-garden-of-seven-rooms/elevation-south.jpg"
+    }
+   ],
+   "mood": "Low earth walls with single framed openings, roofless except a small timber shelter in the last room.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SA-03",
+   "name": "Woodland Cells",
+   "logline": "Three single-person meditation cells on piers along a woodland path.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -6.99,
+      -27.98,
+      6.6
+     ],
+     "target_local_m": [
+      10.5,
+      0.0,
+      1.26
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sanctuary/l63-sa-03-woodland-cells/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      0.96,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -3.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sanctuary/l63-sa-03-woodland-cells/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      10.5,
+      -4000.0,
+      1.62
+     ],
+     "target_local_m": [
+      10.5,
+      0.0,
+      1.62
+     ],
+     "vertical_fov_deg": 0.306,
+     "focal_mm_full_frame": 4486.5,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sanctuary/l63-sa-03-woodland-cells/elevation-south.jpg"
+    }
+   ],
+   "mood": "Small cedar rooms raised 600 mm on four screw piles, pyramid roofs turned 45° to the walls; no glass on the path side.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SA-04",
+   "name": "Dawn Terrace",
+   "logline": "East-facing outdoor gathering terrace for sunrise, for 120 people, with a light shade canopy.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -16.43,
+      -26.29,
+      6.2
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.33
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sanctuary/l63-sa-04-dawn-terrace/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -0.0,
+      1.92,
+      1.55
+     ],
+     "target_local_m": [
+      -0.0,
+      -6.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sanctuary/l63-sa-04-dawn-terrace/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      1.71
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.71
+     ],
+     "vertical_fov_deg": 0.286,
+     "focal_mm_full_frame": 4800.0,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sanctuary/l63-sa-04-dawn-terrace/elevation-south.jpg"
+    }
+   ],
+   "mood": "Stone seat rings cut into a gentle slope; a thin timber pergola canopy behind; no walls.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SA-05",
+   "name": "Light Well Chamber",
+   "logline": "Earth-sheltered round chamber for silence with one opening aligned to the winter-solstice sunrise.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -7.21,
+      -19.25,
+      4.2
+     ],
+     "target_local_m": [
+      3.91,
+      -1.46,
+      1.54
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sanctuary/l63-sa-05-light-well-chamber/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      2.29,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -7.16,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sanctuary/l63-sa-05-light-well-chamber/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      3.91,
+      -4001.46,
+      1.98
+     ],
+     "target_local_m": [
+      3.91,
+      -1.46,
+      1.98
+     ],
+     "vertical_fov_deg": 0.186,
+     "focal_mm_full_frame": 7394.3,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sanctuary/l63-sa-05-light-well-chamber/elevation-south.jpg"
+    }
+   ],
+   "mood": "A grassy mound with a limestone-lined entry slot and a bronze oculus ring at the top; nothing else visible.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-SA-06",
+   "name": "Grove Circle",
+   "logline": "A living sanctuary: a ring of twelve oaks planted now, with a stone seat circle, to mature over decades.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -21.2,
+      -33.92,
+      8.0
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/sanctuary/l63-sa-06-grove-circle/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -0.0,
+      4.0,
+      1.55
+     ],
+     "target_local_m": [
+      -0.0,
+      -18.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/sanctuary/l63-sa-06-grove-circle/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      1.44
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.44
+     ],
+     "vertical_fov_deg": 0.377,
+     "focal_mm_full_frame": 3650.2,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/sanctuary/l63-sa-06-grove-circle/elevation-south.jpg"
+    }
+   ],
+   "mood": "At first a ring of young oaks and a low stone circle; at maturity a domed green room of canopy.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-WR-01",
+   "name": "Thermal Bath House",
+   "logline": "Bath house for 40 guests: warm, temperate and cool pools in a sequence of vaulted rooms. Rest and pleasure only; no medical claims.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -18.55,
+      -36.18,
+      7.0
+     ],
+     "target_local_m": [
+      0.0,
+      -6.5,
+      1.75
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/wellness/l63-wr-01-thermal-bath-house/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -6.5,
+      6.56,
+      1.55
+     ],
+     "target_local_m": [
+      -6.5,
+      -4.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/wellness/l63-wr-01-thermal-bath-house/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4006.5,
+      2.25
+     ],
+     "target_local_m": [
+      0.0,
+      -6.5,
+      2.25
+     ],
+     "vertical_fov_deg": 0.297,
+     "focal_mm_full_frame": 4637.7,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/wellness/l63-wr-01-thermal-bath-house/elevation-south.jpg"
+    }
+   ],
+   "mood": "Low rammed-earth walls with grass-covered vaults; bronze vents; it reads as part of the hill.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-WR-02",
+   "name": "Movement Hall",
+   "logline": "Twelve-sided timber hall with a sprung floor for yoga, dance and gentle movement for 40 people.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -14.99,
+      -22.44,
+      5.66
+     ],
+     "target_local_m": [
+      0.0,
+      1.55,
+      2.74
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/wellness/l63-wr-02-movement-hall/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -0.0,
+      4.0,
+      1.55
+     ],
+     "target_local_m": [
+      -0.0,
+      -17.39,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/wellness/l63-wr-02-movement-hall/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -3998.45,
+      3.52
+     ],
+     "target_local_m": [
+      0.0,
+      1.55,
+      3.52
+     ],
+     "vertical_fov_deg": 0.228,
+     "focal_mm_full_frame": 6026.1,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/wellness/l63-wr-02-movement-hall/elevation-south.jpg"
+    }
+   ],
+   "mood": "Cedar-clad twelve-sided hall, low glazing band at floor level to the meadow, a clerestory crown.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-WR-03",
+   "name": "Spiral Rest Cabins",
+   "logline": "Eight guest cabins stepping down a slope along a golden spiral path, each turned to its own view.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -26.02,
+      -67.07,
+      13.91
+     ],
+     "target_local_m": [
+      10.85,
+      -8.07,
+      1.29
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/wellness/l63-wr-03-spiral-rest-cabins/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      6.0,
+      1.28,
+      1.55
+     ],
+     "target_local_m": [
+      6.0,
+      -4.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/wellness/l63-wr-03-spiral-rest-cabins/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      10.85,
+      -4008.07,
+      1.66
+     ],
+     "target_local_m": [
+      10.85,
+      -8.07,
+      1.66
+     ],
+     "vertical_fov_deg": 0.673,
+     "focal_mm_full_frame": 2042.7,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/wellness/l63-wr-03-spiral-rest-cabins/elevation-south.jpg"
+    }
+   ],
+   "mood": "Small cedar cabins with zinc shed roofs and a deep porch each; all face outward, never into each other.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-WR-04",
+   "name": "Sensory Garden Shelter",
+   "logline": "Accessible therapeutic garden with raised beds and a pergola shelter: touch, scent, sound and shade. Not a medical facility.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -21.2,
+      -33.92,
+      8.0
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/wellness/l63-wr-04-sensory-garden-shelter/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      4.0,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -21.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/wellness/l63-wr-04-sensory-garden-shelter/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      1.44
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.44
+     ],
+     "vertical_fov_deg": 0.377,
+     "focal_mm_full_frame": 3650.2,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/wellness/l63-wr-04-sensory-garden-shelter/elevation-south.jpg"
+    }
+   ],
+   "mood": "Low timber pergola with climbing vines, stone raised beds, a small water runnel along the path.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-WR-05",
+   "name": "Guest Lodge of Three Courts",
+   "logline": "Twelve-room guest lodge of three hexagonal courts, four rooms each, with a shared lounge.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -13.91,
+      -30.33,
+      9.4
+     ],
+     "target_local_m": [
+      11.0,
+      9.52,
+      1.82
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/wellness/l63-wr-05-guest-lodge-of-three-courts/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      11.0,
+      8.57,
+      1.55
+     ],
+     "target_local_m": [
+      11.0,
+      -0.58,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/wellness/l63-wr-05-guest-lodge-of-three-courts/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      11.0,
+      -3990.48,
+      2.34
+     ],
+     "target_local_m": [
+      11.0,
+      9.52,
+      2.34
+     ],
+     "vertical_fov_deg": 0.447,
+     "focal_mm_full_frame": 3076.9,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/wellness/l63-wr-05-guest-lodge-of-three-courts/elevation-south.jpg"
+    }
+   ],
+   "mood": "Low earth-plastered rings with sedum roofs; each court has a single olive.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-WR-06",
+   "name": "Sauna and Plunge Pavilion",
+   "logline": "Wood-fired sauna, warm room and cold-plunge pond beside water. Rest and pleasure; no health claims.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -9.0,
+      -19.29,
+      3.96
+     ],
+     "target_local_m": [
+      1.48,
+      -2.51,
+      2.19
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/wellness/l63-wr-06-sauna-and-plunge-pavilion/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      3.89,
+      2.49,
+      1.55
+     ],
+     "target_local_m": [
+      3.89,
+      -7.77,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/wellness/l63-wr-06-sauna-and-plunge-pavilion/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      1.48,
+      -4002.51,
+      2.82
+     ],
+     "target_local_m": [
+      1.48,
+      -2.51,
+      2.82
+     ],
+     "vertical_fov_deg": 0.172,
+     "focal_mm_full_frame": 7997.2,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/wellness/l63-wr-06-sauna-and-plunge-pavilion/elevation-south.jpg"
+    }
+   ],
+   "mood": "Two round timber buildings with conical cedar-shingle-look zinc roofs and a stone chimney; a round plunge pond with a timber edge.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-CE-01",
+   "name": "Lemuria Headquarters",
+   "logline": "Lemuria's headquarters: offices, council room, exhibition and café around a ten-sided forum court.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -24.71,
+      -39.55,
+      9.33
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.54
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/community/l63-ce-01-lemuria-headquarters/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      14.47,
+      8.35,
+      1.55
+     ],
+     "target_local_m": [
+      14.47,
+      -6.71,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/community/l63-ce-01-lemuria-headquarters/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      3.26
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      3.26
+     ],
+     "vertical_fov_deg": 0.443,
+     "focal_mm_full_frame": 3102.5,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/community/l63-ce-01-lemuria-headquarters/elevation-south.jpg"
+    }
+   ],
+   "mood": "Two-storey ring in rammed earth and timber with a continuous green roof; an arcade on the court side; the court is open to the sky with a single large oak.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-CE-02",
+   "name": "Learning Commons",
+   "logline": "Open-air school: five classrooms fanned around a half-round commons for 120 learners of all ages.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -22.43,
+      -26.49,
+      8.46
+     ],
+     "target_local_m": [
+      0.0,
+      9.4,
+      1.26
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/community/l63-ce-02-learning-commons/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -0.0,
+      16.8,
+      1.55
+     ],
+     "target_local_m": [
+      -0.0,
+      5.8,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/community/l63-ce-02-learning-commons/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -3990.6,
+      1.62
+     ],
+     "target_local_m": [
+      0.0,
+      9.4,
+      1.62
+     ],
+     "vertical_fov_deg": 0.4,
+     "focal_mm_full_frame": 3438.0,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/community/l63-ce-02-learning-commons/elevation-south.jpg"
+    }
+   ],
+   "mood": "Five timber classrooms with fully openable glass doors to the commons; green roofs rising outward.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-CE-03",
+   "name": "Gathering Hall",
+   "logline": "Village gathering hall for 400 standing or 250 at tables: dances, feasts, markets in the rain.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -21.2,
+      -32.42,
+      8.0
+     ],
+     "target_local_m": [
+      0.0,
+      1.5,
+      3.99
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/community/l63-ce-03-gathering-hall/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      4.0,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -21.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/community/l63-ce-03-gathering-hall/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -3998.5,
+      5.13
+     ],
+     "target_local_m": [
+      0.0,
+      1.5,
+      5.13
+     ],
+     "vertical_fov_deg": 0.377,
+     "focal_mm_full_frame": 3650.2,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/community/l63-ce-03-gathering-hall/elevation-south.jpg"
+    }
+   ],
+   "mood": "A big quiet barrel of standing-seam zinc on low earth walls; the south wall is glazed doors under a deep porch.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-CE-04",
+   "name": "Makers' Barn",
+   "logline": "Creative collaboration workshop: wood, clay, textile and digital studios under north-light sawtooth roofs.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -19.08,
+      -30.53,
+      7.2
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.31
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/community/l63-ce-04-makers-barn/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      1.15,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -3.6,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/community/l63-ce-04-makers-barn/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      2.97
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.97
+     ],
+     "vertical_fov_deg": 0.337,
+     "focal_mm_full_frame": 4085.1,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/community/l63-ce-04-makers-barn/elevation-south.jpg"
+    }
+   ],
+   "mood": "Corrugated zinc sawtooth roof, timber walls, big sliding doors at both ends of the street.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-CE-05",
+   "name": "Library Rotunda",
+   "logline": "Two-storey community library and archive in a round reading room with a domed reading gallery.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -16.53,
+      -26.46,
+      6.24
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      3.72
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/community/l63-ce-05-library-rotunda/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      4.0,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -20.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/community/l63-ce-05-library-rotunda/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      4.78
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      4.78
+     ],
+     "vertical_fov_deg": 0.288,
+     "focal_mm_full_frame": 4766.6,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/community/l63-ce-05-library-rotunda/elevation-south.jpg"
+    }
+   ],
+   "mood": "A round limestone drum with a copper dome, ringed by a colonnade of 16 timber columns at r = 11.8 m.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-CE-06",
+   "name": "Community Kitchen and Food Hall",
+   "logline": "Teaching kitchen and shared food hall where harvests are cooked, preserved and shared.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -15.05,
+      -23.98,
+      5.68
+     ],
+     "target_local_m": [
+      0.0,
+      0.1,
+      1.78
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/community/l63-ce-06-community-kitchen-and-food-hall/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -4.5,
+      9.78,
+      1.55
+     ],
+     "target_local_m": [
+      -4.5,
+      4.5,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/community/l63-ce-06-community-kitchen-and-food-hall/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -3999.9,
+      2.29
+     ],
+     "target_local_m": [
+      0.0,
+      0.1,
+      2.29
+     ],
+     "vertical_fov_deg": 0.26,
+     "focal_mm_full_frame": 5280.5,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/community/l63-ce-06-community-kitchen-and-food-hall/elevation-south.jpg"
+    }
+   ],
+   "mood": "Lime-washed walls, terracotta roofs, chimneys from the wood oven and smoker; a long pergola with grapes.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-AG-01",
+   "name": "Seed Vault and Seed Library",
+   "logline": "Cool earth-bermed seed vault and a public seed library and cleaning room.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -16.27,
+      -22.39,
+      6.14
+     ],
+     "target_local_m": [
+      0.0,
+      3.65,
+      1.89
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/agriculture/l63-ag-01-seed-vault-and-seed-library/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      -1.44,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -12.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/agriculture/l63-ag-01-seed-vault-and-seed-library/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -3996.35,
+      2.43
+     ],
+     "target_local_m": [
+      0.0,
+      3.65,
+      2.43
+     ],
+     "vertical_fov_deg": 0.18,
+     "focal_mm_full_frame": 7631.2,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/agriculture/l63-ag-01-seed-vault-and-seed-library/elevation-south.jpg"
+    }
+   ],
+   "mood": "A grassy mound with a limestone portal and a timber library pavilion in front.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-AG-02",
+   "name": "Climate Dome Nursery",
+   "logline": "Glazed dome nursery for raising native plants and young trees for the restoration program.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -18.38,
+      -24.07,
+      6.94
+     ],
+     "target_local_m": [
+      0.0,
+      5.35,
+      2.62
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/agriculture/l63-ag-02-climate-dome-nursery/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -0.0,
+      4.0,
+      1.55
+     ],
+     "target_local_m": [
+      -0.0,
+      -18.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/agriculture/l63-ag-02-climate-dome-nursery/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -3994.66,
+      3.36
+     ],
+     "target_local_m": [
+      0.0,
+      5.35,
+      3.36
+     ],
+     "vertical_fov_deg": 0.216,
+     "focal_mm_full_frame": 6357.6,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/agriculture/l63-ag-02-climate-dome-nursery/elevation-south.jpg"
+    }
+   ],
+   "mood": "A low glass dome on a stone plinth with a timber potting shed behind.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-AG-03",
+   "name": "Sunken Earth Greenhouse",
+   "logline": "Earth-sheltered pit greenhouse for winter growing with almost no heating.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -14.84,
+      -23.2,
+      5.6
+     ],
+     "target_local_m": [
+      0.0,
+      0.55,
+      1.2
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/agriculture/l63-ag-03-sunken-earth-greenhouse/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      2.56,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -8.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/agriculture/l63-ag-03-sunken-earth-greenhouse/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -3999.45,
+      1.35
+     ],
+     "target_local_m": [
+      0.0,
+      0.55,
+      1.35
+     ],
+     "vertical_fov_deg": 0.256,
+     "focal_mm_full_frame": 5363.1,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/agriculture/l63-ag-03-sunken-earth-greenhouse/elevation-south.jpg"
+    }
+   ],
+   "mood": "A long low glass roof barely above the ground, the north side an earth bank with a sedum roof.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-AG-04",
+   "name": "Fibonacci Propagation Range",
+   "logline": "Row of ridge-and-furrow greenhouses whose bays grow 3, 5, 8, 13 m for seedlings to mature stock.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -4.1,
+      -19.27,
+      7.02
+     ],
+     "target_local_m": [
+      14.5,
+      10.5,
+      2.87
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/agriculture/l63-ag-04-fibonacci-propagation-range/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      22.5,
+      14.5,
+      1.55
+     ],
+     "target_local_m": [
+      22.5,
+      -10.5,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/agriculture/l63-ag-04-fibonacci-propagation-range/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      14.5,
+      -3989.5,
+      3.69
+     ],
+     "target_local_m": [
+      14.5,
+      10.5,
+      3.69
+     ],
+     "vertical_fov_deg": 0.328,
+     "focal_mm_full_frame": 4197.6,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/agriculture/l63-ag-04-fibonacci-propagation-range/elevation-south.jpg"
+    }
+   ],
+   "mood": "A stepped run of glasshouses rising from a small seedling house to a big growing house, white-washable glass, timber frames.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-AG-05",
+   "name": "Food Forest Field Station",
+   "logline": "Field station for the food forest: tool barn, teaching porch and harvest shade.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -14.84,
+      -22.25,
+      5.6
+     ],
+     "target_local_m": [
+      0.0,
+      1.5,
+      2.36
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/agriculture/l63-ag-05-food-forest-field-station/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      -0.9,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -7.5,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/agriculture/l63-ag-05-food-forest-field-station/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -3998.5,
+      3.04
+     ],
+     "target_local_m": [
+      0.0,
+      1.5,
+      3.04
+     ],
+     "vertical_fov_deg": 0.256,
+     "focal_mm_full_frame": 5363.1,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/agriculture/l63-ag-05-food-forest-field-station/elevation-south.jpg"
+    }
+   ],
+   "mood": "Simple timber pole barn with corrugated zinc, open teaching porch, wash station.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-AG-06",
+   "name": "Soil and Compost Lab",
+   "logline": "Regenerative soil centre: covered compost bays, biochar kiln yard and a small soil-testing lab classroom.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -28.92,
+      -37.69,
+      8.82
+     ],
+     "target_local_m": [
+      -5.56,
+      -0.3,
+      2.09
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/agriculture/l63-ag-06-soil-and-compost-lab/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      6.5,
+      2.06,
+      1.55
+     ],
+     "target_local_m": [
+      6.5,
+      -8.5,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/agriculture/l63-ag-06-soil-and-compost-lab/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      -5.56,
+      -4000.3,
+      2.68
+     ],
+     "target_local_m": [
+      -5.56,
+      -0.3,
+      2.68
+     ],
+     "vertical_fov_deg": 0.418,
+     "focal_mm_full_frame": 3291.8,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/agriculture/l63-ag-06-soil-and-compost-lab/elevation-south.jpg"
+    }
+   ],
+   "mood": "Open-sided compost shed in timber and zinc; lab in timber and earth.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LP-01",
+   "name": "Ridge Viewpoint",
+   "logline": "Cantilevered viewing deck with a thin steel shade at a ridge lookout.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -7.42,
+      -14.34,
+      2.8
+     ],
+     "target_local_m": [
+      0.0,
+      -2.47,
+      1.2
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/landscape_pavilion/l63-lp-01-ridge-viewpoint/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      -0.89,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -7.41,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/landscape_pavilion/l63-lp-01-ridge-viewpoint/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4002.47,
+      1.44
+     ],
+     "target_local_m": [
+      0.0,
+      -2.47,
+      1.44
+     ],
+     "vertical_fov_deg": 0.116,
+     "focal_mm_full_frame": 11851.9,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/landscape_pavilion/l63-lp-01-ridge-viewpoint/elevation-south.jpg"
+    }
+   ],
+   "mood": "Weathering steel and timber deck, a single blade roof, glass balustrade only on the cliff side.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LP-02",
+   "name": "Vesica Garden Shelter",
+   "logline": "Small garden shelter whose roof is the lens of two circles, on four posts.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -7.42,
+      -11.87,
+      2.8
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/landscape_pavilion/l63-lp-02-vesica-garden-shelter/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      2.22,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -6.93,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/landscape_pavilion/l63-lp-02-vesica-garden-shelter/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      1.44
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.44
+     ],
+     "vertical_fov_deg": 0.075,
+     "focal_mm_full_frame": 18243.5,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/landscape_pavilion/l63-lp-02-vesica-garden-shelter/elevation-south.jpg"
+    }
+   ],
+   "mood": "Copper lens roof on slim timber posts over a stone floor.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LP-03",
+   "name": "Rain Gathering Shelter",
+   "logline": "Pentagonal trail shelter with an inverted roof that gathers rain into a stone basin for wildlife.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -7.6,
+      -11.75,
+      2.87
+     ],
+     "target_local_m": [
+      0.0,
+      0.42,
+      1.39
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/landscape_pavilion/l63-lp-03-rain-gathering-shelter/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      2.29,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -7.16,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/landscape_pavilion/l63-lp-03-rain-gathering-shelter/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -3999.58,
+      1.79
+     ],
+     "target_local_m": [
+      0.0,
+      0.42,
+      1.79
+     ],
+     "vertical_fov_deg": 0.12,
+     "focal_mm_full_frame": 11505.7,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/landscape_pavilion/l63-lp-03-rain-gathering-shelter/elevation-south.jpg"
+    }
+   ],
+   "mood": "Zinc butterfly-cone roof on five posts; stone basin and seat walls.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LP-04",
+   "name": "Oak Grove Pergola",
+   "logline": "Picnic pergola among oaks for 30 people with long tables.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -10.07,
+      -16.11,
+      3.8
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/landscape_pavilion/l63-lp-04-oak-grove-pergola/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      2.56,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -8.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/landscape_pavilion/l63-lp-04-oak-grove-pergola/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      1.44
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.44
+     ],
+     "vertical_fov_deg": 0.166,
+     "focal_mm_full_frame": 8275.9,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/landscape_pavilion/l63-lp-04-oak-grove-pergola/elevation-south.jpg"
+    }
+   ],
+   "mood": "Timber pergola with deciduous vines (grape, wisteria) for summer shade, winter sun.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LP-05",
+   "name": "Spiral Overlook",
+   "logline": "Viewpoint seat wall that winds as a golden spiral around a lookout point.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -11.66,
+      -18.66,
+      4.4
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/landscape_pavilion/l63-lp-05-spiral-overlook/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -0.0,
+      1.54,
+      1.55
+     ],
+     "target_local_m": [
+      -0.0,
+      -4.8,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/landscape_pavilion/l63-lp-05-spiral-overlook/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      1.44
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.44
+     ],
+     "vertical_fov_deg": 0.196,
+     "focal_mm_full_frame": 7007.3,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/landscape_pavilion/l63-lp-05-spiral-overlook/elevation-south.jpg"
+    }
+   ],
+   "mood": "Dry-laid stone wall rising from the ground and wrapping a small paved centre.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LP-06",
+   "name": "Pond Bird Hide",
+   "logline": "Quiet timber hide on the pond edge for watching birds without disturbing them.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -18.02,
+      -36.23,
+      6.8
+     ],
+     "target_local_m": [
+      0.0,
+      -7.4,
+      1.2
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/landscape_pavilion/l63-lp-06-pond-bird-hide/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      0.77,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -2.4,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/landscape_pavilion/l63-lp-06-pond-bird-hide/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4007.4,
+      1.08
+     ],
+     "target_local_m": [
+      0.0,
+      -7.4,
+      1.08
+     ],
+     "vertical_fov_deg": 0.317,
+     "focal_mm_full_frame": 4343.9,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/landscape_pavilion/l63-lp-06-pond-bird-hide/elevation-south.jpg"
+    }
+   ],
+   "mood": "Weathered timber box with a turf roof, half-hidden in reeds.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LP-07",
+   "name": "Star Deck",
+   "logline": "Dark-sky star-gazing deck with reclining benches and a low wind wall.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -9.54,
+      -15.26,
+      3.6
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/landscape_pavilion/l63-lp-07-star-deck/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      -0.0,
+      3.84,
+      1.55
+     ],
+     "target_local_m": [
+      -0.0,
+      -12.0,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/landscape_pavilion/l63-lp-07-star-deck/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      1.44
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.44
+     ],
+     "vertical_fov_deg": 0.156,
+     "focal_mm_full_frame": 8807.3,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/landscape_pavilion/l63-lp-07-star-deck/elevation-south.jpg"
+    }
+   ],
+   "mood": "Timber deck nearly flush with the meadow, a curved stone wind wall.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  },
+  {
+   "asset_id": "L63-LP-08",
+   "name": "Arroyo Bridge Pavilion",
+   "logline": "Covered footbridge over a seasonal arroyo, giving the trail a shaded crossing and a pause.",
+   "shots": [
+    {
+     "shot": "hero",
+     "description": "Establishing three-quarter view from the south-west, late afternoon, slow lateral drift",
+     "camera_pos_local_m": [
+      -15.9,
+      -25.44,
+      6.0
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      1.57
+     ],
+     "vertical_fov_deg": 42,
+     "focal_mm_full_frame": 31.3,
+     "sun_azimuth_deg": 238,
+     "sun_elevation_deg": 30,
+     "still": "concepts/landscape_pavilion/l63-lp-08-arroyo-bridge-pavilion/render-hero.jpg"
+    },
+    {
+     "shot": "interior",
+     "description": "Interior: slow push from the main room toward its glazing; daylight only",
+     "camera_pos_local_m": [
+      0.0,
+      0.77,
+      1.55
+     ],
+     "target_local_m": [
+      0.0,
+      -2.4,
+      1.35
+     ],
+     "vertical_fov_deg": 74,
+     "focal_mm_full_frame": 15.9,
+     "sun_azimuth_deg": 200,
+     "sun_elevation_deg": 34,
+     "still": "concepts/landscape_pavilion/l63-lp-08-arroyo-bridge-pavilion/render-interior.jpg"
+    },
+    {
+     "shot": "elev",
+     "description": "Orthographic south elevation; use as the end frame of a reveal",
+     "camera_pos_local_m": [
+      0.0,
+      -4000.0,
+      2.02
+     ],
+     "target_local_m": [
+      0.0,
+      0.0,
+      2.02
+     ],
+     "vertical_fov_deg": 0.166,
+     "focal_mm_full_frame": 8275.9,
+     "sun_azimuth_deg": 205,
+     "sun_elevation_deg": 36,
+     "still": "concepts/landscape_pavilion/l63-lp-08-arroyo-bridge-pavilion/elevation-south.jpg"
+    }
+   ],
+   "mood": "Timber truss bridge with a light vaulted zinc roof, open sides.",
+   "on_screen_label": "Concept design · not placed · L63-06",
+   "narration_limits": [
+    "describe geometry, materials, light and landscape",
+    "no healing or medical claims",
+    "say 'concept' and 'proposed', never 'approved' or 'built'"
+   ]
+  }
+ ]
+}

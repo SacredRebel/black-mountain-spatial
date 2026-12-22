@@ -1,0 +1,691 @@
+{
+ "schema": "bm-arch-concept/1",
+ "revision": "L63",
+ "asset_id": "L63-AG-06",
+ "name": "Soil and Compost Lab",
+ "category": "agriculture",
+ "category_label": "Agriculture and greenhouses",
+ "status": "CONCEPT DESIGN. Not placed, not permit-ready, not structurally certified, not engineered. For founder review and modelling only.",
+ "intended_function": "Regenerative soil centre: covered compost bays, biochar kiln yard and a small soil-testing lab classroom.",
+ "summary": {
+  "gfa_m2": 104.0,
+  "covered_m2": 200.0,
+  "extent_m": [
+   38.09,
+   9.8
+  ],
+  "height_m": 5.96,
+  "levels": 1,
+  "rooms": 1,
+  "doors": 1,
+  "windows": 6,
+  "roof_m2": 262.5
+ },
+ "metric_dimensions": {
+  "extent_x_m": 38.09,
+  "extent_y_m": 9.8,
+  "top_of_structure_m": 5.96,
+  "levels": {
+   "0": 0.0
+  },
+  "wall_thickness_m": {
+   "exterior": 0.4,
+   "interior": 0.15
+  }
+ },
+ "sacred_geometry_construction": {
+  "logic": "Eight compost bays 3 × 4 m in a 24 m row under a mono-pitch roof (bay count = Fibonacci 8, one for each week of a hot-compost turn sequence); lab classroom 8 × 13 m at the end.",
+  "parameters": {
+   "compost_bays": {
+    "value": 8,
+    "unit": "-",
+    "why": "Fibonacci"
+   },
+   "bay": {
+    "value": "3 x 4",
+    "unit": "m",
+    "why": ""
+   },
+   "lab": {
+    "value": "13 x 8",
+    "unit": "m",
+    "why": ""
+   }
+  },
+  "construction": []
+ },
+ "floor_plan": {
+  "rooms": [
+   {
+    "id": "B1",
+    "name": "Compost bay 1",
+    "kind": "open",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 12.0,
+    "floor": "travertine",
+    "glazed": false,
+    "poly_m": [
+     [
+      -24.0,
+      0.0
+     ],
+     [
+      -21.0,
+      0.0
+     ],
+     [
+      -21.0,
+      4.0
+     ],
+     [
+      -24.0,
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "B2",
+    "name": "Compost bay 2",
+    "kind": "open",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 12.0,
+    "floor": "travertine",
+    "glazed": false,
+    "poly_m": [
+     [
+      -21.0,
+      0.0
+     ],
+     [
+      -18.0,
+      0.0
+     ],
+     [
+      -18.0,
+      4.0
+     ],
+     [
+      -21.0,
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "B3",
+    "name": "Compost bay 3",
+    "kind": "open",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 12.0,
+    "floor": "travertine",
+    "glazed": false,
+    "poly_m": [
+     [
+      -18.0,
+      0.0
+     ],
+     [
+      -15.0,
+      0.0
+     ],
+     [
+      -15.0,
+      4.0
+     ],
+     [
+      -18.0,
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "B4",
+    "name": "Compost bay 4",
+    "kind": "open",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 12.0,
+    "floor": "travertine",
+    "glazed": false,
+    "poly_m": [
+     [
+      -15.0,
+      0.0
+     ],
+     [
+      -12.0,
+      0.0
+     ],
+     [
+      -12.0,
+      4.0
+     ],
+     [
+      -15.0,
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "B5",
+    "name": "Compost bay 5",
+    "kind": "open",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 12.0,
+    "floor": "travertine",
+    "glazed": false,
+    "poly_m": [
+     [
+      -12.0,
+      0.0
+     ],
+     [
+      -9.0,
+      0.0
+     ],
+     [
+      -9.0,
+      4.0
+     ],
+     [
+      -12.0,
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "B6",
+    "name": "Compost bay 6",
+    "kind": "open",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 12.0,
+    "floor": "travertine",
+    "glazed": false,
+    "poly_m": [
+     [
+      -9.0,
+      0.0
+     ],
+     [
+      -6.0,
+      0.0
+     ],
+     [
+      -6.0,
+      4.0
+     ],
+     [
+      -9.0,
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "B7",
+    "name": "Compost bay 7",
+    "kind": "open",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 12.0,
+    "floor": "travertine",
+    "glazed": false,
+    "poly_m": [
+     [
+      -6.0,
+      0.0
+     ],
+     [
+      -3.0,
+      0.0
+     ],
+     [
+      -3.0,
+      4.0
+     ],
+     [
+      -6.0,
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "B8",
+    "name": "Compost bay 8",
+    "kind": "open",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 12.0,
+    "floor": "travertine",
+    "glazed": false,
+    "poly_m": [
+     [
+      -3.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      4.0
+     ],
+     [
+      -3.0,
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "LAB",
+    "name": "Soil lab and classroom",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.4,
+    "area_m2": 104.0,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      0.0,
+      -4.5
+     ],
+     [
+      13.0,
+      -4.5
+     ],
+     [
+      13.0,
+      3.5
+     ],
+     [
+      0.0,
+      3.5
+     ]
+    ]
+   }
+  ],
+  "doors": [
+   {
+    "wall": 1,
+    "link": [
+     "LAB",
+     "out"
+    ],
+    "kind": "door",
+    "width_m": 1.5,
+    "head_m": 2.4
+   }
+  ],
+  "windows": [
+   {
+    "wall": 0,
+    "kind": "glazing",
+    "width_m": 2.9,
+    "sill_m": 0.0,
+    "head_m": 3.15
+   },
+   {
+    "wall": 1,
+    "kind": "glazing",
+    "width_m": 5.25,
+    "sill_m": 0.0,
+    "head_m": 3.15
+   },
+   {
+    "wall": 1,
+    "kind": "glazing",
+    "width_m": 5.25,
+    "sill_m": 0.0,
+    "head_m": 3.15
+   },
+   {
+    "wall": 2,
+    "kind": "glazing",
+    "width_m": 7.4,
+    "sill_m": 0.0,
+    "head_m": 3.15
+   },
+   {
+    "wall": 3,
+    "kind": "glazing",
+    "width_m": 12.4,
+    "sill_m": 0.0,
+    "head_m": 3.15
+   },
+   {
+    "wall": 4,
+    "kind": "glazing",
+    "width_m": 3.9,
+    "sill_m": 0.0,
+    "head_m": 3.15
+   }
+  ],
+  "walls": [
+   {
+    "p": [
+     0.0,
+     3.5
+    ],
+    "q": [
+     0.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.4,
+    "rooms": [
+     "B8",
+     "LAB"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     0.0,
+     -4.5
+    ],
+    "q": [
+     13.0,
+     -4.5
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.4,
+    "rooms": [
+     "LAB"
+    ],
+    "openings": 3
+   },
+   {
+    "p": [
+     13.0,
+     -4.5
+    ],
+    "q": [
+     13.0,
+     3.5
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.4,
+    "rooms": [
+     "LAB"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     13.0,
+     3.5
+    ],
+    "q": [
+     0.0,
+     3.5
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.4,
+    "rooms": [
+     "LAB"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     0.0,
+     0.0
+    ],
+    "q": [
+     0.0,
+     -4.5
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.4,
+    "rooms": [
+     "LAB"
+    ],
+    "openings": 1
+   }
+  ]
+ },
+ "roofs": [
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      -24.6,
+      -0.6,
+      3.0
+     ],
+     [
+      0.6,
+      -0.6,
+      3.0
+     ],
+     [
+      0.6,
+      4.6,
+      4.2
+     ],
+     [
+      -24.6,
+      4.6,
+      4.2
+     ]
+    ]
+   ],
+   "t": 0.2
+  },
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      -0.49,
+      -5.2,
+      2.952
+     ],
+     [
+      13.49,
+      -5.2,
+      2.952
+     ],
+     [
+      13.49,
+      -0.5,
+      5.96
+     ],
+     [
+      -0.49,
+      -0.5,
+      5.96
+     ]
+    ],
+    [
+     [
+      13.49,
+      4.2,
+      2.952
+     ],
+     [
+      -0.49,
+      4.2,
+      2.952
+     ],
+     [
+      -0.49,
+      -0.5,
+      5.96
+     ],
+     [
+      13.49,
+      -0.5,
+      5.96
+     ]
+    ]
+   ],
+   "t": 0.3
+  }
+ ],
+ "exterior_design": "Open-sided compost shed in timber and zinc; lab in timber and earth.",
+ "interior_design": "Lab with benches, microscopes, sinks and a seated-height bench; classroom for 20.",
+ "materials": [
+  {
+   "key": "glulam",
+   "name": "Glue-laminated Douglas fir",
+   "specification": "Glulam GL24h Douglas fir, exposed, clear oil"
+  },
+  {
+   "key": "zinc",
+   "name": "Standing-seam zinc roof",
+   "specification": "Pre-weathered zinc or Galvalume standing seam on class A underlayment, 25 mm seams at 430 mm"
+  },
+  {
+   "key": "rammed_earth",
+   "name": "Stabilised rammed earth, local ochre strata",
+   "specification": "300-450 mm stabilised rammed earth (site soil + 6-8 % cement or lime, mix by test), insulated core where heated, sealed with silane"
+  },
+  {
+   "key": "glass",
+   "name": "Low-iron insulated glazing",
+   "specification": "Low-iron double or triple IGU, low-e, tempered or laminated as required; WUI: one pane tempered"
+  },
+  {
+   "key": "gravel",
+   "name": "Stabilised decomposed granite",
+   "specification": "Stabilised DG 75 mm on compacted base, firm and stable for wheelchairs, 2 % max cross fall"
+  },
+  {
+   "key": "terracotta",
+   "name": "Terracotta floor and roof tile",
+   "specification": "Handmade terracotta 300 x 300 mm floor tile, sealed; roof: interlocking clay tile class A"
+  }
+ ],
+ "landscape_relationship": "Biochar kiln on a gravel pad 15 m from any building (fire); leachate collected to a planted sump.",
+ "landscape_elements": {
+  "pools": [],
+  "trees": []
+ },
+ "structural_design_assumptions": "Timber frame shed; concrete bay floors with falls; lab timber frame. Concept assumptions only; not engineered.",
+ "environmental_strategy": [
+  "Sun: at 34.4° N the noon sun stands at 79° in June and 32° in December. A 0.9 m eave fully shades 2.4 m-tall south glass at summer noon and lets winter sun reach about 2 m into the room.",
+  "Glazing (window-to-wall by orientation): N 0.88, E 0.86, S 0.75, W 0.79. West glass should get external shading (screens or deciduous planting).",
+  "Rain: about 262 m² of roof; at roughly 500 mm a year (to be confirmed from site records) and 80 % capture that is about 105 m³ a year for a cistern (fire reserve first).",
+  "Ventilation: cross ventilation through opposite openings; high openings (lantern, clerestory or ridge) for stack ventilation on hot days.",
+  "Energy: all-electric with heat pumps, rooftop or ground-mounted PV on the microgrid (Energy & Tech Infrastructure), and battery storage; no gas.",
+  "Materials: low embodied carbon first (earth, timber, lime); local stone; no PVC cladding; non-combustible within 1.5 m of every wall.",
+  "Thermal mass: earth walls even out the large daily temperature swing of the valley; insulate where heated rooms face north."
+ ],
+ "glazing_by_orientation": {
+  "N": {
+   "wall_m2": 44.2,
+   "glazing_m2": 39.1,
+   "ratio": 0.88
+  },
+  "E": {
+   "wall_m2": 27.2,
+   "glazing_m2": 23.3,
+   "ratio": 0.86
+  },
+  "S": {
+   "wall_m2": 44.2,
+   "glazing_m2": 33.1,
+   "ratio": 0.75
+  },
+  "W": {
+   "wall_m2": 27.2,
+   "glazing_m2": 21.4,
+   "ratio": 0.79
+  }
+ },
+ "proposed_placement_status": "UNPLACED. Candidate program territory H - Regenerative Agriculture (program.geojson), for L02 to test against terrain, hazards, habitat, zoning and fire access. No parcel, coordinates or orientation are fixed; the drawings assume the front faces south.",
+ "candidate_territory": "H",
+ "accessibility": [
+  "Step-free arrival: finished floor at +0.00 with the surrounding grade at -0.15; the approach is graded at 1:20 or flatter, with a level 1.5 × 1.5 m landing outside each entrance and flush thresholds (13 mm max).",
+  "Door clear widths: 1 doors drawn, all ≥ 915 mm."
+ ],
+ "modeling_instructions_L08": [
+  "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+  "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+  "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+  "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+  "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+  "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+  "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+  "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+ ],
+ "regulatory_and_engineering_review": [
+  "Ventura County Non-Coastal Zoning Ordinance: the use must be permitted in the zone of the parcel finally chosen (OS, AE or RA zones occur on the ranch), with height, setbacks and lot coverage checked (see L60-D14 on the OS height standard).",
+  "California Building Standards Code, Title 24: CBC or CRC as applicable, Part 6 energy (Title 24 energy compliance), Part 11 CALGreen.",
+  "Wildland-urban interface: CBC Chapter 7A / CRC R337 ignition-resistant construction; the site pack maps a CAL FIRE Very High Fire Hazard Severity Zone (State Responsibility Area) on the ranch, to be confirmed for the chosen parcel. Defensible space zones 0 (0-1.5 m), 1 (to 9 m) and 2 (to 30 m).",
+  "Ventura County Fire: fire apparatus access, turnarounds and water supply for firefighting (see L59-D11).",
+  "Structural: licensed structural engineer for gravity and lateral design (Southern California is a high-seismic region; design category to be set by site class).",
+  "Geotechnical: soils report and slope stability; landslide deposits are mapped on parts of the ranch (pack hazards layer).",
+  "Water and wastewater: Ventura County Environmental Health for wells and onsite wastewater treatment (OWTS); rainwater and greywater systems to Title 24 Part 5 plumbing code.",
+  "CEQA environmental review for any discretionary permit; biological survey before siting (habitat layer); oak protection under the county tree ordinance (see L59-D12).",
+  "Outdoor lighting: shielded, warm-colour fixtures; check the county's Ojai Valley outdoor lighting rules (dark sky).",
+  "Rammed earth is an alternative material: engineering per CBC 104.11 / CRC R104.11, mix testing and reinforcement by the engineer.",
+  "Agricultural buildings: classification as agricultural (CBC Appendix C or county exemption) versus occupied workplace; see L59-D10 on buildings over 15 ft."
+ ],
+ "deduplication": {
+  "nearest_registered": "Research and demonstration shed (concept 30)",
+  "why_distinct": "Soil centre with compost and lab.",
+  "nearest_by_shape": [
+   {
+    "type": "gh1",
+    "distance": 1.026
+   },
+   {
+    "type": "gh2",
+    "distance": 1.026
+   },
+   {
+    "type": "gh1",
+    "distance": 1.078
+   }
+  ],
+  "shape": {
+   "gfa": 200.0,
+   "aspect": 4.35,
+   "compact": 0.433,
+   "rooms": 9
+  }
+ },
+ "cultural_provenance": "No protected cultural or religious form is used; geometry is general mathematics.",
+ "files": {
+  "glb": "model-l63.glb",
+  "dxf": "plan-l63.dxf",
+  "spec": "spec-l63.json",
+  "hero": "render-hero.jpg",
+  "interior": "render-interior.jpg",
+  "elev": "elevation-south.jpg"
+ }
+}

@@ -1,0 +1,1158 @@
+{
+ "schema": "bm-arch-concept/1",
+ "revision": "L63",
+ "asset_id": "L63-SG-07",
+ "name": "Ad Quadratum House",
+ "category": "sacred_residence",
+ "category_label": "Sacred geometry residences",
+ "status": "CONCEPT DESIGN. Not placed, not permit-ready, not structurally certified, not engineered. For founder review and modelling only.",
+ "intended_function": "Two-bedroom house with study, set out by the masons' rule of the rotated square.",
+ "summary": {
+  "gfa_m2": 324.0,
+  "covered_m2": 324.0,
+  "extent_m": [
+   19.2,
+   19.2
+  ],
+  "height_m": 8.6,
+  "levels": 1,
+  "rooms": 5,
+  "doors": 6,
+  "windows": 14,
+  "roof_m2": 508.6
+ },
+ "metric_dimensions": {
+  "extent_x_m": 19.2,
+  "extent_y_m": 19.2,
+  "top_of_structure_m": 8.6,
+  "levels": {
+   "0": 0.0
+  },
+  "wall_thickness_m": {
+   "exterior": 0.4,
+   "interior": 0.15
+  }
+ },
+ "sacred_geometry_construction": {
+  "logic": "Ad quadratum: outer square of side 18 m; the square through its edge midpoints is rotated 45° with side 18/√2 = 12.73 m; a third square, axis-aligned, has side 9 m. Each step is ×1/√2. The four corner triangles of the outer square are rooms and terraces; the middle diamond is the living hall; the inner square is a raised clerestory roof.",
+  "parameters": {
+   "outer_square_side": {
+    "value": 18.0,
+    "unit": "m",
+    "why": ""
+   },
+   "diamond_side": {
+    "value": 12.7279,
+    "unit": "m",
+    "why": ""
+   },
+   "inner_square_side": {
+    "value": 9.0,
+    "unit": "m",
+    "why": ""
+   },
+   "ratio_per_step": {
+    "value": 0.7071,
+    "unit": "-",
+    "why": "ad quadratum"
+   }
+  },
+  "construction": [
+   {
+    "kind": "poly",
+    "points": [
+     [
+      -9.0,
+      -9.0
+     ],
+     [
+      9.0,
+      -9.0
+     ],
+     [
+      9.0,
+      9.0
+     ],
+     [
+      -9.0,
+      9.0
+     ]
+    ]
+   },
+   {
+    "kind": "poly",
+    "points": [
+     [
+      0,
+      -9.0
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      0,
+      9.0
+     ],
+     [
+      -9.0,
+      0
+     ]
+    ]
+   },
+   {
+    "kind": "poly",
+    "points": [
+     [
+      -4.5,
+      -4.5
+     ],
+     [
+      4.5,
+      -4.5
+     ],
+     [
+      4.5,
+      4.5
+     ],
+     [
+      -4.5,
+      4.5
+     ]
+    ]
+   },
+   {
+    "kind": "poly",
+    "points": [
+     [
+      -12.727922061357857,
+      -12.727922061357857
+     ],
+     [
+      12.727922061357857,
+      -12.727922061357857
+     ],
+     [
+      12.727922061357857,
+      12.727922061357857
+     ],
+     [
+      -12.727922061357857,
+      12.727922061357857
+     ]
+    ]
+   },
+   {
+    "kind": "circle",
+    "centre": [
+     0,
+     0
+    ],
+    "radius": 12.727922061357857
+   }
+  ]
+ },
+ "floor_plan": {
+  "rooms": [
+   {
+    "id": "HALL",
+    "name": "Diamond hall",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 5.3,
+    "area_m2": 162.0,
+    "floor": "oak_floor",
+    "glazed": false,
+    "poly_m": [
+     [
+      0.0,
+      -9.0
+     ],
+     [
+      9.0,
+      0.0
+     ],
+     [
+      0.0,
+      9.0
+     ],
+     [
+      -9.0,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "B1",
+    "name": "Bedroom 1 and bath",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 40.5,
+    "floor": "oak_floor",
+    "glazed": false,
+    "poly_m": [
+     [
+      9.0,
+      9.0
+     ],
+     [
+      0.0,
+      9.0
+     ],
+     [
+      9.0,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "B2",
+    "name": "Bedroom 2 and bath",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 40.5,
+    "floor": "oak_floor",
+    "glazed": false,
+    "poly_m": [
+     [
+      -9.0,
+      9.0
+     ],
+     [
+      -9.0,
+      0.0
+     ],
+     [
+      0.0,
+      9.0
+     ]
+    ]
+   },
+   {
+    "id": "K",
+    "name": "Kitchen and dining",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 40.5,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      -9.0,
+      -9.0
+     ],
+     [
+      0.0,
+      -9.0
+     ],
+     [
+      -9.0,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "ST",
+    "name": "Entry and study",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 40.5,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      9.0,
+      -9.0
+     ],
+     [
+      9.0,
+      0.0
+     ],
+     [
+      0.0,
+      -9.0
+     ]
+    ]
+   }
+  ],
+  "doors": [
+   {
+    "wall": 1,
+    "link": [
+     "B1",
+     "HALL"
+    ],
+    "kind": "door",
+    "width_m": 1.0,
+    "head_m": 2.4
+   },
+   {
+    "wall": 2,
+    "link": [
+     "B2",
+     "HALL"
+    ],
+    "kind": "door",
+    "width_m": 1.0,
+    "head_m": 2.4
+   },
+   {
+    "wall": 3,
+    "link": [
+     "K",
+     "HALL"
+    ],
+    "kind": "door",
+    "width_m": 1.0,
+    "head_m": 2.4
+   },
+   {
+    "wall": 0,
+    "link": [
+     "ST",
+     "HALL"
+    ],
+    "kind": "door",
+    "width_m": 1.0,
+    "head_m": 2.4
+   },
+   {
+    "wall": 10,
+    "link": [
+     "ST",
+     "out"
+    ],
+    "kind": "door",
+    "width_m": 1.2,
+    "head_m": 2.4
+   },
+   {
+    "wall": 8,
+    "link": [
+     "K",
+     "out"
+    ],
+    "kind": "door",
+    "width_m": 1.0,
+    "head_m": 2.4
+   }
+  ],
+  "windows": [
+   {
+    "wall": 0,
+    "kind": "clerestory",
+    "width_m": 12.23,
+    "sill_m": 3.65,
+    "head_m": 5.0
+   },
+   {
+    "wall": 1,
+    "kind": "clerestory",
+    "width_m": 12.23,
+    "sill_m": 3.65,
+    "head_m": 5.0
+   },
+   {
+    "wall": 2,
+    "kind": "clerestory",
+    "width_m": 12.23,
+    "sill_m": 3.65,
+    "head_m": 5.0
+   },
+   {
+    "wall": 3,
+    "kind": "clerestory",
+    "width_m": 12.23,
+    "sill_m": 3.65,
+    "head_m": 5.0
+   },
+   {
+    "wall": 4,
+    "kind": "window",
+    "width_m": 3.6,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 5,
+    "kind": "window",
+    "width_m": 3.6,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 6,
+    "kind": "window",
+    "width_m": 3.6,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 7,
+    "kind": "window",
+    "width_m": 3.6,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 8,
+    "kind": "glazing",
+    "width_m": 3.5,
+    "sill_m": 0.0,
+    "head_m": 2.95
+   },
+   {
+    "wall": 8,
+    "kind": "glazing",
+    "width_m": 3.5,
+    "sill_m": 0.0,
+    "head_m": 2.95
+   },
+   {
+    "wall": 9,
+    "kind": "glazing",
+    "width_m": 8.4,
+    "sill_m": 0.0,
+    "head_m": 2.95
+   },
+   {
+    "wall": 10,
+    "kind": "glazing",
+    "width_m": 3.4,
+    "sill_m": 0.0,
+    "head_m": 2.95
+   },
+   {
+    "wall": 10,
+    "kind": "glazing",
+    "width_m": 3.4,
+    "sill_m": 0.0,
+    "head_m": 2.95
+   },
+   {
+    "wall": 11,
+    "kind": "glazing",
+    "width_m": 8.4,
+    "sill_m": 0.0,
+    "head_m": 2.95
+   }
+  ],
+  "walls": [
+   {
+    "p": [
+     0.0,
+     -9.0
+    ],
+    "q": [
+     9.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 5.3,
+    "rooms": [
+     "HALL",
+     "ST"
+    ],
+    "openings": 2
+   },
+   {
+    "p": [
+     9.0,
+     0.0
+    ],
+    "q": [
+     0.0,
+     9.0
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 5.3,
+    "rooms": [
+     "HALL",
+     "B1"
+    ],
+    "openings": 2
+   },
+   {
+    "p": [
+     0.0,
+     9.0
+    ],
+    "q": [
+     -9.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 5.3,
+    "rooms": [
+     "HALL",
+     "B2"
+    ],
+    "openings": 2
+   },
+   {
+    "p": [
+     -9.0,
+     0.0
+    ],
+    "q": [
+     0.0,
+     -9.0
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 5.3,
+    "rooms": [
+     "HALL",
+     "K"
+    ],
+    "openings": 2
+   },
+   {
+    "p": [
+     9.0,
+     9.0
+    ],
+    "q": [
+     0.0,
+     9.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "B1"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     9.0,
+     0.0
+    ],
+    "q": [
+     9.0,
+     9.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "B1"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -9.0,
+     9.0
+    ],
+    "q": [
+     -9.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "B2"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     0.0,
+     9.0
+    ],
+    "q": [
+     -9.0,
+     9.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "B2"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -9.0,
+     -9.0
+    ],
+    "q": [
+     0.0,
+     -9.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "K"
+    ],
+    "openings": 3
+   },
+   {
+    "p": [
+     -9.0,
+     0.0
+    ],
+    "q": [
+     -9.0,
+     -9.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "K"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     9.0,
+     -9.0
+    ],
+    "q": [
+     9.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "ST"
+    ],
+    "openings": 3
+   },
+   {
+    "p": [
+     0.0,
+     -9.0
+    ],
+    "q": [
+     9.0,
+     -9.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "ST"
+    ],
+    "openings": 1
+   }
+  ]
+ },
+ "roofs": [
+  {
+   "kind": "facets",
+   "m": "terracotta",
+   "facets": [
+    [
+     [
+      9.6,
+      9.6,
+      3.0165
+     ],
+     [
+      -1.4485,
+      9.6,
+      3.0165
+     ],
+     [
+      6.0,
+      6.0,
+      5.0
+     ]
+    ],
+    [
+     [
+      -1.4485,
+      9.6,
+      3.0165
+     ],
+     [
+      9.6,
+      -1.4485,
+      3.0165
+     ],
+     [
+      6.0,
+      6.0,
+      5.0
+     ]
+    ],
+    [
+     [
+      9.6,
+      -1.4485,
+      3.0165
+     ],
+     [
+      9.6,
+      9.6,
+      3.0165
+     ],
+     [
+      6.0,
+      6.0,
+      5.0
+     ]
+    ]
+   ],
+   "t": 0.28
+  },
+  {
+   "kind": "facets",
+   "m": "terracotta",
+   "facets": [
+    [
+     [
+      -9.6,
+      9.6,
+      3.0165
+     ],
+     [
+      -9.6,
+      -1.4485,
+      3.0165
+     ],
+     [
+      -6.0,
+      6.0,
+      5.0
+     ]
+    ],
+    [
+     [
+      -9.6,
+      -1.4485,
+      3.0165
+     ],
+     [
+      1.4485,
+      9.6,
+      3.0165
+     ],
+     [
+      -6.0,
+      6.0,
+      5.0
+     ]
+    ],
+    [
+     [
+      1.4485,
+      9.6,
+      3.0165
+     ],
+     [
+      -9.6,
+      9.6,
+      3.0165
+     ],
+     [
+      -6.0,
+      6.0,
+      5.0
+     ]
+    ]
+   ],
+   "t": 0.28
+  },
+  {
+   "kind": "facets",
+   "m": "terracotta",
+   "facets": [
+    [
+     [
+      -9.6,
+      -9.6,
+      3.0165
+     ],
+     [
+      1.4485,
+      -9.6,
+      3.0165
+     ],
+     [
+      -6.0,
+      -6.0,
+      5.0
+     ]
+    ],
+    [
+     [
+      1.4485,
+      -9.6,
+      3.0165
+     ],
+     [
+      -9.6,
+      1.4485,
+      3.0165
+     ],
+     [
+      -6.0,
+      -6.0,
+      5.0
+     ]
+    ],
+    [
+     [
+      -9.6,
+      1.4485,
+      3.0165
+     ],
+     [
+      -9.6,
+      -9.6,
+      3.0165
+     ],
+     [
+      -6.0,
+      -6.0,
+      5.0
+     ]
+    ]
+   ],
+   "t": 0.28
+  },
+  {
+   "kind": "facets",
+   "m": "terracotta",
+   "facets": [
+    [
+     [
+      9.6,
+      -9.6,
+      3.0165
+     ],
+     [
+      9.6,
+      1.4485,
+      3.0165
+     ],
+     [
+      6.0,
+      -6.0,
+      5.0
+     ]
+    ],
+    [
+     [
+      9.6,
+      1.4485,
+      3.0165
+     ],
+     [
+      -1.4485,
+      -9.6,
+      3.0165
+     ],
+     [
+      6.0,
+      -6.0,
+      5.0
+     ]
+    ],
+    [
+     [
+      -1.4485,
+      -9.6,
+      3.0165
+     ],
+     [
+      9.6,
+      -9.6,
+      3.0165
+     ],
+     [
+      6.0,
+      -6.0,
+      5.0
+     ]
+    ]
+   ],
+   "t": 0.28
+  },
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      0.0,
+      -9.2828,
+      5.6
+     ],
+     [
+      9.2828,
+      0.0,
+      5.6
+     ],
+     [
+      0.0,
+      9.2828,
+      5.6
+     ],
+     [
+      -9.2828,
+      0.0,
+      5.6
+     ]
+    ]
+   ],
+   "t": 0.25
+  },
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      -4.8,
+      -4.8,
+      7.134
+     ],
+     [
+      4.8,
+      -4.8,
+      7.134
+     ],
+     [
+      0.0,
+      0.0,
+      8.6
+     ]
+    ],
+    [
+     [
+      4.8,
+      -4.8,
+      7.134
+     ],
+     [
+      4.8,
+      4.8,
+      7.134
+     ],
+     [
+      0.0,
+      0.0,
+      8.6
+     ]
+    ],
+    [
+     [
+      4.8,
+      4.8,
+      7.134
+     ],
+     [
+      -4.8,
+      4.8,
+      7.134
+     ],
+     [
+      0.0,
+      0.0,
+      8.6
+     ]
+    ],
+    [
+     [
+      -4.8,
+      4.8,
+      7.134
+     ],
+     [
+      -4.8,
+      -4.8,
+      7.134
+     ],
+     [
+      0.0,
+      0.0,
+      8.6
+     ]
+    ]
+   ],
+   "t": 0.25
+  }
+ ],
+ "exterior_design": "A square of limestone with four triangular corner pavilions under hipped terracotta, and a stepped square lantern above the centre.",
+ "interior_design": "A 162 m² diamond hall whose walls run at 45° to the outer walls, with light from a 9 m square clerestory above. Bedrooms occupy the two north triangles; the south-east triangle is entry and study, the south-west kitchen and dining.",
+ "materials": [
+  {
+   "key": "limestone",
+   "name": "Coursed warm limestone",
+   "specification": "Coursed sawn limestone veneer 100 mm on structural backing; lime mortar"
+  },
+  {
+   "key": "terracotta",
+   "name": "Terracotta floor and roof tile",
+   "specification": "Handmade terracotta 300 x 300 mm floor tile, sealed; roof: interlocking clay tile class A"
+  },
+  {
+   "key": "glass",
+   "name": "Low-iron insulated glazing",
+   "specification": "Low-iron double or triple IGU, low-e, tempered or laminated as required; WUI: one pane tempered"
+  },
+  {
+   "key": "lime",
+   "name": "Natural lime plaster, warm white",
+   "specification": "Three-coat natural hydraulic lime render NHL 3.5, mineral limewash finish"
+  },
+  {
+   "key": "oak_floor",
+   "name": "Wide-plank white oak floor",
+   "specification": "FSC white oak 220 mm boards, oiled, on timber battens over insulated slab"
+  },
+  {
+   "key": "glulam",
+   "name": "Glue-laminated Douglas fir",
+   "specification": "Glulam GL24h Douglas fir, exposed, clear oil"
+  },
+  {
+   "key": "travertine",
+   "name": "Honed travertine paving",
+   "specification": "Honed, filled travertine 600 x 400 x 30 mm on mortar bed, slip rating R11 outside"
+  }
+ ],
+ "landscape_relationship": "Square forecourt and four corner gardens repeat the √2 sequence outward (25.4 m and 36 m squares) as hedges and paths.",
+ "landscape_elements": {
+  "pools": [],
+  "trees": []
+ },
+ "structural_design_assumptions": "Loadbearing limestone-faced masonry or rammed earth to the corner rooms; the diamond hall roof spans on four glulam beams along the 12.73 m sides with a square timber lantern on top. Concept assumptions only; not engineered.",
+ "environmental_strategy": [
+  "Sun: at 34.4° N the noon sun stands at 79° in June and 32° in December. A 0.9 m eave fully shades 2.4 m-tall south glass at summer noon and lets winter sun reach about 2 m into the room.",
+  "Glazing (window-to-wall by orientation): N 0.19, E 0.44, S 0.79, W 0.52. West glass should get external shading (screens or deciduous planting).",
+  "Rain: about 509 m² of roof; at roughly 500 mm a year (to be confirmed from site records) and 80 % capture that is about 203 m³ a year for a cistern (fire reserve first).",
+  "Ventilation: cross ventilation through opposite openings; high openings (lantern, clerestory or ridge) for stack ventilation on hot days.",
+  "Energy: all-electric with heat pumps, rooftop or ground-mounted PV on the microgrid (Energy & Tech Infrastructure), and battery storage; no gas.",
+  "Materials: low embodied carbon first (earth, timber, lime); local stone; no PVC cladding; non-combustible within 1.5 m of every wall."
+ ],
+ "glazing_by_orientation": {
+  "N": {
+   "wall_m2": 57.6,
+   "glazing_m2": 10.8,
+   "ratio": 0.19
+  },
+  "E": {
+   "wall_m2": 57.6,
+   "glazing_m2": 25.5,
+   "ratio": 0.44
+  },
+  "S": {
+   "wall_m2": 57.6,
+   "glazing_m2": 45.4,
+   "ratio": 0.79
+  },
+  "W": {
+   "wall_m2": 57.6,
+   "glazing_m2": 30.2,
+   "ratio": 0.52
+  }
+ },
+ "proposed_placement_status": "UNPLACED. Candidate program territory J - Partner Campuses (program.geojson), for L02 to test against terrain, hazards, habitat, zoning and fire access. No parcel, coordinates or orientation are fixed; the drawings assume the front faces south.",
+ "candidate_territory": "J",
+ "accessibility": [
+  "Step-free arrival: finished floor at +0.00 with the surrounding grade at -0.15; the approach is graded at 1:20 or flatter, with a level 1.5 × 1.5 m landing outside each entrance and flush thresholds (13 mm max).",
+  "Door clear widths: 6 doors drawn, all ≥ 915 mm.",
+  "At least one bathroom on the entry level is planned for a 1.5 m turning circle and a roll-in shower; grab-bar blocking in all bathroom walls."
+ ],
+ "modeling_instructions_L08": [
+  "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+  "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+  "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+  "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+  "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+  "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+  "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+  "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+ ],
+ "regulatory_and_engineering_review": [
+  "Ventura County Non-Coastal Zoning Ordinance: the use must be permitted in the zone of the parcel finally chosen (OS, AE or RA zones occur on the ranch), with height, setbacks and lot coverage checked (see L60-D14 on the OS height standard).",
+  "California Building Standards Code, Title 24: CBC or CRC as applicable, Part 6 energy (Title 24 energy compliance), Part 11 CALGreen.",
+  "Wildland-urban interface: CBC Chapter 7A / CRC R337 ignition-resistant construction; the site pack maps a CAL FIRE Very High Fire Hazard Severity Zone (State Responsibility Area) on the ranch, to be confirmed for the chosen parcel. Defensible space zones 0 (0-1.5 m), 1 (to 9 m) and 2 (to 30 m).",
+  "Ventura County Fire: fire apparatus access, turnarounds and water supply for firefighting (see L59-D11).",
+  "Structural: licensed structural engineer for gravity and lateral design (Southern California is a high-seismic region; design category to be set by site class).",
+  "Geotechnical: soils report and slope stability; landslide deposits are mapped on parts of the ranch (pack hazards layer).",
+  "Water and wastewater: Ventura County Environmental Health for wells and onsite wastewater treatment (OWTS); rainwater and greywater systems to Title 24 Part 5 plumbing code.",
+  "CEQA environmental review for any discretionary permit; biological survey before siting (habitat layer); oak protection under the county tree ordinance (see L59-D12).",
+  "Outdoor lighting: shielded, warm-colour fixtures; check the county's Ojai Valley outdoor lighting rules (dark sky)."
+ ],
+ "deduplication": {
+  "nearest_registered": "Sacred Geometry Estate (nine-square mandala)",
+  "why_distinct": "Uses the rotated-square √2 sequence, not the nine-square grid.",
+  "nearest_by_shape": [
+   {
+    "type": "pod",
+    "distance": 0.38
+   },
+   {
+    "type": "chalet",
+    "distance": 0.453
+   },
+   {
+    "type": "stable",
+    "distance": 0.466
+   }
+  ],
+  "shape": {
+   "gfa": 324.0,
+   "aspect": 1.0,
+   "compact": 0.785,
+   "rooms": 5
+  }
+ },
+ "cultural_provenance": "No protected cultural or religious form is used; geometry is general mathematics.",
+ "files": {
+  "glb": "model-l63.glb",
+  "dxf": "plan-l63.dxf",
+  "spec": "spec-l63.json",
+  "hero": "render-hero.jpg",
+  "interior": "render-interior.jpg",
+  "elev": "elevation-south.jpg"
+ }
+}

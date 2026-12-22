@@ -1,0 +1,720 @@
+{
+ "schema": "bm-arch-concept/1",
+ "revision": "L63",
+ "asset_id": "L63-AG-01",
+ "name": "Seed Vault and Seed Library",
+ "category": "agriculture",
+ "category_label": "Agriculture and greenhouses",
+ "status": "CONCEPT DESIGN. Not placed, not permit-ready, not structurally certified, not engineered. For founder review and modelling only.",
+ "intended_function": "Cool earth-bermed seed vault and a public seed library and cleaning room.",
+ "summary": {
+  "gfa_m2": 220.0,
+  "covered_m2": 220.0,
+  "extent_m": [
+   14.4,
+   24.7
+  ],
+  "height_m": 5.4,
+  "levels": 1,
+  "rooms": 3,
+  "doors": 3,
+  "windows": 13,
+  "roof_m2": 268.4
+ },
+ "metric_dimensions": {
+  "extent_x_m": 14.4,
+  "extent_y_m": 24.7,
+  "top_of_structure_m": 5.4,
+  "levels": {
+   "0": 0.0
+  },
+  "wall_thickness_m": {
+   "exterior": 0.4,
+   "interior": 0.15
+  }
+ },
+ "sacred_geometry_construction": {
+  "logic": "Barrel vault 8 m span, 13 m long, half buried on the north; library room a 13 × 8 m golden rectangle in front, its long glazed side south. The vault's interior stays near ground temperature (~15-17 °C) with no mechanical cooling for most seed; a small cold room at 5 °C for long storage.",
+  "parameters": {
+   "vault_span": {
+    "value": 8.0,
+    "unit": "m",
+    "why": ""
+   },
+   "vault_length": {
+    "value": 13.0,
+    "unit": "m",
+    "why": ""
+   },
+   "library": {
+    "value": "13 x 8",
+    "unit": "m",
+    "why": "Fibonacci pair"
+   }
+  },
+  "construction": []
+ },
+ "floor_plan": {
+  "rooms": [
+   {
+    "id": "VAULT",
+    "name": "Seed vault",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 104.0,
+    "floor": "terracotta",
+    "glazed": false,
+    "poly_m": [
+     [
+      -4.0,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.0,
+      13.0
+     ],
+     [
+      -4.0,
+      13.0
+     ]
+    ]
+   },
+   {
+    "id": "COLD",
+    "name": "Cold room (5 °C)",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 2.6,
+    "area_m2": 12.0,
+    "floor": "oak_floor",
+    "glazed": false,
+    "poly_m": [
+     [
+      -2.0,
+      13.0
+     ],
+     [
+      2.0,
+      13.0
+     ],
+     [
+      2.0,
+      16.0
+     ],
+     [
+      -2.0,
+      16.0
+     ]
+    ]
+   },
+   {
+    "id": "LIB",
+    "name": "Seed library and cleaning room",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.6,
+    "area_m2": 104.0,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      -6.5,
+      -8.0
+     ],
+     [
+      6.5,
+      -8.0
+     ],
+     [
+      6.5,
+      0.0
+     ],
+     [
+      -6.5,
+      0.0
+     ]
+    ]
+   }
+  ],
+  "doors": [
+   {
+    "wall": 0,
+    "link": [
+     "VAULT",
+     "LIB"
+    ],
+    "kind": "door",
+    "width_m": 1.2,
+    "head_m": 2.4
+   },
+   {
+    "wall": 3,
+    "link": [
+     "COLD",
+     "VAULT"
+    ],
+    "kind": "door",
+    "width_m": 1.0,
+    "head_m": 2.4
+   },
+   {
+    "wall": 9,
+    "link": [
+     "LIB",
+     "out"
+    ],
+    "kind": "door",
+    "width_m": 1.5,
+    "head_m": 2.4
+   }
+  ],
+  "windows": [
+   {
+    "wall": 1,
+    "kind": "window",
+    "width_m": 3.6,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 2,
+    "kind": "window",
+    "width_m": 0.9,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 4,
+    "kind": "window",
+    "width_m": 0.9,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 5,
+    "kind": "window",
+    "width_m": 3.6,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 6,
+    "kind": "window",
+    "width_m": 1.35,
+    "sill_m": 0.9,
+    "head_m": 2.3
+   },
+   {
+    "wall": 7,
+    "kind": "window",
+    "width_m": 1.8,
+    "sill_m": 0.9,
+    "head_m": 2.3
+   },
+   {
+    "wall": 8,
+    "kind": "window",
+    "width_m": 1.35,
+    "sill_m": 0.9,
+    "head_m": 2.3
+   },
+   {
+    "wall": 9,
+    "kind": "glazing",
+    "width_m": 5.25,
+    "sill_m": 0.0,
+    "head_m": 3.35
+   },
+   {
+    "wall": 9,
+    "kind": "glazing",
+    "width_m": 5.25,
+    "sill_m": 0.0,
+    "head_m": 3.35
+   },
+   {
+    "wall": 10,
+    "kind": "glazing",
+    "width_m": 7.4,
+    "sill_m": 0.0,
+    "head_m": 3.35
+   },
+   {
+    "wall": 11,
+    "kind": "glazing",
+    "width_m": 1.9,
+    "sill_m": 0.0,
+    "head_m": 3.35
+   },
+   {
+    "wall": 12,
+    "kind": "glazing",
+    "width_m": 1.9,
+    "sill_m": 0.0,
+    "head_m": 3.35
+   },
+   {
+    "wall": 13,
+    "kind": "glazing",
+    "width_m": 7.4,
+    "sill_m": 0.0,
+    "head_m": 3.35
+   }
+  ],
+  "walls": [
+   {
+    "p": [
+     -4.0,
+     0.0
+    ],
+    "q": [
+     4.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "VAULT",
+     "LIB"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     4.0,
+     0.0
+    ],
+    "q": [
+     4.0,
+     13.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "VAULT"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     4.0,
+     13.0
+    ],
+    "q": [
+     2.0,
+     13.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "VAULT"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     2.0,
+     13.0
+    ],
+    "q": [
+     -2.0,
+     13.0
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "VAULT",
+     "COLD"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -2.0,
+     13.0
+    ],
+    "q": [
+     -4.0,
+     13.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "VAULT"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -4.0,
+     13.0
+    ],
+    "q": [
+     -4.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "VAULT"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     2.0,
+     13.0
+    ],
+    "q": [
+     2.0,
+     16.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.6,
+    "rooms": [
+     "COLD"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     2.0,
+     16.0
+    ],
+    "q": [
+     -2.0,
+     16.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.6,
+    "rooms": [
+     "COLD"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -2.0,
+     16.0
+    ],
+    "q": [
+     -2.0,
+     13.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.6,
+    "rooms": [
+     "COLD"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -6.5,
+     -8.0
+    ],
+    "q": [
+     6.5,
+     -8.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "LIB"
+    ],
+    "openings": 3
+   },
+   {
+    "p": [
+     6.5,
+     -8.0
+    ],
+    "q": [
+     6.5,
+     0.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "LIB"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     6.5,
+     0.0
+    ],
+    "q": [
+     4.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "LIB"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -4.0,
+     0.0
+    ],
+    "q": [
+     -6.5,
+     0.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "LIB"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -6.5,
+     0.0
+    ],
+    "q": [
+     -6.5,
+     -8.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "LIB"
+    ],
+    "openings": 1
+   }
+  ]
+ },
+ "roofs": [
+  {
+   "kind": "vault",
+   "m": "sedum",
+   "cx": 0,
+   "cy": 6.5,
+   "L": 14,
+   "W": 9.5,
+   "ang": 90,
+   "z0": 2.8,
+   "rise": 2.6,
+   "t": 0.5
+  },
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      -7.2,
+      -8.7,
+      3.6
+     ],
+     [
+      7.2,
+      -8.7,
+      3.6
+     ],
+     [
+      7.2,
+      0.7,
+      4.6
+     ],
+     [
+      -7.2,
+      0.7,
+      4.6
+     ]
+    ]
+   ],
+   "t": 0.3
+  }
+ ],
+ "exterior_design": "A grassy mound with a limestone portal and a timber library pavilion in front.",
+ "interior_design": "Library with drawers, cleaning tables and a germination lab bench; vault with shelving and an insulated cold room.",
+ "materials": [
+  {
+   "key": "limestone",
+   "name": "Coursed warm limestone",
+   "specification": "Coursed sawn limestone veneer 100 mm on structural backing; lime mortar"
+  },
+  {
+   "key": "sedum",
+   "name": "Living sedum and native-grass roof",
+   "specification": "Extensive green roof 120-150 mm substrate, drought-tolerant sedum and native bunchgrass, root barrier, irrigated establishment only"
+  },
+  {
+   "key": "glulam",
+   "name": "Glue-laminated Douglas fir",
+   "specification": "Glulam GL24h Douglas fir, exposed, clear oil"
+  },
+  {
+   "key": "glass",
+   "name": "Low-iron insulated glazing",
+   "specification": "Low-iron double or triple IGU, low-e, tempered or laminated as required; WUI: one pane tempered"
+  },
+  {
+   "key": "terracotta",
+   "name": "Terracotta floor and roof tile",
+   "specification": "Handmade terracotta 300 x 300 mm floor tile, sealed; roof: interlocking clay tile class A"
+  },
+  {
+   "key": "lime",
+   "name": "Natural lime plaster, warm white",
+   "specification": "Three-coat natural hydraulic lime render NHL 3.5, mineral limewash finish"
+  }
+ ],
+ "landscape_relationship": "Seed-saving demonstration plots beside it; pollinator meadow on the mound.",
+ "landscape_elements": {
+  "pools": [],
+  "trees": []
+ },
+ "structural_design_assumptions": "Buried concrete or masonry vault with waterproofing and drainage; library timber frame. Concept assumptions only; not engineered.",
+ "environmental_strategy": [
+  "Sun: at 34.4° N the noon sun stands at 79° in June and 32° in December. A 0.9 m eave fully shades 2.4 m-tall south glass at summer noon and lets winter sun reach about 2 m into the room.",
+  "Glazing (window-to-wall by orientation): N 0.44, E 0.41, S 0.75, W 0.41. West glass should get external shading (screens or deciduous planting).",
+  "Rain: about 268 m² of roof; at roughly 500 mm a year (to be confirmed from site records) and 80 % capture that is about 107 m³ a year for a cistern (fire reserve first).",
+  "Ventilation: cross ventilation through opposite openings; high openings (lantern, clerestory or ridge) for stack ventilation on hot days.",
+  "Energy: all-electric with heat pumps, rooftop or ground-mounted PV on the microgrid (Energy & Tech Infrastructure), and battery storage; no gas.",
+  "Materials: low embodied carbon first (earth, timber, lime); local stone; no PVC cladding; non-combustible within 1.5 m of every wall.",
+  "Living roofs slow run-off, cool the roof and give pollinator habitat."
+ ],
+ "glazing_by_orientation": {
+  "N": {
+   "wall_m2": 41.2,
+   "glazing_m2": 18.0,
+   "ratio": 0.44
+  },
+  "E": {
+   "wall_m2": 78.2,
+   "glazing_m2": 32.1,
+   "ratio": 0.41
+  },
+  "S": {
+   "wall_m2": 46.8,
+   "glazing_m2": 35.2,
+   "ratio": 0.75
+  },
+  "W": {
+   "wall_m2": 78.2,
+   "glazing_m2": 32.1,
+   "ratio": 0.41
+  }
+ },
+ "proposed_placement_status": "UNPLACED. Candidate program territory Q - Research & Demonstration (program.geojson), for L02 to test against terrain, hazards, habitat, zoning and fire access. No parcel, coordinates or orientation are fixed; the drawings assume the front faces south.",
+ "candidate_territory": "Q",
+ "accessibility": [
+  "Step-free arrival: finished floor at +0.00 with the surrounding grade at -0.15; the approach is graded at 1:20 or flatter, with a level 1.5 × 1.5 m landing outside each entrance and flush thresholds (13 mm max).",
+  "Door clear widths: 3 doors drawn, all ≥ 915 mm."
+ ],
+ "modeling_instructions_L08": [
+  "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+  "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+  "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+  "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+  "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+  "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+  "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+  "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+ ],
+ "regulatory_and_engineering_review": [
+  "Ventura County Non-Coastal Zoning Ordinance: the use must be permitted in the zone of the parcel finally chosen (OS, AE or RA zones occur on the ranch), with height, setbacks and lot coverage checked (see L60-D14 on the OS height standard).",
+  "California Building Standards Code, Title 24: CBC or CRC as applicable, Part 6 energy (Title 24 energy compliance), Part 11 CALGreen.",
+  "Wildland-urban interface: CBC Chapter 7A / CRC R337 ignition-resistant construction; the site pack maps a CAL FIRE Very High Fire Hazard Severity Zone (State Responsibility Area) on the ranch, to be confirmed for the chosen parcel. Defensible space zones 0 (0-1.5 m), 1 (to 9 m) and 2 (to 30 m).",
+  "Ventura County Fire: fire apparatus access, turnarounds and water supply for firefighting (see L59-D11).",
+  "Structural: licensed structural engineer for gravity and lateral design (Southern California is a high-seismic region; design category to be set by site class).",
+  "Geotechnical: soils report and slope stability; landslide deposits are mapped on parts of the ranch (pack hazards layer).",
+  "Water and wastewater: Ventura County Environmental Health for wells and onsite wastewater treatment (OWTS); rainwater and greywater systems to Title 24 Part 5 plumbing code.",
+  "CEQA environmental review for any discretionary permit; biological survey before siting (habitat layer); oak protection under the county tree ordinance (see L59-D12).",
+  "Outdoor lighting: shielded, warm-colour fixtures; check the county's Ojai Valley outdoor lighting rules (dark sky).",
+  "Green roofs: saturated load in the structural design, root barrier and waterproofing warranty; irrigation only for establishment.",
+  "Shell or vault roofs: special structural review of buckling, thrust and connections.",
+  "Agricultural buildings: classification as agricultural (CBC Appendix C or county exemption) versus occupied workplace; see L59-D10 on buildings over 15 ft."
+ ],
+ "deduplication": {
+  "nearest_registered": "Research and demonstration shed (concept 30)",
+  "why_distinct": "Seed vault and library.",
+  "nearest_by_shape": [
+   {
+    "type": "shed",
+    "distance": 0.175
+   },
+   {
+    "type": "hub",
+    "distance": 0.28
+   },
+   {
+    "type": "boathouse",
+    "distance": 0.327
+   }
+  ],
+  "shape": {
+   "gfa": 220.0,
+   "aspect": 1.85,
+   "compact": 0.73,
+   "rooms": 3
+  }
+ },
+ "cultural_provenance": "No protected cultural or religious form is used; geometry is general mathematics.",
+ "files": {
+  "glb": "model-l63.glb",
+  "dxf": "plan-l63.dxf",
+  "spec": "spec-l63.json",
+  "hero": "render-hero.jpg",
+  "interior": "render-interior.jpg",
+  "elev": "elevation-south.jpg"
+ }
+}

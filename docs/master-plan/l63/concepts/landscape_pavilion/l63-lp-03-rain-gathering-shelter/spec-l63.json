@@ -1,0 +1,400 @@
+{
+ "schema": "bm-arch-concept/1",
+ "revision": "L63",
+ "asset_id": "L63-LP-03",
+ "name": "Rain Gathering Shelter",
+ "category": "landscape_pavilion",
+ "category_label": "Landscape pavilions and viewpoints",
+ "status": "CONCEPT DESIGN. Not placed, not permit-ready, not structurally certified, not engineered. For founder review and modelling only.",
+ "intended_function": "Pentagonal trail shelter with an inverted roof that gathers rain into a stone basin for wildlife.",
+ "summary": {
+  "gfa_m2": 0,
+  "covered_m2": 37.2,
+  "extent_m": [
+   8.35,
+   7.94
+  ],
+  "height_m": 3.98,
+  "levels": 1,
+  "rooms": 0,
+  "doors": 0,
+  "windows": 0,
+  "roof_m2": 45.8
+ },
+ "metric_dimensions": {
+  "extent_x_m": 8.35,
+  "extent_y_m": 7.94,
+  "top_of_structure_m": 3.98,
+  "levels": {
+   "0": 0.0
+  },
+  "wall_thickness_m": {
+   "exterior": 0.4,
+   "interior": 0.15
+  }
+ },
+ "sacred_geometry_construction": {
+  "logic": "Regular pentagon circumradius 3.4 m; inverted roof rises 1.2 m from centre to eaves; a central rain chain drops into a 1.2 m round basin; five benches on the sides.",
+  "parameters": {
+   "pavilion_circumradius": {
+    "value": 3.4,
+    "unit": "m",
+    "why": ""
+   },
+   "column_count": {
+    "value": 5,
+    "unit": "-",
+    "why": ""
+   }
+  },
+  "construction": [
+   {
+    "kind": "circle",
+    "centre": [
+     0,
+     0
+    ],
+    "radius": 3.4
+   },
+   {
+    "kind": "poly",
+    "points": [
+     [
+      -1.9984698577944082,
+      -2.750657780874821
+     ],
+     [
+      1.9984698577944087,
+      -2.750657780874821
+     ],
+     [
+      3.233592155403522,
+      1.0506577808748212
+     ],
+     [
+      2.0818995585505003e-16,
+      3.4
+     ],
+     [
+      -3.233592155403522,
+      1.0506577808748214
+     ]
+    ]
+   }
+  ]
+ },
+ "floor_plan": {
+  "rooms": [
+   {
+    "id": "DECK",
+    "name": "Open pavilion floor",
+    "kind": "open",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 2.5,
+    "area_m2": 37.21,
+    "floor": "travertine",
+    "glazed": false,
+    "poly_m": [
+     [
+      -2.3254,
+      -3.2007
+     ],
+     [
+      2.3254,
+      -3.2007
+     ],
+     [
+      3.7626,
+      1.2225
+     ],
+     [
+      0.0,
+      3.9562
+     ],
+     [
+      -3.7626,
+      1.2225
+     ]
+    ]
+   }
+  ],
+  "doors": [],
+  "windows": [],
+  "walls": []
+ },
+ "roofs": [
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      -2.5797,
+      -3.5507,
+      3.9824
+     ],
+     [
+      2.5797,
+      -3.5507,
+      3.9824
+     ],
+     [
+      0.0,
+      0.0,
+      2.5
+     ]
+    ],
+    [
+     [
+      2.5797,
+      -3.5507,
+      3.9824
+     ],
+     [
+      4.174,
+      1.3562,
+      3.9824
+     ],
+     [
+      0.0,
+      0.0,
+      2.5
+     ]
+    ],
+    [
+     [
+      4.174,
+      1.3562,
+      3.9824
+     ],
+     [
+      -0.0,
+      4.3889,
+      3.9824
+     ],
+     [
+      0.0,
+      0.0,
+      2.5
+     ]
+    ],
+    [
+     [
+      -0.0,
+      4.3889,
+      3.9824
+     ],
+     [
+      -4.174,
+      1.3562,
+      3.9824
+     ],
+     [
+      0.0,
+      0.0,
+      2.5
+     ]
+    ],
+    [
+     [
+      -4.174,
+      1.3562,
+      3.9824
+     ],
+     [
+      -2.5797,
+      -3.5507,
+      3.9824
+     ],
+     [
+      0.0,
+      0.0,
+      2.5
+     ]
+    ]
+   ],
+   "t": 0.22
+  }
+ ],
+ "exterior_design": "Zinc butterfly-cone roof on five posts; stone basin and seat walls.",
+ "interior_design": "Open shelter for 10 to 15 people.",
+ "materials": [
+  {
+   "key": "zinc",
+   "name": "Standing-seam zinc roof",
+   "specification": "Pre-weathered zinc or Galvalume standing seam on class A underlayment, 25 mm seams at 430 mm"
+  },
+  {
+   "key": "glulam",
+   "name": "Glue-laminated Douglas fir",
+   "specification": "Glulam GL24h Douglas fir, exposed, clear oil"
+  },
+  {
+   "key": "limestone",
+   "name": "Coursed warm limestone",
+   "specification": "Coursed sawn limestone veneer 100 mm on structural backing; lime mortar"
+  },
+  {
+   "key": "water",
+   "name": "Natural swimming water",
+   "specification": "Natural pool: swim zone + planted regeneration zone (≈1:1), EPDM liner, no chlorine; or saline pool by engineer"
+  },
+  {
+   "key": "gravel",
+   "name": "Stabilised decomposed granite",
+   "specification": "Stabilised DG 75 mm on compacted base, firm and stable for wheelchairs, 2 % max cross fall"
+  }
+ ],
+ "landscape_relationship": "Basin overflow to a small seep planted with rushes; wildlife drinking ledge.",
+ "landscape_elements": {
+  "pools": [
+   {
+    "poly_m": [
+     [
+      0.6,
+      0.0
+     ],
+     [
+      0.52,
+      0.3
+     ],
+     [
+      0.3,
+      0.52
+     ],
+     [
+      0.0,
+      0.6
+     ],
+     [
+      -0.3,
+      0.52
+     ],
+     [
+      -0.52,
+      0.3
+     ],
+     [
+      -0.6,
+      0.0
+     ],
+     [
+      -0.52,
+      -0.3
+     ],
+     [
+      -0.3,
+      -0.52
+     ],
+     [
+      -0.0,
+      -0.6
+     ],
+     [
+      0.3,
+      -0.52
+     ],
+     [
+      0.52,
+      -0.3
+     ]
+    ],
+    "depth_m": 0.4
+   }
+  ],
+  "trees": []
+ },
+ "structural_design_assumptions": "Timber posts with steel connections; roof ring beam; basin masonry. Concept assumptions only; not engineered.",
+ "environmental_strategy": [
+  "Sun: at 34.4° N the noon sun stands at 79° in June and 32° in December. A 0.9 m eave fully shades 2.4 m-tall south glass at summer noon and lets winter sun reach about 2 m into the room.",
+  "Glazing (window-to-wall by orientation): N 0, E 0, S 0, W 0. West glass should get external shading (screens or deciduous planting).",
+  "Rain: about 46 m² of roof; at roughly 500 mm a year (to be confirmed from site records) and 80 % capture that is about 18 m³ a year for a cistern (fire reserve first).",
+  "Ventilation: cross ventilation through opposite openings; high openings (lantern, clerestory or ridge) for stack ventilation on hot days.",
+  "Energy: all-electric with heat pumps, rooftop or ground-mounted PV on the microgrid (Energy & Tech Infrastructure), and battery storage; no gas.",
+  "Materials: low embodied carbon first (earth, timber, lime); local stone; no PVC cladding; non-combustible within 1.5 m of every wall."
+ ],
+ "glazing_by_orientation": {
+  "N": {
+   "wall_m2": 0.0,
+   "glazing_m2": 0.0,
+   "ratio": 0
+  },
+  "E": {
+   "wall_m2": 0.0,
+   "glazing_m2": 0.0,
+   "ratio": 0
+  },
+  "S": {
+   "wall_m2": 0.0,
+   "glazing_m2": 0.0,
+   "ratio": 0
+  },
+  "W": {
+   "wall_m2": 0.0,
+   "glazing_m2": 0.0,
+   "ratio": 0
+  }
+ },
+ "proposed_placement_status": "UNPLACED. Candidate program territory R - Conservation Sanctuary (program.geojson), for L02 to test against terrain, hazards, habitat, zoning and fire access. No parcel, coordinates or orientation are fixed; the drawings assume the front faces south.",
+ "candidate_territory": "R",
+ "accessibility": [
+  "Step-free arrival: finished floor at +0.00 with the surrounding grade at -0.15; the approach is graded at 1:20 or flatter, with a level 1.5 × 1.5 m landing outside each entrance and flush thresholds (13 mm max).",
+  "Door clear widths: 0 doors drawn, all ≥ 915 mm.",
+  "Paths to the structure in stabilised DG or paving, firm and stable, 1.5 m wide, running slope ≤ 1:20 and cross slope ≤ 2 %; a wheelchair space beside each bench."
+ ],
+ "modeling_instructions_L08": [
+  "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+  "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+  "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+  "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+  "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+  "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+  "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit."
+ ],
+ "regulatory_and_engineering_review": [
+  "Ventura County Non-Coastal Zoning Ordinance: the use must be permitted in the zone of the parcel finally chosen (OS, AE or RA zones occur on the ranch), with height, setbacks and lot coverage checked (see L60-D14 on the OS height standard).",
+  "California Building Standards Code, Title 24: CBC or CRC as applicable, Part 6 energy (Title 24 energy compliance), Part 11 CALGreen.",
+  "Wildland-urban interface: CBC Chapter 7A / CRC R337 ignition-resistant construction; the site pack maps a CAL FIRE Very High Fire Hazard Severity Zone (State Responsibility Area) on the ranch, to be confirmed for the chosen parcel. Defensible space zones 0 (0-1.5 m), 1 (to 9 m) and 2 (to 30 m).",
+  "Ventura County Fire: fire apparatus access, turnarounds and water supply for firefighting (see L59-D11).",
+  "Structural: licensed structural engineer for gravity and lateral design (Southern California is a high-seismic region; design category to be set by site class).",
+  "Geotechnical: soils report and slope stability; landslide deposits are mapped on parts of the ranch (pack hazards layer).",
+  "Water and wastewater: Ventura County Environmental Health for wells and onsite wastewater treatment (OWTS); rainwater and greywater systems to Title 24 Part 5 plumbing code.",
+  "CEQA environmental review for any discretionary permit; biological survey before siting (habitat layer); oak protection under the county tree ordinance (see L59-D12).",
+  "Outdoor lighting: shielded, warm-colour fixtures; check the county's Ojai Valley outdoor lighting rules (dark sky).",
+  "Pools and ponds: California Swimming Pool Safety Act barriers for residential pools; public pools under Title 24 Chapter 3B and county health permits; natural pools need a water-quality plan."
+ ],
+ "deduplication": {
+  "nearest_registered": "Trailhead restroom and shelter (concept 23)",
+  "why_distinct": "Rain-gathering pentagonal shelter without facilities.",
+  "nearest_by_shape": [
+   {
+    "type": "pavilion",
+    "distance": 0.437
+   },
+   {
+    "type": "shared",
+    "distance": 0.675
+   },
+   {
+    "type": "cabin01",
+    "distance": 0.733
+   }
+  ],
+  "shape": {
+   "gfa": 37.2,
+   "aspect": 1.05,
+   "compact": 0.865,
+   "rooms": 1
+  }
+ },
+ "cultural_provenance": "No protected cultural or religious form is used; geometry is general mathematics.",
+ "files": {
+  "glb": "model-l63.glb",
+  "dxf": "plan-l63.dxf",
+  "spec": "spec-l63.json",
+  "hero": "render-hero.jpg",
+  "interior": "render-interior.jpg",
+  "elev": "elevation-south.jpg"
+ }
+}
