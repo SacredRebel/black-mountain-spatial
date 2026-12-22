@@ -105,8 +105,8 @@ body.in-study :is(#mini,#left,#right,#layersBtn,#scenDesc,#top,#bottom){visibili
    and scroll sideways if needed; the right panel moves below them. Nothing hidden. */
 @media(min-width:761px) and (max-width:1339px){#scen{left:364px;transform:none;max-width:calc(100% - 376px);overflow-x:auto;scrollbar-width:thin}
   #scenDesc{left:364px;right:12px;transform:none;max-width:none}#right{top:176px;max-height:calc(100% - 284px)}}
-.tabs{display:flex;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;border:0;background:none;padding:10px 6px;min-height:44px;color:var(--dim);font-weight:600}
+.tabs{display:flex;flex:none;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{flex:1 0 auto;border:0;background:none;padding:10px 5px;font-size:13px;min-height:44px;color:var(--dim);font-weight:600}
 .tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
 .tabbody{overflow:auto;padding:12px 14px}
 .kv{display:grid;grid-template-columns:118px minmax(0,1fr);gap:3px 10px;font-size:13px;margin:6px 0 10px}
@@ -130,11 +130,13 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
     <button role="tab" id="t-not" aria-selected="false">Notes <span id="ncount" class="small"></span></button>
     <button role="tab" id="t-dat" aria-selected="false">Data</button>
     <button role="tab" id="t-ask" aria-selected="false">Guide</button>
+    <button role="tab" id="t-plc" aria-selected="false">Places</button>
   </div>
   <div class="tabbody" id="b-ins"><p class="small">Click the ground or a building to see what is there: parcel, zoning, slope, vegetation, hazards, water — and for proposed buildings, their program, permit path and constraints. Walk mode lets you go inside.</p></div>
   <div class="tabbody" id="b-met" hidden></div>
   <div class="tabbody" id="b-not" hidden></div>
   <div class="tabbody" id="b-dat" hidden></div>
+  <section class="tabbody" id="b-plc" hidden aria-label="Places"><label for="plc-q" class="small">Find a place, structure or design</label><input id="plc-q" type="search" maxlength="80" autocomplete="off" style="width:100%;background:var(--glass2);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:16px"><label for="plc-kind" class="small">Show</label> <select id="plc-kind" style="background:var(--glass2);border:1px solid var(--line);border-radius:8px;min-height:40px"><option value="">Everything</option><option value="area">Proposed areas</option><option value="viewpoint">Viewpoints</option><option value="landscape">Existing on the land</option><option value="structure">Concept structures</option><option value="design">Designs without a place</option></select><p id="plc-count" class="small" role="status"></p><div id="plc-list"></div><div id="plc-communities"></div></section>
   <section class="tabbody" id="b-ask" hidden aria-labelledby="guide-title"><h2 id="guide-title">World guide</h2><p class="small">Local answers from the current conceptual snapshot. No connected AI or automatic movement.</p><p id="guide-context" class="small" aria-live="polite"></p><form id="guide-form"><label for="guide-question">Ask about the selected world</label><input id="guide-question" maxlength="200" required placeholder="What is this building?" style="width:100%;background:var(--glass2);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:16px"><button type="submit" class="btn">Ask guide</button></form><p id="guide-answer" role="status" aria-live="polite"></p><label id="guide-choice-label" for="guide-choice" hidden>Matching concepts</label><select id="guide-choice" hidden style="width:100%;background:var(--glass2);min-height:44px"></select><button id="guide-inspect" class="btn" hidden>Inspect concept</button> <button id="guide-view" class="btn" hidden>View from above</button><p class="small"><a href="explore.html" style="color:var(--gold)">Open the accessible explorer or prepare a local proposal</a></p></section>
 </aside>
 
@@ -217,6 +219,9 @@ import {characterFromHash,visitorLook,buildVisitor} from './visitor.mjs';
 import {L59,architectureContext,captureReturn,resolveReturn} from './l59-map-context.mjs';
 import {captureView,restoreView,resolveDestination} from './geographic-context.mjs';
 import {WORLDS_ORIGIN,worldsEntry,worldsReturn} from './worlds-transition.mjs';
+import {createRegions} from './terrain-regions.mjs';
+import {livingLayers,slopeKeyHTML,landFacts,factsHTML,registryHTML,shellMesh} from './living-earth.mjs';
+import {landPlaces,searchPlaces,placeFromQuery,loadCommunities} from './destinations.mjs';
 const T0 = performance.now();
 {
 const $ = id => document.getElementById(id);
@@ -240,19 +245,27 @@ async function heights(buf){ // lossless RGB PNG: v = R*256 + G
   x.drawImage(bmp,0,0); const d=x.getImageData(0,0,bmp.width,bmp.height).data, out=new Uint16Array(bmp.width*bmp.height);
   for (let i=0;i<out.length;i++) out[i]=d[i*4]*256+d[i*4+1]; return out;
 }
+// the living landscape is optional: the twin still opens if one of these files is missing
+const optional = f => fetch('data/'+f).then(r=>r.ok?r.json():null).catch(()=>null);
+const extras$ = Promise.all(['living-earth.json','structure-registry.json','design-shells.json','regions.json'].map(optional));
+const slopeImg$ = new Promise(res=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src='data/slope-classes.png'; });
 let T, H10, H20;
 try {
   T = validateBundle(JSON.parse(new TextDecoder().decode(await fetchBuf('data/twin.json', 0, .45, 'Reading the record…'))));
   H10 = await heights(await fetchBuf('data/'+T.terrain.file10, .45, .75, 'Reading the ground…'));
   if (mobile) H20 = await heights(await fetchBuf('data/'+T.terrain.file20, .75, .8, 'Reading the ground…'));
 } catch(e){ $('lmsg').textContent = 'Could not load the twin data ('+e.message+').'; throw e; }
+const [LIVING, REGISTRY, SHELLS, REGIONS] = await extras$, slopeImg = await slopeImg$;
+const TODAY_NOTE = LIVING ? '14 existing footprints are drawn from public maps; their use and condition are unverified.' : 'Existing buildings are not yet in the verified inventory.';
 const TR = T.terrain, ZR = TR.zmax - TR.zmin;
 const CX = TR.width/2, CY = TR.height/2;
 const S = (x, y) => [x - CX, -(y - CY)];          // map frame → scene x,z
 const M = (sx, sz) => [sx + CX, CY - sz];          // scene → map frame
 // heights follow the mesh that is drawn: 10 m on desktop, 20 m on phones
 const G = mobile ? {H:H20, nx:TR.nx20, ny:TR.ny20, x0:TR.x020, ytop:TR.ytop20, step:TR.step20} : {H:H10, nx:TR.nx, ny:TR.ny, x0:TR.x0, ytop:TR.ytop, step:TR.step};
-function hAt(x, y){
+let regions = null;                                // finer ground streamed around the camera (terrain-regions.mjs)
+const hAt = (x, y) => regions?.at(x, y) ?? hBase(x, y);
+function hBase(x, y){
   const fi = Math.min(Math.max((G.ytop - y)/G.step, 0), G.ny-1.001), fj = Math.min(Math.max((x - G.x0)/G.step, 0), G.nx-1.001);
   const i=Math.floor(fi), j=Math.floor(fj), a=fi-i, b=fj-j, n=G.nx, H=G.H, g=k=>TR.zmin + H[k]/65535*ZR;
   return g(i*n+j)*(1-a)*(1-b)+g(i*n+j+1)*(1-a)*b+g((i+1)*n+j)*a*(1-b)+g((i+1)*n+j+1)*a*b;
@@ -349,7 +362,7 @@ tmat.onBeforeCompile = sh => { sh.uniforms.ovMap = {value: otex};
 tmat.customProgramCacheKey = () => 'terrain-overlay';
 
 // ------------------------------------------------------------------ layers
-const L = T.layers;
+const L = T.layers, REGIONS_W = 6250, REGIONS_H = 4670;
 const VEG = {oak:'#3f6a2c', riparian:'#2f8a5e', chaparral:'#7d7a3e', scrub:'#9c9256', grassland:'#d6bc6c', cropland:'#a9b95a', developed:'#9a9184', water:'#3d7fa6', unclassified:'#c4ad74'};
 const LAYERS = [
  {g:'Land record', id:'parcels', name:'Assessor parcels (63)', col:'#f4ecd8', on:true, draw:(f)=>poly(f,{stroke:'rgba(244,236,216,.95)', lw:1.6})},
@@ -383,6 +396,8 @@ const LAYERS = [
  {g:'Circulation', id:'routes', name:'Arrival → bench at ≤ 12 % and ≤ 20 %', col:'#c49bff', on:false, draw:null},
  {g:'Circulation', id:'unknowns', name:'Unresolved: no ranch well within 1.5 km', col:'#ffffff', on:true, draw:null},
 ];
+if (LIVING){ const slope={g:'image'}; Object.assign(L, LIVING.layers, {slope_classes:slopeImg?[slope]:[]});
+  LAYERS.unshift(...livingLayers({poly, line, dot, hexA, image:()=>{ ox.globalAlpha=.55; ox.imageSmoothingEnabled=false; ox.drawImage(slopeImg, 0, (TR.height-REGIONS_H)*ky, REGIONS_W*kx, REGIONS_H*ky); ox.globalAlpha=1; }})); }
 const LMAP = Object.fromEntries(LAYERS.map(l=>[l.id,l]));
 L.streams = T.streams.map(s=>({g:'line', p:s.p, o:s.o, ha:s.ha}));
 function hexA(h, a){ const n=parseInt(h.slice(1),16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; }
@@ -427,7 +442,8 @@ function redrawOverlay(){
   $('layers').innerHTML = groups.map((g,gi)=>`<details ${gi<2||g==='Infrastructure'?'open':''}><summary>${esc(g)}</summary>${LAYERS.filter(l=>l.g===g).map(l=>
     `<label class="lay"><input type="checkbox" data-l="${l.id}" ${l.on?'checked':''}><span class="sw" style="background:${l.col}"></span><span>${esc(l.name)}</span></label>`).join('')}</details>`).join('')
     + `<p class="small" style="margin:8px 0 0">Walking grade: <span style="color:#3fbf5f">■</span> ≤ 5 % <span style="color:#a6d854">■</span> ≤ 8.33 % <span style="color:#ffd92f">■</span> ≤ 12 % <span style="color:#fc8d62">■</span> ≤ 20 % <span style="color:#d7301f">■</span> steeper. Fire grade: <span style="color:#3fbf5f">■</span> ≤ 10 % <span style="color:#ffd92f">■</span> ≤ 15 % <span style="color:#fc8d62">■</span> ≤ 20 % <span style="color:#d7301f">■</span> steeper (county limit to confirm with VCFD).</p>`
-    + `<p class="small" style="margin:8px 0 0">Vegetation colours on the ground: <span style="color:${VEG.oak}">■</span> oak woodland, <span style="color:${VEG.riparian}">■</span> riparian, <span style="color:${VEG.chaparral}">■</span> chaparral, <span style="color:${VEG.grassland}">■</span> grassland, <span style="color:${VEG.cropland}">■</span> cropland.</p>`;
+    + `<p class="small" style="margin:8px 0 0">Vegetation colours on the ground: <span style="color:${VEG.oak}">■</span> oak woodland, <span style="color:${VEG.riparian}">■</span> riparian, <span style="color:${VEG.chaparral}">■</span> chaparral, <span style="color:${VEG.grassland}">■</span> grassland, <span style="color:${VEG.cropland}">■</span> cropland.</p>`
+    + (LIVING ? slopeKeyHTML()+`<p class="small" style="margin:8px 0 0">${esc(LIVING.attribution)}. Ground: USGS 3DEP.</p>` : '');
   $('layers').addEventListener('change', e => { const id=e.target.dataset.l; if(!id) return; LMAP[id].on = e.target.checked; redrawOverlay(); });
 }
 
@@ -446,11 +462,11 @@ const trees = [];
 const canopyG = new THREE.IcosahedronGeometry(1, 0), trunkG = new THREE.CylinderGeometry(.25,.35,1,5);
 const canopy = new THREE.InstancedMesh(canopyG, new THREE.MeshLambertMaterial({color:'#ffffff'}), trees.length);
 const trunks = new THREE.InstancedMesh(trunkG, new THREE.MeshLambertMaterial({color:'#4a3a28'}), trees.length);
-function placeTrees(){
+function placeTrees(only){ // `only` = squares whose ground just changed
   const blocked = T.buildings.filter(inScen); const grid = new Map(), cell=60;
   for (const b of blocked){ const r=Math.max(b.w,b.d)/2+6; for (let gx=Math.floor((b.x-r)/cell); gx<=Math.floor((b.x+r)/cell); gx++) for (let gy=Math.floor((b.y-r)/cell); gy<=Math.floor((b.y+r)/cell); gy++){ const k=gx+','+gy; (grid.get(k)||grid.set(k,[]).get(k)).push(b); } }
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
-  trees.forEach((t,i)=>{
+  trees.forEach((t,i)=>{ if (only && !only.some(r=>t.x>=r.x&&t.x<=r.x+r.w&&t.y>=r.y&&t.y<=r.y+r.h)) return;
     const near = grid.get(Math.floor(t.x/cell)+','+Math.floor(t.y/cell)) || [];
     const hit = near.some(b=>{ const dx=t.x-b.x, dy=t.y-b.y, cc=Math.cos(b.rot), ss=Math.sin(b.rot); return Math.abs(dx*cc+dy*ss)<b.w/2+5 && Math.abs(-dx*ss+dy*cc)<b.d/2+5; });
     const [sx,sz] = S(t.x,t.y), z = hAt(t.x,t.y), sc = hit?0.0001:t.s;
@@ -633,7 +649,7 @@ T.buildings.forEach((b,i)=>{
   const g = new THREE.Group(); const [sx,sz]=S(b.x,b.y); g.position.set(sx,b.pad_z,sz); g.rotation.y=b.rot; g.userData.b=b; b.g=g; b.det=null; bRoot.add(g);
   if (b.ground){ b.gm = groundPiece(b); groundRoot.add(b.gm); return; }
   const tmp = new THREE.Group(); tmp.position.copy(g.position); tmp.rotation.copy(g.rotation);
-  const ph = Math.max(.4,b.pad_z-b.base_z+.6); tmp.add(box(b.w+1.2, ph, b.d+1.2, plinthMat, 0, -ph/2+.05, 0));
+  const ph = Math.max(.4,b.pad_z-b.base_z+.9); tmp.add(box(b.w+1.2, ph, b.d+1.2, plinthMat, 0, -ph/2+.05, 0));
   tmp.add(farBuilding(b)); tmp.updateMatrixWorld(true);
   tmp.traverse(o=>{ if (!o.isMesh) return;
     const wall = o.material.map===WIN && !o.material.transparent, key = wall ? 'wall' : o.material.uuid;
@@ -663,7 +679,40 @@ for (const v of T.vision){ if (v.x==null) continue; const [a,c]=S(v.x,v.y), z=hA
   const s=label(v.letter+' · '+v.name, 30, '#1b1406', 'rgba(230,192,74,.92)'); s.position.set(a,z,c); s.material.sizeAttenuation=false; s.scale.set(s.userData.aspect*.024,.024,1); s.userData.v=v; markers.add(s);
   const f=label(v.letter, 34, '#1b1406', 'rgba(230,192,74,.95)'); f.position.set(a,z,c); f.material.sizeAttenuation=false; f.scale.set(f.userData.aspect*.03,.03,1); f.userData.v=v; markersFar.add(f); }
 
+// ------------------------------------------------------------------ streamed ground
+const gradeCells = new Map();                      // structures by 50 m cell: under a visible one the drawn ground stops just below its pad
+for (const b of T.buildings) if (!b.ground){ const r=Math.max(b.w,b.d)*.71+2; for (let i=Math.floor((b.x-r)/50);i<=Math.floor((b.x+r)/50);i++) for (let j=Math.floor((b.y-r)/50);j<=Math.floor((b.y+r)/50);j++){ const k=i+','+j; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } }
+function grade(x, y, z){ const c=gradeCells.get(Math.floor(x/50)+','+Math.floor(y/50)); if (c) for (const b of c) if (z>b.pad_z-.08 && inScen(b)){ const [u,v]=local(b,x,y); if (Math.abs(u)<b.w/2+.6 && Math.abs(v)<b.d/2+.6) z=b.pad_z-.08; } return z; }
+function baseEdge(x, y){ // height on the page mesh exactly as its triangles draw it
+  const fi=Math.min(Math.max((G.ytop-y)/G.step,0),G.ny-1.001), fj=Math.min(Math.max((x-G.x0)/G.step,0),G.nx-1.001), i=fi|0, j=fj|0, a=fi-i, b=fj-j, h=(p,q)=>TR.zmin+G.H[p*G.nx+q]/65535*ZR, B=h(i,j+1), C=h(i+1,j);
+  if (a+b<=1){ const A=h(i,j); return A+(B-A)*b+(C-A)*a; } const D=h(i+1,j+1); return D+(C-D)*(1-b)+(B-D)*(1-a);
+}
+const inRegion = (r, x, y) => x>=r.x && x<=r.x+r.w && y>=r.y && y<=r.y+r.h;
+function reseat(list){ // things that lie on the ground follow it; buildings keep their recorded pads
+  placeTrees(list);
+  const lay=(mesh, off)=>{ const p=mesh.geometry.attributes.position; let hit=false; for (let k=0;k<p.count;k++){ const [x,y]=M(p.getX(k),p.getZ(k)); if (list.some(r=>inRegion(r,x,y))){ p.setY(k,hAt(x,y)+off); hit=true; } } if (hit){ p.needsUpdate=true; mesh.geometry.computeVertexNormals(); mesh.geometry.computeBoundingSphere(); } };
+  for (const d of T.drives) lay(d.mesh, .35);
+  for (const b of T.buildings) if (b.gm && list.some(r=>inRegion({x:r.x-60,y:r.y-60,w:r.w+120,h:r.h+120},b.x,b.y))){ groundRoot.remove(b.gm); b.gm.traverse(o=>{ if (o.isInstancedMesh) o.dispose(); else if (o.isMesh){ o.geometry.dispose(); o.material.dispose(); } }); b.gm=groundPiece(b); b.gm.visible=inScen(b); groundRoot.add(b.gm); }
+  for (const g of pinRoot.children) g.position.y=hAt(g.userData.note.x,g.userData.note.y);
+}
+if (REGIONS?.schema==='bm-ground-regions/1' && REGIONS.property===T.id) regions = createRegions({THREE, manifest:REGIONS, baseURL:'data/', decode:heights, scene, material:tmat, toScene:S, width:TR.width, height:TR.height, baseEdge, grade, onChange:reseat, phone:mobile});
+
+// ------------------------------------------------------------------ architectural preview: the outside of a drawn design, on its record's pad
+let preview = null;
+function endPreview(){ if (!preview) return; const {b,mesh}=preview; preview=null; b.g.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); hide(b, !!b.det?.visible); if ($('b-preview')){ $('b-preview').setAttribute('aria-pressed','false'); $('b-preview').textContent='Preview the drawn design here'; } $('preview-note')?.remove(); }
+function startPreview(b){
+  endPreview(); const rec=REGISTRY?.records[b.id], shell=rec?.asset.preview && SHELLS?.shells[rec.asset.shell]; if (!shell || !inScen(b)) return false;
+  if (mode!=='fly') setMode('fly');
+  const mesh=shellMesh(THREE, shell, Math.max(1, b.pad_z-rec.ground_z[0]+.6)); mesh.position.y=.08; b.g.add(mesh); hide(b,true); preview={b,mesh,shell};
+  const dist=Math.max(26, Math.hypot(b.w,b.d)*1.15), c=Math.cos(b.rot), s=Math.sin(b.rot), clear=[[.45,-1],[-.45,-1],[0,-1.1],[.9,-.7],[-.9,-.7],[.8,.8],[-.8,.8]].map(([fx,fy])=>{ // the first side with the fewest trees in the way, front sides first
+      const ex=(fx*c-fy*s)*dist, ey=(fx*s+fy*c)*dist; let n=0; for (const t of trees){ const dx=t.x-b.x, dy=t.y-b.y, k=(dx*ex+dy*ey)/(ex*ex+ey*ey); if (k>.25 && k<1.15 && Math.hypot(dx-k*ex,dy-k*ey)<9) n++; } return {fx,fy,n}; }).sort((p,q)=>p.n-q.n)[0], {fx,fy}=clear, x=b.x+(fx*c-fy*s)*dist, y=b.y+(fx*s+fy*c)*dist, [sx,sz]=S(x,y), [tx,tz]=S(b.x,b.y);
+  flyAnim={t0:performance.now(), fromT:fly.target.clone(), toT:new THREE.Vector3(tx,b.pad_z+shell.top*.4-(mobile?dist*.3:0),tz), fromC:camera.position.clone(), toC:new THREE.Vector3(sx,Math.max(b.pad_z+dist*.42,hAt(x,y)+9),sz)};
+  const btn=$('b-preview'); if (btn){ btn.setAttribute('aria-pressed','true'); btn.textContent='Back to massing';
+    const n=document.createElement('div'); n.id='preview-note'; n.innerHTML=`<p class="small" style="margin:8px 0 4px">Drawn concept <b>${esc(shell.model_id)}</b>, ${shell.W} × ${shell.D} m, ${shell.levels} level${shell.levels>1?'s':''}, ${esc(shell.materials.join(', '))}. Shown at true size on this record's pad to compare. It is not assigned to this record and not approved.</p>${shell.sheet?`<a target="_blank" rel="noopener" href="../${esc(shell.sheet)}"><img alt="Floor plan sheet A-100 for ${esc(shell.model_id)}" src="../${esc(shell.sheet)}" style="width:100%;background:#fff;border-radius:8px;display:block" onerror="this.parentNode.remove()"></a>`:''}`; btn.after(n); }
+  return true;
+}
 function applyScenario(i){
+  endPreview();
   if (!Number.isInteger(i) || i<0 || i>=SCN.length) return;
   if (studySession) leaveStudy();
   if (i!==scenIdx){
@@ -679,8 +728,8 @@ function applyScenario(i){
   for (const m of batchMeshes) m.visible = SCN.indexOf(m.userData.batch) <= scenIdx;
   for (const d of T.drives) d.mesh.visible = SCN.indexOf(d.scenario) <= scenIdx;
   document.querySelectorAll('#scen button').forEach((el,k)=>el.setAttribute('aria-pressed', k===i));
-  const s = T.scenarios[i]; $('scenDesc').innerHTML = `<b>${esc(scenarioTitle(s))}.</b> ${i===0?'Existing buildings are not yet in the verified inventory.':'All displayed development is conceptual; siting and approvals are unconfirmed.'}`;
-  placeTrees(); redrawOverlay(); renderMetrics(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
+  const s = T.scenarios[i]; $('scenDesc').innerHTML = `<b>${esc(scenarioTitle(s))}.</b> ${i===0?TODAY_NOTE:'All displayed development is conceptual; siting and approvals are unconfirmed.'}`;
+  regions?.refresh(); placeTrees(); redrawOverlay(); renderMetrics(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
 }
 $('scen').innerHTML = T.scenarios.map((s,i)=>`<button aria-pressed="false" data-i="${i}" title="${esc(scenarioTitle(s))}"><i style="background:${SC_COL[s.id]}"></i>${esc(s.name)}</button>`).join('');
 $('scen').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) applyScenario(+b.dataset.i); });
@@ -714,9 +763,10 @@ function renderMetrics(){
   const C=T.circulation, fc=T.frame_check, href=u=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" style="color:var(--gold)">${esc(u.replace(/^https:\/\/([^/]+).*/,'$1'))}</a>`:'';
   $('b-dat').innerHTML = `<h2>What this twin stands on</h2>
    <p class="small" style="margin-top:0">The ground and the record are real and dated. Displayed structures are concepts; existing structures are not yet inventoried or placed. Where the data stops, the twin says so instead of filling the gap.</p>
-   <div class="card"><h3>Coordinates</h3><dl class="kv"><dt>Files</dt><dd>${esc(fc.crs)}</dd><dt>Extent</dt><dd>${fmt(fc.extent_m[0])} × ${fmt(fc.extent_m[1])} m</dd><dt>Frame error</dt><dd>at most ${esc(fc.max_east_west_scale_error_m)} m east–west at the north edge</dd><dt>Heights</dt><dd>USGS 3DEP 5 m, NAVD88; 10 m mesh on desktop, 20 m on phones</dd><dt>Boundary</dt><dd>county parcel rings; no survey of record yet. The county does not publish their positional accuracy.</dd></dl></div>
+   <div class="card"><h3>Coordinates</h3><dl class="kv"><dt>Files</dt><dd>${esc(fc.crs)}</dd><dt>Extent</dt><dd>${fmt(fc.extent_m[0])} × ${fmt(fc.extent_m[1])} m</dd><dt>Frame error</dt><dd>at most ${esc(fc.max_east_west_scale_error_m)} m east–west at the north edge</dd><dt>Heights</dt><dd>USGS 3DEP 1 m lidar (2018), NAVD88; 2 m and 5 m cells near you, ${mobile?20:10} m beyond</dd><dt>Boundary</dt><dd>county parcel rings; no survey of record yet. The county does not publish their positional accuracy.</dd></dl></div>
    ${T.well_inventory?`<div class="card"><h3>Water evidence</h3><p class="small">${fmt(T.well_inventory.registry_points_on_mapped_parcels)} registered points inside mapped parcels: ${Object.entries(T.well_inventory.registry_status_counts).map(([k,v])=>`${fmt(v)} ${esc(k)}`).join(" · ")}. ${fmt(T.well_inventory.active_grid_mask_points)} active registry points in the ${fmt(T.well_inventory.grid_step_m)} m routing mask. ${esc(T.well_inventory.note)}</p><p class="small">Derived drainage flow regime is unknown. Mapped ponds do not establish the identity or extent of a reported lake.</p></div>`:""}
    <div class="card"><h3>Open questions</h3>${T.reconciliation.map(r=>`<p class="small" style="margin:4px 0"><span class="chip ${r.status==='open'?'warn':''}">${esc(r.status)}</span>${esc(r.what)}</p>`).join('')}
+     ${LIVING?`<p class="small" style="margin:4px 0"><span class="chip warn">acreage</span>${esc(LIVING.acreage.finding)}</p>`:''}
      ${(T.uncertain||[]).map(u=>`<p class="small" style="margin:4px 0"><span class="chip warn">water · ${esc(u.territory)}</span>${esc(u.note)}</p>`).join('')}</div>
    <div class="card"><h3>Circulation</h3><p class="small" style="margin:2px 0">${fmt(C.road_km,1)} km of mapped roads and private streets: ${Object.entries(C.road_share_by_access_class).map(([k,v])=>`${esc(k)} ${v} %`).join(' · ')}.</p>
      <p class="small" style="margin:6px 0">Arrival lot → ceremonial bench: ${C.arrival_to_ceremonial_bench.map(t=>t.found?`at ≤ ${t.max_grade_pct} % a ${fmt(t.length_m)} m route exists`:`no route stays under ${t.max_grade_pct} %`).join('; ')}. ${esc(C.road_link_note||'')}</p>
@@ -742,6 +792,7 @@ function inspectPoint(x, y){
    <div class="card"><h3>Land & ecology here</h3><dl class="kv"><dt>Vegetation</dt><dd>${esc(veg?veg.v:'unclassified')} (WHR 2008)</dd><dt>Zone</dt><dd>${esc(zo?zo.p.zone:'—')}</dd><dt>Overlays</dt><dd>${esc(ov.join(', ')||'—')}</dd>
      <dt>Building ground</dt><dd>${bench?`bench ${esc(bench.p.bench)}, ${fmt(bench.p.acres,1)} ac`:'no (steeper than 20 % or < 2 ac)'}</dd><dt>Nearest derived drainage</dt><dd>${st?`~${fmt(sd)} m to sampled vertex — ${fmt(st.ha)} ha upslope; flow unknown`:'—'}</dd></dl>
      ${hz.map(h=>`<span class="chip warn">${esc(h)}</span>`).join('')}${eco.map(h=>`<span class="chip">${esc(h)}</span>`).join('')}${fires.length?`<div class="small" style="margin-top:4px">Burned: ${esc(fires.join(', '))}</div>`:''}</div>
+   ${LIVING?factsHTML(landFacts(L, fNear, x, y)):''}
    <button class="btn" id="here-walk">Walk from here</button> <button class="btn" id="here-note">Add a note here</button>`;
   $('here-walk').onclick = () => startWalk(x,y);
   $('here-note').onclick = () => openNote(x,y);
@@ -759,6 +810,7 @@ function worldsLink(b){
 }
 function inspectBuilding(b){
   if (!T.buildings.includes(b) || !inScen(b)) return;
+  endPreview();
   const gfa = b.w*b.d*b.storeys*10.7639, H=b.storeys*b.storey_h;
   const s = T.scenarios.find(x=>x.id===b.scenario);
   $('b-ins').innerHTML = `<h2 data-guide-object="${esc(b.id)}">${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} — first appears in <b style="color:${SC_COL[b.scenario]}">${esc(s.name)}</b></div>
@@ -769,6 +821,8 @@ function inspectBuilding(b){
    ${b.vhfhsz?'<span class="chip warn">Very High fire zone: Ch. 7A materials, 100-ft fuel modification</span>':''}${b.landslide?'<span class="chip warn">On a mapped landslide deposit: geotechnical study first</span>':''}${b.oak?'<span class="chip warn">Sits in mapped oak woodland: Tree Protection review</span>':''}
    <div class="small" style="margin-top:6px">Conceptual massing placed by script on the territory's gentle ground — not a design, not surveyed, not entitled.</div></div>
    ${b.enterable?'<button class="btn gold" id="b-enter">Walk inside massing</button>':''} <button class="btn" id="b-note">Add a note here</button>`;
+  if (REGISTRY){ $('b-ins').insertAdjacentHTML('beforeend', registryHTML(REGISTRY.records[b.id], REGISTRY.unplaced_designs.filter(d=>d.territory===b.territory&&d.levels||d.name==='Oak Sanctuary')));
+    if ($('b-preview')) $('b-preview').onclick=()=>{ preview?.b===b ? endPreview() : startPreview(b); }; }
   const arch=architectureContext(b,L59);
    const panel=document.createElement('div'); panel.className='card'; panel.id='l59-architecture';
    const heading=document.createElement('h3'); heading.textContent='L59 architecture · territory reference'; panel.append(heading);
@@ -783,8 +837,8 @@ function inspectBuilding(b){
   $('b-note').onclick = () => { if (inScen(b)) openNote(b.x, b.y, b.id); };
   showTab('ins');
 }
-function showTab(k){ for (const t of ['ins','met','not','dat','ask']){ $('t-'+t).setAttribute('aria-selected', t===k); $('b-'+t).hidden = t!==k; } $('right').classList.remove('collapsed'); if(k==='ask') resetGuidePanel(); }
-for (const t of ['ins','met','not','dat','ask']) $('t-'+t).onclick = () => { if (mobile && $('t-'+t).getAttribute('aria-selected')==='true') $('right').classList.toggle('collapsed'); else showTab(t); };
+function showTab(k){ for (const t of ['ins','met','not','dat','ask','plc']){ $('t-'+t).setAttribute('aria-selected', t===k); $('b-'+t).hidden = t!==k; } $('right').classList.remove('collapsed'); if(k==='ask') resetGuidePanel(); }
+for (const t of ['ins','met','not','dat','ask','plc']) $('t-'+t).onclick = () => { if (mobile && $('t-'+t).getAttribute('aria-selected')==='true') $('right').classList.toggle('collapsed'); else showTab(t); };
 
 // The same deterministic guide contract used by the accessible explorer.
 let guideContext=null;
@@ -957,7 +1011,7 @@ async function configureStudies() {
   }
 }
 function setMode(m){
-  resetInput(); clearDoor();
+  resetInput(); clearDoor(); if (m!=='fly') endPreview();
   mode=m; fly.enabled = m==='fly';
   $('m-fly').setAttribute('aria-pressed', m==='fly'); $('m-walk').setAttribute('aria-pressed', m==='walk'); $('m-guide').setAttribute('aria-pressed', m==='guide');
   $('hud').style.display = m==='fly'?'none':'block'; $('here').style.display = m==='fly'?'none':'block';
@@ -1069,6 +1123,7 @@ function groundAt(x,y){
 }
 function enterBuilding(b){
   if (!T.buildings.includes(b) || !b.enterable || !inScen(b)) return;
+  endPreview();
   resetInput(); clearDoor();
   if (!b.det){ b.det=detailBuilding(b); b.g.add(b.det); } hide(b,true); b.det.visible=true;
   const c=Math.cos(b.rot), s=Math.sin(b.rot), v=b.round? -b.w/2+2 : -b.d/2+1.2, x=b.x+(-v*s), y=b.y+(v*c);
@@ -1141,6 +1196,26 @@ function stepWalk(dt){
     $('here').textContent = `${fmt(walkPos.z*3.28084)} ft · ${fmt(slopeAt(walkPos.x,walkPos.y))} % · ${inside? inside.label+(inside.storeys>1?' · '+(floorN?'level '+(floorN+1):'ground'):'') : par? 'parcel '+par.p.apn : 'outside the ranch'}${ter&&!inside?' · '+ter.p.letter+' '+ter.p.name:''}`;
     updateLOD(); sendPresence(); drawMini(); }
 }
+
+// ------------------------------------------------------------------ places: find anything here, and other communities
+const PLACES = landPlaces(T, LIVING, REGISTRY);
+function openPlace(p){
+  if (p.x==null) return; if (studySession) leaveStudy();
+  if (p.scenario>scenIdx) applyScenario(p.scenario);
+  if (mode!=='fly') setMode('fly'); flyTo(p.x,p.y);
+  const b=p.building&&T.buildings.find(q=>q.id===p.building); b?inspectBuilding(b):inspectPoint(p.x,p.y);
+  try{ const u=new URL(location.href); for (const k of ['building','scenario','enter','map-property','map-generated','map-phase','map-object']) u.searchParams.delete(k); u.searchParams.set('place',p.id); history.replaceState(null,'',u); }catch(e){}
+}
+function renderPlaces(){
+  const q=$('plc-q').value, kind=$('plc-kind').value, found=searchPlaces(PLACES,q,kind), list=$('plc-list'); list.replaceChildren();
+  $('plc-count').textContent=`${fmt(found.length)} found${found.length>40?', first 40 shown':''}`;
+  for (const p of found.slice(0,40)){ const el=document.createElement(p.x!=null?'button':'div'); el.className='card'; el.style.cssText='display:block;width:100%;text-align:left;min-height:44px';
+    const h=document.createElement('b'), n=document.createElement('div'); h.textContent=p.name; n.className='small'; n.textContent=p.note; el.append(h,n);
+    if (p.x!=null){ el.type='button'; el.dataset.place=p.id; el.onclick=()=>openPlace(p); } else if (p.sheet){ const a=document.createElement('a'); a.href='../'+p.sheet; a.target='_blank'; a.rel='noopener'; a.style.color='var(--gold)'; a.textContent='Open the floor plan'; el.append(a); }
+    list.append(el); }
+}
+$('plc-q').oninput=$('plc-kind').onchange=renderPlaces; renderPlaces();
+void loadCommunities(new URL('data/destination-index.json',location.href).href).then(({communities})=>{ $('plc-communities').innerHTML='<h2 style="margin-top:14px">Communities</h2>'+communities.map(d=>`<div class="card"><h3>${esc(d.name)}</h3><p class="small" style="margin:4px 0">${esc(d.summary)}</p><span class="chip warn">${esc(d.status)}</span><p class="small" style="margin:6px 0 0">${d.id===T.id?'You are here.':`<a style="color:var(--gold)" href="${esc(d.links.map)}">Open its map</a>`}${d.links.globe?` <a style="color:var(--gold)" href="${esc(d.links.globe)}">See it on the Lemuria globe</a>`:''}</p></div>`).join(''); }).catch(()=>{ $('plc-communities').innerHTML='<p class="small">The list of communities could not load.</p>'; });
 
 // ------------------------------------------------------------------ minimap
 const MC=$('minic'), mx2=MC.getContext('2d');
@@ -1251,6 +1326,7 @@ function frame(now){
     const d=camera.position.distanceTo(fly.target); markers.visible = d>350 && d<2600; markersFar.visible = d>=2600;
     if (now-lastHere>500){ lastHere=now; drawMini(); }
   } else { markers.visible=markersFar.visible=false; stepWalk(dt); }
+  if (regions && !studySession){ const [ex,ey]=M(camera.position.x,camera.position.z); regions.update({x:ex,y:ey,z:camera.position.y}); }
   renderer.render(scene, camera); requestAnimationFrame(frame);
 }
 
@@ -1307,10 +1383,11 @@ if(arrival||mapDestination){
  if(arrival?.enter){flyAnim=null;enterBuilding(b);}
  if(arrival)window.__twinArrival={building:b.id,scenario:SCN[scenIdx],inside:inside===b};
 }
+else if(!hasWorldsReturn&&!mapKeys.some(k=>mapParams.has(k))){ const p=placeFromQuery(PLACES,location.search); if(p) openPlace(p); }
 void configureStudies();
 $('loading').style.display='none'; const READY = performance.now();
 requestAnimationFrame(frame);
-window.__twin = {renderer, scene, visitor, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, get mode(){return mode}, get walkPos(){return walkPos}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
+window.__twin = {get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, get mode(){return mode}, get walkPos(){return walkPos}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
 }
 </script>
 </body>
