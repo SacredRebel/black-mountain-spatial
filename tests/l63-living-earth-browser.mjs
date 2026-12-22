@@ -39,6 +39,10 @@ try { for (const phone of [false,true]){ const name=phone?'phone':'desktop'; if 
     // 6. walking stands on the finer ground
     await page.evaluate(()=>{ __twin.setMode('walk'); __twin.startWalk(3010,2030); }); await page.waitForTimeout(1500); await settle(); await page.waitForTimeout(1500);
     const w=await page.evaluate(()=>({z:__twin.walkPos.z,h:__twin.hAt(__twin.walkPos.x,__twin.walkPos.y)})); assert.ok(Math.abs(w.z-w.h)<.3,JSON.stringify(w));
+    // 6b. every lit surface in view answers to the one sun: a material left out is lit once per shadow cascade
+    await page.evaluate(()=>{ __twin.applyScenario(2); __twin.startWalk(4858,3077.4,149.7); }); await page.waitForTimeout(2500); await settle(); await page.waitForTimeout(3000);
+    const lit=await page.evaluate(()=>{ const out=[]; let all=0; __twin.scene.traverseVisible(o=>{ if (o.isMesh) for (const m of [].concat(o.material)) if (m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial){ all++; if (!m.defines?.USE_CSM) out.push(m.type+' in '+(o.parent?.name||o.parent?.type)); } }); return {all,out,bench:__twin.bench.root.visible}; });
+    assert.ok(lit.bench&&lit.all>20,JSON.stringify(lit)); assert.deepEqual(lit.out,[]);
     // 7. return from Worlds, and layers with their wording
     await page.goto(base+'/twin/?building=b105&scenario=phase2'); await ready(); assert.deepEqual(await page.evaluate(()=>__twinArrival),{building:'b105',scenario:'phase2',inside:false});
     assert.match(await page.locator('#layers').textContent(),/Land-use zones: proposal, not approved/); assert.match(await page.locator('#layers').textContent(),/OpenStreetMap contributors/);

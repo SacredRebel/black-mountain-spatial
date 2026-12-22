@@ -61,15 +61,19 @@ export function createDaylight({renderer, scene, camera, phone}){
     m.customProgramCacheKey = () => 'day|'+key; m.needsUpdate = true; return m;
   }
   function adoptAll(root, {cast=true, receive=true}={}){ root.traverse(o => { if (!o.isMesh || o.userData.nolight) return; for (const m of [].concat(o.material)) adopt(m); if (o.material.isMeshBasicMaterial) return; if (cast && !o.material.transparent) o.castShadow = true; if (receive) o.receiveShadow = true; }); }
+  // Anything drawn with a material that never went through adopt() is lit once per cascade and looks washed out.
+  // New pieces arrive at any time (a rebuilt bench, a loaded person), so whatever is in view is checked, once a second and on request.
+  let swept = -1e9;
+  function sweep(){ scene.traverseVisible(o => { if (o.isMesh && !o.userData.nolight) for (const m of [].concat(o.material)) adopt(m); }); }
   function range(want){ // how far shadows reach follows the view; steps of a quarter keep the edges from crawling
     const f = 1.25**Math.round(Math.log(Math.min(Math.max(want, 160), phone?2500:5200))/Math.log(1.25)); if (f===far) return false; far = f; csm.maxFar = f; return true;
   }
   function update(distance, now){
-    shared.time.value = now/1000; camera.updateMatrixWorld();
+    if (now-swept>1000){ swept = now; sweep(); } shared.time.value = now/1000; camera.updateMatrixWorld();
     const changed = range(distance*2.6), moved = !last.equals(camera.matrixWorld);
     if (changed || dirty){ csm.updateFrustums(); csm.getExtendedBreaks(shared.CSM_cascades.value); shared.cameraNear.value = camera.near; shared.shadowFar.value = Math.min(camera.far, csm.maxFar);
       for (const l of csm.lights){ const c = l.shadow.camera, texel = (c.right-c.left)/csm.shadowMapSize; l.shadow.normalBias = texel*1.6; l.shadow.bias = -.00025; l.shadow.radius = phone?1:1.6; c.far = far*2+3000; csm.lightMargin = Math.min(1500, 300+far*.5); c.updateProjectionMatrix(); } }
     if (moved || changed || dirty){ csm.update(); last.copy(camera.matrixWorld); renderer.shadowMap.needsUpdate = true; dirty = false; }
   }
-  return {csm, shared, dome, setHour, adopt, adoptAll, update, touch:()=>{dirty=true;}, get hour(){return hour;}, get far(){return far;}};
+  return {csm, shared, dome, setHour, adopt, adoptAll, sweep, update, touch:()=>{dirty=true;}, get hour(){return hour;}, get far(){return far;}};
 }
