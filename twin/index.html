@@ -1198,9 +1198,10 @@ function pick(){
   const hits = ray.intersectObjects([bRoot, groundRoot, terrain, pinRoot, markers, markersFar], true);
   for (const h of hits){ if (h.object.userData.batch!==undefined && h.face){ const b=T.buildings[h.object.geometry.attributes.bidx.getX(h.face.a)]; if (!b || !inScen(b) || hideData[b.i*4]) continue;
       if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,b.id); return; } inspectBuilding(b); return; }
-    let o=h.object; while(o && !o.userData.b && !o.userData.note && !o.userData.v && o!==terrain) o=o.parent; if (!o) continue; { let q=h.object, ok=true; while(q){ if(!q.visible){ok=false;break;} q=q.parent; } if(!ok) continue; }
+    let o=h.object; while(o && !o.userData.b && !o.userData.site && !o.userData.note && !o.userData.v && o!==terrain) o=o.parent; if (!o) continue; { let q=h.object, ok=true; while(q){ if(!q.visible){ok=false;break;} q=q.parent; } if(!ok) continue; }
     if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,o.userData.b?.id); return; }
     if (o.userData.b){ if (!o.visible) continue; inspectBuilding(o.userData.b); return; }
+    if (o.userData.site){ if (!o.visible || noteMode) continue; inspectSite(o.userData.site); return; }
     if (o.userData.note){ showNote(o.userData.note); return; }
     if (o.userData.v){ const v=o.userData.v; const [mx,my]=[v.x,v.y]; inspectPoint(mx,my); return; }
     if (o===terrain){ const [x,y]=M(h.point.x,h.point.z); inspectPoint(x,y); return; } }
@@ -1518,6 +1519,16 @@ $('loading').style.display='none'; const READY = performance.now();
 const placed=[], gltf=new GLTFLoader(), loaded=new Map();
 const model=url=>{ if (!loaded.has(url)) loaded.set(url, gltf.loadAsync(url).then(g=>g.scene)); return loaded.get(url); };
 const placing=fetch('data/placements.json').then(r=>r.json()).then(({placements})=>Promise.all(placements.map(row=>Promise.all([model(row.file),model(row.far)]).then(([near,far])=>{
+  // A candidate-site row (no twin building is its size) gets a stand-in record and its own group on the ground; it is
+  // never one of T.buildings, so the building inspector, notes and massing stay as they were.
+  if (row.site){ const s=row.site, [w,d]=row.footprint, c=Math.cos(s.rot), sn=Math.sin(s.rot), zs=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>meshAt(s.x+u*w/2*c-v*d/2*sn, s.y+u*w/2*sn+v*d/2*c));
+    const b={id:s.id, type:row.type, label:row.name, territory:s.territory, territory_name:s.territory_name, scenario:s.scenario, x:s.x, y:s.y, rot:s.rot, w, d, pad_z:Math.max(...zs), base_z:Math.min(...zs), site:true};
+    const g=new THREE.Group(), [sx,sz]=S(b.x,b.y); g.position.set(sx,b.pad_z,sz); g.rotation.y=b.rot; g.userData.site=b; b.g=g; bRoot.add(g); row.ids=[];
+    const ph=b.pad_z-b.base_z+.6, n=near.clone(), f=far.clone(), tag=label('Concept · candidate site · not placed',26,'#1b1406','rgba(230,192,74,.92)');
+    for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
+    n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
+    tag.position.y=row.height+1.4; tag.scale.multiplyScalar(2.2);
+    g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); b.model={w,d,row,g,n,f,tag}; placed.push(b); }
   for (const id of row.ids){ const b=T.buildings.find(x=>x.id===id); if (!b || b.ground) continue;
     const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=label('Concept · not permitted',26,'#1b1406','rgba(230,192,74,.92)');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
@@ -1547,8 +1558,14 @@ function modelLOD(){ for (const b of placed){ const m=b.model, on=inScen(b); m.g
   const d=camera.position.distanceTo(b.g.position); m.n.visible=d<160; m.f.visible=!m.n.visible; m.tag.visible=d<260; } }
 function modelCard(b){ const m=b.model, c=document.createElement('div'); c.className='card';
   const rows=screen(T,b,m.row,meshAt).map(([n,v,why])=>`<dt>${esc(n)}</dt><dd><span class="chip${v==='fail'?' warn':''}">${v}</span> ${esc(why)}</dd>`).join('');
-  c.innerHTML=`<h3>Concept · not permitted</h3><p class="small">${esc(m.row.model)} (${m.row.footprint.join(' × ')} m, ${fmt(m.row.height,1)} m high) from ${esc(m.row.source)}, placed on this building's spot. Checked against mapped rules, not permitted.</p><dl class="kv">${rows}</dl>`;
+  c.innerHTML=`<h3>Concept · not permitted</h3><p class="small">${esc(m.row.model)} (${m.row.footprint.join(' × ')} m, ${fmt(m.row.height,1)} m high) from ${esc(m.row.source)}, ${b.site?'shown on a candidate site found by script, not a placement':'placed on this building\'s spot'}. Checked against mapped rules, not permitted.</p><dl class="kv">${rows}</dl>`;
   return c; }
+// A candidate site's card: the screen, why the spot was suggested, and the walk-in in Lemuria Worlds.
+function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
+  $('b-ins').innerHTML=`<h2 data-guide-object="${esc(b.id)}">${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} · candidate site, not placed</div><div class="card"><p class="small">${esc(row.site.why)}</p><p class="small">Conceptual design study: not surveyed, engineered, georeferenced, acquired or entitled; not permit-ready.</p></div>`;
+  $('b-ins').append(modelCard(b));
+  if (/^https:\/\/lemuria-worlds\.vercel\.app\//.test(row.worlds||'')){ const a=document.createElement('a'); a.className='btn'; a.id='b-worlds'; a.href=row.worlds; a.textContent='Walk inside in Lemuria Worlds'; $('b-ins').append(a); }
+  showTab('ins'); }
 // the walk's shaders compile while the map is still being looked at, not on the first step: compileAsync for the colours, then
 // one hidden frame with the shadow square, the walker and the grass where most walks begin, for the shadow shaders and the uploads.
 function warmWalk(){

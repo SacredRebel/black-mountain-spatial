@@ -1,5 +1,5 @@
 {
- "about": "Building models on existing building spots of twin.json. One row per model; ids are frozen twin building ids. Footprint is width x depth in metres, height to the ridge, turn in degrees. Concept only: checked against mapped rules, not permitted.",
+ "about": "Building models on existing building spots of twin.json. One row per model; ids are frozen twin building ids. Footprint is width x depth in metres, height to the ridge, turn in degrees. Concept only: checked against mapped rules, not permitted. A row with \"site\" in place of \"ids\" stands on a candidate site of its own (no twin building is that size): a labelled candidate from a script search, screened against the same mapped rules, not a placement decision.",
  "placements": [
   {
    "ids": [
@@ -58,6 +58,32 @@
    "turn": 0,
    "label": "Concept",
    "source": "Lemuria Worlds village family, conceptual (worlds/village/manifest.json)"
+  },
+  {
+   "site": {
+    "id": "s-l63-sg-01",
+    "x": 5530,
+    "y": 2880,
+    "rot": 0,
+    "territory": "A",
+    "territory_name": "Founders Estates",
+    "scenario": "phase1",
+    "why": "The flattest of 636 script candidates (docs/master-plan/l63/site_l63.mjs): among the territory-A estates, off mapped landslide and critical habitat, 4% ground, 40 m clear of every twin building, and no mapped rule failed. Mapped as archaeologically sensitive and in the Very High fire zone: survey and review before any siting."
+   },
+   "type": "estate_home",
+   "model": "l63-sg-01-octave-hearth-house",
+   "name": "Octave Hearth House (L63-SG-01)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-sg-01-octave-hearth-house.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-sg-01-octave-hearth-house-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=octave-hearth-house",
+   "footprint": [
+    23.4,
+    23.4
+   ],
+   "height": 9.3,
+   "turn": 0,
+   "label": "Concept",
+   "source": "Lemuria Worlds Sacred Collection, conceptual (worlds/sacred/manifest.json; lemuria-worlds PR #35)"
   }
  ]
 }
