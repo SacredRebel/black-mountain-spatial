@@ -13,10 +13,11 @@ export const inLayer = (layer, x, y) => layer.some(f => f.g === 'poly' && f.c.so
 export const clearance = (T, x, y, w) => Math.min(...T.buildings.map(o => Math.hypot(o.x - x, o.y - y) - Math.hypot(o.w, o.d) / 2 - w / Math.SQRT2));
 export const nearestBuilding = (T, x, y) => T.buildings.reduce((m, o) => Math.hypot(o.x - x, o.y - y) < Math.hypot(m.x - x, m.y - y) ? o : m);
 
-/** Hard exclusions and the rule screen for one square site; returns {ok, why, screen}. */
-export function checkSite(T, heightAt, x, y, w, row){
+/** Hard exclusions and the rule screen for one square site; returns {ok, why, screen}.
+ *  `within(x, y)` says where to look; by default among the territory-A estates (SG-01). */
+export function checkSite(T, heightAt, x, y, w, row, within = (px, py) => nearestBuilding(T, px, py).territory === 'A'){
   const L = T.layers, b = {x, y, rot: 0, type: row.type}, P = footprint(b, w, w);
-  if (nearestBuilding(T, x, y).territory !== 'A') return {ok: false, why: 'not among the territory-A estates'};
+  if (!within(x, y)) return {ok: false, why: 'not among the territory-A estates'};
   if (P.concat([[x, y]]).some(([px, py]) => inLayer(L.landslides, px, py))) return {ok: false, why: 'on a mapped landslide or liquefaction zone'};
   if (P.concat([[x, y]]).some(([px, py]) => inLayer(L.critical_habitat, px, py))) return {ok: false, why: 'in mapped critical habitat'};
   if (clearance(T, x, y, w) < 0) return {ok: false, why: 'overlaps a twin building'};

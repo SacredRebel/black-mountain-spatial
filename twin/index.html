@@ -481,6 +481,7 @@ function dot(f, st){ const [a,b]=P(f.c); ox.beginPath(); ox.arc(a,b,st.r,0,7); o
 let scenIdx = 2;
 const SCN = T.scenarios.map(s=>s.id);
 const inScen = b => SCN.indexOf(b.scenario) <= scenIdx;
+const SITED = [];                                  // concepts on candidate sites (not twin buildings): trees, grass and the drawn ground keep off them
 function redrawOverlay(){
   ox.clearRect(0,0,OC.width,OC.height);
   for (const l of LAYERS){ if (!l.on) continue;
@@ -533,7 +534,7 @@ function setTree(i, shown){
   m.compose(treeP.set(sx, z + Hh*sc/2, sz), q, treeS.set(sc, Hh*sc, sc)); trunks.setMatrixAt(i, m);
 }
 function placeTrees(only){ // `only` = squares whose ground just changed
-  const blocked = T.buildings.filter(inScen); const grid = new Map(), cell=60;
+  const blocked = T.buildings.concat(SITED).filter(inScen); const grid = new Map(), cell=60;
   for (const b of blocked){ const r=Math.max(b.w,b.d)/2+6; for (let gx=Math.floor((b.x-r)/cell); gx<=Math.floor((b.x+r)/cell); gx++) for (let gy=Math.floor((b.y-r)/cell); gy<=Math.floor((b.y+r)/cell); gy++){ const k=gx+','+gy; (grid.get(k)||grid.set(k,[]).get(k)).push(b); } }
   const c = new THREE.Color();
   trees.forEach((t,i)=>{ if (only && !only.some(r=>t.x>=r.x&&t.x<=r.x+r.w&&t.y>=r.y&&t.y<=r.y+r.h)) return;
@@ -779,7 +780,7 @@ const near=(p,x,y,far)=>{ for (let i=0;i<p.length-1;i++){ const [x0,y0]=p[i], dx
 const onRoute=(x,y)=>near(T.walk_route.p,x,y,1.1);
 for (const d of T.drives){ const xs=d.p.map(p=>p[0]), ys=d.p.map(p=>p[1]); d.bb=[Math.min(...xs)-4,Math.min(...ys)-4,Math.max(...xs)+4,Math.max(...ys)+4]; }
 function onDrive(x,y){ for (const d of T.drives){ if (!d.mesh.visible || x<d.bb[0] || y<d.bb[1] || x>d.bb[2] || y>d.bb[3]) continue; if (near(d.p,x,y,3.2)) return true; } return false; }
-function onBuilding(x,y){ for (const b of T.buildings){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w || !inScen(b)) continue; const [u,v]=local(b,x,y); if (b.round? Math.hypot(u,v)<b.w/2+.9 : Math.abs(u)<b.w/2+.9 && Math.abs(v)<b.d/2+.9) return true; } return false; }
+function onBuilding(x,y){ for (const b of T.buildings.concat(SITED)){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w || !inScen(b)) continue; const [u,v]=local(b,x,y); if (b.round? Math.hypot(u,v)<b.w/2+.9 : Math.abs(u)<b.w/2+.9 && Math.abs(v)<b.d/2+.9) return true; } return false; }
 const nature = createNature({THREE, scene, S, heightAt:meshAt, sun, hemi, sky:skyDome, trees, compact:mobile, still:matchMedia('(prefers-reduced-motion:reduce)').matches, treeHidden:i=>trees[i].hit, hideFar:(i,on)=>setTree(i,!on),
   farChanged:()=>{ canopy.instanceMatrix.needsUpdate=trunks.instanceMatrix.needsUpdate=true; nearForest(true); }, bare:(x,y)=>onBuilding(x,y)||onDrive(x,y)||onRoute(x,y)||bench.bare(x,y), plantingOn:()=>bench.root.visible});
 nature.planting(PLANTING);
@@ -1252,6 +1253,8 @@ function pick(){
   const hits = ray.intersectObjects([bRoot, groundRoot, terrain, pinRoot, markers, markersFar], true);
   for (const h of hits){ if (h.object.userData.batch!==undefined && h.face){ const b=T.buildings[h.object.geometry.attributes.bidx.getX(h.face.a)]; if (!b || !inScen(b) || hideData[b.i*4]) continue;
       if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,b.id); return; } inspectBuilding(b); return; }
+    if (h.object.userData.sites){ const b=h.object.userData.sites[h.instanceId]; if (!b || !inScen(b) || !h.object.visible) continue;
+      if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,b.id); return; } inspectSite(b); return; }
     let o=h.object; while(o && !o.userData.b && !o.userData.site && !o.userData.note && !o.userData.v && o!==terrain) o=o.parent; if (!o) continue; { let q=h.object, ok=true; while(q){ if(!q.visible){ok=false;break;} q=q.parent; } if(!ok) continue; }
     if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,o.userData.b?.id); return; }
     if (o.userData.b){ if (!o.visible) continue; inspectBuilding(o.userData.b); return; }
@@ -1531,7 +1534,7 @@ function frame(now){
   } else { markers.visible=markersFar.visible=false; stepWalk(dt); nearForest(); nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   if (regions && !studySession){ const [ex,ey]=M(camera.position.x,camera.position.z); regions.update({x:ex,y:ey,z:camera.position.y}); }
   sound.update(dt, duskV, mode!=='fly'); if (burst.visible) burstTick(dt);
-  modelLOD(); const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); requestAnimationFrame(frame);
+  modelLOD(); conceptLOD(); const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
@@ -1610,7 +1613,7 @@ const placing=fetch('data/placements.json').then(r=>r.json()).then(({placements}
   if (row.site){ const s=row.site, [w,d]=row.footprint, c=Math.cos(s.rot), sn=Math.sin(s.rot), zs=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>meshAt(s.x+u*w/2*c-v*d/2*sn, s.y+u*w/2*sn+v*d/2*c));
     const b={id:s.id, type:row.type, label:row.name, territory:s.territory, territory_name:s.territory_name, scenario:s.scenario, x:s.x, y:s.y, rot:s.rot, w, d, pad_z:Math.max(...zs), base_z:Math.min(...zs), site:true};
     const g=new THREE.Group(), [sx,sz]=S(b.x,b.y); g.position.set(sx,b.pad_z,sz); g.rotation.y=b.rot; g.userData.site=b; b.g=g; bRoot.add(g); row.ids=[];
-    const ph=b.pad_z-b.base_z+.6, n=near.clone(), f=far.clone(), tag=label('Concept · candidate site · not placed',26,'#1b1406','rgba(230,192,74,.92)');
+    const ph=b.pad_z-b.base_z+.6, n=near.clone(), f=far.clone(), tag=label(STATUS,26,'#1b1406','rgba(230,192,74,.92)');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+1.4; tag.scale.multiplyScalar(2.2);
@@ -1623,6 +1626,39 @@ const placing=fetch('data/placements.json').then(r=>r.json()).then(({placements}
     g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); b.g.add(g);
     b.model={w,d,row,g,n,f,tag}; hide(b,true); placed.push(b); }
 }).catch(e=>console.warn('placement model missing, the block stays:',row.model,e.message))))).catch(e=>console.warn('placement list:',e.message));
+// L63-06: the rest of Mark's sacred collection on candidate sites (data/concept-sites.json, docs/master-plan/l63/site_collection_l63.mjs,
+// the SG-01 method). No 3D model yet, so each is a clean massing block of its footprint and height on a deep plinth: one instanced mesh
+// for the blocks and one for the plinths (two draws for all of them), a name tag near; its drawings and spec open from the card.
+const CAT_COL={sacred_residence:'#e8d6a8', luxury_estate:'#dcc6a2', eco_village:'#cdbd92', sanctuary:'#ece6d4', wellness:'#d2e2d6', community:'#dbcab2', agriculture:'#c8d6a6', landscape_pavilion:'#bccbb3'};
+const CAT_NAME={sacred_residence:'Sacred residence', luxury_estate:'Estate', eco_village:'Village home', sanctuary:'Sanctuary', wellness:'Wellness', community:'Community', agriculture:'Agriculture', landscape_pavilion:'Landscape pavilion'};
+const STATUS='Concept · candidate site · not surveyed, not permitted';
+function tag2(name, sub){ const size=26, c=document.createElement('canvas'), x=c.getContext('2d'), f1=`700 ${size}px Manrope,sans-serif`, f2=`600 ${size*.62|0}px Manrope,sans-serif`;
+  x.font=f1; const a=x.measureText(name).width; x.font=f2; const w=Math.ceil(Math.max(a, x.measureText(sub).width))+28; c.width=w; c.height=size*2+12;
+  x.fillStyle='rgba(230,192,74,.92)'; x.beginPath(); x.roundRect(0,0,w,c.height,10); x.fill(); x.fillStyle='#1b1406'; x.textBaseline='middle';
+  x.font=f1; x.fillText(name,14,size*.72); x.font=f2; x.fillText(sub,14,size*1.62);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t, depthTest:true, fog:false}));
+  sp.scale.set(w/c.height*2.4,2.4,1); return sp; }   // 2.4 m tall over the roof, like the SG-01 tag
+const concepts={list:[], blocks:null, plinths:null, tags:new THREE.Group()}; scene.add(concepts.tags);
+const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json()), placing]).then(([doc])=>{
+  const sites=doc.sites.filter(s=>!s.model_site || !placed.some(b=>b.id===s.model_site));   // SG-01: its block only when its model did not load
+  const n=sites.length, geo=new THREE.BoxGeometry(1,1,1).translate(0,.5,0), M4=new THREE.Matrix4(), Q=new THREE.Quaternion(), U=new THREE.Vector3(0,1,0), col=new THREE.Color();
+  const blocks=new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({roughness:.8, metalness:0}), n), plinths=new THREE.InstancedMesh(geo, plinthMat, n);
+  blocks.castShadow=blocks.receiveShadow=plinths.receiveShadow=true;
+  sites.forEach((s,i)=>{ const c=Math.cos(s.rot), sn=Math.sin(s.rot), zs=[], nu=Math.ceil(s.w/4), nv=Math.ceil(s.d/4);   // the ground every 4 m under it: the block stands on the highest, the plinth reaches below the lowest
+    for (let a=0;a<=nu;a++) for (let q=0;q<=nv;q++){ const u=(a/nu-.5)*s.w, v=(q/nv-.5)*s.d; zs.push(meshAt(s.x+u*c-v*sn, s.y+u*sn+v*c)); }
+    const pad=Math.max(...zs)+.05, base=Math.min(...zs), [sx,sz]=S(s.x,s.y); Q.setFromAxisAngle(U, s.rot);
+    const b={id:s.id, type:'concept', label:s.name, territory:s.territory, territory_name:s.territory_name, scenario:'phase1', x:s.x, y:s.y, rot:s.rot, w:s.w, d:s.d, pad_z:pad, base_z:base, site:true, concept:s,
+      model:{w:s.w, d:s.d, row:{site:{why:s.why}, model:s.asset_id+' '+s.name, footprint:[s.w,s.d], height:s.h, type:'concept', source:'the L63-06 sacred architecture collection (docs/master-plan/l63)'}}};
+    M4.compose(new THREE.Vector3(sx,pad,sz), Q, new THREE.Vector3(s.w,s.h,s.d)); blocks.setMatrixAt(i,M4); blocks.setColorAt(i, col.set(CAT_COL[s.category]||'#ddd'));
+    M4.compose(new THREE.Vector3(sx,base-2.4,sz), Q, new THREE.Vector3(s.w+1.2,pad-base+2.4,s.d+1.2)); plinths.setMatrixAt(i,M4);   // 2.4 m into the ground: no gap on any ground
+    const t=tag2(s.name, (s.early?'Early concept · ':'')+STATUS); t.position.set(sx,pad+s.h+2,sz); t.visible=false; concepts.tags.add(t); b.tag=t;
+    concepts.list.push(b); SITED.push(b);
+    const r=Math.max(s.w,s.d)*.71+2; for (let gi=Math.floor((s.x-r)/50);gi<=Math.floor((s.x+r)/50);gi++) for (let gj=Math.floor((s.y-r)/50);gj<=Math.floor((s.y+r)/50);gj++){ const k=gi*1000+gj; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } });
+  blocks.userData.sites=plinths.userData.sites=concepts.list; blocks.computeBoundingSphere(); plinths.computeBoundingSphere();
+  concepts.blocks=blocks; concepts.plinths=plinths; bRoot.add(blocks, plinths); placeTrees(); nature.refresh(); regions?.refresh();
+}).catch(e=>console.warn('concept sites:',e.message));
+function conceptLOD(){ if (!concepts.blocks) return; const on=inScen(concepts.list[0]); concepts.blocks.visible=concepts.plinths.visible=concepts.tags.visible=on; if (!on) return;
+  for (const b of concepts.list){ const dx=camera.position.x-b.tag.position.x, dz=camera.position.z-b.tag.position.z; b.tag.visible=dx*dx+dz*dz<260*260; } }
 // Discovery: the first time the walker reaches the lodge or a building with a placement, a burst of light, a chime and a card.
 // What was found is kept in this browser. shortcut: the list is fixed here, a placement row could carry it once there are more.
 const found=(()=>{try{return new Set([].concat(JSON.parse(localStorage.getItem('twin.found')||'[]')));}catch(e){return new Set();}})(), BN=90, burstV=new Float32Array(BN*3);
@@ -1648,8 +1684,10 @@ function modelCard(b){ const m=b.model, c=document.createElement('div'); c.class
   return c; }
 // A candidate site's card: the screen, why the spot was suggested, and the walk-in in Lemuria Worlds.
 function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
-  $('b-ins').innerHTML=`<h2 data-guide-object="${esc(b.id)}">${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} · candidate site, not placed</div><div class="card"><p class="small">${esc(row.site.why)}</p><p class="small">Conceptual design study: not surveyed, engineered, georeferenced, acquired or entitled; not permit-ready.</p></div>`;
+  $('b-ins').innerHTML=`<h2 data-guide-object="${esc(b.id)}">${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} · ${b.concept?esc(CAT_NAME[b.concept.category]||'')+' · ':''}${b.concept?.early?'<span class="chip">early concept</span> ':''}${STATUS}</div><div class="card"><p class="small">${esc(row.site.why)}</p>${b.concept?`<p class="small">${b.concept.w} × ${b.concept.d} m, ${b.concept.h} m high, ${b.concept.levels} level${b.concept.levels>1?'s':''}, ${b.concept.rooms} room${b.concept.rooms===1?'':'s'}. Shown as a massing block: no 3D model yet.</p>`:''}<p class="small">Conceptual design study: not surveyed, engineered, georeferenced, acquired or entitled; not permit-ready.</p></div>`;
   $('b-ins').append(modelCard(b));
+  if (b.concept){ const d=document.createElement('div'), f='../docs/master-plan/l63/'+b.concept.folder+'/'; d.className='card';
+    d.innerHTML=`<h3>Mark's drawings and spec</h3><p class="small">${[['A-100.svg','Plans, section, elevation'],['A-500.svg','Materials, structure, reviews'],['spec-l63.json','Spec'],['plan-l63.dxf','Plan DXF']].map(([n,t])=>`<a class="btn" target="_blank" rel="noopener" href="${esc(f+n)}">${t}</a>`).join(' ')}</p>`; $('b-ins').append(d); }
   if (/^https:\/\/lemuria-worlds\.vercel\.app\//.test(row.worlds||'')){ const a=document.createElement('a'); a.className='btn'; a.id='b-worlds'; a.href=row.worlds; a.textContent='Walk inside in Lemuria Worlds'; $('b-ins').append(a); }
   showTab('ins'); }
 // the walk's shaders compile while the map is still being looked at, not on the first step: compileAsync for the colours, then
@@ -1674,7 +1712,7 @@ function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=lef
   if (!b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); } setTimeout(()=>buildInsides(left), 40); }
 setTimeout(()=>Promise.race([placing,new Promise(r=>setTimeout(r,6000))]).then(()=>{ if (mode!=='fly'||studySession) return; if (scenIdx>=2) bench.build(); const kinds=new Map(); for (const b of T.buildings) if (b.enterable && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b); buildInsides([...kinds.values()]); }), 1200); setTimeout(callPerson, 1200);
 requestAnimationFrame(frame);
-window.__twin = {get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;lookedAt=performance.now();}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
+window.__twin = {concepts, conceptsReady, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;lookedAt=performance.now();}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys};
 }
 </script>
 </body>
