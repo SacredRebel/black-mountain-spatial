@@ -1300,7 +1300,7 @@ function enterBuilding(b){
 }
 function exitBuilding(silent){
   if (!inside) return; const b=inside; inside=null; floorN=0; $('floor').style.display='none';
-  if (!silent){ const c=Math.cos(b.rot), s=Math.sin(b.rot), v=-(b.round?b.w/2:b.d/2)-3; walkPos={x:b.x-v*s, y:b.y+v*c, z:0}; walkPos.z=groundAt(walkPos.x,walkPos.y).z; yaw=face=b.rot+Math.PI+1.1; arm=9; vel.x=vel.y=0; }   // look along the front: straight ahead, the wall leaves the camera no room behind you
+  if (!silent){ const c=Math.cos(b.rot), s=Math.sin(b.rot), v=-(b.round?b.w/2:b.d/2)-3; walkPos={x:b.x-v*s, y:b.y+v*c, z:0}; walkPos.z=groundAt(walkPos.x,walkPos.y).z; yaw=face=b.rot+Math.PI+1.1; snapRig(rig); vel.x=vel.y=0; }   // look along the front: straight ahead, the wall leaves the camera no room behind you
 }
 function renderFloor(){
   const b=inside; if (!b){ $('floor').style.display='none'; return; }
