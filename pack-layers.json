@@ -95,7 +95,7 @@
        89,
        170
       ],
-      "label": "15\u201330 %"
+      "label": "15–30 %"
      },
      {
       "value": 30,
@@ -1171,7 +1171,7 @@
        235,
        200
       ],
-      "label": "5\u201340 ha upslope"
+      "label": "5–40 ha upslope"
      },
      {
       "value": 2,
@@ -1181,7 +1181,7 @@
        220,
        230
       ],
-      "label": "40\u2013200 ha"
+      "label": "40–200 ha"
      },
      {
       "value": 3,
@@ -1235,7 +1235,7 @@
        255,
        255
       ],
-      "label": "arrival lot \u2192 ceremonial bench walk"
+      "label": "arrival lot → ceremonial bench walk"
      }
     ]
    }
@@ -1323,7 +1323,7 @@
        74,
        255
       ],
-      "label": "Phase 1 \u00b7 Foundation (Tier 1)"
+      "label": "Phase 1 · Foundation (Tier 1)"
      },
      {
       "value": "phase2",
@@ -1333,7 +1333,7 @@
        60,
        255
       ],
-      "label": "Phase 2 \u00b7 Expansion (Tier 2)"
+      "label": "Phase 2 · Expansion (Tier 2)"
      },
      {
       "value": "phase3",
@@ -1343,7 +1343,421 @@
        122,
        255
       ],
-      "label": "Phase 3 \u00b7 Full vision (Tier 3)"
+      "label": "Phase 3 · Full vision (Tier 3)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "boundary",
+   "label": "Ranch boundary (63 parcels, not surveyed)",
+   "group": "land",
+   "kind": "geojson",
+   "path": "boundary.geojson",
+   "style_by": "id",
+   "bounds_lnglat": [
+    -119.243073,
+    34.405842,
+    -119.181605,
+    34.442538
+   ],
+   "z": 30,
+   "opacity_default": 1.0,
+   "units": "acres",
+   "authority": "county",
+   "evidence": "measured",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "ranch-part-1",
+      "rgba": [
+       255,
+       215,
+       106,
+       255
+      ],
+      "label": "Main body, 3,364 ac"
+     },
+     {
+      "value": "ranch-part-2",
+      "rgba": [
+       255,
+       215,
+       106,
+       255
+      ],
+      "label": "Detached part, 1.3 ac"
+     },
+     {
+      "value": "ranch-part-3",
+      "rgba": [
+       255,
+       215,
+       106,
+       255
+      ],
+      "label": "Detached part, 0.6 ac"
+     }
+    ]
+   }
+  },
+  {
+   "id": "circulation",
+   "label": "Existing roads, tracks and boundary crossings",
+   "group": "access",
+   "kind": "geojson",
+   "path": "circulation.geojson",
+   "style_by": "kind",
+   "bounds_lnglat": [
+    -119.246283,
+    34.403465,
+    -119.179466,
+    34.444985
+   ],
+   "z": 31,
+   "opacity_default": 1.0,
+   "units": "m, %",
+   "authority": "OpenStreetMap contributors / Microsoft, ODbL 1.0, via Overture Maps",
+   "evidence": "mapped",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "track",
+      "rgba": [
+       255,
+       217,
+       160,
+       255
+      ],
+      "label": "Track"
+     },
+     {
+      "value": "local road",
+      "rgba": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "label": "Local road"
+     },
+     {
+      "value": "service road",
+      "rgba": [
+       230,
+       230,
+       230,
+       255
+      ],
+      "label": "Service road"
+     },
+     {
+      "value": "trail",
+      "rgba": [
+       201,
+       224,
+       154,
+       255
+      ],
+      "label": "Trail"
+     },
+     {
+      "value": "highway",
+      "rgba": [
+       255,
+       242,
+       176,
+       255
+      ],
+      "label": "Highway (outside the ranch)"
+     },
+     {
+      "value": "unknown",
+      "rgba": [
+       187,
+       187,
+       187,
+       255
+      ],
+      "label": "Unclassified"
+     },
+     {
+      "value": "boundary crossing",
+      "rgba": [
+       122,
+       59,
+       18,
+       255
+      ],
+      "label": "Boundary crossing, access unverified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "existing_buildings",
+   "label": "Existing buildings seen from the air",
+   "group": "land",
+   "kind": "geojson",
+   "path": "existing-buildings.geojson",
+   "style_by": "authority",
+   "bounds_lnglat": [
+    -119.204537,
+    34.428365,
+    -119.185363,
+    34.4355
+   ],
+   "z": 32,
+   "opacity_default": 1.0,
+   "units": "m2",
+   "authority": "OpenStreetMap contributors / Microsoft, ODbL 1.0, via Overture Maps",
+   "evidence": "mapped",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "Microsoft ML Buildings+OpenStreetMap",
+      "rgba": [
+       255,
+       127,
+       80,
+       255
+      ],
+      "label": "In both sources"
+     },
+     {
+      "value": "Microsoft ML Buildings",
+      "rgba": [
+       255,
+       154,
+       112,
+       255
+      ],
+      "label": "Detected from imagery"
+     },
+     {
+      "value": "OpenStreetMap",
+      "rgba": [
+       255,
+       176,
+       138,
+       255
+      ],
+      "label": "Mapped by hand"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ridges_valleys",
+   "label": "Ridges and valleys",
+   "group": "terrain",
+   "kind": "geojson",
+   "path": "landforms.geojson",
+   "style_by": "kind",
+   "bounds_lnglat": [
+    -119.24295,
+    34.405963,
+    -119.181788,
+    34.441451
+   ],
+   "z": 21,
+   "opacity_default": 1.0,
+   "units": "m",
+   "authority": "derived",
+   "evidence": "modelled",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "ridge",
+      "rgba": [
+       255,
+       179,
+       107,
+       255
+      ],
+      "label": "Ridge"
+     },
+     {
+      "value": "valley",
+      "rgba": [
+       127,
+       185,
+       255,
+       255
+      ],
+      "label": "Valley"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zones",
+   "label": "Land-use zones (proposal)",
+   "group": "proposal",
+   "kind": "geojson",
+   "path": "zones.geojson",
+   "style_by": "zone",
+   "bounds_lnglat": [
+    -119.243073,
+    34.405842,
+    -119.181605,
+    34.442538
+   ],
+   "z": 24,
+   "opacity_default": 1.0,
+   "units": "acres",
+   "authority": "proposal",
+   "evidence": "derived",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "conservation",
+      "rgba": [
+       95,
+       174,
+       90,
+       255
+      ],
+      "label": "Conservation"
+     },
+     {
+      "value": "residential",
+      "rgba": [
+       230,
+       192,
+       74,
+       255
+      ],
+      "label": "Residential"
+     },
+     {
+      "value": "agricultural",
+      "rgba": [
+       183,
+       201,
+       76,
+       255
+      ],
+      "label": "Agricultural"
+     },
+     {
+      "value": "hospitality",
+      "rgba": [
+       224,
+       122,
+       159,
+       255
+      ],
+      "label": "Hospitality"
+     },
+     {
+      "value": "community",
+      "rgba": [
+       111,
+       179,
+       255,
+       255
+      ],
+      "label": "Community"
+     },
+     {
+      "value": "production and energy",
+      "rgba": [
+       176,
+       140,
+       255,
+       255
+      ],
+      "label": "Production and energy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "waterscape",
+   "label": "Water, by status",
+   "group": "water",
+   "kind": "geojson",
+   "path": "waterscape.geojson",
+   "style_by": "kind",
+   "bounds_lnglat": [
+    -119.242885,
+    34.408811,
+    -119.182625,
+    34.441464
+   ],
+   "z": 26,
+   "opacity_default": 1.0,
+   "units": "acres, m",
+   "authority": "USFWS / OpenStreetMap contributors / proposal",
+   "evidence": "mixed: see each feature",
+   "legend": {
+    "type": "categories",
+    "categories": [
+     {
+      "value": "pond",
+      "rgba": [
+       47,
+       143,
+       255,
+       255
+      ],
+      "label": "Existing pond"
+     },
+     {
+      "value": "watercourse",
+      "rgba": [
+       70,
+       180,
+       255,
+       255
+      ],
+      "label": "Existing course, flow unknown"
+     },
+     {
+      "value": "level surface",
+      "rgba": [
+       220,
+       220,
+       220,
+       255
+      ],
+      "label": "Unidentified flat"
+     },
+     {
+      "value": "tank",
+      "rgba": [
+       255,
+       158,
+       216,
+       255
+      ],
+      "label": "Proposed tank"
+     },
+     {
+      "value": "pool",
+      "rgba": [
+       255,
+       158,
+       216,
+       255
+      ],
+      "label": "Proposed pool"
+     },
+     {
+      "value": "boathouse",
+      "rgba": [
+       255,
+       158,
+       216,
+       255
+      ],
+      "label": "Proposed boathouse"
      }
     ]
    }
@@ -1353,7 +1767,7 @@
   "parcels": "CSV study table, not geometry",
   "imagery": "streamed XYZ tiles, never committed",
   "terrain (tiles)": "terrarium pyramid the world walks on; hillshade display is the drawable",
-  "maps": "JPEG plans for documents, not georeferenced overlays (bounds are the frame AOI \u00b1 legend strip)",
+  "maps": "JPEG plans for documents, not georeferenced overlays (bounds are the frame AOI ± legend strip)",
   "models": "empty at v0.1"
  },
  "pack_aliases": {

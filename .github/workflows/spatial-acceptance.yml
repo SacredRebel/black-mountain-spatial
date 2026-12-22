@@ -23,6 +23,8 @@ jobs:
         run: node --test tests/v17-explorer-model.test.mjs tests/v20-b2-*.test.mjs
       - name: Existing B1 asset preflight and async lifecycle suite
         run: node tests/v20-asset-preflight.test.mjs
+      - name: Living earth ground, registry and place finding
+        run: node --test tests/l63-*.test.mjs
       - name: Parse inline ES modules
         shell: bash
         run: |
@@ -59,6 +61,9 @@ jobs:
       - name: Real browser smoke (software GPU and mobile viewport)
         run: |
           PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/spatial-evidence" node tests/spatial-browser-smoke.mjs
+      - name: Living earth in a real browser
+        run: |
+          PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/spatial-evidence" node tests/l63-living-earth-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

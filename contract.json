@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "pack_version": "0.3.0",
+ "pack_version": "0.4.0",
  "generator": "scripts/pack_manifest.py",
  "what": "Minimum a consumer can rely on without reading pack source.",
  "semver": {
@@ -208,6 +208,24 @@
    "rooms"
   ],
   "rot": "radians, counter-clockwise from east; local width along rot, door on the local -depth side",
-  "scenarios_cumulative": true
+  "scenarios_cumulative": true,
+  "regions": {
+   "manifest": "twin/data/regions.json",
+   "heights": "RGB PNG rows north to south with one spare cell on every side; z = region.z[level] + (R*256 + G) * quantum",
+   "levels": {
+    "1": "5 m cells",
+    "2": "2 m cells"
+   }
+  }
+ },
+ "structures": {
+  "file": "structure-registry.json",
+  "uid": "bmr:structure:<id>, never reused or changed",
+  "approval": "null until the architecture lane records one"
+ },
+ "destination": {
+  "file": "destination.json",
+  "schema": "bmr-destination/1",
+  "spec": "docs/destination-discovery.md"
  }
 }

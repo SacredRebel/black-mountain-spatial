@@ -33,6 +33,11 @@ the second is the ground the world walks on. Structures come when the owner says
 | `drainage.geojson` · `walkable.geojson` | derived | 2026-12-06 | modelled D8 streams (5 ha +); roads and private streets with grade, and the arrival → ceremonial bench walk |
 | `sites.geojson` · `structures.geojson` · `scenarios.json` | **proposal** | 2026-12-06 | one site per territory; conceptual massing and access drives per scenario; the four scenarios with metrics and assumptions |
 | `twin/` | derived / proposal | 2026-12-06 | the walkable twin and its bundle (`docs/twin.md`) |
+| `boundary.geojson` · `zones.geojson` | county / **proposal** | 2026-12-22 | the 63 rings dissolved, with checks and the acreage finding; the territories grouped by proposed use |
+| `circulation.geojson` · `existing-buildings.geojson` | OpenStreetMap / Microsoft, ODbL | 2026-12-22 | existing roads and tracks with lidar grades and boundary crossings; 14 existing footprints. Not field checked |
+| `landforms.geojson` · `waterscape.geojson` | derived / mixed | 2026-12-22 | ridges and valleys from lidar; water with a status on every feature |
+| `structure-registry.json` | **proposal** | 2026-12-22 | the 199 structure records: identity, ground check, design status, conflicts. None approved |
+| `destination.json` | derived | 2026-12-22 | how this land describes itself to a finder (`docs/destination-discovery.md`) |
 | `edits.geojson` | **owner** | — | empty: corrections applied on top of the record, in the sulphur-mountain-world grammar |
 | `parcels.csv` | county / derived | 2026-09-27 | the 74-column per-parcel study table plus program letter |
 | `analysis/grids/` | derived | 2026-09-27 | 5 m grids in the pack frame: dem, slope, aspect, hillshade, landforms, benches — uint16 PNG + sidecar (+ npz for dem, slope, landforms, benches) |
@@ -53,6 +58,7 @@ but this repository.
 land as recorded and three future scenarios (by right, by CUP, by General Plan amendment), enter every
 proposed building, read what governs any spot, and leave notes for the community. Serve the repository
 (`python -m http.server`) and open `/twin/`. How it is built and what it does not claim: `docs/twin.md`.
+The lidar ground, living layers and structure registry: `docs/l63-living-earth-engine.md`.
 
 ## How the layers rank
 

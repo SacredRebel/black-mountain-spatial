@@ -16,6 +16,9 @@ script, not surveyed, not engineered, not entitled.
     python scripts/check_pack.py        # green
     python -m http.server 8000          # then open http://localhost:8000/twin/
 
+Since 0.4.0 the heights and drape come from `scripts/l63/`. After `build_twin.py`, run the steps in
+`docs/l63-living-earth-engine.md` again or the old heights come back.
+
 three.js 0.170.0 loads from jsDelivr and the font loads from Google Fonts. The standalone viewer stores notes locally; the optional Claude artifact integration is a separate environment. The page needs WebGL.
 
 ## What you can do
@@ -25,6 +28,8 @@ three.js 0.170.0 loads from jsDelivr and the font loads from Google Fonts. The s
 | **Fly over** | Drag to pan, right-drag or two fingers to orbit, wheel or pinch to zoom. Territory letters A–R float over their anchors; click one for its program. |
 | **Walk** | `V` or the Walk button. Click the view to steer with the mouse (or drag), `W A S D` / arrows to move, `Shift` to run, `Q`/`R` to turn. On a phone: the joystick moves, dragging looks. Heights follow the ground; buildings and interior walls are solid. |
 | **Guided walk** | The 1.46 km least-cost walk from the arrival lot on SR-150 to the ceremonial bench (G): 125 m of climb, no step steeper than 29.5 %. |
+| **Places** | Search areas, viewpoints, existing features, concept structures and unplaced designs. Links work: `?place=b105`. |
+| **Preview a design** | On 72 records, *Preview the drawn design here* shows the drawn exterior at true size with its floor plan. Not assigned, not approved. |
 | **Go to…** | Nine stops: arrival lot, ceremonial bench, Founders Estates, studio bench, market farm, the pond, the retreat bench, Lion Canyon gardens, the ridge chalets. The minimap jumps anywhere. |
 | **Scenarios** | `1`–`4` or the bar at the top. Each includes the one before it. Buildings, access drives, trees cleared for them and the metrics change together. |
 | **Enter a building** | Walk up to a front door (`E` or tap the prompt), or Inspect → *Walk inside*. Rooms are laid out from the building's program with labels and furniture blocks; two- and three-storey buildings have level buttons. |
