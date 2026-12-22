@@ -762,7 +762,7 @@ day.adoptAll(nature.root,{cast:false});
 const markers = new THREE.Group(); scene.add(markers);
 const markersFar = new THREE.Group(); scene.add(markersFar);
 const markStyle = map => map?['#1b1406','rgba(230,192,74,.92)']:['#ffffff','rgba(18,26,22,.5)'];
-function buildMarkers(map){ for (const r of [markers,markersFar]){ for (const o of r.children){ o.material.map.dispose(); o.material.dispose(); } r.clear(); } const [ink,bg]=markStyle(map);
+function buildMarkers(map){ for (const r of [markers,markersFar]){ const old=[...r.children]; setTimeout(()=>{ for (const o of old){ o.material.map.dispose(); o.material.dispose(); } }, 15000); r.clear(); } const [ink,bg]=markStyle(map);
 for (const v of T.vision){ if (v.x==null) continue; const [a,c]=S(v.x,v.y), z=hAt(v.x,v.y)+40;
   const s=label(v.letter+' · '+v.name, map?30:26, ink, bg); s.position.set(a,z,c); s.material.sizeAttenuation=false; s.scale.set(s.userData.aspect*.024,.024,1); s.userData.v=v; markers.add(s);
   const f=label(v.letter, map?34:28, ink, bg); f.position.set(a,z,c); f.material.sizeAttenuation=false; f.scale.set(f.userData.aspect*(map?.03:.022),map?.03:.022,1); f.userData.v=v; markersFar.add(f); } }
@@ -776,11 +776,13 @@ function baseEdge(x, y){ // height on the page mesh exactly as its triangles dra
   if (a+b<=1){ const A=h(i,j); return A+(B-A)*b+(C-A)*a; } const D=h(i+1,j+1); return D+(C-D)*(1-b)+(B-D)*(1-a);
 }
 const inRegion = (r, x, y) => x>=r.x && x<=r.x+r.w && y>=r.y && y<=r.y+r.h;
+// compileAsync looks at every material again later and fails on one already thrown away, so old pieces are released after a pause
+const later = old => setTimeout(()=>old.traverse(o=>{ if (o.isInstancedMesh) o.dispose(); else if (o.isMesh){ o.geometry.dispose(); o.material.dispose(); } }), 15000);
 function reseat(list){ // things that lie on the ground follow it; buildings keep their recorded pads
   placeTrees(list);
   const lay=(mesh, off)=>{ const p=mesh.geometry.attributes.position; let hit=false; for (let k=0;k<p.count;k++){ const [x,y]=M(p.getX(k),p.getZ(k)); if (list.some(r=>inRegion(r,x,y))){ p.setY(k,hAt(x,y)+off); hit=true; } } if (hit){ p.needsUpdate=true; mesh.geometry.computeVertexNormals(); mesh.geometry.computeBoundingSphere(); } };
   for (const d of T.drives){ if (d.lying){ lay({geometry:d.lying}, .05); lay({geometry:d.flat}, .35); } else lay(d.mesh, .35); }
-  for (const b of T.buildings) if (b.gm && list.some(r=>inRegion({x:r.x-60,y:r.y-60,w:r.w+120,h:r.h+120},b.x,b.y))){ groundRoot.remove(b.gm); b.gm.traverse(o=>{ if (o.isInstancedMesh) o.dispose(); else if (o.isMesh){ o.geometry.dispose(); o.material.dispose(); } }); b.gm=groundPiece(b); b.gm.visible=inScen(b); groundRoot.add(b.gm); }
+  for (const b of T.buildings) if (b.gm && list.some(r=>inRegion({x:r.x-60,y:r.y-60,w:r.w+120,h:r.h+120},b.x,b.y))){ groundRoot.remove(b.gm); later(b.gm); b.gm=groundPiece(b); b.gm.visible=inScen(b); groundRoot.add(b.gm); }
   for (const g of pinRoot.children) g.position.y=hAt(g.userData.note.x,g.userData.note.y);
 }
 if (REGIONS?.schema==='bm-ground-regions/1' && REGIONS.property===T.id) regions = createRegions({THREE, manifest:REGIONS, baseURL:'data/', decode:heights, scene, material:tmat, toScene:S, width:TR.width, height:TR.height, baseEdge, grade, onChange:reseat, phone:light});
