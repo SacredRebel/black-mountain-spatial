@@ -1,7 +1,7 @@
 # L63-06: Lemuria sacred architecture and complete sanctuary
 
 Architecture lane (L06). Sixty new concept designs, a whole-ranch landscape concept, and handoffs to L08, L02 and L10.
-**Concept design only:** nothing is placed, permit-ready, engineered or structurally certified. Paul keeps integration authority.
+**Concept design only:** nothing is placed, permit-ready, engineered or structurally certified. The owner keeps integration authority.
 L58, L59, L60 and L61 files are not changed. Founder-selected architecture and the Oak lineages are listed, never redrawn.
 
 ## What is here

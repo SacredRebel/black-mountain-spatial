@@ -1,7 +1,7 @@
 # Adopting the L61 component library in the Lemuria World Builder
 
 Status: PROPOSAL for the Worlds owner. Nothing here has been applied to the lemuria-worlds checkout, and no
-decision is made on the questions marked OPEN. Paul retains integration authority.
+decision is made on the questions marked OPEN. the owner retains integration authority.
 
 ## What this is
 `lemuria-components.mjs` is data plus pure functions. It has no dependencies, no state, no renderer and no

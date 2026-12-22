@@ -1,6 +1,6 @@
 # L61: architecture for a living Earth civilization
 
-L06 architecture lane. Concept design for founder review. Nothing here is approved, placed, permitted or engineered. Paul keeps integration authority. L58, L59 and L60 files are unchanged.
+L06 architecture lane. Concept design for founder review. Nothing here is approved, placed, permitted or engineered. The owner keeps integration authority. L58, L59 and L60 files are unchanged.
 
 ## What is new
 

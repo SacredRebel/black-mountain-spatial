@@ -7,7 +7,7 @@ from plan_l63 import Design, plan_data, LEVEL_Z
 from kit_l63 import area, centroid
 HERE = Path(__file__).resolve().parent
 J = lambda p: json.loads(Path(p).read_text()); H = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
-COMMON_DO_NOT = ["place, rotate or scale any asset onto the terrain (L02 sites, Paul integrates)", "present any render or film as an approved, permitted or engineered design",
+COMMON_DO_NOT = ["place, rotate or scale any asset onto the terrain (L02 sites, the owner integrates)", "present any render or film as an approved, permitted or engineered design",
                  "make healing, energetic or medical claims for any building or garden", "use Indigenous or religious symbols, or model the White Buffalo Temple (consultation only)",
                  "overwrite or restyle founder-selected architecture or the Oak lineages (D1 open)", "change setting-out ratios, radii or angles"]
 SLOPE = {"sacred_residence": 15, "luxury_estate": 20, "eco_village": 10, "sanctuary": 10, "wellness": 12, "community": 8, "agriculture": 8, "landscape_pavilion": 30}
@@ -44,7 +44,7 @@ def main():
                            still=rel({"hero": "render-hero.jpg", "interior": "render-interior.jpg", "elev": "elevation-south.jpg"}[k])))
         l10.append(dict(asset_id=c["aid"], name=c["name"], logline=c["function"], shots=sh, mood=c["exterior"], on_screen_label="Concept design · not placed · L63-06",
                         narration_limits=["describe geometry, materials, light and landscape", "no healing or medical claims", "say 'concept' and 'proposed', never 'approved' or 'built'"]))
-    base = dict(revision="L63", source="L63-06 architecture lane (L06)", status=B.STATUS, integration_authority="Paul (per lemuria-life#33)", do_not=COMMON_DO_NOT,
+    base = dict(revision="L63", source="L63-06 architecture lane (L06)", status=B.STATUS, integration_authority="the owner (per lemuria-life#33)", do_not=COMMON_DO_NOT,
                 frame="metres; plan X east, Y north, Z up; glTF Y-up = (x, z, -y); every asset at its own local origin")
     (HERE / "handoff-l08-l63.json").write_text(json.dumps(dict(schema="bm-arch-handoff/2", extension="l63", consumer="L08 Codex (Blender modelling and rendering)", **base,
         first=["L63-SG-01 Octave Hearth House", "L63-SG-09 Ring House"], first_rule="One genuine house before expansion (L61-00); founder chooses (L63-D27).",
