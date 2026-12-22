@@ -27,6 +27,8 @@ three.js 0.170.0 loads from jsDelivr and the font loads from Google Fonts. The s
 |---|---|
 | **Fly over** | Drag to pan, right-drag or two fingers to orbit, wheel or pinch to zoom. Territory letters A–R float over their anchors; click one for its program. |
 | **Walk** | `V` or the Walk button. Click the view to steer with the mouse (or drag), `W A S D` / arrows to move, `Shift` to run, `Q`/`R` to turn. On a phone: the joystick moves, dragging looks. Heights follow the ground; buildings and interior walls are solid. |
+| **Play on foot** | `C` (or the camera button) steps through five views: behind, close, first person, cinematic, drone. `Space` jumps (twice in the air), `X` dashes, `Shift` sprints, `Ctrl` crouches. Phones get jump, sprint, dash and camera buttons. Footsteps and wind; the sound button mutes. |
+| **Concept sites** | The 60 L63-06 sacred-architecture concepts as massing blocks on candidate sites in their program territories (phase 1 and later). Each card shows why the spot was suggested, its size and Mark's drawings. *Concept · candidate site · not surveyed, not permitted.* |
 | **Guided walk** | The 1.46 km least-cost walk from the arrival lot on SR-150 to the ceremonial bench (G): 125 m of climb, no step steeper than 29.5 %. |
 | **Places** | Search areas, viewpoints, existing features, concept structures and unplaced designs. Links work: `?place=b105`. |
 | **Preview a design** | On 72 records, *Preview the drawn design here* shows the drawn exterior at true size with its floor plan. Not assigned, not approved. |
@@ -80,6 +82,22 @@ each tier of the vision would put where, and what it would cost the land.
 | `twin/data/drape.jpg` | derived cartography: WHR vegetation × hillshade, NWI wetlands, modelled drainage, ponds, roads. No imagery |
 | `drainage.geojson`, `walkable.geojson`, `sites.geojson`, `structures.geojson`, `scenarios.json` | the pack layers behind it (B4, B1, B6, B8 first passes) |
 | `scripts/build_twin.py`, `scripts/twin_manifest.py` | the generators |
+
+### The realistic view
+| File | What it does |
+|---|---|
+| `twin/aerial.mjs`, `twin/aerial-worker.mjs` | Streams the USGS aerial photograph at run time. Nothing is stored; the credit shows while it is on. |
+| `twin/nature.mjs` | Measured trees and shrubs, pond, ground texture, the mountains around. |
+| `twin/walk-nature.mjs` | Close to the walker: grass, stones, and the planted oaks of the retreat bench concept. Its own sun and random trees were retired when the two were joined. |
+| `twin/daylight.mjs` | Sun position, sky, shadows, haze. |
+| `twin/data/trees.bin`, `ground.jpg`, `cover.jpg`, `far.png`, `nature.json` | Built by `scripts/l63/build_nature.py`. |
+
+What is measured and what is not:
+- **Measured:** where trees stand, their height and crown width (lidar, 2018), the shape of the land, and the photograph.
+- **Inferred:** tree species, bark, leaves and grass. The photograph and the lidar are from different years, so a tree may have gone or grown.
+- **Not inspected:** the existing buildings are plain blocks at lidar height on their mapped outlines.
+- **Concept only:** materials, windows and roofs on proposed buildings are illustration, not a design or an approval.
+- The pictures use a fixed April sun and are not a shadow study.
 
 ### Reading scenario and water counts
 

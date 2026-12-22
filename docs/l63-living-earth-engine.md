@@ -89,6 +89,15 @@ production drawings.
 
 Do not run `scripts/build_twin.py` on its own afterwards: it writes the old heights back.
 
+The realistic view (needs `laspy[lazrs]` and `scikit-image`; about 6 minutes, 230 million lidar points):
+
+```
+export BMR_TMP=/tmp/bmr
+python3 scripts/l63/fetch_canopy.py
+python3 scripts/l63/fetch_nature.py
+python3 scripts/l63/build_nature.py
+```
+
 ## Tool plan
 
 | need | chosen | why | fallback |

@@ -23,16 +23,18 @@ export function sampleTile(t, x, y){
   return t.z0 + t.q*((H[k]*(1-b)+H[k+1]*b)*(1-a) + (H[k+t.nx]*(1-b)+H[k+t.nx+1]*b)*a);
 }
 
+const FLARE = .25;
 export function createRegions({THREE, manifest, baseURL, decode, scene, material, toScene, width, height, baseEdge, grade, onChange, phone, fetchFn=fetch}){
   const M = manifest, size = M.size, budget = phone?BUDGET.phone:BUDGET.desktop, byId = new Map(M.regions.map(r=>[r.id,r])), at = (c,r) => c<0||r<0||c>=M.cols||r>=M.rows?null:M.regions[r*M.cols+c];
   const root = new THREE.Group(); scene.add(root);
   const tiles = new Map(), busy = new Map(), failed = new Map(); let want = new Map(), last = -1e9, fetched = 0, enabled = true;
   const mask = new Uint8Array(M.cols*M.rows*4), maskTex = new THREE.DataTexture(mask, M.cols, M.rows, THREE.RGBAFormat); maskTex.needsUpdate = true;
-  const detail = material.clone(); detail.onBeforeCompile = material.onBeforeCompile; detail.customProgramCacheKey = material.customProgramCacheKey;
+  const detail = material.clone(); detail.onBeforeCompile = material.onBeforeCompile; detail.customProgramCacheKey = material.customProgramCacheKey; if (material.defines) detail.defines = {...material.defines}; // clone() leaves these behind
+  // the page mesh reaches 30 cm under a square whose neighbour is not loaded, so rounding cannot open a hairline between them
   { const before = material.onBeforeCompile, key = material.customProgramCacheKey();
     material.onBeforeCompile = (sh, r) => { before(sh, r); sh.uniforms.regionMask = {value:maskTex};
       sh.fragmentShader = 'uniform sampler2D regionMask;\n' + sh.fragmentShader.replace('#include <map_fragment>',
-        `{ vec2 rp = vMapUv*vec2(${width.toFixed(1)}, ${height.toFixed(1)}); if (rp.x<${M.extent[0].toFixed(1)} && rp.y<${M.extent[1].toFixed(1)} && texelFetch(regionMask, ivec2(rp/${size.toFixed(1)}), 0).r > .5) discard; }\n#include <map_fragment>`); };
+        `{ vec2 rp = vMapUv*vec2(${width.toFixed(1)}, ${height.toFixed(1)}); if (rp.x<${M.extent[0].toFixed(1)} && rp.y<${M.extent[1].toFixed(1)} && min(texelFetch(regionMask, ivec2(max(rp-.3,0.)/${size.toFixed(1)}), 0).r, texelFetch(regionMask, ivec2((rp+.3)/${size.toFixed(1)}), 0).r) > .5) discard; }\n#include <map_fragment>`); };
     material.customProgramCacheKey = () => key+'-regions'; material.needsUpdate = true; }
 
   const setMask = (r, on) => { mask[(r.r*M.cols+r.c)*4] = on?255:0; maskTex.needsUpdate = true; };
@@ -63,11 +65,11 @@ export function createRegions({THREE, manifest, baseURL, decode, scene, material
     const put = (k, i, j) => { const x=r.x+j*cell, y=r.y+r.h-i*cell, [sx,sz]=toScene(x,y), c=(i+1)*t.nx+j+1, dx=(H[c+1]-H[c-1])*t.q/(2*cell), dy=(H[c-t.nx]-H[c+t.nx])*t.q/(2*cell), l=1/Math.hypot(dx,1,dy);
       pos[k*3]=sx; pos[k*3+1]=t.z0+t.q*H[c]; pos[k*3+2]=sz; nor[k*3]=-dx*l; nor[k*3+1]=l; nor[k*3+2]=dy*l; uv[k*2]=x/width; uv[k*2+1]=y/height; };
     for (let i=0;i<ny;i++) for (let j=0;j<nx;j++) put(i*nx+j, i, j);
-    t.rim.forEach((k, s) => put(nx*ny+s, (k/nx)|0, k%nx));
+    t.rim.forEach((k, s) => { const i=(k/nx)|0, j=k%nx, q=(nx*ny+s)*3; put(nx*ny+s, i, j); pos[q] += FLARE*((j===nx-1)-(j===0)); pos[q+2] += FLARE*((i===ny-1)-(i===0)); }); // leaning out a little, the skirt also covers a hairline seen from straight above
     let o=0; for (let i=0;i<ny-1;i++) for (let j=0;j<nx-1;j++){ const a=i*nx+j,b=a+1,c=a+nx,d=c+1; idx[o++]=a;idx[o++]=c;idx[o++]=b;idx[o++]=b;idx[o++]=c;idx[o++]=d; }
     for (let s=0;s<t.rim.length-1;s++){ const a=t.rim[s],b=t.rim[s+1],c=nx*ny+s,d=c+1; idx[o++]=a;idx[o++]=b;idx[o++]=c;idx[o++]=b;idx[o++]=d;idx[o++]=c; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3)); g.setAttribute('normal', new THREE.BufferAttribute(nor,3)); g.setAttribute('uv', new THREE.BufferAttribute(uv,2)); g.setIndex(new THREE.BufferAttribute(idx,1)); g.computeBoundingSphere();
-    t.mesh = new THREE.Mesh(g, detail); t.mesh.userData.region = r.id; return t;
+    t.mesh = new THREE.Mesh(g, detail); t.mesh.userData.region = r.id; t.mesh.receiveShadow = true; return t;
   }
   const around = r => { const out=[]; for (let c=-1;c<2;c++) for (let q=-1;q<2;q++) if (c||q){ const n=at(r.c+c, r.r+q), t=n&&tiles.get(n.id); if (t) out.push(t); } return out; };
   let dirty = [], flushAt = 0;
@@ -78,8 +80,10 @@ export function createRegions({THREE, manifest, baseURL, decode, scene, material
     try { const res = await fetchFn(baseURL+M.path.replace('{level}', level).replace('{id}', id), {signal:abort.signal}); if (!res.ok) throw Error(res.status);
       const H = await decode(await res.arrayBuffer()); fetched++; if ((want.get(id)||0)===level) swap(r, build(r, level, H)); failed.delete(key);
     } catch (e) { if (!abort.signal.aborted) failed.set(key, performance.now()); }
-    finally { busy.delete(id); }
+    finally { busy.delete(id); pump(); }
   }
+  function pump(now=performance.now()){ if (!enabled) return; // the next square starts as soon as one lands, whatever the frame rate
+    for (const [id, level] of want){ if (busy.size>=budget.parallel) break; if (busy.has(id) || tiles.get(id)?.level===level) continue; const f = failed.get(id+'/'+level); if (f && now-f<15000) continue; void load(id, level); } }
   return {
     root,
     at(x, y){ const r = x>=0&&y>=0&&x<M.extent[0]&&y<M.extent[1] ? at(Math.floor(x/size), Math.floor(y/size)) : null, t = r&&tiles.get(r.id); return t?sampleTile(t, x, y):null; },
@@ -89,8 +93,9 @@ export function createRegions({THREE, manifest, baseURL, decode, scene, material
       want = planRegions(M.regions, eye, budget, new Map([...tiles].map(([k,t])=>[k,t.level])));
       for (const [id, b] of busy) if (want.get(id)!==b.level) b.abort.abort();
       for (const id of [...tiles.keys()]) if (!want.has(id)) swap(byId.get(id), null);
-      for (const [id, level] of want){ if (busy.size>=budget.parallel) break; if (busy.has(id) || tiles.get(id)?.level===level) continue; const f = failed.get(id+'/'+level); if (f && now-f<15000) continue; void load(id, level); }
+      pump(now);
     },
+    setMap(t){ detail.map = t; },
     refresh(){ for (const t of tiles.values()) fill(t); },     // after a scenario change: other pads are showing
     stop(){ enabled=false; want=new Map(); for (const b of busy.values()) b.abort.abort(); for (const id of [...tiles.keys()]) swap(byId.get(id), null); },
     get stats(){ let fine=0; for (const t of tiles.values()) fine += t.level===2; return {held:tiles.size, fine, mid:tiles.size-fine, wanted:want.size, loading:busy.size, fetched, failed:failed.size, settled:!busy.size && [...want].every(([k,l])=>tiles.get(k)?.level===l)}; },

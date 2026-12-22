@@ -130,12 +130,12 @@ export function createNature(host) {
     fields.push(f); return f;
   }
   const patch = (x, y) => { const f = (a, b) => rand(a, b, 77), u = x / 19, v = y / 19, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j; return (f(i, j) * (1 - a) + f(i + 1, j) * a) * (1 - b) + (f(i, j + 1) * (1 - a) + f(i + 1, j + 1) * a) * b; };
-  const straw = (c, x, y, k) => { const p = patch(x, y); return c.setRGB(.60 + k * .10 - p * .06, .47 + k * .08 - p * .01, .235 + k * .05 - p * .03); };
+  const straw = (c, x, y, k) => { const p = patch(x, y); c.setRGB(.60 + k * .10 - p * .06, .47 + k * .08 - p * .01, .235 + k * .05 - p * .03); const q = host.tone?.(x, y); if (q) { const g = 1.5 + k * .5; c.setRGB(c.r * .45 + q.r * g, c.g * .45 + q.g * g, c.b * .45 + q.b * g); } return c; };
   { const near = compact ? 9 : 14, far = compact ? 28 : 46;
     field({ geo: tuft(THREE, 10, .24, 1), material: plant({}, near, .07, 'g1', false, 1.6), cell: compact ? .5 : .44, radius: near, keep: (x, y) => .5 + patch(x, y) * .5, size: (i, j) => .3 + rand(i, j, 21) * .3, colour: straw, seed: 1 });
     field({ geo: tuft(THREE, 10, .5, 2), material: plant({}, far, .05, 'g2', false, 1.1), cell: compact ? 1.1 : 1, radius: far, keep: (x, y) => .45 + patch(x, y) * .55, size: (i, j) => .5 + rand(i, j, 22) * .35, colour: straw, seed: 11 });
     field({ geo: stone(THREE, 3), material: plant({}, 45, 0, 'st', true), cell: 5.5, radius: 45, keep: () => .3, size: (i, j) => .06 + rand(i, j, 23) ** 4 * .42, colour: (c, x, y, k) => c.setRGB(.5 + k * .12, .46 + k * .1, .39 + k * .08), seed: 31, shadow: true });
-    field({ geo: shrub(THREE, compact ? 90 : 150, 5), material: plant({}, compact ? 60 : 95, .012, 'sh', false, .12), cell: 8.5, radius: compact ? 60 : 95, keep: (x, y) => patch(x + 400, y) > .55 ? .55 : .1, size: (i, j) => .75 + rand(i, j, 24) * .9, colour: (c, x, y, k) => k > .6 ? c.setRGB(.30, .33, .20) : c.setRGB(.24 + k * .06, .27 + k * .05, .12), seed: 41, shadow: true }); }
+  }
 
   // ---- trees: full near the walker, lumps further out, the map's own blocks beyond
   const leafMat = plant({ map: sprigTexture(THREE), alphaTest: .42 }, 0, .0016, 'leaf'), solidMat = plant({}, 0, .0016, 'in', true), woodMat = plant({}, 0, .0004, 'wood', true), farMat = plant({}, 0, .0008, 'far', true);
@@ -160,42 +160,15 @@ export function createNature(host) {
     midMesh.count = mid; chapMesh.count = chap; for (const m of [midMesh, chapMesh]) m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true; host.farChanged();
   }
 
-  // ---- light: a low sun from the west, one shadow square that travels with the walker, and a sky that ends in the haze
-  const sunDir = new THREE.Vector3(-.80, .47, -.42).normalize(), HAZE = new THREE.Color('#dccdb0'), sun = host.sun, hemi = host.hemi, fly = { pos: sun.position.clone(), color: sun.color.clone(), intensity: sun.intensity, sky: hemi.color.clone(), ground: hemi.groundColor.clone(), hemi: hemi.intensity, fog: scene.fog.color.clone() };
-  const span = compact ? 22 : 30, map = compact ? 1024 : 1536; scene.add(sun.target);
-  Object.assign(sun.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 1, far: 260 }); sun.shadow.mapSize.set(map, map); sun.shadow.bias = -.00025; sun.shadow.normalBias = .04; sun.shadow.autoUpdate = false;
-  // the sun always casts: switching that on at the first step recompiled every lit shader (a 1 s freeze). From the air the map is redrawn once with nothing in reach, so it shades nothing.
-  sun.castShadow = true;
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(19000, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { uSun: { value: sunDir }, uHaze: { value: HAZE }, uTime: U.uTime, uGrain: U.uGrain },
-    vertexShader: 'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `varying vec3 d; uniform vec3 uSun,uHaze; uniform float uTime; uniform sampler2D uGrain;
-void main(){ vec3 n=normalize(d); float h=max(0.,n.y), s=max(0.,dot(n,uSun));
-  vec3 c=mix(uHaze,vec3(.50,.62,.72),smoothstep(.0,.22,h)); c=mix(c,vec3(.17,.33,.55),smoothstep(.12,.85,h));
-  vec2 q=n.xz/(h+.12); float a=texture2D(uGrain,q*.055+uTime*.0004).g*.62+texture2D(uGrain,q*.17-uTime*.0003).g*.38; float cl=smoothstep(.52,.74,a)*smoothstep(.03,.2,h)*.55; c=mix(c,vec3(.98,.90,.78),cl);
-  c+=vec3(1.,.72,.38)*(pow(s,5.)*.16+pow(s,60.)*.28)*smoothstep(.0,.12,h+.03)+vec3(1.,.9,.7)*smoothstep(.9992,.9996,s)*3.;
-  gl_FragColor=vec4(c,1.);
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-}` })); dome.visible = false; dome.renderOrder = -1; scene.add(dome);
-  const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), sunDir).normalize(), up = new THREE.Vector3().crossVectors(sunDir, right);
-  let turn = 0, active = false;
-  function light(on) {
-    dome.visible = on; host.sky.visible = !on; sun.shadow.needsUpdate = true; U.uWalk.value = on ? 1 : 0;
-    sun.color.set(on ? '#ffd9a3' : fly.color); sun.intensity = on ? 3.2 : fly.intensity; hemi.color.set(on ? '#c6d6e6' : fly.sky); hemi.groundColor.set(on ? '#a08762' : fly.ground); hemi.intensity = on ? 2.3 : fly.hemi;
-    scene.fog.color.copy(on ? HAZE : fly.fog); if (!on) { sun.position.copy(fly.pos); sun.target.position.set(0, 0, 0); sun.target.updateMatrixWorld(); }
-  }
+  let active = false;   // sun, shadows, haze and sky come from daylight.mjs
   return {
     root, planting(list) { planted = list; },
-    setActive(on) { if (on === active) return; active = on; root.visible = on; light(on); if (!on) { for (const i of swapped) host.hideFar(i, false); swapped = []; trunks = []; host.farChanged(); } tx = null; },
+    setActive(on) { if (on === active) return; active = on; root.visible = on; U.uWalk.value = on ? 1 : 0; if (!on) { for (const i of swapped) host.hideFar(i, false); swapped = []; trunks = []; host.farChanged(); } tx = null; },
     /** After a phase change: other buildings, other hidden trees. */
     refresh() { swapped = []; tx = null; for (const f of fields) f.reset(); },
     trunk(x, y) { for (const [a, b, r] of trunks) if (Math.abs(x - a) < r && Math.hypot(x - a, y - b) < r) return true; return false; },
     update(x, y, z, dt) {
       if (!active) return; if (!host.still) U.uTime.value += dt; const [sx, sz] = S(x, y); U.uEye.value.set(sx, z, sz); let work = 2500; for (const f of fields) if (work > 0) work -= f.update(x, y, work);   // a fresh field is planted over a few frames, not in one long one if (tx === null || Math.hypot(x - tx, y - ty) > 9) placeTrees(x, y);
-      // the shadow square moves in whole texels, otherwise every edge would crawl
-      const px = span * 2 / map, c = P.set(sx, z, sz), a = Math.round(c.dot(right) / px) * px, b = Math.round(c.dot(up) / px) * px, along = c.dot(sunDir);
-      if (turn++ % 2 === 0) { sun.target.position.copy(right).multiplyScalar(a).addScaledVector(up, b).addScaledVector(sunDir, along); sun.position.copy(sun.target.position).addScaledVector(sunDir, 130); sun.target.updateMatrixWorld(); sun.shadow.needsUpdate = true; }
-      dome.position.set(sx, z, sz);
     },
     /** Grain and dry colours on the ground near the walker; the recorded picture stays what it is further out and from the air. */
     terrainPatch(sh) {

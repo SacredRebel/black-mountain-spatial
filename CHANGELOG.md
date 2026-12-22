@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased (L63 realistic view, merged with the play kit and the sacred collection)
+- Merged into one page: the realistic view (land, trees, sun, sky, shadows) and main's play kit (five cameras, jump, dash, sprint, phone buttons, sound) and the 60 L63-06 sacred concepts. Concept blocks, plinths and placed models are lit by the day's shadows; trees are hidden under concept sites as under buildings.
+- 60 concepts of the L63-06 collection on candidate sites (`twin/data/concept-sites.json`, `docs/master-plan/l63/site_collection_l63.mjs`): 51 inside the program territory the collection gives each, 9 on the nearest territory that passes the land checks (M, N and O are almost all mapped landslide), each labelled "Concept · candidate site · not surveyed, not permitted".
+- Twin play kit: five camera views, double jump, dash, sprint and crouch, phone buttons, footsteps and wind.
+- Twin: real aerial photograph on the ground and on the mountains around, streamed from USGS by the viewer's browser and never stored here. Without it the page shows a modelled ground.
+- 216,192 trees and shrubs placed from the 2018 lidar returns, with recorded height and crown width. Species are inferred from height and greenness.
+- Sun, sky, shadows, haze, grass, pond water and building materials; four times of day, plus "Study map" for the earlier coloured view.
+- "Save picture" writes a 4K image with its concept status and sources printed on it.
+- Light mode for phones and for computers without a graphics card (`?quality=max` or `?quality=light` to choose). Ground squares now load without waiting for a frame.
+
 ## 0.4.0 — 2026-12-22 (L63 living earth)
 - Ground: twin heights and drape rebuilt from the USGS 2018 1 m lidar (they sat about 6 m off, with invented fill at the edges); 130 squares streamed at 5 m and 2 m. No structure moved.
 - New layers: `boundary`, `circulation`, `existing-buildings`, `landforms`, `zones`, `waterscape`, each feature with its status.
