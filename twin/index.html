@@ -1528,13 +1528,13 @@ const placing=fetch('data/placements.json').then(r=>r.json()).then(({placements}
 }).catch(e=>console.warn('placement model missing, the block stays:',row.model,e.message))))).catch(e=>console.warn('placement list:',e.message));
 // Discovery: the first time the walker reaches the lodge or a building with a placement, a burst of light, a chime and a card.
 // What was found is kept in this browser. shortcut: the list is fixed here, a placement row could carry it once there are more.
-const found=new Set(JSON.parse(localStorage.getItem('twin.found')||'[]')), BN=90, burstV=new Float32Array(BN*3);
+const found=(()=>{try{return new Set([].concat(JSON.parse(localStorage.getItem('twin.found')||'[]')));}catch(e){return new Set();}})(), BN=90, burstV=new Float32Array(BN*3);
 const burst=new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(BN*3),3)), new THREE.PointsMaterial({color:'#ffd77a', size:.6, map:canvasTex((g,n)=>{ const r=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2); r.addColorStop(0,'#fff'); r.addColorStop(.35,'rgba(255,255,255,.5)'); r.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=r; g.fillRect(0,0,n,n); },32), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, fog:false}));
 burst.frustumCulled=false; burst.visible=false; burst.t=0; scene.add(burst);
 function discover(){ if (inside) return;
   for (const b of [T.buildings.find(b=>b.id==='b057'), ...placed]){ if (!b || !inScen(b) || found.has(b.label)) continue;
     const [u,v]=local(b,walkPos.x,walkPos.y), w=b.model?.w ?? b.w, d=b.model?.d ?? b.d; if (Math.abs(u)>w/2+8 || Math.abs(v)>d/2+8) continue;
-    found.add(b.label); localStorage.setItem('twin.found', JSON.stringify([...found])); sound.chime(); say(`Found: ${b.label}, Concept · not permitted`, 5000);
+    found.add(b.label); try{ localStorage.setItem('twin.found', JSON.stringify([...found])); }catch(e){} sound.chime(); say(`Found: ${b.label}, Concept · not permitted`, 5000);
     const [bx,bz]=S(b.x,b.y), y0=meshAt(b.x,b.y)+(b.model?.row.height ?? 6)*.6, pos=burst.geometry.attributes.position;
     for (let i=0;i<BN;i++){ const th=Math.random()*6.28, ph=Math.acos(Math.random()*2-1), r=.5+Math.random()*2, sp=1.5+Math.random()*3.5;
       pos.setXYZ(i, bx+Math.sin(ph)*Math.cos(th)*r, y0+Math.cos(ph)*r*.6, bz+Math.sin(ph)*Math.sin(th)*r);
@@ -1563,7 +1563,8 @@ function warmWalk(){
   burst.visible=true; burst.position.set(sx,meshAt(ax,ay),sz);
   for (const b of placed){ const m=b.model; m.g.visible=m.n.visible=m.f.visible=true; m.g.traverse(o=>{ if (o.frustumCulled){ o.frustumCulled=false; culled.push(o); } }); }   // every placed model, near and far copy, whatever the phase shown
   // on the screen itself, one pixel of it: a render target would compile other variants (its colour space), and the next frame paints over the pixel
-  sun.shadow.needsUpdate=true; renderer.setScissorTest(true); renderer.setScissor(0,0,1,1); renderer.render(scene,camera); renderer.setScissorTest(false); renderer.setScissor(0,0,innerWidth,innerHeight);   // with the shadow pass, so its depth shaders are ready too; three keeps the pixel's scissor after a shadow pass, so the rectangle goes back to the whole screen for (const o of empty) o.count=0; for (const o of culled) o.frustumCulled=true; for (const b of kinds.values()) b.det.visible=false; visitor.position.copy(at); on(false); burst.visible=false; burst.position.set(0,0,0);
+  sun.shadow.needsUpdate=true; renderer.setScissorTest(true); renderer.setScissor(0,0,1,1); renderer.render(scene,camera); renderer.setScissorTest(false); renderer.setScissor(0,0,innerWidth,innerHeight);   // with the shadow pass, so its depth shaders are ready too; three keeps the pixel's scissor after a shadow pass, so the rectangle goes back to the whole screen
+  for (const o of empty) o.count=0; for (const o of culled) o.frustumCulled=true; for (const b of kinds.values()) b.det.visible=false; visitor.position.copy(at); on(false); burst.visible=false; burst.position.set(0,0,0);
 }
 // the insides are built a kind at a time while the map is idle (each takes a few ms), then compiled and drawn once
 function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=left.pop(); if (!b) return renderer.compileAsync(scene,camera).then(warmWalk);

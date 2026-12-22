@@ -4,7 +4,7 @@
 const PENTA = [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3];
 
 export function createSound() {
-  let ctx = null, master = null, noise = null, wind = null, leaves = null, crickets = null, muted = localStorage.getItem('twin.sound') === 'off', t = 0;
+  let ctx = null, master = null, noise = null, wind = null, leaves = null, crickets = null, muted = (()=>{ try { return localStorage.getItem('twin.sound') === 'off'; } catch (e) { return false; } })(), t = 0;
   const bed = (type, freq, q, gain) => { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
     s.buffer = noise; s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = gain; s.connect(f).connect(g).connect(master); s.start(); return g; };
   // a cricket is a short sine at its pitch, pulsed in chirps; a few at different pitches and sides make a field
@@ -26,7 +26,7 @@ export function createSound() {
         }
       } catch { ctx = null; }
     },
-    setMuted(m) { muted = m; localStorage.setItem('twin.sound', m ? 'off' : 'on'); if (master) master.gain.value = m ? 0 : .6; },
+    setMuted(m) { muted = m; try { localStorage.setItem('twin.sound', m ? 'off' : 'on'); } catch (e) {} if (master) master.gain.value = m ? 0 : .6; },
     /** dusk 0 (midday) … 1 (evening): crickets come in as the light goes. Off the ground (flying) the bed fades out. */
     update(dt, dusk, on = true) {
       if (!ctx) return; t += dt; const a = on ? 1 : 0;
