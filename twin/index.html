@@ -1651,7 +1651,7 @@ const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json
       model:{w:s.w, d:s.d, row:{site:{why:s.why}, model:s.asset_id+' '+s.name, footprint:[s.w,s.d], height:s.h, type:'concept', source:'the L63-06 sacred architecture collection (docs/master-plan/l63)'}}};
     M4.compose(new THREE.Vector3(sx,pad,sz), Q, new THREE.Vector3(s.w,s.h,s.d)); blocks.setMatrixAt(i,M4); blocks.setColorAt(i, col.set(CAT_COL[s.category]||'#ddd'));
     M4.compose(new THREE.Vector3(sx,base-2.4,sz), Q, new THREE.Vector3(s.w+1.2,pad-base+2.4,s.d+1.2)); plinths.setMatrixAt(i,M4);   // 2.4 m into the ground: no gap on any ground
-    const t=tag2(s.name, (s.early?'Early concept · ':'')+STATUS); t.position.set(sx,pad+s.h+2+s.h*Math.max(s.w,s.d)/60,sz);   // higher over big, tall blocks, so the front edge never hides it from a walker 25 m off t.visible=false; concepts.tags.add(t); b.tag=t;
+    const t=tag2(s.name, (s.early?'Early concept · ':'')+STATUS); t.position.set(sx,pad+s.h+2+s.h*Math.max(s.w,s.d)/60,sz); /* higher over big, tall blocks, so the front edge never hides it from a walker 25 m off */ t.visible=false; concepts.tags.add(t); b.tag=t;
     concepts.list.push(b); SITED.push(b);
     const r=Math.max(s.w,s.d)*.71+2; for (let gi=Math.floor((s.x-r)/50);gi<=Math.floor((s.x+r)/50);gi++) for (let gj=Math.floor((s.y-r)/50);gj<=Math.floor((s.y+r)/50);gj++){ const k=gi*1000+gj; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } });
   blocks.userData.sites=plinths.userData.sites=concepts.list; blocks.computeBoundingSphere(); plinths.computeBoundingSphere();
