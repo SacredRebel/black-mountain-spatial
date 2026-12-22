@@ -45,7 +45,8 @@ try { for (const phone of [false, true]){
     assert.ok(Math.max(-fit.lo[0], fit.hi[0]) <= fit.w / 2 + .3 && Math.max(-fit.lo[1], fit.hi[1]) <= fit.d / 2 + .3, JSON.stringify(fit)); assert.ok(Math.abs(fit.base) < .05 && fit.over < .3 && fit.tris > 100000, JSON.stringify(fit));
     await look(40, 78, 30); await picture('entrance');
     // 4. Its card says what it is and leads inside.
-    await page.evaluate(() => { const b = __twin.placed.find(q => q.id === 's-l65-oak'); __twin.inspectPoint(b.x, b.y); });
+    const [cx, cy] = await page.evaluate(() => { const t = __twin, b = t.placed.find(q => q.id === 's-l65-oak'), v = b.g.position.clone(); v.y += 6; v.project(t.camera); const r = t.renderer.domElement.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; });
+    await (phone ? page.touchscreen.tap(cx, cy) : page.mouse.click(cx, cy)); await page.waitForFunction(() => /Oak Sanctuary/.test(document.querySelector('#b-ins').textContent), null, {timeout: 15000});
     const card = await page.locator('#b-ins').textContent(); assert.match(card, /Oak Sanctuary/); assert.match(card, /Concept · candidate site · not surveyed, not permitted/); assert.match(card, /not the R10 Blender file/); assert.equal(await page.locator('#b-worlds').getAttribute('href'), row.worlds);
     // 5. When the large file never comes, the light copy stays.
     lost = true; await open(); await look(-8, -88, 24); await page.waitForTimeout(4000); s = await state(); assert.ok(s.asked && s.far && !s.near, JSON.stringify(s));
