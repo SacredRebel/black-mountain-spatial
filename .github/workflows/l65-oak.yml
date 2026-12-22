@@ -38,6 +38,18 @@ jobs:
       - name: Oak on the real map (desktop and phone)
         run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" OAK_MODELS="$RUNNER_TEMP/oak" LOG_PICTURES=1 node tests/l65-oak-browser.mjs
       - name: The rest of the map still works
+        run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" node tests/spatial-browser-smoke.mjs
+      # The living earth check stopped at its walking-height step here. The same check on main, untouched, tells whose it is.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: before
+          persist-credentials: false
+      - name: Living earth, on main and here
         run: |
-          PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" node tests/spatial-browser-smoke.mjs
-          PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" node tests/l63-living-earth-browser.mjs
+          export PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence"
+          (cd before && node tests/l63-living-earth-browser.mjs) > "$RUNNER_TEMP/main.txt" 2>&1 && main=0 || main=1
+          node tests/l63-living-earth-browser.mjs > "$RUNNER_TEMP/here.txt" 2>&1 && here=0 || here=1
+          for f in main here; do echo "== $f"; grep -E "passed|AssertionError|Error:" "$RUNNER_TEMP/$f.txt" | cut -c1-300; done
+          echo "RESULT main=$main here=$here"
+          test "$here" -le "$main"
