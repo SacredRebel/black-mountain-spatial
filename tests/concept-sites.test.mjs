@@ -33,8 +33,24 @@ test('each site passes the map\'s land checks on the real terrain, inside its te
     const bad = k.screen.filter(r => r[1] === 'fail' && r[0] !== 'Height 25 ft');
     assert.deepEqual(bad.map(r => r[0]), [], s.asset_id);
     assert.ok(onRanch(T.layers, s.x, s.y));
-    assert.ok(s.slope <= 25, s.asset_id + ' slope ' + s.slope);
+    assert.ok(s.slope < 33.3, s.asset_id + ' slope ' + s.slope);   // the county's line; 15% then 25% are tried first
     assert.ok(k.clear >= 20, s.asset_id + ' is ' + k.clear.toFixed(1) + ' m from a twin building');
+  }
+});
+
+test('each concept sits in its own program territory, near its kind of building where the twin has one', () => {
+  for (const s of S){
+    const c = C.find(q => q.asset_id === s.asset_id);
+    if (s.model_site) continue;                              // SG-01 on Mark's own site
+    if (s.asked_territory){                                  // only when its territory has no land-checked spot, and the card says so
+      assert.equal(s.asked_territory, c.territory, s.asset_id);
+      assert.match(s.why, /its program territory, has no spot that passes the land checks/, s.asset_id);
+    } else assert.equal(s.territory, c.territory, s.asset_id);
+    assert.equal(s.near, c.nearest_registered);
+    if (s.near_on_map){
+      const b = T.buildings.find(q => q.id === s.near_on_map.id);
+      assert.ok(b && Math.abs(Math.hypot(b.x - s.x, b.y - s.y) - s.near_on_map.m) < 1, s.asset_id);
+    }
   }
 });
 
