@@ -81,6 +81,21 @@ each tier of the vision would put where, and what it would cost the land.
 | `drainage.geojson`, `walkable.geojson`, `sites.geojson`, `structures.geojson`, `scenarios.json` | the pack layers behind it (B4, B1, B6, B8 first passes) |
 | `scripts/build_twin.py`, `scripts/twin_manifest.py` | the generators |
 
+### The realistic view
+| File | What it does |
+|---|---|
+| `twin/aerial.mjs`, `twin/aerial-worker.mjs` | Streams the USGS aerial photograph at run time. Nothing is stored; the credit shows while it is on. |
+| `twin/nature.mjs` | Trees, shrubs, grass, pond, ground texture, and the mountains around. |
+| `twin/daylight.mjs` | Sun position, sky, shadows, haze. |
+| `twin/data/trees.bin`, `ground.jpg`, `cover.jpg`, `far.png`, `nature.json` | Built by `scripts/l63/build_nature.py`. |
+
+What is measured and what is not:
+- **Measured:** where trees stand, their height and crown width (lidar, 2018), the shape of the land, and the photograph.
+- **Inferred:** tree species, bark, leaves and grass. The photograph and the lidar are from different years, so a tree may have gone or grown.
+- **Not inspected:** the existing buildings are plain blocks at lidar height on their mapped outlines.
+- **Concept only:** materials, windows and roofs on proposed buildings are illustration, not a design or an approval.
+- The pictures use a fixed April sun and are not a shadow study.
+
 ### Reading scenario and water counts
 
 `scenarios[].adds` is the requested programme; `placed_adds` is the actual grouping of modelled structures, including any solar placement fallback. Neither is approved siting. Phase 1's ten-estate ambition does not establish ten legal building lots. Today counts only modelled features; missing existing buildings are not zero real buildings. `well_inventory` separates point-in-parcel registry counts from the 10 m grid-mask candidates used by modelled routing. Active registry status does not establish an operational well, yield, or water rights. Derived drainage has unknown flow regime; it is not a permanent stream inventory. The `sites.geojson` bench acreage is a parent-patch attribute, not the usable acreage of a territory.

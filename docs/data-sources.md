@@ -27,6 +27,8 @@ layer appear in `parcels.csv`.
 
 - **USGS 3DEP** — `https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage`
   · 5 m F32 export in EPSG:3310 for the grids; EPSG:3857 exports per zoom for the terrain tiles.
+- **USGS 3DEP lidar point cloud** `USGS_LPC_CA_SoCal_Wildfires_B3_2018_LAS_2019` (public EPT bucket), and the 1 arc-second DEM for the mountains around.
+- **Sentinel-2** L2A scenes of 2024-04-02 and 2024-08-13 (Copernicus open licence) — greenness only; the scenes are not committed.
 - **USDA NAIP** via USGS National Map — `https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer`
   (basemap of the study maps; streamed, not committed) and
   `https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer` (XYZ fallback for the world).
