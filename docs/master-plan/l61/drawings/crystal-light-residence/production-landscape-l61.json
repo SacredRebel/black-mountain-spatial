@@ -1,0 +1,14185 @@
+{
+ "schema": "bm-arch-landscape/1",
+ "revision": "L61",
+ "id": "bm-l61/landscape/crystal-light-residence",
+ "name": "Crystal Light Residence gardens",
+ "intent": "A hexagonal lattice carries the light-court idea outdoors. A 4.8 m limestone avenue climbs to the front door between two honeycomb gardens (silver foliage and a hex pool to the west, a hex kitchen garden to the east); behind the great room a hexagonal court with a pool and vine pergola; hex-packed orchards run east and west. The light court keeps its 9 x 9 m paving and 6 x 6 m water mirror (50 mm). Concept study; no site assumed.",
+ "authority": "L60 plan study; founder review D2 / D4 open; unplaced",
+ "status": "concept design for review; not approved, placed, permitted or engineered",
+ "frame": "package or estate local, m, Z up, front = -Y; glTF = (x, z, -y); not georeferenced; level ground assumed",
+ "extent_m": [
+  -62,
+  -54,
+  62,
+  34
+ ],
+ "arrival_m": [
+  1.1,
+  -52.5,
+  0.0
+ ],
+ "buildings": [
+  {
+   "id": "bm-l60/estate/crystal-light-residence",
+   "production": "l60/drawings/estates/crystal-light-residence/house/production-l60.json",
+   "offset_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "elements": [
+  {
+   "id": "LD-crystal-light-residence-D25",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     0.03,
+     -11.261
+    ],
+    [
+     2.16,
+     -11.261
+    ],
+    [
+     2.16,
+     -12.861
+    ],
+    [
+     0.03,
+     -12.861
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 3.41,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "LD-crystal-light-residence-D26",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     4.904,
+     9.923
+    ],
+    [
+     1.004,
+     9.923
+    ],
+    [
+     1.004,
+     11.523
+    ],
+    [
+     4.904,
+     11.523
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 6.24,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "LD-crystal-light-residence-D27",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     10.833,
+     -6.456
+    ],
+    [
+     10.833,
+     -4.956
+    ],
+    [
+     12.433,
+     -4.956
+    ],
+    [
+     12.433,
+     -6.456
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 2.4,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "M1",
+   "kind": "meadow",
+   "name": "Native meadow",
+   "poly_m": [
+    [
+     -62,
+     -54
+    ],
+    [
+     62,
+     -54
+    ],
+    [
+     62,
+     34
+    ],
+    [
+     -62,
+     34
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.4,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "native-meadow",
+     "cover": 1.0
+    }
+   ],
+   "net_area_m2": 8464.1,
+   "area_m2": 10912.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-LC",
+   "kind": "paving",
+   "name": "Light court floor",
+   "poly_m": [
+    [
+     -4.5,
+     -5.654
+    ],
+    [
+     4.5,
+     -5.654
+    ],
+    [
+     4.5,
+     3.346
+    ],
+    [
+     -4.5,
+     3.346
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "area_m2": 81.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "W-MIRROR",
+   "kind": "water",
+   "name": "Water mirror (50 mm)",
+   "poly_m": [
+    [
+     -3.0,
+     -4.154
+    ],
+    [
+     3.0,
+     -4.154
+    ],
+    [
+     3.0,
+     1.846
+    ],
+    [
+     -3.0,
+     1.846
+    ]
+   ],
+   "z0_m": -0.05,
+   "z1_m": -0.05,
+   "material": "water",
+   "depth_m": 0.05,
+   "area_m2": 36.0,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-LCH-1",
+   "kind": "paving",
+   "name": "Court hex tile",
+   "poly_m": [
+    [
+     -3.13,
+     -4.754
+    ],
+    [
+     -3.44,
+     -4.217
+    ],
+    [
+     -4.06,
+     -4.217
+    ],
+    [
+     -4.37,
+     -4.754
+    ],
+    [
+     -4.06,
+     -5.291
+    ],
+    [
+     -3.44,
+     -5.291
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stone-setts",
+   "area_m2": 1.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-LCH-2",
+   "kind": "paving",
+   "name": "Court hex tile",
+   "poly_m": [
+    [
+     4.37,
+     -4.754
+    ],
+    [
+     4.06,
+     -4.217
+    ],
+    [
+     3.44,
+     -4.217
+    ],
+    [
+     3.13,
+     -4.754
+    ],
+    [
+     3.44,
+     -5.291
+    ],
+    [
+     4.06,
+     -5.291
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stone-setts",
+   "area_m2": 1.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-LCH-3",
+   "kind": "paving",
+   "name": "Court hex tile",
+   "poly_m": [
+    [
+     -3.13,
+     2.446
+    ],
+    [
+     -3.44,
+     2.983
+    ],
+    [
+     -4.06,
+     2.983
+    ],
+    [
+     -4.37,
+     2.446
+    ],
+    [
+     -4.06,
+     1.909
+    ],
+    [
+     -3.44,
+     1.909
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stone-setts",
+   "area_m2": 1.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-LCH-4",
+   "kind": "paving",
+   "name": "Court hex tile",
+   "poly_m": [
+    [
+     4.37,
+     2.446
+    ],
+    [
+     4.06,
+     2.983
+    ],
+    [
+     3.44,
+     2.983
+    ],
+    [
+     3.13,
+     2.446
+    ],
+    [
+     3.44,
+     1.909
+    ],
+    [
+     4.06,
+     1.909
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stone-setts",
+   "area_m2": 1.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "S-LC-W",
+   "kind": "seat",
+   "name": "Court bench",
+   "poly_m": [
+    [
+     -4.35,
+     -2.4
+    ],
+    [
+     -3.85,
+     -2.4
+    ],
+    [
+     -3.85,
+     0.1
+    ],
+    [
+     -4.35,
+     0.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.45,
+   "material": "stone-seat",
+   "area_m2": 1.25,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "S-LC-E",
+   "kind": "seat",
+   "name": "Court bench",
+   "poly_m": [
+    [
+     3.85,
+     -2.4
+    ],
+    [
+     4.35,
+     -2.4
+    ],
+    [
+     4.35,
+     0.1
+    ],
+    [
+     3.85,
+     0.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.45,
+   "material": "stone-seat",
+   "area_m2": 1.25,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-BASE-W",
+   "kind": "paving",
+   "name": "West honeycomb floor",
+   "poly_m": [
+    [
+     -22.8,
+     -44.0
+    ],
+    [
+     0.0,
+     -44.0
+    ],
+    [
+     0.0,
+     -17.0
+    ],
+    [
+     -22.8,
+     -17.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "area_m2": 615.6,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-BASE-E",
+   "kind": "paving",
+   "name": "East honeycomb floor",
+   "poly_m": [
+    [
+     2.2,
+     -44.0
+    ],
+    [
+     25.0,
+     -44.0
+    ],
+    [
+     25.0,
+     -17.0
+    ],
+    [
+     2.2,
+     -17.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "area_m2": 615.6,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "R-HEX-E00",
+   "kind": "raised-bed",
+   "name": "Hex kitchen bed",
+   "poly_m": [
+    [
+     8.925,
+     -41.0
+    ],
+    [
+     7.712,
+     -38.9
+    ],
+    [
+     5.288,
+     -38.9
+    ],
+    [
+     4.075,
+     -41.0
+    ],
+    [
+     5.288,
+     -43.1
+    ],
+    [
+     7.712,
+     -43.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m path on every side",
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-HEX-E01",
+   "kind": "raised-bed",
+   "name": "Hex kitchen bed",
+   "poly_m": [
+    [
+     8.925,
+     -35.0
+    ],
+    [
+     7.712,
+     -32.9
+    ],
+    [
+     5.288,
+     -32.9
+    ],
+    [
+     4.075,
+     -35.0
+    ],
+    [
+     5.288,
+     -37.1
+    ],
+    [
+     7.712,
+     -37.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "culinary-herbs",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m path on every side",
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-HEX-E02",
+   "kind": "raised-bed",
+   "name": "Hex kitchen bed",
+   "poly_m": [
+    [
+     8.925,
+     -29.0
+    ],
+    [
+     7.712,
+     -26.9
+    ],
+    [
+     5.288,
+     -26.9
+    ],
+    [
+     4.075,
+     -29.0
+    ],
+    [
+     5.288,
+     -31.1
+    ],
+    [
+     7.712,
+     -31.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m path on every side",
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-HEX-E03",
+   "kind": "raised-bed",
+   "name": "Hex kitchen bed",
+   "poly_m": [
+    [
+     8.925,
+     -23.0
+    ],
+    [
+     7.712,
+     -20.9
+    ],
+    [
+     5.288,
+     -20.9
+    ],
+    [
+     4.075,
+     -23.0
+    ],
+    [
+     5.288,
+     -25.1
+    ],
+    [
+     7.712,
+     -25.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m path on every side",
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-HEX-E10",
+   "kind": "raised-bed",
+   "name": "Hex kitchen bed",
+   "poly_m": [
+    [
+     14.121,
+     -38.0
+    ],
+    [
+     12.908,
+     -35.9
+    ],
+    [
+     10.484,
+     -35.9
+    ],
+    [
+     9.271,
+     -38.0
+    ],
+    [
+     10.484,
+     -40.1
+    ],
+    [
+     12.908,
+     -40.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "culinary-herbs",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m path on every side",
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-HEX-E11",
+   "kind": "raised-bed",
+   "name": "Hex kitchen bed",
+   "poly_m": [
+    [
+     14.121,
+     -32.0
+    ],
+    [
+     12.908,
+     -29.9
+    ],
+    [
+     10.484,
+     -29.9
+    ],
+    [
+     9.271,
+     -32.0
+    ],
+    [
+     10.484,
+     -34.1
+    ],
+    [
+     12.908,
+     -34.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m path on every side",
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-HEX-E12",
+   "kind": "raised-bed",
+   "name": "Hex kitchen bed",
+   "poly_m": [
+    [
+     14.121,
+     -26.0
+    ],
+    [
+     12.908,
+     -23.9
+    ],
+    [
+     10.484,
+     -23.9
+    ],
+    [
+     9.271,
+     -26.0
+    ],
+    [
+     10.484,
+     -28.1
+    ],
+    [
+     12.908,
+     -28.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m path on every side",
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-HEX-E13",
+   "kind": "raised-bed",
+   "name": "Hex kitchen bed",
+   "poly_m": [
+    [
+     14.121,
+     -20.0
+    ],
+    [
+     12.908,
+     -17.9
+    ],
+    [
+     10.484,
+     -17.9
+    ],
+    [
+     9.271,
+     -20.0
+    ],
+    [
+     10.484,
+     -22.1
+    ],
+    [
+     12.908,
+     -22.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "culinary-herbs",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m path on every side",
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-HEX-E20",
+   "kind": "raised-bed",
+   "name": "Hex kitchen bed",
+   "poly_m": [
+    [
+     19.317,
+     -41.0
+    ],
+    [
+     18.104,
+     -38.9
+    ],
+    [
+     15.68,
+     -38.9
+    ],
+    [
+     14.467,
+     -41.0
+    ],
+    [
+     15.68,
+     -43.1
+    ],
+    [
+     18.104,
+     -43.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m path on every side",
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-HEX-E21",
+   "kind": "raised-bed",
+   "name": "Hex kitchen bed",
+   "poly_m": [
+    [
+     19.317,
+     -35.0
+    ],
+    [
+     18.104,
+     -32.9
+    ],
+    [
+     15.68,
+     -32.9
+    ],
+    [
+     14.467,
+     -35.0
+    ],
+    [
+     15.68,
+     -37.1
+    ],
+    [
+     18.104,
+     -37.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m path on every side",
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-HEX-E22",
+   "kind": "raised-bed",
+   "name": "Hex kitchen bed",
+   "poly_m": [
+    [
+     19.317,
+     -29.0
+    ],
+    [
+     18.104,
+     -26.9
+    ],
+    [
+     15.68,
+     -26.9
+    ],
+    [
+     14.467,
+     -29.0
+    ],
+    [
+     15.68,
+     -31.1
+    ],
+    [
+     18.104,
+     -31.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "culinary-herbs",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m path on every side",
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-HEX-E23",
+   "kind": "raised-bed",
+   "name": "Hex kitchen bed",
+   "poly_m": [
+    [
+     19.317,
+     -23.0
+    ],
+    [
+     18.104,
+     -20.9
+    ],
+    [
+     15.68,
+     -20.9
+    ],
+    [
+     14.467,
+     -23.0
+    ],
+    [
+     15.68,
+     -25.1
+    ],
+    [
+     18.104,
+     -25.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m path on every side",
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-E30",
+   "kind": "bed",
+   "name": "Hex herb bed",
+   "poly_m": [
+    [
+     24.513,
+     -38.0
+    ],
+    [
+     23.3,
+     -35.9
+    ],
+    [
+     20.876,
+     -35.9
+    ],
+    [
+     19.663,
+     -38.0
+    ],
+    [
+     20.876,
+     -40.1
+    ],
+    [
+     23.3,
+     -40.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "culinary-herbs",
+     "cover": 0.4
+    },
+    {
+     "species": "lavender",
+     "cover": 0.3
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.3
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-E31",
+   "kind": "bed",
+   "name": "Hex herb bed",
+   "poly_m": [
+    [
+     24.513,
+     -32.0
+    ],
+    [
+     23.3,
+     -29.9
+    ],
+    [
+     20.876,
+     -29.9
+    ],
+    [
+     19.663,
+     -32.0
+    ],
+    [
+     20.876,
+     -34.1
+    ],
+    [
+     23.3,
+     -34.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "culinary-herbs",
+     "cover": 0.4
+    },
+    {
+     "species": "lavender",
+     "cover": 0.3
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.3
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-E32",
+   "kind": "bed",
+   "name": "Hex herb bed",
+   "poly_m": [
+    [
+     24.513,
+     -26.0
+    ],
+    [
+     23.3,
+     -23.9
+    ],
+    [
+     20.876,
+     -23.9
+    ],
+    [
+     19.663,
+     -26.0
+    ],
+    [
+     20.876,
+     -28.1
+    ],
+    [
+     23.3,
+     -28.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "culinary-herbs",
+     "cover": 0.4
+    },
+    {
+     "species": "lavender",
+     "cover": 0.3
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.3
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-E33",
+   "kind": "bed",
+   "name": "Hex herb bed",
+   "poly_m": [
+    [
+     24.513,
+     -20.0
+    ],
+    [
+     23.3,
+     -17.9
+    ],
+    [
+     20.876,
+     -17.9
+    ],
+    [
+     19.663,
+     -20.0
+    ],
+    [
+     20.876,
+     -22.1
+    ],
+    [
+     23.3,
+     -22.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "culinary-herbs",
+     "cover": 0.4
+    },
+    {
+     "species": "lavender",
+     "cover": 0.3
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.3
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W00",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -1.875,
+     -41.0
+    ],
+    [
+     -3.088,
+     -38.9
+    ],
+    [
+     -5.512,
+     -38.9
+    ],
+    [
+     -6.725,
+     -41.0
+    ],
+    [
+     -5.512,
+     -43.1
+    ],
+    [
+     -3.088,
+     -43.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.1,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "cleveland-sage",
+     "cover": 0.35
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.25
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    },
+    {
+     "species": "deergrass",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W01",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -1.875,
+     -35.0
+    ],
+    [
+     -3.088,
+     -32.9
+    ],
+    [
+     -5.512,
+     -32.9
+    ],
+    [
+     -6.725,
+     -35.0
+    ],
+    [
+     -5.512,
+     -37.1
+    ],
+    [
+     -3.088,
+     -37.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "buckwheat",
+     "cover": 0.3
+    },
+    {
+     "species": "lavender",
+     "cover": 0.3
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    },
+    {
+     "species": "purple-needlegrass",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W02",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -1.875,
+     -29.0
+    ],
+    [
+     -3.088,
+     -26.9
+    ],
+    [
+     -5.512,
+     -26.9
+    ],
+    [
+     -6.725,
+     -29.0
+    ],
+    [
+     -5.512,
+     -31.1
+    ],
+    [
+     -3.088,
+     -31.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.4,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "rosemary",
+     "cover": 0.3
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.3
+    },
+    {
+     "species": "california-fuchsia",
+     "cover": 0.2
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W03",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -1.875,
+     -23.0
+    ],
+    [
+     -3.088,
+     -20.9
+    ],
+    [
+     -5.512,
+     -20.9
+    ],
+    [
+     -6.725,
+     -23.0
+    ],
+    [
+     -5.512,
+     -25.1
+    ],
+    [
+     -3.088,
+     -25.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.1,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "cleveland-sage",
+     "cover": 0.35
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.25
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    },
+    {
+     "species": "deergrass",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W10",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -7.071,
+     -38.0
+    ],
+    [
+     -8.284,
+     -35.9
+    ],
+    [
+     -10.708,
+     -35.9
+    ],
+    [
+     -11.921,
+     -38.0
+    ],
+    [
+     -10.708,
+     -40.1
+    ],
+    [
+     -8.284,
+     -40.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "buckwheat",
+     "cover": 0.3
+    },
+    {
+     "species": "lavender",
+     "cover": 0.3
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    },
+    {
+     "species": "purple-needlegrass",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W11",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -7.071,
+     -32.0
+    ],
+    [
+     -8.284,
+     -29.9
+    ],
+    [
+     -10.708,
+     -29.9
+    ],
+    [
+     -11.921,
+     -32.0
+    ],
+    [
+     -10.708,
+     -34.1
+    ],
+    [
+     -8.284,
+     -34.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.4,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "rosemary",
+     "cover": 0.3
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.3
+    },
+    {
+     "species": "california-fuchsia",
+     "cover": 0.2
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "W-HEX",
+   "kind": "water",
+   "name": "Hex reflecting pool",
+   "poly_m": [
+    [
+     -7.571,
+     -26.0
+    ],
+    [
+     -8.534,
+     -24.333
+    ],
+    [
+     -10.458,
+     -24.333
+    ],
+    [
+     -11.421,
+     -26.0
+    ],
+    [
+     -10.458,
+     -27.667
+    ],
+    [
+     -8.534,
+     -27.667
+    ]
+   ],
+   "z0_m": -0.15,
+   "z1_m": -0.05,
+   "material": "water",
+   "depth_m": 0.15,
+   "area_m2": 9.63,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W13",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -7.071,
+     -20.0
+    ],
+    [
+     -8.284,
+     -17.9
+    ],
+    [
+     -10.708,
+     -17.9
+    ],
+    [
+     -11.921,
+     -20.0
+    ],
+    [
+     -10.708,
+     -22.1
+    ],
+    [
+     -8.284,
+     -22.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "buckwheat",
+     "cover": 0.3
+    },
+    {
+     "species": "lavender",
+     "cover": 0.3
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    },
+    {
+     "species": "purple-needlegrass",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W20",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -12.267,
+     -41.0
+    ],
+    [
+     -13.48,
+     -38.9
+    ],
+    [
+     -15.904,
+     -38.9
+    ],
+    [
+     -17.117,
+     -41.0
+    ],
+    [
+     -15.904,
+     -43.1
+    ],
+    [
+     -13.48,
+     -43.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.4,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "rosemary",
+     "cover": 0.3
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.3
+    },
+    {
+     "species": "california-fuchsia",
+     "cover": 0.2
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-HEXN",
+   "kind": "paving",
+   "name": "Hex seat nook",
+   "poly_m": [
+    [
+     -12.267,
+     -35.0
+    ],
+    [
+     -13.48,
+     -32.9
+    ],
+    [
+     -15.904,
+     -32.9
+    ],
+    [
+     -17.117,
+     -35.0
+    ],
+    [
+     -15.904,
+     -37.1
+    ],
+    [
+     -13.48,
+     -37.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "area_m2": 15.28,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "S-HEXN",
+   "kind": "seat",
+   "name": "Nook bench",
+   "poly_m": [
+    [
+     -16.383,
+     -35.616
+    ],
+    [
+     -16.224,
+     -35.945
+    ],
+    [
+     -16.001,
+     -36.235
+    ],
+    [
+     -15.724,
+     -36.474
+    ],
+    [
+     -15.405,
+     -36.653
+    ],
+    [
+     -15.056,
+     -36.763
+    ],
+    [
+     -14.692,
+     -36.8
+    ],
+    [
+     -14.328,
+     -36.763
+    ],
+    [
+     -13.979,
+     -36.653
+    ],
+    [
+     -13.66,
+     -36.474
+    ],
+    [
+     -13.383,
+     -36.235
+    ],
+    [
+     -13.16,
+     -35.945
+    ],
+    [
+     -13.001,
+     -35.616
+    ],
+    [
+     -13.47,
+     -35.445
+    ],
+    [
+     -13.586,
+     -35.682
+    ],
+    [
+     -13.746,
+     -35.892
+    ],
+    [
+     -13.946,
+     -36.065
+    ],
+    [
+     -14.177,
+     -36.194
+    ],
+    [
+     -14.429,
+     -36.273
+    ],
+    [
+     -14.692,
+     -36.3
+    ],
+    [
+     -14.955,
+     -36.273
+    ],
+    [
+     -15.207,
+     -36.194
+    ],
+    [
+     -15.438,
+     -36.065
+    ],
+    [
+     -15.638,
+     -35.892
+    ],
+    [
+     -15.798,
+     -35.682
+    ],
+    [
+     -15.914,
+     -35.445
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.45,
+   "material": "stone-seat",
+   "area_m2": 1.88,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W22",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -12.267,
+     -29.0
+    ],
+    [
+     -13.48,
+     -26.9
+    ],
+    [
+     -15.904,
+     -26.9
+    ],
+    [
+     -17.117,
+     -29.0
+    ],
+    [
+     -15.904,
+     -31.1
+    ],
+    [
+     -13.48,
+     -31.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "buckwheat",
+     "cover": 0.3
+    },
+    {
+     "species": "lavender",
+     "cover": 0.3
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    },
+    {
+     "species": "purple-needlegrass",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W23",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -12.267,
+     -23.0
+    ],
+    [
+     -13.48,
+     -20.9
+    ],
+    [
+     -15.904,
+     -20.9
+    ],
+    [
+     -17.117,
+     -23.0
+    ],
+    [
+     -15.904,
+     -25.1
+    ],
+    [
+     -13.48,
+     -25.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.4,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "rosemary",
+     "cover": 0.3
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.3
+    },
+    {
+     "species": "california-fuchsia",
+     "cover": 0.2
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W30",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -17.463,
+     -38.0
+    ],
+    [
+     -18.676,
+     -35.9
+    ],
+    [
+     -21.1,
+     -35.9
+    ],
+    [
+     -22.313,
+     -38.0
+    ],
+    [
+     -21.1,
+     -40.1
+    ],
+    [
+     -18.676,
+     -40.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.1,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "cleveland-sage",
+     "cover": 0.35
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.25
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    },
+    {
+     "species": "deergrass",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W31",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -17.463,
+     -32.0
+    ],
+    [
+     -18.676,
+     -29.9
+    ],
+    [
+     -21.1,
+     -29.9
+    ],
+    [
+     -22.313,
+     -32.0
+    ],
+    [
+     -21.1,
+     -34.1
+    ],
+    [
+     -18.676,
+     -34.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "buckwheat",
+     "cover": 0.3
+    },
+    {
+     "species": "lavender",
+     "cover": 0.3
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    },
+    {
+     "species": "purple-needlegrass",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W32",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -17.463,
+     -26.0
+    ],
+    [
+     -18.676,
+     -23.9
+    ],
+    [
+     -21.1,
+     -23.9
+    ],
+    [
+     -22.313,
+     -26.0
+    ],
+    [
+     -21.1,
+     -28.1
+    ],
+    [
+     -18.676,
+     -28.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.4,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "rosemary",
+     "cover": 0.3
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.3
+    },
+    {
+     "species": "california-fuchsia",
+     "cover": 0.2
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-HEX-W33",
+   "kind": "bed",
+   "name": "Silver hex bed",
+   "poly_m": [
+    [
+     -17.463,
+     -20.0
+    ],
+    [
+     -18.676,
+     -17.9
+    ],
+    [
+     -21.1,
+     -17.9
+    ],
+    [
+     -22.313,
+     -20.0
+    ],
+    [
+     -21.1,
+     -22.1
+    ],
+    [
+     -18.676,
+     -22.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.1,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "cleveland-sage",
+     "cover": 0.35
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.25
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    },
+    {
+     "species": "deergrass",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 15.28,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-AVE",
+   "kind": "paving",
+   "name": "Crystal avenue to the front door",
+   "poly_m": [
+    [
+     -1.3,
+     -52.5
+    ],
+    [
+     -1.3,
+     -12.0
+    ],
+    [
+     3.5,
+     -12.0
+    ],
+    [
+     3.5,
+     -52.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "width_m": 4.8,
+   "centreline_m": [
+    [
+     1.1,
+     -52.5
+    ],
+    [
+     1.1,
+     -12.0
+    ]
+   ],
+   "area_m2": 194.4,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "B-SIDE-W",
+   "kind": "bed",
+   "name": "Silver side bed",
+   "poly_m": [
+    [
+     -16.6,
+     -7.0
+    ],
+    [
+     -12.8,
+     -7.0
+    ],
+    [
+     -12.8,
+     6.0
+    ],
+    [
+     -16.6,
+     6.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.1,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "cleveland-sage",
+     "cover": 0.3
+    },
+    {
+     "species": "succulents",
+     "cover": 0.3
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.2
+    },
+    {
+     "species": "deergrass",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 49.4,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-SIDE-E",
+   "kind": "bed",
+   "name": "Silver side bed",
+   "poly_m": [
+    [
+     12.8,
+     1.0
+    ],
+    [
+     16.2,
+     1.0
+    ],
+    [
+     16.2,
+     8.0
+    ],
+    [
+     12.8,
+     8.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "buckwheat",
+     "cover": 0.3
+    },
+    {
+     "species": "succulents",
+     "cover": 0.3
+    },
+    {
+     "species": "lavender",
+     "cover": 0.2
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 23.8,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-SVC",
+   "kind": "paving",
+   "name": "Service walk",
+   "poly_m": [
+    [
+     12.4,
+     -4.8
+    ],
+    [
+     30.0,
+     -4.8
+    ],
+    [
+     30.0,
+     -6.6
+    ],
+    [
+     12.4,
+     -6.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 1.8,
+   "centreline_m": [
+    [
+     12.4,
+     -5.7
+    ],
+    [
+     30.0,
+     -5.7
+    ]
+   ],
+   "area_m2": 31.68,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-COMP",
+   "kind": "paving",
+   "name": "Compost apron",
+   "poly_m": [
+    [
+     30.0,
+     -8.4
+    ],
+    [
+     36.0,
+     -8.4
+    ],
+    [
+     36.0,
+     -3.0
+    ],
+    [
+     30.0,
+     -3.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "area_m2": 32.4,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "K-1",
+   "kind": "compost",
+   "name": "Compost bay",
+   "poly_m": [
+    [
+     30.5,
+     -9.8
+    ],
+    [
+     34.1,
+     -9.8
+    ],
+    [
+     34.1,
+     -8.4
+    ],
+    [
+     30.5,
+     -8.4
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.4,
+   "material": "block",
+   "area_m2": 5.04,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "K-2",
+   "kind": "compost",
+   "name": "Compost bay",
+   "poly_m": [
+    [
+     30.5,
+     -3.0
+    ],
+    [
+     34.1,
+     -3.0
+    ],
+    [
+     34.1,
+     -1.6
+    ],
+    [
+     30.5,
+     -1.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.4,
+   "material": "block",
+   "area_m2": 5.04,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-RTL",
+   "kind": "paving",
+   "name": "Door to the rear court",
+   "poly_m": [
+    [
+     1.75,
+     10.5
+    ],
+    [
+     1.75,
+     12.0
+    ],
+    [
+     4.15,
+     12.0
+    ],
+    [
+     4.15,
+     10.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "width_m": 2.4,
+   "centreline_m": [
+    [
+     2.95,
+     10.5
+    ],
+    [
+     2.95,
+     12.0
+    ]
+   ],
+   "area_m2": 3.6,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-REAR",
+   "kind": "paving",
+   "name": "Hexagonal rear court",
+   "poly_m": [
+    [
+     10.75,
+     18.0
+    ],
+    [
+     6.85,
+     24.755
+    ],
+    [
+     -0.95,
+     24.755
+    ],
+    [
+     -4.85,
+     18.0
+    ],
+    [
+     -0.95,
+     11.245
+    ],
+    [
+     6.85,
+     11.245
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "area_m2": 158.07,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-REAR2",
+   "kind": "paving",
+   "name": "Inner hexagon",
+   "poly_m": [
+    [
+     7.107,
+     20.4
+    ],
+    [
+     2.95,
+     22.8
+    ],
+    [
+     -1.207,
+     20.4
+    ],
+    [
+     -1.207,
+     15.6
+    ],
+    [
+     2.95,
+     13.2
+    ],
+    [
+     7.107,
+     15.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stone-setts",
+   "area_m2": 59.86,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "W-REAR",
+   "kind": "water",
+   "name": "Hex pool",
+   "poly_m": [
+    [
+     4.75,
+     18.0
+    ],
+    [
+     3.85,
+     19.559
+    ],
+    [
+     2.05,
+     19.559
+    ],
+    [
+     1.15,
+     18.0
+    ],
+    [
+     2.05,
+     16.441
+    ],
+    [
+     3.85,
+     16.441
+    ]
+   ],
+   "z0_m": -0.3,
+   "z1_m": -0.05,
+   "material": "water",
+   "depth_m": 0.3,
+   "area_m2": 8.42,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "S-REAR-W",
+   "kind": "seat",
+   "name": "Pool bench",
+   "poly_m": [
+    [
+     0.265,
+     19.55
+    ],
+    [
+     0.157,
+     19.345
+    ],
+    [
+     0.064,
+     19.133
+    ],
+    [
+     -0.012,
+     18.914
+    ],
+    [
+     -0.072,
+     18.69
+    ],
+    [
+     -0.115,
+     18.462
+    ],
+    [
+     -0.141,
+     18.232
+    ],
+    [
+     -0.15,
+     18.0
+    ],
+    [
+     -0.141,
+     17.768
+    ],
+    [
+     -0.115,
+     17.538
+    ],
+    [
+     -0.072,
+     17.31
+    ],
+    [
+     -0.012,
+     17.086
+    ],
+    [
+     0.064,
+     16.867
+    ],
+    [
+     0.157,
+     16.655
+    ],
+    [
+     0.265,
+     16.45
+    ],
+    [
+     0.698,
+     16.7
+    ],
+    [
+     0.607,
+     16.872
+    ],
+    [
+     0.53,
+     17.05
+    ],
+    [
+     0.466,
+     17.234
+    ],
+    [
+     0.415,
+     17.421
+    ],
+    [
+     0.379,
+     17.612
+    ],
+    [
+     0.357,
+     17.806
+    ],
+    [
+     0.35,
+     18.0
+    ],
+    [
+     0.357,
+     18.194
+    ],
+    [
+     0.379,
+     18.388
+    ],
+    [
+     0.415,
+     18.579
+    ],
+    [
+     0.466,
+     18.766
+    ],
+    [
+     0.53,
+     18.95
+    ],
+    [
+     0.607,
+     19.128
+    ],
+    [
+     0.698,
+     19.3
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.45,
+   "material": "stone-seat",
+   "area_m2": 1.49,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "S-REAR-E",
+   "kind": "seat",
+   "name": "Pool bench",
+   "poly_m": [
+    [
+     5.635,
+     16.45
+    ],
+    [
+     5.743,
+     16.655
+    ],
+    [
+     5.836,
+     16.867
+    ],
+    [
+     5.912,
+     17.086
+    ],
+    [
+     5.972,
+     17.31
+    ],
+    [
+     6.015,
+     17.538
+    ],
+    [
+     6.041,
+     17.768
+    ],
+    [
+     6.05,
+     18.0
+    ],
+    [
+     6.041,
+     18.232
+    ],
+    [
+     6.015,
+     18.462
+    ],
+    [
+     5.972,
+     18.69
+    ],
+    [
+     5.912,
+     18.914
+    ],
+    [
+     5.836,
+     19.133
+    ],
+    [
+     5.743,
+     19.345
+    ],
+    [
+     5.635,
+     19.55
+    ],
+    [
+     5.202,
+     19.3
+    ],
+    [
+     5.293,
+     19.128
+    ],
+    [
+     5.37,
+     18.95
+    ],
+    [
+     5.434,
+     18.766
+    ],
+    [
+     5.485,
+     18.579
+    ],
+    [
+     5.521,
+     18.388
+    ],
+    [
+     5.543,
+     18.194
+    ],
+    [
+     5.55,
+     18.0
+    ],
+    [
+     5.543,
+     17.806
+    ],
+    [
+     5.521,
+     17.612
+    ],
+    [
+     5.485,
+     17.421
+    ],
+    [
+     5.434,
+     17.234
+    ],
+    [
+     5.37,
+     17.05
+    ],
+    [
+     5.293,
+     16.872
+    ],
+    [
+     5.202,
+     16.7
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.45,
+   "material": "stone-seat",
+   "area_m2": 1.49,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "PG-R",
+   "kind": "pergola",
+   "name": "Vine pergola",
+   "poly_m": [
+    [
+     -1.5,
+     20.4
+    ],
+    [
+     7.4,
+     20.4
+    ],
+    [
+     7.4,
+     24.2
+    ],
+    [
+     -1.5,
+     24.2
+    ]
+   ],
+   "z0_m": 2.45,
+   "z1_m": 2.7,
+   "material": "steel-frame",
+   "posts_m": [
+    [
+     -1.5,
+     20.4
+    ],
+    [
+     -1.5,
+     24.2
+    ],
+    [
+     1.467,
+     20.4
+    ],
+    [
+     1.467,
+     24.2
+    ],
+    [
+     4.433,
+     20.4
+    ],
+    [
+     4.433,
+     24.2
+    ],
+    [
+     7.4,
+     20.4
+    ],
+    [
+     7.4,
+     24.2
+    ]
+   ],
+   "post_m": 0.15,
+   "planting": [
+    {
+     "species": "vine",
+     "count": 8
+    }
+   ],
+   "area_m2": 33.82,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "S-PER",
+   "kind": "seat",
+   "name": "Pergola bench",
+   "poly_m": [
+    [
+     -0.5,
+     23.2
+    ],
+    [
+     6.4,
+     23.2
+    ],
+    [
+     6.4,
+     23.7
+    ],
+    [
+     -0.5,
+     23.7
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.45,
+   "material": "stone-seat",
+   "area_m2": 3.45,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-RC-W",
+   "kind": "bed",
+   "name": "Court-side bed",
+   "poly_m": [
+    [
+     -6.05,
+     14.0
+    ],
+    [
+     -8.05,
+     14.0
+    ],
+    [
+     -8.05,
+     22.0
+    ],
+    [
+     -6.05,
+     22.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.1,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "deergrass",
+     "cover": 0.3
+    },
+    {
+     "species": "cleveland-sage",
+     "cover": 0.3
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 16.0,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-RC-E",
+   "kind": "bed",
+   "name": "Court-side bed",
+   "poly_m": [
+    [
+     9.95,
+     14.0
+    ],
+    [
+     13.95,
+     14.0
+    ],
+    [
+     13.95,
+     22.0
+    ],
+    [
+     9.95,
+     22.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.1,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "deergrass",
+     "cover": 0.3
+    },
+    {
+     "species": "cleveland-sage",
+     "cover": 0.3
+    },
+    {
+     "species": "succulents",
+     "cover": 0.2
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.2
+    }
+   ],
+   "area_m2": 32.0,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-RO",
+   "kind": "paving",
+   "name": "East orchard walk",
+   "poly_m": [
+    [
+     7.2,
+     18.9
+    ],
+    [
+     44.0,
+     18.9
+    ],
+    [
+     44.0,
+     17.1
+    ],
+    [
+     7.2,
+     17.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 1.8,
+   "centreline_m": [
+    [
+     7.2,
+     18.0
+    ],
+    [
+     44.0,
+     18.0
+    ]
+   ],
+   "area_m2": 66.24,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-RW",
+   "kind": "paving",
+   "name": "West orchard walk",
+   "poly_m": [
+    [
+     -1.6,
+     17.1
+    ],
+    [
+     -44.0,
+     17.1
+    ],
+    [
+     -44.0,
+     18.9
+    ],
+    [
+     -1.6,
+     18.9
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 1.8,
+   "centreline_m": [
+    [
+     -1.6,
+     18.0
+    ],
+    [
+     -44.0,
+     18.0
+    ]
+   ],
+   "area_m2": 76.32,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "O-E-01",
+   "kind": "tree",
+   "name": "Citrus",
+   "poly_m": [
+    [
+     41.6,
+     -1.6
+    ],
+    [
+     41.545,
+     -1.186
+    ],
+    [
+     41.386,
+     -0.8
+    ],
+    [
+     41.131,
+     -0.469
+    ],
+    [
+     40.8,
+     -0.214
+    ],
+    [
+     40.414,
+     -0.055
+    ],
+    [
+     40.0,
+     0.0
+    ],
+    [
+     39.586,
+     -0.055
+    ],
+    [
+     39.2,
+     -0.214
+    ],
+    [
+     38.869,
+     -0.469
+    ],
+    [
+     38.614,
+     -0.8
+    ],
+    [
+     38.455,
+     -1.186
+    ],
+    [
+     38.4,
+     -1.6
+    ],
+    [
+     38.455,
+     -2.014
+    ],
+    [
+     38.614,
+     -2.4
+    ],
+    [
+     38.869,
+     -2.731
+    ],
+    [
+     39.2,
+     -2.986
+    ],
+    [
+     39.586,
+     -3.145
+    ],
+    [
+     40.0,
+     -3.2
+    ],
+    [
+     40.414,
+     -3.145
+    ],
+    [
+     40.8,
+     -2.986
+    ],
+    [
+     41.131,
+     -2.731
+    ],
+    [
+     41.386,
+     -2.4
+    ],
+    [
+     41.545,
+     -2.014
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    40.0,
+    -1.6
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "citrus",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-02",
+   "kind": "tree",
+   "name": "Citrus",
+   "poly_m": [
+    [
+     46.4,
+     -1.6
+    ],
+    [
+     46.345,
+     -1.186
+    ],
+    [
+     46.186,
+     -0.8
+    ],
+    [
+     45.931,
+     -0.469
+    ],
+    [
+     45.6,
+     -0.214
+    ],
+    [
+     45.214,
+     -0.055
+    ],
+    [
+     44.8,
+     0.0
+    ],
+    [
+     44.386,
+     -0.055
+    ],
+    [
+     44.0,
+     -0.214
+    ],
+    [
+     43.669,
+     -0.469
+    ],
+    [
+     43.414,
+     -0.8
+    ],
+    [
+     43.255,
+     -1.186
+    ],
+    [
+     43.2,
+     -1.6
+    ],
+    [
+     43.255,
+     -2.014
+    ],
+    [
+     43.414,
+     -2.4
+    ],
+    [
+     43.669,
+     -2.731
+    ],
+    [
+     44.0,
+     -2.986
+    ],
+    [
+     44.386,
+     -3.145
+    ],
+    [
+     44.8,
+     -3.2
+    ],
+    [
+     45.214,
+     -3.145
+    ],
+    [
+     45.6,
+     -2.986
+    ],
+    [
+     45.931,
+     -2.731
+    ],
+    [
+     46.186,
+     -2.4
+    ],
+    [
+     46.345,
+     -2.014
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    44.8,
+    -1.6
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "citrus",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-03",
+   "kind": "tree",
+   "name": "Citrus",
+   "poly_m": [
+    [
+     51.2,
+     -1.6
+    ],
+    [
+     51.145,
+     -1.186
+    ],
+    [
+     50.986,
+     -0.8
+    ],
+    [
+     50.731,
+     -0.469
+    ],
+    [
+     50.4,
+     -0.214
+    ],
+    [
+     50.014,
+     -0.055
+    ],
+    [
+     49.6,
+     0.0
+    ],
+    [
+     49.186,
+     -0.055
+    ],
+    [
+     48.8,
+     -0.214
+    ],
+    [
+     48.469,
+     -0.469
+    ],
+    [
+     48.214,
+     -0.8
+    ],
+    [
+     48.055,
+     -1.186
+    ],
+    [
+     48.0,
+     -1.6
+    ],
+    [
+     48.055,
+     -2.014
+    ],
+    [
+     48.214,
+     -2.4
+    ],
+    [
+     48.469,
+     -2.731
+    ],
+    [
+     48.8,
+     -2.986
+    ],
+    [
+     49.186,
+     -3.145
+    ],
+    [
+     49.6,
+     -3.2
+    ],
+    [
+     50.014,
+     -3.145
+    ],
+    [
+     50.4,
+     -2.986
+    ],
+    [
+     50.731,
+     -2.731
+    ],
+    [
+     50.986,
+     -2.4
+    ],
+    [
+     51.145,
+     -2.014
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    49.6,
+    -1.6
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "citrus",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-04",
+   "kind": "tree",
+   "name": "Citrus",
+   "poly_m": [
+    [
+     56.0,
+     -1.6
+    ],
+    [
+     55.945,
+     -1.186
+    ],
+    [
+     55.786,
+     -0.8
+    ],
+    [
+     55.531,
+     -0.469
+    ],
+    [
+     55.2,
+     -0.214
+    ],
+    [
+     54.814,
+     -0.055
+    ],
+    [
+     54.4,
+     0.0
+    ],
+    [
+     53.986,
+     -0.055
+    ],
+    [
+     53.6,
+     -0.214
+    ],
+    [
+     53.269,
+     -0.469
+    ],
+    [
+     53.014,
+     -0.8
+    ],
+    [
+     52.855,
+     -1.186
+    ],
+    [
+     52.8,
+     -1.6
+    ],
+    [
+     52.855,
+     -2.014
+    ],
+    [
+     53.014,
+     -2.4
+    ],
+    [
+     53.269,
+     -2.731
+    ],
+    [
+     53.6,
+     -2.986
+    ],
+    [
+     53.986,
+     -3.145
+    ],
+    [
+     54.4,
+     -3.2
+    ],
+    [
+     54.814,
+     -3.145
+    ],
+    [
+     55.2,
+     -2.986
+    ],
+    [
+     55.531,
+     -2.731
+    ],
+    [
+     55.786,
+     -2.4
+    ],
+    [
+     55.945,
+     -2.014
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    54.4,
+    -1.6
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "citrus",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-05",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     34.6,
+     2.557
+    ],
+    [
+     34.539,
+     3.023
+    ],
+    [
+     34.359,
+     3.457
+    ],
+    [
+     34.073,
+     3.83
+    ],
+    [
+     33.7,
+     4.116
+    ],
+    [
+     33.266,
+     4.296
+    ],
+    [
+     32.8,
+     4.357
+    ],
+    [
+     32.334,
+     4.296
+    ],
+    [
+     31.9,
+     4.116
+    ],
+    [
+     31.527,
+     3.83
+    ],
+    [
+     31.241,
+     3.457
+    ],
+    [
+     31.061,
+     3.023
+    ],
+    [
+     31.0,
+     2.557
+    ],
+    [
+     31.061,
+     2.091
+    ],
+    [
+     31.241,
+     1.657
+    ],
+    [
+     31.527,
+     1.284
+    ],
+    [
+     31.9,
+     0.998
+    ],
+    [
+     32.334,
+     0.818
+    ],
+    [
+     32.8,
+     0.757
+    ],
+    [
+     33.266,
+     0.818
+    ],
+    [
+     33.7,
+     0.998
+    ],
+    [
+     34.073,
+     1.284
+    ],
+    [
+     34.359,
+     1.657
+    ],
+    [
+     34.539,
+     2.091
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    32.8,
+    2.557
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-06",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     39.4,
+     2.557
+    ],
+    [
+     39.339,
+     3.023
+    ],
+    [
+     39.159,
+     3.457
+    ],
+    [
+     38.873,
+     3.83
+    ],
+    [
+     38.5,
+     4.116
+    ],
+    [
+     38.066,
+     4.296
+    ],
+    [
+     37.6,
+     4.357
+    ],
+    [
+     37.134,
+     4.296
+    ],
+    [
+     36.7,
+     4.116
+    ],
+    [
+     36.327,
+     3.83
+    ],
+    [
+     36.041,
+     3.457
+    ],
+    [
+     35.861,
+     3.023
+    ],
+    [
+     35.8,
+     2.557
+    ],
+    [
+     35.861,
+     2.091
+    ],
+    [
+     36.041,
+     1.657
+    ],
+    [
+     36.327,
+     1.284
+    ],
+    [
+     36.7,
+     0.998
+    ],
+    [
+     37.134,
+     0.818
+    ],
+    [
+     37.6,
+     0.757
+    ],
+    [
+     38.066,
+     0.818
+    ],
+    [
+     38.5,
+     0.998
+    ],
+    [
+     38.873,
+     1.284
+    ],
+    [
+     39.159,
+     1.657
+    ],
+    [
+     39.339,
+     2.091
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    37.6,
+    2.557
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-07",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     44.2,
+     2.557
+    ],
+    [
+     44.139,
+     3.023
+    ],
+    [
+     43.959,
+     3.457
+    ],
+    [
+     43.673,
+     3.83
+    ],
+    [
+     43.3,
+     4.116
+    ],
+    [
+     42.866,
+     4.296
+    ],
+    [
+     42.4,
+     4.357
+    ],
+    [
+     41.934,
+     4.296
+    ],
+    [
+     41.5,
+     4.116
+    ],
+    [
+     41.127,
+     3.83
+    ],
+    [
+     40.841,
+     3.457
+    ],
+    [
+     40.661,
+     3.023
+    ],
+    [
+     40.6,
+     2.557
+    ],
+    [
+     40.661,
+     2.091
+    ],
+    [
+     40.841,
+     1.657
+    ],
+    [
+     41.127,
+     1.284
+    ],
+    [
+     41.5,
+     0.998
+    ],
+    [
+     41.934,
+     0.818
+    ],
+    [
+     42.4,
+     0.757
+    ],
+    [
+     42.866,
+     0.818
+    ],
+    [
+     43.3,
+     0.998
+    ],
+    [
+     43.673,
+     1.284
+    ],
+    [
+     43.959,
+     1.657
+    ],
+    [
+     44.139,
+     2.091
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    42.4,
+    2.557
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-08",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     49.0,
+     2.557
+    ],
+    [
+     48.939,
+     3.023
+    ],
+    [
+     48.759,
+     3.457
+    ],
+    [
+     48.473,
+     3.83
+    ],
+    [
+     48.1,
+     4.116
+    ],
+    [
+     47.666,
+     4.296
+    ],
+    [
+     47.2,
+     4.357
+    ],
+    [
+     46.734,
+     4.296
+    ],
+    [
+     46.3,
+     4.116
+    ],
+    [
+     45.927,
+     3.83
+    ],
+    [
+     45.641,
+     3.457
+    ],
+    [
+     45.461,
+     3.023
+    ],
+    [
+     45.4,
+     2.557
+    ],
+    [
+     45.461,
+     2.091
+    ],
+    [
+     45.641,
+     1.657
+    ],
+    [
+     45.927,
+     1.284
+    ],
+    [
+     46.3,
+     0.998
+    ],
+    [
+     46.734,
+     0.818
+    ],
+    [
+     47.2,
+     0.757
+    ],
+    [
+     47.666,
+     0.818
+    ],
+    [
+     48.1,
+     0.998
+    ],
+    [
+     48.473,
+     1.284
+    ],
+    [
+     48.759,
+     1.657
+    ],
+    [
+     48.939,
+     2.091
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    47.2,
+    2.557
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-09",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     53.8,
+     2.557
+    ],
+    [
+     53.739,
+     3.023
+    ],
+    [
+     53.559,
+     3.457
+    ],
+    [
+     53.273,
+     3.83
+    ],
+    [
+     52.9,
+     4.116
+    ],
+    [
+     52.466,
+     4.296
+    ],
+    [
+     52.0,
+     4.357
+    ],
+    [
+     51.534,
+     4.296
+    ],
+    [
+     51.1,
+     4.116
+    ],
+    [
+     50.727,
+     3.83
+    ],
+    [
+     50.441,
+     3.457
+    ],
+    [
+     50.261,
+     3.023
+    ],
+    [
+     50.2,
+     2.557
+    ],
+    [
+     50.261,
+     2.091
+    ],
+    [
+     50.441,
+     1.657
+    ],
+    [
+     50.727,
+     1.284
+    ],
+    [
+     51.1,
+     0.998
+    ],
+    [
+     51.534,
+     0.818
+    ],
+    [
+     52.0,
+     0.757
+    ],
+    [
+     52.466,
+     0.818
+    ],
+    [
+     52.9,
+     0.998
+    ],
+    [
+     53.273,
+     1.284
+    ],
+    [
+     53.559,
+     1.657
+    ],
+    [
+     53.739,
+     2.091
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    52.0,
+    2.557
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-10",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     32.8,
+     6.714
+    ],
+    [
+     32.718,
+     7.335
+    ],
+    [
+     32.478,
+     7.914
+    ],
+    [
+     32.097,
+     8.411
+    ],
+    [
+     31.6,
+     8.792
+    ],
+    [
+     31.021,
+     9.032
+    ],
+    [
+     30.4,
+     9.114
+    ],
+    [
+     29.779,
+     9.032
+    ],
+    [
+     29.2,
+     8.792
+    ],
+    [
+     28.703,
+     8.411
+    ],
+    [
+     28.322,
+     7.914
+    ],
+    [
+     28.082,
+     7.335
+    ],
+    [
+     28.0,
+     6.714
+    ],
+    [
+     28.082,
+     6.093
+    ],
+    [
+     28.322,
+     5.514
+    ],
+    [
+     28.703,
+     5.017
+    ],
+    [
+     29.2,
+     4.635
+    ],
+    [
+     29.779,
+     4.396
+    ],
+    [
+     30.4,
+     4.314
+    ],
+    [
+     31.021,
+     4.396
+    ],
+    [
+     31.6,
+     4.635
+    ],
+    [
+     32.097,
+     5.017
+    ],
+    [
+     32.478,
+     5.514
+    ],
+    [
+     32.718,
+     6.093
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    30.4,
+    6.714
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-11",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     37.6,
+     6.714
+    ],
+    [
+     37.518,
+     7.335
+    ],
+    [
+     37.278,
+     7.914
+    ],
+    [
+     36.897,
+     8.411
+    ],
+    [
+     36.4,
+     8.792
+    ],
+    [
+     35.821,
+     9.032
+    ],
+    [
+     35.2,
+     9.114
+    ],
+    [
+     34.579,
+     9.032
+    ],
+    [
+     34.0,
+     8.792
+    ],
+    [
+     33.503,
+     8.411
+    ],
+    [
+     33.122,
+     7.914
+    ],
+    [
+     32.882,
+     7.335
+    ],
+    [
+     32.8,
+     6.714
+    ],
+    [
+     32.882,
+     6.093
+    ],
+    [
+     33.122,
+     5.514
+    ],
+    [
+     33.503,
+     5.017
+    ],
+    [
+     34.0,
+     4.635
+    ],
+    [
+     34.579,
+     4.396
+    ],
+    [
+     35.2,
+     4.314
+    ],
+    [
+     35.821,
+     4.396
+    ],
+    [
+     36.4,
+     4.635
+    ],
+    [
+     36.897,
+     5.017
+    ],
+    [
+     37.278,
+     5.514
+    ],
+    [
+     37.518,
+     6.093
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    35.2,
+    6.714
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-12",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     42.4,
+     6.714
+    ],
+    [
+     42.318,
+     7.335
+    ],
+    [
+     42.078,
+     7.914
+    ],
+    [
+     41.697,
+     8.411
+    ],
+    [
+     41.2,
+     8.792
+    ],
+    [
+     40.621,
+     9.032
+    ],
+    [
+     40.0,
+     9.114
+    ],
+    [
+     39.379,
+     9.032
+    ],
+    [
+     38.8,
+     8.792
+    ],
+    [
+     38.303,
+     8.411
+    ],
+    [
+     37.922,
+     7.914
+    ],
+    [
+     37.682,
+     7.335
+    ],
+    [
+     37.6,
+     6.714
+    ],
+    [
+     37.682,
+     6.093
+    ],
+    [
+     37.922,
+     5.514
+    ],
+    [
+     38.303,
+     5.017
+    ],
+    [
+     38.8,
+     4.635
+    ],
+    [
+     39.379,
+     4.396
+    ],
+    [
+     40.0,
+     4.314
+    ],
+    [
+     40.621,
+     4.396
+    ],
+    [
+     41.2,
+     4.635
+    ],
+    [
+     41.697,
+     5.017
+    ],
+    [
+     42.078,
+     5.514
+    ],
+    [
+     42.318,
+     6.093
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    40.0,
+    6.714
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-13",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     47.2,
+     6.714
+    ],
+    [
+     47.118,
+     7.335
+    ],
+    [
+     46.878,
+     7.914
+    ],
+    [
+     46.497,
+     8.411
+    ],
+    [
+     46.0,
+     8.792
+    ],
+    [
+     45.421,
+     9.032
+    ],
+    [
+     44.8,
+     9.114
+    ],
+    [
+     44.179,
+     9.032
+    ],
+    [
+     43.6,
+     8.792
+    ],
+    [
+     43.103,
+     8.411
+    ],
+    [
+     42.722,
+     7.914
+    ],
+    [
+     42.482,
+     7.335
+    ],
+    [
+     42.4,
+     6.714
+    ],
+    [
+     42.482,
+     6.093
+    ],
+    [
+     42.722,
+     5.514
+    ],
+    [
+     43.103,
+     5.017
+    ],
+    [
+     43.6,
+     4.635
+    ],
+    [
+     44.179,
+     4.396
+    ],
+    [
+     44.8,
+     4.314
+    ],
+    [
+     45.421,
+     4.396
+    ],
+    [
+     46.0,
+     4.635
+    ],
+    [
+     46.497,
+     5.017
+    ],
+    [
+     46.878,
+     5.514
+    ],
+    [
+     47.118,
+     6.093
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    44.8,
+    6.714
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-14",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     52.0,
+     6.714
+    ],
+    [
+     51.918,
+     7.335
+    ],
+    [
+     51.678,
+     7.914
+    ],
+    [
+     51.297,
+     8.411
+    ],
+    [
+     50.8,
+     8.792
+    ],
+    [
+     50.221,
+     9.032
+    ],
+    [
+     49.6,
+     9.114
+    ],
+    [
+     48.979,
+     9.032
+    ],
+    [
+     48.4,
+     8.792
+    ],
+    [
+     47.903,
+     8.411
+    ],
+    [
+     47.522,
+     7.914
+    ],
+    [
+     47.282,
+     7.335
+    ],
+    [
+     47.2,
+     6.714
+    ],
+    [
+     47.282,
+     6.093
+    ],
+    [
+     47.522,
+     5.514
+    ],
+    [
+     47.903,
+     5.017
+    ],
+    [
+     48.4,
+     4.635
+    ],
+    [
+     48.979,
+     4.396
+    ],
+    [
+     49.6,
+     4.314
+    ],
+    [
+     50.221,
+     4.396
+    ],
+    [
+     50.8,
+     4.635
+    ],
+    [
+     51.297,
+     5.017
+    ],
+    [
+     51.678,
+     5.514
+    ],
+    [
+     51.918,
+     6.093
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    49.6,
+    6.714
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-15",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     56.8,
+     6.714
+    ],
+    [
+     56.718,
+     7.335
+    ],
+    [
+     56.478,
+     7.914
+    ],
+    [
+     56.097,
+     8.411
+    ],
+    [
+     55.6,
+     8.792
+    ],
+    [
+     55.021,
+     9.032
+    ],
+    [
+     54.4,
+     9.114
+    ],
+    [
+     53.779,
+     9.032
+    ],
+    [
+     53.2,
+     8.792
+    ],
+    [
+     52.703,
+     8.411
+    ],
+    [
+     52.322,
+     7.914
+    ],
+    [
+     52.082,
+     7.335
+    ],
+    [
+     52.0,
+     6.714
+    ],
+    [
+     52.082,
+     6.093
+    ],
+    [
+     52.322,
+     5.514
+    ],
+    [
+     52.703,
+     5.017
+    ],
+    [
+     53.2,
+     4.635
+    ],
+    [
+     53.779,
+     4.396
+    ],
+    [
+     54.4,
+     4.314
+    ],
+    [
+     55.021,
+     4.396
+    ],
+    [
+     55.6,
+     4.635
+    ],
+    [
+     56.097,
+     5.017
+    ],
+    [
+     56.478,
+     5.514
+    ],
+    [
+     56.718,
+     6.093
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    54.4,
+    6.714
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-16",
+   "kind": "tree",
+   "name": "Pomegranate",
+   "poly_m": [
+    [
+     34.4,
+     10.871
+    ],
+    [
+     34.345,
+     11.285
+    ],
+    [
+     34.186,
+     11.671
+    ],
+    [
+     33.931,
+     12.002
+    ],
+    [
+     33.6,
+     12.256
+    ],
+    [
+     33.214,
+     12.416
+    ],
+    [
+     32.8,
+     12.471
+    ],
+    [
+     32.386,
+     12.416
+    ],
+    [
+     32.0,
+     12.256
+    ],
+    [
+     31.669,
+     12.002
+    ],
+    [
+     31.414,
+     11.671
+    ],
+    [
+     31.255,
+     11.285
+    ],
+    [
+     31.2,
+     10.871
+    ],
+    [
+     31.255,
+     10.457
+    ],
+    [
+     31.414,
+     10.071
+    ],
+    [
+     31.669,
+     9.739
+    ],
+    [
+     32.0,
+     9.485
+    ],
+    [
+     32.386,
+     9.325
+    ],
+    [
+     32.8,
+     9.271
+    ],
+    [
+     33.214,
+     9.325
+    ],
+    [
+     33.6,
+     9.485
+    ],
+    [
+     33.931,
+     9.739
+    ],
+    [
+     34.186,
+     10.071
+    ],
+    [
+     34.345,
+     10.457
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    32.8,
+    10.871
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "pomegranate",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-17",
+   "kind": "tree",
+   "name": "Pomegranate",
+   "poly_m": [
+    [
+     39.2,
+     10.871
+    ],
+    [
+     39.145,
+     11.285
+    ],
+    [
+     38.986,
+     11.671
+    ],
+    [
+     38.731,
+     12.002
+    ],
+    [
+     38.4,
+     12.256
+    ],
+    [
+     38.014,
+     12.416
+    ],
+    [
+     37.6,
+     12.471
+    ],
+    [
+     37.186,
+     12.416
+    ],
+    [
+     36.8,
+     12.256
+    ],
+    [
+     36.469,
+     12.002
+    ],
+    [
+     36.214,
+     11.671
+    ],
+    [
+     36.055,
+     11.285
+    ],
+    [
+     36.0,
+     10.871
+    ],
+    [
+     36.055,
+     10.457
+    ],
+    [
+     36.214,
+     10.071
+    ],
+    [
+     36.469,
+     9.739
+    ],
+    [
+     36.8,
+     9.485
+    ],
+    [
+     37.186,
+     9.325
+    ],
+    [
+     37.6,
+     9.271
+    ],
+    [
+     38.014,
+     9.325
+    ],
+    [
+     38.4,
+     9.485
+    ],
+    [
+     38.731,
+     9.739
+    ],
+    [
+     38.986,
+     10.071
+    ],
+    [
+     39.145,
+     10.457
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    37.6,
+    10.871
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "pomegranate",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-18",
+   "kind": "tree",
+   "name": "Pomegranate",
+   "poly_m": [
+    [
+     44.0,
+     10.871
+    ],
+    [
+     43.945,
+     11.285
+    ],
+    [
+     43.786,
+     11.671
+    ],
+    [
+     43.531,
+     12.002
+    ],
+    [
+     43.2,
+     12.256
+    ],
+    [
+     42.814,
+     12.416
+    ],
+    [
+     42.4,
+     12.471
+    ],
+    [
+     41.986,
+     12.416
+    ],
+    [
+     41.6,
+     12.256
+    ],
+    [
+     41.269,
+     12.002
+    ],
+    [
+     41.014,
+     11.671
+    ],
+    [
+     40.855,
+     11.285
+    ],
+    [
+     40.8,
+     10.871
+    ],
+    [
+     40.855,
+     10.457
+    ],
+    [
+     41.014,
+     10.071
+    ],
+    [
+     41.269,
+     9.739
+    ],
+    [
+     41.6,
+     9.485
+    ],
+    [
+     41.986,
+     9.325
+    ],
+    [
+     42.4,
+     9.271
+    ],
+    [
+     42.814,
+     9.325
+    ],
+    [
+     43.2,
+     9.485
+    ],
+    [
+     43.531,
+     9.739
+    ],
+    [
+     43.786,
+     10.071
+    ],
+    [
+     43.945,
+     10.457
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    42.4,
+    10.871
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "pomegranate",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-19",
+   "kind": "tree",
+   "name": "Pomegranate",
+   "poly_m": [
+    [
+     48.8,
+     10.871
+    ],
+    [
+     48.745,
+     11.285
+    ],
+    [
+     48.586,
+     11.671
+    ],
+    [
+     48.331,
+     12.002
+    ],
+    [
+     48.0,
+     12.256
+    ],
+    [
+     47.614,
+     12.416
+    ],
+    [
+     47.2,
+     12.471
+    ],
+    [
+     46.786,
+     12.416
+    ],
+    [
+     46.4,
+     12.256
+    ],
+    [
+     46.069,
+     12.002
+    ],
+    [
+     45.814,
+     11.671
+    ],
+    [
+     45.655,
+     11.285
+    ],
+    [
+     45.6,
+     10.871
+    ],
+    [
+     45.655,
+     10.457
+    ],
+    [
+     45.814,
+     10.071
+    ],
+    [
+     46.069,
+     9.739
+    ],
+    [
+     46.4,
+     9.485
+    ],
+    [
+     46.786,
+     9.325
+    ],
+    [
+     47.2,
+     9.271
+    ],
+    [
+     47.614,
+     9.325
+    ],
+    [
+     48.0,
+     9.485
+    ],
+    [
+     48.331,
+     9.739
+    ],
+    [
+     48.586,
+     10.071
+    ],
+    [
+     48.745,
+     10.457
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    47.2,
+    10.871
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "pomegranate",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-20",
+   "kind": "tree",
+   "name": "Pomegranate",
+   "poly_m": [
+    [
+     53.6,
+     10.871
+    ],
+    [
+     53.545,
+     11.285
+    ],
+    [
+     53.386,
+     11.671
+    ],
+    [
+     53.131,
+     12.002
+    ],
+    [
+     52.8,
+     12.256
+    ],
+    [
+     52.414,
+     12.416
+    ],
+    [
+     52.0,
+     12.471
+    ],
+    [
+     51.586,
+     12.416
+    ],
+    [
+     51.2,
+     12.256
+    ],
+    [
+     50.869,
+     12.002
+    ],
+    [
+     50.614,
+     11.671
+    ],
+    [
+     50.455,
+     11.285
+    ],
+    [
+     50.4,
+     10.871
+    ],
+    [
+     50.455,
+     10.457
+    ],
+    [
+     50.614,
+     10.071
+    ],
+    [
+     50.869,
+     9.739
+    ],
+    [
+     51.2,
+     9.485
+    ],
+    [
+     51.586,
+     9.325
+    ],
+    [
+     52.0,
+     9.271
+    ],
+    [
+     52.414,
+     9.325
+    ],
+    [
+     52.8,
+     9.485
+    ],
+    [
+     53.131,
+     9.739
+    ],
+    [
+     53.386,
+     10.071
+    ],
+    [
+     53.545,
+     10.457
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    52.0,
+    10.871
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "pomegranate",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-21",
+   "kind": "tree",
+   "name": "Citrus",
+   "poly_m": [
+    [
+     32.0,
+     15.028
+    ],
+    [
+     31.945,
+     15.442
+    ],
+    [
+     31.786,
+     15.828
+    ],
+    [
+     31.531,
+     16.159
+    ],
+    [
+     31.2,
+     16.413
+    ],
+    [
+     30.814,
+     16.573
+    ],
+    [
+     30.4,
+     16.628
+    ],
+    [
+     29.986,
+     16.573
+    ],
+    [
+     29.6,
+     16.413
+    ],
+    [
+     29.269,
+     16.159
+    ],
+    [
+     29.014,
+     15.828
+    ],
+    [
+     28.855,
+     15.442
+    ],
+    [
+     28.8,
+     15.028
+    ],
+    [
+     28.855,
+     14.614
+    ],
+    [
+     29.014,
+     14.228
+    ],
+    [
+     29.269,
+     13.896
+    ],
+    [
+     29.6,
+     13.642
+    ],
+    [
+     29.986,
+     13.482
+    ],
+    [
+     30.4,
+     13.428
+    ],
+    [
+     30.814,
+     13.482
+    ],
+    [
+     31.2,
+     13.642
+    ],
+    [
+     31.531,
+     13.896
+    ],
+    [
+     31.786,
+     14.228
+    ],
+    [
+     31.945,
+     14.614
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    30.4,
+    15.028
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "citrus",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-22",
+   "kind": "tree",
+   "name": "Citrus",
+   "poly_m": [
+    [
+     36.8,
+     15.028
+    ],
+    [
+     36.745,
+     15.442
+    ],
+    [
+     36.586,
+     15.828
+    ],
+    [
+     36.331,
+     16.159
+    ],
+    [
+     36.0,
+     16.413
+    ],
+    [
+     35.614,
+     16.573
+    ],
+    [
+     35.2,
+     16.628
+    ],
+    [
+     34.786,
+     16.573
+    ],
+    [
+     34.4,
+     16.413
+    ],
+    [
+     34.069,
+     16.159
+    ],
+    [
+     33.814,
+     15.828
+    ],
+    [
+     33.655,
+     15.442
+    ],
+    [
+     33.6,
+     15.028
+    ],
+    [
+     33.655,
+     14.614
+    ],
+    [
+     33.814,
+     14.228
+    ],
+    [
+     34.069,
+     13.896
+    ],
+    [
+     34.4,
+     13.642
+    ],
+    [
+     34.786,
+     13.482
+    ],
+    [
+     35.2,
+     13.428
+    ],
+    [
+     35.614,
+     13.482
+    ],
+    [
+     36.0,
+     13.642
+    ],
+    [
+     36.331,
+     13.896
+    ],
+    [
+     36.586,
+     14.228
+    ],
+    [
+     36.745,
+     14.614
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    35.2,
+    15.028
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "citrus",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-23",
+   "kind": "tree",
+   "name": "Citrus",
+   "poly_m": [
+    [
+     41.6,
+     15.028
+    ],
+    [
+     41.545,
+     15.442
+    ],
+    [
+     41.386,
+     15.828
+    ],
+    [
+     41.131,
+     16.159
+    ],
+    [
+     40.8,
+     16.413
+    ],
+    [
+     40.414,
+     16.573
+    ],
+    [
+     40.0,
+     16.628
+    ],
+    [
+     39.586,
+     16.573
+    ],
+    [
+     39.2,
+     16.413
+    ],
+    [
+     38.869,
+     16.159
+    ],
+    [
+     38.614,
+     15.828
+    ],
+    [
+     38.455,
+     15.442
+    ],
+    [
+     38.4,
+     15.028
+    ],
+    [
+     38.455,
+     14.614
+    ],
+    [
+     38.614,
+     14.228
+    ],
+    [
+     38.869,
+     13.896
+    ],
+    [
+     39.2,
+     13.642
+    ],
+    [
+     39.586,
+     13.482
+    ],
+    [
+     40.0,
+     13.428
+    ],
+    [
+     40.414,
+     13.482
+    ],
+    [
+     40.8,
+     13.642
+    ],
+    [
+     41.131,
+     13.896
+    ],
+    [
+     41.386,
+     14.228
+    ],
+    [
+     41.545,
+     14.614
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    40.0,
+    15.028
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "citrus",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-24",
+   "kind": "tree",
+   "name": "Citrus",
+   "poly_m": [
+    [
+     46.4,
+     15.028
+    ],
+    [
+     46.345,
+     15.442
+    ],
+    [
+     46.186,
+     15.828
+    ],
+    [
+     45.931,
+     16.159
+    ],
+    [
+     45.6,
+     16.413
+    ],
+    [
+     45.214,
+     16.573
+    ],
+    [
+     44.8,
+     16.628
+    ],
+    [
+     44.386,
+     16.573
+    ],
+    [
+     44.0,
+     16.413
+    ],
+    [
+     43.669,
+     16.159
+    ],
+    [
+     43.414,
+     15.828
+    ],
+    [
+     43.255,
+     15.442
+    ],
+    [
+     43.2,
+     15.028
+    ],
+    [
+     43.255,
+     14.614
+    ],
+    [
+     43.414,
+     14.228
+    ],
+    [
+     43.669,
+     13.896
+    ],
+    [
+     44.0,
+     13.642
+    ],
+    [
+     44.386,
+     13.482
+    ],
+    [
+     44.8,
+     13.428
+    ],
+    [
+     45.214,
+     13.482
+    ],
+    [
+     45.6,
+     13.642
+    ],
+    [
+     45.931,
+     13.896
+    ],
+    [
+     46.186,
+     14.228
+    ],
+    [
+     46.345,
+     14.614
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    44.8,
+    15.028
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "citrus",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-25",
+   "kind": "tree",
+   "name": "Citrus",
+   "poly_m": [
+    [
+     51.2,
+     15.028
+    ],
+    [
+     51.145,
+     15.442
+    ],
+    [
+     50.986,
+     15.828
+    ],
+    [
+     50.731,
+     16.159
+    ],
+    [
+     50.4,
+     16.413
+    ],
+    [
+     50.014,
+     16.573
+    ],
+    [
+     49.6,
+     16.628
+    ],
+    [
+     49.186,
+     16.573
+    ],
+    [
+     48.8,
+     16.413
+    ],
+    [
+     48.469,
+     16.159
+    ],
+    [
+     48.214,
+     15.828
+    ],
+    [
+     48.055,
+     15.442
+    ],
+    [
+     48.0,
+     15.028
+    ],
+    [
+     48.055,
+     14.614
+    ],
+    [
+     48.214,
+     14.228
+    ],
+    [
+     48.469,
+     13.896
+    ],
+    [
+     48.8,
+     13.642
+    ],
+    [
+     49.186,
+     13.482
+    ],
+    [
+     49.6,
+     13.428
+    ],
+    [
+     50.014,
+     13.482
+    ],
+    [
+     50.4,
+     13.642
+    ],
+    [
+     50.731,
+     13.896
+    ],
+    [
+     50.986,
+     14.228
+    ],
+    [
+     51.145,
+     14.614
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    49.6,
+    15.028
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "citrus",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-26",
+   "kind": "tree",
+   "name": "Citrus",
+   "poly_m": [
+    [
+     56.0,
+     15.028
+    ],
+    [
+     55.945,
+     15.442
+    ],
+    [
+     55.786,
+     15.828
+    ],
+    [
+     55.531,
+     16.159
+    ],
+    [
+     55.2,
+     16.413
+    ],
+    [
+     54.814,
+     16.573
+    ],
+    [
+     54.4,
+     16.628
+    ],
+    [
+     53.986,
+     16.573
+    ],
+    [
+     53.6,
+     16.413
+    ],
+    [
+     53.269,
+     16.159
+    ],
+    [
+     53.014,
+     15.828
+    ],
+    [
+     52.855,
+     15.442
+    ],
+    [
+     52.8,
+     15.028
+    ],
+    [
+     52.855,
+     14.614
+    ],
+    [
+     53.014,
+     14.228
+    ],
+    [
+     53.269,
+     13.896
+    ],
+    [
+     53.6,
+     13.642
+    ],
+    [
+     53.986,
+     13.482
+    ],
+    [
+     54.4,
+     13.428
+    ],
+    [
+     54.814,
+     13.482
+    ],
+    [
+     55.2,
+     13.642
+    ],
+    [
+     55.531,
+     13.896
+    ],
+    [
+     55.786,
+     14.228
+    ],
+    [
+     55.945,
+     14.614
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    54.4,
+    15.028
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "citrus",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-27",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     32.8,
+     23.342
+    ],
+    [
+     32.718,
+     23.963
+    ],
+    [
+     32.478,
+     24.542
+    ],
+    [
+     32.097,
+     25.039
+    ],
+    [
+     31.6,
+     25.42
+    ],
+    [
+     31.021,
+     25.66
+    ],
+    [
+     30.4,
+     25.742
+    ],
+    [
+     29.779,
+     25.66
+    ],
+    [
+     29.2,
+     25.42
+    ],
+    [
+     28.703,
+     25.039
+    ],
+    [
+     28.322,
+     24.542
+    ],
+    [
+     28.082,
+     23.963
+    ],
+    [
+     28.0,
+     23.342
+    ],
+    [
+     28.082,
+     22.72
+    ],
+    [
+     28.322,
+     22.142
+    ],
+    [
+     28.703,
+     21.644
+    ],
+    [
+     29.2,
+     21.263
+    ],
+    [
+     29.779,
+     21.023
+    ],
+    [
+     30.4,
+     20.942
+    ],
+    [
+     31.021,
+     21.023
+    ],
+    [
+     31.6,
+     21.263
+    ],
+    [
+     32.097,
+     21.644
+    ],
+    [
+     32.478,
+     22.142
+    ],
+    [
+     32.718,
+     22.72
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    30.4,
+    23.342
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-28",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     37.6,
+     23.342
+    ],
+    [
+     37.518,
+     23.963
+    ],
+    [
+     37.278,
+     24.542
+    ],
+    [
+     36.897,
+     25.039
+    ],
+    [
+     36.4,
+     25.42
+    ],
+    [
+     35.821,
+     25.66
+    ],
+    [
+     35.2,
+     25.742
+    ],
+    [
+     34.579,
+     25.66
+    ],
+    [
+     34.0,
+     25.42
+    ],
+    [
+     33.503,
+     25.039
+    ],
+    [
+     33.122,
+     24.542
+    ],
+    [
+     32.882,
+     23.963
+    ],
+    [
+     32.8,
+     23.342
+    ],
+    [
+     32.882,
+     22.72
+    ],
+    [
+     33.122,
+     22.142
+    ],
+    [
+     33.503,
+     21.644
+    ],
+    [
+     34.0,
+     21.263
+    ],
+    [
+     34.579,
+     21.023
+    ],
+    [
+     35.2,
+     20.942
+    ],
+    [
+     35.821,
+     21.023
+    ],
+    [
+     36.4,
+     21.263
+    ],
+    [
+     36.897,
+     21.644
+    ],
+    [
+     37.278,
+     22.142
+    ],
+    [
+     37.518,
+     22.72
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    35.2,
+    23.342
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-29",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     42.4,
+     23.342
+    ],
+    [
+     42.318,
+     23.963
+    ],
+    [
+     42.078,
+     24.542
+    ],
+    [
+     41.697,
+     25.039
+    ],
+    [
+     41.2,
+     25.42
+    ],
+    [
+     40.621,
+     25.66
+    ],
+    [
+     40.0,
+     25.742
+    ],
+    [
+     39.379,
+     25.66
+    ],
+    [
+     38.8,
+     25.42
+    ],
+    [
+     38.303,
+     25.039
+    ],
+    [
+     37.922,
+     24.542
+    ],
+    [
+     37.682,
+     23.963
+    ],
+    [
+     37.6,
+     23.342
+    ],
+    [
+     37.682,
+     22.72
+    ],
+    [
+     37.922,
+     22.142
+    ],
+    [
+     38.303,
+     21.644
+    ],
+    [
+     38.8,
+     21.263
+    ],
+    [
+     39.379,
+     21.023
+    ],
+    [
+     40.0,
+     20.942
+    ],
+    [
+     40.621,
+     21.023
+    ],
+    [
+     41.2,
+     21.263
+    ],
+    [
+     41.697,
+     21.644
+    ],
+    [
+     42.078,
+     22.142
+    ],
+    [
+     42.318,
+     22.72
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    40.0,
+    23.342
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-30",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     47.2,
+     23.342
+    ],
+    [
+     47.118,
+     23.963
+    ],
+    [
+     46.878,
+     24.542
+    ],
+    [
+     46.497,
+     25.039
+    ],
+    [
+     46.0,
+     25.42
+    ],
+    [
+     45.421,
+     25.66
+    ],
+    [
+     44.8,
+     25.742
+    ],
+    [
+     44.179,
+     25.66
+    ],
+    [
+     43.6,
+     25.42
+    ],
+    [
+     43.103,
+     25.039
+    ],
+    [
+     42.722,
+     24.542
+    ],
+    [
+     42.482,
+     23.963
+    ],
+    [
+     42.4,
+     23.342
+    ],
+    [
+     42.482,
+     22.72
+    ],
+    [
+     42.722,
+     22.142
+    ],
+    [
+     43.103,
+     21.644
+    ],
+    [
+     43.6,
+     21.263
+    ],
+    [
+     44.179,
+     21.023
+    ],
+    [
+     44.8,
+     20.942
+    ],
+    [
+     45.421,
+     21.023
+    ],
+    [
+     46.0,
+     21.263
+    ],
+    [
+     46.497,
+     21.644
+    ],
+    [
+     46.878,
+     22.142
+    ],
+    [
+     47.118,
+     22.72
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    44.8,
+    23.342
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-31",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     52.0,
+     23.342
+    ],
+    [
+     51.918,
+     23.963
+    ],
+    [
+     51.678,
+     24.542
+    ],
+    [
+     51.297,
+     25.039
+    ],
+    [
+     50.8,
+     25.42
+    ],
+    [
+     50.221,
+     25.66
+    ],
+    [
+     49.6,
+     25.742
+    ],
+    [
+     48.979,
+     25.66
+    ],
+    [
+     48.4,
+     25.42
+    ],
+    [
+     47.903,
+     25.039
+    ],
+    [
+     47.522,
+     24.542
+    ],
+    [
+     47.282,
+     23.963
+    ],
+    [
+     47.2,
+     23.342
+    ],
+    [
+     47.282,
+     22.72
+    ],
+    [
+     47.522,
+     22.142
+    ],
+    [
+     47.903,
+     21.644
+    ],
+    [
+     48.4,
+     21.263
+    ],
+    [
+     48.979,
+     21.023
+    ],
+    [
+     49.6,
+     20.942
+    ],
+    [
+     50.221,
+     21.023
+    ],
+    [
+     50.8,
+     21.263
+    ],
+    [
+     51.297,
+     21.644
+    ],
+    [
+     51.678,
+     22.142
+    ],
+    [
+     51.918,
+     22.72
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    49.6,
+    23.342
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-32",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     56.8,
+     23.342
+    ],
+    [
+     56.718,
+     23.963
+    ],
+    [
+     56.478,
+     24.542
+    ],
+    [
+     56.097,
+     25.039
+    ],
+    [
+     55.6,
+     25.42
+    ],
+    [
+     55.021,
+     25.66
+    ],
+    [
+     54.4,
+     25.742
+    ],
+    [
+     53.779,
+     25.66
+    ],
+    [
+     53.2,
+     25.42
+    ],
+    [
+     52.703,
+     25.039
+    ],
+    [
+     52.322,
+     24.542
+    ],
+    [
+     52.082,
+     23.963
+    ],
+    [
+     52.0,
+     23.342
+    ],
+    [
+     52.082,
+     22.72
+    ],
+    [
+     52.322,
+     22.142
+    ],
+    [
+     52.703,
+     21.644
+    ],
+    [
+     53.2,
+     21.263
+    ],
+    [
+     53.779,
+     21.023
+    ],
+    [
+     54.4,
+     20.942
+    ],
+    [
+     55.021,
+     21.023
+    ],
+    [
+     55.6,
+     21.263
+    ],
+    [
+     56.097,
+     21.644
+    ],
+    [
+     56.478,
+     22.142
+    ],
+    [
+     56.718,
+     22.72
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    54.4,
+    23.342
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-33",
+   "kind": "tree",
+   "name": "Pomegranate",
+   "poly_m": [
+    [
+     34.4,
+     27.498
+    ],
+    [
+     34.345,
+     27.913
+    ],
+    [
+     34.186,
+     28.298
+    ],
+    [
+     33.931,
+     28.63
+    ],
+    [
+     33.6,
+     28.884
+    ],
+    [
+     33.214,
+     29.044
+    ],
+    [
+     32.8,
+     29.098
+    ],
+    [
+     32.386,
+     29.044
+    ],
+    [
+     32.0,
+     28.884
+    ],
+    [
+     31.669,
+     28.63
+    ],
+    [
+     31.414,
+     28.298
+    ],
+    [
+     31.255,
+     27.913
+    ],
+    [
+     31.2,
+     27.498
+    ],
+    [
+     31.255,
+     27.084
+    ],
+    [
+     31.414,
+     26.698
+    ],
+    [
+     31.669,
+     26.367
+    ],
+    [
+     32.0,
+     26.113
+    ],
+    [
+     32.386,
+     25.953
+    ],
+    [
+     32.8,
+     25.898
+    ],
+    [
+     33.214,
+     25.953
+    ],
+    [
+     33.6,
+     26.113
+    ],
+    [
+     33.931,
+     26.367
+    ],
+    [
+     34.186,
+     26.698
+    ],
+    [
+     34.345,
+     27.084
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    32.8,
+    27.498
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "pomegranate",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-34",
+   "kind": "tree",
+   "name": "Pomegranate",
+   "poly_m": [
+    [
+     39.2,
+     27.498
+    ],
+    [
+     39.145,
+     27.913
+    ],
+    [
+     38.986,
+     28.298
+    ],
+    [
+     38.731,
+     28.63
+    ],
+    [
+     38.4,
+     28.884
+    ],
+    [
+     38.014,
+     29.044
+    ],
+    [
+     37.6,
+     29.098
+    ],
+    [
+     37.186,
+     29.044
+    ],
+    [
+     36.8,
+     28.884
+    ],
+    [
+     36.469,
+     28.63
+    ],
+    [
+     36.214,
+     28.298
+    ],
+    [
+     36.055,
+     27.913
+    ],
+    [
+     36.0,
+     27.498
+    ],
+    [
+     36.055,
+     27.084
+    ],
+    [
+     36.214,
+     26.698
+    ],
+    [
+     36.469,
+     26.367
+    ],
+    [
+     36.8,
+     26.113
+    ],
+    [
+     37.186,
+     25.953
+    ],
+    [
+     37.6,
+     25.898
+    ],
+    [
+     38.014,
+     25.953
+    ],
+    [
+     38.4,
+     26.113
+    ],
+    [
+     38.731,
+     26.367
+    ],
+    [
+     38.986,
+     26.698
+    ],
+    [
+     39.145,
+     27.084
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    37.6,
+    27.498
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "pomegranate",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-35",
+   "kind": "tree",
+   "name": "Pomegranate",
+   "poly_m": [
+    [
+     44.0,
+     27.498
+    ],
+    [
+     43.945,
+     27.913
+    ],
+    [
+     43.786,
+     28.298
+    ],
+    [
+     43.531,
+     28.63
+    ],
+    [
+     43.2,
+     28.884
+    ],
+    [
+     42.814,
+     29.044
+    ],
+    [
+     42.4,
+     29.098
+    ],
+    [
+     41.986,
+     29.044
+    ],
+    [
+     41.6,
+     28.884
+    ],
+    [
+     41.269,
+     28.63
+    ],
+    [
+     41.014,
+     28.298
+    ],
+    [
+     40.855,
+     27.913
+    ],
+    [
+     40.8,
+     27.498
+    ],
+    [
+     40.855,
+     27.084
+    ],
+    [
+     41.014,
+     26.698
+    ],
+    [
+     41.269,
+     26.367
+    ],
+    [
+     41.6,
+     26.113
+    ],
+    [
+     41.986,
+     25.953
+    ],
+    [
+     42.4,
+     25.898
+    ],
+    [
+     42.814,
+     25.953
+    ],
+    [
+     43.2,
+     26.113
+    ],
+    [
+     43.531,
+     26.367
+    ],
+    [
+     43.786,
+     26.698
+    ],
+    [
+     43.945,
+     27.084
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    42.4,
+    27.498
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "pomegranate",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-36",
+   "kind": "tree",
+   "name": "Pomegranate",
+   "poly_m": [
+    [
+     48.8,
+     27.498
+    ],
+    [
+     48.745,
+     27.913
+    ],
+    [
+     48.586,
+     28.298
+    ],
+    [
+     48.331,
+     28.63
+    ],
+    [
+     48.0,
+     28.884
+    ],
+    [
+     47.614,
+     29.044
+    ],
+    [
+     47.2,
+     29.098
+    ],
+    [
+     46.786,
+     29.044
+    ],
+    [
+     46.4,
+     28.884
+    ],
+    [
+     46.069,
+     28.63
+    ],
+    [
+     45.814,
+     28.298
+    ],
+    [
+     45.655,
+     27.913
+    ],
+    [
+     45.6,
+     27.498
+    ],
+    [
+     45.655,
+     27.084
+    ],
+    [
+     45.814,
+     26.698
+    ],
+    [
+     46.069,
+     26.367
+    ],
+    [
+     46.4,
+     26.113
+    ],
+    [
+     46.786,
+     25.953
+    ],
+    [
+     47.2,
+     25.898
+    ],
+    [
+     47.614,
+     25.953
+    ],
+    [
+     48.0,
+     26.113
+    ],
+    [
+     48.331,
+     26.367
+    ],
+    [
+     48.586,
+     26.698
+    ],
+    [
+     48.745,
+     27.084
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    47.2,
+    27.498
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "pomegranate",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-E-37",
+   "kind": "tree",
+   "name": "Pomegranate",
+   "poly_m": [
+    [
+     53.6,
+     27.498
+    ],
+    [
+     53.545,
+     27.913
+    ],
+    [
+     53.386,
+     28.298
+    ],
+    [
+     53.131,
+     28.63
+    ],
+    [
+     52.8,
+     28.884
+    ],
+    [
+     52.414,
+     29.044
+    ],
+    [
+     52.0,
+     29.098
+    ],
+    [
+     51.586,
+     29.044
+    ],
+    [
+     51.2,
+     28.884
+    ],
+    [
+     50.869,
+     28.63
+    ],
+    [
+     50.614,
+     28.298
+    ],
+    [
+     50.455,
+     27.913
+    ],
+    [
+     50.4,
+     27.498
+    ],
+    [
+     50.455,
+     27.084
+    ],
+    [
+     50.614,
+     26.698
+    ],
+    [
+     50.869,
+     26.367
+    ],
+    [
+     51.2,
+     26.113
+    ],
+    [
+     51.586,
+     25.953
+    ],
+    [
+     52.0,
+     25.898
+    ],
+    [
+     52.414,
+     25.953
+    ],
+    [
+     52.8,
+     26.113
+    ],
+    [
+     53.131,
+     26.367
+    ],
+    [
+     53.386,
+     26.698
+    ],
+    [
+     53.545,
+     27.084
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.2,
+   "material": "soil",
+   "c_m": [
+    52.0,
+    27.498
+   ],
+   "crown_r_m": 1.6,
+   "height_m": 3.2,
+   "planting": [
+    {
+     "species": "pomegranate",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 7.95,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-01",
+   "kind": "tree",
+   "name": "Low-chill apple",
+   "poly_m": [
+    [
+     -53.8,
+     -1.6
+    ],
+    [
+     -53.861,
+     -1.134
+    ],
+    [
+     -54.041,
+     -0.7
+    ],
+    [
+     -54.327,
+     -0.327
+    ],
+    [
+     -54.7,
+     -0.041
+    ],
+    [
+     -55.134,
+     0.139
+    ],
+    [
+     -55.6,
+     0.2
+    ],
+    [
+     -56.066,
+     0.139
+    ],
+    [
+     -56.5,
+     -0.041
+    ],
+    [
+     -56.873,
+     -0.327
+    ],
+    [
+     -57.159,
+     -0.7
+    ],
+    [
+     -57.339,
+     -1.134
+    ],
+    [
+     -57.4,
+     -1.6
+    ],
+    [
+     -57.339,
+     -2.066
+    ],
+    [
+     -57.159,
+     -2.5
+    ],
+    [
+     -56.873,
+     -2.873
+    ],
+    [
+     -56.5,
+     -3.159
+    ],
+    [
+     -56.066,
+     -3.339
+    ],
+    [
+     -55.6,
+     -3.4
+    ],
+    [
+     -55.134,
+     -3.339
+    ],
+    [
+     -54.7,
+     -3.159
+    ],
+    [
+     -54.327,
+     -2.873
+    ],
+    [
+     -54.041,
+     -2.5
+    ],
+    [
+     -53.861,
+     -2.066
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -55.6,
+    -1.6
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "apple",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-02",
+   "kind": "tree",
+   "name": "Low-chill apple",
+   "poly_m": [
+    [
+     -49.0,
+     -1.6
+    ],
+    [
+     -49.061,
+     -1.134
+    ],
+    [
+     -49.241,
+     -0.7
+    ],
+    [
+     -49.527,
+     -0.327
+    ],
+    [
+     -49.9,
+     -0.041
+    ],
+    [
+     -50.334,
+     0.139
+    ],
+    [
+     -50.8,
+     0.2
+    ],
+    [
+     -51.266,
+     0.139
+    ],
+    [
+     -51.7,
+     -0.041
+    ],
+    [
+     -52.073,
+     -0.327
+    ],
+    [
+     -52.359,
+     -0.7
+    ],
+    [
+     -52.539,
+     -1.134
+    ],
+    [
+     -52.6,
+     -1.6
+    ],
+    [
+     -52.539,
+     -2.066
+    ],
+    [
+     -52.359,
+     -2.5
+    ],
+    [
+     -52.073,
+     -2.873
+    ],
+    [
+     -51.7,
+     -3.159
+    ],
+    [
+     -51.266,
+     -3.339
+    ],
+    [
+     -50.8,
+     -3.4
+    ],
+    [
+     -50.334,
+     -3.339
+    ],
+    [
+     -49.9,
+     -3.159
+    ],
+    [
+     -49.527,
+     -2.873
+    ],
+    [
+     -49.241,
+     -2.5
+    ],
+    [
+     -49.061,
+     -2.066
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -50.8,
+    -1.6
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "apple",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-03",
+   "kind": "tree",
+   "name": "Low-chill apple",
+   "poly_m": [
+    [
+     -44.2,
+     -1.6
+    ],
+    [
+     -44.261,
+     -1.134
+    ],
+    [
+     -44.441,
+     -0.7
+    ],
+    [
+     -44.727,
+     -0.327
+    ],
+    [
+     -45.1,
+     -0.041
+    ],
+    [
+     -45.534,
+     0.139
+    ],
+    [
+     -46.0,
+     0.2
+    ],
+    [
+     -46.466,
+     0.139
+    ],
+    [
+     -46.9,
+     -0.041
+    ],
+    [
+     -47.273,
+     -0.327
+    ],
+    [
+     -47.559,
+     -0.7
+    ],
+    [
+     -47.739,
+     -1.134
+    ],
+    [
+     -47.8,
+     -1.6
+    ],
+    [
+     -47.739,
+     -2.066
+    ],
+    [
+     -47.559,
+     -2.5
+    ],
+    [
+     -47.273,
+     -2.873
+    ],
+    [
+     -46.9,
+     -3.159
+    ],
+    [
+     -46.466,
+     -3.339
+    ],
+    [
+     -46.0,
+     -3.4
+    ],
+    [
+     -45.534,
+     -3.339
+    ],
+    [
+     -45.1,
+     -3.159
+    ],
+    [
+     -44.727,
+     -2.873
+    ],
+    [
+     -44.441,
+     -2.5
+    ],
+    [
+     -44.261,
+     -2.066
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -46.0,
+    -1.6
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "apple",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-04",
+   "kind": "tree",
+   "name": "Low-chill apple",
+   "poly_m": [
+    [
+     -39.4,
+     -1.6
+    ],
+    [
+     -39.461,
+     -1.134
+    ],
+    [
+     -39.641,
+     -0.7
+    ],
+    [
+     -39.927,
+     -0.327
+    ],
+    [
+     -40.3,
+     -0.041
+    ],
+    [
+     -40.734,
+     0.139
+    ],
+    [
+     -41.2,
+     0.2
+    ],
+    [
+     -41.666,
+     0.139
+    ],
+    [
+     -42.1,
+     -0.041
+    ],
+    [
+     -42.473,
+     -0.327
+    ],
+    [
+     -42.759,
+     -0.7
+    ],
+    [
+     -42.939,
+     -1.134
+    ],
+    [
+     -43.0,
+     -1.6
+    ],
+    [
+     -42.939,
+     -2.066
+    ],
+    [
+     -42.759,
+     -2.5
+    ],
+    [
+     -42.473,
+     -2.873
+    ],
+    [
+     -42.1,
+     -3.159
+    ],
+    [
+     -41.666,
+     -3.339
+    ],
+    [
+     -41.2,
+     -3.4
+    ],
+    [
+     -40.734,
+     -3.339
+    ],
+    [
+     -40.3,
+     -3.159
+    ],
+    [
+     -39.927,
+     -2.873
+    ],
+    [
+     -39.641,
+     -2.5
+    ],
+    [
+     -39.461,
+     -2.066
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -41.2,
+    -1.6
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "apple",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-05",
+   "kind": "tree",
+   "name": "Low-chill apple",
+   "poly_m": [
+    [
+     -34.6,
+     -1.6
+    ],
+    [
+     -34.661,
+     -1.134
+    ],
+    [
+     -34.841,
+     -0.7
+    ],
+    [
+     -35.127,
+     -0.327
+    ],
+    [
+     -35.5,
+     -0.041
+    ],
+    [
+     -35.934,
+     0.139
+    ],
+    [
+     -36.4,
+     0.2
+    ],
+    [
+     -36.866,
+     0.139
+    ],
+    [
+     -37.3,
+     -0.041
+    ],
+    [
+     -37.673,
+     -0.327
+    ],
+    [
+     -37.959,
+     -0.7
+    ],
+    [
+     -38.139,
+     -1.134
+    ],
+    [
+     -38.2,
+     -1.6
+    ],
+    [
+     -38.139,
+     -2.066
+    ],
+    [
+     -37.959,
+     -2.5
+    ],
+    [
+     -37.673,
+     -2.873
+    ],
+    [
+     -37.3,
+     -3.159
+    ],
+    [
+     -36.866,
+     -3.339
+    ],
+    [
+     -36.4,
+     -3.4
+    ],
+    [
+     -35.934,
+     -3.339
+    ],
+    [
+     -35.5,
+     -3.159
+    ],
+    [
+     -35.127,
+     -2.873
+    ],
+    [
+     -34.841,
+     -2.5
+    ],
+    [
+     -34.661,
+     -2.066
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -36.4,
+    -1.6
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "apple",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-06",
+   "kind": "tree",
+   "name": "Low-chill apple",
+   "poly_m": [
+    [
+     -29.8,
+     -1.6
+    ],
+    [
+     -29.861,
+     -1.134
+    ],
+    [
+     -30.041,
+     -0.7
+    ],
+    [
+     -30.327,
+     -0.327
+    ],
+    [
+     -30.7,
+     -0.041
+    ],
+    [
+     -31.134,
+     0.139
+    ],
+    [
+     -31.6,
+     0.2
+    ],
+    [
+     -32.066,
+     0.139
+    ],
+    [
+     -32.5,
+     -0.041
+    ],
+    [
+     -32.873,
+     -0.327
+    ],
+    [
+     -33.159,
+     -0.7
+    ],
+    [
+     -33.339,
+     -1.134
+    ],
+    [
+     -33.4,
+     -1.6
+    ],
+    [
+     -33.339,
+     -2.066
+    ],
+    [
+     -33.159,
+     -2.5
+    ],
+    [
+     -32.873,
+     -2.873
+    ],
+    [
+     -32.5,
+     -3.159
+    ],
+    [
+     -32.066,
+     -3.339
+    ],
+    [
+     -31.6,
+     -3.4
+    ],
+    [
+     -31.134,
+     -3.339
+    ],
+    [
+     -30.7,
+     -3.159
+    ],
+    [
+     -30.327,
+     -2.873
+    ],
+    [
+     -30.041,
+     -2.5
+    ],
+    [
+     -29.861,
+     -2.066
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -31.6,
+    -1.6
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "apple",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-07",
+   "kind": "tree",
+   "name": "Fig",
+   "poly_m": [
+    [
+     -51.0,
+     2.557
+    ],
+    [
+     -51.075,
+     3.126
+    ],
+    [
+     -51.295,
+     3.657
+    ],
+    [
+     -51.644,
+     4.113
+    ],
+    [
+     -52.1,
+     4.462
+    ],
+    [
+     -52.631,
+     4.682
+    ],
+    [
+     -53.2,
+     4.757
+    ],
+    [
+     -53.769,
+     4.682
+    ],
+    [
+     -54.3,
+     4.462
+    ],
+    [
+     -54.756,
+     4.113
+    ],
+    [
+     -55.105,
+     3.657
+    ],
+    [
+     -55.325,
+     3.126
+    ],
+    [
+     -55.4,
+     2.557
+    ],
+    [
+     -55.325,
+     1.988
+    ],
+    [
+     -55.105,
+     1.457
+    ],
+    [
+     -54.756,
+     1.001
+    ],
+    [
+     -54.3,
+     0.652
+    ],
+    [
+     -53.769,
+     0.432
+    ],
+    [
+     -53.2,
+     0.357
+    ],
+    [
+     -52.631,
+     0.432
+    ],
+    [
+     -52.1,
+     0.652
+    ],
+    [
+     -51.644,
+     1.001
+    ],
+    [
+     -51.295,
+     1.457
+    ],
+    [
+     -51.075,
+     1.988
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 4.0,
+   "material": "soil",
+   "c_m": [
+    -53.2,
+    2.557
+   ],
+   "crown_r_m": 2.2,
+   "height_m": 4.0,
+   "planting": [
+    {
+     "species": "fig",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 15.03,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-08",
+   "kind": "tree",
+   "name": "Fig",
+   "poly_m": [
+    [
+     -46.2,
+     2.557
+    ],
+    [
+     -46.275,
+     3.126
+    ],
+    [
+     -46.495,
+     3.657
+    ],
+    [
+     -46.844,
+     4.113
+    ],
+    [
+     -47.3,
+     4.462
+    ],
+    [
+     -47.831,
+     4.682
+    ],
+    [
+     -48.4,
+     4.757
+    ],
+    [
+     -48.969,
+     4.682
+    ],
+    [
+     -49.5,
+     4.462
+    ],
+    [
+     -49.956,
+     4.113
+    ],
+    [
+     -50.305,
+     3.657
+    ],
+    [
+     -50.525,
+     3.126
+    ],
+    [
+     -50.6,
+     2.557
+    ],
+    [
+     -50.525,
+     1.988
+    ],
+    [
+     -50.305,
+     1.457
+    ],
+    [
+     -49.956,
+     1.001
+    ],
+    [
+     -49.5,
+     0.652
+    ],
+    [
+     -48.969,
+     0.432
+    ],
+    [
+     -48.4,
+     0.357
+    ],
+    [
+     -47.831,
+     0.432
+    ],
+    [
+     -47.3,
+     0.652
+    ],
+    [
+     -46.844,
+     1.001
+    ],
+    [
+     -46.495,
+     1.457
+    ],
+    [
+     -46.275,
+     1.988
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 4.0,
+   "material": "soil",
+   "c_m": [
+    -48.4,
+    2.557
+   ],
+   "crown_r_m": 2.2,
+   "height_m": 4.0,
+   "planting": [
+    {
+     "species": "fig",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 15.03,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-09",
+   "kind": "tree",
+   "name": "Fig",
+   "poly_m": [
+    [
+     -41.4,
+     2.557
+    ],
+    [
+     -41.475,
+     3.126
+    ],
+    [
+     -41.695,
+     3.657
+    ],
+    [
+     -42.044,
+     4.113
+    ],
+    [
+     -42.5,
+     4.462
+    ],
+    [
+     -43.031,
+     4.682
+    ],
+    [
+     -43.6,
+     4.757
+    ],
+    [
+     -44.169,
+     4.682
+    ],
+    [
+     -44.7,
+     4.462
+    ],
+    [
+     -45.156,
+     4.113
+    ],
+    [
+     -45.505,
+     3.657
+    ],
+    [
+     -45.725,
+     3.126
+    ],
+    [
+     -45.8,
+     2.557
+    ],
+    [
+     -45.725,
+     1.988
+    ],
+    [
+     -45.505,
+     1.457
+    ],
+    [
+     -45.156,
+     1.001
+    ],
+    [
+     -44.7,
+     0.652
+    ],
+    [
+     -44.169,
+     0.432
+    ],
+    [
+     -43.6,
+     0.357
+    ],
+    [
+     -43.031,
+     0.432
+    ],
+    [
+     -42.5,
+     0.652
+    ],
+    [
+     -42.044,
+     1.001
+    ],
+    [
+     -41.695,
+     1.457
+    ],
+    [
+     -41.475,
+     1.988
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 4.0,
+   "material": "soil",
+   "c_m": [
+    -43.6,
+    2.557
+   ],
+   "crown_r_m": 2.2,
+   "height_m": 4.0,
+   "planting": [
+    {
+     "species": "fig",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 15.03,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-10",
+   "kind": "tree",
+   "name": "Fig",
+   "poly_m": [
+    [
+     -36.6,
+     2.557
+    ],
+    [
+     -36.675,
+     3.126
+    ],
+    [
+     -36.895,
+     3.657
+    ],
+    [
+     -37.244,
+     4.113
+    ],
+    [
+     -37.7,
+     4.462
+    ],
+    [
+     -38.231,
+     4.682
+    ],
+    [
+     -38.8,
+     4.757
+    ],
+    [
+     -39.369,
+     4.682
+    ],
+    [
+     -39.9,
+     4.462
+    ],
+    [
+     -40.356,
+     4.113
+    ],
+    [
+     -40.705,
+     3.657
+    ],
+    [
+     -40.925,
+     3.126
+    ],
+    [
+     -41.0,
+     2.557
+    ],
+    [
+     -40.925,
+     1.988
+    ],
+    [
+     -40.705,
+     1.457
+    ],
+    [
+     -40.356,
+     1.001
+    ],
+    [
+     -39.9,
+     0.652
+    ],
+    [
+     -39.369,
+     0.432
+    ],
+    [
+     -38.8,
+     0.357
+    ],
+    [
+     -38.231,
+     0.432
+    ],
+    [
+     -37.7,
+     0.652
+    ],
+    [
+     -37.244,
+     1.001
+    ],
+    [
+     -36.895,
+     1.457
+    ],
+    [
+     -36.675,
+     1.988
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 4.0,
+   "material": "soil",
+   "c_m": [
+    -38.8,
+    2.557
+   ],
+   "crown_r_m": 2.2,
+   "height_m": 4.0,
+   "planting": [
+    {
+     "species": "fig",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 15.03,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-11",
+   "kind": "tree",
+   "name": "Fig",
+   "poly_m": [
+    [
+     -31.8,
+     2.557
+    ],
+    [
+     -31.875,
+     3.126
+    ],
+    [
+     -32.095,
+     3.657
+    ],
+    [
+     -32.444,
+     4.113
+    ],
+    [
+     -32.9,
+     4.462
+    ],
+    [
+     -33.431,
+     4.682
+    ],
+    [
+     -34.0,
+     4.757
+    ],
+    [
+     -34.569,
+     4.682
+    ],
+    [
+     -35.1,
+     4.462
+    ],
+    [
+     -35.556,
+     4.113
+    ],
+    [
+     -35.905,
+     3.657
+    ],
+    [
+     -36.125,
+     3.126
+    ],
+    [
+     -36.2,
+     2.557
+    ],
+    [
+     -36.125,
+     1.988
+    ],
+    [
+     -35.905,
+     1.457
+    ],
+    [
+     -35.556,
+     1.001
+    ],
+    [
+     -35.1,
+     0.652
+    ],
+    [
+     -34.569,
+     0.432
+    ],
+    [
+     -34.0,
+     0.357
+    ],
+    [
+     -33.431,
+     0.432
+    ],
+    [
+     -32.9,
+     0.652
+    ],
+    [
+     -32.444,
+     1.001
+    ],
+    [
+     -32.095,
+     1.457
+    ],
+    [
+     -31.875,
+     1.988
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 4.0,
+   "material": "soil",
+   "c_m": [
+    -34.0,
+    2.557
+   ],
+   "crown_r_m": 2.2,
+   "height_m": 4.0,
+   "planting": [
+    {
+     "species": "fig",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 15.03,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-12",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -53.2,
+     6.714
+    ],
+    [
+     -53.282,
+     7.335
+    ],
+    [
+     -53.522,
+     7.914
+    ],
+    [
+     -53.903,
+     8.411
+    ],
+    [
+     -54.4,
+     8.792
+    ],
+    [
+     -54.979,
+     9.032
+    ],
+    [
+     -55.6,
+     9.114
+    ],
+    [
+     -56.221,
+     9.032
+    ],
+    [
+     -56.8,
+     8.792
+    ],
+    [
+     -57.297,
+     8.411
+    ],
+    [
+     -57.678,
+     7.914
+    ],
+    [
+     -57.918,
+     7.335
+    ],
+    [
+     -58.0,
+     6.714
+    ],
+    [
+     -57.918,
+     6.093
+    ],
+    [
+     -57.678,
+     5.514
+    ],
+    [
+     -57.297,
+     5.017
+    ],
+    [
+     -56.8,
+     4.635
+    ],
+    [
+     -56.221,
+     4.396
+    ],
+    [
+     -55.6,
+     4.314
+    ],
+    [
+     -54.979,
+     4.396
+    ],
+    [
+     -54.4,
+     4.635
+    ],
+    [
+     -53.903,
+     5.017
+    ],
+    [
+     -53.522,
+     5.514
+    ],
+    [
+     -53.282,
+     6.093
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -55.6,
+    6.714
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-13",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -48.4,
+     6.714
+    ],
+    [
+     -48.482,
+     7.335
+    ],
+    [
+     -48.722,
+     7.914
+    ],
+    [
+     -49.103,
+     8.411
+    ],
+    [
+     -49.6,
+     8.792
+    ],
+    [
+     -50.179,
+     9.032
+    ],
+    [
+     -50.8,
+     9.114
+    ],
+    [
+     -51.421,
+     9.032
+    ],
+    [
+     -52.0,
+     8.792
+    ],
+    [
+     -52.497,
+     8.411
+    ],
+    [
+     -52.878,
+     7.914
+    ],
+    [
+     -53.118,
+     7.335
+    ],
+    [
+     -53.2,
+     6.714
+    ],
+    [
+     -53.118,
+     6.093
+    ],
+    [
+     -52.878,
+     5.514
+    ],
+    [
+     -52.497,
+     5.017
+    ],
+    [
+     -52.0,
+     4.635
+    ],
+    [
+     -51.421,
+     4.396
+    ],
+    [
+     -50.8,
+     4.314
+    ],
+    [
+     -50.179,
+     4.396
+    ],
+    [
+     -49.6,
+     4.635
+    ],
+    [
+     -49.103,
+     5.017
+    ],
+    [
+     -48.722,
+     5.514
+    ],
+    [
+     -48.482,
+     6.093
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -50.8,
+    6.714
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-14",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -43.6,
+     6.714
+    ],
+    [
+     -43.682,
+     7.335
+    ],
+    [
+     -43.922,
+     7.914
+    ],
+    [
+     -44.303,
+     8.411
+    ],
+    [
+     -44.8,
+     8.792
+    ],
+    [
+     -45.379,
+     9.032
+    ],
+    [
+     -46.0,
+     9.114
+    ],
+    [
+     -46.621,
+     9.032
+    ],
+    [
+     -47.2,
+     8.792
+    ],
+    [
+     -47.697,
+     8.411
+    ],
+    [
+     -48.078,
+     7.914
+    ],
+    [
+     -48.318,
+     7.335
+    ],
+    [
+     -48.4,
+     6.714
+    ],
+    [
+     -48.318,
+     6.093
+    ],
+    [
+     -48.078,
+     5.514
+    ],
+    [
+     -47.697,
+     5.017
+    ],
+    [
+     -47.2,
+     4.635
+    ],
+    [
+     -46.621,
+     4.396
+    ],
+    [
+     -46.0,
+     4.314
+    ],
+    [
+     -45.379,
+     4.396
+    ],
+    [
+     -44.8,
+     4.635
+    ],
+    [
+     -44.303,
+     5.017
+    ],
+    [
+     -43.922,
+     5.514
+    ],
+    [
+     -43.682,
+     6.093
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -46.0,
+    6.714
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-15",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -38.8,
+     6.714
+    ],
+    [
+     -38.882,
+     7.335
+    ],
+    [
+     -39.122,
+     7.914
+    ],
+    [
+     -39.503,
+     8.411
+    ],
+    [
+     -40.0,
+     8.792
+    ],
+    [
+     -40.579,
+     9.032
+    ],
+    [
+     -41.2,
+     9.114
+    ],
+    [
+     -41.821,
+     9.032
+    ],
+    [
+     -42.4,
+     8.792
+    ],
+    [
+     -42.897,
+     8.411
+    ],
+    [
+     -43.278,
+     7.914
+    ],
+    [
+     -43.518,
+     7.335
+    ],
+    [
+     -43.6,
+     6.714
+    ],
+    [
+     -43.518,
+     6.093
+    ],
+    [
+     -43.278,
+     5.514
+    ],
+    [
+     -42.897,
+     5.017
+    ],
+    [
+     -42.4,
+     4.635
+    ],
+    [
+     -41.821,
+     4.396
+    ],
+    [
+     -41.2,
+     4.314
+    ],
+    [
+     -40.579,
+     4.396
+    ],
+    [
+     -40.0,
+     4.635
+    ],
+    [
+     -39.503,
+     5.017
+    ],
+    [
+     -39.122,
+     5.514
+    ],
+    [
+     -38.882,
+     6.093
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -41.2,
+    6.714
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-16",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -34.0,
+     6.714
+    ],
+    [
+     -34.082,
+     7.335
+    ],
+    [
+     -34.322,
+     7.914
+    ],
+    [
+     -34.703,
+     8.411
+    ],
+    [
+     -35.2,
+     8.792
+    ],
+    [
+     -35.779,
+     9.032
+    ],
+    [
+     -36.4,
+     9.114
+    ],
+    [
+     -37.021,
+     9.032
+    ],
+    [
+     -37.6,
+     8.792
+    ],
+    [
+     -38.097,
+     8.411
+    ],
+    [
+     -38.478,
+     7.914
+    ],
+    [
+     -38.718,
+     7.335
+    ],
+    [
+     -38.8,
+     6.714
+    ],
+    [
+     -38.718,
+     6.093
+    ],
+    [
+     -38.478,
+     5.514
+    ],
+    [
+     -38.097,
+     5.017
+    ],
+    [
+     -37.6,
+     4.635
+    ],
+    [
+     -37.021,
+     4.396
+    ],
+    [
+     -36.4,
+     4.314
+    ],
+    [
+     -35.779,
+     4.396
+    ],
+    [
+     -35.2,
+     4.635
+    ],
+    [
+     -34.703,
+     5.017
+    ],
+    [
+     -34.322,
+     5.514
+    ],
+    [
+     -34.082,
+     6.093
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -36.4,
+    6.714
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-17",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -29.2,
+     6.714
+    ],
+    [
+     -29.282,
+     7.335
+    ],
+    [
+     -29.522,
+     7.914
+    ],
+    [
+     -29.903,
+     8.411
+    ],
+    [
+     -30.4,
+     8.792
+    ],
+    [
+     -30.979,
+     9.032
+    ],
+    [
+     -31.6,
+     9.114
+    ],
+    [
+     -32.221,
+     9.032
+    ],
+    [
+     -32.8,
+     8.792
+    ],
+    [
+     -33.297,
+     8.411
+    ],
+    [
+     -33.678,
+     7.914
+    ],
+    [
+     -33.918,
+     7.335
+    ],
+    [
+     -34.0,
+     6.714
+    ],
+    [
+     -33.918,
+     6.093
+    ],
+    [
+     -33.678,
+     5.514
+    ],
+    [
+     -33.297,
+     5.017
+    ],
+    [
+     -32.8,
+     4.635
+    ],
+    [
+     -32.221,
+     4.396
+    ],
+    [
+     -31.6,
+     4.314
+    ],
+    [
+     -30.979,
+     4.396
+    ],
+    [
+     -30.4,
+     4.635
+    ],
+    [
+     -29.903,
+     5.017
+    ],
+    [
+     -29.522,
+     5.514
+    ],
+    [
+     -29.282,
+     6.093
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -31.6,
+    6.714
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-18",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     -51.4,
+     10.871
+    ],
+    [
+     -51.461,
+     11.337
+    ],
+    [
+     -51.641,
+     11.771
+    ],
+    [
+     -51.927,
+     12.144
+    ],
+    [
+     -52.3,
+     12.43
+    ],
+    [
+     -52.734,
+     12.609
+    ],
+    [
+     -53.2,
+     12.671
+    ],
+    [
+     -53.666,
+     12.609
+    ],
+    [
+     -54.1,
+     12.43
+    ],
+    [
+     -54.473,
+     12.144
+    ],
+    [
+     -54.759,
+     11.771
+    ],
+    [
+     -54.939,
+     11.337
+    ],
+    [
+     -55.0,
+     10.871
+    ],
+    [
+     -54.939,
+     10.405
+    ],
+    [
+     -54.759,
+     9.971
+    ],
+    [
+     -54.473,
+     9.598
+    ],
+    [
+     -54.1,
+     9.312
+    ],
+    [
+     -53.666,
+     9.132
+    ],
+    [
+     -53.2,
+     9.071
+    ],
+    [
+     -52.734,
+     9.132
+    ],
+    [
+     -52.3,
+     9.312
+    ],
+    [
+     -51.927,
+     9.598
+    ],
+    [
+     -51.641,
+     9.971
+    ],
+    [
+     -51.461,
+     10.405
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -53.2,
+    10.871
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-19",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     -46.6,
+     10.871
+    ],
+    [
+     -46.661,
+     11.337
+    ],
+    [
+     -46.841,
+     11.771
+    ],
+    [
+     -47.127,
+     12.144
+    ],
+    [
+     -47.5,
+     12.43
+    ],
+    [
+     -47.934,
+     12.609
+    ],
+    [
+     -48.4,
+     12.671
+    ],
+    [
+     -48.866,
+     12.609
+    ],
+    [
+     -49.3,
+     12.43
+    ],
+    [
+     -49.673,
+     12.144
+    ],
+    [
+     -49.959,
+     11.771
+    ],
+    [
+     -50.139,
+     11.337
+    ],
+    [
+     -50.2,
+     10.871
+    ],
+    [
+     -50.139,
+     10.405
+    ],
+    [
+     -49.959,
+     9.971
+    ],
+    [
+     -49.673,
+     9.598
+    ],
+    [
+     -49.3,
+     9.312
+    ],
+    [
+     -48.866,
+     9.132
+    ],
+    [
+     -48.4,
+     9.071
+    ],
+    [
+     -47.934,
+     9.132
+    ],
+    [
+     -47.5,
+     9.312
+    ],
+    [
+     -47.127,
+     9.598
+    ],
+    [
+     -46.841,
+     9.971
+    ],
+    [
+     -46.661,
+     10.405
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -48.4,
+    10.871
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-20",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     -41.8,
+     10.871
+    ],
+    [
+     -41.861,
+     11.337
+    ],
+    [
+     -42.041,
+     11.771
+    ],
+    [
+     -42.327,
+     12.144
+    ],
+    [
+     -42.7,
+     12.43
+    ],
+    [
+     -43.134,
+     12.609
+    ],
+    [
+     -43.6,
+     12.671
+    ],
+    [
+     -44.066,
+     12.609
+    ],
+    [
+     -44.5,
+     12.43
+    ],
+    [
+     -44.873,
+     12.144
+    ],
+    [
+     -45.159,
+     11.771
+    ],
+    [
+     -45.339,
+     11.337
+    ],
+    [
+     -45.4,
+     10.871
+    ],
+    [
+     -45.339,
+     10.405
+    ],
+    [
+     -45.159,
+     9.971
+    ],
+    [
+     -44.873,
+     9.598
+    ],
+    [
+     -44.5,
+     9.312
+    ],
+    [
+     -44.066,
+     9.132
+    ],
+    [
+     -43.6,
+     9.071
+    ],
+    [
+     -43.134,
+     9.132
+    ],
+    [
+     -42.7,
+     9.312
+    ],
+    [
+     -42.327,
+     9.598
+    ],
+    [
+     -42.041,
+     9.971
+    ],
+    [
+     -41.861,
+     10.405
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -43.6,
+    10.871
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-21",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     -37.0,
+     10.871
+    ],
+    [
+     -37.061,
+     11.337
+    ],
+    [
+     -37.241,
+     11.771
+    ],
+    [
+     -37.527,
+     12.144
+    ],
+    [
+     -37.9,
+     12.43
+    ],
+    [
+     -38.334,
+     12.609
+    ],
+    [
+     -38.8,
+     12.671
+    ],
+    [
+     -39.266,
+     12.609
+    ],
+    [
+     -39.7,
+     12.43
+    ],
+    [
+     -40.073,
+     12.144
+    ],
+    [
+     -40.359,
+     11.771
+    ],
+    [
+     -40.539,
+     11.337
+    ],
+    [
+     -40.6,
+     10.871
+    ],
+    [
+     -40.539,
+     10.405
+    ],
+    [
+     -40.359,
+     9.971
+    ],
+    [
+     -40.073,
+     9.598
+    ],
+    [
+     -39.7,
+     9.312
+    ],
+    [
+     -39.266,
+     9.132
+    ],
+    [
+     -38.8,
+     9.071
+    ],
+    [
+     -38.334,
+     9.132
+    ],
+    [
+     -37.9,
+     9.312
+    ],
+    [
+     -37.527,
+     9.598
+    ],
+    [
+     -37.241,
+     9.971
+    ],
+    [
+     -37.061,
+     10.405
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -38.8,
+    10.871
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-22",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     -32.2,
+     10.871
+    ],
+    [
+     -32.261,
+     11.337
+    ],
+    [
+     -32.441,
+     11.771
+    ],
+    [
+     -32.727,
+     12.144
+    ],
+    [
+     -33.1,
+     12.43
+    ],
+    [
+     -33.534,
+     12.609
+    ],
+    [
+     -34.0,
+     12.671
+    ],
+    [
+     -34.466,
+     12.609
+    ],
+    [
+     -34.9,
+     12.43
+    ],
+    [
+     -35.273,
+     12.144
+    ],
+    [
+     -35.559,
+     11.771
+    ],
+    [
+     -35.739,
+     11.337
+    ],
+    [
+     -35.8,
+     10.871
+    ],
+    [
+     -35.739,
+     10.405
+    ],
+    [
+     -35.559,
+     9.971
+    ],
+    [
+     -35.273,
+     9.598
+    ],
+    [
+     -34.9,
+     9.312
+    ],
+    [
+     -34.466,
+     9.132
+    ],
+    [
+     -34.0,
+     9.071
+    ],
+    [
+     -33.534,
+     9.132
+    ],
+    [
+     -33.1,
+     9.312
+    ],
+    [
+     -32.727,
+     9.598
+    ],
+    [
+     -32.441,
+     9.971
+    ],
+    [
+     -32.261,
+     10.405
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -34.0,
+    10.871
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-23",
+   "kind": "tree",
+   "name": "Low-chill apple",
+   "poly_m": [
+    [
+     -53.8,
+     15.028
+    ],
+    [
+     -53.861,
+     15.494
+    ],
+    [
+     -54.041,
+     15.928
+    ],
+    [
+     -54.327,
+     16.3
+    ],
+    [
+     -54.7,
+     16.587
+    ],
+    [
+     -55.134,
+     16.766
+    ],
+    [
+     -55.6,
+     16.828
+    ],
+    [
+     -56.066,
+     16.766
+    ],
+    [
+     -56.5,
+     16.587
+    ],
+    [
+     -56.873,
+     16.3
+    ],
+    [
+     -57.159,
+     15.928
+    ],
+    [
+     -57.339,
+     15.494
+    ],
+    [
+     -57.4,
+     15.028
+    ],
+    [
+     -57.339,
+     14.562
+    ],
+    [
+     -57.159,
+     14.128
+    ],
+    [
+     -56.873,
+     13.755
+    ],
+    [
+     -56.5,
+     13.469
+    ],
+    [
+     -56.066,
+     13.289
+    ],
+    [
+     -55.6,
+     13.228
+    ],
+    [
+     -55.134,
+     13.289
+    ],
+    [
+     -54.7,
+     13.469
+    ],
+    [
+     -54.327,
+     13.755
+    ],
+    [
+     -54.041,
+     14.128
+    ],
+    [
+     -53.861,
+     14.562
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -55.6,
+    15.028
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "apple",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-24",
+   "kind": "tree",
+   "name": "Low-chill apple",
+   "poly_m": [
+    [
+     -49.0,
+     15.028
+    ],
+    [
+     -49.061,
+     15.494
+    ],
+    [
+     -49.241,
+     15.928
+    ],
+    [
+     -49.527,
+     16.3
+    ],
+    [
+     -49.9,
+     16.587
+    ],
+    [
+     -50.334,
+     16.766
+    ],
+    [
+     -50.8,
+     16.828
+    ],
+    [
+     -51.266,
+     16.766
+    ],
+    [
+     -51.7,
+     16.587
+    ],
+    [
+     -52.073,
+     16.3
+    ],
+    [
+     -52.359,
+     15.928
+    ],
+    [
+     -52.539,
+     15.494
+    ],
+    [
+     -52.6,
+     15.028
+    ],
+    [
+     -52.539,
+     14.562
+    ],
+    [
+     -52.359,
+     14.128
+    ],
+    [
+     -52.073,
+     13.755
+    ],
+    [
+     -51.7,
+     13.469
+    ],
+    [
+     -51.266,
+     13.289
+    ],
+    [
+     -50.8,
+     13.228
+    ],
+    [
+     -50.334,
+     13.289
+    ],
+    [
+     -49.9,
+     13.469
+    ],
+    [
+     -49.527,
+     13.755
+    ],
+    [
+     -49.241,
+     14.128
+    ],
+    [
+     -49.061,
+     14.562
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -50.8,
+    15.028
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "apple",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-25",
+   "kind": "tree",
+   "name": "Low-chill apple",
+   "poly_m": [
+    [
+     -44.2,
+     15.028
+    ],
+    [
+     -44.261,
+     15.494
+    ],
+    [
+     -44.441,
+     15.928
+    ],
+    [
+     -44.727,
+     16.3
+    ],
+    [
+     -45.1,
+     16.587
+    ],
+    [
+     -45.534,
+     16.766
+    ],
+    [
+     -46.0,
+     16.828
+    ],
+    [
+     -46.466,
+     16.766
+    ],
+    [
+     -46.9,
+     16.587
+    ],
+    [
+     -47.273,
+     16.3
+    ],
+    [
+     -47.559,
+     15.928
+    ],
+    [
+     -47.739,
+     15.494
+    ],
+    [
+     -47.8,
+     15.028
+    ],
+    [
+     -47.739,
+     14.562
+    ],
+    [
+     -47.559,
+     14.128
+    ],
+    [
+     -47.273,
+     13.755
+    ],
+    [
+     -46.9,
+     13.469
+    ],
+    [
+     -46.466,
+     13.289
+    ],
+    [
+     -46.0,
+     13.228
+    ],
+    [
+     -45.534,
+     13.289
+    ],
+    [
+     -45.1,
+     13.469
+    ],
+    [
+     -44.727,
+     13.755
+    ],
+    [
+     -44.441,
+     14.128
+    ],
+    [
+     -44.261,
+     14.562
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -46.0,
+    15.028
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "apple",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-26",
+   "kind": "tree",
+   "name": "Low-chill apple",
+   "poly_m": [
+    [
+     -39.4,
+     15.028
+    ],
+    [
+     -39.461,
+     15.494
+    ],
+    [
+     -39.641,
+     15.928
+    ],
+    [
+     -39.927,
+     16.3
+    ],
+    [
+     -40.3,
+     16.587
+    ],
+    [
+     -40.734,
+     16.766
+    ],
+    [
+     -41.2,
+     16.828
+    ],
+    [
+     -41.666,
+     16.766
+    ],
+    [
+     -42.1,
+     16.587
+    ],
+    [
+     -42.473,
+     16.3
+    ],
+    [
+     -42.759,
+     15.928
+    ],
+    [
+     -42.939,
+     15.494
+    ],
+    [
+     -43.0,
+     15.028
+    ],
+    [
+     -42.939,
+     14.562
+    ],
+    [
+     -42.759,
+     14.128
+    ],
+    [
+     -42.473,
+     13.755
+    ],
+    [
+     -42.1,
+     13.469
+    ],
+    [
+     -41.666,
+     13.289
+    ],
+    [
+     -41.2,
+     13.228
+    ],
+    [
+     -40.734,
+     13.289
+    ],
+    [
+     -40.3,
+     13.469
+    ],
+    [
+     -39.927,
+     13.755
+    ],
+    [
+     -39.641,
+     14.128
+    ],
+    [
+     -39.461,
+     14.562
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -41.2,
+    15.028
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "apple",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-27",
+   "kind": "tree",
+   "name": "Low-chill apple",
+   "poly_m": [
+    [
+     -34.6,
+     15.028
+    ],
+    [
+     -34.661,
+     15.494
+    ],
+    [
+     -34.841,
+     15.928
+    ],
+    [
+     -35.127,
+     16.3
+    ],
+    [
+     -35.5,
+     16.587
+    ],
+    [
+     -35.934,
+     16.766
+    ],
+    [
+     -36.4,
+     16.828
+    ],
+    [
+     -36.866,
+     16.766
+    ],
+    [
+     -37.3,
+     16.587
+    ],
+    [
+     -37.673,
+     16.3
+    ],
+    [
+     -37.959,
+     15.928
+    ],
+    [
+     -38.139,
+     15.494
+    ],
+    [
+     -38.2,
+     15.028
+    ],
+    [
+     -38.139,
+     14.562
+    ],
+    [
+     -37.959,
+     14.128
+    ],
+    [
+     -37.673,
+     13.755
+    ],
+    [
+     -37.3,
+     13.469
+    ],
+    [
+     -36.866,
+     13.289
+    ],
+    [
+     -36.4,
+     13.228
+    ],
+    [
+     -35.934,
+     13.289
+    ],
+    [
+     -35.5,
+     13.469
+    ],
+    [
+     -35.127,
+     13.755
+    ],
+    [
+     -34.841,
+     14.128
+    ],
+    [
+     -34.661,
+     14.562
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -36.4,
+    15.028
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "apple",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-28",
+   "kind": "tree",
+   "name": "Low-chill apple",
+   "poly_m": [
+    [
+     -29.8,
+     15.028
+    ],
+    [
+     -29.861,
+     15.494
+    ],
+    [
+     -30.041,
+     15.928
+    ],
+    [
+     -30.327,
+     16.3
+    ],
+    [
+     -30.7,
+     16.587
+    ],
+    [
+     -31.134,
+     16.766
+    ],
+    [
+     -31.6,
+     16.828
+    ],
+    [
+     -32.066,
+     16.766
+    ],
+    [
+     -32.5,
+     16.587
+    ],
+    [
+     -32.873,
+     16.3
+    ],
+    [
+     -33.159,
+     15.928
+    ],
+    [
+     -33.339,
+     15.494
+    ],
+    [
+     -33.4,
+     15.028
+    ],
+    [
+     -33.339,
+     14.562
+    ],
+    [
+     -33.159,
+     14.128
+    ],
+    [
+     -32.873,
+     13.755
+    ],
+    [
+     -32.5,
+     13.469
+    ],
+    [
+     -32.066,
+     13.289
+    ],
+    [
+     -31.6,
+     13.228
+    ],
+    [
+     -31.134,
+     13.289
+    ],
+    [
+     -30.7,
+     13.469
+    ],
+    [
+     -30.327,
+     13.755
+    ],
+    [
+     -30.041,
+     14.128
+    ],
+    [
+     -29.861,
+     14.562
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -31.6,
+    15.028
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "apple",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-29",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -53.2,
+     23.342
+    ],
+    [
+     -53.282,
+     23.963
+    ],
+    [
+     -53.522,
+     24.542
+    ],
+    [
+     -53.903,
+     25.039
+    ],
+    [
+     -54.4,
+     25.42
+    ],
+    [
+     -54.979,
+     25.66
+    ],
+    [
+     -55.6,
+     25.742
+    ],
+    [
+     -56.221,
+     25.66
+    ],
+    [
+     -56.8,
+     25.42
+    ],
+    [
+     -57.297,
+     25.039
+    ],
+    [
+     -57.678,
+     24.542
+    ],
+    [
+     -57.918,
+     23.963
+    ],
+    [
+     -58.0,
+     23.342
+    ],
+    [
+     -57.918,
+     22.72
+    ],
+    [
+     -57.678,
+     22.142
+    ],
+    [
+     -57.297,
+     21.644
+    ],
+    [
+     -56.8,
+     21.263
+    ],
+    [
+     -56.221,
+     21.023
+    ],
+    [
+     -55.6,
+     20.942
+    ],
+    [
+     -54.979,
+     21.023
+    ],
+    [
+     -54.4,
+     21.263
+    ],
+    [
+     -53.903,
+     21.644
+    ],
+    [
+     -53.522,
+     22.142
+    ],
+    [
+     -53.282,
+     22.72
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -55.6,
+    23.342
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-30",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -48.4,
+     23.342
+    ],
+    [
+     -48.482,
+     23.963
+    ],
+    [
+     -48.722,
+     24.542
+    ],
+    [
+     -49.103,
+     25.039
+    ],
+    [
+     -49.6,
+     25.42
+    ],
+    [
+     -50.179,
+     25.66
+    ],
+    [
+     -50.8,
+     25.742
+    ],
+    [
+     -51.421,
+     25.66
+    ],
+    [
+     -52.0,
+     25.42
+    ],
+    [
+     -52.497,
+     25.039
+    ],
+    [
+     -52.878,
+     24.542
+    ],
+    [
+     -53.118,
+     23.963
+    ],
+    [
+     -53.2,
+     23.342
+    ],
+    [
+     -53.118,
+     22.72
+    ],
+    [
+     -52.878,
+     22.142
+    ],
+    [
+     -52.497,
+     21.644
+    ],
+    [
+     -52.0,
+     21.263
+    ],
+    [
+     -51.421,
+     21.023
+    ],
+    [
+     -50.8,
+     20.942
+    ],
+    [
+     -50.179,
+     21.023
+    ],
+    [
+     -49.6,
+     21.263
+    ],
+    [
+     -49.103,
+     21.644
+    ],
+    [
+     -48.722,
+     22.142
+    ],
+    [
+     -48.482,
+     22.72
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -50.8,
+    23.342
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-31",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -43.6,
+     23.342
+    ],
+    [
+     -43.682,
+     23.963
+    ],
+    [
+     -43.922,
+     24.542
+    ],
+    [
+     -44.303,
+     25.039
+    ],
+    [
+     -44.8,
+     25.42
+    ],
+    [
+     -45.379,
+     25.66
+    ],
+    [
+     -46.0,
+     25.742
+    ],
+    [
+     -46.621,
+     25.66
+    ],
+    [
+     -47.2,
+     25.42
+    ],
+    [
+     -47.697,
+     25.039
+    ],
+    [
+     -48.078,
+     24.542
+    ],
+    [
+     -48.318,
+     23.963
+    ],
+    [
+     -48.4,
+     23.342
+    ],
+    [
+     -48.318,
+     22.72
+    ],
+    [
+     -48.078,
+     22.142
+    ],
+    [
+     -47.697,
+     21.644
+    ],
+    [
+     -47.2,
+     21.263
+    ],
+    [
+     -46.621,
+     21.023
+    ],
+    [
+     -46.0,
+     20.942
+    ],
+    [
+     -45.379,
+     21.023
+    ],
+    [
+     -44.8,
+     21.263
+    ],
+    [
+     -44.303,
+     21.644
+    ],
+    [
+     -43.922,
+     22.142
+    ],
+    [
+     -43.682,
+     22.72
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -46.0,
+    23.342
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-32",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -38.8,
+     23.342
+    ],
+    [
+     -38.882,
+     23.963
+    ],
+    [
+     -39.122,
+     24.542
+    ],
+    [
+     -39.503,
+     25.039
+    ],
+    [
+     -40.0,
+     25.42
+    ],
+    [
+     -40.579,
+     25.66
+    ],
+    [
+     -41.2,
+     25.742
+    ],
+    [
+     -41.821,
+     25.66
+    ],
+    [
+     -42.4,
+     25.42
+    ],
+    [
+     -42.897,
+     25.039
+    ],
+    [
+     -43.278,
+     24.542
+    ],
+    [
+     -43.518,
+     23.963
+    ],
+    [
+     -43.6,
+     23.342
+    ],
+    [
+     -43.518,
+     22.72
+    ],
+    [
+     -43.278,
+     22.142
+    ],
+    [
+     -42.897,
+     21.644
+    ],
+    [
+     -42.4,
+     21.263
+    ],
+    [
+     -41.821,
+     21.023
+    ],
+    [
+     -41.2,
+     20.942
+    ],
+    [
+     -40.579,
+     21.023
+    ],
+    [
+     -40.0,
+     21.263
+    ],
+    [
+     -39.503,
+     21.644
+    ],
+    [
+     -39.122,
+     22.142
+    ],
+    [
+     -38.882,
+     22.72
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -41.2,
+    23.342
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-33",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -34.0,
+     23.342
+    ],
+    [
+     -34.082,
+     23.963
+    ],
+    [
+     -34.322,
+     24.542
+    ],
+    [
+     -34.703,
+     25.039
+    ],
+    [
+     -35.2,
+     25.42
+    ],
+    [
+     -35.779,
+     25.66
+    ],
+    [
+     -36.4,
+     25.742
+    ],
+    [
+     -37.021,
+     25.66
+    ],
+    [
+     -37.6,
+     25.42
+    ],
+    [
+     -38.097,
+     25.039
+    ],
+    [
+     -38.478,
+     24.542
+    ],
+    [
+     -38.718,
+     23.963
+    ],
+    [
+     -38.8,
+     23.342
+    ],
+    [
+     -38.718,
+     22.72
+    ],
+    [
+     -38.478,
+     22.142
+    ],
+    [
+     -38.097,
+     21.644
+    ],
+    [
+     -37.6,
+     21.263
+    ],
+    [
+     -37.021,
+     21.023
+    ],
+    [
+     -36.4,
+     20.942
+    ],
+    [
+     -35.779,
+     21.023
+    ],
+    [
+     -35.2,
+     21.263
+    ],
+    [
+     -34.703,
+     21.644
+    ],
+    [
+     -34.322,
+     22.142
+    ],
+    [
+     -34.082,
+     22.72
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -36.4,
+    23.342
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-34",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -29.2,
+     23.342
+    ],
+    [
+     -29.282,
+     23.963
+    ],
+    [
+     -29.522,
+     24.542
+    ],
+    [
+     -29.903,
+     25.039
+    ],
+    [
+     -30.4,
+     25.42
+    ],
+    [
+     -30.979,
+     25.66
+    ],
+    [
+     -31.6,
+     25.742
+    ],
+    [
+     -32.221,
+     25.66
+    ],
+    [
+     -32.8,
+     25.42
+    ],
+    [
+     -33.297,
+     25.039
+    ],
+    [
+     -33.678,
+     24.542
+    ],
+    [
+     -33.918,
+     23.963
+    ],
+    [
+     -34.0,
+     23.342
+    ],
+    [
+     -33.918,
+     22.72
+    ],
+    [
+     -33.678,
+     22.142
+    ],
+    [
+     -33.297,
+     21.644
+    ],
+    [
+     -32.8,
+     21.263
+    ],
+    [
+     -32.221,
+     21.023
+    ],
+    [
+     -31.6,
+     20.942
+    ],
+    [
+     -30.979,
+     21.023
+    ],
+    [
+     -30.4,
+     21.263
+    ],
+    [
+     -29.903,
+     21.644
+    ],
+    [
+     -29.522,
+     22.142
+    ],
+    [
+     -29.282,
+     22.72
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -31.6,
+    23.342
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-35",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     -51.4,
+     27.498
+    ],
+    [
+     -51.461,
+     27.964
+    ],
+    [
+     -51.641,
+     28.398
+    ],
+    [
+     -51.927,
+     28.771
+    ],
+    [
+     -52.3,
+     29.057
+    ],
+    [
+     -52.734,
+     29.237
+    ],
+    [
+     -53.2,
+     29.298
+    ],
+    [
+     -53.666,
+     29.237
+    ],
+    [
+     -54.1,
+     29.057
+    ],
+    [
+     -54.473,
+     28.771
+    ],
+    [
+     -54.759,
+     28.398
+    ],
+    [
+     -54.939,
+     27.964
+    ],
+    [
+     -55.0,
+     27.498
+    ],
+    [
+     -54.939,
+     27.033
+    ],
+    [
+     -54.759,
+     26.598
+    ],
+    [
+     -54.473,
+     26.226
+    ],
+    [
+     -54.1,
+     25.94
+    ],
+    [
+     -53.666,
+     25.76
+    ],
+    [
+     -53.2,
+     25.698
+    ],
+    [
+     -52.734,
+     25.76
+    ],
+    [
+     -52.3,
+     25.94
+    ],
+    [
+     -51.927,
+     26.226
+    ],
+    [
+     -51.641,
+     26.598
+    ],
+    [
+     -51.461,
+     27.033
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -53.2,
+    27.498
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-36",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     -46.6,
+     27.498
+    ],
+    [
+     -46.661,
+     27.964
+    ],
+    [
+     -46.841,
+     28.398
+    ],
+    [
+     -47.127,
+     28.771
+    ],
+    [
+     -47.5,
+     29.057
+    ],
+    [
+     -47.934,
+     29.237
+    ],
+    [
+     -48.4,
+     29.298
+    ],
+    [
+     -48.866,
+     29.237
+    ],
+    [
+     -49.3,
+     29.057
+    ],
+    [
+     -49.673,
+     28.771
+    ],
+    [
+     -49.959,
+     28.398
+    ],
+    [
+     -50.139,
+     27.964
+    ],
+    [
+     -50.2,
+     27.498
+    ],
+    [
+     -50.139,
+     27.033
+    ],
+    [
+     -49.959,
+     26.598
+    ],
+    [
+     -49.673,
+     26.226
+    ],
+    [
+     -49.3,
+     25.94
+    ],
+    [
+     -48.866,
+     25.76
+    ],
+    [
+     -48.4,
+     25.698
+    ],
+    [
+     -47.934,
+     25.76
+    ],
+    [
+     -47.5,
+     25.94
+    ],
+    [
+     -47.127,
+     26.226
+    ],
+    [
+     -46.841,
+     26.598
+    ],
+    [
+     -46.661,
+     27.033
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -48.4,
+    27.498
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-37",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     -41.8,
+     27.498
+    ],
+    [
+     -41.861,
+     27.964
+    ],
+    [
+     -42.041,
+     28.398
+    ],
+    [
+     -42.327,
+     28.771
+    ],
+    [
+     -42.7,
+     29.057
+    ],
+    [
+     -43.134,
+     29.237
+    ],
+    [
+     -43.6,
+     29.298
+    ],
+    [
+     -44.066,
+     29.237
+    ],
+    [
+     -44.5,
+     29.057
+    ],
+    [
+     -44.873,
+     28.771
+    ],
+    [
+     -45.159,
+     28.398
+    ],
+    [
+     -45.339,
+     27.964
+    ],
+    [
+     -45.4,
+     27.498
+    ],
+    [
+     -45.339,
+     27.033
+    ],
+    [
+     -45.159,
+     26.598
+    ],
+    [
+     -44.873,
+     26.226
+    ],
+    [
+     -44.5,
+     25.94
+    ],
+    [
+     -44.066,
+     25.76
+    ],
+    [
+     -43.6,
+     25.698
+    ],
+    [
+     -43.134,
+     25.76
+    ],
+    [
+     -42.7,
+     25.94
+    ],
+    [
+     -42.327,
+     26.226
+    ],
+    [
+     -42.041,
+     26.598
+    ],
+    [
+     -41.861,
+     27.033
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -43.6,
+    27.498
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-38",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     -37.0,
+     27.498
+    ],
+    [
+     -37.061,
+     27.964
+    ],
+    [
+     -37.241,
+     28.398
+    ],
+    [
+     -37.527,
+     28.771
+    ],
+    [
+     -37.9,
+     29.057
+    ],
+    [
+     -38.334,
+     29.237
+    ],
+    [
+     -38.8,
+     29.298
+    ],
+    [
+     -39.266,
+     29.237
+    ],
+    [
+     -39.7,
+     29.057
+    ],
+    [
+     -40.073,
+     28.771
+    ],
+    [
+     -40.359,
+     28.398
+    ],
+    [
+     -40.539,
+     27.964
+    ],
+    [
+     -40.6,
+     27.498
+    ],
+    [
+     -40.539,
+     27.033
+    ],
+    [
+     -40.359,
+     26.598
+    ],
+    [
+     -40.073,
+     26.226
+    ],
+    [
+     -39.7,
+     25.94
+    ],
+    [
+     -39.266,
+     25.76
+    ],
+    [
+     -38.8,
+     25.698
+    ],
+    [
+     -38.334,
+     25.76
+    ],
+    [
+     -37.9,
+     25.94
+    ],
+    [
+     -37.527,
+     26.226
+    ],
+    [
+     -37.241,
+     26.598
+    ],
+    [
+     -37.061,
+     27.033
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -38.8,
+    27.498
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "O-W-39",
+   "kind": "tree",
+   "name": "Apricot, plum and peach",
+   "poly_m": [
+    [
+     -32.2,
+     27.498
+    ],
+    [
+     -32.261,
+     27.964
+    ],
+    [
+     -32.441,
+     28.398
+    ],
+    [
+     -32.727,
+     28.771
+    ],
+    [
+     -33.1,
+     29.057
+    ],
+    [
+     -33.534,
+     29.237
+    ],
+    [
+     -34.0,
+     29.298
+    ],
+    [
+     -34.466,
+     29.237
+    ],
+    [
+     -34.9,
+     29.057
+    ],
+    [
+     -35.273,
+     28.771
+    ],
+    [
+     -35.559,
+     28.398
+    ],
+    [
+     -35.739,
+     27.964
+    ],
+    [
+     -35.8,
+     27.498
+    ],
+    [
+     -35.739,
+     27.033
+    ],
+    [
+     -35.559,
+     26.598
+    ],
+    [
+     -35.273,
+     26.226
+    ],
+    [
+     -34.9,
+     25.94
+    ],
+    [
+     -34.466,
+     25.76
+    ],
+    [
+     -34.0,
+     25.698
+    ],
+    [
+     -33.534,
+     25.76
+    ],
+    [
+     -33.1,
+     25.94
+    ],
+    [
+     -32.727,
+     26.226
+    ],
+    [
+     -32.441,
+     26.598
+    ],
+    [
+     -32.261,
+     27.033
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.6,
+   "material": "soil",
+   "c_m": [
+    -34.0,
+    27.498
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.6,
+   "planting": [
+    {
+     "species": "stone-fruit",
+     "count": 1
+    }
+   ],
+   "orchard": true,
+   "area_m2": 10.06,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-DW-01",
+   "kind": "tree",
+   "name": "Desert willow",
+   "poly_m": [
+    [
+     -11.6,
+     26.0
+    ],
+    [
+     -11.682,
+     26.621
+    ],
+    [
+     -11.922,
+     27.2
+    ],
+    [
+     -12.303,
+     27.697
+    ],
+    [
+     -12.8,
+     28.078
+    ],
+    [
+     -13.379,
+     28.318
+    ],
+    [
+     -14.0,
+     28.4
+    ],
+    [
+     -14.621,
+     28.318
+    ],
+    [
+     -15.2,
+     28.078
+    ],
+    [
+     -15.697,
+     27.697
+    ],
+    [
+     -16.078,
+     27.2
+    ],
+    [
+     -16.318,
+     26.621
+    ],
+    [
+     -16.4,
+     26.0
+    ],
+    [
+     -16.318,
+     25.379
+    ],
+    [
+     -16.078,
+     24.8
+    ],
+    [
+     -15.697,
+     24.303
+    ],
+    [
+     -15.2,
+     23.922
+    ],
+    [
+     -14.621,
+     23.682
+    ],
+    [
+     -14.0,
+     23.6
+    ],
+    [
+     -13.379,
+     23.682
+    ],
+    [
+     -12.8,
+     23.922
+    ],
+    [
+     -12.303,
+     24.303
+    ],
+    [
+     -11.922,
+     24.8
+    ],
+    [
+     -11.682,
+     25.379
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 6.0,
+   "material": "soil",
+   "c_m": [
+    -14.0,
+    26.0
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 6.0,
+   "planting": [
+    {
+     "species": "desert-willow",
+     "count": 1
+    }
+   ],
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-DW-02",
+   "kind": "tree",
+   "name": "Desert willow",
+   "poly_m": [
+    [
+     22.4,
+     26.0
+    ],
+    [
+     22.318,
+     26.621
+    ],
+    [
+     22.078,
+     27.2
+    ],
+    [
+     21.697,
+     27.697
+    ],
+    [
+     21.2,
+     28.078
+    ],
+    [
+     20.621,
+     28.318
+    ],
+    [
+     20.0,
+     28.4
+    ],
+    [
+     19.379,
+     28.318
+    ],
+    [
+     18.8,
+     28.078
+    ],
+    [
+     18.303,
+     27.697
+    ],
+    [
+     17.922,
+     27.2
+    ],
+    [
+     17.682,
+     26.621
+    ],
+    [
+     17.6,
+     26.0
+    ],
+    [
+     17.682,
+     25.379
+    ],
+    [
+     17.922,
+     24.8
+    ],
+    [
+     18.303,
+     24.303
+    ],
+    [
+     18.8,
+     23.922
+    ],
+    [
+     19.379,
+     23.682
+    ],
+    [
+     20.0,
+     23.6
+    ],
+    [
+     20.621,
+     23.682
+    ],
+    [
+     21.2,
+     23.922
+    ],
+    [
+     21.697,
+     24.303
+    ],
+    [
+     22.078,
+     24.8
+    ],
+    [
+     22.318,
+     25.379
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 6.0,
+   "material": "soil",
+   "c_m": [
+    20.0,
+    26.0
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 6.0,
+   "planting": [
+    {
+     "species": "desert-willow",
+     "count": 1
+    }
+   ],
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-OLV-01",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -27.6,
+     -46.0
+    ],
+    [
+     -27.682,
+     -45.379
+    ],
+    [
+     -27.922,
+     -44.8
+    ],
+    [
+     -28.303,
+     -44.303
+    ],
+    [
+     -28.8,
+     -43.922
+    ],
+    [
+     -29.379,
+     -43.682
+    ],
+    [
+     -30.0,
+     -43.6
+    ],
+    [
+     -30.621,
+     -43.682
+    ],
+    [
+     -31.2,
+     -43.922
+    ],
+    [
+     -31.697,
+     -44.303
+    ],
+    [
+     -32.078,
+     -44.8
+    ],
+    [
+     -32.318,
+     -45.379
+    ],
+    [
+     -32.4,
+     -46.0
+    ],
+    [
+     -32.318,
+     -46.621
+    ],
+    [
+     -32.078,
+     -47.2
+    ],
+    [
+     -31.697,
+     -47.697
+    ],
+    [
+     -31.2,
+     -48.078
+    ],
+    [
+     -30.621,
+     -48.318
+    ],
+    [
+     -30.0,
+     -48.4
+    ],
+    [
+     -29.379,
+     -48.318
+    ],
+    [
+     -28.8,
+     -48.078
+    ],
+    [
+     -28.303,
+     -47.697
+    ],
+    [
+     -27.922,
+     -47.2
+    ],
+    [
+     -27.682,
+     -46.621
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -30.0,
+    -46.0
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-OLV-02",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     36.4,
+     -46.0
+    ],
+    [
+     36.318,
+     -45.379
+    ],
+    [
+     36.078,
+     -44.8
+    ],
+    [
+     35.697,
+     -44.303
+    ],
+    [
+     35.2,
+     -43.922
+    ],
+    [
+     34.621,
+     -43.682
+    ],
+    [
+     34.0,
+     -43.6
+    ],
+    [
+     33.379,
+     -43.682
+    ],
+    [
+     32.8,
+     -43.922
+    ],
+    [
+     32.303,
+     -44.303
+    ],
+    [
+     31.922,
+     -44.8
+    ],
+    [
+     31.682,
+     -45.379
+    ],
+    [
+     31.6,
+     -46.0
+    ],
+    [
+     31.682,
+     -46.621
+    ],
+    [
+     31.922,
+     -47.2
+    ],
+    [
+     32.303,
+     -47.697
+    ],
+    [
+     32.8,
+     -48.078
+    ],
+    [
+     33.379,
+     -48.318
+    ],
+    [
+     34.0,
+     -48.4
+    ],
+    [
+     34.621,
+     -48.318
+    ],
+    [
+     35.2,
+     -48.078
+    ],
+    [
+     35.697,
+     -47.697
+    ],
+    [
+     36.078,
+     -47.2
+    ],
+    [
+     36.318,
+     -46.621
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    34.0,
+    -46.0
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-OLV-03",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     -27.6,
+     -20.0
+    ],
+    [
+     -27.682,
+     -19.379
+    ],
+    [
+     -27.922,
+     -18.8
+    ],
+    [
+     -28.303,
+     -18.303
+    ],
+    [
+     -28.8,
+     -17.922
+    ],
+    [
+     -29.379,
+     -17.682
+    ],
+    [
+     -30.0,
+     -17.6
+    ],
+    [
+     -30.621,
+     -17.682
+    ],
+    [
+     -31.2,
+     -17.922
+    ],
+    [
+     -31.697,
+     -18.303
+    ],
+    [
+     -32.078,
+     -18.8
+    ],
+    [
+     -32.318,
+     -19.379
+    ],
+    [
+     -32.4,
+     -20.0
+    ],
+    [
+     -32.318,
+     -20.621
+    ],
+    [
+     -32.078,
+     -21.2
+    ],
+    [
+     -31.697,
+     -21.697
+    ],
+    [
+     -31.2,
+     -22.078
+    ],
+    [
+     -30.621,
+     -22.318
+    ],
+    [
+     -30.0,
+     -22.4
+    ],
+    [
+     -29.379,
+     -22.318
+    ],
+    [
+     -28.8,
+     -22.078
+    ],
+    [
+     -28.303,
+     -21.697
+    ],
+    [
+     -27.922,
+     -21.2
+    ],
+    [
+     -27.682,
+     -20.621
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    -30.0,
+    -20.0
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-OLV-04",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     36.4,
+     -26.0
+    ],
+    [
+     36.318,
+     -25.379
+    ],
+    [
+     36.078,
+     -24.8
+    ],
+    [
+     35.697,
+     -24.303
+    ],
+    [
+     35.2,
+     -23.922
+    ],
+    [
+     34.621,
+     -23.682
+    ],
+    [
+     34.0,
+     -23.6
+    ],
+    [
+     33.379,
+     -23.682
+    ],
+    [
+     32.8,
+     -23.922
+    ],
+    [
+     32.303,
+     -24.303
+    ],
+    [
+     31.922,
+     -24.8
+    ],
+    [
+     31.682,
+     -25.379
+    ],
+    [
+     31.6,
+     -26.0
+    ],
+    [
+     31.682,
+     -26.621
+    ],
+    [
+     31.922,
+     -27.2
+    ],
+    [
+     32.303,
+     -27.697
+    ],
+    [
+     32.8,
+     -28.078
+    ],
+    [
+     33.379,
+     -28.318
+    ],
+    [
+     34.0,
+     -28.4
+    ],
+    [
+     34.621,
+     -28.318
+    ],
+    [
+     35.2,
+     -28.078
+    ],
+    [
+     35.697,
+     -27.697
+    ],
+    [
+     36.078,
+     -27.2
+    ],
+    [
+     36.318,
+     -26.621
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    34.0,
+    -26.0
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-OAK-01",
+   "kind": "tree",
+   "name": "Coast live oak",
+   "poly_m": [
+    [
+     -43.0,
+     -36.0
+    ],
+    [
+     -43.17,
+     -34.706
+    ],
+    [
+     -43.67,
+     -33.5
+    ],
+    [
+     -44.464,
+     -32.464
+    ],
+    [
+     -45.5,
+     -31.67
+    ],
+    [
+     -46.706,
+     -31.17
+    ],
+    [
+     -48.0,
+     -31.0
+    ],
+    [
+     -49.294,
+     -31.17
+    ],
+    [
+     -50.5,
+     -31.67
+    ],
+    [
+     -51.536,
+     -32.464
+    ],
+    [
+     -52.33,
+     -33.5
+    ],
+    [
+     -52.83,
+     -34.706
+    ],
+    [
+     -53.0,
+     -36.0
+    ],
+    [
+     -52.83,
+     -37.294
+    ],
+    [
+     -52.33,
+     -38.5
+    ],
+    [
+     -51.536,
+     -39.536
+    ],
+    [
+     -50.5,
+     -40.33
+    ],
+    [
+     -49.294,
+     -40.83
+    ],
+    [
+     -48.0,
+     -41.0
+    ],
+    [
+     -46.706,
+     -40.83
+    ],
+    [
+     -45.5,
+     -40.33
+    ],
+    [
+     -44.464,
+     -39.536
+    ],
+    [
+     -43.67,
+     -38.5
+    ],
+    [
+     -43.17,
+     -37.294
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 9.0,
+   "material": "soil",
+   "c_m": [
+    -48.0,
+    -36.0
+   ],
+   "crown_r_m": 5.0,
+   "height_m": 9.0,
+   "planting": [
+    {
+     "species": "coast-live-oak",
+     "count": 1
+    }
+   ],
+   "area_m2": 77.65,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-OAK-02",
+   "kind": "tree",
+   "name": "Coast live oak",
+   "poly_m": [
+    [
+     53.0,
+     -40.0
+    ],
+    [
+     52.83,
+     -38.706
+    ],
+    [
+     52.33,
+     -37.5
+    ],
+    [
+     51.536,
+     -36.464
+    ],
+    [
+     50.5,
+     -35.67
+    ],
+    [
+     49.294,
+     -35.17
+    ],
+    [
+     48.0,
+     -35.0
+    ],
+    [
+     46.706,
+     -35.17
+    ],
+    [
+     45.5,
+     -35.67
+    ],
+    [
+     44.464,
+     -36.464
+    ],
+    [
+     43.67,
+     -37.5
+    ],
+    [
+     43.17,
+     -38.706
+    ],
+    [
+     43.0,
+     -40.0
+    ],
+    [
+     43.17,
+     -41.294
+    ],
+    [
+     43.67,
+     -42.5
+    ],
+    [
+     44.464,
+     -43.536
+    ],
+    [
+     45.5,
+     -44.33
+    ],
+    [
+     46.706,
+     -44.83
+    ],
+    [
+     48.0,
+     -45.0
+    ],
+    [
+     49.294,
+     -44.83
+    ],
+    [
+     50.5,
+     -44.33
+    ],
+    [
+     51.536,
+     -43.536
+    ],
+    [
+     52.33,
+     -42.5
+    ],
+    [
+     52.83,
+     -41.294
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 9.0,
+   "material": "soil",
+   "c_m": [
+    48.0,
+    -40.0
+   ],
+   "crown_r_m": 5.0,
+   "height_m": 9.0,
+   "planting": [
+    {
+     "species": "coast-live-oak",
+     "count": 1
+    }
+   ],
+   "area_m2": 77.65,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-OAK-03",
+   "kind": "tree",
+   "name": "Coast live oak",
+   "poly_m": [
+    [
+     57.0,
+     -20.0
+    ],
+    [
+     56.83,
+     -18.706
+    ],
+    [
+     56.33,
+     -17.5
+    ],
+    [
+     55.536,
+     -16.464
+    ],
+    [
+     54.5,
+     -15.67
+    ],
+    [
+     53.294,
+     -15.17
+    ],
+    [
+     52.0,
+     -15.0
+    ],
+    [
+     50.706,
+     -15.17
+    ],
+    [
+     49.5,
+     -15.67
+    ],
+    [
+     48.464,
+     -16.464
+    ],
+    [
+     47.67,
+     -17.5
+    ],
+    [
+     47.17,
+     -18.706
+    ],
+    [
+     47.0,
+     -20.0
+    ],
+    [
+     47.17,
+     -21.294
+    ],
+    [
+     47.67,
+     -22.5
+    ],
+    [
+     48.464,
+     -23.536
+    ],
+    [
+     49.5,
+     -24.33
+    ],
+    [
+     50.706,
+     -24.83
+    ],
+    [
+     52.0,
+     -25.0
+    ],
+    [
+     53.294,
+     -24.83
+    ],
+    [
+     54.5,
+     -24.33
+    ],
+    [
+     55.536,
+     -23.536
+    ],
+    [
+     56.33,
+     -22.5
+    ],
+    [
+     56.83,
+     -21.294
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 9.0,
+   "material": "soil",
+   "c_m": [
+    52.0,
+    -20.0
+   ],
+   "crown_r_m": 5.0,
+   "height_m": 9.0,
+   "planting": [
+    {
+     "species": "coast-live-oak",
+     "count": 1
+    }
+   ],
+   "area_m2": 77.65,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  }
+ ],
+ "inlays": [
+  {
+   "id": "I-AVE",
+   "name": "Avenue hex-centre rings",
+   "material": "bronze joint 10 mm",
+   "circles": [
+    {
+     "c_m": [
+      1.1,
+      -44.0
+     ],
+     "r_m": 0.9
+    },
+    {
+     "c_m": [
+      1.1,
+      -38.0
+     ],
+     "r_m": 0.9
+    },
+    {
+     "c_m": [
+      1.1,
+      -32.0
+     ],
+     "r_m": 0.9
+    },
+    {
+     "c_m": [
+      1.1,
+      -26.0
+     ],
+     "r_m": 0.9
+    },
+    {
+     "c_m": [
+      1.1,
+      -20.0
+     ],
+     "r_m": 0.9
+    }
+   ]
+  }
+ ],
+ "destinations": [
+  {
+   "id": "D-AVE",
+   "name": "Crystal avenue",
+   "at_m": [
+    1.1,
+    -30.0,
+    0.0
+   ],
+   "topic": "sustainable-construction",
+   "verb": "follow",
+   "text": "A pale limestone avenue reflects light and stays cooler than dark paving."
+  },
+  {
+   "id": "D-POOL",
+   "name": "Hex reflecting pool",
+   "at_m": [
+    -6.898,
+    -27.5,
+    0.0
+   ],
+   "topic": "water-conservation",
+   "verb": "observe",
+   "text": "A shallow, still pool cools the air by evaporation; recirculating the water keeps use small."
+  },
+  {
+   "id": "D-SILV",
+   "name": "Silver-foliage garden",
+   "at_m": [
+    -17.29,
+    -27.5,
+    0.0
+   ],
+   "topic": "native-ecology",
+   "verb": "observe",
+   "text": "Grey and silver leaves reflect heat and lose less water in dry summers."
+  },
+  {
+   "id": "D-NOOK",
+   "name": "Hex seat nook",
+   "at_m": [
+    -14.692,
+    -35.0,
+    0.0
+   ],
+   "topic": "passive-design",
+   "verb": "gather",
+   "text": "Six equal edges tile without gaps: the shape bees use for comb."
+  },
+  {
+   "id": "D-KIT",
+   "name": "Hex kitchen garden",
+   "at_m": [
+    11.696,
+    -29.0,
+    0.0
+   ],
+   "topic": "regenerative-farming",
+   "verb": "tend",
+   "text": "Raised beds at 0.6 m can be worked from a chair or standing; every bed has a 1.8 m path on each side."
+  },
+  {
+   "id": "D-REAR",
+   "name": "Hexagonal rear court",
+   "at_m": [
+    -2.45,
+    18.0,
+    0.0
+   ],
+   "topic": "passive-design",
+   "verb": "gather",
+   "text": "The court opens from the great room; a deciduous vine shades it in summer."
+  },
+  {
+   "id": "D-PER",
+   "name": "Vine pergola",
+   "at_m": [
+    2.95,
+    22.0,
+    0.0
+   ],
+   "topic": "passive-design",
+   "verb": "gather",
+   "text": "Deciduous vines shade in summer and drop their leaves for winter sun."
+  },
+  {
+   "id": "D-COM",
+   "name": "Compost bays",
+   "at_m": [
+    33.0,
+    -5.7,
+    0.0
+   ],
+   "topic": "regenerative-farming",
+   "verb": "tend",
+   "text": "Garden waste returns to the soil as compost."
+  },
+  {
+   "id": "D-ORCH",
+   "name": "East orchard",
+   "at_m": [
+    44.0,
+    18.0,
+    0.0
+   ],
+   "topic": "permaculture",
+   "verb": "observe",
+   "text": "Trees packed on a hexagonal grid make the most of the ground with equal spacing."
+  }
+ ],
+ "routes": [
+  {
+   "to": "crystal-light-residence:D25",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 39.4
+  },
+  {
+   "to": "crystal-light-residence:D26",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 78.9
+  },
+  {
+   "to": "crystal-light-residence:D27",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 54.3
+  },
+  {
+   "to": "D-AVE",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 21.5
+  },
+  {
+   "to": "D-POOL",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 28.9
+  },
+  {
+   "to": "D-SILV",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 35.8
+  },
+  {
+   "to": "D-NOOK",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 28.1
+  },
+  {
+   "to": "D-KIT",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 28.7
+  },
+  {
+   "to": "D-REAR",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 87.1
+  },
+  {
+   "to": "D-PER",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 88.4
+  },
+  {
+   "to": "D-COM",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 75.2
+  },
+  {
+   "to": "D-ORCH",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 117.7
+  }
+ ],
+ "geometry_language": [
+  {
+   "principle": "Hexagon",
+   "elements": "R-HEX-*, B-HEX-*, W-HEX, P-HEXN, P-REAR*",
+   "measure": "honeycomb of 6.0 m centres, hex circumradius 2.43 m, 1.8 m gaps; rear court hexagon R 7.8 and R 4.8 turned 30 degrees"
+  }
+ ],
+ "planting_schedule": [
+  {
+   "species": "annual-vegetables",
+   "common": "Annual vegetables",
+   "botanical": "seasonal rotation",
+   "form": "crop",
+   "origin": "cultivated",
+   "water_use_indicative": "medium",
+   "count": 0,
+   "area_m2": 122.2,
+   "note": ""
+  },
+  {
+   "species": "deergrass",
+   "common": "Deergrass",
+   "botanical": "Muhlenbergia rigens",
+   "form": "grass",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 37,
+   "area_m2": 36.5,
+   "note": "cut back yearly"
+  },
+  {
+   "species": "purple-needlegrass",
+   "common": "Purple needlegrass",
+   "botanical": "Stipa pulchra",
+   "form": "grass",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 95,
+   "area_m2": 15.3,
+   "note": ""
+  },
+  {
+   "species": "culinary-herbs",
+   "common": "Culinary herbs",
+   "botanical": "thyme, oregano, chive, parsley, basil",
+   "form": "herb",
+   "origin": "cultivated",
+   "water_use_indicative": "medium",
+   "count": 544,
+   "area_m2": 85.5,
+   "note": ""
+  },
+  {
+   "species": "native-meadow",
+   "common": "Native meadow mix",
+   "botanical": "Stipa, Achillea, Eschscholzia, Sisyrinchium",
+   "form": "meadow",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 0,
+   "area_m2": 8464.1,
+   "note": "mow to 0.10 m before fire season"
+  },
+  {
+   "species": "california-fuchsia",
+   "common": "California fuchsia",
+   "botanical": "Epilobium canum",
+   "form": "perennial",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 25,
+   "area_m2": 15.3,
+   "note": ""
+  },
+  {
+   "species": "yarrow",
+   "common": "Yarrow",
+   "botanical": "Achillea millefolium",
+   "form": "perennial",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 229,
+   "area_m2": 80.8,
+   "note": ""
+  },
+  {
+   "species": "buckwheat",
+   "common": "California buckwheat",
+   "botanical": "Eriogonum fasciculatum",
+   "form": "shrub",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 32,
+   "area_m2": 30.1,
+   "note": ""
+  },
+  {
+   "species": "cleveland-sage",
+   "common": "Cleveland sage",
+   "botanical": "Salvia clevelandii",
+   "form": "shrub",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 27,
+   "area_m2": 50.6,
+   "note": ""
+  },
+  {
+   "species": "lavender",
+   "common": "Lavender",
+   "botanical": "Lavandula x intermedia",
+   "form": "sub-shrub",
+   "origin": "Mediterranean",
+   "water_use_indicative": "low",
+   "count": 71,
+   "area_m2": 46.0,
+   "note": "shear after flower"
+  },
+  {
+   "species": "rosemary",
+   "common": "Prostrate rosemary",
+   "botanical": "Salvia rosmarinus (prostrate)",
+   "form": "sub-shrub",
+   "origin": "Mediterranean",
+   "water_use_indicative": "low",
+   "count": 25,
+   "area_m2": 22.9,
+   "note": "keep outside Zone 1 beds next to walls"
+  },
+  {
+   "species": "succulents",
+   "common": "Dudleya and low succulents",
+   "botanical": "Dudleya, Sedum",
+   "form": "succulent",
+   "origin": "California native / cultivated",
+   "water_use_indicative": "low",
+   "count": 466,
+   "area_m2": 74.3,
+   "note": ""
+  },
+  {
+   "species": "stone-fruit",
+   "common": "Apricot, plum and peach",
+   "botanical": "Prunus cultivars",
+   "form": "tree",
+   "origin": "cultivated",
+   "water_use_indicative": "medium",
+   "count": 15,
+   "area_m2": 0.0,
+   "note": ""
+  },
+  {
+   "species": "citrus",
+   "common": "Citrus",
+   "botanical": "Citrus cultivars",
+   "form": "tree",
+   "origin": "cultivated",
+   "water_use_indicative": "medium",
+   "count": 10,
+   "area_m2": 0.0,
+   "note": ""
+  },
+  {
+   "species": "coast-live-oak",
+   "common": "Coast live oak",
+   "botanical": "Quercus agrifolia",
+   "form": "tree",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 3,
+   "area_m2": 0.0,
+   "note": "keep the root zone unirrigated in summer"
+  },
+  {
+   "species": "desert-willow",
+   "common": "Desert willow",
+   "botanical": "Chilopsis linearis",
+   "form": "tree",
+   "origin": "California native (desert)",
+   "water_use_indicative": "low",
+   "count": 2,
+   "area_m2": 0.0,
+   "note": ""
+  },
+  {
+   "species": "fig",
+   "common": "Fig",
+   "botanical": "Ficus carica",
+   "form": "tree",
+   "origin": "cultivated",
+   "water_use_indicative": "low",
+   "count": 5,
+   "area_m2": 0.0,
+   "note": ""
+  },
+  {
+   "species": "olive",
+   "common": "Fruitless olive",
+   "botanical": "Olea europaea (fruitless cultivar)",
+   "form": "tree",
+   "origin": "Mediterranean",
+   "water_use_indicative": "low",
+   "count": 28,
+   "area_m2": 0.0,
+   "note": "prune up 1.8 m; remove dead wood yearly"
+  },
+  {
+   "species": "apple",
+   "common": "Low-chill apple",
+   "botanical": "Malus domestica cultivars",
+   "form": "tree",
+   "origin": "cultivated",
+   "water_use_indicative": "medium",
+   "count": 12,
+   "area_m2": 0.0,
+   "note": ""
+  },
+  {
+   "species": "pomegranate",
+   "common": "Pomegranate",
+   "botanical": "Punica granatum",
+   "form": "tree",
+   "origin": "cultivated",
+   "water_use_indicative": "low",
+   "count": 10,
+   "area_m2": 0.0,
+   "note": ""
+  },
+  {
+   "species": "vine",
+   "common": "Grape and wisteria-free vine",
+   "botanical": "Vitis californica / table grape",
+   "form": "vine",
+   "origin": "native / cultivated",
+   "water_use_indicative": "low",
+   "count": 8,
+   "area_m2": 0.0,
+   "note": "deciduous summer shade"
+  }
+ ],
+ "material_schedule": [
+  {
+   "kind": "paving",
+   "material": "limestone-paving",
+   "specification": "Local limestone paving 40 mm on compacted base, slip-resistant finish",
+   "elements": 8,
+   "plan_area_m2": 464.4,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "water",
+   "material": "water",
+   "specification": "Water, recirculated",
+   "elements": 3,
+   "plan_area_m2": 54.0,
+   "volume_m3": 3.1
+  },
+  {
+   "kind": "paving",
+   "material": "stone-setts",
+   "specification": "Limestone setts in circular courses",
+   "elements": 5,
+   "plan_area_m2": 63.9,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "seat",
+   "material": "stone-seat",
+   "specification": "Solid limestone bench",
+   "elements": 6,
+   "plan_area_m2": 10.8,
+   "volume_m3": 4.9
+  },
+  {
+   "kind": "paving",
+   "material": "stabilised-dg",
+   "specification": "Stabilised decomposed granite 75 mm on 100 mm base, firm and level",
+   "elements": 6,
+   "plan_area_m2": 1437.8,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "raised-bed",
+   "material": "corten",
+   "specification": "Weathering steel edge or planter 6 mm",
+   "elements": 12,
+   "plan_area_m2": 183.3,
+   "volume_m3": 110.0
+  },
+  {
+   "kind": "compost",
+   "material": "block",
+   "specification": "Concrete block bays",
+   "elements": 2,
+   "plan_area_m2": 10.1,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "pergola",
+   "material": "steel-frame",
+   "specification": "Weathering steel frame",
+   "elements": 1,
+   "plan_area_m2": 33.8,
+   "volume_m3": 0.0
+  }
+ ],
+ "zone0_apron": {
+  "width_m": 1.5,
+  "material": "stabilised-dg",
+  "rule": "non-combustible, unplanted band on every side of each building"
+ },
+ "checks": {
+  "errors": [],
+  "warnings": []
+ },
+ "review_items": []
+}

@@ -1,0 +1,2095 @@
+{
+ "schema": "bm-identity-crosswalk/1",
+ "revision": "L61",
+ "rule": "A game residence is never a founding estate. A twin structure is never an assigned building. Links need an owner's evidence.",
+ "summary": {
+  "drawing_types": 47,
+  "drawing_instances": 67,
+  "founding_estates": 10,
+  "worlds_residences": 10,
+  "worlds_residences_equal_to_an_estate": 0,
+  "worlds_village": 3,
+  "twin_structures": 199,
+  "twin_assigned_to_a_drawing": 0,
+  "twin_with_same_kind_type": 85,
+  "twin_documented_worlds_links": 10
+ },
+ "founding_estates": [
+  {
+   "type": "bm-l60/estate/aqua-sanctuary",
+   "type_id": "bmt:bm-l60/estate/aqua-sanctuary@aaa429375724",
+   "founder_name": "Aqua Sanctuary",
+   "width_m": 31.692,
+   "depth_m": 30.715,
+   "room_area_m2": 646.0,
+   "storeys": 1
+  },
+  {
+   "type": "bm-l60/estate/golden-solar-estate",
+   "type_id": "bmt:bm-l60/estate/golden-solar-estate@81df9a2c59b1",
+   "founder_name": "Golden Solar Estate",
+   "width_m": 49.75,
+   "depth_m": 12.525,
+   "room_area_m2": 565.0,
+   "storeys": 1
+  },
+  {
+   "type": "bm-l60/estate/earth-sanctuary",
+   "type_id": "bmt:bm-l60/estate/earth-sanctuary@0882e127562b",
+   "founder_name": "Earth Sanctuary",
+   "width_m": 50.456,
+   "depth_m": 19.658,
+   "room_area_m2": 489.0,
+   "storeys": 1
+  },
+  {
+   "type": "bm-l60/estate/mountain-panorama",
+   "type_id": "bmt:bm-l60/estate/mountain-panorama@1e38c98c7cd3",
+   "founder_name": "Mountain Panorama",
+   "width_m": 9.966,
+   "depth_m": 39.544,
+   "room_area_m2": 675.3,
+   "storeys": 2
+  },
+  {
+   "type": "bm-l60/estate/sacred-geometry-estate",
+   "type_id": "bmt:bm-l60/estate/sacred-geometry-estate@d1ebeb88b5b2",
+   "founder_name": "Sacred Geometry Estate",
+   "width_m": 29.1,
+   "depth_m": 29.1,
+   "room_area_m2": 697.9,
+   "storeys": 1
+  },
+  {
+   "type": "bm-l60/estate/forest-sanctuary",
+   "type_id": "bmt:bm-l60/estate/forest-sanctuary@4f8191f836dc",
+   "founder_name": "Forest Sanctuary",
+   "width_m": 35.556,
+   "depth_m": 26.067,
+   "room_area_m2": 600.0,
+   "storeys": 2
+  },
+  {
+   "type": "bm-l60/estate/crystal-light-residence",
+   "type_id": "bmt:bm-l60/estate/crystal-light-residence@381532574576",
+   "founder_name": "Crystal Light Residence",
+   "width_m": 21.667,
+   "depth_m": 22.523,
+   "room_area_m2": 599.0,
+   "storeys": 2
+  },
+  {
+   "type": "bm-l60/estate/regenerative-garden-estate",
+   "type_id": "bmt:bm-l60/estate/regenerative-garden-estate@bbc5c3d558b2",
+   "founder_name": "Regenerative Garden Estate",
+   "width_m": 31.385,
+   "depth_m": 30.192,
+   "room_area_m2": 537.2,
+   "storeys": 1
+  },
+  {
+   "type": "bm-l60/estate/lemuria-signature-estate",
+   "type_id": "bmt:bm-l60/estate/lemuria-signature-estate@0f8ad1062002",
+   "founder_name": "Ceremonial Axis (founder list) = Lemuria Signature Estate (V41)",
+   "width_m": 43.8,
+   "depth_m": 48.0,
+   "room_area_m2": 783.3,
+   "storeys": 1
+  },
+  {
+   "type": "Oak Sanctuary (Codex masters, D1 open)",
+   "type_id": null,
+   "founder_name": "Oak Sanctuary",
+   "width_m": null,
+   "depth_m": null,
+   "room_area_m2": 1115.03,
+   "storeys": 2
+  }
+ ],
+ "worlds_residences": [
+  {
+   "worlds": "residence-01-oak-court",
+   "name": "Oak Court House",
+   "width_m": 22,
+   "depth_m": 14.2,
+   "plan_m2": 189.5,
+   "relation_to_every_founding_estate": "distinct",
+   "closest_estate_by_area": "bm-l60/estate/earth-sanctuary",
+   "closest_estate_area_m2": 489.0,
+   "area_ratio": 2.58,
+   "evidence": "plan 22 x 14.2 m against 50.456 x 19.658 m; different generator, room list and ids"
+  },
+  {
+   "worlds": "residence-02-long-bench",
+   "name": "Long Bench House",
+   "width_m": 23.5,
+   "depth_m": 7,
+   "plan_m2": 164.5,
+   "relation_to_every_founding_estate": "distinct",
+   "closest_estate_by_area": "bm-l60/estate/earth-sanctuary",
+   "closest_estate_area_m2": 489.0,
+   "area_ratio": 2.97,
+   "evidence": "plan 23.5 x 7 m against 50.456 x 19.658 m; different generator, room list and ids"
+  },
+  {
+   "worlds": "residence-03-twin-pavilions",
+   "name": "Twin Pavilions",
+   "width_m": 23.2,
+   "depth_m": 11,
+   "plan_m2": 225.6,
+   "relation_to_every_founding_estate": "distinct",
+   "closest_estate_by_area": "bm-l60/estate/earth-sanctuary",
+   "closest_estate_area_m2": 489.0,
+   "area_ratio": 2.17,
+   "evidence": "plan 23.2 x 11 m against 50.456 x 19.658 m; different generator, room list and ids"
+  },
+  {
+   "worlds": "residence-04-hillside-terraces",
+   "name": "Hillside Terraces",
+   "width_m": 20,
+   "depth_m": 13.25,
+   "plan_m2": 244,
+   "relation_to_every_founding_estate": "distinct",
+   "closest_estate_by_area": "bm-l60/estate/earth-sanctuary",
+   "closest_estate_area_m2": 489.0,
+   "area_ratio": 1.0,
+   "evidence": "plan 20 x 13.25 m against 50.456 x 19.658 m; different generator, room list and ids"
+  },
+  {
+   "worlds": "residence-05-butterfly-ridge",
+   "name": "Butterfly Ridge House",
+   "width_m": 22,
+   "depth_m": 10,
+   "plan_m2": 220,
+   "relation_to_every_founding_estate": "distinct",
+   "closest_estate_by_area": "bm-l60/estate/earth-sanctuary",
+   "closest_estate_area_m2": 489.0,
+   "area_ratio": 2.22,
+   "evidence": "plan 22 x 10 m against 50.456 x 19.658 m; different generator, room list and ids"
+  },
+  {
+   "worlds": "residence-06-stone-tower",
+   "name": "Stone Tower and Wing",
+   "width_m": 22,
+   "depth_m": 10,
+   "plan_m2": 169,
+   "relation_to_every_founding_estate": "distinct",
+   "closest_estate_by_area": "bm-l60/estate/earth-sanctuary",
+   "closest_estate_area_m2": 489.0,
+   "area_ratio": 1.45,
+   "evidence": "plan 22 x 10 m against 50.456 x 19.658 m; different generator, room list and ids"
+  },
+  {
+   "worlds": "residence-07-l-pergola",
+   "name": "L-House with Pergola",
+   "width_m": 23,
+   "depth_m": 14.25,
+   "plan_m2": 171,
+   "relation_to_every_founding_estate": "distinct",
+   "closest_estate_by_area": "bm-l60/estate/earth-sanctuary",
+   "closest_estate_area_m2": 489.0,
+   "area_ratio": 2.86,
+   "evidence": "plan 23 x 14.25 m against 50.456 x 19.658 m; different generator, room list and ids"
+  },
+  {
+   "worlds": "residence-08-cloister",
+   "name": "Cloister Cluster",
+   "width_m": 23,
+   "depth_m": 14.45,
+   "plan_m2": 158,
+   "relation_to_every_founding_estate": "distinct",
+   "closest_estate_by_area": "bm-l60/estate/earth-sanctuary",
+   "closest_estate_area_m2": 489.0,
+   "area_ratio": 3.09,
+   "evidence": "plan 23 x 14.45 m against 50.456 x 19.658 m; different generator, room list and ids"
+  },
+  {
+   "worlds": "residence-09-earth-berm",
+   "name": "Earth-Sheltered House",
+   "width_m": 23,
+   "depth_m": 9,
+   "plan_m2": 207,
+   "relation_to_every_founding_estate": "distinct",
+   "closest_estate_by_area": "bm-l60/estate/earth-sanctuary",
+   "closest_estate_area_m2": 489.0,
+   "area_ratio": 2.36,
+   "evidence": "plan 23 x 9 m against 50.456 x 19.658 m; different generator, room list and ids"
+  },
+  {
+   "worlds": "residence-10-timber-loft",
+   "name": "Timber Loft over Earth",
+   "width_m": 16,
+   "depth_m": 9,
+   "plan_m2": 241.5,
+   "relation_to_every_founding_estate": "distinct",
+   "closest_estate_by_area": "bm-l60/estate/earth-sanctuary",
+   "closest_estate_area_m2": 489.0,
+   "area_ratio": 1.01,
+   "evidence": "plan 16 x 9 m against 50.456 x 19.658 m; different generator, room list and ids"
+  }
+ ],
+ "worlds_village": [
+  {
+   "id": "village-01-farm-stand",
+   "name": "Farm Stand",
+   "family": "village",
+   "idea": "A small timber stand with a living roof at the road: the ranch's produce on a stone counter, a vine-shaded market table in front.",
+   "volumes": 1,
+   "width_m": 9,
+   "depth_m": 4,
+   "volume_plan_m2": 36,
+   "storeys": 1,
+   "note": "same programme as bm-program/l-farm-stand/stand, a separate game model"
+  },
+  {
+   "id": "village-02-visitor-centre",
+   "name": "Visitor Centre and Commons",
+   "family": "village",
+   "idea": "A tall limestone commons hall for gatherings and shared meals, joined to a low rammed-earth visitor centre where the proposal is explained.",
+   "volumes": 2,
+   "width_m": 31,
+   "depth_m": 11,
+   "volume_plan_m2": 302,
+   "storeys": 1,
+   "note": "same programme as bm-program/l-arrival/visitor, a separate game model"
+  },
+  {
+   "id": "village-03-shop-row",
+   "name": "Village Shop Row",
+   "family": "village",
+   "idea": "Three shopfronts (a shop, a caf\u00e9 and bakery, a makers' gallery) under a timber gallery of studios, with an arcade along the street.",
+   "volumes": 4,
+   "width_m": 21.6,
+   "depth_m": 9,
+   "volume_plan_m2": 365.4,
+   "storeys": 2,
+   "note": "game model; no L06 drawing type claims it"
+  }
+ ],
+ "l08_masters": [
+  {
+   "production": "oak-sanctuary (V42, V35-C, R4, R10)",
+   "relation": "same founding residence, lineage undecided (D1); L06 draws nothing until it is chosen"
+  },
+  {
+   "production": "living-water-sanctuary (V42-B)",
+   "relation": "L08 master; identity open (D5)"
+  },
+  {
+   "production": "majestic-studios (V42-B)",
+   "relation": "Stage A study; bm-program/f-majestic/stage-b is a different building (D5-b, D8)"
+  }
+ ],
+ "twin_structures": [
+  {
+   "structure": "b001",
+   "twin_type": "estate_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "bm-l60/estate/*",
+    "Oak Sanctuary (D1 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b002",
+   "twin_type": "estate_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "bm-l60/estate/*",
+    "Oak Sanctuary (D1 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b003",
+   "twin_type": "estate_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "bm-l60/estate/*",
+    "Oak Sanctuary (D1 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b004",
+   "twin_type": "estate_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "bm-l60/estate/*",
+    "Oak Sanctuary (D1 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b005",
+   "twin_type": "estate_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "bm-l60/estate/*",
+    "Oak Sanctuary (D1 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b006",
+   "twin_type": "estate_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "bm-l60/estate/*",
+    "Oak Sanctuary (D1 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b007",
+   "twin_type": "estate_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "bm-l60/estate/*",
+    "Oak Sanctuary (D1 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b008",
+   "twin_type": "estate_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "bm-l60/estate/*",
+    "Oak Sanctuary (D1 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b009",
+   "twin_type": "estate_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "bm-l60/estate/*",
+    "Oak Sanctuary (D1 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b010",
+   "twin_type": "estate_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "bm-l60/estate/*",
+    "Oak Sanctuary (D1 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b011",
+   "twin_type": "adu",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b012",
+   "twin_type": "adu",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b013",
+   "twin_type": "adu",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b014",
+   "twin_type": "adu",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b015",
+   "twin_type": "tank",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b016",
+   "twin_type": "barn",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "h-market-farm/barn",
+    "n-private-stable/hay-barn"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b017",
+   "twin_type": "greenhouse",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "h-market-farm/gh*",
+    "p-gardens/gh*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b018",
+   "twin_type": "greenhouse",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "h-market-farm/gh*",
+    "p-gardens/gh*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b019",
+   "twin_type": "greenhouse",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "h-market-farm/gh*",
+    "p-gardens/gh*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b020",
+   "twin_type": "farmworker",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "i-farmworker-homes/home*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b021",
+   "twin_type": "farmworker",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "i-farmworker-homes/home*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b022",
+   "twin_type": "tank",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b023",
+   "twin_type": "barn",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "h-market-farm/barn",
+    "n-private-stable/hay-barn"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b024",
+   "twin_type": "farmworker",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "i-farmworker-homes/home*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b025",
+   "twin_type": "farmworker",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "i-farmworker-homes/home*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b026",
+   "twin_type": "farmworker",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "i-farmworker-homes/home*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b027",
+   "twin_type": "farmworker",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "i-farmworker-homes/home*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b028",
+   "twin_type": "tank",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b029",
+   "twin_type": "farm_stand",
+   "relation": "documented-link (Worlds)",
+   "worlds_building": "village-01-farm-stand",
+   "same_kind_types": [
+    "l-farm-stand/stand"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b030",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b031",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b032",
+   "twin_type": "battery",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b033",
+   "twin_type": "stable",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "n-private-stable/stable"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b034",
+   "twin_type": "field",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b035",
+   "twin_type": "field",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b036",
+   "twin_type": "field",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b037",
+   "twin_type": "field",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b038",
+   "twin_type": "orchard",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b039",
+   "twin_type": "field",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b040",
+   "twin_type": "field",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b041",
+   "twin_type": "orchard",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b042",
+   "twin_type": "pod_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "b-pods/pod"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b043",
+   "twin_type": "pod_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "b-pods/pod"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b044",
+   "twin_type": "pod_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "b-pods/pod"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b045",
+   "twin_type": "pod_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "b-pods/pod"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b046",
+   "twin_type": "pod_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "b-pods/pod"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b047",
+   "twin_type": "pod_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "b-pods/pod"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b048",
+   "twin_type": "pod_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "b-pods/pod"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b049",
+   "twin_type": "pod_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "b-pods/pod"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b050",
+   "twin_type": "pod_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "b-pods/pod"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b051",
+   "twin_type": "pod_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "b-pods/pod"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b052",
+   "twin_type": "pod_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "b-pods/pod"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b053",
+   "twin_type": "pod_home",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "b-pods/pod"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b054",
+   "twin_type": "chalet",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "m-chalets/chalet"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b055",
+   "twin_type": "chalet",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "m-chalets/chalet"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b056",
+   "twin_type": "chalet",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "m-chalets/chalet"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b057",
+   "twin_type": "lodge",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/lodge (V46 or LG-R1)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b058",
+   "twin_type": "spa",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/spa"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b059",
+   "twin_type": "pool",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b060",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b061",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b062",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b063",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b064",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b065",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b066",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b067",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b068",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b069",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b070",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b071",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b072",
+   "twin_type": "tank",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b073",
+   "twin_type": "garden",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b074",
+   "twin_type": "garden",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b075",
+   "twin_type": "garden",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b076",
+   "twin_type": "plaza",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b077",
+   "twin_type": "pavilion",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "d-healing/pav*",
+    "p-gardens/pavilion",
+    "Living Water (L08 master; D5 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b078",
+   "twin_type": "pavilion",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "d-healing/pav*",
+    "p-gardens/pavilion",
+    "Living Water (L08 master; D5 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b079",
+   "twin_type": "pavilion",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "d-healing/pav*",
+    "p-gardens/pavilion",
+    "Living Water (L08 master; D5 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b080",
+   "twin_type": "kitchen_hall",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "d-healing/kitchen-hall"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b081",
+   "twin_type": "retreat_hall",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "e-retreat/hall"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b082",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b083",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b084",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b085",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b086",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b087",
+   "twin_type": "cabin",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "c-retreat/cabin*",
+    "e-retreat/cabin*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b088",
+   "twin_type": "stage",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "f-majestic/stage-b (+ preserved Stage A study)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b089",
+   "twin_type": "stage",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "f-majestic/stage-b (+ preserved Stage A study)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b090",
+   "twin_type": "studio_support",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "f-majestic/support"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b091",
+   "twin_type": "tank",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b092",
+   "twin_type": "temple",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "none: consultation only, nothing is designed"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b093",
+   "twin_type": "wisdom",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "none: consultation only, nothing is designed"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b094",
+   "twin_type": "partner_hall",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "j-partner/hall"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b095",
+   "twin_type": "partner_hall",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "j-partner/hall"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b096",
+   "twin_type": "partner_hall",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "j-partner/hall"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b097",
+   "twin_type": "partner_hall",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "j-partner/hall"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b098",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b099",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b100",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b101",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b102",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b103",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b104",
+   "twin_type": "battery",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b105",
+   "twin_type": "visitor",
+   "relation": "documented-link (Worlds)",
+   "worlds_building": "village-02-visitor-centre",
+   "same_kind_types": [
+    "l-arrival/visitor"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b106",
+   "twin_type": "arena",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "n-equestrian/arena"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b107",
+   "twin_type": "boathouse",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "o-water/boathouse"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b108",
+   "twin_type": "greenhouse",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "h-market-farm/gh*",
+    "p-gardens/gh*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b109",
+   "twin_type": "greenhouse",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "h-market-farm/gh*",
+    "p-gardens/gh*"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b110",
+   "twin_type": "pavilion",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "d-healing/pav*",
+    "p-gardens/pavilion",
+    "Living Water (L08 master; D5 open)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b111",
+   "twin_type": "research",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "q-research/shed"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b112",
+   "twin_type": "research",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "q-research/shed"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b113",
+   "twin_type": "hotel_wing",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b114",
+   "twin_type": "hotel_wing",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b115",
+   "twin_type": "village_shop",
+   "relation": "documented-link (Worlds)",
+   "worlds_building": "village-03-shop-row",
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b116",
+   "twin_type": "village_shop",
+   "relation": "documented-link (Worlds)",
+   "worlds_building": "village-03-shop-row",
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b117",
+   "twin_type": "village_shop",
+   "relation": "documented-link (Worlds)",
+   "worlds_building": "village-03-shop-row",
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b118",
+   "twin_type": "village_shop",
+   "relation": "documented-link (Worlds)",
+   "worlds_building": "village-03-shop-row",
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b119",
+   "twin_type": "village_shop",
+   "relation": "documented-link (Worlds)",
+   "worlds_building": "village-03-shop-row",
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b120",
+   "twin_type": "village_shop",
+   "relation": "documented-link (Worlds)",
+   "worlds_building": "village-03-shop-row",
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b121",
+   "twin_type": "village_shop",
+   "relation": "documented-link (Worlds)",
+   "worlds_building": "village-03-shop-row",
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b122",
+   "twin_type": "village_shop",
+   "relation": "documented-link (Worlds)",
+   "worlds_building": "village-03-shop-row",
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b123",
+   "twin_type": "backlot",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b124",
+   "twin_type": "stage",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "f-majestic/stage-b (+ preserved Stage A study)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b125",
+   "twin_type": "stage",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "f-majestic/stage-b (+ preserved Stage A study)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b126",
+   "twin_type": "stage",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "f-majestic/stage-b (+ preserved Stage A study)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b127",
+   "twin_type": "stage",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "f-majestic/stage-b (+ preserved Stage A study)"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b128",
+   "twin_type": "studio_support",
+   "relation": "placeholder-kind",
+   "worlds_building": null,
+   "same_kind_types": [
+    "f-majestic/support"
+   ],
+   "assigned": false
+  },
+  {
+   "structure": "b129",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b130",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b131",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b132",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b133",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b134",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b135",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b136",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b137",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b138",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b139",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b140",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b141",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b142",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b143",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b144",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b145",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b146",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b147",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b148",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b149",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b150",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b151",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b152",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b153",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b154",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b155",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b156",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b157",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b158",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b159",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b160",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b161",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b162",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b163",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b164",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b165",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b166",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b167",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b168",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b169",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b170",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b171",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b172",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b173",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b174",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b175",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b176",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b177",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b178",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b179",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b180",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b181",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b182",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b183",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b184",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b185",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b186",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b187",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b188",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b189",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b190",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b191",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b192",
+   "twin_type": "cluster_home",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b193",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b194",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b195",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b196",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b197",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b198",
+   "twin_type": "solar",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  },
+  {
+   "structure": "b199",
+   "twin_type": "battery",
+   "relation": "no drawing type",
+   "worlds_building": null,
+   "same_kind_types": [],
+   "assigned": false
+  }
+ ],
+ "requests": {
+  "L02": "199 structures stay unassigned; assign only from a founder decision, then add bm-l59 type_id to the structure record",
+  "L08": "export each master with its source commit, sha256, units and bounds so same-id links can be proven",
+  "L09": "keep Worlds residence ids separate from estate ids in every shared link"
+ }
+}
