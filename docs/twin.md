@@ -85,7 +85,8 @@ each tier of the vision would put where, and what it would cost the land.
 | File | What it does |
 |---|---|
 | `twin/aerial.mjs`, `twin/aerial-worker.mjs` | Streams the USGS aerial photograph at run time. Nothing is stored; the credit shows while it is on. |
-| `twin/nature.mjs` | Trees, shrubs, grass, pond, ground texture, and the mountains around. |
+| `twin/nature.mjs` | Measured trees and shrubs, pond, ground texture, the mountains around. |
+| `twin/walk-nature.mjs` | Close to the walker: grass, stones, and the planted oaks of the retreat bench concept. Its own sun and random trees were retired when the two were joined. |
 | `twin/daylight.mjs` | Sun position, sky, shadows, haze. |
 | `twin/data/trees.bin`, `ground.jpg`, `cover.jpg`, `far.png`, `nature.json` | Built by `scripts/l63/build_nature.py`. |
 

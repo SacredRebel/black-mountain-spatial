@@ -169,7 +169,7 @@ export async function createNature({renderer, scene, camera, day, toScene, width
     sh.fragmentShader='varying float vY;\n'+sh.fragmentShader.replace('#include <map_fragment>','vec4 g=texture2D(map,vMapUv); g.a=clamp((g.a-.4)/max(fwidth(g.a),.0001)+.5,0.,1.); if(g.a<.5) discard; diffuseColor.rgb*=g.rgb*mix(.8,1.9,vY); diffuseColor.a=g.a;').replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal*=faceDirection;'); };
   gm.customProgramCacheKey=()=>'grass'; day.adopt(gm);
   const grass=new THREE.InstancedMesh(blade,gm,gmax); grass.count=0; grass.frustumCulled=false; grass.receiveShadow=true; grass.userData.nolight=1; grass.raycast=()=>{}; grass.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(gmax*3),3); scene.add(grass);
-  let blocked=()=>false; const gEye=new THREE.Vector3(1e9,0,0), hash=(a,b)=>{ const s=Math.sin(a*127.1+b*311.7)*43758.5453; return s-Math.floor(s); };
+  let ownGrass=true, blocked=()=>false; const gEye=new THREE.Vector3(1e9,0,0), hash=(a,b)=>{ const s=Math.sin(a*127.1+b*311.7)*43758.5453; return s-Math.floor(s); };
   function fillGrass(){ const ex=camera.position.x, ez=camera.position.z; let n=0; const R=GR.reach, S=GR.step, i0=Math.floor((ex-R)/S), i1=Math.ceil((ex+R)/S), j0=Math.floor((ez-R)/S), j1=Math.ceil((ez+R)/S);
     for (let i=i0;i<=i1;i++) for (let j=j0;j<=j1;j++){ if (n>=gmax) break; const r1=hash(i,j), r2=hash(j,i+17), x=(i+r1)*S, z=(j+r2)*S, d=Math.hypot(x-ex,z-ez); if (d>R || (d>R*.55 && r1*.999<(d/R-.55)*1.6)) continue; const mx=x+width/2, my=height/2-z; if (mx<1||my<1||mx>width-1||my>height-1) continue;
       const g=groundPixels(mx,my), keep=(1-g.bare*.85)*(1-g.road*1.3)*(1-g.cover*.45); if (r2>keep || blocked(mx,my)) continue;
@@ -191,7 +191,9 @@ export async function createNature({renderer, scene, camera, day, toScene, width
     regrass(){ gEye.x=1e9; },
     update(){ const p=camera.position; for (const c of cells){ const d=Math.max(0,Math.hypot(c.mid.x-p.x,(c.mid.y-p.y),c.mid.z-p.z)-300), t=minHeightAt(phone?d*1.8:d); let lo=0,hi=c.ids.length; if (t) while(lo<hi){ const m=(lo+hi)>>1; trees.h[c.ids[m]]>=t?lo=m+1:hi=m; } else lo=hi; c.mesh.geometry.instanceCount=lo; c.mesh.visible=lo>0; }
       if (stale || nEye.distanceTo(p)>(phone?6:14)){ stale=false; nEye.copy(p); fillNear(); }
-      const [mx,my]=[p.x+width/2,height/2-p.z], up=p.y-hAt(mx,my); grass.visible=up<30; if (grass.visible && gEye.distanceTo(p)>(phone?2.5:4)) fillGrass(); },
+      const [mx,my]=[p.x+width/2,height/2-p.z], up=p.y-hAt(mx,my); grass.visible=ownGrass&&up<30; if (grass.visible && gEye.distanceTo(p)>(phone?2.5:4)) fillGrass(); },
+    setGrass(on){ ownGrass=on; if (!on) grass.visible=false; },
+    isHidden:i=>!!hidden[i],
     get stats(){ return {plants:trees.n, hidden:hidden.reduce((a,b)=>a+b,0), near:near.reduce((a,m)=>a+m.count,0), grass:grass.visible?grass.count:0}; },
   };
 }
