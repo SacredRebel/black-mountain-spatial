@@ -1,0 +1,56 @@
+{
+ "schema": "bmr-nature/1",
+ "trees": {
+  "file": "trees.bin",
+  "count": 216192,
+  "stride": 8,
+  "kinds": [
+   "oak",
+   "riparian",
+   "shrub"
+  ],
+  "by_kind": {
+   "oak and other broadleaf": 99638,
+   "riparian or tall": 21959,
+   "shrub": 94595
+  },
+  "basis": "crowns measured in the USGS 2018 lidar point cloud: position, height and width; the species group is inferred from the 2008 vegetation record and height, not observed"
+ },
+ "ground": {
+  "colour": "ground.jpg",
+  "cover": "cover.jpg",
+  "cell": 2.5,
+  "palette": {
+   "dry": "#817054",
+   "brush": "#4e483b",
+   "rock": "#7f735f"
+  },
+  "basis": "lidar cover, slope and Sentinel-2 greenness 2024; modelled colour, not a photograph"
+ },
+ "far": {
+  "file": "far.png",
+  "n": 420,
+  "step": 100,
+  "x0": -17822.5,
+  "ytop": 23287.5,
+  "zmax": 2200,
+  "basis": "USGS 3DEP 1 arc-second"
+ },
+ "existing": {
+  "existing-df63d248-9ac9": 4.9,
+  "existing-9bbb44c9-e202": 5.4,
+  "existing-ac728e23-5107": 6.6,
+  "existing-6f6e3a74-db26": 7.5,
+  "existing-9a05bf2b-f94b": 4.8,
+  "existing-d5135830-3c20": 5.2,
+  "existing-dd3cbeac-4631": 3.6,
+  "existing-f124aed9-7b8b": 2.4,
+  "existing-bf1a3a92-123f": 5.1,
+  "existing-d4a3480c-3267": 3.0,
+  "existing-f8922f76-2967": 4.5,
+  "existing-0f099bd0-bbe4": 3.8,
+  "existing-26cab2c4-d3a7": 4.5
+ },
+ "existing_basis": "median lidar height inside the mapped outline; no building has been inspected",
+ "attribution": "Trees and ground: USGS 3DEP. Greenness: contains modified Copernicus Sentinel data 2024"
+}
