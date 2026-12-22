@@ -1696,10 +1696,10 @@ function burstTick(dt){ burst.t+=dt; const pos=burst.geometry.attributes.positio
   for (let i=0;i<BN*3;i+=3){ burstV[i]*=k; burstV[i+2]*=k; burstV[i+1]=burstV[i+1]*k-.6*dt; a[i]+=burstV[i]*dt; a[i+1]+=burstV[i+1]*dt; a[i+2]+=burstV[i+2]*dt; }
   pos.needsUpdate=true; burst.material.opacity=Math.min(1,burst.t*5)*Math.max(0,1-burst.t/4); if (burst.t>4) burst.visible=false; }
 function modelLOD(){ for (const b of placed){ const m=b.model, on=inScen(b); m.g.visible=on; if (!on) continue;
-  const d=camera.position.distanceTo(b.g.position); m.n.visible=d<160&&!m.waiting; m.f.visible=!m.n.visible; m.tag.visible=d<260;
+  const d=camera.position.distanceTo(b.g.position); m.n.visible=d<160&&(m.ready||!m.row.near_on_approach); m.f.visible=!m.n.visible; m.tag.visible=d<260;
   if (m.row.near_on_approach && !m.asked && d<320) nearModel(m); } }
 // A large model (row.near_on_approach) sends for its detailed copy only when someone comes near; until it is here, and if it never comes, the light copy stays.
-function nearModel(m){ m.asked=m.waiting=true; model(m.row.file).then(g=>{ const c=m.row.offset?offsetModel(g,m.row.offset):g.clone(); c.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; }); m.n.add(c); day.adoptAll(c); day.touch(); m.waiting=false; })
+function nearModel(m){ m.asked=true; model(m.row.file).then(g=>{ const c=m.row.offset?offsetModel(g,m.row.offset):g.clone(); c.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; }); m.n.add(c); day.adoptAll(c); day.touch(); m.ready=true; })
   .catch(e=>console.warn('detailed model missing, the light copy stays:',m.row.model,e.message)); }
 function modelCard(b){ const m=b.model, c=document.createElement('div'); c.className='card';
   const rows=screen(T,b,m.row,meshAt).map(([n,v,why])=>`<dt>${esc(n)}</dt><dd><span class="chip${v==='fail'?' warn':''}">${v}</span> ${esc(why)}</dd>`).join('');

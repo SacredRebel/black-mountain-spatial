@@ -29,14 +29,14 @@ try { for (const phone of [false, true]){
   const open = async () => { await page.goto(base + '/twin/'); await page.waitForFunction(() => !!window.__twin, null, {timeout: 90000}); await page.waitForFunction(() => __twin.placed.some(b => b.id === 's-l65-oak'), null, {timeout: 60000}); await page.evaluate(() => __twin.applyScenario(1)); };
   // Look at the house from (east, south, up) metres off its site.
   const look = (e, s, up) => page.evaluate(([e, s, up]) => { const t = __twin, b = t.placed.find(q => q.id === 's-l65-oak'), p = b.g.position; t.setMode('fly'); t.fly.target.set(p.x, p.y + 3, p.z); t.camera.position.set(p.x + e, p.y + up, p.z + s); t.fly.update(); }, [e, s, up]);
-  const state = () => page.evaluate(() => { const b = __twin.placed.find(q => q.id === 's-l65-oak'), m = b.model; return {near: m.n.visible, far: m.f.visible, waiting: !!m.waiting, asked: !!m.asked, shown: m.g.visible, pad: b.pad_z}; });
+  const state = () => page.evaluate(() => { const b = __twin.placed.find(q => q.id === 's-l65-oak'), m = b.model; return {near: m.n.visible, far: m.f.visible, ready: !!m.ready, asked: !!m.asked, shown: m.g.visible, pad: b.pad_z}; });
   const picture = async n => { await page.waitForTimeout(2500); const buf = await page.screenshot({path: join(out, `l65-oak-${n}-${name}.jpg`), type: 'jpeg', quality: 72}); if (process.env.LOG_PICTURES) console.log(`PICTURE ${n}-${name} ${buf.toString('base64')}`); };
   try {
     // 1. From far off the light copy stands there and the large file is not asked for.
     await open(); await look(300, 420, 260); await page.waitForTimeout(1500); let s = await state();
     assert.ok(s.shown && s.far && !s.near && !s.asked, JSON.stringify(s)); assert.deepEqual(asked, ['estate-oak-sanctuary-lod1.glb']); await picture('far');
     // 2. Near, the detailed copy arrives and takes over.
-    await look(-8, -88, 24); await page.waitForFunction(() => { const m = __twin.placed.find(q => q.id === 's-l65-oak').model; return m.asked && !m.waiting && m.n.visible; }, null, {timeout: 90000});
+    await look(-8, -88, 24); await page.waitForFunction(() => { const m = __twin.placed.find(q => q.id === 's-l65-oak').model; return m.ready && m.n.visible; }, null, {timeout: 90000});
     s = await state(); assert.ok(s.near && !s.far, JSON.stringify(s)); await picture('pond');
     // 3. It stands inside its plinth, on it, with the land below its floor everywhere.
     const fit = await page.evaluate(() => { const t = __twin, b = t.placed.find(q => q.id === 's-l65-oak'), V = b.g.position.constructor, lo = [1e9, 1e9], hi = [-1e9, -1e9], v = new V(); let base = 1e9, tris = 0; b.g.updateWorldMatrix(true, true);
