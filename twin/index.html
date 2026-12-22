@@ -1164,7 +1164,7 @@ renderer.domElement.addEventListener('click', e => {
 });
 play.attach({surface: renderer.domElement, stick: $('joy')});
 play.onTouch=()=>{ touchy=true; pads(); try{ if (!localStorage.getItem('bmr-play-hint')){ localStorage.setItem('bmr-play-hint','1'); say('Left thumb walks · drag on the right to look · Jump, Sprint, Dash and Camera on the right', 5000); } }catch{} };
-for (const [id,a] of [['jumpb','jump'],['sprintb','sprint'],['dashb','dash'],['camb','camera']]) play.button($(id), a);
+for (const [id,a] of [['jumpb','jump'],['sprintb','sprint'],['dashb','dash'],['camb','camera']]) play.button($(id), a, {toggle: a==='sprint'});
 renderer.domElement.addEventListener('pointerdown', e => { if (mode!=='fly' && e.pointerType==='touch') sound.start(); down={x:e.clientX,y:e.clientY,t:performance.now()}; });
 function resetInput(){
   for (const key of Object.keys(keys)) keys[key]=false;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { TUNE, createMover, stepMover, dropBy, createRig, cycleCamera, stepRig, MODES, moveFrom, doubleTap, createInput } from '../twin/play/index.mjs';
+import { TUNE, createMover, stepMover, dropBy, createRig, cycleCamera, stepRig, feel, MODES, moveFrom, doubleTap, createInput, radial } from '../twin/play/index.mjs';
 
 const idle = { amount: 0 };
 const run = (m, inp, s, dt = 1 / 60) => { const ev = []; for (let t = 0; t < s; t += dt) ev.push(...stepMover(m, inp, dt).events); return ev; };
@@ -105,4 +105,36 @@ test('views keep their rules: behind stops at a wall, fly-around stays above the
   assert.ok(fly.pos[2] < -8, `flew ${fly.pos[2]}`);
   const { drop } = cycleCamera(fly); assert.deepEqual(drop, fly.pos);
   const still = createRig(); stepRig(still, ctx, 1 / 60); cycleCamera(still); stepRig(still, { ...ctx, still: true }, 1 / 60); assert.equal(still.blend, 1);
+});
+
+// from the Game Studios / gamedev guides: radial deadzone, frame-rate independence, trauma shake, toggle for a busy thumb
+test('the stick deadzone is radial: rest is zero, diagonals are not clipped, full push is length 1', () => {
+  assert.deepEqual(radial(.1, .05), { x: 0, y: 0 });
+  const d = radial(.5, .5); assert.ok(Math.abs(d.x - d.y) < 1e-9 && d.x > 0);
+  const f = radial(1, 0); assert.ok(Math.abs(f.x - 1) < 1e-9);
+});
+
+const ctx = (solid) => ({ feet: [0, 0, 0], eye: TUNE.eye, yaw: 0, pitch: 0, solid, floor: () => 0 });
+const settle = (fps, s, fn) => { const rig = createRig(); fn?.(rig); for (let i = Math.round(s * fps); i > 0; i--) stepRig(rig, ctx(), 1 / fps); return rig; };
+test('the camera feels the same at 30 and 144 frames a second', () => {
+  const a = settle(30, .4, r => { r.shown = 'third'; r.arm = .6; }), b = settle(144, .4, r => { r.shown = 'third'; r.arm = .6; });
+  assert.ok(Math.abs(a.arm - b.arm) < .08, `arm ${a.arm} vs ${b.arm}`);
+  const c = settle(30, .3, r => feel(r, ['double'])), e = settle(144, .3, r => feel(r, ['double']));
+  assert.ok(Math.abs(c.trauma - e.trauma) < .06, `trauma ${c.trauma} vs ${e.trauma}`);
+});
+
+test('a double jump shakes the view a little and fades; reduced motion never shakes', () => {
+  const rig = createRig(), still = stepRig(rig, ctx(), 1 / 60).pos;
+  feel(rig, ['double']); const p = stepRig(rig, ctx(), 1 / 60);
+  assert.ok(Math.hypot(p.pos[0] - still[0], p.pos[1] - still[1], p.pos[2] - still[2]) > .005 && p.fovAdd > 0);
+  for (let i = 0; i < 90; i++) stepRig(rig, ctx(), 1 / 60); assert.equal(rig.trauma, 0);
+  const calm = createRig(); feel(calm, ['double', 'dash'], true); assert.equal(stepRig(calm, { ...ctx(), still: true }, 1 / 60).fovAdd, 0);
+});
+
+test('the phone Sprint button toggles, so one thumb steers while it runs', () => {
+  const ls = {}, el = { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(t, f) { ls[t] = f; } };
+  const play = createInput({ target: { addEventListener() {} } }); play.button(el, 'sprint', { toggle: true });
+  const tap = () => ls.pointerdown({ preventDefault() {}, stopPropagation() {} });
+  tap(); assert.equal(play.frame(0, 1 / 60).sprint, true); assert.equal(play.frame(16, 1 / 60).sprint, true); assert.equal(el.attrs['aria-pressed'], 'true');
+  tap(); assert.equal(play.frame(32, 1 / 60).sprint, false); assert.equal(el.attrs['aria-pressed'], 'false');
 });

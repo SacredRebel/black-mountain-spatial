@@ -9,7 +9,8 @@ export const KEYS = {
 };
 // standard gamepad: A jump, B dash, X crouch, Y camera, LB sprint, RB use, L3 sprint
 const PAD = { jump: 0, dash: 1, crouch: 2, camera: 3, sprint: 4, use: 5, sprint2: 10 };
-const dead = v => Math.abs(v) < .15 ? 0 : (v - Math.sign(v) * .15) / .85;
+/** A radial deadzone on the stick's length, rescaled from its edge, so diagonals are never clipped into the axes (input-systems). */
+export const radial = (x, y, d = .15) => { const l = Math.hypot(x, y); if (l < d) return { x: 0, y: 0 }; const k = Math.min(1, (l - d) / (1 - d)) / l; return { x: x * k, y: y * k }; };
 
 /** Pure: the move vector from held keys, a touch stick and a pad stick, clamped to length 1. `analog` is the strongest analogue push. */
 export function moveFrom(keys, stick, pad, bind = KEYS) {
@@ -37,10 +38,13 @@ export function createInput({ target = globalThis, accept = () => true, bind = K
 
   api.press = action => edges.add(action);
   api.hold = (action, on) => { held[action] = on; };
-  /** An on-screen button: a tap is a press, holding keeps it held (Sprint). */
-  api.button = (el, action) => {
-    el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); edges.add(action); held[action] = true; el.setPointerCapture?.(e.pointerId); });
-    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, () => { held[action] = false; });
+  /** An on-screen button: a tap is a press, holding keeps it held. With toggle (Sprint on a phone) a tap turns it on and the next off,
+   *  so a thumb is free for the stick; aria-pressed says which. */
+  const toggles = new Map();
+  api.button = (el, action, { toggle = false } = {}) => {
+    if (toggle) { toggles.set(action, el); el.setAttribute?.('aria-pressed', 'false'); }
+    el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); edges.add(action); held[action] = toggle ? !held[action] : true; if (toggle) el.setAttribute('aria-pressed', String(held[action])); else el.setPointerCapture?.(e.pointerId); });
+    if (!toggle) for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, () => { held[action] = false; });
   };
   const restStick = () => { stick.id = null; stick.x = stick.y = 0; if (stickEl) { stickEl.style.left = stickEl.style.top = stickEl.style.bottom = ''; stickEl.firstElementChild && (stickEl.firstElementChild.style.transform = ''); } };
   api.restStick = restStick;
@@ -76,7 +80,7 @@ export function createInput({ target = globalThis, accept = () => true, bind = K
   /** Everything since the last frame. Presses are counted once. */
   api.frame = (now = performance.now(), dt = 0) => {
     const pads = globalThis.navigator?.getGamepads?.() || [], pad = [...pads].find(p => p?.connected), pv = { x: 0, y: 0 }, pb = [];
-    if (pad) { pv.x = dead(pad.axes[0] || 0); pv.y = dead(pad.axes[1] || 0); look.dx += dead(pad.axes[2] || 0) * TUNE.lookPad * dt; look.dy += dead(pad.axes[3] || 0) * TUNE.lookPad * dt;
+    if (pad) { Object.assign(pv, radial(pad.axes[0] || 0, pad.axes[1] || 0)); const r = radial(pad.axes[2] || 0, pad.axes[3] || 0); look.dx += r.x * TUNE.lookPad * dt; look.dy += r.y * TUNE.lookPad * dt;
       pad.buttons.forEach((b, i) => { pb[i] = b.pressed; if (b.pressed && !padPrev[i]) for (const [a, n] of Object.entries(PAD)) if (n === i) edges.add(a.replace('2', '')); }); }
     padPrev = pb;
     const on = a => bind[a].some(c => keys[c]) || !!held[a] || (pad && pb[PAD[a]]);
@@ -88,6 +92,6 @@ export function createInput({ target = globalThis, accept = () => true, bind = K
     edges.clear(); look.dx = look.dy = 0; zoom = 0;
     return out;
   };
-  api.reset = () => { for (const k of Object.keys(keys)) keys[k] = false; for (const k of Object.keys(held)) held[k] = false; edges.clear(); look.dx = look.dy = 0; zoom = 0; drag = pinch = null; tap.latch = false; restStick(); };
+  api.reset = () => { for (const k of Object.keys(keys)) keys[k] = false; for (const k of Object.keys(held)) held[k] = false; for (const el of toggles.values()) el.setAttribute?.('aria-pressed', 'false'); edges.clear(); look.dx = look.dy = 0; zoom = 0; drag = pinch = null; tap.latch = false; restStick(); };
   return api;
 }

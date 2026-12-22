@@ -6,7 +6,7 @@ export const MODES = ['third', 'first', 'bird', 'orbit', 'fly'];
 export const MODE_NAMES = { third: 'Behind', first: 'First person', bird: "Bird's-eye", orbit: 'Fly-around', fly: 'Free fly' };
 
 export const createRig = (mode = 'third') => ({ mode, shown: mode, blend: 1, from: null, pos: [0, 0, 0], look: [0, 0, -1], arm: 9,
-  birdH: TUNE.birdHeight, orbitR: TUNE.orbitRadius, spin: 0, fly: null, kick: 0, streak: 0 });
+  birdH: TUNE.birdHeight, orbitR: TUNE.orbitRadius, spin: 0, fly: null, trauma: 0, shakeT: 0, streak: 0 });
 
 export const forward = (yaw, pitch) => [-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
 
@@ -26,12 +26,13 @@ export function cycleCamera(rig, to) {
 }
 
 /** Snaps the rig to its view on the next step (a new walk, a teleport). */
-export const snapRig = rig => { rig.from = null; rig.blend = 1; rig.arm = 9; rig.kick = rig.streak = 0; };
+export const snapRig = rig => { rig.from = null; rig.blend = 1; rig.arm = 9; rig.trauma = rig.streak = 0; };
 
-/** A double jump kicks the view, a dash leaves a streak; both fade within a second. */
+/** A double jump adds trauma (a short smooth shake, game-feel's trauma model: hits add, the shake is trauma squared),
+ *  a dash leaves a streak; all fade within a second, none with reduced motion. */
 export function feel(rig, events, still) {
   if (still) return;
-  if (events.includes('double')) rig.kick = 1;
+  if (events.includes('double')) rig.trauma = Math.min(1, rig.trauma + .6);
   if (events.includes('dash')) rig.streak = 1;
 }
 
@@ -52,7 +53,7 @@ export function stepRig(rig, ctx, dt, t = TUNE) {
     const side = ctx.tall ? -.32 : t.thirdSide, back = ctx.tall ? t.thirdBackTall : t.thirdBack;
     const from = [feet[0] + Math.cos(yaw) * side, feet[1] + t.shoulder - (t.eye - ctx.eye), feet[2] - Math.sin(yaw) * side], to = add(from, fwd, -back);
     const free = (ctx.solid ? springArm(from, to, ctx.solid) : 1) * back;
-    rig.arm = rig.arm > free ? free : rig.arm + (free - rig.arm) * Math.min(1, dt * 3);   // in at once, out slowly
+    rig.arm = rig.arm > free ? free : rig.arm + (free - rig.arm) * (1 - Math.exp(-3 * dt));   // in at once, out slowly, the same at any frame rate
     pos = add(from, fwd, -rig.arm); look = add(pos, fwd); body = rig.arm > .8;
   } else if (view === 'bird') {
     const h = rig.birdH; pos = [feet[0] + Math.sin(yaw) * h * .18, feet[1] + h, feet[2] + Math.cos(yaw) * h * .18]; look = [feet[0], feet[1], feet[2]];
@@ -71,8 +72,9 @@ export function stepRig(rig, ctx, dt, t = TUNE) {
     rig.blend = Math.min(1, rig.blend + dt / t.blend); const s = rig.blend * rig.blend * (3 - 2 * rig.blend);
     pos = lerp(rig.from.pos, pos, s); look = lerp(rig.from.look, look, s);
   }
-  const k = Math.exp(-8 * dt); rig.kick *= k; rig.streak *= Math.exp(-6 * dt);
-  pos[1] -= rig.kick * .08;
+  rig.trauma = Math.max(0, rig.trauma - 1.6 * dt); rig.streak *= Math.exp(-6 * dt); rig.shakeT += dt * 30;
+  const sh = still ? 0 : rig.trauma * rig.trauma;   // smooth sines, never a random buzz; moves the view only, never the body
+  if (sh) { pos = [pos[0] + Math.sin(rig.shakeT * 1.7) * .06 * sh, pos[1] + Math.sin(rig.shakeT * 2.3) * .05 * sh - .05 * sh, pos[2] + Math.sin(rig.shakeT * 1.3) * .06 * sh]; }
   rig.pos = pos; rig.look = look;
-  return { pos, look, view, body, fovAdd: rig.streak * t.fovDash + rig.kick * t.fovKick };
+  return { pos, look, view, body, fovAdd: rig.streak * t.fovDash + sh * t.fovKick };
 }
