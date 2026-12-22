@@ -1,0 +1,2780 @@
+{
+ "schema": "bm-arch-landscape/1",
+ "revision": "L61",
+ "id": "bm-l61/landscape/q-research",
+ "name": "Research shed: trial grounds",
+ "intent": "A clear 4.8 m grid of twelve paired comparison plots (control beside treatment, one factor changed), a weather station, four compost-recipe bays and a bare-versus-planted rain-garden comparison, all reached from one forecourt.",
+ "authority": "independently authorised concept in concept-register-l58; unplaced",
+ "status": "concept design for review; not approved, placed, permitted or engineered",
+ "frame": "package or estate local, m, Z up, front = -Y; glTF = (x, z, -y); not georeferenced; level ground assumed",
+ "extent_m": [
+  -40,
+  -27,
+  52,
+  27
+ ],
+ "arrival_m": [
+  0,
+  -22,
+  0.0
+ ],
+ "buildings": [
+  {
+   "id": "bm-program/q-research/shed",
+   "production": "l60/production/q-research/shed/production-l60.json",
+   "offset_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "elements": [
+  {
+   "id": "LD-shed-D01",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     -5.065,
+     -5.0
+    ],
+    [
+     -2.935,
+     -5.0
+    ],
+    [
+     -2.935,
+     -6.6
+    ],
+    [
+     -5.065,
+     -6.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 3.41,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "LD-shed-D04",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     10.0,
+     -3.95
+    ],
+    [
+     10.0,
+     -0.05
+    ],
+    [
+     11.6,
+     -0.05
+    ],
+    [
+     11.6,
+     -3.95
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 6.24,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "M-EDGE",
+   "kind": "meadow",
+   "name": "Native meadow",
+   "poly_m": [
+    [
+     -40,
+     -27
+    ],
+    [
+     52,
+     -27
+    ],
+    [
+     52,
+     27
+    ],
+    [
+     -40,
+     27
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.4,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "native-meadow",
+     "cover": 1.0
+    }
+   ],
+   "net_area_m2": 2578.8,
+   "area_m2": 4968.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "Y-N",
+   "kind": "paving",
+   "name": "Forecourt",
+   "poly_m": [
+    [
+     -14,
+     -27
+    ],
+    [
+     14,
+     -27
+    ],
+    [
+     14,
+     -6.5
+    ],
+    [
+     -14,
+     -6.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "permeable-paver",
+   "area_m2": 574.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "R-E",
+   "kind": "paving",
+   "name": "Equipment lane 3.6 m",
+   "poly_m": [
+    [
+     10,
+     -3.8
+    ],
+    [
+     18,
+     -3.8
+    ],
+    [
+     18,
+     -0.2
+    ],
+    [
+     10,
+     -0.2
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "area_m2": 28.8,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "F-AISLES",
+   "kind": "paving",
+   "name": "Trial field aisles",
+   "poly_m": [
+    [
+     16.5,
+     -15.8
+    ],
+    [
+     50.4,
+     -15.8
+    ],
+    [
+     50.4,
+     11.8
+    ],
+    [
+     16.5,
+     11.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "area_m2": 935.64,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "F-TRACTOR",
+   "kind": "paving",
+   "name": "Tractor aisle 3.6 m",
+   "poly_m": [
+    [
+     16.5,
+     -3.8
+    ],
+    [
+     50.4,
+     -3.8
+    ],
+    [
+     50.4,
+     -0.2
+    ],
+    [
+     16.5,
+     -0.2
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "area_m2": 122.04,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "PL-11C",
+   "kind": "crop",
+   "name": "Plot 11 control",
+   "poly_m": [
+    [
+     18.0,
+     -15.2
+    ],
+    [
+     22.8,
+     -15.2
+    ],
+    [
+     22.8,
+     -10.4
+    ],
+    [
+     18.0,
+     -10.4
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "11",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-11T",
+   "kind": "crop",
+   "name": "Plot 11 treatment: cover crop between rows",
+   "poly_m": [
+    [
+     22.8,
+     -15.2
+    ],
+    [
+     27.6,
+     -15.2
+    ],
+    [
+     27.6,
+     -10.4
+    ],
+    [
+     22.8,
+     -10.4
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "11",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-12C",
+   "kind": "crop",
+   "name": "Plot 12 control",
+   "poly_m": [
+    [
+     29.4,
+     -15.2
+    ],
+    [
+     34.2,
+     -15.2
+    ],
+    [
+     34.2,
+     -10.4
+    ],
+    [
+     29.4,
+     -10.4
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "12",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-12T",
+   "kind": "crop",
+   "name": "Plot 12 treatment: compost 5 cm",
+   "poly_m": [
+    [
+     34.2,
+     -15.2
+    ],
+    [
+     39.0,
+     -15.2
+    ],
+    [
+     39.0,
+     -10.4
+    ],
+    [
+     34.2,
+     -10.4
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "12",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-13C",
+   "kind": "crop",
+   "name": "Plot 13 control",
+   "poly_m": [
+    [
+     40.8,
+     -15.2
+    ],
+    [
+     45.6,
+     -15.2
+    ],
+    [
+     45.6,
+     -10.4
+    ],
+    [
+     40.8,
+     -10.4
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "13",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-13T",
+   "kind": "crop",
+   "name": "Plot 13 treatment: straw mulch",
+   "poly_m": [
+    [
+     45.6,
+     -15.2
+    ],
+    [
+     50.4,
+     -15.2
+    ],
+    [
+     50.4,
+     -10.4
+    ],
+    [
+     45.6,
+     -10.4
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "13",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-21C",
+   "kind": "crop",
+   "name": "Plot 21 control",
+   "poly_m": [
+    [
+     18.0,
+     -8.6
+    ],
+    [
+     22.8,
+     -8.6
+    ],
+    [
+     22.8,
+     -3.8
+    ],
+    [
+     18.0,
+     -3.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "21",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-21T",
+   "kind": "crop",
+   "name": "Plot 21 treatment: drip irrigation",
+   "poly_m": [
+    [
+     22.8,
+     -8.6
+    ],
+    [
+     27.6,
+     -8.6
+    ],
+    [
+     27.6,
+     -3.8
+    ],
+    [
+     22.8,
+     -3.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "21",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-22C",
+   "kind": "crop",
+   "name": "Plot 22 control",
+   "poly_m": [
+    [
+     29.4,
+     -8.6
+    ],
+    [
+     34.2,
+     -8.6
+    ],
+    [
+     34.2,
+     -3.8
+    ],
+    [
+     29.4,
+     -3.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "22",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-22T",
+   "kind": "crop",
+   "name": "Plot 22 treatment: native hedgerow strip",
+   "poly_m": [
+    [
+     34.2,
+     -8.6
+    ],
+    [
+     39.0,
+     -8.6
+    ],
+    [
+     39.0,
+     -3.8
+    ],
+    [
+     34.2,
+     -3.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "22",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-23C",
+   "kind": "crop",
+   "name": "Plot 23 control",
+   "poly_m": [
+    [
+     40.8,
+     -8.6
+    ],
+    [
+     45.6,
+     -8.6
+    ],
+    [
+     45.6,
+     -3.8
+    ],
+    [
+     40.8,
+     -3.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "23",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-23T",
+   "kind": "crop",
+   "name": "Plot 23 treatment: no-till",
+   "poly_m": [
+    [
+     45.6,
+     -8.6
+    ],
+    [
+     50.4,
+     -8.6
+    ],
+    [
+     50.4,
+     -3.8
+    ],
+    [
+     45.6,
+     -3.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "23",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-31C",
+   "kind": "crop",
+   "name": "Plot 31 control",
+   "poly_m": [
+    [
+     18.0,
+     -0.2
+    ],
+    [
+     22.8,
+     -0.2
+    ],
+    [
+     22.8,
+     4.6
+    ],
+    [
+     18.0,
+     4.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "31",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-31T",
+   "kind": "crop",
+   "name": "Plot 31 treatment: companion flowers",
+   "poly_m": [
+    [
+     22.8,
+     -0.2
+    ],
+    [
+     27.6,
+     -0.2
+    ],
+    [
+     27.6,
+     4.6
+    ],
+    [
+     22.8,
+     4.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "31",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-32C",
+   "kind": "crop",
+   "name": "Plot 32 control",
+   "poly_m": [
+    [
+     29.4,
+     -0.2
+    ],
+    [
+     34.2,
+     -0.2
+    ],
+    [
+     34.2,
+     4.6
+    ],
+    [
+     29.4,
+     4.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "32",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-32T",
+   "kind": "crop",
+   "name": "Plot 32 treatment: compost tea-free control swap",
+   "poly_m": [
+    [
+     34.2,
+     -0.2
+    ],
+    [
+     39.0,
+     -0.2
+    ],
+    [
+     39.0,
+     4.6
+    ],
+    [
+     34.2,
+     4.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "32",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-33C",
+   "kind": "crop",
+   "name": "Plot 33 control",
+   "poly_m": [
+    [
+     40.8,
+     -0.2
+    ],
+    [
+     45.6,
+     -0.2
+    ],
+    [
+     45.6,
+     4.6
+    ],
+    [
+     40.8,
+     4.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "33",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-33T",
+   "kind": "crop",
+   "name": "Plot 33 treatment: wood-chip mulch",
+   "poly_m": [
+    [
+     45.6,
+     -0.2
+    ],
+    [
+     50.4,
+     -0.2
+    ],
+    [
+     50.4,
+     4.6
+    ],
+    [
+     45.6,
+     4.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "33",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-41C",
+   "kind": "crop",
+   "name": "Plot 41 control",
+   "poly_m": [
+    [
+     18.0,
+     6.4
+    ],
+    [
+     22.8,
+     6.4
+    ],
+    [
+     22.8,
+     11.2
+    ],
+    [
+     18.0,
+     11.2
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "41",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-41T",
+   "kind": "crop",
+   "name": "Plot 41 treatment: reduced irrigation",
+   "poly_m": [
+    [
+     22.8,
+     6.4
+    ],
+    [
+     27.6,
+     6.4
+    ],
+    [
+     27.6,
+     11.2
+    ],
+    [
+     22.8,
+     11.2
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "41",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-42C",
+   "kind": "crop",
+   "name": "Plot 42 control",
+   "poly_m": [
+    [
+     29.4,
+     6.4
+    ],
+    [
+     34.2,
+     6.4
+    ],
+    [
+     34.2,
+     11.2
+    ],
+    [
+     29.4,
+     11.2
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "42",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-42T",
+   "kind": "crop",
+   "name": "Plot 42 treatment: legume cover",
+   "poly_m": [
+    [
+     34.2,
+     6.4
+    ],
+    [
+     39.0,
+     6.4
+    ],
+    [
+     39.0,
+     11.2
+    ],
+    [
+     34.2,
+     11.2
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "42",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-43C",
+   "kind": "crop",
+   "name": "Plot 43 control",
+   "poly_m": [
+    [
+     40.8,
+     6.4
+    ],
+    [
+     45.6,
+     6.4
+    ],
+    [
+     45.6,
+     11.2
+    ],
+    [
+     40.8,
+     11.2
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "43",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "PL-43T",
+   "kind": "crop",
+   "name": "Plot 43 treatment: crop rotation",
+   "poly_m": [
+    [
+     45.6,
+     6.4
+    ],
+    [
+     50.4,
+     6.4
+    ],
+    [
+     50.4,
+     11.2
+    ],
+    [
+     45.6,
+     11.2
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "pair": "43",
+   "area_m2": 23.04,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-POLL",
+   "kind": "bed",
+   "name": "Pollinator survey strip",
+   "poly_m": [
+    [
+     18,
+     -20.5
+    ],
+    [
+     50,
+     -20.5
+    ],
+    [
+     50,
+     -18.5
+    ],
+    [
+     18,
+     -18.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "yarrow",
+     "cover": 0.3
+    },
+    {
+     "species": "buckwheat",
+     "cover": 0.3
+    },
+    {
+     "species": "california-fuchsia",
+     "cover": 0.4
+    }
+   ],
+   "area_m2": 64.0,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-POLL",
+   "kind": "paving",
+   "name": "Pollinator survey walk",
+   "poly_m": [
+    [
+     14.0,
+     -21.1
+    ],
+    [
+     46.0,
+     -21.1
+    ],
+    [
+     46.0,
+     -22.9
+    ],
+    [
+     14.0,
+     -22.9
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 1.8,
+   "centreline_m": [
+    [
+     14,
+     -22
+    ],
+    [
+     46,
+     -22
+    ]
+   ],
+   "area_m2": 57.6,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-POLL2",
+   "kind": "paving",
+   "name": "Walk to the field",
+   "poly_m": [
+    [
+     45.1,
+     -22.0
+    ],
+    [
+     45.1,
+     -16.5
+    ],
+    [
+     46.9,
+     -16.5
+    ],
+    [
+     46.9,
+     -22.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 1.8,
+   "centreline_m": [
+    [
+     46,
+     -22
+    ],
+    [
+     46,
+     -16.5
+    ]
+   ],
+   "area_m2": 9.9,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-POLL3",
+   "kind": "paving",
+   "name": "Field entry",
+   "poly_m": [
+    [
+     44.5,
+     -17
+    ],
+    [
+     47.5,
+     -17
+    ],
+    [
+     47.5,
+     -15.2
+    ],
+    [
+     44.5,
+     -15.2
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "area_m2": 5.4,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-W",
+   "kind": "paving",
+   "name": "West walk",
+   "poly_m": [
+    [
+     -13.9,
+     -8.0
+    ],
+    [
+     -13.9,
+     20.0
+    ],
+    [
+     -12.1,
+     20.0
+    ],
+    [
+     -12.1,
+     -8.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 1.8,
+   "centreline_m": [
+    [
+     -13,
+     -8
+    ],
+    [
+     -13,
+     20
+    ]
+   ],
+   "area_m2": 50.4,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-WX",
+   "kind": "paving",
+   "name": "Walk to the weather station",
+   "poly_m": [
+    [
+     -13.0,
+     -2.9
+    ],
+    [
+     -29.0,
+     -2.9
+    ],
+    [
+     -29.0,
+     -1.1
+    ],
+    [
+     -13.0,
+     -1.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 1.8,
+   "centreline_m": [
+    [
+     -13,
+     -2
+    ],
+    [
+     -29,
+     -2
+    ]
+   ],
+   "area_m2": 28.8,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "W-PAD",
+   "kind": "paving",
+   "name": "Weather station pad",
+   "poly_m": [
+    [
+     -26.8,
+     -2.0
+    ],
+    [
+     -26.849,
+     -1.444
+    ],
+    [
+     -26.993,
+     -0.906
+    ],
+    [
+     -27.229,
+     -0.4
+    ],
+    [
+     -27.549,
+     0.057
+    ],
+    [
+     -27.943,
+     0.451
+    ],
+    [
+     -28.4,
+     0.771
+    ],
+    [
+     -28.906,
+     1.007
+    ],
+    [
+     -29.444,
+     1.151
+    ],
+    [
+     -30.0,
+     1.2
+    ],
+    [
+     -30.556,
+     1.151
+    ],
+    [
+     -31.094,
+     1.007
+    ],
+    [
+     -31.6,
+     0.771
+    ],
+    [
+     -32.057,
+     0.451
+    ],
+    [
+     -32.451,
+     0.057
+    ],
+    [
+     -32.771,
+     -0.4
+    ],
+    [
+     -33.007,
+     -0.906
+    ],
+    [
+     -33.151,
+     -1.444
+    ],
+    [
+     -33.2,
+     -2.0
+    ],
+    [
+     -33.151,
+     -2.556
+    ],
+    [
+     -33.007,
+     -3.094
+    ],
+    [
+     -32.771,
+     -3.6
+    ],
+    [
+     -32.451,
+     -4.057
+    ],
+    [
+     -32.057,
+     -4.451
+    ],
+    [
+     -31.6,
+     -4.771
+    ],
+    [
+     -31.094,
+     -5.007
+    ],
+    [
+     -30.556,
+     -5.151
+    ],
+    [
+     -30.0,
+     -5.2
+    ],
+    [
+     -29.444,
+     -5.151
+    ],
+    [
+     -28.906,
+     -5.007
+    ],
+    [
+     -28.4,
+     -4.771
+    ],
+    [
+     -27.943,
+     -4.451
+    ],
+    [
+     -27.549,
+     -4.057
+    ],
+    [
+     -27.229,
+     -3.6
+    ],
+    [
+     -26.993,
+     -3.094
+    ],
+    [
+     -26.849,
+     -2.556
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "area_m2": 32.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "W-MAST",
+   "kind": "structure",
+   "name": "10 m wind mast",
+   "poly_m": [
+    [
+     -30.2,
+     -2.2
+    ],
+    [
+     -29.8,
+     -2.2
+    ],
+    [
+     -29.8,
+     -1.8
+    ],
+    [
+     -30.2,
+     -1.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 10.0,
+   "material": "steel-frame",
+   "area_m2": 0.16,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "W-SHELTER",
+   "kind": "structure",
+   "name": "Instrument shelter",
+   "poly_m": [
+    [
+     -32.2,
+     -2.5
+    ],
+    [
+     -31.4,
+     -2.5
+    ],
+    [
+     -31.4,
+     -1.7
+    ],
+    [
+     -32.2,
+     -1.7
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.5,
+   "material": "steel-frame",
+   "area_m2": 0.64,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "C-APRON",
+   "kind": "paving",
+   "name": "Compost trial apron",
+   "poly_m": [
+    [
+     -14,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     -14,
+     15
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "permeable-paver",
+   "area_m2": 168.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "K-1",
+   "kind": "compost",
+   "name": "Compost recipe bay A",
+   "poly_m": [
+    [
+     -12.6,
+     15
+    ],
+    [
+     -9.0,
+     15
+    ],
+    [
+     -9.0,
+     18.6
+    ],
+    [
+     -12.6,
+     18.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.2,
+   "material": "block",
+   "area_m2": 12.96,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "K-2",
+   "kind": "compost",
+   "name": "Compost recipe bay B",
+   "poly_m": [
+    [
+     -7.2,
+     15
+    ],
+    [
+     -3.6,
+     15
+    ],
+    [
+     -3.6,
+     18.6
+    ],
+    [
+     -7.2,
+     18.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.2,
+   "material": "block",
+   "area_m2": 12.96,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "K-3",
+   "kind": "compost",
+   "name": "Compost recipe bay C",
+   "poly_m": [
+    [
+     -1.8,
+     15
+    ],
+    [
+     1.8,
+     15
+    ],
+    [
+     1.8,
+     18.6
+    ],
+    [
+     -1.8,
+     18.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.2,
+   "material": "block",
+   "area_m2": 12.96,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "K-4",
+   "kind": "compost",
+   "name": "Compost recipe bay D",
+   "poly_m": [
+    [
+     3.6,
+     15
+    ],
+    [
+     7.2,
+     15
+    ],
+    [
+     7.2,
+     18.6
+    ],
+    [
+     3.6,
+     18.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.2,
+   "material": "block",
+   "area_m2": 12.96,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-C",
+   "kind": "paving",
+   "name": "Link",
+   "poly_m": [
+    [
+     -13.0,
+     10.1
+    ],
+    [
+     -14.0,
+     10.1
+    ],
+    [
+     -14.0,
+     11.9
+    ],
+    [
+     -13.0,
+     11.9
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 1.8,
+   "centreline_m": [
+    [
+     -13,
+     11
+    ],
+    [
+     -14,
+     11
+    ]
+   ],
+   "area_m2": 1.8,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-RG",
+   "kind": "paving",
+   "name": "Walk to the rain-garden comparison",
+   "poly_m": [
+    [
+     -13.0,
+     11.1
+    ],
+    [
+     -32.0,
+     11.1
+    ],
+    [
+     -32.0,
+     12.9
+    ],
+    [
+     -13.0,
+     12.9
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 1.8,
+   "centreline_m": [
+    [
+     -13,
+     12
+    ],
+    [
+     -32,
+     12
+    ]
+   ],
+   "area_m2": 34.2,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "RG-CTRL",
+   "kind": "paving",
+   "name": "Control: gravel surface (runoff)",
+   "poly_m": [
+    [
+     -30,
+     13.2
+    ],
+    [
+     -24.6,
+     13.2
+    ],
+    [
+     -24.6,
+     19
+    ],
+    [
+     -30,
+     19
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "gravel",
+   "area_m2": 31.32,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "RG-TREAT",
+   "kind": "bed",
+   "name": "Treatment: planted rain-garden basin",
+   "poly_m": [
+    [
+     -23.4,
+     13.2
+    ],
+    [
+     -18,
+     13.2
+    ],
+    [
+     -18,
+     19
+    ],
+    [
+     -23.4,
+     19
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.9,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "juncus",
+     "cover": 0.3
+    },
+    {
+     "species": "deergrass",
+     "cover": 0.4
+    },
+    {
+     "species": "yerba-mansa",
+     "cover": 0.3
+    }
+   ],
+   "area_m2": 31.32,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-O1",
+   "kind": "tree",
+   "name": "Coast live oak",
+   "poly_m": [
+    [
+     -28.0,
+     -18.0
+    ],
+    [
+     -28.17,
+     -16.706
+    ],
+    [
+     -28.67,
+     -15.5
+    ],
+    [
+     -29.464,
+     -14.464
+    ],
+    [
+     -30.5,
+     -13.67
+    ],
+    [
+     -31.706,
+     -13.17
+    ],
+    [
+     -33.0,
+     -13.0
+    ],
+    [
+     -34.294,
+     -13.17
+    ],
+    [
+     -35.5,
+     -13.67
+    ],
+    [
+     -36.536,
+     -14.464
+    ],
+    [
+     -37.33,
+     -15.5
+    ],
+    [
+     -37.83,
+     -16.706
+    ],
+    [
+     -38.0,
+     -18.0
+    ],
+    [
+     -37.83,
+     -19.294
+    ],
+    [
+     -37.33,
+     -20.5
+    ],
+    [
+     -36.536,
+     -21.536
+    ],
+    [
+     -35.5,
+     -22.33
+    ],
+    [
+     -34.294,
+     -22.83
+    ],
+    [
+     -33.0,
+     -23.0
+    ],
+    [
+     -31.706,
+     -22.83
+    ],
+    [
+     -30.5,
+     -22.33
+    ],
+    [
+     -29.464,
+     -21.536
+    ],
+    [
+     -28.67,
+     -20.5
+    ],
+    [
+     -28.17,
+     -19.294
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 9.0,
+   "material": "soil",
+   "c_m": [
+    -33,
+    -18
+   ],
+   "crown_r_m": 5.0,
+   "height_m": 9.0,
+   "planting": [
+    {
+     "species": "coast-live-oak",
+     "count": 1
+    }
+   ],
+   "area_m2": 77.65,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-R1",
+   "kind": "tree",
+   "name": "Toyon",
+   "poly_m": [
+    [
+     -32.2,
+     20.0
+    ],
+    [
+     -32.261,
+     20.466
+    ],
+    [
+     -32.441,
+     20.9
+    ],
+    [
+     -32.727,
+     21.273
+    ],
+    [
+     -33.1,
+     21.559
+    ],
+    [
+     -33.534,
+     21.739
+    ],
+    [
+     -34.0,
+     21.8
+    ],
+    [
+     -34.466,
+     21.739
+    ],
+    [
+     -34.9,
+     21.559
+    ],
+    [
+     -35.273,
+     21.273
+    ],
+    [
+     -35.559,
+     20.9
+    ],
+    [
+     -35.739,
+     20.466
+    ],
+    [
+     -35.8,
+     20.0
+    ],
+    [
+     -35.739,
+     19.534
+    ],
+    [
+     -35.559,
+     19.1
+    ],
+    [
+     -35.273,
+     18.727
+    ],
+    [
+     -34.9,
+     18.441
+    ],
+    [
+     -34.466,
+     18.261
+    ],
+    [
+     -34.0,
+     18.2
+    ],
+    [
+     -33.534,
+     18.261
+    ],
+    [
+     -33.1,
+     18.441
+    ],
+    [
+     -32.727,
+     18.727
+    ],
+    [
+     -32.441,
+     19.1
+    ],
+    [
+     -32.261,
+     19.534
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.5,
+   "material": "soil",
+   "c_m": [
+    -34,
+    20
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.5,
+   "planting": [
+    {
+     "species": "toyon",
+     "count": 1
+    }
+   ],
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-R2",
+   "kind": "tree",
+   "name": "Western redbud",
+   "poly_m": [
+    [
+     45.8,
+     20.0
+    ],
+    [
+     45.739,
+     20.466
+    ],
+    [
+     45.559,
+     20.9
+    ],
+    [
+     45.273,
+     21.273
+    ],
+    [
+     44.9,
+     21.559
+    ],
+    [
+     44.466,
+     21.739
+    ],
+    [
+     44.0,
+     21.8
+    ],
+    [
+     43.534,
+     21.739
+    ],
+    [
+     43.1,
+     21.559
+    ],
+    [
+     42.727,
+     21.273
+    ],
+    [
+     42.441,
+     20.9
+    ],
+    [
+     42.261,
+     20.466
+    ],
+    [
+     42.2,
+     20.0
+    ],
+    [
+     42.261,
+     19.534
+    ],
+    [
+     42.441,
+     19.1
+    ],
+    [
+     42.727,
+     18.727
+    ],
+    [
+     43.1,
+     18.441
+    ],
+    [
+     43.534,
+     18.261
+    ],
+    [
+     44.0,
+     18.2
+    ],
+    [
+     44.466,
+     18.261
+    ],
+    [
+     44.9,
+     18.441
+    ],
+    [
+     45.273,
+     18.727
+    ],
+    [
+     45.559,
+     19.1
+    ],
+    [
+     45.739,
+     19.534
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 4.0,
+   "material": "soil",
+   "c_m": [
+    44,
+    20
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 4.0,
+   "planting": [
+    {
+     "species": "western-redbud",
+     "count": 1
+    }
+   ],
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-O2",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     27.4,
+     21.0
+    ],
+    [
+     27.318,
+     21.621
+    ],
+    [
+     27.078,
+     22.2
+    ],
+    [
+     26.697,
+     22.697
+    ],
+    [
+     26.2,
+     23.078
+    ],
+    [
+     25.621,
+     23.318
+    ],
+    [
+     25.0,
+     23.4
+    ],
+    [
+     24.379,
+     23.318
+    ],
+    [
+     23.8,
+     23.078
+    ],
+    [
+     23.303,
+     22.697
+    ],
+    [
+     22.922,
+     22.2
+    ],
+    [
+     22.682,
+     21.621
+    ],
+    [
+     22.6,
+     21.0
+    ],
+    [
+     22.682,
+     20.379
+    ],
+    [
+     22.922,
+     19.8
+    ],
+    [
+     23.303,
+     19.303
+    ],
+    [
+     23.8,
+     18.922
+    ],
+    [
+     24.379,
+     18.682
+    ],
+    [
+     25.0,
+     18.6
+    ],
+    [
+     25.621,
+     18.682
+    ],
+    [
+     26.2,
+     18.922
+    ],
+    [
+     26.697,
+     19.303
+    ],
+    [
+     27.078,
+     19.8
+    ],
+    [
+     27.318,
+     20.379
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    25,
+    21
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  }
+ ],
+ "inlays": [
+  {
+   "id": "I-TURN",
+   "name": "12 m turning circle",
+   "material": "bronze joint 10 mm",
+   "circles": [
+    {
+     "c_m": [
+      0,
+      -17
+     ],
+     "r_m": 6.0
+    }
+   ]
+  }
+ ],
+ "destinations": [
+  {
+   "id": "D-FORE",
+   "name": "Research forecourt",
+   "at_m": [
+    0,
+    -13,
+    0.0
+   ],
+   "topic": "community-stewardship",
+   "verb": "gather",
+   "text": "Visitors meet the researchers here before walking the trial grounds."
+  },
+  {
+   "id": "D-PAIR",
+   "name": "Paired comparison plots",
+   "at_m": [
+    34.2,
+    -9.5,
+    0.0
+   ],
+   "topic": "regenerative-farming",
+   "verb": "follow",
+   "text": "Change one thing between two matching plots to see what it does."
+  },
+  {
+   "id": "D-POLL",
+   "name": "Pollinator survey strip",
+   "at_m": [
+    30,
+    -22,
+    0.0
+   ],
+   "topic": "native-ecology",
+   "verb": "observe",
+   "text": "Counting insects on set dates shows how flowering strips are used."
+  },
+  {
+   "id": "D-WX",
+   "name": "Weather station",
+   "at_m": [
+    -30,
+    0.2,
+    0.0
+   ],
+   "topic": "renewable-energy",
+   "verb": "observe",
+   "text": "A weather station records sunshine, wind and rain so trial results can be compared between seasons."
+  },
+  {
+   "id": "D-COMP",
+   "name": "Compost recipe bays",
+   "at_m": [
+    -3,
+    12,
+    0.0
+   ],
+   "topic": "regenerative-farming",
+   "verb": "tend",
+   "text": "Four bays test different mixes and turning schedules side by side."
+  },
+  {
+   "id": "D-RAIN",
+   "name": "Rain-garden comparison",
+   "at_m": [
+    -24,
+    12,
+    0.0
+   ],
+   "topic": "water-conservation",
+   "verb": "observe",
+   "text": "A gravel surface and a planted basin receive the same roof water so runoff and infiltration can be compared."
+  }
+ ],
+ "routes": [
+  {
+   "to": "shed:D01",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 17.2
+  },
+  {
+   "to": "shed:D04",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 24.1
+  },
+  {
+   "to": "D-FORE",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 8.5
+  },
+  {
+   "to": "D-PAIR",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 51.0
+  },
+  {
+   "to": "D-POLL",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 29.5
+  },
+  {
+   "to": "D-WX",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 41.9
+  },
+  {
+   "to": "D-COMP",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 45.8
+  },
+  {
+   "to": "D-RAIN",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 49.0
+  }
+ ],
+ "geometry_language": [
+  {
+   "principle": "Working grid",
+   "elements": "PL-11C..PL-43T",
+   "measure": "plain 0.6 m module working grid: plots 4.8 x 4.8 m (8 modules), 1.8 m aisles, one 3.6 m tractor aisle; control sits beside treatment so soil and slope match; not a sacred-geometry plan"
+  }
+ ],
+ "planting_schedule": [
+  {
+   "species": "annual-vegetables",
+   "common": "Annual vegetables",
+   "botanical": "seasonal rotation",
+   "form": "crop",
+   "origin": "cultivated",
+   "water_use_indicative": "medium",
+   "count": 0,
+   "area_m2": 553.0,
+   "note": ""
+  },
+  {
+   "species": "deergrass",
+   "common": "Deergrass",
+   "botanical": "Muhlenbergia rigens",
+   "form": "grass",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 13,
+   "area_m2": 12.5,
+   "note": "cut back yearly"
+  },
+  {
+   "species": "native-meadow",
+   "common": "Native meadow mix",
+   "botanical": "Stipa, Achillea, Eschscholzia, Sisyrinchium",
+   "form": "meadow",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 0,
+   "area_m2": 2578.8,
+   "note": "mow to 0.10 m before fire season"
+  },
+  {
+   "species": "california-fuchsia",
+   "common": "California fuchsia",
+   "botanical": "Epilobium canum",
+   "form": "perennial",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 41,
+   "area_m2": 25.6,
+   "note": ""
+  },
+  {
+   "species": "yarrow",
+   "common": "Yarrow",
+   "botanical": "Achillea millefolium",
+   "form": "perennial",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 54,
+   "area_m2": 19.2,
+   "note": ""
+  },
+  {
+   "species": "buckwheat",
+   "common": "California buckwheat",
+   "botanical": "Eriogonum fasciculatum",
+   "form": "shrub",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 20,
+   "area_m2": 19.2,
+   "note": ""
+  },
+  {
+   "species": "coast-live-oak",
+   "common": "Coast live oak",
+   "botanical": "Quercus agrifolia",
+   "form": "tree",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 1,
+   "area_m2": 0.0,
+   "note": "keep the root zone unirrigated in summer"
+  },
+  {
+   "species": "olive",
+   "common": "Fruitless olive",
+   "botanical": "Olea europaea (fruitless cultivar)",
+   "form": "tree",
+   "origin": "Mediterranean",
+   "water_use_indicative": "low",
+   "count": 1,
+   "area_m2": 0.0,
+   "note": "prune up 1.8 m; remove dead wood yearly"
+  },
+  {
+   "species": "toyon",
+   "common": "Toyon",
+   "botanical": "Heteromeles arbutifolia",
+   "form": "tree",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 1,
+   "area_m2": 0.0,
+   "note": ""
+  },
+  {
+   "species": "western-redbud",
+   "common": "Western redbud",
+   "botanical": "Cercis occidentalis",
+   "form": "tree",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 1,
+   "area_m2": 0.0,
+   "note": ""
+  },
+  {
+   "species": "juncus",
+   "common": "Rushes",
+   "botanical": "Juncus patens",
+   "form": "wetland",
+   "origin": "California native",
+   "water_use_indicative": "medium",
+   "count": 27,
+   "area_m2": 9.4,
+   "note": "swale and pond edge"
+  },
+  {
+   "species": "yerba-mansa",
+   "common": "Yerba mansa",
+   "botanical": "Anemopsis californica",
+   "form": "wetland",
+   "origin": "California native",
+   "water_use_indicative": "medium",
+   "count": 27,
+   "area_m2": 9.4,
+   "note": ""
+  }
+ ],
+ "material_schedule": [
+  {
+   "kind": "paving",
+   "material": "limestone-paving",
+   "specification": "Local limestone paving 40 mm on compacted base, slip-resistant finish",
+   "elements": 2,
+   "plan_area_m2": 9.6,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "paving",
+   "material": "permeable-paver",
+   "specification": "Permeable interlocking pavers on open-graded base (vehicle rated)",
+   "elements": 2,
+   "plan_area_m2": 742.0,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "paving",
+   "material": "stabilised-dg",
+   "specification": "Stabilised decomposed granite 75 mm on 100 mm base, firm and level",
+   "elements": 11,
+   "plan_area_m2": 1306.6,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "structure",
+   "material": "steel-frame",
+   "specification": "Weathering steel frame",
+   "elements": 2,
+   "plan_area_m2": 0.8,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "compost",
+   "material": "block",
+   "specification": "Concrete block bays",
+   "elements": 4,
+   "plan_area_m2": 51.8,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "paving",
+   "material": "gravel",
+   "specification": "Loose washed gravel 75 mm (not an accessible surface)",
+   "elements": 1,
+   "plan_area_m2": 31.3,
+   "volume_m3": 0.0
+  }
+ ],
+ "zone0_apron": {
+  "width_m": 1.5,
+  "material": "stabilised-dg",
+  "rule": "non-combustible, unplanted band on every side of each building"
+ },
+ "checks": {
+  "errors": [],
+  "warnings": []
+ },
+ "review_items": []
+}

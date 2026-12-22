@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Living Earth walk-through</title>
+<meta name="claude:search" content="Interactive 3D walk-through of the Black Mountain and Lemuria architecture drawings: founding estates, farms, retreat and community buildings with their gardens. Pick a place, orbit it with the roof lifted off, or walk through its rooms and garden stops. Below are the original Oak Sanctuary, Living Water and Majestic renders and the open design decisions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f7ee,#13211a);--ink:light-dark(#17281f,#e9f1e4);--soft:light-dark(#54685b,#a5b8a9);--deep:#1d3a2b;--line:light-dark(#cbd8c6,#31473a);--hot:#ffb35c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.08;margin:0;text-wrap:balance}h2{font-size:clamp(26px,3.4vw,38px)}
+button,select{font:500 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;border-radius:8px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;padding:8px 14px;cursor:pointer}
+[hidden]{display:none!important}button[aria-pressed=true]{background:var(--hot);color:#1b2a20;border-color:var(--hot)}option{color:#17281f;background:#fff}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{background:var(--deep);color:#fff}#bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:14px max(16px,2vw)}
+h1{font-size:clamp(22px,2.6vw,32px);flex:1 1 260px}#bar label{display:flex;gap:8px;align-items:center;flex:0 1 380px}#place{width:100%}
+#view{position:relative;height:min(74vh,760px);min-height:420px;background:#bcd6e0;overflow:hidden;touch-action:none}
+canvas{display:block;width:100%;height:100%;outline-offset:-3px;cursor:grab}
+.over{position:absolute;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}.over>*{pointer-events:auto}
+#modes{top:12px}#modes button,#goto{background:#1d3a2bd9;border-color:#ffffff30}#modes button[aria-pressed=true]{background:var(--hot)}#goto{max-width:min(300px,100%)}
+#here{position:absolute;left:12px;bottom:12px;max-width:min(430px,calc(100% - 24px));background:#1d3a2be6;padding:10px 14px;border-radius:8px}#here b{display:block;font-size:18px}#here span{color:#d8e5d6;font-size:15px}
+#stick{position:absolute;right:18px;bottom:18px;width:112px;height:112px;border-radius:50%;background:#1d3a2b80;border:2px solid #ffffff66;touch-action:none;display:none}#stick i{position:absolute;left:34px;top:34px;width:40px;height:40px;border-radius:50%;background:#fff}
+@media(pointer:coarse){#stick.on{display:block}#stick.on~#here{max-width:calc(100% - 160px)}}
+#facts{display:flex;flex-wrap:wrap;gap:6px 28px;padding:14px max(16px,2vw);color:#d8e5d6}#facts strong{color:#fff}
+</style>
+<section id="top">
+<div id="bar"><h1>Walk the Living Earth drawings</h1><label for="place">Place <select id="place"></select></label></div>
+<div id="view"><canvas id="c" tabindex="0" aria-label="3D view. In walk mode use the arrow keys or W A S D to move and drag to look."></canvas>
+<div class="over" id="modes"><button id="orbit" aria-pressed="true">Overview</button><button id="walk" aria-pressed="false">Walk</button><button id="roof" aria-pressed="true">Roof</button><button id="upper" aria-pressed="true">Upper floor</button><select id="goto" aria-label="Go to a room or garden stop"></select></div>
+<div id="stick"><i></i></div><div id="here" aria-live="polite"><b id="hn">Loading the first place</b><span id="ht"></span></div></div>
+<div id="facts"></div>
+</section>
+<style>#note p{max-width:68ch}#two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px 48px;margin-top:18px}#two p{margin:0}</style>
+<section class="band" id="note"><div class="in"><h2>These are drawings you can walk, not finished renders</h2>
+<div id="two"><p>Every wall, door, stair, roof, bed and path here comes straight from the dimensioned drawing files. Colours are flat on purpose. The realistic models are built separately from the same dimensions.</p>
+<p>Everything is concept design. Nothing is approved, engineered, permitted or placed on the land, and each site is drawn level. Oak Sanctuary is not here because its version is still your choice.</p></div></div></section>
+<style>#dec{background:var(--deep);color:#fff}#dec ol{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid #ffffff40}#dec li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:6px 32px;padding:16px 0;border-bottom:1px solid #ffffff40}#dec li b{font-size:18px;line-height:1.3}#dec li span{color:#dbe7d8}@media(max-width:640px){#dec li{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="dec"><div class="in"><h2>Six choices that only the founder can make</h2><ol>
+<li><b>Forest Sanctuary: two loft stairs</b><span>They arrive under the low eave and cannot be used as drawn. Recommended: compact spiral stairs under the ridge. The other way is a stair room 0.8 m deeper, taking about 6 m² from each loft.</span></li>
+<li><b>Aqua Sanctuary: the pool court</b><span>The house closes the court on all sides, so you reach it only through the rooms. Keep it private, or open a gate for gardeners and emergency access. A gate is recommended.</span></li>
+<li><b>Lemuria Signature Estate: the ceremonial garden</b><span>Same question. The gate pavilion has no door onto the garden it introduces. A door on the axis is recommended.</span></li>
+<li><b>Courts without doors</b><span>Sacred Geometry’s south-east court and Crystal Light’s light court can be seen but not entered from the house. One glazed door each would fix it.</span></li>
+<li><b>Kitchen doors to the garden</b><span>Earth, Forest and Mountain have no outside door from the kitchen, mudroom or service rooms. One door each is recommended.</span></li>
+<li><b>Oak Sanctuary version</b><span>V42, V35-C, R4 and R10 are all kept below. The Oak drawing set starts once one is chosen.</span></li>
+</ol></div></section>
+<style>#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px 18px;margin-top:26px}#gal figure{margin:0}#gal img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:4px;background:var(--line)}#gal figcaption{padding-top:8px;line-height:1.35}#gal small{display:block;font-size:14px;color:var(--soft)}#gal a{color:inherit}</style>
+<section class="band"><div class="in"><h2>Our own original images, recovered and checked</h2><p style="max-width:68ch">All 17 match the file fingerprints recorded when they were first delivered. The speckled ones are early test renders, shown as they were. No Blender render exists yet for the other nine estates.</p><div id="gal"></div></div></section>
+<script src="viewer.js"></script></body></html>

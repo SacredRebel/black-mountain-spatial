@@ -1,0 +1,1733 @@
+{
+ "schema": "bm-arch-production-index/1",
+ "revision": "L61",
+ "types": 47,
+ "instances": 67,
+ "errors_before": 103,
+ "errors_after": 2,
+ "review_after": 1,
+ "corrections": 174,
+ "rows": [
+  {
+   "type": "bm-l60/estate/aqua-sanctuary",
+   "type_id": "bmt:bm-l60/estate/aqua-sanctuary@aaa429375724",
+   "instances": [
+    "bm-l60/estate/aqua-sanctuary"
+   ],
+   "alternative": null,
+   "production": "production/aqua-sanctuary/production-l61.json",
+   "source": "l60/drawings/estates/aqua-sanctuary/house/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "12 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "45 closures, tallest 1.40 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-l60/estate/golden-solar-estate",
+   "type_id": "bmt:bm-l60/estate/golden-solar-estate@81df9a2c59b1",
+   "instances": [
+    "bm-l60/estate/golden-solar-estate"
+   ],
+   "alternative": null,
+   "production": "production/golden-solar-estate/production-l61.json",
+   "source": "l60/drawings/estates/golden-solar-estate/house/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "4 gable-or-high-wall, 2 post, 1 vertical-glazing"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "35 closures, tallest 1.80 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-l60/estate/earth-sanctuary",
+   "type_id": "bmt:bm-l60/estate/earth-sanctuary@0882e127562b",
+   "instances": [
+    "bm-l60/estate/earth-sanctuary"
+   ],
+   "alternative": null,
+   "production": "production/earth-sanctuary/production-l61.json",
+   "source": "l60/drawings/estates/earth-sanctuary/house/production-l60.json",
+   "corrections": [],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-l60/estate/mountain-panorama",
+   "type_id": "bmt:bm-l60/estate/mountain-panorama@1e38c98c7cd3",
+   "instances": [
+    "bm-l60/estate/mountain-panorama"
+   ],
+   "alternative": null,
+   "production": "production/mountain-panorama/production-l61.json",
+   "source": "l60/drawings/estates/mountain-panorama/house/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C4",
+     "element": "R-PLINTH",
+     "was": "the planted plinth roof ran 0.60 m into the upper bar",
+     "now": "stops at the upper bar's wall; eave kept on the three open sides"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "4 fascia, 3 gable-or-high-wall, 2 post"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "27 closures, tallest 3.98 m"
+    },
+    {
+     "rule": "C6",
+     "element": "MP-STAIR",
+     "was": "straight flight arriving at the far end from the upper door",
+     "now": "half-turn stair, 20 risers, going 0.295 m, foot and head on the door side"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-l60/estate/sacred-geometry-estate",
+   "type_id": "bmt:bm-l60/estate/sacred-geometry-estate@d1ebeb88b5b2",
+   "instances": [
+    "bm-l60/estate/sacred-geometry-estate"
+   ],
+   "alternative": null,
+   "production": "production/sacred-geometry-estate/production-l61.json",
+   "source": "l60/drawings/estates/sacred-geometry-estate/house/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C4",
+     "element": "R-T1, R-T2, R-T2b",
+     "was": "square tiers over the whole footprint: both courts roofed, no eaves",
+     "now": "tiers follow the rooms; courts open to the sky; 0.65 m eaves on tier 1"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "32 fascia, 4 gable-or-high-wall, 1 oculus"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "61 closures, tallest 0.40 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-l60/estate/forest-sanctuary",
+   "type_id": "bmt:bm-l60/estate/forest-sanctuary@4f8191f836dc",
+   "instances": [
+    "bm-l60/estate/forest-sanctuary"
+   ],
+   "alternative": null,
+   "production": "production/forest-sanctuary/production-l61.json",
+   "source": "l60/drawings/estates/forest-sanctuary/house/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "D09",
+     "was": "door head 5.70 m cut by the roof slope",
+     "now": "moved 0.43 m along its wall toward the ridge, 0.92 m wide"
+    },
+    {
+     "rule": "C3",
+     "element": "W31",
+     "was": "window 3.75-5.70 m in a wall that ends at 4.20 m",
+     "now": "roof window 1.40 x 1.71 m, sill 4.38 m, head 5.69 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W32",
+     "was": "window 3.75-5.70 m in a wall that ends at 4.20 m",
+     "now": "roof window 1.40 x 1.71 m, sill 4.38 m, head 5.69 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W33",
+     "was": "window 3.90-5.70 m in a wall that ends at 4.20 m",
+     "now": "roof window 1.40 x 1.71 m, sill 4.38 m, head 5.69 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W34",
+     "was": "window head 5.70 m cut by the roof slope",
+     "now": "moved 0.61 m along its wall toward the ridge, 1.27 m wide"
+    },
+    {
+     "rule": "C3",
+     "element": "W36",
+     "was": "window 4.80-5.40 m in a wall that ends at 4.20 m",
+     "now": "roof window 0.90 x 1.71 m, sill 4.38 m, head 5.69 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W37",
+     "was": "window 3.90-5.70 m in a wall that ends at 4.20 m",
+     "now": "roof window 1.40 x 1.71 m, sill 4.38 m, head 5.69 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W38",
+     "was": "window 3.90-5.70 m in a wall that ends at 4.20 m",
+     "now": "roof window 1.40 x 1.71 m, sill 4.38 m, head 5.69 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W39",
+     "was": "window 3.75-5.70 m in a wall that ends at 4.20 m",
+     "now": "roof window 1.40 x 1.71 m, sill 4.38 m, head 5.69 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W40",
+     "was": "window 4.80-5.40 m in a wall that ends at 4.20 m",
+     "now": "roof window 0.90 x 1.71 m, sill 4.38 m, head 5.69 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "10 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "18 closures, tallest 5.37 m"
+    },
+    {
+     "rule": "C6",
+     "element": "D08",
+     "was": "x = -14.03 m",
+     "now": "x = -13.20 m on the same wall, clear of the new flights"
+    },
+    {
+     "rule": "C6",
+     "element": "D01",
+     "was": "x = -14.03 m",
+     "now": "x = -12.90 m on the same wall, clear of the new flights"
+    },
+    {
+     "rule": "C6",
+     "element": "D02",
+     "was": "x = -14.97 m",
+     "now": "x = -14.40 m on the same wall, clear of the new flights"
+    },
+    {
+     "rule": "C6",
+     "element": "FS-STAIR",
+     "was": "straight flight arriving at the far end from the upper door",
+     "now": "half-turn stair, 19 risers, going 0.288 m, foot and head on the door side"
+    },
+    {
+     "rule": "C5",
+     "element": "FS-PRI:armchair:5",
+     "was": "at [-13.158, 2.22, -12.358, 3.02]",
+     "now": "at [-11.5, 2.45, -10.7, 3.25]: stood in front of the moved bedroom door"
+    }
+   ],
+   "errors_after": 2,
+   "review_after": 0
+  },
+  {
+   "type": "bm-l60/estate/crystal-light-residence",
+   "type_id": "bmt:bm-l60/estate/crystal-light-residence@381532574576",
+   "instances": [
+    "bm-l60/estate/crystal-light-residence"
+   ],
+   "alternative": null,
+   "production": "production/crystal-light-residence/production-l61.json",
+   "source": "l60/drawings/estates/crystal-light-residence/house/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C4",
+     "element": "R-W, R-N",
+     "was": "the low west roof (+3.9) passed through the upper gallery (FFL +3.5) and 9.0 m2 of the gallery had no roof",
+     "now": "low roof stops at y = 1.40; the upper roof (+7.4) covers the whole gallery"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "12 fascia, 6 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "56 closures, tallest 3.90 m"
+    },
+    {
+     "rule": "C6",
+     "element": "CL-STAIR",
+     "was": "half-turn stair whose foot and head face away from the doors, so its landing blocks the way",
+     "now": "half-turn stair, 20 risers, going 0.28 m, foot and head on the door side"
+    },
+    {
+     "rule": "C5",
+     "element": "CL-GS1:wardrobe:4",
+     "was": "at [-5.891, -10.541, -4.091, -9.941]",
+     "now": "at [-2.49, -10.9, -1.89, -9.1]: the bed and wardrobe left 0.57 m; the guest bath door could not be reached at 0.85 m"
+    },
+    {
+     "rule": "C5",
+     "element": "CL-SPA:rest-lounger:2",
+     "was": "at [-3.248, 7.209, -2.548, 9.209]",
+     "now": "at [-4.2, 10.35, -2.2, 11.05]: stood 0.60 m in front of the bath door"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 1
+  },
+  {
+   "type": "bm-l60/estate/regenerative-garden-estate",
+   "type_id": "bmt:bm-l60/estate/regenerative-garden-estate@bbc5c3d558b2",
+   "instances": [
+    "bm-l60/estate/regenerative-garden-estate"
+   ],
+   "alternative": null,
+   "production": "production/regenerative-garden-estate/production-l61.json",
+   "source": "l60/drawings/estates/regenerative-garden-estate/house/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "8 gable-or-high-wall, 2 roof-glazing"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "38 closures, tallest 2.72 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-l60/estate/lemuria-signature-estate",
+   "type_id": "bmt:bm-l60/estate/lemuria-signature-estate@0f8ad1062002",
+   "instances": [
+    "bm-l60/estate/lemuria-signature-estate"
+   ],
+   "alternative": null,
+   "production": "production/lemuria-signature-estate/production-l61.json",
+   "source": "l60/drawings/estates/lemuria-signature-estate/house/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "D01",
+     "was": "0.915 m door inside the 1.83 m door D29",
+     "now": "merged into D29"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "8 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "93 closures, tallest 3.40 m"
+    },
+    {
+     "rule": "C5",
+     "element": "LS-GS3:armchair:5",
+     "was": "at [15.52, 14.37, 16.32, 15.17]",
+     "now": "at [20.95, 14.45, 21.7, 15.2]: pinched the way past the bed to the bath to 0.86 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/l-farm-stand/stand",
+   "type_id": "bmt:bm-program/l-farm-stand/stand@fa758f23973b",
+   "instances": [
+    "bm-program/l-farm-stand/stand"
+   ],
+   "alternative": null,
+   "production": "production/l-farm-stand/stand/production-l61.json",
+   "source": "l60/production/l-farm-stand/stand/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.36 m window overlapping door D01",
+     "now": "W01 1.69 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall, 2 post"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "1 closures, tallest 0.87 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/l-trailhead/restroom",
+   "type_id": "bmt:bm-program/l-trailhead/restroom@666fd943ce95",
+   "instances": [
+    "bm-program/l-trailhead/restroom"
+   ],
+   "alternative": null,
+   "production": "production/l-trailhead/restroom/production-l61.json",
+   "source": "l60/production/l-trailhead/restroom/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall, 2 post"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "3 closures, tallest 0.61 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/h-market-barn/barn",
+   "type_id": "bmt:bm-program/h-market-barn/barn@62ac84731622",
+   "instances": [
+    "bm-program/h-market-barn/barn"
+   ],
+   "alternative": null,
+   "production": "production/h-market-farm/barn/production-l61.json",
+   "source": "l60/production/h-market-farm/barn/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.40 m window overlapping door D07",
+     "now": "W01 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W03",
+     "was": "2.06 m window overlapping door D10",
+     "now": "W03 1.76 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W04",
+     "was": "1.54 m window overlapping door D11",
+     "now": "W04 1.12 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "7 closures, tallest 3.76 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/h-packing/shed",
+   "type_id": "bmt:bm-program/h-packing/shed@b0d511cd409e",
+   "instances": [
+    "bm-program/h-packing/shed"
+   ],
+   "alternative": null,
+   "production": "production/h-market-farm/shed/production-l61.json",
+   "source": "l60/production/h-market-farm/shed/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "9 closures, tallest 2.85 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/h-greenhouses/gh1",
+   "type_id": "bmt:bm-program/h-greenhouses/gh1@fa36007c5534",
+   "instances": [
+    "bm-program/h-greenhouses/gh1"
+   ],
+   "alternative": null,
+   "production": "production/h-market-farm/gh1/production-l61.json",
+   "source": "l60/production/h-market-farm/gh1/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W03",
+     "was": "9.20 m window overlapping door D01",
+     "now": "W03a 3.54 m + W03b 3.54 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W04",
+     "was": "9.20 m window overlapping door D02",
+     "now": "W04a 3.54 m + W04b 3.54 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "2 closures, tallest 0.13 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/h-greenhouses/gh2",
+   "type_id": "bmt:bm-program/h-greenhouses/gh2@f793c4772d48",
+   "instances": [
+    "bm-program/h-greenhouses/gh2"
+   ],
+   "alternative": null,
+   "production": "production/h-market-farm/gh2/production-l61.json",
+   "source": "l60/production/h-market-farm/gh2/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W03",
+     "was": "9.20 m window overlapping door D01",
+     "now": "W03a 3.54 m + W03b 3.54 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W04",
+     "was": "9.20 m window overlapping door D02",
+     "now": "W04a 3.54 m + W04b 3.54 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "2 closures, tallest 0.13 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/h-greenhouses/gh3",
+   "type_id": "bmt:bm-program/h-greenhouses/gh3@ab838b4fb3be",
+   "instances": [
+    "bm-program/h-greenhouses/gh3"
+   ],
+   "alternative": null,
+   "production": "production/h-market-farm/gh3/production-l61.json",
+   "source": "l60/production/h-market-farm/gh3/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W03",
+     "was": "9.20 m window overlapping door D01",
+     "now": "W03a 3.54 m + W03b 3.54 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W04",
+     "was": "9.20 m window overlapping door D02",
+     "now": "W04a 3.54 m + W04b 3.54 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "2 closures, tallest 0.13 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/i-farmworker-homes/home1",
+   "type_id": "bmt:bm-program/i-farmworker-homes/home1@1173b646e850",
+   "instances": [
+    "bm-program/i-farmworker-homes/home1",
+    "bm-program/i-farmworker-homes/home2"
+   ],
+   "alternative": null,
+   "production": "production/i-farmworker-homes/home1/production-l61.json",
+   "source": "l60/production/i-farmworker-homes/home1/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.08 m window overlapping door D01",
+     "now": "W01 1.79 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W05",
+     "was": "0.72 m window overlapping door D06",
+     "now": "removed: the wall has no free 0.6 m; daylight of the room to be rechecked"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall, 2 post"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "6 closures, tallest 1.68 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/i-farmworker-homes/home3",
+   "type_id": "bmt:bm-program/i-farmworker-homes/home3@77e6e27d6629",
+   "instances": [
+    "bm-program/i-farmworker-homes/home3",
+    "bm-program/i-farmworker-homes/home4"
+   ],
+   "alternative": null,
+   "production": "production/i-farmworker-homes/home3/production-l61.json",
+   "source": "l60/production/i-farmworker-homes/home3/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.06 m window overlapping door D01",
+     "now": "W01 1.77 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W06",
+     "was": "0.80 m window overlapping door D07",
+     "now": "removed: the wall has no free 0.6 m; daylight of the room to be rechecked"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall, 2 post"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "8 closures, tallest 1.89 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/i-farmworker-homes/shared",
+   "type_id": "bmt:bm-program/i-farmworker-homes/shared@5a92ca92af1f",
+   "instances": [
+    "bm-program/i-farmworker-homes/shared"
+   ],
+   "alternative": null,
+   "production": "production/i-farmworker-homes/shared/production-l61.json",
+   "source": "l60/production/i-farmworker-homes/shared/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.24 m window overlapping door D01",
+     "now": "W01 1.53 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "1 closures, tallest 1.05 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/n-private-stable/stable",
+   "type_id": "bmt:bm-program/n-private-stable/stable@c3242a26c3ea",
+   "instances": [
+    "bm-program/n-private-stable/stable"
+   ],
+   "alternative": null,
+   "production": "production/n-private-stable/stable/production-l61.json",
+   "source": "l60/production/n-private-stable/stable/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W07",
+     "was": "1.44 m window overlapping door D01",
+     "now": "removed: the wall has no free 0.6 m; daylight of the room to be rechecked"
+    },
+    {
+     "rule": "C3",
+     "element": "W08",
+     "was": "1.44 m window overlapping door D02",
+     "now": "removed: the wall has no free 0.6 m; daylight of the room to be rechecked"
+    },
+    {
+     "rule": "C3",
+     "element": "W11",
+     "was": "2.07 m window overlapping door D11",
+     "now": "W11 1.32 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W12",
+     "was": "2.07 m window overlapping door D12",
+     "now": "W12 1.32 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall, 2 post"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "19 closures, tallest 3.02 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/n-private-stable/hay-barn",
+   "type_id": "bmt:bm-program/n-private-stable/hay-barn@80806c03451e",
+   "instances": [
+    "bm-program/n-private-stable/hay-barn"
+   ],
+   "alternative": null,
+   "production": "production/n-private-stable/hay-barn/production-l61.json",
+   "source": "l60/production/n-private-stable/hay-barn/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/k-accessory-energy/enclosure",
+   "type_id": "bmt:bm-program/k-accessory-energy/enclosure@bc5c1a0d702c",
+   "instances": [
+    "bm-program/k-accessory-energy/enclosure"
+   ],
+   "alternative": null,
+   "production": "production/k-accessory-energy/enclosure/production-l61.json",
+   "source": "l60/production/k-accessory-energy/enclosure/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 post"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "4 closures, tallest 0.40 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/r-trails-and-stations/station",
+   "type_id": "bmt:bm-program/r-trails-and-stations/station@d7430a8d2b9d",
+   "instances": [
+    "bm-program/r-trails-and-stations/station"
+   ],
+   "alternative": null,
+   "production": "production/r-trails-and-stations/station/production-l61.json",
+   "source": "l60/production/r-trails-and-stations/station/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "1 closures, tallest 0.59 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/c-retreat/lodge",
+   "type_id": "bmt:bm-program/c-retreat/lodge@f69dc98fb92a",
+   "instances": [
+    "bm-program/c-retreat/lodge"
+   ],
+   "alternative": null,
+   "production": "production/c-retreat/lodge/production-l61.json",
+   "source": "l60/production/c-retreat/lodge/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W02",
+     "was": "2.40 m window overlapping door D06",
+     "now": "W02 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W03",
+     "was": "2.40 m window overlapping door D01",
+     "now": "W03 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W13",
+     "was": "2.40 m window overlapping door D08",
+     "now": "W13 2.40 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "59 closures, tallest 6.12 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/c-retreat/spa",
+   "type_id": "bmt:bm-program/c-retreat/spa@e6e87ee51c74",
+   "instances": [
+    "bm-program/c-retreat/spa"
+   ],
+   "alternative": null,
+   "production": "production/c-retreat/spa/production-l61.json",
+   "source": "l60/production/c-retreat/spa/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.40 m window overlapping door D01",
+     "now": "W01 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W03",
+     "was": "2.40 m window overlapping door D05",
+     "now": "W03 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W04",
+     "was": "0.80 m window overlapping door D06",
+     "now": "removed: the wall has no free 0.6 m; daylight of the room to be rechecked"
+    },
+    {
+     "rule": "C3",
+     "element": "W08",
+     "was": "2.40 m window overlapping door D14",
+     "now": "W08 2.40 m"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "37 closures, tallest 0.40 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/c-retreat/cabin01",
+   "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+   "instances": [
+    "bm-program/c-retreat/cabin01",
+    "bm-program/c-retreat/cabin02",
+    "bm-program/c-retreat/cabin03",
+    "bm-program/c-retreat/cabin04",
+    "bm-program/c-retreat/cabin05",
+    "bm-program/c-retreat/cabin06",
+    "bm-program/c-retreat/cabin07",
+    "bm-program/c-retreat/cabin08",
+    "bm-program/c-retreat/cabin09",
+    "bm-program/c-retreat/cabin10",
+    "bm-program/c-retreat/cabin11",
+    "bm-program/c-retreat/cabin12"
+   ],
+   "alternative": null,
+   "production": "production/c-retreat/cabin01/production-l61.json",
+   "source": "l60/production/c-retreat/cabin01/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W02",
+     "was": "2.16 m window overlapping door D04",
+     "now": "W02 1.89 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W04",
+     "was": "1.44 m window overlapping door D01",
+     "now": "W04 0.99 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall, 2 post"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "3 closures, tallest 1.22 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/c-retreat/lodge-r1@LG-R1",
+   "type_id": "bmt:bm-program/c-retreat/lodge-r1@b47f1d8a83d3",
+   "instances": [
+    "bm-program/c-retreat/lodge-r1"
+   ],
+   "alternative": "LG-R1",
+   "production": "production/c-retreat/lodge-r1/production-l61.json",
+   "source": "l60/production/c-retreat/lodge-r1/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W02",
+     "was": "2.40 m window overlapping door D06",
+     "now": "W02 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W03",
+     "was": "2.40 m window overlapping door D01",
+     "now": "W03 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W13",
+     "was": "2.40 m window overlapping door D08",
+     "now": "W13 2.40 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "145 closures, tallest 6.56 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/d-healing/kitchen-hall",
+   "type_id": "bmt:bm-program/d-healing/kitchen-hall@029e3a36fad7",
+   "instances": [
+    "bm-program/d-healing/kitchen-hall"
+   ],
+   "alternative": null,
+   "production": "production/d-healing/kitchen-hall/production-l61.json",
+   "source": "l60/production/d-healing/kitchen-hall/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.40 m window overlapping door D01",
+     "now": "W01 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W02",
+     "was": "2.40 m window overlapping door D02",
+     "now": "W02 2.40 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "5 closures, tallest 2.94 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/d-healing/pav1",
+   "type_id": "bmt:bm-program/d-healing/pav1@f29a3a931437",
+   "instances": [
+    "bm-program/d-healing/pav1",
+    "bm-program/d-healing/pav2",
+    "bm-program/d-healing/pav3"
+   ],
+   "alternative": null,
+   "production": "production/d-healing/pav1/production-l61.json",
+   "source": "l60/production/d-healing/pav1/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.00 m window overlapping door D01",
+     "now": "W01 1.24 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W04",
+     "was": "2.40 m window overlapping door D07",
+     "now": "W04 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W05",
+     "was": "0.80 m window overlapping door D06",
+     "now": "removed: the wall has no free 0.6 m; daylight of the room to be rechecked"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "11 closures, tallest 2.94 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/e-retreat/hall",
+   "type_id": "bmt:bm-program/e-retreat/hall@df2d0b0a616a",
+   "instances": [
+    "bm-program/e-retreat/hall"
+   ],
+   "alternative": null,
+   "production": "production/e-retreat/hall/production-l61.json",
+   "source": "l60/production/e-retreat/hall/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.40 m window overlapping door D01",
+     "now": "W01 1.74 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W04",
+     "was": "2.40 m window overlapping door D05",
+     "now": "W04 2.40 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "8 closures, tallest 2.94 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/e-retreat/cabin01",
+   "type_id": "bmt:bm-program/e-retreat/cabin01@14a5a3b24483",
+   "instances": [
+    "bm-program/e-retreat/cabin01",
+    "bm-program/e-retreat/cabin02",
+    "bm-program/e-retreat/cabin03",
+    "bm-program/e-retreat/cabin04",
+    "bm-program/e-retreat/cabin05",
+    "bm-program/e-retreat/cabin06"
+   ],
+   "alternative": null,
+   "production": "production/e-retreat/cabin01/production-l61.json",
+   "source": "l60/production/e-retreat/cabin01/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W02",
+     "was": "2.16 m window overlapping door D04",
+     "now": "W02 1.89 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W04",
+     "was": "1.44 m window overlapping door D01",
+     "now": "W04 0.99 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall, 2 post"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "3 closures, tallest 1.22 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/f-majestic/stage-b",
+   "type_id": "bmt:bm-program/f-majestic/stage-b@b673efeeaf17",
+   "instances": [
+    "bm-program/f-majestic/stage-b"
+   ],
+   "alternative": null,
+   "production": "production/f-majestic/stage-b/production-l61.json",
+   "source": "l60/production/f-majestic/stage-b/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "16 closures, tallest 0.40 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/f-majestic/support",
+   "type_id": "bmt:bm-program/f-majestic/support@8b0411ab9235",
+   "instances": [
+    "bm-program/f-majestic/support"
+   ],
+   "alternative": null,
+   "production": "production/f-majestic/support/production-l61.json",
+   "source": "l60/production/f-majestic/support/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.40 m window overlapping door D01",
+     "now": "W01 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W03",
+     "was": "0.80 m window overlapping door D02",
+     "now": "removed: the wall has no free 0.6 m; daylight of the room to be rechecked"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "40 closures, tallest 0.40 m"
+    },
+    {
+     "rule": "C6",
+     "element": "SS-ST",
+     "was": "half-turn stair whose foot and head face away from the doors, so its landing blocks the way",
+     "now": "half-turn stair, 21 risers, going 0.292 m, foot and head on the door side"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/j-partner/hall",
+   "type_id": "bmt:bm-program/j-partner/hall@647493eed098",
+   "instances": [
+    "bm-program/j-partner/hall"
+   ],
+   "alternative": null,
+   "production": "production/j-partner/hall/production-l61.json",
+   "source": "l60/production/j-partner/hall/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.40 m window overlapping door D04",
+     "now": "W01 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W02",
+     "was": "2.40 m window overlapping door D03",
+     "now": "W02 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W04",
+     "was": "2.40 m window overlapping door D01",
+     "now": "W04 2.40 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "19 closures, tallest 6.76 m"
+    },
+    {
+     "rule": "C6",
+     "element": "PH-ST",
+     "was": "half-turn stair whose foot and head face away from the doors, so its landing blocks the way",
+     "now": "half-turn stair, 21 risers, going 0.292 m, foot and head on the door side"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/l-arrival/visitor",
+   "type_id": "bmt:bm-program/l-arrival/visitor@13ab42000d90",
+   "instances": [
+    "bm-program/l-arrival/visitor"
+   ],
+   "alternative": null,
+   "production": "production/l-arrival/visitor/production-l61.json",
+   "source": "l60/production/l-arrival/visitor/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.40 m window overlapping door D01",
+     "now": "W01 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W02",
+     "was": "2.40 m window overlapping door D02",
+     "now": "W02 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W06",
+     "was": "2.40 m window overlapping door D08",
+     "now": "W06 1.74 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "8 closures, tallest 3.36 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/m-chalets/chalet",
+   "type_id": "bmt:bm-program/m-chalets/chalet@f41f7b1fe9ac",
+   "instances": [
+    "bm-program/m-chalets/chalet"
+   ],
+   "alternative": null,
+   "production": "production/m-chalets/chalet/production-l61.json",
+   "source": "l60/production/m-chalets/chalet/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.40 m window overlapping door D01",
+     "now": "W01 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W05",
+     "was": "1.60 m window overlapping door D05",
+     "now": "W05 1.19 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "8 closures, tallest 5.10 m"
+    },
+    {
+     "rule": "C6",
+     "element": "D06",
+     "was": "x = 4.00 m",
+     "now": "x = 2.40 m on the same wall, clear of the new flights"
+    },
+    {
+     "rule": "C6",
+     "element": "CH-ST",
+     "was": "half-turn stair whose foot and head face away from the doors, so its landing blocks the way",
+     "now": "half-turn stair, 19 risers, going 0.298 m, foot and head on the door side"
+    },
+    {
+     "rule": "C5",
+     "element": "CH-LND:armchair:3",
+     "was": "at [2.02, 1.08, 2.82, 1.88]",
+     "now": "at [3.5, 1.08, 4.3, 1.88]: stood in front of the moved landing door"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/b-pods/pod",
+   "type_id": "bmt:bm-program/b-pods/pod@6aafb54d423e",
+   "instances": [
+    "bm-program/b-pods/pod"
+   ],
+   "alternative": null,
+   "production": "production/b-pods/pod/production-l61.json",
+   "source": "l60/production/b-pods/pod/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.40 m window overlapping door D09",
+     "now": "W01 1.74 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W03",
+     "was": "1.60 m window overlapping door D01",
+     "now": "W03 1.19 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/n-equestrian/arena",
+   "type_id": "bmt:bm-program/n-equestrian/arena@5e64e3206694",
+   "instances": [
+    "bm-program/n-equestrian/arena"
+   ],
+   "alternative": null,
+   "production": "production/n-equestrian/arena/production-l61.json",
+   "source": "l60/production/n-equestrian/arena/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W03",
+     "was": "6.00 m window overlapping door D03",
+     "now": "W03 6.00 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "5 closures, tallest 4.50 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/o-water/boathouse",
+   "type_id": "bmt:bm-program/o-water/boathouse@cd9dc58dab18",
+   "instances": [
+    "bm-program/o-water/boathouse"
+   ],
+   "alternative": null,
+   "production": "production/o-water/boathouse/production-l61.json",
+   "source": "l60/production/o-water/boathouse/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "D01",
+     "was": "door head 4.30 m above the eave wall and roof",
+     "now": "door head 3.10 m; a taller vehicle door belongs in a gable end"
+    },
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.40 m window overlapping door D05",
+     "now": "W01 2.40 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "3 closures, tallest 1.89 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/p-gardens/pavilion",
+   "type_id": "bmt:bm-program/p-gardens/pavilion@90f6949e5045",
+   "instances": [
+    "bm-program/p-gardens/pavilion"
+   ],
+   "alternative": null,
+   "production": "production/p-gardens/pavilion/production-l61.json",
+   "source": "l60/production/p-gardens/pavilion/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.40 m window overlapping door D01",
+     "now": "W01 2.40 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W02",
+     "was": "2.40 m window overlapping door D02",
+     "now": "W02 2.40 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "5 closures, tallest 2.94 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/p-gardens/gh1",
+   "type_id": "bmt:bm-program/p-gardens/gh1@3ddf1ba5d362",
+   "instances": [
+    "bm-program/p-gardens/gh1"
+   ],
+   "alternative": null,
+   "production": "production/p-gardens/gh1/production-l61.json",
+   "source": "l60/production/p-gardens/gh1/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W03",
+     "was": "8.60 m window overlapping door D01",
+     "now": "W03a 3.23 m + W03b 3.23 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W04",
+     "was": "8.60 m window overlapping door D02",
+     "now": "W04a 3.23 m + W04b 3.23 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "2 closures, tallest 0.12 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/p-gardens/gh2",
+   "type_id": "bmt:bm-program/p-gardens/gh2@3ff0834cb902",
+   "instances": [
+    "bm-program/p-gardens/gh2"
+   ],
+   "alternative": null,
+   "production": "production/p-gardens/gh2/production-l61.json",
+   "source": "l60/production/p-gardens/gh2/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "W03",
+     "was": "8.60 m window overlapping door D01",
+     "now": "W03a 3.23 m + W03b 3.23 m"
+    },
+    {
+     "rule": "C3",
+     "element": "W04",
+     "was": "8.60 m window overlapping door D02",
+     "now": "W04a 3.23 m + W04b 3.23 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "2 closures, tallest 0.12 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/q-research/shed",
+   "type_id": "bmt:bm-program/q-research/shed@020d7e321268",
+   "instances": [
+    "bm-program/q-research/shed"
+   ],
+   "alternative": null,
+   "production": "production/q-research/shed/production-l61.json",
+   "source": "l60/production/q-research/shed/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C3",
+     "element": "D04",
+     "was": "door head 4.30 m above the eave wall and roof",
+     "now": "door head 3.75 m; a taller vehicle door belongs in a gable end"
+    },
+    {
+     "rule": "C3",
+     "element": "W01",
+     "was": "2.40 m window overlapping door D01",
+     "now": "W01 2.40 m"
+    },
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "2 gable-or-high-wall"
+    },
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "3 closures, tallest 2.10 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-program/k-energy/hub",
+   "type_id": "bmt:bm-program/k-energy/hub@a2c07e12bce3",
+   "instances": [
+    "bm-program/k-energy/hub"
+   ],
+   "alternative": null,
+   "production": "production/k-energy-hub/hub/production-l61.json",
+   "source": "l60/production/k-energy-hub/hub/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C2",
+     "element": "wall_closures",
+     "was": "wall heads stop short of the roof",
+     "now": "10 closures, tallest 0.40 m"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-l58/meditation/pavilion",
+   "type_id": "bmt:bm-l58/meditation/pavilion@6a9b49c47b1d",
+   "instances": [
+    "bm-l58/meditation/pavilion"
+   ],
+   "alternative": null,
+   "production": "production/meditation/pavilion/production-l61.json",
+   "source": "l60/production/meditation/pavilion/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "6 post, 1 roof-glazing"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-l58/healing/cluster",
+   "type_id": "bmt:bm-l58/healing/cluster@b6ae223fe955",
+   "instances": [
+    "bm-l58/healing/cluster"
+   ],
+   "alternative": null,
+   "production": "production/healing/cluster/production-l61.json",
+   "source": "l60/production/healing/cluster/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "1 roof-glazing"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  },
+  {
+   "type": "bm-l58/council/house",
+   "type_id": "bmt:bm-l58/council/house@013606a7a113",
+   "instances": [
+    "bm-l58/council/house"
+   ],
+   "alternative": null,
+   "production": "production/council/production-l61.json",
+   "source": "l60/production/council/house/production-l60.json",
+   "corrections": [
+    {
+     "rule": "C1",
+     "element": "envelope_faces",
+     "was": "absent from the L59 / L60 export",
+     "now": "1 roof-glazing"
+    }
+   ],
+   "errors_after": 0,
+   "review_after": 0
+  }
+ ]
+}

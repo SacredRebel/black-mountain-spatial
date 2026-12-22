@@ -1,0 +1,2261 @@
+{
+ "schema": "bm-arch-landscape/1",
+ "revision": "L61",
+ "id": "bm-l61/landscape/l-farm-stand",
+ "name": "Farm stand: roadside market garden",
+ "intent": "A small roadside market garden: a pull-off on the road edge, a limestone display court with raised display beds, a vine-shaded seating terrace, bicycle parking and eight market beds in golden-ratio blocks behind the stand.",
+ "authority": "independently authorised concept in concept-register-l58; unplaced",
+ "status": "concept design for review; not approved, placed, permitted or engineered",
+ "frame": "package or estate local, m, Z up, front = -Y; glTF = (x, z, -y); not georeferenced; level ground assumed",
+ "extent_m": [
+  -36,
+  -21.7,
+  36,
+  21.7
+ ],
+ "arrival_m": [
+  -0.8,
+  -19,
+  0.0
+ ],
+ "buildings": [
+  {
+   "id": "bm-program/l-farm-stand/stand",
+   "production": "l60/production/l-farm-stand/stand/production-l60.json",
+   "offset_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "elements": [
+  {
+   "id": "LD-stand-D01",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     -1.86,
+     -2.2
+    ],
+    [
+     0.27,
+     -2.2
+    ],
+    [
+     0.27,
+     -3.8
+    ],
+    [
+     -1.86,
+     -3.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 3.41,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "LD-stand-D03",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     3.705,
+     2.2
+    ],
+    [
+     2.205,
+     2.2
+    ],
+    [
+     2.205,
+     3.8
+    ],
+    [
+     3.705,
+     3.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 2.4,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "M-EDGE",
+   "kind": "meadow",
+   "name": "Native meadow",
+   "poly_m": [
+    [
+     -36,
+     -21.7
+    ],
+    [
+     36,
+     -21.7
+    ],
+    [
+     36,
+     21.7
+    ],
+    [
+     -36,
+     21.7
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.4,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "native-meadow",
+     "cover": 1.0
+    }
+   ],
+   "net_area_m2": 1674.0,
+   "area_m2": 3124.8,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "Y-ROAD",
+   "kind": "paving",
+   "name": "Roadside pull-off and parking",
+   "poly_m": [
+    [
+     -20,
+     -21.7
+    ],
+    [
+     22,
+     -21.7
+    ],
+    [
+     22,
+     -16
+    ],
+    [
+     -20,
+     -16
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "permeable-paver",
+   "area_m2": 239.4,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "P-FRONT",
+   "kind": "paving",
+   "name": "Front walk",
+   "poly_m": [
+    [
+     -2.0,
+     -16.5
+    ],
+    [
+     -2.0,
+     -3.0
+    ],
+    [
+     0.4,
+     -3.0
+    ],
+    [
+     0.4,
+     -16.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "width_m": 2.4,
+   "centreline_m": [
+    [
+     -0.8,
+     -16.5
+    ],
+    [
+     -0.8,
+     -3
+    ]
+   ],
+   "area_m2": 32.4,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "C-DISPLAY",
+   "kind": "paving",
+   "name": "Display court",
+   "poly_m": [
+    [
+     -10.8,
+     -15.5
+    ],
+    [
+     9.2,
+     -15.5
+    ],
+    [
+     9.2,
+     -3.8
+    ],
+    [
+     -10.8,
+     -3.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "area_m2": 234.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "R-W1",
+   "kind": "raised-bed",
+   "name": "Display bed",
+   "poly_m": [
+    [
+     -9.0,
+     -13.7
+    ],
+    [
+     -4.2,
+     -13.7
+    ],
+    [
+     -4.2,
+     -12.5
+    ],
+    [
+     -9.0,
+     -12.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m aisle; displays the week's harvest",
+   "area_m2": 5.76,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-W2",
+   "kind": "raised-bed",
+   "name": "Display bed",
+   "poly_m": [
+    [
+     -9.0,
+     -10.7
+    ],
+    [
+     -4.2,
+     -10.7
+    ],
+    [
+     -4.2,
+     -9.5
+    ],
+    [
+     -9.0,
+     -9.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "culinary-herbs",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m aisle; displays the week's harvest",
+   "area_m2": 5.76,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-W3",
+   "kind": "raised-bed",
+   "name": "Display bed",
+   "poly_m": [
+    [
+     -9.0,
+     -7.7
+    ],
+    [
+     -4.2,
+     -7.7
+    ],
+    [
+     -4.2,
+     -6.5
+    ],
+    [
+     -9.0,
+     -6.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m aisle; displays the week's harvest",
+   "area_m2": 5.76,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-E1",
+   "kind": "raised-bed",
+   "name": "Display bed",
+   "poly_m": [
+    [
+     2.6,
+     -13.7
+    ],
+    [
+     7.4,
+     -13.7
+    ],
+    [
+     7.4,
+     -12.5
+    ],
+    [
+     2.6,
+     -12.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m aisle; displays the week's harvest",
+   "area_m2": 5.76,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-E2",
+   "kind": "raised-bed",
+   "name": "Display bed",
+   "poly_m": [
+    [
+     2.6,
+     -10.7
+    ],
+    [
+     7.4,
+     -10.7
+    ],
+    [
+     7.4,
+     -9.5
+    ],
+    [
+     2.6,
+     -9.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "culinary-herbs",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m aisle; displays the week's harvest",
+   "area_m2": 5.76,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-E3",
+   "kind": "raised-bed",
+   "name": "Display bed",
+   "poly_m": [
+    [
+     2.6,
+     -7.7
+    ],
+    [
+     7.4,
+     -7.7
+    ],
+    [
+     7.4,
+     -6.5
+    ],
+    [
+     2.6,
+     -6.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "corten",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "access": "0.6 m high; 1.8 m aisle; displays the week's harvest",
+   "area_m2": 5.76,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-TERR",
+   "kind": "paving",
+   "name": "Seating terrace",
+   "poly_m": [
+    [
+     9.2,
+     -13
+    ],
+    [
+     20.2,
+     -13
+    ],
+    [
+     20.2,
+     -4
+    ],
+    [
+     9.2,
+     -4
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "area_m2": 99.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "PG-SEAT",
+   "kind": "pergola",
+   "name": "Seating pergola",
+   "poly_m": [
+    [
+     10.8,
+     -12
+    ],
+    [
+     18.6,
+     -12
+    ],
+    [
+     18.6,
+     -5
+    ],
+    [
+     10.8,
+     -5
+    ]
+   ],
+   "z0_m": 2.65,
+   "z1_m": 2.9,
+   "material": "heavy-timber",
+   "posts_m": [
+    [
+     10.8,
+     -12.0
+    ],
+    [
+     10.8,
+     -5.0
+    ],
+    [
+     13.4,
+     -12.0
+    ],
+    [
+     13.4,
+     -5.0
+    ],
+    [
+     16.0,
+     -12.0
+    ],
+    [
+     16.0,
+     -5.0
+    ],
+    [
+     18.6,
+     -12.0
+    ],
+    [
+     18.6,
+     -5.0
+    ]
+   ],
+   "post_m": 0.15,
+   "planting": [
+    {
+     "species": "vine",
+     "count": 8
+    }
+   ],
+   "area_m2": 54.6,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "TB-1",
+   "kind": "seat",
+   "name": "Table",
+   "poly_m": [
+    [
+     12.4,
+     -9.6
+    ],
+    [
+     16.8,
+     -9.6
+    ],
+    [
+     16.8,
+     -8.4
+    ],
+    [
+     12.4,
+     -8.4
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.75,
+   "material": "oak-seat",
+   "area_m2": 5.28,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "BN-1",
+   "kind": "seat",
+   "name": "Bench",
+   "poly_m": [
+    [
+     12.4,
+     -10.6
+    ],
+    [
+     16.8,
+     -10.6
+    ],
+    [
+     16.8,
+     -10.1
+    ],
+    [
+     12.4,
+     -10.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.45,
+   "material": "oak-seat",
+   "area_m2": 2.2,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "BN-2",
+   "kind": "seat",
+   "name": "Bench",
+   "poly_m": [
+    [
+     12.4,
+     -7.9
+    ],
+    [
+     16.8,
+     -7.9
+    ],
+    [
+     16.8,
+     -7.4
+    ],
+    [
+     12.4,
+     -7.4
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.45,
+   "material": "oak-seat",
+   "area_m2": 2.2,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-PARK",
+   "kind": "paving",
+   "name": "Bicycle parking",
+   "poly_m": [
+    [
+     -20.4,
+     -16
+    ],
+    [
+     -10.8,
+     -16
+    ],
+    [
+     -10.8,
+     -9.6
+    ],
+    [
+     -20.4,
+     -9.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "area_m2": 61.44,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "BR-1",
+   "kind": "structure",
+   "name": "Bicycle rack",
+   "poly_m": [
+    [
+     -19.0,
+     -13.2
+    ],
+    [
+     -17.6,
+     -13.2
+    ],
+    [
+     -17.6,
+     -13.05
+    ],
+    [
+     -19.0,
+     -13.05
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.9,
+   "material": "steel-frame",
+   "area_m2": 0.21,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "BR-2",
+   "kind": "structure",
+   "name": "Bicycle rack",
+   "poly_m": [
+    [
+     -17.2,
+     -13.2
+    ],
+    [
+     -15.8,
+     -13.2
+    ],
+    [
+     -15.8,
+     -13.05
+    ],
+    [
+     -17.2,
+     -13.05
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.9,
+   "material": "steel-frame",
+   "area_m2": 0.21,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "BR-3",
+   "kind": "structure",
+   "name": "Bicycle rack",
+   "poly_m": [
+    [
+     -15.4,
+     -13.2
+    ],
+    [
+     -14.0,
+     -13.2
+    ],
+    [
+     -14.0,
+     -13.05
+    ],
+    [
+     -15.4,
+     -13.05
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.9,
+   "material": "steel-frame",
+   "area_m2": 0.21,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "BR-4",
+   "kind": "structure",
+   "name": "Bicycle rack",
+   "poly_m": [
+    [
+     -13.6,
+     -13.2
+    ],
+    [
+     -12.2,
+     -13.2
+    ],
+    [
+     -12.2,
+     -13.05
+    ],
+    [
+     -13.6,
+     -13.05
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.9,
+   "material": "steel-frame",
+   "area_m2": 0.21,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-BACK",
+   "kind": "paving",
+   "name": "Walk to the market garden",
+   "poly_m": [
+    [
+     2.1,
+     2.2
+    ],
+    [
+     2.1,
+     6.8
+    ],
+    [
+     3.9,
+     6.8
+    ],
+    [
+     3.9,
+     2.2
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 1.8,
+   "centreline_m": [
+    [
+     3.0,
+     2.2
+    ],
+    [
+     3.0,
+     6.8
+    ]
+   ],
+   "area_m2": 8.28,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "G-AISLES",
+   "kind": "paving",
+   "name": "Market garden aisles",
+   "poly_m": [
+    [
+     -20,
+     6.5
+    ],
+    [
+     20,
+     6.5
+    ],
+    [
+     20,
+     20.6
+    ],
+    [
+     -20,
+     20.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "area_m2": 564.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "CB-11",
+   "kind": "crop",
+   "name": "Market bed 11",
+   "poly_m": [
+    [
+     -18.3,
+     8.3
+    ],
+    [
+     -10.5,
+     8.3
+    ],
+    [
+     -10.5,
+     13.1
+    ],
+    [
+     -18.3,
+     13.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "rotation": "rotate vegetables and cover crop yearly",
+   "area_m2": 37.44,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "CB-12",
+   "kind": "crop",
+   "name": "Market bed 12",
+   "poly_m": [
+    [
+     -8.7,
+     8.3
+    ],
+    [
+     -0.9,
+     8.3
+    ],
+    [
+     -0.9,
+     13.1
+    ],
+    [
+     -8.7,
+     13.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "cover-crop",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "rotation": "rotate vegetables and cover crop yearly",
+   "area_m2": 37.44,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "CB-13",
+   "kind": "crop",
+   "name": "Market bed 13",
+   "poly_m": [
+    [
+     0.9,
+     8.3
+    ],
+    [
+     8.7,
+     8.3
+    ],
+    [
+     8.7,
+     13.1
+    ],
+    [
+     0.9,
+     13.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "rotation": "rotate vegetables and cover crop yearly",
+   "area_m2": 37.44,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "CB-14",
+   "kind": "crop",
+   "name": "Market bed 14",
+   "poly_m": [
+    [
+     10.5,
+     8.3
+    ],
+    [
+     18.3,
+     8.3
+    ],
+    [
+     18.3,
+     13.1
+    ],
+    [
+     10.5,
+     13.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "cover-crop",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "rotation": "rotate vegetables and cover crop yearly",
+   "area_m2": 37.44,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "CB-21",
+   "kind": "crop",
+   "name": "Market bed 21",
+   "poly_m": [
+    [
+     -18.3,
+     14.9
+    ],
+    [
+     -10.5,
+     14.9
+    ],
+    [
+     -10.5,
+     19.7
+    ],
+    [
+     -18.3,
+     19.7
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "cover-crop",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "rotation": "rotate vegetables and cover crop yearly",
+   "area_m2": 37.44,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "CB-22",
+   "kind": "crop",
+   "name": "Market bed 22",
+   "poly_m": [
+    [
+     -8.7,
+     14.9
+    ],
+    [
+     -0.9,
+     14.9
+    ],
+    [
+     -0.9,
+     19.7
+    ],
+    [
+     -8.7,
+     19.7
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "rotation": "rotate vegetables and cover crop yearly",
+   "area_m2": 37.44,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "CB-23",
+   "kind": "crop",
+   "name": "Market bed 23",
+   "poly_m": [
+    [
+     0.9,
+     14.9
+    ],
+    [
+     8.7,
+     14.9
+    ],
+    [
+     8.7,
+     19.7
+    ],
+    [
+     0.9,
+     19.7
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "cover-crop",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "rotation": "rotate vegetables and cover crop yearly",
+   "area_m2": 37.44,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "CB-24",
+   "kind": "crop",
+   "name": "Market bed 24",
+   "poly_m": [
+    [
+     10.5,
+     14.9
+    ],
+    [
+     18.3,
+     14.9
+    ],
+    [
+     18.3,
+     19.7
+    ],
+    [
+     10.5,
+     19.7
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.3,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "annual-vegetables",
+     "cover": 1.0
+    }
+   ],
+   "row_m": 0.6,
+   "row_angle_deg": 0,
+   "rotation": "rotate vegetables and cover crop yearly",
+   "area_m2": 37.44,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "H-S",
+   "kind": "hedge",
+   "name": "Pollinator hedgerow",
+   "poly_m": [
+    [
+     -21.0,
+     21.55
+    ],
+    [
+     21.0,
+     21.55
+    ],
+    [
+     21.0,
+     20.65
+    ],
+    [
+     -21.0,
+     20.65
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.8,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "coffeeberry",
+     "cover": 1.0
+    }
+   ],
+   "centreline_m": [
+    [
+     -21,
+     21.1
+    ],
+    [
+     21,
+     21.1
+    ]
+   ],
+   "area_m2": 37.8,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "H-W",
+   "kind": "hedge",
+   "name": "Pollinator hedgerow",
+   "poly_m": [
+    [
+     -21.45,
+     8.0
+    ],
+    [
+     -21.45,
+     20.4
+    ],
+    [
+     -20.55,
+     20.4
+    ],
+    [
+     -20.55,
+     8.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.5,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "coffeeberry",
+     "cover": 1.0
+    }
+   ],
+   "centreline_m": [
+    [
+     -21,
+     8
+    ],
+    [
+     -21,
+     20.4
+    ]
+   ],
+   "area_m2": 11.16,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "H-E",
+   "kind": "hedge",
+   "name": "Pollinator hedgerow",
+   "poly_m": [
+    [
+     20.55,
+     8.0
+    ],
+    [
+     20.55,
+     20.4
+    ],
+    [
+     21.45,
+     20.4
+    ],
+    [
+     21.45,
+     8.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.5,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "coffeeberry",
+     "cover": 1.0
+    }
+   ],
+   "centreline_m": [
+    [
+     21,
+     8
+    ],
+    [
+     21,
+     20.4
+    ]
+   ],
+   "area_m2": 11.16,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-ROAD",
+   "kind": "bed",
+   "name": "Roadside native planting",
+   "poly_m": [
+    [
+     -34,
+     -21.2
+    ],
+    [
+     -21,
+     -21.2
+    ],
+    [
+     -21,
+     -17.5
+    ],
+    [
+     -34,
+     -17.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.1,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "deergrass",
+     "cover": 0.4
+    },
+    {
+     "species": "cleveland-sage",
+     "cover": 0.3
+    },
+    {
+     "species": "yarrow",
+     "cover": 0.3
+    }
+   ],
+   "area_m2": 48.1,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-ROAD2",
+   "kind": "bed",
+   "name": "Roadside native planting",
+   "poly_m": [
+    [
+     23.5,
+     -21.2
+    ],
+    [
+     34.5,
+     -21.2
+    ],
+    [
+     34.5,
+     -17.5
+    ],
+    [
+     23.5,
+     -17.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.9,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "deergrass",
+     "cover": 0.4
+    },
+    {
+     "species": "buckwheat",
+     "cover": 0.3
+    },
+    {
+     "species": "california-fuchsia",
+     "cover": 0.3
+    }
+   ],
+   "area_m2": 40.7,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-O1",
+   "kind": "tree",
+   "name": "Coast live oak",
+   "poly_m": [
+    [
+     -25.0,
+     -8.0
+    ],
+    [
+     -25.17,
+     -6.706
+    ],
+    [
+     -25.67,
+     -5.5
+    ],
+    [
+     -26.464,
+     -4.464
+    ],
+    [
+     -27.5,
+     -3.67
+    ],
+    [
+     -28.706,
+     -3.17
+    ],
+    [
+     -30.0,
+     -3.0
+    ],
+    [
+     -31.294,
+     -3.17
+    ],
+    [
+     -32.5,
+     -3.67
+    ],
+    [
+     -33.536,
+     -4.464
+    ],
+    [
+     -34.33,
+     -5.5
+    ],
+    [
+     -34.83,
+     -6.706
+    ],
+    [
+     -35.0,
+     -8.0
+    ],
+    [
+     -34.83,
+     -9.294
+    ],
+    [
+     -34.33,
+     -10.5
+    ],
+    [
+     -33.536,
+     -11.536
+    ],
+    [
+     -32.5,
+     -12.33
+    ],
+    [
+     -31.294,
+     -12.83
+    ],
+    [
+     -30.0,
+     -13.0
+    ],
+    [
+     -28.706,
+     -12.83
+    ],
+    [
+     -27.5,
+     -12.33
+    ],
+    [
+     -26.464,
+     -11.536
+    ],
+    [
+     -25.67,
+     -10.5
+    ],
+    [
+     -25.17,
+     -9.294
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 9.0,
+   "material": "soil",
+   "c_m": [
+    -30,
+    -8
+   ],
+   "crown_r_m": 5.0,
+   "height_m": 9.0,
+   "planting": [
+    {
+     "species": "coast-live-oak",
+     "count": 1
+    }
+   ],
+   "area_m2": 77.65,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-O2",
+   "kind": "tree",
+   "name": "Fruitless olive",
+   "poly_m": [
+    [
+     30.4,
+     0.0
+    ],
+    [
+     30.318,
+     0.621
+    ],
+    [
+     30.078,
+     1.2
+    ],
+    [
+     29.697,
+     1.697
+    ],
+    [
+     29.2,
+     2.078
+    ],
+    [
+     28.621,
+     2.318
+    ],
+    [
+     28.0,
+     2.4
+    ],
+    [
+     27.379,
+     2.318
+    ],
+    [
+     26.8,
+     2.078
+    ],
+    [
+     26.303,
+     1.697
+    ],
+    [
+     25.922,
+     1.2
+    ],
+    [
+     25.682,
+     0.621
+    ],
+    [
+     25.6,
+     0.0
+    ],
+    [
+     25.682,
+     -0.621
+    ],
+    [
+     25.922,
+     -1.2
+    ],
+    [
+     26.303,
+     -1.697
+    ],
+    [
+     26.8,
+     -2.078
+    ],
+    [
+     27.379,
+     -2.318
+    ],
+    [
+     28.0,
+     -2.4
+    ],
+    [
+     28.621,
+     -2.318
+    ],
+    [
+     29.2,
+     -2.078
+    ],
+    [
+     29.697,
+     -1.697
+    ],
+    [
+     30.078,
+     -1.2
+    ],
+    [
+     30.318,
+     -0.621
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 5.0,
+   "material": "soil",
+   "c_m": [
+    28,
+    0
+   ],
+   "crown_r_m": 2.4,
+   "height_m": 5.0,
+   "planting": [
+    {
+     "species": "olive",
+     "count": 1
+    }
+   ],
+   "area_m2": 17.89,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-O3",
+   "kind": "tree",
+   "name": "Toyon",
+   "poly_m": [
+    [
+     -27.2,
+     12.0
+    ],
+    [
+     -27.261,
+     12.466
+    ],
+    [
+     -27.441,
+     12.9
+    ],
+    [
+     -27.727,
+     13.273
+    ],
+    [
+     -28.1,
+     13.559
+    ],
+    [
+     -28.534,
+     13.739
+    ],
+    [
+     -29.0,
+     13.8
+    ],
+    [
+     -29.466,
+     13.739
+    ],
+    [
+     -29.9,
+     13.559
+    ],
+    [
+     -30.273,
+     13.273
+    ],
+    [
+     -30.559,
+     12.9
+    ],
+    [
+     -30.739,
+     12.466
+    ],
+    [
+     -30.8,
+     12.0
+    ],
+    [
+     -30.739,
+     11.534
+    ],
+    [
+     -30.559,
+     11.1
+    ],
+    [
+     -30.273,
+     10.727
+    ],
+    [
+     -29.9,
+     10.441
+    ],
+    [
+     -29.466,
+     10.261
+    ],
+    [
+     -29.0,
+     10.2
+    ],
+    [
+     -28.534,
+     10.261
+    ],
+    [
+     -28.1,
+     10.441
+    ],
+    [
+     -27.727,
+     10.727
+    ],
+    [
+     -27.441,
+     11.1
+    ],
+    [
+     -27.261,
+     11.534
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 3.5,
+   "material": "soil",
+   "c_m": [
+    -29,
+    12
+   ],
+   "crown_r_m": 1.8,
+   "height_m": 3.5,
+   "planting": [
+    {
+     "species": "toyon",
+     "count": 1
+    }
+   ],
+   "area_m2": 10.07,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-O4",
+   "kind": "tree",
+   "name": "Fig",
+   "poly_m": [
+    [
+     31.2,
+     13.0
+    ],
+    [
+     31.125,
+     13.569
+    ],
+    [
+     30.905,
+     14.1
+    ],
+    [
+     30.556,
+     14.556
+    ],
+    [
+     30.1,
+     14.905
+    ],
+    [
+     29.569,
+     15.125
+    ],
+    [
+     29.0,
+     15.2
+    ],
+    [
+     28.431,
+     15.125
+    ],
+    [
+     27.9,
+     14.905
+    ],
+    [
+     27.444,
+     14.556
+    ],
+    [
+     27.095,
+     14.1
+    ],
+    [
+     26.875,
+     13.569
+    ],
+    [
+     26.8,
+     13.0
+    ],
+    [
+     26.875,
+     12.431
+    ],
+    [
+     27.095,
+     11.9
+    ],
+    [
+     27.444,
+     11.444
+    ],
+    [
+     27.9,
+     11.095
+    ],
+    [
+     28.431,
+     10.875
+    ],
+    [
+     29.0,
+     10.8
+    ],
+    [
+     29.569,
+     10.875
+    ],
+    [
+     30.1,
+     11.095
+    ],
+    [
+     30.556,
+     11.444
+    ],
+    [
+     30.905,
+     11.9
+    ],
+    [
+     31.125,
+     12.431
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 4.0,
+   "material": "soil",
+   "c_m": [
+    29,
+    13
+   ],
+   "crown_r_m": 2.2,
+   "height_m": 4.0,
+   "planting": [
+    {
+     "species": "fig",
+     "count": 1
+    }
+   ],
+   "area_m2": 15.03,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  }
+ ],
+ "inlays": [],
+ "destinations": [
+  {
+   "id": "D-ARR",
+   "name": "Roadside pull-off",
+   "at_m": [
+    -0.8,
+    -19,
+    0.0
+   ],
+   "topic": "community-stewardship",
+   "verb": "gather",
+   "text": "A pull-off keeps customers off the road and shortens the trip to the stand."
+  },
+  {
+   "id": "D-DISPLAY",
+   "name": "Display court",
+   "at_m": [
+    -0.8,
+    -9,
+    0.0
+   ],
+   "topic": "regenerative-farming",
+   "verb": "observe",
+   "text": "Raised display beds show what is in season, picked the same day."
+  },
+  {
+   "id": "D-STAND",
+   "name": "Farm stand",
+   "at_m": [
+    -0.8,
+    -5,
+    0.0
+   ],
+   "topic": "community-stewardship",
+   "verb": "gather",
+   "text": "Local produce sold direct keeps money and food close to home."
+  },
+  {
+   "id": "D-TERR",
+   "name": "Seating terrace",
+   "at_m": [
+    14.6,
+    -6.2,
+    0.0
+   ],
+   "topic": "permaculture",
+   "verb": "gather",
+   "text": "A deciduous vine shades the terrace in summer and admits winter sun."
+  },
+  {
+   "id": "D-BIKE",
+   "name": "Bicycle parking",
+   "at_m": [
+    -15,
+    -11,
+    0.0
+   ],
+   "topic": "sustainable-construction",
+   "verb": "observe",
+   "text": "Bicycle racks near the door make a car-free visit easy."
+  },
+  {
+   "id": "D-GARDEN",
+   "name": "Market garden",
+   "at_m": [
+    0,
+    15.5,
+    0.0
+   ],
+   "topic": "regenerative-farming",
+   "verb": "follow",
+   "text": "Beds alternate vegetables and cover crop each year so soil is rebuilt as it is used."
+  }
+ ],
+ "routes": [
+  {
+   "to": "stand:D01",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 15.5
+  },
+  {
+   "to": "stand:D03",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 26.7
+  },
+  {
+   "to": "D-ARR",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 0.0
+  },
+  {
+   "to": "D-DISPLAY",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 9.5
+  },
+  {
+   "to": "D-STAND",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 13.5
+  },
+  {
+   "to": "D-TERR",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 22.4
+  },
+  {
+   "to": "D-BIKE",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 18.5
+  },
+  {
+   "to": "D-GARDEN",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 40.3
+  }
+ ],
+ "geometry_language": [
+  {
+   "principle": "Golden proportion",
+   "elements": "CB-11..CB-24",
+   "measure": "market beds 7.8 x 4.8 m = 13 x 8 modules of 0.6 m (ratio 1.625, near phi); aisles 1.8 m = 3 modules"
+  }
+ ],
+ "planting_schedule": [
+  {
+   "species": "annual-vegetables",
+   "common": "Annual vegetables",
+   "botanical": "seasonal rotation",
+   "form": "crop",
+   "origin": "cultivated",
+   "water_use_indicative": "medium",
+   "count": 0,
+   "area_m2": 172.8,
+   "note": ""
+  },
+  {
+   "species": "cover-crop",
+   "common": "Cover crop",
+   "botanical": "bell bean, vetch, oats",
+   "form": "crop",
+   "origin": "cultivated",
+   "water_use_indicative": "low",
+   "count": 0,
+   "area_m2": 149.8,
+   "note": "winter rain-fed where possible"
+  },
+  {
+   "species": "deergrass",
+   "common": "Deergrass",
+   "botanical": "Muhlenbergia rigens",
+   "form": "grass",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 37,
+   "area_m2": 35.5,
+   "note": "cut back yearly"
+  },
+  {
+   "species": "culinary-herbs",
+   "common": "Culinary herbs",
+   "botanical": "thyme, oregano, chive, parsley, basil",
+   "form": "herb",
+   "origin": "cultivated",
+   "water_use_indicative": "medium",
+   "count": 74,
+   "area_m2": 11.5,
+   "note": ""
+  },
+  {
+   "species": "native-meadow",
+   "common": "Native meadow mix",
+   "botanical": "Stipa, Achillea, Eschscholzia, Sisyrinchium",
+   "form": "meadow",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 0,
+   "area_m2": 1674.0,
+   "note": "mow to 0.10 m before fire season"
+  },
+  {
+   "species": "california-fuchsia",
+   "common": "California fuchsia",
+   "botanical": "Epilobium canum",
+   "form": "perennial",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 19,
+   "area_m2": 12.2,
+   "note": ""
+  },
+  {
+   "species": "yarrow",
+   "common": "Yarrow",
+   "botanical": "Achillea millefolium",
+   "form": "perennial",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 41,
+   "area_m2": 14.4,
+   "note": ""
+  },
+  {
+   "species": "buckwheat",
+   "common": "California buckwheat",
+   "botanical": "Eriogonum fasciculatum",
+   "form": "shrub",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 12,
+   "area_m2": 12.2,
+   "note": ""
+  },
+  {
+   "species": "cleveland-sage",
+   "common": "Cleveland sage",
+   "botanical": "Salvia clevelandii",
+   "form": "shrub",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 7,
+   "area_m2": 14.4,
+   "note": ""
+  },
+  {
+   "species": "coffeeberry",
+   "common": "Coffeeberry",
+   "botanical": "Frangula californica",
+   "form": "shrub",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 23,
+   "area_m2": 60.1,
+   "note": "hedge"
+  },
+  {
+   "species": "coast-live-oak",
+   "common": "Coast live oak",
+   "botanical": "Quercus agrifolia",
+   "form": "tree",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 1,
+   "area_m2": 0.0,
+   "note": "keep the root zone unirrigated in summer"
+  },
+  {
+   "species": "fig",
+   "common": "Fig",
+   "botanical": "Ficus carica",
+   "form": "tree",
+   "origin": "cultivated",
+   "water_use_indicative": "low",
+   "count": 1,
+   "area_m2": 0.0,
+   "note": ""
+  },
+  {
+   "species": "olive",
+   "common": "Fruitless olive",
+   "botanical": "Olea europaea (fruitless cultivar)",
+   "form": "tree",
+   "origin": "Mediterranean",
+   "water_use_indicative": "low",
+   "count": 1,
+   "area_m2": 0.0,
+   "note": "prune up 1.8 m; remove dead wood yearly"
+  },
+  {
+   "species": "toyon",
+   "common": "Toyon",
+   "botanical": "Heteromeles arbutifolia",
+   "form": "tree",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 1,
+   "area_m2": 0.0,
+   "note": ""
+  },
+  {
+   "species": "vine",
+   "common": "Grape and wisteria-free vine",
+   "botanical": "Vitis californica / table grape",
+   "form": "vine",
+   "origin": "native / cultivated",
+   "water_use_indicative": "low",
+   "count": 8,
+   "area_m2": 0.0,
+   "note": "deciduous summer shade"
+  }
+ ],
+ "material_schedule": [
+  {
+   "kind": "paving",
+   "material": "limestone-paving",
+   "specification": "Local limestone paving 40 mm on compacted base, slip-resistant finish",
+   "elements": 6,
+   "plan_area_m2": 432.6,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "paving",
+   "material": "permeable-paver",
+   "specification": "Permeable interlocking pavers on open-graded base (vehicle rated)",
+   "elements": 1,
+   "plan_area_m2": 239.4,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "raised-bed",
+   "material": "corten",
+   "specification": "Weathering steel edge or planter 6 mm",
+   "elements": 6,
+   "plan_area_m2": 34.6,
+   "volume_m3": 20.7
+  },
+  {
+   "kind": "pergola",
+   "material": "heavy-timber",
+   "specification": "Heavy timber frame on steel shoes",
+   "elements": 1,
+   "plan_area_m2": 54.6,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "seat",
+   "material": "oak-seat",
+   "specification": "Oak bench on stone feet",
+   "elements": 3,
+   "plan_area_m2": 9.7,
+   "volume_m3": 5.9
+  },
+  {
+   "kind": "structure",
+   "material": "steel-frame",
+   "specification": "Weathering steel frame",
+   "elements": 4,
+   "plan_area_m2": 0.8,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "paving",
+   "material": "stabilised-dg",
+   "specification": "Stabilised decomposed granite 75 mm on 100 mm base, firm and level",
+   "elements": 2,
+   "plan_area_m2": 572.3,
+   "volume_m3": 0.0
+  }
+ ],
+ "zone0_apron": {
+  "width_m": 1.5,
+  "material": "stabilised-dg",
+  "rule": "non-combustible, unplanted band on every side of each building"
+ },
+ "checks": {
+  "errors": [],
+  "warnings": []
+ },
+ "review_items": []
+}

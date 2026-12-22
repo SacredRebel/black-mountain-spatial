@@ -1,0 +1,30 @@
+"""codex-handoff-l61.json (bm-arch-handoff/2, extension l61) and decisions-l61.json."""
+import hashlib, json
+from pathlib import Path
+HERE = Path(__file__).resolve().parent; MP = HERE.parent; J = lambda p: json.loads(Path(p).read_text()); H = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+D = [("L61-D21", "Forest Sanctuary: stairs FS-STAIR2 and FS-STAIR3", "Both 1.6 m deep stair rooms bring the flight up under the low eave, away from the loft door. 4 loft rooms cannot be reached as drawn.", [("a", "compact spiral stair, about 1.55 m across, under the ridge (recommended; allowed in dwellings with conditions, to be confirmed)"), ("b", "stair rooms 0.8 m deeper with a half-turn stair; each loft loses about 6 m2"), ("c", "no lofts: single-storey studio and guest suite")]),
+     ("L61-D22", "Aqua Sanctuary: access to the pool court", "The court is enclosed by the house on every side.", [("a", "gate or passage from outside for maintenance and emergency access (recommended)"), ("b", "keep fully private; confirm rescue and drainage access")]),
+     ("L61-D23", "Lemuria Signature Estate: gate pavilion and ceremonial garden", "The gate pavilion has no door onto the garden on its axis.", [("a", "add an axial door from the gate to the garden (recommended)"), ("b", "keep the garden as an inner court reached through the house")]),
+     ("L61-D24", "Courts without a door", "Sacred Geometry south-east court and Crystal Light light court can be seen but not entered from the house.", [("a", "one glazed door each (recommended)"), ("b", "leave as view courts; add a maintenance door")]),
+     ("L61-D25", "Service doors", "Earth, Forest and Mountain have no outside door from the kitchen, mudroom or service rooms.", [("a", "one service door each (recommended)"), ("b", "leave as drawn")]),
+     ("L61-D26", "World Builder: storing component sizes", "Draft v1 has no field for parameters, so a placed component keeps its default size.", [("a", "Worlds owner adds an optional params field in a draft v2"), ("b", "stay on v1 with fixed sizes")])]
+
+
+def main():
+    idx = J(HERE / "production-index-l61.json"); ix = {r["type_id"] + r["interaction"].rsplit("/", 1)[0]: r for r in J(HERE / "interaction-index-l61.json")["rows"]}; w = J(HERE / "worlds-walk-l61.json"); ty = []
+    for r in idx["rows"]:
+        d = r["production"].rsplit("/", 1)[0]; ty.append({"type": r["type"], "type_id": r["type_id"], "instances": r["instances"], "alternative": r["alternative"], "production_l61": r["production"], "sha256": H(HERE / r["production"]), "interaction": d + "/interaction-l61.json", "interaction_sha256": H(HERE / d / "interaction-l61.json"), "source": r["source"], "corrections": len(r["corrections"]), "geometry_errors": r["errors_after"], "drawings": "drawings/buildings/" + d.split("/", 1)[1]})
+    land = [{"id": J(p)["id"], "file": str(p.relative_to(HERE)), "sha256": H(p), "buildings": [b["id"] for b in J(p)["buildings"]]} for p in sorted((HERE / "drawings").glob("*/production-landscape-l61.json"))]
+    doc = {"schema": "bm-arch-handoff/2", "extension": "l61", "revision": "L61", "status": "concept design; not approved, placed, permitted or engineered", "supersedes_for_l61": "l60/codex-handoff-l60.json stays valid except where a type below lists corrections; l59 and l60 files are unchanged", "consumer": "L08 Codex (authoritative Blender production)", "integration_authority": "Paul",
+           "read_first": ["envelope_faces[] is new: gable ends, fascias, sloped and vertical glazing, oculi and porch posts were missing from the l59 and l60 export", "wall_closures[] closes each wall up to the roof underside", "openings[] replaces the l60 list; superseded_openings[] keeps the old records", "corrections[] lists every change with old and new value", "openings of type roof-window carry c_xy, slope_dir, slope_length_m"],
+           "units": "metres; plan frame X right, Y back, Z up, front = -Y; glTF = (x, z, -y)", "tolerances": "coordinates to 0.1 mm in file; audit tolerance 20 mm; raster checks 50 to 100 mm",
+           "do_not": ["place any building on the land", "treat a game residence as a founding estate", "model the White Buffalo Temple or Wisdom Center (consultation only)", "build Oak Sanctuary from these files (D1 open)", "read room names or gardens as claims about healing"],
+           "materials": {"per_type": "production-l61.json materials{}, walls[].material, roof_faces, envelope_faces[].material", "landscape": "production-landscape-l61.json material_schedule with specification", "quantities": "takeoff-l61.csv (net plan and elevation areas; not a bill of quantities)"},
+           "deliver_back": ["source commit and sha256 of the production file used", "GLB, LOD and collision hashes, triangle count, bounds in metres", "worlds_interaction node copied unchanged into glTF extras", "renders as full-size PNG with the .blend hash"],
+           "types": ty, "landscapes": land, "worlds_walk": {k: w[k] for k in ("worlds_commit", "types", "rooms", "walked", "needs_multi_hop", "unreached", "stopped_short", "front_doors_open")},
+           "requests": {"L07": "guided route uses one stair; 52 rooms sit behind a landing and need a route that chains stairs (worlds-walk-l61.mts shows it with the existing functions)", "L02": "no placement is requested; see identity-crosswalk-l61.json", "L08": "start with one house; Sacred Geometry Estate and the council house have no open geometry errors, but founder authorisation (D2, D4, D9) comes first"}}
+    (HERE / "codex-handoff-l61.json").write_text(json.dumps(doc, indent=1)); old = J(MP / "l60" / "decisions-l60.json")
+    (HERE / "decisions-l61.json").write_text(json.dumps({"schema": "bm-arch-decisions/1", "revision": "L61", "carried_unchanged": [x["id"] for x in old["decisions"]], "carried_from": "../l60/decisions-l60.json", "chosen": [], "new": [{"id": i, "title": t, "finding": f, "options": [{"id": f"{i}-{a}", "text": b} for a, b in o], "chosen": None} for i, t, f, o in D]}, indent=1)); return doc
+
+
+if __name__ == "__main__": d = main(); print(len(d["types"]), "types", len(d["landscapes"]), "landscapes")

@@ -1,0 +1,1073 @@
+{
+ "schema": "bm-arch-handoff/2",
+ "extension": "l61",
+ "revision": "L61",
+ "status": "concept design; not approved, placed, permitted or engineered",
+ "supersedes_for_l61": "l60/codex-handoff-l60.json stays valid except where a type below lists corrections; l59 and l60 files are unchanged",
+ "consumer": "L08 Codex (authoritative Blender production)",
+ "integration_authority": "Paul",
+ "read_first": [
+  "envelope_faces[] is new: gable ends, fascias, sloped and vertical glazing, oculi and porch posts were missing from the l59 and l60 export",
+  "wall_closures[] closes each wall up to the roof underside",
+  "openings[] replaces the l60 list; superseded_openings[] keeps the old records",
+  "corrections[] lists every change with old and new value",
+  "openings of type roof-window carry c_xy, slope_dir, slope_length_m"
+ ],
+ "units": "metres; plan frame X right, Y back, Z up, front = -Y; glTF = (x, z, -y)",
+ "tolerances": "coordinates to 0.1 mm in file; audit tolerance 20 mm; raster checks 50 to 100 mm",
+ "do_not": [
+  "place any building on the land",
+  "treat a game residence as a founding estate",
+  "model the White Buffalo Temple or Wisdom Center (consultation only)",
+  "build Oak Sanctuary from these files (D1 open)",
+  "read room names or gardens as claims about healing"
+ ],
+ "materials": {
+  "per_type": "production-l61.json materials{}, walls[].material, roof_faces, envelope_faces[].material",
+  "landscape": "production-landscape-l61.json material_schedule with specification",
+  "quantities": "takeoff-l61.csv (net plan and elevation areas; not a bill of quantities)"
+ },
+ "deliver_back": [
+  "source commit and sha256 of the production file used",
+  "GLB, LOD and collision hashes, triangle count, bounds in metres",
+  "worlds_interaction node copied unchanged into glTF extras",
+  "renders as full-size PNG with the .blend hash"
+ ],
+ "types": [
+  {
+   "type": "bm-l60/estate/aqua-sanctuary",
+   "type_id": "bmt:bm-l60/estate/aqua-sanctuary@aaa429375724",
+   "instances": [
+    "bm-l60/estate/aqua-sanctuary"
+   ],
+   "alternative": null,
+   "production_l61": "production/aqua-sanctuary/production-l61.json",
+   "sha256": "737bf529c4dc0b70e77b039c196d127d23199bebd9c48d1b081dd74b77dbd809",
+   "interaction": "production/aqua-sanctuary/interaction-l61.json",
+   "interaction_sha256": "e3a03dc8e0679751c8e0b4e5f2f07b1be06fda4fe8a044f501f1a90c0004ff9e",
+   "source": "l60/drawings/estates/aqua-sanctuary/house/production-l60.json",
+   "corrections": 2,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/aqua-sanctuary"
+  },
+  {
+   "type": "bm-l60/estate/golden-solar-estate",
+   "type_id": "bmt:bm-l60/estate/golden-solar-estate@81df9a2c59b1",
+   "instances": [
+    "bm-l60/estate/golden-solar-estate"
+   ],
+   "alternative": null,
+   "production_l61": "production/golden-solar-estate/production-l61.json",
+   "sha256": "2cc359f1cb94eccce675acd3216f6bf72f05ec86bae83d8f462747d97f8074c9",
+   "interaction": "production/golden-solar-estate/interaction-l61.json",
+   "interaction_sha256": "40e08764043a8a7eeb9b9d8653979f3cb8bd32c4f97be7db25c73aebc3281112",
+   "source": "l60/drawings/estates/golden-solar-estate/house/production-l60.json",
+   "corrections": 2,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/golden-solar-estate"
+  },
+  {
+   "type": "bm-l60/estate/earth-sanctuary",
+   "type_id": "bmt:bm-l60/estate/earth-sanctuary@0882e127562b",
+   "instances": [
+    "bm-l60/estate/earth-sanctuary"
+   ],
+   "alternative": null,
+   "production_l61": "production/earth-sanctuary/production-l61.json",
+   "sha256": "07df9e05507582a9874dd5bd1a3ff13ba62cd45ffe180a2a71fa80848b075c2e",
+   "interaction": "production/earth-sanctuary/interaction-l61.json",
+   "interaction_sha256": "89812b072d74594e310fbf4eb6ddfd99caf2f123c0223347df3fe75113db82c0",
+   "source": "l60/drawings/estates/earth-sanctuary/house/production-l60.json",
+   "corrections": 0,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/earth-sanctuary"
+  },
+  {
+   "type": "bm-l60/estate/mountain-panorama",
+   "type_id": "bmt:bm-l60/estate/mountain-panorama@1e38c98c7cd3",
+   "instances": [
+    "bm-l60/estate/mountain-panorama"
+   ],
+   "alternative": null,
+   "production_l61": "production/mountain-panorama/production-l61.json",
+   "sha256": "76b2c65a7e1bd1eefc96f260ddde669f42413f1f19a8ac2422846e77262f1949",
+   "interaction": "production/mountain-panorama/interaction-l61.json",
+   "interaction_sha256": "0da5870e1b1e93dd9e6b96f6adf024ea6df7ccb9d19582b0ae8cbaf3378466d3",
+   "source": "l60/drawings/estates/mountain-panorama/house/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/mountain-panorama"
+  },
+  {
+   "type": "bm-l60/estate/sacred-geometry-estate",
+   "type_id": "bmt:bm-l60/estate/sacred-geometry-estate@d1ebeb88b5b2",
+   "instances": [
+    "bm-l60/estate/sacred-geometry-estate"
+   ],
+   "alternative": null,
+   "production_l61": "production/sacred-geometry-estate/production-l61.json",
+   "sha256": "59d14f62a656a768dfd9f997b62a49cfb541097e6639094f3254eec9b730ba8a",
+   "interaction": "production/sacred-geometry-estate/interaction-l61.json",
+   "interaction_sha256": "e1ac81688e04ad81429d4ebb127b3366b1c3d3678fa6b7f81d7b6e4af79a57dd",
+   "source": "l60/drawings/estates/sacred-geometry-estate/house/production-l60.json",
+   "corrections": 3,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/sacred-geometry-estate"
+  },
+  {
+   "type": "bm-l60/estate/forest-sanctuary",
+   "type_id": "bmt:bm-l60/estate/forest-sanctuary@4f8191f836dc",
+   "instances": [
+    "bm-l60/estate/forest-sanctuary"
+   ],
+   "alternative": null,
+   "production_l61": "production/forest-sanctuary/production-l61.json",
+   "sha256": "c84e2ef2c9026993732ca28220b89ce42f0bb13342c56d8b4c4e68e6b62fc163",
+   "interaction": "production/forest-sanctuary/interaction-l61.json",
+   "interaction_sha256": "9ec0863410c9b902741a689e7b08cc23757ba8683f1c6163eb8ac3c1c0d76609",
+   "source": "l60/drawings/estates/forest-sanctuary/house/production-l60.json",
+   "corrections": 17,
+   "geometry_errors": 2,
+   "drawings": "drawings/buildings/forest-sanctuary"
+  },
+  {
+   "type": "bm-l60/estate/crystal-light-residence",
+   "type_id": "bmt:bm-l60/estate/crystal-light-residence@381532574576",
+   "instances": [
+    "bm-l60/estate/crystal-light-residence"
+   ],
+   "alternative": null,
+   "production_l61": "production/crystal-light-residence/production-l61.json",
+   "sha256": "a59b469a6f5731fd6e92ea199f106b40da178418858de36c9b0e23fc710e5b1d",
+   "interaction": "production/crystal-light-residence/interaction-l61.json",
+   "interaction_sha256": "ebf9acd8d43f1437a378a091f2bf0b33bdac17dfe1b356a3f0d3d26650a7f9aa",
+   "source": "l60/drawings/estates/crystal-light-residence/house/production-l60.json",
+   "corrections": 6,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/crystal-light-residence"
+  },
+  {
+   "type": "bm-l60/estate/regenerative-garden-estate",
+   "type_id": "bmt:bm-l60/estate/regenerative-garden-estate@bbc5c3d558b2",
+   "instances": [
+    "bm-l60/estate/regenerative-garden-estate"
+   ],
+   "alternative": null,
+   "production_l61": "production/regenerative-garden-estate/production-l61.json",
+   "sha256": "be04bc6127bd02cb3a3733e83f7fbe4b65349e1ef2d204bdfd26f3c78f8bc068",
+   "interaction": "production/regenerative-garden-estate/interaction-l61.json",
+   "interaction_sha256": "ae75a9312ddba73e3e4c4cbd9fc20da6402da7ec10fd6eae765c4ec61d586783",
+   "source": "l60/drawings/estates/regenerative-garden-estate/house/production-l60.json",
+   "corrections": 2,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/regenerative-garden-estate"
+  },
+  {
+   "type": "bm-l60/estate/lemuria-signature-estate",
+   "type_id": "bmt:bm-l60/estate/lemuria-signature-estate@0f8ad1062002",
+   "instances": [
+    "bm-l60/estate/lemuria-signature-estate"
+   ],
+   "alternative": null,
+   "production_l61": "production/lemuria-signature-estate/production-l61.json",
+   "sha256": "f2ee0fc07bdc63f72b10a0c977aee44e0184f4fd8ab99c258e09fde2bff41851",
+   "interaction": "production/lemuria-signature-estate/interaction-l61.json",
+   "interaction_sha256": "4699bfcb235bbafec9c1162b969d3f7438434cc4b88b4ae05764ae26cd35e558",
+   "source": "l60/drawings/estates/lemuria-signature-estate/house/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/lemuria-signature-estate"
+  },
+  {
+   "type": "bm-program/l-farm-stand/stand",
+   "type_id": "bmt:bm-program/l-farm-stand/stand@fa758f23973b",
+   "instances": [
+    "bm-program/l-farm-stand/stand"
+   ],
+   "alternative": null,
+   "production_l61": "production/l-farm-stand/stand/production-l61.json",
+   "sha256": "82628f55252573146fbc0552f23bf9cbd5e22117295c5a9562bbec3b0612a482",
+   "interaction": "production/l-farm-stand/stand/interaction-l61.json",
+   "interaction_sha256": "2331132f9c0ae6952339429ee11cf5793966c7a128ff509079c57c604c332066",
+   "source": "l60/production/l-farm-stand/stand/production-l60.json",
+   "corrections": 3,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/l-farm-stand/stand"
+  },
+  {
+   "type": "bm-program/l-trailhead/restroom",
+   "type_id": "bmt:bm-program/l-trailhead/restroom@666fd943ce95",
+   "instances": [
+    "bm-program/l-trailhead/restroom"
+   ],
+   "alternative": null,
+   "production_l61": "production/l-trailhead/restroom/production-l61.json",
+   "sha256": "9260f9474abb0481b806caf8a3c69f7dc353b642bab01b039fe06ebb8ae57248",
+   "interaction": "production/l-trailhead/restroom/interaction-l61.json",
+   "interaction_sha256": "c511d3feb5c1a96196aa438d710a0afaa9b37ac14851fe4dd2e14789c743f122",
+   "source": "l60/production/l-trailhead/restroom/production-l60.json",
+   "corrections": 2,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/l-trailhead/restroom"
+  },
+  {
+   "type": "bm-program/h-market-barn/barn",
+   "type_id": "bmt:bm-program/h-market-barn/barn@62ac84731622",
+   "instances": [
+    "bm-program/h-market-barn/barn"
+   ],
+   "alternative": null,
+   "production_l61": "production/h-market-farm/barn/production-l61.json",
+   "sha256": "148852dc771046be23541c8220e61b38f011babee9efb275132c785c15c8f5fd",
+   "interaction": "production/h-market-farm/barn/interaction-l61.json",
+   "interaction_sha256": "b1999c3698bb858682d67bc0345bd1ca5151a7bb21abadfea6c9a40838771971",
+   "source": "l60/production/h-market-farm/barn/production-l60.json",
+   "corrections": 5,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/h-market-farm/barn"
+  },
+  {
+   "type": "bm-program/h-packing/shed",
+   "type_id": "bmt:bm-program/h-packing/shed@b0d511cd409e",
+   "instances": [
+    "bm-program/h-packing/shed"
+   ],
+   "alternative": null,
+   "production_l61": "production/h-market-farm/shed/production-l61.json",
+   "sha256": "5d2e6aa29ba0217fd16cc09a1d044918500e6ec24357ff2581f11147c2448618",
+   "interaction": "production/h-market-farm/shed/interaction-l61.json",
+   "interaction_sha256": "58dd37caa4c7c42253747e625f862bc84ecfa3fd3d469d44394079be409e5eed",
+   "source": "l60/production/h-market-farm/shed/production-l60.json",
+   "corrections": 2,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/h-market-farm/shed"
+  },
+  {
+   "type": "bm-program/h-greenhouses/gh1",
+   "type_id": "bmt:bm-program/h-greenhouses/gh1@fa36007c5534",
+   "instances": [
+    "bm-program/h-greenhouses/gh1"
+   ],
+   "alternative": null,
+   "production_l61": "production/h-market-farm/gh1/production-l61.json",
+   "sha256": "4e537a1757a2764453ff6d767d896e567c64d1178b3f4e3cadf802e3c48651dd",
+   "interaction": "production/h-market-farm/gh1/interaction-l61.json",
+   "interaction_sha256": "5c18b88badf28683bd1a9185a997a379943750f3448ea4f2f4d1fdb04c608d2e",
+   "source": "l60/production/h-market-farm/gh1/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/h-market-farm/gh1"
+  },
+  {
+   "type": "bm-program/h-greenhouses/gh2",
+   "type_id": "bmt:bm-program/h-greenhouses/gh2@f793c4772d48",
+   "instances": [
+    "bm-program/h-greenhouses/gh2"
+   ],
+   "alternative": null,
+   "production_l61": "production/h-market-farm/gh2/production-l61.json",
+   "sha256": "4f0adafdc9c3fb5be4f1975af03f0f1e23c8324de44a9aab7a6cb4204a913522",
+   "interaction": "production/h-market-farm/gh2/interaction-l61.json",
+   "interaction_sha256": "731d78d88f76fb4e48cbc74337bad532a9dde94be4a02f28661c3271c5cb5aca",
+   "source": "l60/production/h-market-farm/gh2/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/h-market-farm/gh2"
+  },
+  {
+   "type": "bm-program/h-greenhouses/gh3",
+   "type_id": "bmt:bm-program/h-greenhouses/gh3@ab838b4fb3be",
+   "instances": [
+    "bm-program/h-greenhouses/gh3"
+   ],
+   "alternative": null,
+   "production_l61": "production/h-market-farm/gh3/production-l61.json",
+   "sha256": "7ab6663a3816050174023ef29573125282f04633dd53d859c4edf9c192de93b7",
+   "interaction": "production/h-market-farm/gh3/interaction-l61.json",
+   "interaction_sha256": "3b5292a7da7d10dda72ee48e8d5f36a21dbfcf7a7e4e140bd3ba8c607ab7c328",
+   "source": "l60/production/h-market-farm/gh3/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/h-market-farm/gh3"
+  },
+  {
+   "type": "bm-program/i-farmworker-homes/home1",
+   "type_id": "bmt:bm-program/i-farmworker-homes/home1@1173b646e850",
+   "instances": [
+    "bm-program/i-farmworker-homes/home1",
+    "bm-program/i-farmworker-homes/home2"
+   ],
+   "alternative": null,
+   "production_l61": "production/i-farmworker-homes/home1/production-l61.json",
+   "sha256": "9b3fe3d198d1a91da63f02ea309757f5b44e10a7aa91ea83ef1749c05cf3acad",
+   "interaction": "production/i-farmworker-homes/home1/interaction-l61.json",
+   "interaction_sha256": "4b08306084f5c02b23d806667b73f3299aaef1f48e9822ec7b7bfbfee161d4fb",
+   "source": "l60/production/i-farmworker-homes/home1/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/i-farmworker-homes/home1"
+  },
+  {
+   "type": "bm-program/i-farmworker-homes/home3",
+   "type_id": "bmt:bm-program/i-farmworker-homes/home3@77e6e27d6629",
+   "instances": [
+    "bm-program/i-farmworker-homes/home3",
+    "bm-program/i-farmworker-homes/home4"
+   ],
+   "alternative": null,
+   "production_l61": "production/i-farmworker-homes/home3/production-l61.json",
+   "sha256": "5329686fb526dc645517feadfe85f38e8287c6df08b262f46a4a4e70d0d394af",
+   "interaction": "production/i-farmworker-homes/home3/interaction-l61.json",
+   "interaction_sha256": "fccbd202adb6749ba42429da172db96b937b6c19d85f715cd18592e23e0e0e03",
+   "source": "l60/production/i-farmworker-homes/home3/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/i-farmworker-homes/home3"
+  },
+  {
+   "type": "bm-program/i-farmworker-homes/shared",
+   "type_id": "bmt:bm-program/i-farmworker-homes/shared@5a92ca92af1f",
+   "instances": [
+    "bm-program/i-farmworker-homes/shared"
+   ],
+   "alternative": null,
+   "production_l61": "production/i-farmworker-homes/shared/production-l61.json",
+   "sha256": "8f26343388573bc28865ab88d3f985e2400f5f9735f17b02d3ea6e7d9ee5e416",
+   "interaction": "production/i-farmworker-homes/shared/interaction-l61.json",
+   "interaction_sha256": "1478754cd6c9e28fd88540dd79dff26b072566a7c35b1e628ba70216a00e6202",
+   "source": "l60/production/i-farmworker-homes/shared/production-l60.json",
+   "corrections": 3,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/i-farmworker-homes/shared"
+  },
+  {
+   "type": "bm-program/n-private-stable/stable",
+   "type_id": "bmt:bm-program/n-private-stable/stable@c3242a26c3ea",
+   "instances": [
+    "bm-program/n-private-stable/stable"
+   ],
+   "alternative": null,
+   "production_l61": "production/n-private-stable/stable/production-l61.json",
+   "sha256": "fd91aeabbf677bab6ba5be0117058767af1909673ed3adfc6dce4cbfd9b9d152",
+   "interaction": "production/n-private-stable/stable/interaction-l61.json",
+   "interaction_sha256": "52d4e9da64b0ba3bdb1963d657aef68d5a8d4815061297536d3042b3d219ddfe",
+   "source": "l60/production/n-private-stable/stable/production-l60.json",
+   "corrections": 6,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/n-private-stable/stable"
+  },
+  {
+   "type": "bm-program/n-private-stable/hay-barn",
+   "type_id": "bmt:bm-program/n-private-stable/hay-barn@80806c03451e",
+   "instances": [
+    "bm-program/n-private-stable/hay-barn"
+   ],
+   "alternative": null,
+   "production_l61": "production/n-private-stable/hay-barn/production-l61.json",
+   "sha256": "753880e77ba8a92c9315915b7518565ba6586dab4d45aef8305d117b70c3bf6a",
+   "interaction": "production/n-private-stable/hay-barn/interaction-l61.json",
+   "interaction_sha256": "01952ed8319b6ff47506e7643aeafb545e9875f8c5103f7d0c69bb52fb28f6e5",
+   "source": "l60/production/n-private-stable/hay-barn/production-l60.json",
+   "corrections": 1,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/n-private-stable/hay-barn"
+  },
+  {
+   "type": "bm-program/k-accessory-energy/enclosure",
+   "type_id": "bmt:bm-program/k-accessory-energy/enclosure@bc5c1a0d702c",
+   "instances": [
+    "bm-program/k-accessory-energy/enclosure"
+   ],
+   "alternative": null,
+   "production_l61": "production/k-accessory-energy/enclosure/production-l61.json",
+   "sha256": "d21ea68611378e94f901a3905982247138c22346a804f7505765ff69694400d4",
+   "interaction": "production/k-accessory-energy/enclosure/interaction-l61.json",
+   "interaction_sha256": "a158828a073a14fdcc70a2462abfa10dfda0a2c9ee5b7a7cf264d9bb29b4297b",
+   "source": "l60/production/k-accessory-energy/enclosure/production-l60.json",
+   "corrections": 2,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/k-accessory-energy/enclosure"
+  },
+  {
+   "type": "bm-program/r-trails-and-stations/station",
+   "type_id": "bmt:bm-program/r-trails-and-stations/station@d7430a8d2b9d",
+   "instances": [
+    "bm-program/r-trails-and-stations/station"
+   ],
+   "alternative": null,
+   "production_l61": "production/r-trails-and-stations/station/production-l61.json",
+   "sha256": "b0c655959449b5fd716807ab85d43d6d5ad4081c0b73a9c4adda4eaac1add16f",
+   "interaction": "production/r-trails-and-stations/station/interaction-l61.json",
+   "interaction_sha256": "db5dfad70fe5c2815b8523a71b2adf8066256b495cf9d578d5e06dfec56d36ca",
+   "source": "l60/production/r-trails-and-stations/station/production-l60.json",
+   "corrections": 2,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/r-trails-and-stations/station"
+  },
+  {
+   "type": "bm-program/c-retreat/lodge",
+   "type_id": "bmt:bm-program/c-retreat/lodge@f69dc98fb92a",
+   "instances": [
+    "bm-program/c-retreat/lodge"
+   ],
+   "alternative": null,
+   "production_l61": "production/c-retreat/lodge/production-l61.json",
+   "sha256": "813958ed5f68b85567ce914b821e5d9042bc298b9c5ada2f164273687f80f796",
+   "interaction": "production/c-retreat/lodge/interaction-l61.json",
+   "interaction_sha256": "61b17f1bce95fe052473a309a1dabee19c5088b5e3d2919bc437ebf27ac2346e",
+   "source": "l60/production/c-retreat/lodge/production-l60.json",
+   "corrections": 5,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/c-retreat/lodge"
+  },
+  {
+   "type": "bm-program/c-retreat/spa",
+   "type_id": "bmt:bm-program/c-retreat/spa@e6e87ee51c74",
+   "instances": [
+    "bm-program/c-retreat/spa"
+   ],
+   "alternative": null,
+   "production_l61": "production/c-retreat/spa/production-l61.json",
+   "sha256": "9d1a8a7ae8aeaebdcdd7ff4efd2d31cc43aa2e4b983ff4a1fd74c015c5a4a3ad",
+   "interaction": "production/c-retreat/spa/interaction-l61.json",
+   "interaction_sha256": "1f9388bafa9bb626a2030b05230fe7c0bcf957ef7213e337da3707c44386223b",
+   "source": "l60/production/c-retreat/spa/production-l60.json",
+   "corrections": 5,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/c-retreat/spa"
+  },
+  {
+   "type": "bm-program/c-retreat/cabin01",
+   "type_id": "bmt:bm-program/c-retreat/cabin01@14a5a3b24483",
+   "instances": [
+    "bm-program/c-retreat/cabin01",
+    "bm-program/c-retreat/cabin02",
+    "bm-program/c-retreat/cabin03",
+    "bm-program/c-retreat/cabin04",
+    "bm-program/c-retreat/cabin05",
+    "bm-program/c-retreat/cabin06",
+    "bm-program/c-retreat/cabin07",
+    "bm-program/c-retreat/cabin08",
+    "bm-program/c-retreat/cabin09",
+    "bm-program/c-retreat/cabin10",
+    "bm-program/c-retreat/cabin11",
+    "bm-program/c-retreat/cabin12"
+   ],
+   "alternative": null,
+   "production_l61": "production/c-retreat/cabin01/production-l61.json",
+   "sha256": "5fea689aa95aeac604c4a35c78b92ff26f67b6bd914d39dba96f02d3559d266a",
+   "interaction": "production/c-retreat/cabin01/interaction-l61.json",
+   "interaction_sha256": "85cb895e4839214cad29a7c16e7d200a9de82edc79bf09d4098d1cf7a1681233",
+   "source": "l60/production/c-retreat/cabin01/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/c-retreat/cabin01"
+  },
+  {
+   "type": "bm-program/c-retreat/lodge-r1@LG-R1",
+   "type_id": "bmt:bm-program/c-retreat/lodge-r1@b47f1d8a83d3",
+   "instances": [
+    "bm-program/c-retreat/lodge-r1"
+   ],
+   "alternative": "LG-R1",
+   "production_l61": "production/c-retreat/lodge-r1/production-l61.json",
+   "sha256": "c615c166182bbba7f075f0cfe40f9202b2fb8c4de246a3619a5452f1420dd8e6",
+   "interaction": "production/c-retreat/lodge-r1/interaction-l61.json",
+   "interaction_sha256": "3eb0e55f13a4886660c171a84906506dd049052c520c682c8fa2b06bc726b35a",
+   "source": "l60/production/c-retreat/lodge-r1/production-l60.json",
+   "corrections": 5,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/c-retreat/lodge-r1"
+  },
+  {
+   "type": "bm-program/d-healing/kitchen-hall",
+   "type_id": "bmt:bm-program/d-healing/kitchen-hall@029e3a36fad7",
+   "instances": [
+    "bm-program/d-healing/kitchen-hall"
+   ],
+   "alternative": null,
+   "production_l61": "production/d-healing/kitchen-hall/production-l61.json",
+   "sha256": "c3049b45139c2920afcdbd721edd6a216c9a7f426e6cc7dd930d95ff2b2aa01f",
+   "interaction": "production/d-healing/kitchen-hall/interaction-l61.json",
+   "interaction_sha256": "838c80129b6b58b522d7094de6629af979eb4e6aa3037043b1603763bde353c3",
+   "source": "l60/production/d-healing/kitchen-hall/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/d-healing/kitchen-hall"
+  },
+  {
+   "type": "bm-program/d-healing/pav1",
+   "type_id": "bmt:bm-program/d-healing/pav1@f29a3a931437",
+   "instances": [
+    "bm-program/d-healing/pav1",
+    "bm-program/d-healing/pav2",
+    "bm-program/d-healing/pav3"
+   ],
+   "alternative": null,
+   "production_l61": "production/d-healing/pav1/production-l61.json",
+   "sha256": "02b663fbaa8823f25c93b63bdeef32fba381d057f20d8d9a37843b7399e46e17",
+   "interaction": "production/d-healing/pav1/interaction-l61.json",
+   "interaction_sha256": "5621a4ee0c7031668cad1284b674caec4a169482973bde22d6875dc56463b6d4",
+   "source": "l60/production/d-healing/pav1/production-l60.json",
+   "corrections": 5,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/d-healing/pav1"
+  },
+  {
+   "type": "bm-program/e-retreat/hall",
+   "type_id": "bmt:bm-program/e-retreat/hall@df2d0b0a616a",
+   "instances": [
+    "bm-program/e-retreat/hall"
+   ],
+   "alternative": null,
+   "production_l61": "production/e-retreat/hall/production-l61.json",
+   "sha256": "a2d4121b94037b04cf94099dcdad9ce6e40f840ab5491f021954e2f3e7ffe762",
+   "interaction": "production/e-retreat/hall/interaction-l61.json",
+   "interaction_sha256": "b377f39b1eae44283e2f39b40c8e04be0c16018795c8fcc8dbf6cffb40a6b165",
+   "source": "l60/production/e-retreat/hall/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/e-retreat/hall"
+  },
+  {
+   "type": "bm-program/e-retreat/cabin01",
+   "type_id": "bmt:bm-program/e-retreat/cabin01@14a5a3b24483",
+   "instances": [
+    "bm-program/e-retreat/cabin01",
+    "bm-program/e-retreat/cabin02",
+    "bm-program/e-retreat/cabin03",
+    "bm-program/e-retreat/cabin04",
+    "bm-program/e-retreat/cabin05",
+    "bm-program/e-retreat/cabin06"
+   ],
+   "alternative": null,
+   "production_l61": "production/e-retreat/cabin01/production-l61.json",
+   "sha256": "8085fd3a00524e792078f3a85007ca64c007e58ed2fe17c6cf55edff87a0e753",
+   "interaction": "production/e-retreat/cabin01/interaction-l61.json",
+   "interaction_sha256": "1a06834b7911ffdd9bdeb3025a0cc5452cbe3cc443493c8caa307e383f4b70b6",
+   "source": "l60/production/e-retreat/cabin01/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/e-retreat/cabin01"
+  },
+  {
+   "type": "bm-program/f-majestic/stage-b",
+   "type_id": "bmt:bm-program/f-majestic/stage-b@b673efeeaf17",
+   "instances": [
+    "bm-program/f-majestic/stage-b"
+   ],
+   "alternative": null,
+   "production_l61": "production/f-majestic/stage-b/production-l61.json",
+   "sha256": "5d2d359ebe519f293a4503f8f9bf888476742cc81cd9c90ac77fdbc6134f3a7e",
+   "interaction": "production/f-majestic/stage-b/interaction-l61.json",
+   "interaction_sha256": "5778a77c3776dedb49f01ffa5836bf413a84b9706128c389c071493c6c495d6f",
+   "source": "l60/production/f-majestic/stage-b/production-l60.json",
+   "corrections": 1,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/f-majestic/stage-b"
+  },
+  {
+   "type": "bm-program/f-majestic/support",
+   "type_id": "bmt:bm-program/f-majestic/support@8b0411ab9235",
+   "instances": [
+    "bm-program/f-majestic/support"
+   ],
+   "alternative": null,
+   "production_l61": "production/f-majestic/support/production-l61.json",
+   "sha256": "65ff7a7ad7a0c4b010a123fbee5ba759486627d77dd0cc68048b9779e2943ca6",
+   "interaction": "production/f-majestic/support/interaction-l61.json",
+   "interaction_sha256": "6b4da9ae271d3512a97d0ac3a7516293fe976ea3ef879116e9b9bb71c67a2021",
+   "source": "l60/production/f-majestic/support/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/f-majestic/support"
+  },
+  {
+   "type": "bm-program/j-partner/hall",
+   "type_id": "bmt:bm-program/j-partner/hall@647493eed098",
+   "instances": [
+    "bm-program/j-partner/hall"
+   ],
+   "alternative": null,
+   "production_l61": "production/j-partner/hall/production-l61.json",
+   "sha256": "7cb3f66d966dd399a460f28737a080d57bc423fdbbae504e337dc1dd96ff5cd9",
+   "interaction": "production/j-partner/hall/interaction-l61.json",
+   "interaction_sha256": "8aed7aae3d57117bc4a8569d802952188b73d778ae0c5315563e2de3898485b1",
+   "source": "l60/production/j-partner/hall/production-l60.json",
+   "corrections": 6,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/j-partner/hall"
+  },
+  {
+   "type": "bm-program/l-arrival/visitor",
+   "type_id": "bmt:bm-program/l-arrival/visitor@13ab42000d90",
+   "instances": [
+    "bm-program/l-arrival/visitor"
+   ],
+   "alternative": null,
+   "production_l61": "production/l-arrival/visitor/production-l61.json",
+   "sha256": "9d5b715b338081acbf91def66ea9858101c185bf50d10697640cd278305391ec",
+   "interaction": "production/l-arrival/visitor/interaction-l61.json",
+   "interaction_sha256": "899ab0c375b77b70310a3611dad6978e8989a4d6c9567198f76dab07084bfd4a",
+   "source": "l60/production/l-arrival/visitor/production-l60.json",
+   "corrections": 5,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/l-arrival/visitor"
+  },
+  {
+   "type": "bm-program/m-chalets/chalet",
+   "type_id": "bmt:bm-program/m-chalets/chalet@f41f7b1fe9ac",
+   "instances": [
+    "bm-program/m-chalets/chalet"
+   ],
+   "alternative": null,
+   "production_l61": "production/m-chalets/chalet/production-l61.json",
+   "sha256": "3e49c8964c21f26068faf9ad69b6f46e14707169a9e7d6bb23940fd2d98c56e5",
+   "interaction": "production/m-chalets/chalet/interaction-l61.json",
+   "interaction_sha256": "629fc18a84018aef3caafb14fe7a30c8b667368c0f8adc1646040125ca39f96a",
+   "source": "l60/production/m-chalets/chalet/production-l60.json",
+   "corrections": 7,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/m-chalets/chalet"
+  },
+  {
+   "type": "bm-program/b-pods/pod",
+   "type_id": "bmt:bm-program/b-pods/pod@6aafb54d423e",
+   "instances": [
+    "bm-program/b-pods/pod"
+   ],
+   "alternative": null,
+   "production_l61": "production/b-pods/pod/production-l61.json",
+   "sha256": "a2f0f85974350f178244d93b6a7f9a7b53ef40cad6d0a11a8b10d85f898c2492",
+   "interaction": "production/b-pods/pod/interaction-l61.json",
+   "interaction_sha256": "be7663299de7d578272a6391edaceb13bf50b049e4af89ef2ae36b7c424054ca",
+   "source": "l60/production/b-pods/pod/production-l60.json",
+   "corrections": 2,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/b-pods/pod"
+  },
+  {
+   "type": "bm-program/n-equestrian/arena",
+   "type_id": "bmt:bm-program/n-equestrian/arena@5e64e3206694",
+   "instances": [
+    "bm-program/n-equestrian/arena"
+   ],
+   "alternative": null,
+   "production_l61": "production/n-equestrian/arena/production-l61.json",
+   "sha256": "4cda8f34bbba52d1d87c1266b882086e9a13ac3bb3dc25998a5a5d60c4c8dfaf",
+   "interaction": "production/n-equestrian/arena/interaction-l61.json",
+   "interaction_sha256": "4249997f5357f92735f7c3306366a89f4c9ca8c44ab4a925f55dd8be5b51274d",
+   "source": "l60/production/n-equestrian/arena/production-l60.json",
+   "corrections": 3,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/n-equestrian/arena"
+  },
+  {
+   "type": "bm-program/o-water/boathouse",
+   "type_id": "bmt:bm-program/o-water/boathouse@cd9dc58dab18",
+   "instances": [
+    "bm-program/o-water/boathouse"
+   ],
+   "alternative": null,
+   "production_l61": "production/o-water/boathouse/production-l61.json",
+   "sha256": "46dcec9ee1d8918c446ee68dc1337bd68bfe71fd56cd406bfa2bd9764ca08a4a",
+   "interaction": "production/o-water/boathouse/interaction-l61.json",
+   "interaction_sha256": "996e427e1dcfebe07ccf12668400fb9dee74608f50e689151d70a332eab24b0a",
+   "source": "l60/production/o-water/boathouse/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/o-water/boathouse"
+  },
+  {
+   "type": "bm-program/p-gardens/pavilion",
+   "type_id": "bmt:bm-program/p-gardens/pavilion@90f6949e5045",
+   "instances": [
+    "bm-program/p-gardens/pavilion"
+   ],
+   "alternative": null,
+   "production_l61": "production/p-gardens/pavilion/production-l61.json",
+   "sha256": "ad0b92a90ccdaa794c26944e78197ccc499f1fc8251dcad6db06cec67f262b92",
+   "interaction": "production/p-gardens/pavilion/interaction-l61.json",
+   "interaction_sha256": "09f2d126abf0423c41e525cf5cfc7601424575b6ce5ef2fcb08c24cc220b3c16",
+   "source": "l60/production/p-gardens/pavilion/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/p-gardens/pavilion"
+  },
+  {
+   "type": "bm-program/p-gardens/gh1",
+   "type_id": "bmt:bm-program/p-gardens/gh1@3ddf1ba5d362",
+   "instances": [
+    "bm-program/p-gardens/gh1"
+   ],
+   "alternative": null,
+   "production_l61": "production/p-gardens/gh1/production-l61.json",
+   "sha256": "0cd6150e351b4410ea6a07fbbdb04479e6a1920ee3814bc227e05640c11e4f6e",
+   "interaction": "production/p-gardens/gh1/interaction-l61.json",
+   "interaction_sha256": "761e09074b2b875f9521b46ebb20455b9b6456550b8f08b94bb95972dc364e2c",
+   "source": "l60/production/p-gardens/gh1/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/p-gardens/gh1"
+  },
+  {
+   "type": "bm-program/p-gardens/gh2",
+   "type_id": "bmt:bm-program/p-gardens/gh2@3ff0834cb902",
+   "instances": [
+    "bm-program/p-gardens/gh2"
+   ],
+   "alternative": null,
+   "production_l61": "production/p-gardens/gh2/production-l61.json",
+   "sha256": "74cd3d62b7cff4470204d024e63595b9e396f43ef7b3a0e5cfe271a8bdc59268",
+   "interaction": "production/p-gardens/gh2/interaction-l61.json",
+   "interaction_sha256": "587ff41311bb09fabb8401c1ac8132ae1d0ffcaddf18e2930d3fd329de580fa7",
+   "source": "l60/production/p-gardens/gh2/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/p-gardens/gh2"
+  },
+  {
+   "type": "bm-program/q-research/shed",
+   "type_id": "bmt:bm-program/q-research/shed@020d7e321268",
+   "instances": [
+    "bm-program/q-research/shed"
+   ],
+   "alternative": null,
+   "production_l61": "production/q-research/shed/production-l61.json",
+   "sha256": "c3eccd0e34c83e5a9471fe8c0b41fe175f8ad96a4b86697b61acf564cf8ade47",
+   "interaction": "production/q-research/shed/interaction-l61.json",
+   "interaction_sha256": "6fa91f53f3263ace60fcca6ea4170dd92cf472fd7f490f07cd663bff3074f0d6",
+   "source": "l60/production/q-research/shed/production-l60.json",
+   "corrections": 4,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/q-research/shed"
+  },
+  {
+   "type": "bm-program/k-energy/hub",
+   "type_id": "bmt:bm-program/k-energy/hub@a2c07e12bce3",
+   "instances": [
+    "bm-program/k-energy/hub"
+   ],
+   "alternative": null,
+   "production_l61": "production/k-energy-hub/hub/production-l61.json",
+   "sha256": "3900ae0a02def06b2ed52238008c1a6d27e9545d11e25928e5643000674e27e1",
+   "interaction": "production/k-energy-hub/hub/interaction-l61.json",
+   "interaction_sha256": "2bcd351a69eda882e745dbea1fbdeab3f30d37de718f83290f8500e71e461d6c",
+   "source": "l60/production/k-energy-hub/hub/production-l60.json",
+   "corrections": 1,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/k-energy-hub/hub"
+  },
+  {
+   "type": "bm-l58/meditation/pavilion",
+   "type_id": "bmt:bm-l58/meditation/pavilion@6a9b49c47b1d",
+   "instances": [
+    "bm-l58/meditation/pavilion"
+   ],
+   "alternative": null,
+   "production_l61": "production/meditation/pavilion/production-l61.json",
+   "sha256": "5c9c0fdf00398701becc184dd20b9080dafdd9c578f27638eab04ac40a192a7d",
+   "interaction": "production/meditation/pavilion/interaction-l61.json",
+   "interaction_sha256": "e6411effabe53fff506267efe07dbdfa32fc779fa97e60b9daecbff40edafbbb",
+   "source": "l60/production/meditation/pavilion/production-l60.json",
+   "corrections": 1,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/meditation/pavilion"
+  },
+  {
+   "type": "bm-l58/healing/cluster",
+   "type_id": "bmt:bm-l58/healing/cluster@b6ae223fe955",
+   "instances": [
+    "bm-l58/healing/cluster"
+   ],
+   "alternative": null,
+   "production_l61": "production/healing/cluster/production-l61.json",
+   "sha256": "2f33e5f20314beb7dbbccf951764fc69fda8c8ccc1c194dc5dae83b0ca31e56d",
+   "interaction": "production/healing/cluster/interaction-l61.json",
+   "interaction_sha256": "4df103c4e0cbb0234a73260119536b2ac496f02e29de7cb736c0e8b5dd513e13",
+   "source": "l60/production/healing/cluster/production-l60.json",
+   "corrections": 1,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/healing/cluster"
+  },
+  {
+   "type": "bm-l58/council/house",
+   "type_id": "bmt:bm-l58/council/house@013606a7a113",
+   "instances": [
+    "bm-l58/council/house"
+   ],
+   "alternative": null,
+   "production_l61": "production/council/production-l61.json",
+   "sha256": "2e0ec9f45e0f2832358b126435e2fe0c741ffdce77e66c203f11eb5d5d8afb2d",
+   "interaction": "production/council/interaction-l61.json",
+   "interaction_sha256": "0489febdee92c2b69cc92db3312842184c9a6339947b88cb45103b4b5180972e",
+   "source": "l60/production/council/house/production-l60.json",
+   "corrections": 1,
+   "geometry_errors": 0,
+   "drawings": "drawings/buildings/council"
+  }
+ ],
+ "landscapes": [
+  {
+   "id": "bm-l61/landscape/aqua-sanctuary",
+   "file": "drawings/aqua-sanctuary/production-landscape-l61.json",
+   "sha256": "76378d7424527412697d94d8be1e7f2ada04c88d7ae20d07bc36ba258ac82d49",
+   "buildings": [
+    "bm-l60/estate/aqua-sanctuary"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/b-pods",
+   "file": "drawings/b-pods/production-landscape-l61.json",
+   "sha256": "8ea594ff9db7641faae26c372abd4951437e8cac1ce386c7bc9f35a918e8b80e",
+   "buildings": [
+    "bm-program/b-pods/pod"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/c-retreat",
+   "file": "drawings/c-retreat/production-landscape-l61.json",
+   "sha256": "4a4f29d8b666bc8767732275de57b7e1c56f8798b5aad8de078129656be6a729",
+   "buildings": [
+    "bm-program/c-retreat/lodge",
+    "bm-program/c-retreat/spa",
+    "bm-program/c-retreat/cabin01",
+    "bm-program/c-retreat/cabin02",
+    "bm-program/c-retreat/cabin03",
+    "bm-program/c-retreat/cabin04",
+    "bm-program/c-retreat/cabin05",
+    "bm-program/c-retreat/cabin06",
+    "bm-program/c-retreat/cabin07",
+    "bm-program/c-retreat/cabin08",
+    "bm-program/c-retreat/cabin09",
+    "bm-program/c-retreat/cabin10",
+    "bm-program/c-retreat/cabin11",
+    "bm-program/c-retreat/cabin12"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/council",
+   "file": "drawings/council/production-landscape-l61.json",
+   "sha256": "586b639c8f48032f6b5bd47036bb4830c2bd27d902a54e768808b9b555978463",
+   "buildings": [
+    "bm-l58/council/house"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/crystal-light-residence",
+   "file": "drawings/crystal-light-residence/production-landscape-l61.json",
+   "sha256": "34e52f642270dc4a2c28d2d3b25ef5a97c08659893571df8cf51e8cf0e2bdfe3",
+   "buildings": [
+    "bm-l60/estate/crystal-light-residence"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/d-healing",
+   "file": "drawings/d-healing/production-landscape-l61.json",
+   "sha256": "8262d297eec737757cc4a05d63fe8fa67e9c39871d6650a20bef1d5d7710a1f2",
+   "buildings": [
+    "bm-program/d-healing/kitchen-hall",
+    "bm-program/d-healing/pav1",
+    "bm-program/d-healing/pav2",
+    "bm-program/d-healing/pav3"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/e-retreat",
+   "file": "drawings/e-retreat/production-landscape-l61.json",
+   "sha256": "3ba02da11bad626c0756a7cf6b6676533f83c9febd8b6ce07567e9c771371765",
+   "buildings": [
+    "bm-program/e-retreat/hall",
+    "bm-program/e-retreat/cabin01",
+    "bm-program/e-retreat/cabin02",
+    "bm-program/e-retreat/cabin03"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/earth-sanctuary",
+   "file": "drawings/earth-sanctuary/production-landscape-l61.json",
+   "sha256": "020f1e76015a5e92a7e1a3a8b318cb9441b9fd9aff533823625ac911b7806908",
+   "buildings": [
+    "bm-l60/estate/earth-sanctuary"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/forest-sanctuary",
+   "file": "drawings/forest-sanctuary/production-landscape-l61.json",
+   "sha256": "08aa787dd1c8b26802c83479010494f4444fc107170e6901a9f2e29a4151fa80",
+   "buildings": [
+    "bm-l60/estate/forest-sanctuary"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/golden-solar-estate",
+   "file": "drawings/golden-solar-estate/production-landscape-l61.json",
+   "sha256": "943201a5436baff85b0e33fa0a77b6bd7345f18c2201c81b5291cceb904e2e8d",
+   "buildings": [
+    "bm-l60/estate/golden-solar-estate"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/h-market-farm",
+   "file": "drawings/h-market-farm/production-landscape-l61.json",
+   "sha256": "443ab7c6242241440cceff16c97389e6c3702e06d35341830e805a31a6eae1b8",
+   "buildings": [
+    "bm-program/h-market-barn/barn",
+    "bm-program/h-packing/shed",
+    "bm-program/h-greenhouses/gh1",
+    "bm-program/h-greenhouses/gh2",
+    "bm-program/h-greenhouses/gh3"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/healing",
+   "file": "drawings/healing/production-landscape-l61.json",
+   "sha256": "0e591d6f97891c7874e3628f2b1e4d70667197a5370ae6acd60f23a861c9480d",
+   "buildings": [
+    "bm-l58/healing/cluster"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/i-farmworker-homes",
+   "file": "drawings/i-farmworker-homes/production-landscape-l61.json",
+   "sha256": "8a66ad0040a3822c69dd9cf8d69b84fdfe85ac1d2369c01846dc15168cb5c5ae",
+   "buildings": [
+    "bm-program/i-farmworker-homes/home1",
+    "bm-program/i-farmworker-homes/home2",
+    "bm-program/i-farmworker-homes/home3",
+    "bm-program/i-farmworker-homes/home4",
+    "bm-program/i-farmworker-homes/shared"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/j-partner",
+   "file": "drawings/j-partner/production-landscape-l61.json",
+   "sha256": "a99836bde16dabc0127e1f9cc3ad20bf0fa3370fd81aad244522b33dd4b88dc2",
+   "buildings": [
+    "bm-program/j-partner/hall"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/l-arrival",
+   "file": "drawings/l-arrival/production-landscape-l61.json",
+   "sha256": "8ac0bfaea610b59af4778acd50698f9fe0f304bbcb5ba31227da4be384e113e4",
+   "buildings": [
+    "bm-program/l-arrival/visitor"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/l-farm-stand",
+   "file": "drawings/l-farm-stand/production-landscape-l61.json",
+   "sha256": "fba7f621fa1a2a14a25e0095832de5c680a2898d5f20043eed7d7b39560c80b2",
+   "buildings": [
+    "bm-program/l-farm-stand/stand"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/lemuria-signature-estate",
+   "file": "drawings/lemuria-signature-estate/production-landscape-l61.json",
+   "sha256": "f69cd87654de849405d822489f67e7d51c493e0b1819438a953c0f86d2ef1be1",
+   "buildings": [
+    "bm-l60/estate/lemuria-signature-estate"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/m-chalets",
+   "file": "drawings/m-chalets/production-landscape-l61.json",
+   "sha256": "79705fcd6574b35c25a14c339a0d874b0ed67088ab32a59ad0031a9d2eaa03e4",
+   "buildings": [
+    "bm-program/m-chalets/chalet"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/meditation",
+   "file": "drawings/meditation/production-landscape-l61.json",
+   "sha256": "94ae951eb31a186c2378ff0d755f386b8d595ea7e05240b100193cfe49b45326",
+   "buildings": [
+    "bm-l58/meditation/pavilion"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/mountain-panorama",
+   "file": "drawings/mountain-panorama/production-landscape-l61.json",
+   "sha256": "e04e9c55bcc83a6c3a5baa1f02b6aefe159926d8889e2d03a88d95c49ae8906d",
+   "buildings": [
+    "bm-l60/estate/mountain-panorama"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/n-equestrian",
+   "file": "drawings/n-equestrian/production-landscape-l61.json",
+   "sha256": "f0f50d11aa84f94b61698504440085e4235ec976a2da6730e9bb5ac152785f84",
+   "buildings": [
+    "bm-program/n-equestrian/arena"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/n-private-stable",
+   "file": "drawings/n-private-stable/production-landscape-l61.json",
+   "sha256": "7431f65c3ddf4493442ff155ed3ca5573f15ad922efbc223646e1c54b8feb4ac",
+   "buildings": [
+    "bm-program/n-private-stable/stable",
+    "bm-program/n-private-stable/hay-barn"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/o-water",
+   "file": "drawings/o-water/production-landscape-l61.json",
+   "sha256": "bc9b82f11f4a01d216e7aaf48429e82780488a27bb0ba13f4b003793ff8b9834",
+   "buildings": [
+    "bm-program/o-water/boathouse"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/p-gardens",
+   "file": "drawings/p-gardens/production-landscape-l61.json",
+   "sha256": "b0a17794f82bc19506124356f4429cb621363d2f9f68470ca7a794e501e2fd18",
+   "buildings": [
+    "bm-program/p-gardens/pavilion",
+    "bm-program/p-gardens/gh1",
+    "bm-program/p-gardens/gh2"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/q-research",
+   "file": "drawings/q-research/production-landscape-l61.json",
+   "sha256": "a78d34b074387a6934119c62e3d4b99bfff5c155880b75088de31c1f126a4d90",
+   "buildings": [
+    "bm-program/q-research/shed"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/regenerative-garden-estate",
+   "file": "drawings/regenerative-garden-estate/production-landscape-l61.json",
+   "sha256": "9dde70b10f1004b30adc4996ba4c32b2e0172f84f3c7fe1a36e90e8e8a5ff882",
+   "buildings": [
+    "bm-l60/estate/regenerative-garden-estate"
+   ]
+  },
+  {
+   "id": "bm-l61/landscape/sacred-geometry-estate",
+   "file": "drawings/sacred-geometry-estate/production-landscape-l61.json",
+   "sha256": "a33af2e5eaac34647b53458cfe7cff27180f264ded51764cabb5c78c05a9f1cc",
+   "buildings": [
+    "bm-l60/estate/sacred-geometry-estate"
+   ]
+  }
+ ],
+ "worlds_walk": {
+  "worlds_commit": "810937c0d947f50cf0db3536dcc2997eae5dcb90",
+  "types": 47,
+  "rooms": 552,
+  "walked": 545,
+  "needs_multi_hop": 52,
+  "unreached": 5,
+  "stopped_short": 2,
+  "front_doors_open": 47
+ },
+ "requests": {
+  "L07": "guided route uses one stair; 52 rooms sit behind a landing and need a route that chains stairs (worlds-walk-l61.mts shows it with the existing functions)",
+  "L02": "no placement is requested; see identity-crosswalk-l61.json",
+  "L08": "start with one house; Sacred Geometry Estate and the council house have no open geometry errors, but founder authorisation (D2, D4, D9) comes first"
+ }
+}

@@ -1,0 +1,683 @@
+{
+ "schema": "bm-arch-concept/1",
+ "revision": "L63",
+ "asset_id": "L63-EV-01",
+ "name": "Rhombic Hex Cottage",
+ "category": "eco_village",
+ "category_label": "Eco-village and community housing",
+ "status": "CONCEPT DESIGN. Not placed, not permit-ready, not structurally certified, not engineered. For founder review and modelling only.",
+ "intended_function": "Compact one-bedroom home (52.6 m²) for singles, couples or elders.",
+ "summary": {
+  "gfa_m2": 52.6,
+  "covered_m2": 52.6,
+  "extent_m": [
+   8.99,
+   10.39
+  ],
+  "height_m": 5.15,
+  "levels": 1,
+  "rooms": 3,
+  "doors": 3,
+  "windows": 7,
+  "roof_m2": 70.1
+ },
+ "metric_dimensions": {
+  "extent_x_m": 8.99,
+  "extent_y_m": 10.39,
+  "top_of_structure_m": 5.15,
+  "levels": {
+   "0": 0.0
+  },
+  "wall_thickness_m": {
+   "exterior": 0.4,
+   "interior": 0.15
+  }
+ },
+ "sacred_geometry_construction": {
+  "logic": "A hexagon of side 4.5 m split into three 60° rhombi from its centre (the isometric cube figure). Each rhombus is 17.5 m²: living-kitchen, bedroom, bath and bunk. Every wall is a hexagon side or a radius.",
+  "parameters": {
+   "hex_side": {
+    "value": 4.5,
+    "unit": "m",
+    "why": ""
+   }
+  },
+  "construction": [
+   {
+    "kind": "circle",
+    "centre": [
+     0,
+     0
+    ],
+    "radius": 4.5
+   },
+   {
+    "kind": "line",
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     2.755455298081545e-16,
+     -4.5
+    ]
+   },
+   {
+    "kind": "line",
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     3.897114317029974,
+     2.2499999999999996
+    ]
+   },
+   {
+    "kind": "line",
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     -3.897114317029974,
+     2.2499999999999996
+    ]
+   }
+  ]
+ },
+ "floor_plan": {
+  "rooms": [
+   {
+    "id": "LIV",
+    "name": "Living and kitchen",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 2.9,
+    "area_m2": 17.54,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -4.5
+     ],
+     [
+      3.8971,
+      -2.25
+     ],
+     [
+      3.8971,
+      2.25
+     ]
+    ]
+   },
+   {
+    "id": "BED",
+    "name": "Bedroom",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 2.9,
+    "area_m2": 17.54,
+    "floor": "oak_floor",
+    "glazed": false,
+    "poly_m": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      3.8971,
+      2.25
+     ],
+     [
+      0.0,
+      4.5
+     ],
+     [
+      -3.8971,
+      2.25
+     ]
+    ]
+   },
+   {
+    "id": "BA",
+    "name": "Bath and bunk room",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 2.9,
+    "area_m2": 17.54,
+    "floor": "oak_floor",
+    "glazed": false,
+    "poly_m": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      -3.8971,
+      2.25
+     ],
+     [
+      -3.8971,
+      -2.25
+     ],
+     [
+      0.0,
+      -4.5
+     ]
+    ]
+   }
+  ],
+  "doors": [
+   {
+    "wall": 3,
+    "link": [
+     "BED",
+     "LIV"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 0,
+    "link": [
+     "BA",
+     "LIV"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 1,
+    "link": [
+     "LIV",
+     "out"
+    ],
+    "kind": "door",
+    "width_m": 1.0,
+    "head_m": 2.4
+   }
+  ],
+  "windows": [
+   {
+    "wall": 1,
+    "kind": "glazing",
+    "width_m": 1.25,
+    "sill_m": 0.0,
+    "head_m": 2.65
+   },
+   {
+    "wall": 1,
+    "kind": "glazing",
+    "width_m": 1.25,
+    "sill_m": 0.0,
+    "head_m": 2.65
+   },
+   {
+    "wall": 2,
+    "kind": "glazing",
+    "width_m": 3.9,
+    "sill_m": 0.0,
+    "head_m": 2.65
+   },
+   {
+    "wall": 4,
+    "kind": "window",
+    "width_m": 2.03,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 5,
+    "kind": "window",
+    "width_m": 2.03,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 7,
+    "kind": "window",
+    "width_m": 2.03,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 8,
+    "kind": "window",
+    "width_m": 2.03,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   }
+  ],
+  "walls": [
+   {
+    "p": [
+     0.0,
+     0.0
+    ],
+    "q": [
+     0.0,
+     -4.5
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 2.9,
+    "rooms": [
+     "LIV",
+     "BA"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     0.0,
+     -4.5
+    ],
+    "q": [
+     3.8971,
+     -2.25
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.9,
+    "rooms": [
+     "LIV"
+    ],
+    "openings": 3
+   },
+   {
+    "p": [
+     3.8971,
+     -2.25
+    ],
+    "q": [
+     3.8971,
+     2.25
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.9,
+    "rooms": [
+     "LIV"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     3.8971,
+     2.25
+    ],
+    "q": [
+     0.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 2.9,
+    "rooms": [
+     "LIV",
+     "BED"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     3.8971,
+     2.25
+    ],
+    "q": [
+     0.0,
+     4.5
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.9,
+    "rooms": [
+     "BED"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     0.0,
+     4.5
+    ],
+    "q": [
+     -3.8971,
+     2.25
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.9,
+    "rooms": [
+     "BED"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -3.8971,
+     2.25
+    ],
+    "q": [
+     0.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 2.9,
+    "rooms": [
+     "BED",
+     "BA"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -3.8971,
+     2.25
+    ],
+    "q": [
+     -3.8971,
+     -2.25
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.9,
+    "rooms": [
+     "BA"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -3.8971,
+     -2.25
+    ],
+    "q": [
+     0.0,
+     -4.5
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.9,
+    "rooms": [
+     "BA"
+    ],
+    "openings": 1
+   }
+  ]
+ },
+ "roofs": [
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      0.0,
+      -5.1928,
+      2.6
+     ],
+     [
+      4.4971,
+      -2.5964,
+      2.6
+     ],
+     [
+      0.0,
+      0.0,
+      5.15
+     ]
+    ],
+    [
+     [
+      4.4971,
+      -2.5964,
+      2.6
+     ],
+     [
+      4.4971,
+      2.5964,
+      2.6
+     ],
+     [
+      0.0,
+      0.0,
+      5.15
+     ]
+    ],
+    [
+     [
+      4.4971,
+      2.5964,
+      2.6
+     ],
+     [
+      0.0,
+      5.1928,
+      2.6
+     ],
+     [
+      0.0,
+      0.0,
+      5.15
+     ]
+    ],
+    [
+     [
+      0.0,
+      5.1928,
+      2.6
+     ],
+     [
+      -4.4971,
+      2.5964,
+      2.6
+     ],
+     [
+      0.0,
+      0.0,
+      5.15
+     ]
+    ],
+    [
+     [
+      -4.4971,
+      2.5964,
+      2.6
+     ],
+     [
+      -4.4971,
+      -2.5964,
+      2.6
+     ],
+     [
+      0.0,
+      0.0,
+      5.15
+     ]
+    ],
+    [
+     [
+      -4.4971,
+      -2.5964,
+      2.6
+     ],
+     [
+      0.0,
+      -5.1928,
+      2.6
+     ],
+     [
+      0.0,
+      0.0,
+      5.15
+     ]
+    ]
+   ],
+   "t": 0.25
+  }
+ ],
+ "exterior_design": "Lime-plastered straw-bale walls under a six-sided zinc roof with deep eaves; a single porch post at the entry.",
+ "interior_design": "Three equal rooms meeting at a central post; no corridor; the bath rhombus has a roll-in shower.",
+ "materials": [
+  {
+   "key": "lime",
+   "name": "Natural lime plaster, warm white",
+   "specification": "Three-coat natural hydraulic lime render NHL 3.5, mineral limewash finish"
+  },
+  {
+   "key": "cob",
+   "name": "Earth plaster over cob or straw bale",
+   "specification": "Clay-sand-straw earth plaster 30-40 mm over straw bale or cob; lime finish where exposed to driving rain"
+  },
+  {
+   "key": "zinc",
+   "name": "Standing-seam zinc roof",
+   "specification": "Pre-weathered zinc or Galvalume standing seam on class A underlayment, 25 mm seams at 430 mm"
+  },
+  {
+   "key": "glass",
+   "name": "Low-iron insulated glazing",
+   "specification": "Low-iron double or triple IGU, low-e, tempered or laminated as required; WUI: one pane tempered"
+  },
+  {
+   "key": "oak_floor",
+   "name": "Wide-plank white oak floor",
+   "specification": "FSC white oak 220 mm boards, oiled, on timber battens over insulated slab"
+  },
+  {
+   "key": "gravel",
+   "name": "Stabilised decomposed granite",
+   "specification": "Stabilised DG 75 mm on compacted base, firm and stable for wheelchairs, 2 % max cross fall"
+  }
+ ],
+ "landscape_relationship": "Each cottage gets a hexagonal kitchen-garden bed of the same side on its sunny face.",
+ "landscape_elements": {
+  "pools": [],
+  "trees": []
+ },
+ "structural_design_assumptions": "Straw bale infill in a timber frame, CRC Appendix AS path; prefabricated roof cassette. Concept assumptions only; not engineered.",
+ "environmental_strategy": [
+  "Sun: at 34.4° N the noon sun stands at 79° in June and 32° in December. A 0.9 m eave fully shades 2.4 m-tall south glass at summer noon and lets winter sun reach about 2 m into the room.",
+  "Glazing (window-to-wall by orientation): N 0.23, E 0.79, S 0.37, W 0.23. West glass should get external shading (screens or deciduous planting).",
+  "Rain: about 70 m² of roof; at roughly 500 mm a year (to be confirmed from site records) and 80 % capture that is about 28 m³ a year for a cistern (fire reserve first).",
+  "Ventilation: cross ventilation through opposite openings; high openings (lantern, clerestory or ridge) for stack ventilation on hot days.",
+  "Energy: all-electric with heat pumps, rooftop or ground-mounted PV on the microgrid (Energy & Tech Infrastructure), and battery storage; no gas.",
+  "Materials: low embodied carbon first (earth, timber, lime); local stone; no PVC cladding; non-combustible within 1.5 m of every wall.",
+  "Thermal mass: earth walls even out the large daily temperature swing of the valley; insulate where heated rooms face north."
+ ],
+ "glazing_by_orientation": {
+  "N": {
+   "wall_m2": 26.1,
+   "glazing_m2": 6.1,
+   "ratio": 0.23
+  },
+  "E": {
+   "wall_m2": 13.0,
+   "glazing_m2": 10.3,
+   "ratio": 0.79
+  },
+  "S": {
+   "wall_m2": 26.1,
+   "glazing_m2": 9.7,
+   "ratio": 0.37
+  },
+  "W": {
+   "wall_m2": 13.0,
+   "glazing_m2": 3.0,
+   "ratio": 0.23
+  }
+ },
+ "proposed_placement_status": "UNPLACED. Candidate program territory B - Earth Village Pods (program.geojson), for L02 to test against terrain, hazards, habitat, zoning and fire access. No parcel, coordinates or orientation are fixed; the drawings assume the front faces south.",
+ "candidate_territory": "B",
+ "accessibility": [
+  "Step-free arrival: finished floor at +0.00 with the surrounding grade at -0.15; the approach is graded at 1:20 or flatter, with a level 1.5 × 1.5 m landing outside each entrance and flush thresholds (13 mm max).",
+  "Door clear widths: 3 doors drawn, all ≥ 915 mm.",
+  "At least one bathroom on the entry level is planned for a 1.5 m turning circle and a roll-in shower; grab-bar blocking in all bathroom walls."
+ ],
+ "modeling_instructions_L08": [
+  "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+  "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+  "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+  "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+  "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+  "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+  "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+  "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+ ],
+ "regulatory_and_engineering_review": [
+  "Ventura County Non-Coastal Zoning Ordinance: the use must be permitted in the zone of the parcel finally chosen (OS, AE or RA zones occur on the ranch), with height, setbacks and lot coverage checked (see L60-D14 on the OS height standard).",
+  "California Building Standards Code, Title 24: CBC or CRC as applicable, Part 6 energy (Title 24 energy compliance), Part 11 CALGreen.",
+  "Wildland-urban interface: CBC Chapter 7A / CRC R337 ignition-resistant construction; the site pack maps a CAL FIRE Very High Fire Hazard Severity Zone (State Responsibility Area) on the ranch, to be confirmed for the chosen parcel. Defensible space zones 0 (0-1.5 m), 1 (to 9 m) and 2 (to 30 m).",
+  "Ventura County Fire: fire apparatus access, turnarounds and water supply for firefighting (see L59-D11).",
+  "Structural: licensed structural engineer for gravity and lateral design (Southern California is a high-seismic region; design category to be set by site class).",
+  "Geotechnical: soils report and slope stability; landslide deposits are mapped on parts of the ranch (pack hazards layer).",
+  "Water and wastewater: Ventura County Environmental Health for wells and onsite wastewater treatment (OWTS); rainwater and greywater systems to Title 24 Part 5 plumbing code.",
+  "CEQA environmental review for any discretionary permit; biological survey before siting (habitat layer); oak protection under the county tree ordinance (see L59-D12).",
+  "Outdoor lighting: shielded, warm-colour fixtures; check the county's Ojai Valley outdoor lighting rules (dark sky).",
+  "Earth plaster over straw bale or cob: CRC Appendix AS (straw bale) or AU (cob) as applicable."
+ ],
+ "deduplication": {
+  "nearest_registered": "Earth Village pods (concept 11)",
+  "why_distinct": "Rhombic hexagon one-bedroom type; different module and geometry from the cob pods.",
+  "nearest_by_shape": [
+   {
+    "type": "pavilion",
+    "distance": 0.364
+   },
+   {
+    "type": "cabin01",
+    "distance": 0.668
+   },
+   {
+    "type": "cabin01",
+    "distance": 0.668
+   }
+  ],
+  "shape": {
+   "gfa": 52.6,
+   "aspect": 1.15,
+   "compact": 0.907,
+   "rooms": 3
+  }
+ },
+ "cultural_provenance": "No protected cultural or religious form is used; geometry is general mathematics.",
+ "files": {
+  "glb": "model-l63.glb",
+  "dxf": "plan-l63.dxf",
+  "spec": "spec-l63.json",
+  "hero": "render-hero.jpg",
+  "interior": "render-interior.jpg",
+  "elev": "elevation-south.jpg"
+ }
+}

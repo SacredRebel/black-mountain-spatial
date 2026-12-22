@@ -1,0 +1,2218 @@
+{
+ "schema": "bm-arch-landscape/1",
+ "revision": "L61",
+ "id": "bm-l61/landscape/n-private-stable",
+ "name": "Private stable: yards, paddocks and hay barn",
+ "intent": "A working private stable: a paved forecourt and wash bay on the north, a gated turnout lane to three paddocks on the south and west, a manure compost yard and the hay barn kept apart on the east, and a visitor walk that looks over the paddock fence but never enters it.",
+ "authority": "independently authorised concept in concept-register-l58; unplaced",
+ "status": "concept design for review; not approved, placed, permitted or engineered",
+ "frame": "package or estate local, m, Z up, front = -Y; glTF = (x, z, -y); not georeferenced; level ground assumed",
+ "extent_m": [
+  -46,
+  -20,
+  48,
+  34
+ ],
+ "arrival_m": [
+  0,
+  -18,
+  0.0
+ ],
+ "buildings": [
+  {
+   "id": "bm-program/n-private-stable/stable",
+   "production": "l60/production/n-private-stable/stable/production-l60.json",
+   "offset_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bm-program/n-private-stable/hay-barn",
+   "production": "l60/production/n-private-stable/hay-barn/production-l60.json",
+   "offset_m": [
+    31.54,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "elements": [
+  {
+   "id": "LD-stable-D01",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     -5.278,
+     -7.2
+    ],
+    [
+     -1.978,
+     -7.2
+    ],
+    [
+     -1.978,
+     -8.8
+    ],
+    [
+     -5.278,
+     -8.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 5.28,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "LD-stable-D02",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     -1.978,
+     7.2
+    ],
+    [
+     -5.278,
+     7.2
+    ],
+    [
+     -5.278,
+     8.8
+    ],
+    [
+     -1.978,
+     8.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 5.28,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "LD-stable-D11",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     3.293,
+     -7.2
+    ],
+    [
+     5.423,
+     -7.2
+    ],
+    [
+     5.423,
+     -8.8
+    ],
+    [
+     3.293,
+     -8.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 3.41,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "LD-stable-D12",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     5.423,
+     7.2
+    ],
+    [
+     3.293,
+     7.2
+    ],
+    [
+     3.293,
+     8.8
+    ],
+    [
+     5.423,
+     8.8
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 3.41,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "LD-stable-D14",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     9.028,
+     -0.75
+    ],
+    [
+     9.028,
+     0.75
+    ],
+    [
+     10.628,
+     0.75
+    ],
+    [
+     10.628,
+     -0.75
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 2.4,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "LD-hay-barn-D01",
+   "kind": "paving",
+   "name": "Level landing",
+   "poly_m": [
+    [
+     30.79,
+     -5.0
+    ],
+    [
+     32.29,
+     -5.0
+    ],
+    [
+     32.29,
+     -6.6
+    ],
+    [
+     30.79,
+     -6.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "limestone-paving",
+   "auto": true,
+   "area_m2": 2.4,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "M-EDGE",
+   "kind": "meadow",
+   "name": "Native meadow margin",
+   "poly_m": [
+    [
+     -46,
+     -20
+    ],
+    [
+     48,
+     -20
+    ],
+    [
+     48,
+     34
+    ],
+    [
+     -46,
+     34
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.4,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "native-meadow",
+     "cover": 1.0
+    }
+   ],
+   "net_area_m2": 2828.8,
+   "area_m2": 5076.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "Y-N",
+   "kind": "paving",
+   "name": "Stable forecourt",
+   "poly_m": [
+    [
+     -16,
+     -20
+    ],
+    [
+     24,
+     -20
+    ],
+    [
+     24,
+     -7.2
+    ],
+    [
+     -16,
+     -7.2
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "permeable-paver",
+   "area_m2": 512.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "Y-S",
+   "kind": "paving",
+   "name": "Turnout yard",
+   "poly_m": [
+    [
+     -14,
+     7.2
+    ],
+    [
+     12,
+     7.2
+    ],
+    [
+     12,
+     19
+    ],
+    [
+     -14,
+     19
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "permeable-paver",
+   "area_m2": 306.8,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "R-E",
+   "kind": "paving",
+   "name": "East service lane 4.0 m",
+   "poly_m": [
+    [
+     18,
+     -16
+    ],
+    [
+     22,
+     -16
+    ],
+    [
+     22,
+     19
+    ],
+    [
+     18,
+     19
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "permeable-paver",
+   "width_m": 4.0,
+   "area_m2": 140.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "Y-HAY",
+   "kind": "paving",
+   "name": "Hay barn apron",
+   "poly_m": [
+    [
+     24,
+     -14
+    ],
+    [
+     39,
+     -14
+    ],
+    [
+     39,
+     -5
+    ],
+    [
+     24,
+     -5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "permeable-paver",
+   "area_m2": 135.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "Y-COMP",
+   "kind": "paving",
+   "name": "Manure compost yard",
+   "poly_m": [
+    [
+     22,
+     6.5
+    ],
+    [
+     46,
+     6.5
+    ],
+    [
+     46,
+     18.5
+    ],
+    [
+     22,
+     18.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "permeable-paver",
+   "area_m2": 288.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "R-LANE",
+   "kind": "paving",
+   "name": "Turnout lane 4.0 m",
+   "poly_m": [
+    [
+     -2,
+     18.5
+    ],
+    [
+     2,
+     18.5
+    ],
+    [
+     2,
+     33
+    ],
+    [
+     -2,
+     33
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 4.0,
+   "area_m2": 58.0,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "W-PAD",
+   "kind": "paving",
+   "name": "Wash bay pad, falls to the rain garden",
+   "poly_m": [
+    [
+     12.4,
+     -3.5
+    ],
+    [
+     17.6,
+     -3.5
+    ],
+    [
+     17.6,
+     3.5
+    ],
+    [
+     12.4,
+     3.5
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "concrete-broom",
+   "area_m2": 36.4,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "W-CANOPY",
+   "kind": "pergola",
+   "name": "Wash bay canopy",
+   "poly_m": [
+    [
+     12.4,
+     -3.5
+    ],
+    [
+     17.6,
+     -3.5
+    ],
+    [
+     17.6,
+     3.5
+    ],
+    [
+     12.4,
+     3.5
+    ]
+   ],
+   "z0_m": 2.95,
+   "z1_m": 3.2,
+   "material": "steel-frame",
+   "posts_m": [
+    [
+     12.4,
+     -3.5
+    ],
+    [
+     12.4,
+     3.5
+    ],
+    [
+     15.0,
+     -3.5
+    ],
+    [
+     15.0,
+     3.5
+    ],
+    [
+     17.6,
+     -3.5
+    ],
+    [
+     17.6,
+     3.5
+    ]
+   ],
+   "post_m": 0.15,
+   "area_m2": 36.4,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-WASH",
+   "kind": "bed",
+   "name": "Wash-water rain garden",
+   "poly_m": [
+    [
+     13.2,
+     4.8
+    ],
+    [
+     17.4,
+     4.8
+    ],
+    [
+     17.4,
+     9.6
+    ],
+    [
+     13.2,
+     9.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.9,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "juncus",
+     "cover": 0.4
+    },
+    {
+     "species": "yerba-mansa",
+     "cover": 0.3
+    },
+    {
+     "species": "deergrass",
+     "cover": 0.3
+    }
+   ],
+   "area_m2": 20.16,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-SIDE",
+   "kind": "paving",
+   "name": "East side walk (visitors and handlers)",
+   "poly_m": [
+    [
+     10.5,
+     -9.0
+    ],
+    [
+     10.5,
+     12.0
+    ],
+    [
+     12.3,
+     12.0
+    ],
+    [
+     12.3,
+     -9.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 1.8,
+   "centreline_m": [
+    [
+     11.4,
+     -9
+    ],
+    [
+     11.4,
+     12
+    ]
+   ],
+   "area_m2": 37.8,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "F-S1",
+   "kind": "fence",
+   "name": "Paddock S1 fence",
+   "poly_m": [
+    [
+     -9.0,
+     19.44
+    ],
+    [
+     -30.06,
+     19.44
+    ],
+    [
+     -30.06,
+     33.56
+    ],
+    [
+     -2.94,
+     33.56
+    ],
+    [
+     -2.94,
+     27.6
+    ],
+    [
+     -3.06,
+     27.6
+    ],
+    [
+     -3.06,
+     33.44
+    ],
+    [
+     -29.94,
+     33.44
+    ],
+    [
+     -29.94,
+     19.56
+    ],
+    [
+     -9.0,
+     19.56
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.35,
+   "material": "timber-rail",
+   "centreline_m": [
+    [
+     -9,
+     19.5
+    ],
+    [
+     -30,
+     19.5
+    ],
+    [
+     -30,
+     33.5
+    ],
+    [
+     -3,
+     33.5
+    ],
+    [
+     -3,
+     27.6
+    ]
+   ],
+   "area_m2": 8.15,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "F-S1b",
+   "kind": "fence",
+   "name": "Paddock S1 fence",
+   "poly_m": [
+    [
+     -2.94,
+     24.0
+    ],
+    [
+     -2.94,
+     19.44
+    ],
+    [
+     -5.4,
+     19.44
+    ],
+    [
+     -5.4,
+     19.56
+    ],
+    [
+     -3.06,
+     19.56
+    ],
+    [
+     -3.06,
+     24.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.35,
+   "material": "timber-rail",
+   "centreline_m": [
+    [
+     -3,
+     24
+    ],
+    [
+     -3,
+     19.5
+    ],
+    [
+     -5.4,
+     19.5
+    ]
+   ],
+   "area_m2": 0.83,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "F-S2",
+   "kind": "fence",
+   "name": "Paddock S2 fence",
+   "poly_m": [
+    [
+     9.0,
+     19.56
+    ],
+    [
+     27.94,
+     19.56
+    ],
+    [
+     27.94,
+     33.44
+    ],
+    [
+     3.06,
+     33.44
+    ],
+    [
+     3.06,
+     27.6
+    ],
+    [
+     2.94,
+     27.6
+    ],
+    [
+     2.94,
+     33.56
+    ],
+    [
+     28.06,
+     33.56
+    ],
+    [
+     28.06,
+     19.44
+    ],
+    [
+     9.0,
+     19.44
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.35,
+   "material": "timber-rail",
+   "centreline_m": [
+    [
+     9,
+     19.5
+    ],
+    [
+     28,
+     19.5
+    ],
+    [
+     28,
+     33.5
+    ],
+    [
+     3,
+     33.5
+    ],
+    [
+     3,
+     27.6
+    ]
+   ],
+   "area_m2": 7.67,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "F-S2b",
+   "kind": "fence",
+   "name": "Paddock S2 fence",
+   "poly_m": [
+    [
+     3.06,
+     24.0
+    ],
+    [
+     3.06,
+     19.56
+    ],
+    [
+     5.4,
+     19.56
+    ],
+    [
+     5.4,
+     19.44
+    ],
+    [
+     2.94,
+     19.44
+    ],
+    [
+     2.94,
+     24.0
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.35,
+   "material": "timber-rail",
+   "centreline_m": [
+    [
+     3,
+     24
+    ],
+    [
+     3,
+     19.5
+    ],
+    [
+     5.4,
+     19.5
+    ]
+   ],
+   "area_m2": 0.83,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "F-W1",
+   "kind": "fence",
+   "name": "Paddock W1 fence",
+   "poly_m": [
+    [
+     -14.06,
+     12.6
+    ],
+    [
+     -14.06,
+     16.94
+    ],
+    [
+     -43.94,
+     16.94
+    ],
+    [
+     -43.94,
+     -7.94
+    ],
+    [
+     -14.06,
+     -7.94
+    ],
+    [
+     -14.06,
+     9.0
+    ],
+    [
+     -13.94,
+     9.0
+    ],
+    [
+     -13.94,
+     -8.06
+    ],
+    [
+     -44.06,
+     -8.06
+    ],
+    [
+     -44.06,
+     17.06
+    ],
+    [
+     -13.94,
+     17.06
+    ],
+    [
+     -13.94,
+     12.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.35,
+   "material": "timber-rail",
+   "centreline_m": [
+    [
+     -14,
+     12.6
+    ],
+    [
+     -14,
+     17
+    ],
+    [
+     -44,
+     17
+    ],
+    [
+     -44,
+     -8
+    ],
+    [
+     -14,
+     -8
+    ],
+    [
+     -14,
+     9
+    ]
+   ],
+   "area_m2": 12.77,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "R-W1",
+   "kind": "paving",
+   "name": "Paddock W1 gate link",
+   "poly_m": [
+    [
+     -14.2,
+     8.4
+    ],
+    [
+     -11.8,
+     8.4
+    ],
+    [
+     -11.8,
+     13.2
+    ],
+    [
+     -14.2,
+     13.2
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "permeable-paver",
+   "area_m2": 11.52,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "F-LANE",
+   "kind": "fence",
+   "name": "Lane end rail",
+   "poly_m": [
+    [
+     -2.1,
+     33.56
+    ],
+    [
+     2.1,
+     33.56
+    ],
+    [
+     2.1,
+     33.44
+    ],
+    [
+     -2.1,
+     33.44
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.35,
+   "material": "timber-rail",
+   "centreline_m": [
+    [
+     -2.1,
+     33.5
+    ],
+    [
+     2.1,
+     33.5
+    ]
+   ],
+   "area_m2": 0.5,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "TR-1",
+   "kind": "trough",
+   "name": "Water trough S1",
+   "poly_m": [
+    [
+     -8,
+     31.6
+    ],
+    [
+     -5,
+     31.6
+    ],
+    [
+     -5,
+     32.6
+    ],
+    [
+     -8,
+     32.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "stone",
+   "area_m2": 3.0,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "TR-2",
+   "kind": "trough",
+   "name": "Water trough S2",
+   "poly_m": [
+    [
+     5,
+     31.6
+    ],
+    [
+     8,
+     31.6
+    ],
+    [
+     8,
+     32.6
+    ],
+    [
+     5,
+     32.6
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "stone",
+   "area_m2": 3.0,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "TR-3",
+   "kind": "trough",
+   "name": "Water trough W1",
+   "poly_m": [
+    [
+     -30,
+     15.4
+    ],
+    [
+     -27,
+     15.4
+    ],
+    [
+     -27,
+     16.4
+    ],
+    [
+     -30,
+     16.4
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.6,
+   "material": "stone",
+   "area_m2": 3.0,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-W1-1",
+   "kind": "tree",
+   "name": "Coast live oak",
+   "poly_m": [
+    [
+     -33.0,
+     8.0
+    ],
+    [
+     -33.17,
+     9.294
+    ],
+    [
+     -33.67,
+     10.5
+    ],
+    [
+     -34.464,
+     11.536
+    ],
+    [
+     -35.5,
+     12.33
+    ],
+    [
+     -36.706,
+     12.83
+    ],
+    [
+     -38.0,
+     13.0
+    ],
+    [
+     -39.294,
+     12.83
+    ],
+    [
+     -40.5,
+     12.33
+    ],
+    [
+     -41.536,
+     11.536
+    ],
+    [
+     -42.33,
+     10.5
+    ],
+    [
+     -42.83,
+     9.294
+    ],
+    [
+     -43.0,
+     8.0
+    ],
+    [
+     -42.83,
+     6.706
+    ],
+    [
+     -42.33,
+     5.5
+    ],
+    [
+     -41.536,
+     4.464
+    ],
+    [
+     -40.5,
+     3.67
+    ],
+    [
+     -39.294,
+     3.17
+    ],
+    [
+     -38.0,
+     3.0
+    ],
+    [
+     -36.706,
+     3.17
+    ],
+    [
+     -35.5,
+     3.67
+    ],
+    [
+     -34.464,
+     4.464
+    ],
+    [
+     -33.67,
+     5.5
+    ],
+    [
+     -33.17,
+     6.706
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 9.0,
+   "material": "soil",
+   "c_m": [
+    -38,
+    8
+   ],
+   "crown_r_m": 5.0,
+   "height_m": 9.0,
+   "planting": [
+    {
+     "species": "coast-live-oak",
+     "count": 1
+    }
+   ],
+   "area_m2": 77.65,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-W1-2",
+   "kind": "tree",
+   "name": "Coast live oak",
+   "poly_m": [
+    [
+     -16.0,
+     1.0
+    ],
+    [
+     -16.17,
+     2.294
+    ],
+    [
+     -16.67,
+     3.5
+    ],
+    [
+     -17.464,
+     4.536
+    ],
+    [
+     -18.5,
+     5.33
+    ],
+    [
+     -19.706,
+     5.83
+    ],
+    [
+     -21.0,
+     6.0
+    ],
+    [
+     -22.294,
+     5.83
+    ],
+    [
+     -23.5,
+     5.33
+    ],
+    [
+     -24.536,
+     4.536
+    ],
+    [
+     -25.33,
+     3.5
+    ],
+    [
+     -25.83,
+     2.294
+    ],
+    [
+     -26.0,
+     1.0
+    ],
+    [
+     -25.83,
+     -0.294
+    ],
+    [
+     -25.33,
+     -1.5
+    ],
+    [
+     -24.536,
+     -2.536
+    ],
+    [
+     -23.5,
+     -3.33
+    ],
+    [
+     -22.294,
+     -3.83
+    ],
+    [
+     -21.0,
+     -4.0
+    ],
+    [
+     -19.706,
+     -3.83
+    ],
+    [
+     -18.5,
+     -3.33
+    ],
+    [
+     -17.464,
+     -2.536
+    ],
+    [
+     -16.67,
+     -1.5
+    ],
+    [
+     -16.17,
+     -0.294
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 9.0,
+   "material": "soil",
+   "c_m": [
+    -21,
+    1
+   ],
+   "crown_r_m": 5.0,
+   "height_m": 9.0,
+   "planting": [
+    {
+     "species": "coast-live-oak",
+     "count": 1
+    }
+   ],
+   "area_m2": 77.65,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-S1",
+   "kind": "tree",
+   "name": "Coast live oak",
+   "poly_m": [
+    [
+     -12.0,
+     26.0
+    ],
+    [
+     -12.17,
+     27.294
+    ],
+    [
+     -12.67,
+     28.5
+    ],
+    [
+     -13.464,
+     29.536
+    ],
+    [
+     -14.5,
+     30.33
+    ],
+    [
+     -15.706,
+     30.83
+    ],
+    [
+     -17.0,
+     31.0
+    ],
+    [
+     -18.294,
+     30.83
+    ],
+    [
+     -19.5,
+     30.33
+    ],
+    [
+     -20.536,
+     29.536
+    ],
+    [
+     -21.33,
+     28.5
+    ],
+    [
+     -21.83,
+     27.294
+    ],
+    [
+     -22.0,
+     26.0
+    ],
+    [
+     -21.83,
+     24.706
+    ],
+    [
+     -21.33,
+     23.5
+    ],
+    [
+     -20.536,
+     22.464
+    ],
+    [
+     -19.5,
+     21.67
+    ],
+    [
+     -18.294,
+     21.17
+    ],
+    [
+     -17.0,
+     21.0
+    ],
+    [
+     -15.706,
+     21.17
+    ],
+    [
+     -14.5,
+     21.67
+    ],
+    [
+     -13.464,
+     22.464
+    ],
+    [
+     -12.67,
+     23.5
+    ],
+    [
+     -12.17,
+     24.706
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 9.0,
+   "material": "soil",
+   "c_m": [
+    -17,
+    26
+   ],
+   "crown_r_m": 5.0,
+   "height_m": 9.0,
+   "planting": [
+    {
+     "species": "coast-live-oak",
+     "count": 1
+    }
+   ],
+   "area_m2": 77.65,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "T-S2",
+   "kind": "tree",
+   "name": "Coast live oak",
+   "poly_m": [
+    [
+     21.0,
+     26.0
+    ],
+    [
+     20.83,
+     27.294
+    ],
+    [
+     20.33,
+     28.5
+    ],
+    [
+     19.536,
+     29.536
+    ],
+    [
+     18.5,
+     30.33
+    ],
+    [
+     17.294,
+     30.83
+    ],
+    [
+     16.0,
+     31.0
+    ],
+    [
+     14.706,
+     30.83
+    ],
+    [
+     13.5,
+     30.33
+    ],
+    [
+     12.464,
+     29.536
+    ],
+    [
+     11.67,
+     28.5
+    ],
+    [
+     11.17,
+     27.294
+    ],
+    [
+     11.0,
+     26.0
+    ],
+    [
+     11.17,
+     24.706
+    ],
+    [
+     11.67,
+     23.5
+    ],
+    [
+     12.464,
+     22.464
+    ],
+    [
+     13.5,
+     21.67
+    ],
+    [
+     14.706,
+     21.17
+    ],
+    [
+     16.0,
+     21.0
+    ],
+    [
+     17.294,
+     21.17
+    ],
+    [
+     18.5,
+     21.67
+    ],
+    [
+     19.536,
+     22.464
+    ],
+    [
+     20.33,
+     23.5
+    ],
+    [
+     20.83,
+     24.706
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 9.0,
+   "material": "soil",
+   "c_m": [
+    16,
+    26
+   ],
+   "crown_r_m": 5.0,
+   "height_m": 9.0,
+   "planting": [
+    {
+     "species": "coast-live-oak",
+     "count": 1
+    }
+   ],
+   "area_m2": 77.65,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "K-1",
+   "kind": "compost",
+   "name": "Manure compost bay",
+   "poly_m": [
+    [
+     31.6,
+     18.5
+    ],
+    [
+     35.2,
+     18.5
+    ],
+    [
+     35.2,
+     22.3
+    ],
+    [
+     31.6,
+     22.3
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.4,
+   "material": "block",
+   "area_m2": 13.68,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "K-2",
+   "kind": "compost",
+   "name": "Manure compost bay",
+   "poly_m": [
+    [
+     35.8,
+     18.5
+    ],
+    [
+     39.4,
+     18.5
+    ],
+    [
+     39.4,
+     22.3
+    ],
+    [
+     35.8,
+     22.3
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.4,
+   "material": "block",
+   "area_m2": 13.68,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "K-3",
+   "kind": "compost",
+   "name": "Manure compost bay",
+   "poly_m": [
+    [
+     40.0,
+     18.5
+    ],
+    [
+     43.6,
+     18.5
+    ],
+    [
+     43.6,
+     22.3
+    ],
+    [
+     40.0,
+     22.3
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.4,
+   "material": "block",
+   "area_m2": 13.68,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "B-COMP",
+   "kind": "bed",
+   "name": "Screen planting",
+   "poly_m": [
+    [
+     24,
+     24
+    ],
+    [
+     46,
+     24
+    ],
+    [
+     46,
+     26
+    ],
+    [
+     24,
+     26
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.1,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "cleveland-sage",
+     "cover": 0.5
+    },
+    {
+     "species": "buckwheat",
+     "cover": 0.5
+    }
+   ],
+   "area_m2": 44.0,
+   "walkable": false,
+   "collider": false,
+   "accessible_surface": false
+  },
+  {
+   "id": "P-VIS",
+   "kind": "paving",
+   "name": "Visitor walk beside paddock W1",
+   "poly_m": [
+    [
+     -16.0,
+     -10.9
+    ],
+    [
+     -43.0,
+     -10.9
+    ],
+    [
+     -43.0,
+     -9.1
+    ],
+    [
+     -16.0,
+     -9.1
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0,
+   "material": "stabilised-dg",
+   "width_m": 1.8,
+   "centreline_m": [
+    [
+     -16,
+     -10
+    ],
+    [
+     -43,
+     -10
+    ]
+   ],
+   "area_m2": 48.6,
+   "walkable": true,
+   "collider": false,
+   "accessible_surface": true
+  },
+  {
+   "id": "S-VIEW",
+   "kind": "seat",
+   "name": "Paddock viewing bench",
+   "poly_m": [
+    [
+     -30.5,
+     -11.9
+    ],
+    [
+     -26.5,
+     -11.9
+    ],
+    [
+     -26.5,
+     -11.4
+    ],
+    [
+     -30.5,
+     -11.4
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 0.45,
+   "material": "oak-seat",
+   "area_m2": 2.0,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  },
+  {
+   "id": "H-VIS",
+   "kind": "hedge",
+   "name": "Hedge behind the viewing walk",
+   "poly_m": [
+    [
+     -43.0,
+     -13.05
+    ],
+    [
+     -17.0,
+     -13.05
+    ],
+    [
+     -17.0,
+     -13.95
+    ],
+    [
+     -43.0,
+     -13.95
+    ]
+   ],
+   "z0_m": 0,
+   "z1_m": 1.5,
+   "material": "soil",
+   "planting": [
+    {
+     "species": "coffeeberry",
+     "cover": 1.0
+    }
+   ],
+   "centreline_m": [
+    [
+     -43,
+     -13.5
+    ],
+    [
+     -17,
+     -13.5
+    ]
+   ],
+   "area_m2": 23.4,
+   "walkable": false,
+   "collider": true,
+   "accessible_surface": false
+  }
+ ],
+ "inlays": [
+  {
+   "id": "I-TURN",
+   "name": "12 m turning circles in the three yards",
+   "material": "bronze joint 10 mm",
+   "circles": [
+    {
+     "c_m": [
+      0,
+      -13.6
+     ],
+     "r_m": 6.0
+    },
+    {
+     "c_m": [
+      0,
+      13
+     ],
+     "r_m": 6.0
+    },
+    {
+     "c_m": [
+      34,
+      12.5
+     ],
+     "r_m": 6.0
+    }
+   ]
+  }
+ ],
+ "destinations": [
+  {
+   "id": "D-FORE",
+   "name": "Stable forecourt",
+   "at_m": [
+    6,
+    -14,
+    0.0
+   ],
+   "topic": "regenerative-farming",
+   "verb": "observe",
+   "text": "Horses are groomed and tacked on a hard, well-drained forecourt so paddock soil is spared."
+  },
+  {
+   "id": "D-WASH",
+   "name": "Wash bay and rain garden",
+   "at_m": [
+    15,
+    1,
+    0.0
+   ],
+   "topic": "water-conservation",
+   "verb": "observe",
+   "text": "Wash water drains to a planted basin and soaks in on site instead of running off."
+  },
+  {
+   "id": "D-VIEW",
+   "name": "Paddock viewing bench",
+   "at_m": [
+    -28.5,
+    -10,
+    0.0
+   ],
+   "topic": "native-ecology",
+   "verb": "observe",
+   "text": "Paddock trees give shade and habitat; rotating paddocks lets grass recover."
+  },
+  {
+   "id": "D-YS",
+   "name": "Turnout yard",
+   "at_m": [
+    0,
+    13,
+    0.0
+   ],
+   "topic": "community-stewardship",
+   "verb": "gather",
+   "text": "Riders and handlers meet at the gated lane before turn-out."
+  },
+  {
+   "id": "D-HAY",
+   "name": "Hay barn",
+   "at_m": [
+    31.5,
+    -9,
+    0.0
+   ],
+   "topic": "sustainable-construction",
+   "verb": "observe",
+   "text": "Hay is kept dry in a separate building, away from stalls, to reduce fire risk."
+  },
+  {
+   "id": "D-COMP",
+   "name": "Manure compost",
+   "at_m": [
+    34,
+    14,
+    0.0
+   ],
+   "topic": "regenerative-farming",
+   "verb": "tend",
+   "text": "Turned manure and bedding become compost to return to fields and gardens."
+  }
+ ],
+ "routes": [
+  {
+   "to": "stable:D01",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 10.9
+  },
+  {
+   "to": "stable:D02",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 35.2
+  },
+  {
+   "to": "stable:D11",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 11.1
+  },
+  {
+   "to": "stable:D12",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 34.4
+  },
+  {
+   "to": "stable:D14",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 21.6
+  },
+  {
+   "to": "hay-barn:D01",
+   "kind": "door",
+   "reached": true,
+   "walk_m": 35.9
+  },
+  {
+   "to": "D-FORE",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 6.9
+  },
+  {
+   "to": "D-WASH",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 24.5
+  },
+  {
+   "to": "D-VIEW",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 31.1
+  },
+  {
+   "to": "D-YS",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 40.6
+  },
+  {
+   "to": "D-HAY",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 34.5
+  },
+  {
+   "to": "D-COMP",
+   "kind": "destination",
+   "reached": true,
+   "walk_m": 52.9
+  }
+ ],
+ "geometry_language": [
+  {
+   "principle": "Working grid",
+   "elements": "all",
+   "measure": "plain 0.6 m module working grid, not a sacred-geometry plan: paddocks 27 x 14 m, lanes 4.0 m, gates 3.6 m (6 modules), yards 12 m deep for 12 m turning circles"
+  }
+ ],
+ "planting_schedule": [
+  {
+   "species": "deergrass",
+   "common": "Deergrass",
+   "botanical": "Muhlenbergia rigens",
+   "form": "grass",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 6,
+   "area_m2": 6.0,
+   "note": "cut back yearly"
+  },
+  {
+   "species": "native-meadow",
+   "common": "Native meadow mix",
+   "botanical": "Stipa, Achillea, Eschscholzia, Sisyrinchium",
+   "form": "meadow",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 0,
+   "area_m2": 2828.8,
+   "note": "mow to 0.10 m before fire season"
+  },
+  {
+   "species": "buckwheat",
+   "common": "California buckwheat",
+   "botanical": "Eriogonum fasciculatum",
+   "form": "shrub",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 22,
+   "area_m2": 22.0,
+   "note": ""
+  },
+  {
+   "species": "cleveland-sage",
+   "common": "Cleveland sage",
+   "botanical": "Salvia clevelandii",
+   "form": "shrub",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 11,
+   "area_m2": 22.0,
+   "note": ""
+  },
+  {
+   "species": "coffeeberry",
+   "common": "Coffeeberry",
+   "botanical": "Frangula californica",
+   "form": "shrub",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 9,
+   "area_m2": 23.4,
+   "note": "hedge"
+  },
+  {
+   "species": "coast-live-oak",
+   "common": "Coast live oak",
+   "botanical": "Quercus agrifolia",
+   "form": "tree",
+   "origin": "California native",
+   "water_use_indicative": "low",
+   "count": 4,
+   "area_m2": 0.0,
+   "note": "keep the root zone unirrigated in summer"
+  },
+  {
+   "species": "juncus",
+   "common": "Rushes",
+   "botanical": "Juncus patens",
+   "form": "wetland",
+   "origin": "California native",
+   "water_use_indicative": "medium",
+   "count": 23,
+   "area_m2": 8.1,
+   "note": "swale and pond edge"
+  },
+  {
+   "species": "yerba-mansa",
+   "common": "Yerba mansa",
+   "botanical": "Anemopsis californica",
+   "form": "wetland",
+   "origin": "California native",
+   "water_use_indicative": "medium",
+   "count": 17,
+   "area_m2": 6.0,
+   "note": ""
+  }
+ ],
+ "material_schedule": [
+  {
+   "kind": "paving",
+   "material": "limestone-paving",
+   "specification": "Local limestone paving 40 mm on compacted base, slip-resistant finish",
+   "elements": 6,
+   "plan_area_m2": 22.2,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "paving",
+   "material": "permeable-paver",
+   "specification": "Permeable interlocking pavers on open-graded base (vehicle rated)",
+   "elements": 6,
+   "plan_area_m2": 1393.3,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "paving",
+   "material": "stabilised-dg",
+   "specification": "Stabilised decomposed granite 75 mm on 100 mm base, firm and level",
+   "elements": 3,
+   "plan_area_m2": 144.4,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "paving",
+   "material": "concrete-broom",
+   "specification": "Broom-finished concrete 125 mm, low-cement mix",
+   "elements": 1,
+   "plan_area_m2": 36.4,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "pergola",
+   "material": "steel-frame",
+   "specification": "Weathering steel frame",
+   "elements": 1,
+   "plan_area_m2": 36.4,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "fence",
+   "material": "timber-rail",
+   "specification": "Split timber post and rail",
+   "elements": 6,
+   "plan_area_m2": 30.7,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "trough",
+   "material": "stone",
+   "specification": "Limestone",
+   "elements": 3,
+   "plan_area_m2": 9.0,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "compost",
+   "material": "block",
+   "specification": "Concrete block bays",
+   "elements": 3,
+   "plan_area_m2": 41.0,
+   "volume_m3": 0.0
+  },
+  {
+   "kind": "seat",
+   "material": "oak-seat",
+   "specification": "Oak bench on stone feet",
+   "elements": 1,
+   "plan_area_m2": 2.0,
+   "volume_m3": 0.9
+  }
+ ],
+ "zone0_apron": {
+  "width_m": 1.5,
+  "material": "stabilised-dg",
+  "rule": "non-combustible, unplanted band on every side of each building"
+ },
+ "checks": {
+  "errors": [],
+  "warnings": []
+ },
+ "review_items": []
+}

@@ -1,0 +1,248 @@
+{
+ "schema": "bm-arch-concept/1",
+ "revision": "L63",
+ "asset_id": "L63-LP-08",
+ "name": "Arroyo Bridge Pavilion",
+ "category": "landscape_pavilion",
+ "category_label": "Landscape pavilions and viewpoints",
+ "status": "CONCEPT DESIGN. Not placed, not permit-ready, not structurally certified, not engineered. For founder review and modelling only.",
+ "intended_function": "Covered footbridge over a seasonal arroyo, giving the trail a shaded crossing and a pause.",
+ "summary": {
+  "gfa_m2": 0,
+  "covered_m2": 31.2,
+  "extent_m": [
+   13.0,
+   24.0
+  ],
+  "height_m": 4.5,
+  "levels": 1,
+  "rooms": 0,
+  "doors": 0,
+  "windows": 0,
+  "roof_m2": 50.4
+ },
+ "metric_dimensions": {
+  "extent_x_m": 13.0,
+  "extent_y_m": 24.0,
+  "top_of_structure_m": 4.5,
+  "levels": {
+   "0": 0.0
+  },
+  "wall_thickness_m": {
+   "exterior": 0.4,
+   "interior": 0.15
+  }
+ },
+ "sacred_geometry_construction": {
+  "logic": "Span 13 m (Fibonacci) between bank abutments set outside the active channel; deck width 2.4 m; roof a shallow vault of rise 13/φ⁴ = 1.9 m on posts at 4.33 m.",
+  "parameters": {
+   "span": {
+    "value": 13.0,
+    "unit": "m",
+    "why": ""
+   }
+  },
+  "construction": []
+ },
+ "floor_plan": {
+  "rooms": [
+   {
+    "id": "BR",
+    "name": "Bridge deck",
+    "kind": "open",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 31.2,
+    "floor": "cedar",
+    "glazed": false,
+    "poly_m": [
+     [
+      -6.5,
+      -1.2
+     ],
+     [
+      6.5,
+      -1.2
+     ],
+     [
+      6.5,
+      1.2
+     ],
+     [
+      -6.5,
+      1.2
+     ]
+    ]
+   }
+  ],
+  "doors": [],
+  "windows": [],
+  "walls": []
+ },
+ "roofs": [
+  {
+   "kind": "vault",
+   "m": "zinc",
+   "cx": 0,
+   "cy": 0,
+   "L": 14,
+   "W": 3.6,
+   "ang": 0,
+   "z0": 2.6,
+   "rise": 1.8966744387541006,
+   "t": 0.1
+  }
+ ],
+ "exterior_design": "Timber truss bridge with a light vaulted zinc roof, open sides.",
+ "interior_design": "Benches at mid-span looking up and down the arroyo.",
+ "materials": [
+  {
+   "key": "glulam",
+   "name": "Glue-laminated Douglas fir",
+   "specification": "Glulam GL24h Douglas fir, exposed, clear oil"
+  },
+  {
+   "key": "zinc",
+   "name": "Standing-seam zinc roof",
+   "specification": "Pre-weathered zinc or Galvalume standing seam on class A underlayment, 25 mm seams at 430 mm"
+  },
+  {
+   "key": "cedar",
+   "name": "Western red cedar cladding and soffit",
+   "specification": "Western red cedar or thermally modified ash 19 x 90 mm on battens; class A assembly by fire-retardant treatment or rated backing (WUI)"
+  },
+  {
+   "key": "steel",
+   "name": "Blackened steel",
+   "specification": "Weathering or blackened steel, sealed"
+  },
+  {
+   "key": "boulder",
+   "name": "Granite boulder",
+   "specification": "Site-won boulders, placed by machine; none moved from habitat areas"
+  }
+ ],
+ "landscape_relationship": "No piers in the channel; banks replanted with willow and mule fat; designed with the drainage engineer for the flood flow.",
+ "landscape_elements": {
+  "pools": [
+   {
+    "poly_m": [
+     [
+      -4,
+      -12
+     ],
+     [
+      4,
+      -12
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      -4,
+      12
+     ]
+    ],
+    "depth_m": 0.6
+   }
+  ],
+  "trees": []
+ },
+ "structural_design_assumptions": "Glulam trusses or steel beams on concrete abutments above the flood level; hydraulic review and stream permits (CDFW 1602) likely. Concept assumptions only; not engineered.",
+ "environmental_strategy": [
+  "Sun: at 34.4° N the noon sun stands at 79° in June and 32° in December. A 0.9 m eave fully shades 2.4 m-tall south glass at summer noon and lets winter sun reach about 2 m into the room.",
+  "Glazing (window-to-wall by orientation): N 0, E 0, S 0, W 0. West glass should get external shading (screens or deciduous planting).",
+  "Rain: about 50 m² of roof; at roughly 500 mm a year (to be confirmed from site records) and 80 % capture that is about 20 m³ a year for a cistern (fire reserve first).",
+  "Ventilation: cross ventilation through opposite openings; high openings (lantern, clerestory or ridge) for stack ventilation on hot days.",
+  "Energy: all-electric with heat pumps, rooftop or ground-mounted PV on the microgrid (Energy & Tech Infrastructure), and battery storage; no gas.",
+  "Materials: low embodied carbon first (earth, timber, lime); local stone; no PVC cladding; non-combustible within 1.5 m of every wall."
+ ],
+ "glazing_by_orientation": {
+  "N": {
+   "wall_m2": 0.0,
+   "glazing_m2": 0.0,
+   "ratio": 0
+  },
+  "E": {
+   "wall_m2": 0.0,
+   "glazing_m2": 0.0,
+   "ratio": 0
+  },
+  "S": {
+   "wall_m2": 0.0,
+   "glazing_m2": 0.0,
+   "ratio": 0
+  },
+  "W": {
+   "wall_m2": 0.0,
+   "glazing_m2": 0.0,
+   "ratio": 0
+  }
+ },
+ "proposed_placement_status": "UNPLACED. Candidate program territory R - Conservation Sanctuary (program.geojson), for L02 to test against terrain, hazards, habitat, zoning and fire access. No parcel, coordinates or orientation are fixed; the drawings assume the front faces south.",
+ "candidate_territory": "R",
+ "accessibility": [
+  "Step-free arrival: finished floor at +0.00 with the surrounding grade at -0.15; the approach is graded at 1:20 or flatter, with a level 1.5 × 1.5 m landing outside each entrance and flush thresholds (13 mm max).",
+  "Door clear widths: 0 doors drawn, all ≥ 915 mm.",
+  "Paths to the structure in stabilised DG or paving, firm and stable, 1.5 m wide, running slope ≤ 1:20 and cross slope ≤ 2 %; a wheelchair space beside each bench."
+ ],
+ "modeling_instructions_L08": [
+  "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+  "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+  "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+  "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+  "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+  "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+  "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+  "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+ ],
+ "regulatory_and_engineering_review": [
+  "Ventura County Non-Coastal Zoning Ordinance: the use must be permitted in the zone of the parcel finally chosen (OS, AE or RA zones occur on the ranch), with height, setbacks and lot coverage checked (see L60-D14 on the OS height standard).",
+  "California Building Standards Code, Title 24: CBC or CRC as applicable, Part 6 energy (Title 24 energy compliance), Part 11 CALGreen.",
+  "Wildland-urban interface: CBC Chapter 7A / CRC R337 ignition-resistant construction; the site pack maps a CAL FIRE Very High Fire Hazard Severity Zone (State Responsibility Area) on the ranch, to be confirmed for the chosen parcel. Defensible space zones 0 (0-1.5 m), 1 (to 9 m) and 2 (to 30 m).",
+  "Ventura County Fire: fire apparatus access, turnarounds and water supply for firefighting (see L59-D11).",
+  "Structural: licensed structural engineer for gravity and lateral design (Southern California is a high-seismic region; design category to be set by site class).",
+  "Geotechnical: soils report and slope stability; landslide deposits are mapped on parts of the ranch (pack hazards layer).",
+  "Water and wastewater: Ventura County Environmental Health for wells and onsite wastewater treatment (OWTS); rainwater and greywater systems to Title 24 Part 5 plumbing code.",
+  "CEQA environmental review for any discretionary permit; biological survey before siting (habitat layer); oak protection under the county tree ordinance (see L59-D12).",
+  "Outdoor lighting: shielded, warm-colour fixtures; check the county's Ojai Valley outdoor lighting rules (dark sky).",
+  "Pools and ponds: California Swimming Pool Safety Act barriers for residential pools; public pools under Title 24 Chapter 3B and county health permits; natural pools need a water-quality plan.",
+  "Shell or vault roofs: special structural review of buckling, thrust and connections.",
+  "Stream crossing: hydraulic study, CDFW Lake and Streambed Alteration Agreement (Fish and Game Code 1602), and possibly Clean Water Act permits."
+ ],
+ "deduplication": {
+  "nearest_registered": "none",
+  "why_distinct": "Covered footbridge.",
+  "nearest_by_shape": [
+   {
+    "type": "enclosure",
+    "distance": 1.563
+   },
+   {
+    "type": "stand",
+    "distance": 1.737
+   },
+   {
+    "type": "shared",
+    "distance": 1.822
+   }
+  ],
+  "shape": {
+   "gfa": 31.2,
+   "aspect": 5.42,
+   "compact": 0.413,
+   "rooms": 1
+  }
+ },
+ "cultural_provenance": "No protected cultural or religious form is used; geometry is general mathematics.",
+ "files": {
+  "glb": "model-l63.glb",
+  "dxf": "plan-l63.dxf",
+  "spec": "spec-l63.json",
+  "hero": "render-hero.jpg",
+  "interior": "render-interior.jpg",
+  "elev": "elevation-south.jpg"
+ }
+}

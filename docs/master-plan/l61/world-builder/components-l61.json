@@ -1,0 +1,9016 @@
+{
+ "schema": "lemuria-components/1",
+ "revision": "L61",
+ "status": "proposal-for-worlds-owner",
+ "note": "Sacred geometry is used here only as setting-out geometry (proportion, grids, lattices, solar angles). No healing or energetic effect is claimed and no Indigenous motif is used.",
+ "units": "metres, Y up, front = +Z, origin at grade under the footprint centre",
+ "builderContract": {
+  "draft": "v1 (unchanged)",
+  "pieceFields": [
+   "id",
+   "kind",
+   "x",
+   "z",
+   "rotation",
+   "scale"
+  ],
+  "scale": "always 1 for components; params are not stored in draft v1",
+  "limits": {
+   "maxPieces": 40,
+   "halfExtent": 15,
+   "minScale": 0.5,
+   "maxScale": 2
+  }
+ },
+ "constants": {
+  "phi": 1.618033988749895,
+  "module_m": 0.6,
+  "fibonacci_dimensions_m": [
+   0.6,
+   1.2,
+   1.8,
+   3,
+   4.8,
+   7.8,
+   12.6,
+   20.4,
+   33,
+   53.4
+  ],
+  "site_latitude_deg": 34.45,
+  "noon_altitudes_deg": {
+   "summer_solstice": 78.99,
+   "equinox": 55.55,
+   "winter_solstice": 32.11
+  }
+ },
+ "adviceGoals": [
+  "overhang",
+  "pathWidth",
+  "seatCount",
+  "stair",
+  "ramp",
+  "nearestDimension",
+  "daylightDepth"
+ ],
+ "components": [
+  {
+   "id": "vesica-bed",
+   "name": "Vesica piscis bed",
+   "kind": "garden",
+   "educationTopic": "permaculture",
+   "principle": "Vesica piscis: two circles of radius w whose centres are w apart overlap in a lens that is w wide and w x sqrt(3) long. The bed uses the lens as a setting-out outline, so one number (the width) fixes the whole shape.",
+   "constraints": [
+    "Width is capped at 1.2 m so a gardener can reach the middle from either side (0.6 m reach).",
+    "Keep a 0.915 m clear path on at least one long side.",
+    "Raise the edge to 0.6-0.8 m for seated gardeners (see raised bed)."
+   ],
+   "params": {
+    "w": {
+     "default": 1.2,
+     "min": 0.6,
+     "max": 1.2,
+     "step": 0.3,
+     "unit": "m",
+     "label": "Lens width"
+    }
+   },
+   "defaults": {
+    "w": 1.2
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 1.2,
+     "depth": 2.078
+    },
+    "height": 0.3,
+    "solids": [
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        0,
+        -1.039
+       ],
+       [
+        0.231,
+        -0.866
+       ],
+       [
+        0.38,
+        -0.693
+       ],
+       [
+        0.482,
+        -0.52
+       ],
+       [
+        0.549,
+        -0.346
+       ],
+       [
+        0.587,
+        -0.173
+       ],
+       [
+        0.6,
+        0
+       ],
+       [
+        0.587,
+        0.173
+       ],
+       [
+        0.549,
+        0.346
+       ],
+       [
+        0.482,
+        0.52
+       ],
+       [
+        0.38,
+        0.693
+       ],
+       [
+        0.231,
+        0.866
+       ],
+       [
+        0,
+        1.039
+       ],
+       [
+        -0.231,
+        0.866
+       ],
+       [
+        -0.38,
+        0.693
+       ],
+       [
+        -0.482,
+        0.52
+       ],
+       [
+        -0.549,
+        0.346
+       ],
+       [
+        -0.587,
+        0.173
+       ],
+       [
+        -0.6,
+        0
+       ],
+       [
+        -0.587,
+        -0.173
+       ],
+       [
+        -0.549,
+        -0.346
+       ],
+       [
+        -0.482,
+        -0.52
+       ],
+       [
+        -0.38,
+        -0.693
+       ],
+       [
+        -0.231,
+        -0.866
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.3
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "path-east",
+      "kind": "path",
+      "from": [
+       1.108,
+       -1.039
+      ],
+      "to": [
+       1.108,
+       1.039
+      ],
+      "width": 0.915
+     },
+     {
+      "id": "path-west",
+      "kind": "path",
+      "from": [
+       -1.108,
+       -1.039
+      ],
+      "to": [
+       -1.108,
+       1.039
+      ],
+      "width": 0.915
+     }
+    ],
+    "anchors": [
+     {
+      "id": "tip-front",
+      "kind": "plant",
+      "at": [
+       0,
+       0.889
+      ]
+     },
+     {
+      "id": "tip-back",
+      "kind": "plant",
+      "at": [
+       0,
+       -0.889
+      ]
+     },
+     {
+      "id": "centre",
+      "kind": "plant",
+      "at": [
+       0,
+       0
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "length-ratio",
+      "level": "rule",
+      "ok": true,
+      "rule": "length = sqrt(3) x width",
+      "text": "length 2.078 m = sqrt(3) x 1.2 m",
+      "value": 2.078
+     },
+     {
+      "id": "reach",
+      "level": "rule",
+      "ok": true,
+      "rule": "width <= 1.2 m for two-sided reach",
+      "text": "width 1.2 m",
+      "value": 1.2
+     },
+     {
+      "id": "path-width",
+      "level": "rule",
+      "ok": true,
+      "rule": "paths >= 0.915 m",
+      "text": "side paths 0.915 m",
+      "value": 0.915
+     }
+    ]
+   }
+  },
+  {
+   "id": "spiral-herb-bed",
+   "name": "Golden-spiral herb bed",
+   "kind": "garden",
+   "educationTopic": "permaculture",
+   "principle": "A logarithmic spiral whose radius grows by the golden ratio every quarter turn (r = a x phi^(2 theta / pi)). A herb strip follows it, so the bed is long for its footprint while every point stays within 0.3 m of an edge.",
+   "constraints": [
+    "Strip is at most 0.6 m wide so it can be reached from one side.",
+    "Keep a 0.915 m clear route around the outside and open to the end of the strip.",
+    "Strip height 0.6 m suits standing and seated reach."
+   ],
+   "params": {
+    "a": {
+     "default": 0.3,
+     "min": 0.3,
+     "max": 0.6,
+     "step": 0.15,
+     "unit": "m",
+     "label": "Start radius"
+    },
+    "quarters": {
+     "default": 4,
+     "min": 3,
+     "max": 5,
+     "step": 1,
+     "unit": "turns",
+     "label": "Quarter turns"
+    }
+   },
+   "defaults": {
+    "a": 0.3,
+    "quarters": 4
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 3.394,
+     "depth": 2.279
+    },
+    "height": 0.6,
+    "solids": [
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.417,
+        0.5
+       ],
+       [
+        -0.411,
+        0.555
+       ],
+       [
+        -0.236,
+        0.538
+       ],
+       [
+        -0.255,
+        0.467
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.411,
+        0.555
+       ],
+       [
+        -0.416,
+        0.603
+       ],
+       [
+        -0.231,
+        0.623
+       ],
+       [
+        -0.236,
+        0.538
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.416,
+        0.603
+       ],
+       [
+        -0.432,
+        0.655
+       ],
+       [
+        -0.243,
+        0.712
+       ],
+       [
+        -0.231,
+        0.623
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.432,
+        0.655
+       ],
+       [
+        -0.459,
+        0.704
+       ],
+       [
+        -0.274,
+        0.803
+       ],
+       [
+        -0.243,
+        0.712
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.459,
+        0.704
+       ],
+       [
+        -0.497,
+        0.75
+       ],
+       [
+        -0.325,
+        0.892
+       ],
+       [
+        -0.274,
+        0.803
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.497,
+        0.75
+       ],
+       [
+        -0.546,
+        0.79
+       ],
+       [
+        -0.396,
+        0.972
+       ],
+       [
+        -0.325,
+        0.892
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.546,
+        0.79
+       ],
+       [
+        -0.606,
+        0.821
+       ],
+       [
+        -0.488,
+        1.043
+       ],
+       [
+        -0.396,
+        0.972
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.606,
+        0.821
+       ],
+       [
+        -0.675,
+        0.841
+       ],
+       [
+        -0.597,
+        1.097
+       ],
+       [
+        -0.488,
+        1.043
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.675,
+        0.841
+       ],
+       [
+        -0.75,
+        0.849
+       ],
+       [
+        -0.723,
+        1.131
+       ],
+       [
+        -0.597,
+        1.097
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.75,
+        0.849
+       ],
+       [
+        -0.831,
+        0.839
+       ],
+       [
+        -0.86,
+        1.14
+       ],
+       [
+        -0.723,
+        1.131
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.831,
+        0.839
+       ],
+       [
+        -0.912,
+        0.814
+       ],
+       [
+        -1.006,
+        1.12
+       ],
+       [
+        -0.86,
+        1.14
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.912,
+        0.814
+       ],
+       [
+        -0.992,
+        0.771
+       ],
+       [
+        -1.153,
+        1.07
+       ],
+       [
+        -1.006,
+        1.12
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.992,
+        0.771
+       ],
+       [
+        -1.067,
+        0.709
+       ],
+       [
+        -1.296,
+        0.988
+       ],
+       [
+        -1.153,
+        1.07
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -1.067,
+        0.709
+       ],
+       [
+        -1.131,
+        0.629
+       ],
+       [
+        -1.428,
+        0.871
+       ],
+       [
+        -1.296,
+        0.988
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -1.131,
+        0.629
+       ],
+       [
+        -1.182,
+        0.533
+       ],
+       [
+        -1.541,
+        0.724
+       ],
+       [
+        -1.428,
+        0.871
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -1.182,
+        0.533
+       ],
+       [
+        -1.215,
+        0.422
+       ],
+       [
+        -1.628,
+        0.546
+       ],
+       [
+        -1.541,
+        0.724
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -1.215,
+        0.422
+       ],
+       [
+        -1.226,
+        0.299
+       ],
+       [
+        -1.682,
+        0.343
+       ],
+       [
+        -1.628,
+        0.546
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -1.226,
+        0.299
+       ],
+       [
+        -1.212,
+        0.168
+       ],
+       [
+        -1.697,
+        0.121
+       ],
+       [
+        -1.682,
+        0.343
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -1.212,
+        0.168
+       ],
+       [
+        -1.171,
+        0.036
+       ],
+       [
+        -1.666,
+        -0.114
+       ],
+       [
+        -1.697,
+        0.121
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -1.171,
+        0.036
+       ],
+       [
+        -1.1,
+        -0.093
+       ],
+       [
+        -1.585,
+        -0.352
+       ],
+       [
+        -1.666,
+        -0.114
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -1.1,
+        -0.093
+       ],
+       [
+        -1,
+        -0.213
+       ],
+       [
+        -1.451,
+        -0.584
+       ],
+       [
+        -1.585,
+        -0.352
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -1,
+        -0.213
+       ],
+       [
+        -0.877,
+        -0.326
+       ],
+       [
+        -1.257,
+        -0.789
+       ],
+       [
+        -1.451,
+        -0.584
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.877,
+        -0.326
+       ],
+       [
+        -0.728,
+        -0.426
+       ],
+       [
+        -1.011,
+        -0.954
+       ],
+       [
+        -1.257,
+        -0.789
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.728,
+        -0.426
+       ],
+       [
+        -0.549,
+        -0.5
+       ],
+       [
+        -0.723,
+        -1.074
+       ],
+       [
+        -1.011,
+        -0.954
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.549,
+        -0.5
+       ],
+       [
+        -0.344,
+        -0.541
+       ],
+       [
+        -0.402,
+        -1.138
+       ],
+       [
+        -0.723,
+        -1.074
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.344,
+        -0.541
+       ],
+       [
+        -0.117,
+        -0.542
+       ],
+       [
+        -0.058,
+        -1.139
+       ],
+       [
+        -0.402,
+        -1.138
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.117,
+        -0.542
+       ],
+       [
+        0.122,
+        -0.495
+       ],
+       [
+        0.297,
+        -1.069
+       ],
+       [
+        -0.058,
+        -1.139
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        0.122,
+        -0.495
+       ],
+       [
+        0.365,
+        -0.395
+       ],
+       [
+        0.649,
+        -0.923
+       ],
+       [
+        0.297,
+        -1.069
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        0.365,
+        -0.395
+       ],
+       [
+        0.601,
+        -0.238
+       ],
+       [
+        0.982,
+        -0.701
+       ],
+       [
+        0.649,
+        -0.923
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        0.601,
+        -0.238
+       ],
+       [
+        0.816,
+        -0.025
+       ],
+       [
+        1.281,
+        -0.404
+       ],
+       [
+        0.982,
+        -0.701
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        0.816,
+        -0.025
+       ],
+       [
+        0.998,
+        0.247
+       ],
+       [
+        1.528,
+        -0.036
+       ],
+       [
+        1.281,
+        -0.404
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        0.998,
+        0.247
+       ],
+       [
+        1.143,
+        0.599
+       ],
+       [
+        1.697,
+        0.369
+       ],
+       [
+        1.528,
+        -0.036
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.6
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "approach",
+      "kind": "path",
+      "from": [
+       1.42,
+       0.484
+      ],
+      "to": [
+       2.62,
+       0.484
+      ],
+      "width": 0.915
+     }
+    ],
+    "anchors": [
+     {
+      "id": "spiral-start",
+      "kind": "plant",
+      "at": [
+       -0.336,
+       0.484
+      ]
+     },
+     {
+      "id": "spiral-end",
+      "kind": "entry",
+      "at": [
+       1.42,
+       0.484
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "phi-per-quarter",
+      "level": "rule",
+      "ok": true,
+      "rule": "radius grows by phi each quarter turn",
+      "text": "ratios 1.618, 1.618, 1.618, 1.618",
+      "value": 1.618
+     },
+     {
+      "id": "strip-width",
+      "level": "rule",
+      "ok": true,
+      "rule": "strip <= 0.6 m wide",
+      "text": "strip 0.6 m maximum",
+      "value": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "flower-paving",
+   "name": "Flower-of-life paving",
+   "kind": "temple",
+   "educationTopic": "creative-production",
+   "principle": "Circles of radius r centred on a triangular lattice with spacing r (7 circles for 1 ring, 19 for 2). The lattice is used as a paving setting-out grid: the studs mark the lattice nodes and the outer circle has radius (rings+1) x r.",
+   "constraints": [
+    "Surface is flat and firm; joints and studs stand no more than 13 mm proud (studs here are 20 mm, proposal: flush-set in detailing).",
+    "Default radius is one 0.6 m module.",
+    "Pattern is for paving layout only; no cultural or energetic claim."
+   ],
+   "params": {
+    "r": {
+     "default": 0.6,
+     "min": 0.6,
+     "max": 1.2,
+     "step": 0.3,
+     "unit": "m",
+     "label": "Circle radius"
+    },
+    "rings": {
+     "default": 2,
+     "min": 1,
+     "max": 2,
+     "step": 1,
+     "unit": "rings",
+     "label": "Rings"
+    }
+   },
+   "defaults": {
+    "r": 0.6,
+    "rings": 2
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 3.6,
+     "depth": 3.6
+    },
+    "height": 0.07,
+    "solids": [
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0,
+      "r": 1.8,
+      "y0": 0,
+      "y1": 0.05
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": 0,
+      "cz": -1.2,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": 0.52,
+      "cz": -0.9,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": 1.039,
+      "cz": -0.6,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": -0.52,
+      "cz": -0.9,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": 0,
+      "cz": -0.6,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": 0.52,
+      "cz": -0.3,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": 1.039,
+      "cz": 0,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": -1.039,
+      "cz": -0.6,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": -0.52,
+      "cz": -0.3,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": 0,
+      "cz": 0,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": 0.52,
+      "cz": 0.3,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": 1.039,
+      "cz": 0.6,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": -1.039,
+      "cz": 0,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": -0.52,
+      "cz": 0.3,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": 0,
+      "cz": 0.6,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": 0.52,
+      "cz": 0.9,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": -1.039,
+      "cz": 0.6,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": -0.52,
+      "cz": 0.9,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     },
+     {
+      "type": "cylinder",
+      "material": "metal",
+      "cx": 0,
+      "cz": 1.2,
+      "r": 0.04,
+      "y0": 0.05,
+      "y1": 0.07
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "cross-x",
+      "kind": "path",
+      "from": [
+       -1.8,
+       0
+      ],
+      "to": [
+       1.8,
+       0
+      ],
+      "width": 2.4
+     }
+    ],
+    "anchors": [
+     {
+      "id": "centre",
+      "kind": "focus",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       1.8
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "node-count",
+      "level": "rule",
+      "ok": true,
+      "rule": "19 lattice nodes for 2 ring(s)",
+      "text": "19 nodes",
+      "value": 19
+     },
+     {
+      "id": "outer-radius",
+      "level": "rule",
+      "ok": true,
+      "rule": "outer radius = (rings+1) x r",
+      "text": "outer radius 1.8 m",
+      "value": 1.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "seed-of-life-court",
+   "name": "Seed-of-life court",
+   "kind": "temple",
+   "educationTopic": "community-stewardship",
+   "principle": "Seven circles of radius r: one central, six on its circumference 60 degrees apart. The six outer centres form a hexagon of side r, which also sets the radial path directions. Stone markers sit on the outer centres and radial paths run between them.",
+   "constraints": [
+    "Clear width between adjacent markers must be at least 0.915 m (checked).",
+    "Centre disc is level with the court for wheelchair turning (needs 1.5 m diameter).",
+    "Markers are 0.45 m high so they double as perches."
+   ],
+   "params": {
+    "r": {
+     "default": 1.5,
+     "min": 1.5,
+     "max": 2.4,
+     "step": 0.3,
+     "unit": "m",
+     "label": "Circle radius"
+    }
+   },
+   "defaults": {
+    "r": 1.5
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 6,
+     "depth": 6
+    },
+    "height": 0.5,
+    "solids": [
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0,
+      "r": 3,
+      "y0": 0,
+      "y1": 0.05
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 0,
+      "cz": 1.5,
+      "r": 0.225,
+      "y0": 0.05,
+      "y1": 0.5
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": -1.299,
+      "cz": 0.75,
+      "r": 0.225,
+      "y0": 0.05,
+      "y1": 0.5
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": -1.299,
+      "cz": -0.75,
+      "r": 0.225,
+      "y0": 0.05,
+      "y1": 0.5
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 0,
+      "cz": -1.5,
+      "r": 0.225,
+      "y0": 0.05,
+      "y1": 0.5
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 1.299,
+      "cz": -0.75,
+      "r": 0.225,
+      "y0": 0.05,
+      "y1": 0.5
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 1.299,
+      "cz": 0.75,
+      "r": 0.225,
+      "y0": 0.05,
+      "y1": 0.5
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "radial-0",
+      "kind": "path",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -1.5,
+       2.598
+      ],
+      "width": 1.05
+     },
+     {
+      "id": "radial-1",
+      "kind": "path",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -3,
+       0
+      ],
+      "width": 1.05
+     },
+     {
+      "id": "radial-2",
+      "kind": "path",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -1.5,
+       -2.598
+      ],
+      "width": 1.05
+     },
+     {
+      "id": "radial-3",
+      "kind": "path",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       1.5,
+       -2.598
+      ],
+      "width": 1.05
+     },
+     {
+      "id": "radial-4",
+      "kind": "path",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       3,
+       0
+      ],
+      "width": 1.05
+     },
+     {
+      "id": "radial-5",
+      "kind": "path",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       1.5,
+       2.598
+      ],
+      "width": 1.05
+     }
+    ],
+    "anchors": [
+     {
+      "id": "centre",
+      "kind": "focus",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       3
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "marker-gap",
+      "level": "rule",
+      "ok": true,
+      "rule": "gap between markers >= 0.915 m",
+      "text": "clear gap 1.05 m",
+      "value": 1.05
+     },
+     {
+      "id": "turning-circle",
+      "level": "rule",
+      "ok": true,
+      "rule": "central clear disc >= 1.5 m",
+      "text": "central disc 3 m",
+      "value": 3
+     },
+     {
+      "id": "hexagon-side",
+      "level": "rule",
+      "ok": true,
+      "rule": "outer centres form a hexagon of side r",
+      "text": "side 1.5 m",
+      "value": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "mandala-garden",
+   "name": "Mandala garden",
+   "kind": "garden",
+   "educationTopic": "permaculture",
+   "principle": "Concentric rings at golden-ratio radii with radial paths (6, 8 or 12 spokes). It sets out a garden room as a hub with beds between paths, the way a permaculture zone plan puts the most-visited beds nearest the centre. \"Mandala\" here only names concentric radial geometry.",
+   "constraints": [
+    "Radial paths are 0.915 m wide at the inner ring (checked).",
+    "Inner radius is raised automatically when needed to keep the beds a usable width (reported in checks).",
+    "Beds are 1.2 m deep, 0.3 m high; plant low or use stepping stones for the widest beds."
+   ],
+   "params": {
+    "spokes": {
+     "default": 8,
+     "min": 6,
+     "max": 12,
+     "step": 2,
+     "unit": "count",
+     "label": "Spokes",
+     "choices": [
+      6,
+      8,
+      12
+     ]
+    },
+    "inner": {
+     "default": 1.8,
+     "min": 1.8,
+     "max": 3,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Inner radius"
+    }
+   },
+   "defaults": {
+    "spokes": 8,
+    "inner": 1.8
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 8.15,
+     "depth": 8.15
+    },
+    "height": 0.34,
+    "solids": [
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0,
+      "r": 4.075,
+      "y0": 0,
+      "y1": 0.04
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        1.906,
+        0.458
+       ],
+       [
+        1.879,
+        0.557
+       ],
+       [
+        1.847,
+        0.654
+       ],
+       [
+        1.811,
+        0.75
+       ],
+       [
+        1.769,
+        0.844
+       ],
+       [
+        1.722,
+        0.935
+       ],
+       [
+        1.671,
+        1.024
+       ],
+       [
+        2.534,
+        1.887
+       ],
+       [
+        2.681,
+        1.672
+       ],
+       [
+        2.81,
+        1.446
+       ],
+       [
+        2.919,
+        1.209
+       ],
+       [
+        3.009,
+        0.965
+       ],
+       [
+        3.078,
+        0.713
+       ],
+       [
+        3.126,
+        0.458
+       ]
+      ],
+      "y0": 0.04,
+      "y1": 0.34
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        1.024,
+        1.671
+       ],
+       [
+        0.935,
+        1.722
+       ],
+       [
+        0.844,
+        1.769
+       ],
+       [
+        0.75,
+        1.811
+       ],
+       [
+        0.654,
+        1.847
+       ],
+       [
+        0.557,
+        1.879
+       ],
+       [
+        0.458,
+        1.906
+       ],
+       [
+        0.458,
+        3.126
+       ],
+       [
+        0.713,
+        3.078
+       ],
+       [
+        0.965,
+        3.009
+       ],
+       [
+        1.209,
+        2.919
+       ],
+       [
+        1.446,
+        2.81
+       ],
+       [
+        1.672,
+        2.681
+       ],
+       [
+        1.887,
+        2.534
+       ]
+      ],
+      "y0": 0.04,
+      "y1": 0.34
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -0.457,
+        1.906
+       ],
+       [
+        -0.557,
+        1.879
+       ],
+       [
+        -0.654,
+        1.847
+       ],
+       [
+        -0.75,
+        1.811
+       ],
+       [
+        -0.844,
+        1.769
+       ],
+       [
+        -0.935,
+        1.722
+       ],
+       [
+        -1.024,
+        1.671
+       ],
+       [
+        -1.887,
+        2.534
+       ],
+       [
+        -1.672,
+        2.681
+       ],
+       [
+        -1.446,
+        2.81
+       ],
+       [
+        -1.209,
+        2.919
+       ],
+       [
+        -0.965,
+        3.009
+       ],
+       [
+        -0.713,
+        3.078
+       ],
+       [
+        -0.457,
+        3.126
+       ]
+      ],
+      "y0": 0.04,
+      "y1": 0.34
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -1.671,
+        1.024
+       ],
+       [
+        -1.722,
+        0.935
+       ],
+       [
+        -1.769,
+        0.844
+       ],
+       [
+        -1.811,
+        0.75
+       ],
+       [
+        -1.847,
+        0.654
+       ],
+       [
+        -1.879,
+        0.557
+       ],
+       [
+        -1.906,
+        0.458
+       ],
+       [
+        -3.126,
+        0.458
+       ],
+       [
+        -3.078,
+        0.713
+       ],
+       [
+        -3.009,
+        0.965
+       ],
+       [
+        -2.919,
+        1.209
+       ],
+       [
+        -2.81,
+        1.446
+       ],
+       [
+        -2.681,
+        1.672
+       ],
+       [
+        -2.534,
+        1.887
+       ]
+      ],
+      "y0": 0.04,
+      "y1": 0.34
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -1.906,
+        -0.457
+       ],
+       [
+        -1.879,
+        -0.557
+       ],
+       [
+        -1.847,
+        -0.654
+       ],
+       [
+        -1.811,
+        -0.75
+       ],
+       [
+        -1.769,
+        -0.844
+       ],
+       [
+        -1.722,
+        -0.935
+       ],
+       [
+        -1.671,
+        -1.024
+       ],
+       [
+        -2.534,
+        -1.887
+       ],
+       [
+        -2.681,
+        -1.672
+       ],
+       [
+        -2.81,
+        -1.446
+       ],
+       [
+        -2.919,
+        -1.209
+       ],
+       [
+        -3.009,
+        -0.965
+       ],
+       [
+        -3.078,
+        -0.713
+       ],
+       [
+        -3.126,
+        -0.457
+       ]
+      ],
+      "y0": 0.04,
+      "y1": 0.34
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        -1.024,
+        -1.671
+       ],
+       [
+        -0.935,
+        -1.722
+       ],
+       [
+        -0.844,
+        -1.769
+       ],
+       [
+        -0.75,
+        -1.811
+       ],
+       [
+        -0.654,
+        -1.847
+       ],
+       [
+        -0.557,
+        -1.879
+       ],
+       [
+        -0.457,
+        -1.906
+       ],
+       [
+        -0.457,
+        -3.126
+       ],
+       [
+        -0.713,
+        -3.078
+       ],
+       [
+        -0.965,
+        -3.009
+       ],
+       [
+        -1.209,
+        -2.919
+       ],
+       [
+        -1.446,
+        -2.81
+       ],
+       [
+        -1.672,
+        -2.681
+       ],
+       [
+        -1.887,
+        -2.534
+       ]
+      ],
+      "y0": 0.04,
+      "y1": 0.34
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        0.457,
+        -1.906
+       ],
+       [
+        0.557,
+        -1.879
+       ],
+       [
+        0.654,
+        -1.847
+       ],
+       [
+        0.75,
+        -1.811
+       ],
+       [
+        0.844,
+        -1.769
+       ],
+       [
+        0.935,
+        -1.722
+       ],
+       [
+        1.024,
+        -1.671
+       ],
+       [
+        1.887,
+        -2.534
+       ],
+       [
+        1.672,
+        -2.681
+       ],
+       [
+        1.446,
+        -2.81
+       ],
+       [
+        1.209,
+        -2.919
+       ],
+       [
+        0.965,
+        -3.009
+       ],
+       [
+        0.713,
+        -3.078
+       ],
+       [
+        0.457,
+        -3.126
+       ]
+      ],
+      "y0": 0.04,
+      "y1": 0.34
+     },
+     {
+      "type": "prism",
+      "material": "soil",
+      "pts": [
+       [
+        1.671,
+        -1.024
+       ],
+       [
+        1.722,
+        -0.935
+       ],
+       [
+        1.769,
+        -0.844
+       ],
+       [
+        1.811,
+        -0.75
+       ],
+       [
+        1.847,
+        -0.654
+       ],
+       [
+        1.879,
+        -0.557
+       ],
+       [
+        1.906,
+        -0.457
+       ],
+       [
+        3.126,
+        -0.458
+       ],
+       [
+        3.078,
+        -0.713
+       ],
+       [
+        3.009,
+        -0.965
+       ],
+       [
+        2.919,
+        -1.209
+       ],
+       [
+        2.81,
+        -1.446
+       ],
+       [
+        2.681,
+        -1.672
+       ],
+       [
+        2.534,
+        -1.887
+       ]
+      ],
+      "y0": 0.04,
+      "y1": 0.34
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0,
+      "r": 0.98,
+      "y0": 0.04,
+      "y1": 0.1
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "spoke-0",
+      "kind": "path",
+      "from": [
+       1.96,
+       0
+      ],
+      "to": [
+       4.075,
+       0
+      ],
+      "width": 0.915
+     },
+     {
+      "id": "spoke-1",
+      "kind": "path",
+      "from": [
+       1.386,
+       1.386
+      ],
+      "to": [
+       2.881,
+       2.881
+      ],
+      "width": 0.915
+     },
+     {
+      "id": "spoke-2",
+      "kind": "path",
+      "from": [
+       0,
+       1.96
+      ],
+      "to": [
+       0,
+       4.075
+      ],
+      "width": 0.915
+     },
+     {
+      "id": "spoke-3",
+      "kind": "path",
+      "from": [
+       -1.386,
+       1.386
+      ],
+      "to": [
+       -2.881,
+       2.881
+      ],
+      "width": 0.915
+     },
+     {
+      "id": "spoke-4",
+      "kind": "path",
+      "from": [
+       -1.96,
+       0
+      ],
+      "to": [
+       -4.075,
+       0
+      ],
+      "width": 0.915
+     },
+     {
+      "id": "spoke-5",
+      "kind": "path",
+      "from": [
+       -1.386,
+       -1.386
+      ],
+      "to": [
+       -2.881,
+       -2.881
+      ],
+      "width": 0.915
+     },
+     {
+      "id": "spoke-6",
+      "kind": "path",
+      "from": [
+       0,
+       -1.96
+      ],
+      "to": [
+       0,
+       -4.075
+      ],
+      "width": 0.915
+     },
+     {
+      "id": "spoke-7",
+      "kind": "path",
+      "from": [
+       1.386,
+       -1.386
+      ],
+      "to": [
+       2.881,
+       -2.881
+      ],
+      "width": 0.915
+     }
+    ],
+    "anchors": [
+     {
+      "id": "centre",
+      "kind": "focus",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       4.075
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "spoke-path",
+      "level": "rule",
+      "ok": true,
+      "rule": "radial path >= 0.915 m",
+      "text": "path 0.915 m at inner ring",
+      "value": 0.915
+     },
+     {
+      "id": "golden-ring",
+      "level": "note",
+      "ok": true,
+      "rule": "ring radii: inner, inner x phi, inner x phi^2 (reference only)",
+      "text": "rings 1.96",
+      "value": 3.171
+     },
+     {
+      "id": "inner-raised",
+      "level": "note",
+      "ok": true,
+      "rule": "inner radius raised for path width",
+      "text": "inner radius raised from 1.8 to 1.96 m",
+      "value": 1.96
+     },
+     {
+      "id": "bed-reach",
+      "level": "note",
+      "ok": true,
+      "rule": "wide beds need stepping stones",
+      "text": "beds are 1.2 m deep; outer arc beds are wider than a two-sided reach",
+      "value": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "raised-bed",
+   "name": "Accessible raised bed",
+   "kind": "garden",
+   "educationTopic": "regenerative-farming",
+   "principle": "Reach geometry: a gardener can work about 0.6 m in from an edge, and a seated gardener works at 0.6-0.8 m height. Bed width and height are set from those reaches, length on the 0.6 m module.",
+   "constraints": [
+    "Width <= 1.2 m when reachable from both long sides, <= 0.6 m against a wall.",
+    "Height 0.6-0.8 m for seated or standing work.",
+    "Keep 0.915 m clear aisles on both long sides; 1.5 m at one end for turning."
+   ],
+   "params": {
+    "length": {
+     "default": 2.4,
+     "min": 1.2,
+     "max": 4.8,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Length"
+    },
+    "width": {
+     "default": 1.2,
+     "min": 0.6,
+     "max": 1.2,
+     "step": 0.3,
+     "unit": "m",
+     "label": "Width"
+    },
+    "height": {
+     "default": 0.7,
+     "min": 0.6,
+     "max": 0.8,
+     "step": 0.05,
+     "unit": "m",
+     "label": "Height"
+    }
+   },
+   "defaults": {
+    "length": 2.4,
+    "width": 1.2,
+    "height": 0.7
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 2.4,
+     "depth": 1.2
+    },
+    "height": 0.7,
+    "solids": [
+     {
+      "type": "box",
+      "material": "soil",
+      "cx": 0,
+      "cz": 0,
+      "sx": 2.3,
+      "sz": 1.1,
+      "y0": 0.1,
+      "y1": 0.66
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": -0.575,
+      "sx": 2.4,
+      "sz": 0.05,
+      "y0": 0,
+      "y1": 0.7
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0.575,
+      "sx": 2.4,
+      "sz": 0.05,
+      "y0": 0,
+      "y1": 0.7
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -1.175,
+      "cz": 0,
+      "sx": 0.05,
+      "sz": 1.1,
+      "y0": 0,
+      "y1": 0.7
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 1.175,
+      "cz": 0,
+      "sx": 0.05,
+      "sz": 1.1,
+      "y0": 0,
+      "y1": 0.7
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "aisle-front",
+      "kind": "aisle",
+      "from": [
+       -1.2,
+       1.078
+      ],
+      "to": [
+       1.2,
+       1.078
+      ],
+      "width": 0.915
+     },
+     {
+      "id": "aisle-back",
+      "kind": "aisle",
+      "from": [
+       -1.2,
+       -1.078
+      ],
+      "to": [
+       1.2,
+       -1.078
+      ],
+      "width": 0.915
+     }
+    ],
+    "anchors": [
+     {
+      "id": "reach-front",
+      "kind": "work",
+      "at": [
+       0,
+       0.9
+      ]
+     },
+     {
+      "id": "reach-back",
+      "kind": "work",
+      "at": [
+       0,
+       -0.9
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "reach",
+      "level": "rule",
+      "ok": true,
+      "rule": "width <= 1.2 m",
+      "text": "width 1.2 m",
+      "value": 1.2
+     },
+     {
+      "id": "height",
+      "level": "rule",
+      "ok": true,
+      "rule": "height 0.6-0.8 m",
+      "text": "height 0.7 m",
+      "value": 0.7
+     },
+     {
+      "id": "aisle",
+      "level": "rule",
+      "ok": true,
+      "rule": "aisles >= 0.915 m",
+      "text": "aisles 0.915 m",
+      "value": 0.915
+     }
+    ]
+   }
+  },
+  {
+   "id": "orchard-grid",
+   "name": "Orchard grid",
+   "kind": "garden",
+   "educationTopic": "permaculture",
+   "principle": "Trees are set out on a square grid whose spacing is a module multiple (3.0 or 4.8 m = 5 or 8 modules). Equal spacing gives every tree the same canopy share and straight mowing and harvest lanes.",
+   "constraints": [
+    "Lanes between canopy edges must stay >= 0.915 m (checked).",
+    "Lowest branches clear 2.1 m on walked lanes (pruning rule, noted).",
+    "Species choice is for the site horticulturist; trees here are placeholders."
+   ],
+   "params": {
+    "rows": {
+     "default": 3,
+     "min": 2,
+     "max": 4,
+     "step": 1,
+     "unit": "count",
+     "label": "Rows"
+    },
+    "cols": {
+     "default": 3,
+     "min": 2,
+     "max": 4,
+     "step": 1,
+     "unit": "count",
+     "label": "Columns"
+    },
+    "spacing": {
+     "default": 3,
+     "min": 3,
+     "max": 4.8,
+     "step": 1.8,
+     "unit": "m",
+     "label": "Spacing",
+     "choices": [
+      3,
+      4.8
+     ]
+    }
+   },
+   "defaults": {
+    "rows": 3,
+    "cols": 3,
+    "spacing": 3
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 8,
+     "depth": 8
+    },
+    "height": 3.2,
+    "solids": [
+     {
+      "type": "cylinder",
+      "material": "timber",
+      "cx": -3,
+      "cz": -3,
+      "r": 0.1,
+      "y0": 0,
+      "y1": 1.6
+     },
+     {
+      "type": "cylinder",
+      "material": "foliage",
+      "cx": -3,
+      "cz": -3,
+      "r": 1,
+      "y0": 1.6,
+      "y1": 3.2
+     },
+     {
+      "type": "cylinder",
+      "material": "timber",
+      "cx": 0,
+      "cz": -3,
+      "r": 0.1,
+      "y0": 0,
+      "y1": 1.6
+     },
+     {
+      "type": "cylinder",
+      "material": "foliage",
+      "cx": 0,
+      "cz": -3,
+      "r": 1,
+      "y0": 1.6,
+      "y1": 3.2
+     },
+     {
+      "type": "cylinder",
+      "material": "timber",
+      "cx": 3,
+      "cz": -3,
+      "r": 0.1,
+      "y0": 0,
+      "y1": 1.6
+     },
+     {
+      "type": "cylinder",
+      "material": "foliage",
+      "cx": 3,
+      "cz": -3,
+      "r": 1,
+      "y0": 1.6,
+      "y1": 3.2
+     },
+     {
+      "type": "cylinder",
+      "material": "timber",
+      "cx": -3,
+      "cz": 0,
+      "r": 0.1,
+      "y0": 0,
+      "y1": 1.6
+     },
+     {
+      "type": "cylinder",
+      "material": "foliage",
+      "cx": -3,
+      "cz": 0,
+      "r": 1,
+      "y0": 1.6,
+      "y1": 3.2
+     },
+     {
+      "type": "cylinder",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0,
+      "r": 0.1,
+      "y0": 0,
+      "y1": 1.6
+     },
+     {
+      "type": "cylinder",
+      "material": "foliage",
+      "cx": 0,
+      "cz": 0,
+      "r": 1,
+      "y0": 1.6,
+      "y1": 3.2
+     },
+     {
+      "type": "cylinder",
+      "material": "timber",
+      "cx": 3,
+      "cz": 0,
+      "r": 0.1,
+      "y0": 0,
+      "y1": 1.6
+     },
+     {
+      "type": "cylinder",
+      "material": "foliage",
+      "cx": 3,
+      "cz": 0,
+      "r": 1,
+      "y0": 1.6,
+      "y1": 3.2
+     },
+     {
+      "type": "cylinder",
+      "material": "timber",
+      "cx": -3,
+      "cz": 3,
+      "r": 0.1,
+      "y0": 0,
+      "y1": 1.6
+     },
+     {
+      "type": "cylinder",
+      "material": "foliage",
+      "cx": -3,
+      "cz": 3,
+      "r": 1,
+      "y0": 1.6,
+      "y1": 3.2
+     },
+     {
+      "type": "cylinder",
+      "material": "timber",
+      "cx": 0,
+      "cz": 3,
+      "r": 0.1,
+      "y0": 0,
+      "y1": 1.6
+     },
+     {
+      "type": "cylinder",
+      "material": "foliage",
+      "cx": 0,
+      "cz": 3,
+      "r": 1,
+      "y0": 1.6,
+      "y1": 3.2
+     },
+     {
+      "type": "cylinder",
+      "material": "timber",
+      "cx": 3,
+      "cz": 3,
+      "r": 0.1,
+      "y0": 0,
+      "y1": 1.6
+     },
+     {
+      "type": "cylinder",
+      "material": "foliage",
+      "cx": 3,
+      "cz": 3,
+      "r": 1,
+      "y0": 1.6,
+      "y1": 3.2
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "lane-0",
+      "kind": "path",
+      "from": [
+       -4.5,
+       -1.5
+      ],
+      "to": [
+       4.5,
+       -1.5
+      ],
+      "width": 1
+     },
+     {
+      "id": "lane-1",
+      "kind": "path",
+      "from": [
+       -4.5,
+       1.5
+      ],
+      "to": [
+       4.5,
+       1.5
+      ],
+      "width": 1
+     }
+    ],
+    "anchors": [
+     {
+      "id": "tree-0-0",
+      "kind": "plant",
+      "at": [
+       -3,
+       -3
+      ]
+     },
+     {
+      "id": "tree-0-1",
+      "kind": "plant",
+      "at": [
+       0,
+       -3
+      ]
+     },
+     {
+      "id": "tree-0-2",
+      "kind": "plant",
+      "at": [
+       3,
+       -3
+      ]
+     },
+     {
+      "id": "tree-1-0",
+      "kind": "plant",
+      "at": [
+       -3,
+       0
+      ]
+     },
+     {
+      "id": "tree-1-1",
+      "kind": "plant",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "tree-1-2",
+      "kind": "plant",
+      "at": [
+       3,
+       0
+      ]
+     },
+     {
+      "id": "tree-2-0",
+      "kind": "plant",
+      "at": [
+       -3,
+       3
+      ]
+     },
+     {
+      "id": "tree-2-1",
+      "kind": "plant",
+      "at": [
+       0,
+       3
+      ]
+     },
+     {
+      "id": "tree-2-2",
+      "kind": "plant",
+      "at": [
+       3,
+       3
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "lane-width",
+      "level": "rule",
+      "ok": true,
+      "rule": "canopy lane >= 0.915 m",
+      "text": "lane 1 m between crowns",
+      "value": 1
+     },
+     {
+      "id": "on-module",
+      "level": "rule",
+      "ok": true,
+      "rule": "spacing on 0.6 m module",
+      "text": "spacing 3 m = 5 modules",
+      "value": 3
+     },
+     {
+      "id": "canopy-clearance",
+      "level": "note",
+      "ok": true,
+      "rule": "low branches 2.1 m on walked lanes",
+      "text": "crown shown from 1.6 m; prune above lanes to 2.1 m",
+      "value": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "pergola-solar",
+   "name": "Pergola with solar slats",
+   "kind": "garden",
+   "educationTopic": "renewable-energy",
+   "principle": "Flat slats of width b at pitch p shade a fraction b x sin(altitude) / p of the ground at solar noon. Pitch is solved from a target shade fraction at the 34.45 N summer-solstice noon altitude (78.99 deg), so the slat spacing is a number you can check rather than a guess.",
+   "constraints": [
+    "Clear headroom under beams is 2.4 m (>= 2.1 m).",
+    "Slats run east-west; rotate the piece so +Z faces true south on the real site.",
+    "Winter sun still passes: slats are flat, so low winter sun is cut less than overhead summer sun."
+   ],
+   "params": {
+    "width": {
+     "default": 3,
+     "min": 1.8,
+     "max": 4.8,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Width"
+    },
+    "depth": {
+     "default": 2.4,
+     "min": 1.8,
+     "max": 4.8,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Depth"
+    },
+    "shade": {
+     "default": 0.6,
+     "min": 0.5,
+     "max": 0.75,
+     "step": 0.05,
+     "unit": "fraction",
+     "label": "Target shade at summer noon"
+    }
+   },
+   "defaults": {
+    "width": 3,
+    "depth": 2.4,
+    "shade": 0.6
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 3.2,
+     "depth": 2.4
+    },
+    "height": 2.64,
+    "solids": [
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -1.44,
+      "cz": -1.14,
+      "sx": 0.12,
+      "sz": 0.12,
+      "y0": 0,
+      "y1": 2.4
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -1.44,
+      "cz": 1.14,
+      "sx": 0.12,
+      "sz": 0.12,
+      "y0": 0,
+      "y1": 2.4
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 1.44,
+      "cz": -1.14,
+      "sx": 0.12,
+      "sz": 0.12,
+      "y0": 0,
+      "y1": 2.4
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 1.44,
+      "cz": 1.14,
+      "sx": 0.12,
+      "sz": 0.12,
+      "y0": 0,
+      "y1": 2.4
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -1.44,
+      "cz": 0,
+      "sx": 0.12,
+      "sz": 2.4,
+      "y0": 2.4,
+      "y1": 2.6
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 1.44,
+      "cz": 0,
+      "sx": 0.12,
+      "sz": 2.4,
+      "y0": 2.4,
+      "y1": 2.6
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": -1.08,
+      "sx": 3.2,
+      "sz": 0.14,
+      "y0": 2.6,
+      "y1": 2.64
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": -0.84,
+      "sx": 3.2,
+      "sz": 0.14,
+      "y0": 2.6,
+      "y1": 2.64
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": -0.6,
+      "sx": 3.2,
+      "sz": 0.14,
+      "y0": 2.6,
+      "y1": 2.64
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": -0.36,
+      "sx": 3.2,
+      "sz": 0.14,
+      "y0": 2.6,
+      "y1": 2.64
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": -0.12,
+      "sx": 3.2,
+      "sz": 0.14,
+      "y0": 2.6,
+      "y1": 2.64
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0.12,
+      "sx": 3.2,
+      "sz": 0.14,
+      "y0": 2.6,
+      "y1": 2.64
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0.36,
+      "sx": 3.2,
+      "sz": 0.14,
+      "y0": 2.6,
+      "y1": 2.64
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0.6,
+      "sx": 3.2,
+      "sz": 0.14,
+      "y0": 2.6,
+      "y1": 2.64
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0.84,
+      "sx": 3.2,
+      "sz": 0.14,
+      "y0": 2.6,
+      "y1": 2.64
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 1.08,
+      "sx": 3.2,
+      "sz": 0.14,
+      "y0": 2.6,
+      "y1": 2.64
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "under",
+      "kind": "path",
+      "from": [
+       0,
+       1.7
+      ],
+      "to": [
+       0,
+       -1.7
+      ],
+      "width": 1.5
+     }
+    ],
+    "anchors": [
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       1.2
+      ]
+     },
+     {
+      "id": "seat-zone",
+      "kind": "seat",
+      "at": [
+       0,
+       0
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "headroom",
+      "level": "rule",
+      "ok": true,
+      "rule": "headroom >= 2.1 m",
+      "text": "headroom 2.4 m",
+      "value": 2.4
+     },
+     {
+      "id": "shade-fraction",
+      "level": "rule",
+      "ok": true,
+      "rule": "shade within 0.08 of target",
+      "text": "pitch 0.24 m gives 0.573 shade (target 0.6)",
+      "value": 0.573
+     },
+     {
+      "id": "noon-altitude",
+      "level": "note",
+      "ok": true,
+      "rule": "summer noon altitude at 34.45 N",
+      "text": "summer-solstice noon altitude 78.99 deg",
+      "value": 78.99
+     }
+    ]
+   }
+  },
+  {
+   "id": "trellis-screen",
+   "name": "Golden-rhythm trellis screen",
+   "kind": "garden",
+   "educationTopic": "native-ecology",
+   "principle": "Horizontal rails are spaced by a golden series: the gaps shrink by 1/phi from the bottom to the top, so the screen reads dense at the top and open at eye level. The rule is a simple repeating ratio, easy to set out on site.",
+   "constraints": [
+    "Screen stands clear of walked routes by 0.915 m.",
+    "Posts are 0.1 m square, rails 0.04 m: no sharp or projecting parts below 2.0 m.",
+    "Plant selection (native climbers) is for the site ecologist."
+   ],
+   "params": {
+    "length": {
+     "default": 2.4,
+     "min": 1.2,
+     "max": 4.8,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Length"
+    },
+    "height": {
+     "default": 2.1,
+     "min": 1.8,
+     "max": 2.4,
+     "step": 0.3,
+     "unit": "m",
+     "label": "Height"
+    }
+   },
+   "defaults": {
+    "length": 2.4,
+    "height": 2.1
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 2.5,
+     "depth": 0.1
+    },
+    "height": 2.1,
+    "solids": [
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -1.2,
+      "cz": 0,
+      "sx": 0.1,
+      "sz": 0.1,
+      "y0": 0,
+      "y1": 2.1
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0,
+      "sx": 0.1,
+      "sz": 0.1,
+      "y0": 0,
+      "y1": 2.1
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 1.2,
+      "cz": 0,
+      "sx": 0.1,
+      "sz": 0.1,
+      "y0": 0,
+      "y1": 2.1
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0,
+      "sx": 2.4,
+      "sz": 0.04,
+      "y0": 0.782,
+      "y1": 0.822
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0,
+      "sx": 2.4,
+      "sz": 0.04,
+      "y0": 1.278,
+      "y1": 1.318
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0,
+      "sx": 2.4,
+      "sz": 0.04,
+      "y0": 1.584,
+      "y1": 1.624
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0,
+      "sx": 2.4,
+      "sz": 0.04,
+      "y0": 1.774,
+      "y1": 1.814
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0,
+      "sx": 2.4,
+      "sz": 0.04,
+      "y0": 1.891,
+      "y1": 1.931
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0,
+      "sx": 2.4,
+      "sz": 0.04,
+      "y0": 2.06,
+      "y1": 2.1
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "clear-front",
+      "kind": "path",
+      "from": [
+       -1.2,
+       0.6
+      ],
+      "to": [
+       1.2,
+       0.6
+      ],
+      "width": 0.915
+     },
+     {
+      "id": "clear-back",
+      "kind": "path",
+      "from": [
+       -1.2,
+       -0.6
+      ],
+      "to": [
+       1.2,
+       -0.6
+      ],
+      "width": 0.915
+     }
+    ],
+    "anchors": [
+     {
+      "id": "plant-base",
+      "kind": "plant",
+      "at": [
+       0,
+       0.15
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "gap-ratio",
+      "level": "rule",
+      "ok": true,
+      "rule": "rail gaps shrink by 1/phi",
+      "text": "gap ratios 0.618, 0.618, 0.618",
+      "value": 0.618
+     }
+    ]
+   }
+  },
+  {
+   "id": "greenhouse-bay",
+   "name": "Greenhouse bay",
+   "kind": "garden",
+   "educationTopic": "regenerative-farming",
+   "principle": "Growing beds either side of a central aisle: bed depth 0.9 m (reach from the aisle), aisle = width minus two beds so the aisle always stays accessible. Ridge runs east-west and the long glazed face looks to the equator side for winter light.",
+   "constraints": [
+    "Central aisle >= 0.915 m (checked); door clear width 1.0 m.",
+    "Bench/bed height 0.8 m for seated and standing work.",
+    "Glazing and structure are concept; ventilation area to be sized by an engineer."
+   ],
+   "params": {
+    "width": {
+     "default": 3,
+     "min": 3,
+     "max": 4.8,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Width"
+    },
+    "length": {
+     "default": 4.8,
+     "min": 3,
+     "max": 7.2,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Length"
+    }
+   },
+   "defaults": {
+    "width": 3,
+    "length": 4.8
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 3.1,
+     "depth": 4.9
+    },
+    "height": 2.9,
+    "solids": [
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0,
+      "sx": 3,
+      "sz": 4.8,
+      "y0": 0,
+      "y1": 0.1
+     },
+     {
+      "type": "box",
+      "material": "glass",
+      "cx": -1,
+      "cz": 2.4,
+      "sx": 1,
+      "sz": 0.1,
+      "y0": 0.1,
+      "y1": 2.3
+     },
+     {
+      "type": "box",
+      "material": "glass",
+      "cx": 0,
+      "cz": 2.4,
+      "sx": 1,
+      "sz": 0.1,
+      "y0": 2.2,
+      "y1": 2.3
+     },
+     {
+      "type": "box",
+      "material": "glass",
+      "cx": 1,
+      "cz": 2.4,
+      "sx": 1,
+      "sz": 0.1,
+      "y0": 0.1,
+      "y1": 2.3
+     },
+     {
+      "type": "box",
+      "material": "glass",
+      "cx": 0,
+      "cz": -2.4,
+      "sx": 3,
+      "sz": 0.1,
+      "y0": 0.1,
+      "y1": 2.3
+     },
+     {
+      "type": "box",
+      "material": "glass",
+      "cx": -1.5,
+      "cz": 0,
+      "sx": 0.1,
+      "sz": 4.8,
+      "y0": 0.1,
+      "y1": 2.3
+     },
+     {
+      "type": "box",
+      "material": "glass",
+      "cx": 1.5,
+      "cz": 0,
+      "sx": 0.1,
+      "sz": 4.8,
+      "y0": 0.1,
+      "y1": 2.3
+     },
+     {
+      "type": "box",
+      "material": "glass",
+      "cx": 0,
+      "cz": 0,
+      "sx": 3,
+      "sz": 4.8,
+      "y0": 2.3,
+      "y1": 2.35
+     },
+     {
+      "type": "box",
+      "material": "glass",
+      "cx": 0,
+      "cz": 0,
+      "sx": 1.5,
+      "sz": 4.8,
+      "y0": 2.35,
+      "y1": 2.9
+     },
+     {
+      "type": "box",
+      "material": "soil",
+      "cx": -0.95,
+      "cz": 0,
+      "sx": 0.9,
+      "sz": 4.6,
+      "y0": 0.1,
+      "y1": 0.8
+     },
+     {
+      "type": "box",
+      "material": "soil",
+      "cx": 0.95,
+      "cz": 0,
+      "sx": 0.9,
+      "sz": 4.6,
+      "y0": 0.1,
+      "y1": 0.8
+     }
+    ],
+    "openings": [
+     {
+      "id": "door",
+      "type": "door",
+      "at": [
+       0,
+       2.4
+      ],
+      "width": 1,
+      "sill": 0,
+      "head": 2.1,
+      "facing": "+z"
+     }
+    ],
+    "walk": [
+     {
+      "id": "central-aisle",
+      "kind": "aisle",
+      "from": [
+       0,
+       2.4
+      ],
+      "to": [
+       0,
+       -2.4
+      ],
+      "width": 1.2
+     }
+    ],
+    "anchors": [
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       2.7
+      ]
+     },
+     {
+      "id": "bed-west",
+      "kind": "work",
+      "at": [
+       -0.95,
+       0
+      ]
+     },
+     {
+      "id": "bed-east",
+      "kind": "work",
+      "at": [
+       0.95,
+       0
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "aisle",
+      "level": "rule",
+      "ok": true,
+      "rule": "aisle >= 0.915 m",
+      "text": "aisle 1 m clear",
+      "value": 1
+     },
+     {
+      "id": "door",
+      "level": "rule",
+      "ok": true,
+      "rule": "door clear >= 0.915 m",
+      "text": "door 1.0 m",
+      "value": 1
+     },
+     {
+      "id": "bed-reach",
+      "level": "rule",
+      "ok": true,
+      "rule": "bed depth <= 0.9 m from aisle",
+      "text": "bed 0.9 m",
+      "value": 0.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "barn-bay",
+   "name": "Barn bay",
+   "kind": "garden",
+   "educationTopic": "regenerative-farming",
+   "principle": "Repeating structural bays: posts at a constant bay width that is a module multiple (4.8 m = 8 modules). More bays extend the building without changing any detail, and a wide central door sized for a tractor and cart lines up with the middle bay.",
+   "constraints": [
+    "Door opening is 3.0 m wide, 3.0 m high (cart and equipment).",
+    "Pedestrian door beside it: 1.0 m clear.",
+    "Roof drains to a rain-garden or tank (see rain garden); roof loads need an engineer."
+   ],
+   "params": {
+    "bays": {
+     "default": 2,
+     "min": 1,
+     "max": 4,
+     "step": 1,
+     "unit": "count",
+     "label": "Bays"
+    },
+    "depth": {
+     "default": 7.2,
+     "min": 6,
+     "max": 9,
+     "step": 1.2,
+     "unit": "m",
+     "label": "Depth"
+    }
+   },
+   "defaults": {
+    "bays": 2,
+    "depth": 7.2
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 10.8,
+     "depth": 8.4
+    },
+    "height": 4,
+    "solids": [
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0,
+      "sx": 9.6,
+      "sz": 7.2,
+      "y0": 0,
+      "y1": 0.1
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -4.8,
+      "cz": -3.5,
+      "sx": 0.2,
+      "sz": 0.2,
+      "y0": 0.1,
+      "y1": 3.6
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -4.8,
+      "cz": 3.5,
+      "sx": 0.2,
+      "sz": 0.2,
+      "y0": 0.1,
+      "y1": 3.6
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": -3.5,
+      "sx": 0.2,
+      "sz": 0.2,
+      "y0": 0.1,
+      "y1": 3.6
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 3.5,
+      "sx": 0.2,
+      "sz": 0.2,
+      "y0": 0.1,
+      "y1": 3.6
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 4.8,
+      "cz": -3.5,
+      "sx": 0.2,
+      "sz": 0.2,
+      "y0": 0.1,
+      "y1": 3.6
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 4.8,
+      "cz": 3.5,
+      "sx": 0.2,
+      "sz": 0.2,
+      "y0": 0.1,
+      "y1": 3.6
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": -3.6,
+      "sx": 9.6,
+      "sz": 0.1,
+      "y0": 0.1,
+      "y1": 3.3
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": -3.5,
+      "sx": 9.6,
+      "sz": 0.2,
+      "y0": 3.6,
+      "y1": 3.9
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 3.5,
+      "sx": 9.6,
+      "sz": 0.2,
+      "y0": 3.6,
+      "y1": 3.9
+     },
+     {
+      "type": "box",
+      "material": "roof",
+      "cx": 0,
+      "cz": 0,
+      "sx": 10.8,
+      "sz": 8.4,
+      "y0": 3.9,
+      "y1": 4
+     }
+    ],
+    "openings": [
+     {
+      "id": "cart-door",
+      "type": "gate",
+      "at": [
+       0,
+       3.6
+      ],
+      "width": 3,
+      "sill": 0,
+      "head": 3,
+      "facing": "+z"
+     },
+     {
+      "id": "side-door",
+      "type": "door",
+      "at": [
+       -3.6,
+       3.6
+      ],
+      "width": 1,
+      "sill": 0,
+      "head": 2.1,
+      "facing": "+z"
+     }
+    ],
+    "walk": [
+     {
+      "id": "through",
+      "kind": "aisle",
+      "from": [
+       0,
+       4.2
+      ],
+      "to": [
+       0,
+       -3.6
+      ],
+      "width": 3
+     }
+    ],
+    "anchors": [
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       4.2
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "bay-on-module",
+      "level": "rule",
+      "ok": true,
+      "rule": "bay width on 0.6 m module",
+      "text": "bay 4.8 m = 8 modules",
+      "value": 4.8
+     },
+     {
+      "id": "door-clear",
+      "level": "rule",
+      "ok": true,
+      "rule": "pedestrian door >= 0.915 m",
+      "text": "side door 1.0 m",
+      "value": 1
+     },
+     {
+      "id": "structure",
+      "level": "note",
+      "ok": true,
+      "rule": "structure by engineer",
+      "text": "posts 0.2 m square are placeholders",
+      "value": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "compost-bays",
+   "name": "Compost bays",
+   "kind": "garden",
+   "educationTopic": "regenerative-farming",
+   "principle": "Bays about 1.2 m deep are large enough to heat and small enough to turn by hand; three bays let one fill, one cure and one finish. A hard 1.5 m apron in front is a wheelchair turning space and a barrow lane.",
+   "constraints": [
+    "Apron is 1.5 m deep and level.",
+    "Back and sides are slatted for air; bays keep 3 m from any well or watercourse (planning check, not modelled).",
+    "Front board height 1.0 m: lift-out slats give barrow access."
+   ],
+   "params": {
+    "bays": {
+     "default": 3,
+     "min": 2,
+     "max": 4,
+     "step": 1,
+     "unit": "count",
+     "label": "Bays"
+    },
+    "size": {
+     "default": 1.2,
+     "min": 0.9,
+     "max": 1.5,
+     "step": 0.3,
+     "unit": "m",
+     "label": "Bay size"
+    }
+   },
+   "defaults": {
+    "bays": 3,
+    "size": 1.2
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 3.68,
+     "depth": 2.7
+    },
+    "height": 1.2,
+    "solids": [
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0,
+      "sx": 3.6,
+      "sz": 2.7,
+      "y0": 0,
+      "y1": 0.05
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": -1.325,
+      "sx": 3.6,
+      "sz": 0.05,
+      "y0": 0.05,
+      "y1": 1.2
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -1.8,
+      "cz": -0.75,
+      "sx": 0.08,
+      "sz": 1.2,
+      "y0": 0.05,
+      "y1": 1.2
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -0.6,
+      "cz": -0.75,
+      "sx": 0.08,
+      "sz": 1.2,
+      "y0": 0.05,
+      "y1": 1.2
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0.6,
+      "cz": -0.75,
+      "sx": 0.08,
+      "sz": 1.2,
+      "y0": 0.05,
+      "y1": 1.2
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 1.8,
+      "cz": -0.75,
+      "sx": 0.08,
+      "sz": 1.2,
+      "y0": 0.05,
+      "y1": 1.2
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "apron",
+      "kind": "aisle",
+      "from": [
+       -1.8,
+       0.6
+      ],
+      "to": [
+       1.8,
+       0.6
+      ],
+      "width": 1.5
+     }
+    ],
+    "anchors": [
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       1.35
+      ]
+     },
+     {
+      "id": "bay-0",
+      "kind": "work",
+      "at": [
+       -1.2,
+       -0.15
+      ]
+     },
+     {
+      "id": "bay-1",
+      "kind": "work",
+      "at": [
+       0,
+       -0.15
+      ]
+     },
+     {
+      "id": "bay-2",
+      "kind": "work",
+      "at": [
+       1.2,
+       -0.15
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "apron",
+      "level": "rule",
+      "ok": true,
+      "rule": "apron >= 1.5 m deep",
+      "text": "apron 1.5 m",
+      "value": 1.5
+     },
+     {
+      "id": "bay-size",
+      "level": "rule",
+      "ok": true,
+      "rule": "bay 0.9-1.5 m",
+      "text": "bay 1.2 m",
+      "value": 1.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "hex-pavilion",
+   "name": "Hexagonal pavilion",
+   "kind": "temple",
+   "educationTopic": "sustainable-construction",
+   "principle": "A regular hexagon: circumradius equals side length, so one dimension sets the whole plan. Six columns sit on the vertices, one edge faces the front and is left open as the entrance, and the stepped roof overhangs the columns by 0.6 m for shade.",
+   "constraints": [
+    "Entrance clear width between columns >= 0.915 m (checked).",
+    "Floor is level with the ground (threshold <= 13 mm).",
+    "Clear height under the roof edge 2.7 m."
+   ],
+   "params": {
+    "side": {
+     "default": 1.8,
+     "min": 1.2,
+     "max": 3,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Side length"
+    }
+   },
+   "defaults": {
+    "side": 1.8
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 5,
+     "depth": 4.33
+    },
+    "height": 3.3,
+    "solids": [
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        1.8,
+        0
+       ],
+       [
+        0.9,
+        1.559
+       ],
+       [
+        -0.9,
+        1.559
+       ],
+       [
+        -1.8,
+        0
+       ],
+       [
+        -0.9,
+        -1.559
+       ],
+       [
+        0.9,
+        -1.559
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.02
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 1.8,
+      "cz": 0,
+      "r": 0.12,
+      "y0": 0.02,
+      "y1": 2.7
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 0.9,
+      "cz": 1.559,
+      "r": 0.12,
+      "y0": 0.02,
+      "y1": 2.7
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": -0.9,
+      "cz": 1.559,
+      "r": 0.12,
+      "y0": 0.02,
+      "y1": 2.7
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": -1.8,
+      "cz": 0,
+      "r": 0.12,
+      "y0": 0.02,
+      "y1": 2.7
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": -0.9,
+      "cz": -1.559,
+      "r": 0.12,
+      "y0": 0.02,
+      "y1": 2.7
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 0.9,
+      "cz": -1.559,
+      "r": 0.12,
+      "y0": 0.02,
+      "y1": 2.7
+     },
+     {
+      "type": "prism",
+      "material": "roof",
+      "pts": [
+       [
+        2.5,
+        0
+       ],
+       [
+        1.25,
+        2.165
+       ],
+       [
+        -1.25,
+        2.165
+       ],
+       [
+        -2.5,
+        0
+       ],
+       [
+        -1.25,
+        -2.165
+       ],
+       [
+        1.25,
+        -2.165
+       ]
+      ],
+      "y0": 2.7,
+      "y1": 2.85
+     },
+     {
+      "type": "prism",
+      "material": "roof",
+      "pts": [
+       [
+        1.08,
+        0
+       ],
+       [
+        0.54,
+        0.935
+       ],
+       [
+        -0.54,
+        0.935
+       ],
+       [
+        -1.08,
+        0
+       ],
+       [
+        -0.54,
+        -0.935
+       ],
+       [
+        0.54,
+        -0.935
+       ]
+      ],
+      "y0": 2.85,
+      "y1": 3.3
+     }
+    ],
+    "openings": [
+     {
+      "id": "entrance",
+      "type": "gap",
+      "at": [
+       0,
+       1.559
+      ],
+      "width": 1.56,
+      "sill": 0,
+      "head": 2.7,
+      "facing": "+z"
+     }
+    ],
+    "walk": [
+     {
+      "id": "entry-axis",
+      "kind": "path",
+      "from": [
+       0,
+       2.559
+      ],
+      "to": [
+       0,
+       0
+      ],
+      "width": 1.2
+     }
+    ],
+    "anchors": [
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       2.159
+      ]
+     },
+     {
+      "id": "centre",
+      "kind": "focus",
+      "at": [
+       0,
+       0
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "entrance",
+      "level": "rule",
+      "ok": true,
+      "rule": "entrance clear >= 0.915 m",
+      "text": "clear 1.56 m",
+      "value": 1.56
+     },
+     {
+      "id": "hex-side",
+      "level": "rule",
+      "ok": true,
+      "rule": "hexagon side = circumradius",
+      "text": "side 1.8 m",
+      "value": 1.8
+     },
+     {
+      "id": "width-across-flats",
+      "level": "note",
+      "ok": true,
+      "rule": "across flats = side x sqrt(3)",
+      "text": "across flats 3.118 m",
+      "value": 3.118
+     }
+    ]
+   }
+  },
+  {
+   "id": "octagon-house",
+   "name": "Octagonal gathering house",
+   "kind": "learning",
+   "educationTopic": "community-stewardship",
+   "principle": "Octagon cut from a square of side s (the \"sacred cut\" construction): side = s / (1 + sqrt 2). Every wall is the same length so the plan is set out from one square, and a ring of seating suits a room where everyone faces the centre.",
+   "constraints": [
+    "Door clear width 1.2 m (>= 0.915 m).",
+    "Room width (square) should not exceed about 2.5 x window head height (daylight rule, noted).",
+    "Walls 0.3 m thick rammed-earth proposal; engineering to confirm."
+   ],
+   "params": {
+    "square": {
+     "default": 6,
+     "min": 4.8,
+     "max": 6.6,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Enclosing square"
+    }
+   },
+   "defaults": {
+    "square": 6
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 7.108,
+     "depth": 7.108
+    },
+    "height": 2.95,
+    "solids": [
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        3,
+        1.243
+       ],
+       [
+        1.243,
+        3
+       ],
+       [
+        -1.243,
+        3
+       ],
+       [
+        -3,
+        1.243
+       ],
+       [
+        -3,
+        -1.243
+       ],
+       [
+        -1.243,
+        -3
+       ],
+       [
+        1.243,
+        -3
+       ],
+       [
+        3,
+        -1.243
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.05
+     },
+     {
+      "type": "prism",
+      "material": "rammed-earth",
+      "pts": [
+       [
+        3,
+        1.243
+       ],
+       [
+        1.243,
+        3
+       ],
+       [
+        1.031,
+        2.788
+       ],
+       [
+        2.788,
+        1.031
+       ]
+      ],
+      "y0": 0.05,
+      "y1": 2.8
+     },
+     {
+      "type": "prism",
+      "material": "rammed-earth",
+      "pts": [
+       [
+        1.243,
+        3
+       ],
+       [
+        0.6,
+        3
+       ],
+       [
+        0.6,
+        2.7
+       ],
+       [
+        1.243,
+        2.7
+       ]
+      ],
+      "y0": 0.05,
+      "y1": 2.8
+     },
+     {
+      "type": "prism",
+      "material": "rammed-earth",
+      "pts": [
+       [
+        -0.6,
+        3
+       ],
+       [
+        -1.243,
+        3
+       ],
+       [
+        -1.243,
+        2.7
+       ],
+       [
+        -0.6,
+        2.7
+       ]
+      ],
+      "y0": 0.05,
+      "y1": 2.8
+     },
+     {
+      "type": "prism",
+      "material": "rammed-earth",
+      "pts": [
+       [
+        -1.243,
+        3
+       ],
+       [
+        -3,
+        1.243
+       ],
+       [
+        -2.788,
+        1.031
+       ],
+       [
+        -1.031,
+        2.788
+       ]
+      ],
+      "y0": 0.05,
+      "y1": 2.8
+     },
+     {
+      "type": "prism",
+      "material": "rammed-earth",
+      "pts": [
+       [
+        -3,
+        1.243
+       ],
+       [
+        -3,
+        -1.243
+       ],
+       [
+        -2.7,
+        -1.243
+       ],
+       [
+        -2.7,
+        1.243
+       ]
+      ],
+      "y0": 0.05,
+      "y1": 2.8
+     },
+     {
+      "type": "prism",
+      "material": "rammed-earth",
+      "pts": [
+       [
+        -3,
+        -1.243
+       ],
+       [
+        -1.243,
+        -3
+       ],
+       [
+        -1.031,
+        -2.788
+       ],
+       [
+        -2.788,
+        -1.031
+       ]
+      ],
+      "y0": 0.05,
+      "y1": 2.8
+     },
+     {
+      "type": "prism",
+      "material": "rammed-earth",
+      "pts": [
+       [
+        -1.243,
+        -3
+       ],
+       [
+        1.243,
+        -3
+       ],
+       [
+        1.243,
+        -2.7
+       ],
+       [
+        -1.243,
+        -2.7
+       ]
+      ],
+      "y0": 0.05,
+      "y1": 2.8
+     },
+     {
+      "type": "prism",
+      "material": "rammed-earth",
+      "pts": [
+       [
+        1.243,
+        -3
+       ],
+       [
+        3,
+        -1.243
+       ],
+       [
+        2.788,
+        -1.031
+       ],
+       [
+        1.031,
+        -2.788
+       ]
+      ],
+      "y0": 0.05,
+      "y1": 2.8
+     },
+     {
+      "type": "prism",
+      "material": "rammed-earth",
+      "pts": [
+       [
+        3,
+        -1.243
+       ],
+       [
+        3,
+        1.243
+       ],
+       [
+        2.7,
+        1.243
+       ],
+       [
+        2.7,
+        -1.243
+       ]
+      ],
+      "y0": 0.05,
+      "y1": 2.8
+     },
+     {
+      "type": "prism",
+      "material": "roof",
+      "pts": [
+       [
+        3.554,
+        1.472
+       ],
+       [
+        1.472,
+        3.554
+       ],
+       [
+        -1.472,
+        3.554
+       ],
+       [
+        -3.554,
+        1.472
+       ],
+       [
+        -3.554,
+        -1.472
+       ],
+       [
+        -1.472,
+        -3.554
+       ],
+       [
+        1.472,
+        -3.554
+       ],
+       [
+        3.554,
+        -1.472
+       ]
+      ],
+      "y0": 2.8,
+      "y1": 2.95
+     }
+    ],
+    "openings": [
+     {
+      "id": "door",
+      "type": "door",
+      "at": [
+       0,
+       3
+      ],
+      "width": 1.2,
+      "sill": 0,
+      "head": 2.1,
+      "facing": "+z"
+     },
+     {
+      "id": "window-1",
+      "type": "window",
+      "at": [
+       2.112,
+       2.112
+      ],
+      "width": 1.2,
+      "sill": 0.9,
+      "head": 2.5,
+      "facing": "radial"
+     },
+     {
+      "id": "window-3",
+      "type": "window",
+      "at": [
+       -2.112,
+       2.112
+      ],
+      "width": 1.2,
+      "sill": 0.9,
+      "head": 2.5,
+      "facing": "radial"
+     },
+     {
+      "id": "window-5",
+      "type": "window",
+      "at": [
+       -2.112,
+       -2.112
+      ],
+      "width": 1.2,
+      "sill": 0.9,
+      "head": 2.5,
+      "facing": "radial"
+     },
+     {
+      "id": "window-7",
+      "type": "window",
+      "at": [
+       2.112,
+       -2.112
+      ],
+      "width": 1.2,
+      "sill": 0.9,
+      "head": 2.5,
+      "facing": "radial"
+     }
+    ],
+    "walk": [
+     {
+      "id": "entry-axis",
+      "kind": "path",
+      "from": [
+       0,
+       4
+      ],
+      "to": [
+       0,
+       0
+      ],
+      "width": 1.2
+     }
+    ],
+    "anchors": [
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       3.6
+      ]
+     },
+     {
+      "id": "centre",
+      "kind": "focus",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "seat-0",
+      "kind": "seat",
+      "at": [
+       1.607,
+       1.607
+      ]
+     },
+     {
+      "id": "seat-1",
+      "kind": "seat",
+      "at": [
+       0,
+       2.273
+      ]
+     },
+     {
+      "id": "seat-2",
+      "kind": "seat",
+      "at": [
+       -1.607,
+       1.607
+      ]
+     },
+     {
+      "id": "seat-3",
+      "kind": "seat",
+      "at": [
+       -2.273,
+       0
+      ]
+     },
+     {
+      "id": "seat-4",
+      "kind": "seat",
+      "at": [
+       -1.607,
+       -1.607
+      ]
+     },
+     {
+      "id": "seat-5",
+      "kind": "seat",
+      "at": [
+       0,
+       -2.273
+      ]
+     },
+     {
+      "id": "seat-6",
+      "kind": "seat",
+      "at": [
+       1.607,
+       -1.607
+      ]
+     },
+     {
+      "id": "seat-7",
+      "kind": "seat",
+      "at": [
+       2.273,
+       0
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "octagon-side",
+      "level": "rule",
+      "ok": true,
+      "rule": "side = s / (1 + sqrt 2)",
+      "text": "side 2.485 m from square 6 m",
+      "value": 2.485
+     },
+     {
+      "id": "door",
+      "level": "rule",
+      "ok": true,
+      "rule": "door clear >= 0.915 m",
+      "text": "door 1.2 m",
+      "value": 1.2
+     },
+     {
+      "id": "daylight-depth",
+      "level": "note",
+      "ok": true,
+      "rule": "width <= 2.5 x window head (2.5 m) = 6.25 m",
+      "text": "6 m is within the daylight rule of thumb",
+      "value": 6
+     }
+    ]
+   }
+  },
+  {
+   "id": "courtyard-house",
+   "name": "Courtyard house",
+   "kind": "home",
+   "educationTopic": "sustainable-construction",
+   "principle": "Four wings of depth 3.6 m (6 modules) around a square court. Shallow wings stay within the daylight rule of thumb (room depth <= 2.5 x window head), the court gives cross-ventilation and a protected outdoor room, and the equator-side wing has a fixed overhang from the solar rule.",
+   "constraints": [
+    "Front door clear width 1.0 m; step-free threshold.",
+    "Wing depth 3.6 m <= 2.5 x 2.1 m window head = 5.25 m (daylight rule of thumb).",
+    "Court doors 1.2 m wide to a level terrace; fire and structure to be engineered."
+   ],
+   "params": {
+    "court": {
+     "default": 4.2,
+     "min": 3,
+     "max": 6,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Court side"
+    }
+   },
+   "defaults": {
+    "court": 4.2
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 11.8,
+     "depth": 12.2
+    },
+    "height": 2.85,
+    "solids": [
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -0.2,
+      "sx": 11.4,
+      "sz": 11.4,
+      "y0": 0,
+      "y1": 0.1
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -0.2,
+      "sx": 4.2,
+      "sz": 4.2,
+      "y0": 0,
+      "y1": 0.05
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -3.1,
+      "cz": 5.5,
+      "sx": 5.2,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 0,
+      "cz": 5.5,
+      "sx": 1,
+      "sz": 0.3,
+      "y0": 2.1,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 3.1,
+      "cz": 5.5,
+      "sx": 5.2,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -3.15,
+      "cz": -5.9,
+      "sx": 5.1,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 0,
+      "cz": -5.9,
+      "sx": 1.2,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.9
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 0,
+      "cz": -5.9,
+      "sx": 1.2,
+      "sz": 0.3,
+      "y0": 2.1,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 3.15,
+      "cz": -5.9,
+      "sx": 5.1,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -5.7,
+      "cz": -3.35,
+      "sx": 0.3,
+      "sz": 5.1,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -5.7,
+      "cz": -0.2,
+      "sx": 0.3,
+      "sz": 1.2,
+      "y0": 0,
+      "y1": 0.9
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -5.7,
+      "cz": -0.2,
+      "sx": 0.3,
+      "sz": 1.2,
+      "y0": 2.1,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -5.7,
+      "cz": 2.95,
+      "sx": 0.3,
+      "sz": 5.1,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 5.7,
+      "cz": -3.35,
+      "sx": 0.3,
+      "sz": 5.1,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 5.7,
+      "cz": -0.2,
+      "sx": 0.3,
+      "sz": 1.2,
+      "y0": 0,
+      "y1": 0.9
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 5.7,
+      "cz": -0.2,
+      "sx": 0.3,
+      "sz": 1.2,
+      "y0": 2.1,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 5.7,
+      "cz": 2.95,
+      "sx": 0.3,
+      "sz": 5.1,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -1.35,
+      "cz": 1.9,
+      "sx": 1.5,
+      "sz": 0.2,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 0,
+      "cz": 1.9,
+      "sx": 1.2,
+      "sz": 0.2,
+      "y0": 2.1,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 1.35,
+      "cz": 1.9,
+      "sx": 1.5,
+      "sz": 0.2,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -1.35,
+      "cz": -2.3,
+      "sx": 1.5,
+      "sz": 0.2,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 0,
+      "cz": -2.3,
+      "sx": 1.2,
+      "sz": 0.2,
+      "y0": 2.1,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 1.35,
+      "cz": -2.3,
+      "sx": 1.5,
+      "sz": 0.2,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -2.1,
+      "cz": -1.55,
+      "sx": 0.2,
+      "sz": 1.5,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -2.1,
+      "cz": -0.2,
+      "sx": 0.2,
+      "sz": 1.2,
+      "y0": 2.1,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -2.1,
+      "cz": 1.15,
+      "sx": 0.2,
+      "sz": 1.5,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 2.1,
+      "cz": -1.55,
+      "sx": 0.2,
+      "sz": 1.5,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 2.1,
+      "cz": -0.2,
+      "sx": 0.2,
+      "sz": 1.2,
+      "y0": 2.1,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 2.1,
+      "cz": 1.15,
+      "sx": 0.2,
+      "sz": 1.5,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "roof",
+      "cx": 0,
+      "cz": 4,
+      "sx": 11.8,
+      "sz": 4.2,
+      "y0": 2.7,
+      "y1": 2.85
+     },
+     {
+      "type": "box",
+      "material": "roof",
+      "cx": 0,
+      "cz": -4.2,
+      "sx": 11.8,
+      "sz": 3.8,
+      "y0": 2.7,
+      "y1": 2.85
+     },
+     {
+      "type": "box",
+      "material": "roof",
+      "cx": -4,
+      "cz": -0.2,
+      "sx": 3.8,
+      "sz": 4.2,
+      "y0": 2.7,
+      "y1": 2.85
+     },
+     {
+      "type": "box",
+      "material": "roof",
+      "cx": 4,
+      "cz": -0.2,
+      "sx": 3.8,
+      "sz": 4.2,
+      "y0": 2.7,
+      "y1": 2.85
+     }
+    ],
+    "openings": [
+     {
+      "id": "front-door",
+      "type": "door",
+      "at": [
+       0,
+       5.5
+      ],
+      "width": 1,
+      "sill": 0,
+      "head": 2.1,
+      "facing": "+z"
+     },
+     {
+      "id": "court-door-front",
+      "type": "door",
+      "at": [
+       0,
+       1.9
+      ],
+      "width": 1.2,
+      "sill": 0,
+      "head": 2.1,
+      "facing": "+z"
+     },
+     {
+      "id": "court-door-back",
+      "type": "door",
+      "at": [
+       0,
+       -2.3
+      ],
+      "width": 1.2,
+      "sill": 0,
+      "head": 2.1,
+      "facing": "-z"
+     }
+    ],
+    "walk": [
+     {
+      "id": "entry-to-court",
+      "kind": "path",
+      "from": [
+       0,
+       6.5
+      ],
+      "to": [
+       0,
+       -0.2
+      ],
+      "width": 1.2
+     }
+    ],
+    "anchors": [
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       6.3
+      ]
+     },
+     {
+      "id": "court-centre",
+      "kind": "focus",
+      "at": [
+       0,
+       -0.2
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "door",
+      "level": "rule",
+      "ok": true,
+      "rule": "front door >= 0.915 m",
+      "text": "front door 1.0 m",
+      "value": 1
+     },
+     {
+      "id": "wing-depth",
+      "level": "rule",
+      "ok": true,
+      "rule": "wing depth <= 2.5 x window head",
+      "text": "wing 3.6 m <= 5.25 m",
+      "value": 3.6
+     },
+     {
+      "id": "wing-on-module",
+      "level": "rule",
+      "ok": true,
+      "rule": "wing on 0.6 m module",
+      "text": "wing = 6 modules",
+      "value": 3.6
+     },
+     {
+      "id": "overhang",
+      "level": "note",
+      "ok": true,
+      "rule": "south overhang for 1.2 m window at 34.45 N",
+      "text": "front eave 0.6 m (rule gives 0.292 m)",
+      "value": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "golden-room-bay",
+   "name": "Golden-rectangle room bay",
+   "kind": "home",
+   "educationTopic": "sustainable-construction",
+   "principle": "A room of short side s and long side s x phi (1:1.618). The long side runs east-west with the glazed wall on the equator side, so the room depth is the short side, which stays inside the daylight rule of thumb of 2.5 x window head height.",
+   "constraints": [
+    "Door clear width 1.0 m.",
+    "Short side <= 2.5 x 2.1 m window head = 5.25 m (checked).",
+    "Eave projects by the larger of 0.6 m and the solar overhang rule."
+   ],
+   "params": {
+    "short": {
+     "default": 3.6,
+     "min": 2.4,
+     "max": 4.8,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Short side"
+    }
+   },
+   "defaults": {
+    "short": 3.6
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 6.425,
+     "depth": 4.5
+    },
+    "height": 2.85,
+    "solids": [
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -0.15,
+      "sx": 5.825,
+      "sz": 3.6,
+      "y0": 0,
+      "y1": 0.1
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -2.289,
+      "cz": 1.65,
+      "sx": 1.247,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -1.165,
+      "cz": 1.65,
+      "sx": 1,
+      "sz": 0.3,
+      "y0": 2.1,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -0.258,
+      "cz": 1.65,
+      "sx": 0.813,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 1.048,
+      "cz": 1.65,
+      "sx": 1.8,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.9
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 1.048,
+      "cz": 1.65,
+      "sx": 1.8,
+      "sz": 0.3,
+      "y0": 2.1,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 2.43,
+      "cz": 1.65,
+      "sx": 0.964,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -1.681,
+      "cz": -1.95,
+      "sx": 2.462,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 0,
+      "cz": -1.95,
+      "sx": 0.9,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 1.2
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 0,
+      "cz": -1.95,
+      "sx": 0.9,
+      "sz": 0.3,
+      "y0": 2.1,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 1.681,
+      "cz": -1.95,
+      "sx": 2.462,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": -2.912,
+      "cz": -0.15,
+      "sx": 0.3,
+      "sz": 3.6,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "rammed-earth",
+      "cx": 2.912,
+      "cz": -0.15,
+      "sx": 0.3,
+      "sz": 3.6,
+      "y0": 0,
+      "y1": 2.7
+     },
+     {
+      "type": "box",
+      "material": "roof",
+      "cx": 0,
+      "cz": 0,
+      "sx": 6.425,
+      "sz": 4.5,
+      "y0": 2.7,
+      "y1": 2.85
+     }
+    ],
+    "openings": [
+     {
+      "id": "door",
+      "type": "door",
+      "at": [
+       -1.165,
+       1.65
+      ],
+      "width": 1,
+      "sill": 0,
+      "head": 2.1,
+      "facing": "+z"
+     },
+     {
+      "id": "window-south",
+      "type": "window",
+      "at": [
+       1.048,
+       1.65
+      ],
+      "width": 1.8,
+      "sill": 0.9,
+      "head": 2.1,
+      "facing": "+z"
+     },
+     {
+      "id": "window-north",
+      "type": "window",
+      "at": [
+       0,
+       -1.95
+      ],
+      "width": 0.9,
+      "sill": 1.2,
+      "head": 2.1,
+      "facing": "-z"
+     }
+    ],
+    "walk": [
+     {
+      "id": "entry",
+      "kind": "path",
+      "from": [
+       -1.165,
+       2.65
+      ],
+      "to": [
+       -1.165,
+       -0.15
+      ],
+      "width": 1.2
+     }
+    ],
+    "anchors": [
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       -1.165,
+       2.45
+      ]
+     },
+     {
+      "id": "centre",
+      "kind": "focus",
+      "at": [
+       0,
+       -0.15
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "golden-ratio",
+      "level": "rule",
+      "ok": true,
+      "rule": "long / short = phi",
+      "text": "5.825 x 3.6 m = 1 : 1.618",
+      "value": 1.618
+     },
+     {
+      "id": "daylight-depth",
+      "level": "rule",
+      "ok": true,
+      "rule": "depth <= 2.5 x window head",
+      "text": "depth 3.6 m <= 5.25 m",
+      "value": 3.6
+     },
+     {
+      "id": "door",
+      "level": "rule",
+      "ok": true,
+      "rule": "door >= 0.915 m",
+      "text": "door 1.0 m",
+      "value": 1
+     },
+     {
+      "id": "eave",
+      "level": "note",
+      "ok": true,
+      "rule": "south overhang for 1.2 m window at 34.45 N",
+      "text": "eave 0.6 m (rule 0.292 m)",
+      "value": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "colonnade-bay",
+   "name": "Colonnade bay",
+   "kind": "temple",
+   "educationTopic": "creative-production",
+   "principle": "A covered walk of repeated bays: columns at a module-multiple spacing (3.0 m = 5 modules), a stepped entablature and a walkway as wide as the bay depth. Repetition lets the player lengthen it without changing any detail.",
+   "constraints": [
+    "Clear walk between column faces >= 0.915 m (checked); here at least 1.5 m.",
+    "Columns 0.3 m diameter, 2.7 m high.",
+    "Floor is level and step-free along the whole run."
+   ],
+   "params": {
+    "bays": {
+     "default": 3,
+     "min": 1,
+     "max": 6,
+     "step": 1,
+     "unit": "count",
+     "label": "Bays"
+    },
+    "spacing": {
+     "default": 3,
+     "min": 3,
+     "max": 3.6,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Bay spacing"
+    },
+    "depth": {
+     "default": 2.4,
+     "min": 1.8,
+     "max": 3,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Walk width"
+    }
+   },
+   "defaults": {
+    "bays": 3,
+    "spacing": 3,
+    "depth": 2.4
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 9.3,
+     "depth": 3
+    },
+    "height": 3.2,
+    "solids": [
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0,
+      "sx": 9,
+      "sz": 2.4,
+      "y0": 0,
+      "y1": 0.05
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": -4.5,
+      "cz": -1,
+      "r": 0.15,
+      "y0": 0.05,
+      "y1": 2.75
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": -4.5,
+      "cz": 1,
+      "r": 0.15,
+      "y0": 0.05,
+      "y1": 2.75
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": -1.5,
+      "cz": -1,
+      "r": 0.15,
+      "y0": 0.05,
+      "y1": 2.75
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": -1.5,
+      "cz": 1,
+      "r": 0.15,
+      "y0": 0.05,
+      "y1": 2.75
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 1.5,
+      "cz": -1,
+      "r": 0.15,
+      "y0": 0.05,
+      "y1": 2.75
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 1.5,
+      "cz": 1,
+      "r": 0.15,
+      "y0": 0.05,
+      "y1": 2.75
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 4.5,
+      "cz": -1,
+      "r": 0.15,
+      "y0": 0.05,
+      "y1": 2.75
+     },
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 4.5,
+      "cz": 1,
+      "r": 0.15,
+      "y0": 0.05,
+      "y1": 2.75
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -1.05,
+      "sx": 9.2,
+      "sz": 0.5,
+      "y0": 2.75,
+      "y1": 3.05
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 1.05,
+      "sx": 9.2,
+      "sz": 0.5,
+      "y0": 2.75,
+      "y1": 3.05
+     },
+     {
+      "type": "box",
+      "material": "roof",
+      "cx": 0,
+      "cz": 0,
+      "sx": 9.2,
+      "sz": 3,
+      "y0": 3.05,
+      "y1": 3.2
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "walk",
+      "kind": "path",
+      "from": [
+       -4.5,
+       0
+      ],
+      "to": [
+       4.5,
+       0
+      ],
+      "width": 1.7
+     }
+    ],
+    "anchors": [
+     {
+      "id": "entry-west",
+      "kind": "entry",
+      "at": [
+       -5,
+       0
+      ]
+     },
+     {
+      "id": "entry-east",
+      "kind": "entry",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "clear-walk",
+      "level": "rule",
+      "ok": true,
+      "rule": "clear walk >= 0.915 m",
+      "text": "clear 1.7 m",
+      "value": 1.7
+     },
+     {
+      "id": "spacing-module",
+      "level": "rule",
+      "ok": true,
+      "rule": "spacing on 0.6 m module",
+      "text": "spacing 3 m = 5 modules",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "arched-gate",
+   "name": "Pointed-arch gate",
+   "kind": "temple",
+   "educationTopic": "creative-production",
+   "principle": "The upper half of a vesica piscis is an equilateral pointed arch: for opening width w the arch rises w x sqrt(3)/2 above the springing line. Straight jambs below the springing give a walkable opening; the arch above sets the head from the same one number.",
+   "constraints": [
+    "Opening clear width >= 0.915 m; clear height under the arch edge >= 2.03 m (checked).",
+    "Wall 0.3 m thick; no door leaf proposed.",
+    "Arch is stepped in 0.1 m courses here; final stonework by a mason."
+   ],
+   "params": {
+    "w": {
+     "default": 1.2,
+     "min": 1.2,
+     "max": 1.8,
+     "step": 0.3,
+     "unit": "m",
+     "label": "Opening width"
+    },
+    "jamb": {
+     "default": 1.2,
+     "min": 1.2,
+     "max": 1.8,
+     "step": 0.3,
+     "unit": "m",
+     "label": "Jamb height"
+    }
+   },
+   "defaults": {
+    "w": 1.2,
+    "jamb": 1.2
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 3.001,
+     "depth": 0.3
+    },
+    "height": 2.639,
+    "solids": [
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -1.05,
+      "cz": 0,
+      "sx": 0.9,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 1.2
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 1.05,
+      "cz": 0,
+      "sx": 0.9,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 1.2
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -1.05,
+      "cz": 0,
+      "sx": 0.9,
+      "sz": 0.3,
+      "y0": 1.2,
+      "y1": 1.287
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 1.05,
+      "cz": 0,
+      "sx": 0.9,
+      "sz": 0.3,
+      "y0": 1.2,
+      "y1": 1.287
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -1.048,
+      "cz": 0,
+      "sx": 0.903,
+      "sz": 0.3,
+      "y0": 1.287,
+      "y1": 1.373
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 1.048,
+      "cz": 0,
+      "sx": 0.903,
+      "sz": 0.3,
+      "y0": 1.287,
+      "y1": 1.373
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -1.044,
+      "cz": 0,
+      "sx": 0.913,
+      "sz": 0.3,
+      "y0": 1.373,
+      "y1": 1.46
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 1.044,
+      "cz": 0,
+      "sx": 0.913,
+      "sz": 0.3,
+      "y0": 1.373,
+      "y1": 1.46
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -1.036,
+      "cz": 0,
+      "sx": 0.928,
+      "sz": 0.3,
+      "y0": 1.46,
+      "y1": 1.546
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 1.036,
+      "cz": 0,
+      "sx": 0.928,
+      "sz": 0.3,
+      "y0": 1.46,
+      "y1": 1.546
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -1.024,
+      "cz": 0,
+      "sx": 0.951,
+      "sz": 0.3,
+      "y0": 1.546,
+      "y1": 1.633
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 1.024,
+      "cz": 0,
+      "sx": 0.951,
+      "sz": 0.3,
+      "y0": 1.546,
+      "y1": 1.633
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -1.01,
+      "cz": 0,
+      "sx": 0.981,
+      "sz": 0.3,
+      "y0": 1.633,
+      "y1": 1.72
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 1.01,
+      "cz": 0,
+      "sx": 0.981,
+      "sz": 0.3,
+      "y0": 1.633,
+      "y1": 1.72
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -0.991,
+      "cz": 0,
+      "sx": 1.018,
+      "sz": 0.3,
+      "y0": 1.72,
+      "y1": 1.806
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0.991,
+      "cz": 0,
+      "sx": 1.018,
+      "sz": 0.3,
+      "y0": 1.72,
+      "y1": 1.806
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -0.968,
+      "cz": 0,
+      "sx": 1.064,
+      "sz": 0.3,
+      "y0": 1.806,
+      "y1": 1.893
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0.968,
+      "cz": 0,
+      "sx": 1.064,
+      "sz": 0.3,
+      "y0": 1.806,
+      "y1": 1.893
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -0.94,
+      "cz": 0,
+      "sx": 1.12,
+      "sz": 0.3,
+      "y0": 1.893,
+      "y1": 1.979
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0.94,
+      "cz": 0,
+      "sx": 1.12,
+      "sz": 0.3,
+      "y0": 1.893,
+      "y1": 1.979
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -0.906,
+      "cz": 0,
+      "sx": 1.188,
+      "sz": 0.3,
+      "y0": 1.979,
+      "y1": 2.066
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0.906,
+      "cz": 0,
+      "sx": 1.188,
+      "sz": 0.3,
+      "y0": 1.979,
+      "y1": 2.066
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -0.865,
+      "cz": 0,
+      "sx": 1.269,
+      "sz": 0.3,
+      "y0": 2.066,
+      "y1": 2.153
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0.865,
+      "cz": 0,
+      "sx": 1.269,
+      "sz": 0.3,
+      "y0": 2.066,
+      "y1": 2.153
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -0.815,
+      "cz": 0,
+      "sx": 1.37,
+      "sz": 0.3,
+      "y0": 2.153,
+      "y1": 2.239
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0.815,
+      "cz": 0,
+      "sx": 1.37,
+      "sz": 0.3,
+      "y0": 2.153,
+      "y1": 2.239
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0,
+      "sx": 3,
+      "sz": 0.3,
+      "y0": 2.239,
+      "y1": 2.639
+     }
+    ],
+    "openings": [
+     {
+      "id": "gate",
+      "type": "gate",
+      "at": [
+       0,
+       0
+      ],
+      "width": 1.2,
+      "sill": 0,
+      "head": 2.239,
+      "facing": "+z"
+     }
+    ],
+    "walk": [
+     {
+      "id": "through",
+      "kind": "path",
+      "from": [
+       0,
+       1.2
+      ],
+      "to": [
+       0,
+       -1.2
+      ],
+      "width": 1.2
+     }
+    ],
+    "anchors": [
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       0.9
+      ]
+     },
+     {
+      "id": "entry-back",
+      "kind": "entry",
+      "at": [
+       0,
+       -0.9
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "arch-rise",
+      "level": "rule",
+      "ok": true,
+      "rule": "rise = w x sqrt(3) / 2",
+      "text": "rise 1.039 m over width 1.2 m",
+      "value": 1.039
+     },
+     {
+      "id": "clear-width",
+      "level": "rule",
+      "ok": true,
+      "rule": "opening >= 0.915 m",
+      "text": "opening 1.2 m",
+      "value": 1.2
+     },
+     {
+      "id": "clear-height",
+      "level": "rule",
+      "ok": true,
+      "rule": "apex clear height >= 2.03 m (80 in)",
+      "text": "apex 2.239 m (jamb 1.2 m + rise 1.039 m)",
+      "value": 2.239
+     }
+    ]
+   }
+  },
+  {
+   "id": "straight-stair",
+   "name": "Straight stair",
+   "kind": "home",
+   "educationTopic": "community-stewardship",
+   "principle": "Blondel-type comfort rule: twice the riser plus the going (2R + G) is 0.60-0.65 m, the stride of an ordinary walk. The count of risers is the smallest that keeps each riser at or under 0.178 m; the going follows from the rule, so rise is the only input.",
+   "constraints": [
+    "Riser <= 0.178 m and 2R + G between 0.60 and 0.65 m (checked).",
+    "Handrails both sides at 0.9 m once there are 4 or more risers; step-free alternative required next to every stair (see ramp).",
+    "Top landing at least as deep as the stair is wide."
+   ],
+   "params": {
+    "rise": {
+     "default": 1.2,
+     "min": 0.6,
+     "max": 3,
+     "step": 0.15,
+     "unit": "m",
+     "label": "Total rise"
+    },
+    "width": {
+     "default": 1.2,
+     "min": 1,
+     "max": 1.8,
+     "step": 0.2,
+     "unit": "m",
+     "label": "Clear width"
+    }
+   },
+   "defaults": {
+    "rise": 1.2,
+    "width": 1.2
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 1.3,
+     "depth": 2.893
+    },
+    "height": 2.1,
+    "solids": [
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 1.306,
+      "sx": 1.2,
+      "sz": 0.282,
+      "y0": 0,
+      "y1": 0.171
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 1.024,
+      "sx": 1.2,
+      "sz": 0.282,
+      "y0": 0,
+      "y1": 0.343
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0.742,
+      "sx": 1.2,
+      "sz": 0.282,
+      "y0": 0,
+      "y1": 0.514
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0.46,
+      "sx": 1.2,
+      "sz": 0.282,
+      "y0": 0,
+      "y1": 0.686
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0.177,
+      "sx": 1.2,
+      "sz": 0.282,
+      "y0": 0,
+      "y1": 0.857
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -0.105,
+      "sx": 1.2,
+      "sz": 0.282,
+      "y0": 0,
+      "y1": 1.029
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -0.846,
+      "sx": 1.2,
+      "sz": 1.2,
+      "y0": 0,
+      "y1": 1.2
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -0.625,
+      "cz": 1.306,
+      "sx": 0.05,
+      "sz": 0.282,
+      "y0": 1.021,
+      "y1": 1.071
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -0.625,
+      "cz": 1.024,
+      "sx": 0.05,
+      "sz": 0.282,
+      "y0": 1.193,
+      "y1": 1.243
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -0.625,
+      "cz": 0.742,
+      "sx": 0.05,
+      "sz": 0.282,
+      "y0": 1.364,
+      "y1": 1.414
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -0.625,
+      "cz": 0.46,
+      "sx": 0.05,
+      "sz": 0.282,
+      "y0": 1.536,
+      "y1": 1.586
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -0.625,
+      "cz": 0.177,
+      "sx": 0.05,
+      "sz": 0.282,
+      "y0": 1.707,
+      "y1": 1.757
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -0.625,
+      "cz": -0.105,
+      "sx": 0.05,
+      "sz": 0.282,
+      "y0": 1.879,
+      "y1": 1.929
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": -0.625,
+      "cz": -0.846,
+      "sx": 0.05,
+      "sz": 1.2,
+      "y0": 2.05,
+      "y1": 2.1
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0.625,
+      "cz": 1.306,
+      "sx": 0.05,
+      "sz": 0.282,
+      "y0": 1.021,
+      "y1": 1.071
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0.625,
+      "cz": 1.024,
+      "sx": 0.05,
+      "sz": 0.282,
+      "y0": 1.193,
+      "y1": 1.243
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0.625,
+      "cz": 0.742,
+      "sx": 0.05,
+      "sz": 0.282,
+      "y0": 1.364,
+      "y1": 1.414
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0.625,
+      "cz": 0.46,
+      "sx": 0.05,
+      "sz": 0.282,
+      "y0": 1.536,
+      "y1": 1.586
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0.625,
+      "cz": 0.177,
+      "sx": 0.05,
+      "sz": 0.282,
+      "y0": 1.707,
+      "y1": 1.757
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0.625,
+      "cz": -0.105,
+      "sx": 0.05,
+      "sz": 0.282,
+      "y0": 1.879,
+      "y1": 1.929
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0.625,
+      "cz": -0.846,
+      "sx": 0.05,
+      "sz": 1.2,
+      "y0": 2.05,
+      "y1": 2.1
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "flight",
+      "kind": "stair",
+      "from": [
+       0,
+       2.247
+      ],
+      "to": [
+       0,
+       -1.446
+      ],
+      "width": 1.2
+     }
+    ],
+    "anchors": [
+     {
+      "id": "foot",
+      "kind": "entry",
+      "at": [
+       0,
+       2.047
+      ]
+     },
+     {
+      "id": "head",
+      "kind": "entry",
+      "at": [
+       0,
+       -0.846
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "riser",
+      "level": "rule",
+      "ok": true,
+      "rule": "riser <= 0.178 m",
+      "text": "riser 0.171 m x 7",
+      "value": 0.171
+     },
+     {
+      "id": "blondel",
+      "level": "rule",
+      "ok": true,
+      "rule": "2R + G = 0.60-0.65 m",
+      "text": "2R+G = 0.625 m (going 0.282 m)",
+      "value": 0.625
+     },
+     {
+      "id": "width",
+      "level": "rule",
+      "ok": true,
+      "rule": "clear width >= 0.915 m",
+      "text": "width 1.2 m",
+      "value": 1.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "accessible-ramp",
+   "name": "Accessible ramp with landings",
+   "kind": "learning",
+   "educationTopic": "community-stewardship",
+   "principle": "Slope is rise over run. A ramp is never steeper than 1:12 and 1:20 is preferred; a level landing of at least 1.525 m is added after every 0.76 m of rise so a wheelchair user can rest. Run = rise x slope denominator, so the length is calculated, not guessed.",
+   "constraints": [
+    "Slope no steeper than 1:12 (1:20 preferred); cross-slope <= 1:48.",
+    "Landing every 0.76 m of rise and at top and turns, at least 1.525 m long.",
+    "Handrails 0.85-0.9 m both sides and 0.05 m edge kerbs on any ramp with rise over 0.15 m. Surface here is a stepped approximation for display."
+   ],
+   "params": {
+    "rise": {
+     "default": 0.45,
+     "min": 0.15,
+     "max": 0.9,
+     "step": 0.15,
+     "unit": "m",
+     "label": "Total rise"
+    },
+    "slope": {
+     "default": 20,
+     "min": 12,
+     "max": 20,
+     "step": 1,
+     "unit": "n",
+     "label": "Slope 1 : n"
+    },
+    "width": {
+     "default": 1.5,
+     "min": 1.2,
+     "max": 1.8,
+     "step": 0.3,
+     "unit": "m",
+     "label": "Clear width"
+    }
+   },
+   "defaults": {
+    "rise": 0.45,
+    "slope": 20,
+    "width": 1.5
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 1.5,
+     "depth": 10.525
+    },
+    "height": 0.45,
+    "solids": [
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 5.112,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.015
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 4.812,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.03
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 4.512,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.045
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 4.212,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.06
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 3.912,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.075
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 3.612,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.09
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 3.312,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.105
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 3.012,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.12
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 2.712,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.135
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 2.412,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.15
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 2.112,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.165
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 1.812,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.18
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 1.512,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.195
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 1.212,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.21
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0.912,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.225
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0.612,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.24
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0.312,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.255
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 0.012,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.27
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -0.288,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.285
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -0.588,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.3
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -0.888,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.315
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -1.188,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.33
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -1.488,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.345
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -1.788,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.36
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -2.088,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.375
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -2.388,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.39
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -2.688,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.405
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -2.988,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.42
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -3.288,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.435
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -3.588,
+      "sx": 1.5,
+      "sz": 0.3,
+      "y0": 0,
+      "y1": 0.45
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -4.5,
+      "sx": 1.5,
+      "sz": 1.525,
+      "y0": 0,
+      "y1": 0.45
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "flight-0",
+      "kind": "ramp",
+      "from": [
+       0,
+       5.262
+      ],
+      "to": [
+       0,
+       -3.738
+      ],
+      "width": 1.5,
+      "rise": 0.45,
+      "slope": 0.05
+     },
+     {
+      "id": "landing-0",
+      "kind": "landing",
+      "from": [
+       0,
+       -3.738
+      ],
+      "to": [
+       0,
+       -5.263
+      ],
+      "width": 1.5
+     }
+    ],
+    "anchors": [
+     {
+      "id": "foot",
+      "kind": "entry",
+      "at": [
+       0,
+       5.862
+      ]
+     },
+     {
+      "id": "head",
+      "kind": "entry",
+      "at": [
+       0,
+       -4.863
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "max-slope",
+      "level": "rule",
+      "ok": true,
+      "rule": "slope <= 1:12",
+      "text": "slope 1:20",
+      "value": 20
+     },
+     {
+      "id": "landing-spacing",
+      "level": "rule",
+      "ok": true,
+      "rule": "landing every <= 0.76 m of rise",
+      "text": "1 flight(s) of 0.45 m rise",
+      "value": 0.45
+     },
+     {
+      "id": "landing-length",
+      "level": "rule",
+      "ok": true,
+      "rule": "landing >= 1.525 m",
+      "text": "landing 1.525 m",
+      "value": 1.525
+     },
+     {
+      "id": "width",
+      "level": "rule",
+      "ok": true,
+      "rule": "width >= 0.915 m",
+      "text": "width 1.5 m",
+      "value": 1.5
+     },
+     {
+      "id": "preferred-slope",
+      "level": "note",
+      "ok": true,
+      "rule": "1:20 preferred",
+      "text": "at the preferred 1:20",
+      "value": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "council-ring",
+   "name": "Council ring",
+   "kind": "learning",
+   "educationTopic": "community-stewardship",
+   "principle": "Concentric tiers around a clear floor so everyone faces everyone. Seat count comes from arc length at 0.5 m per seat. The grade-level tier keeps a wheelchair space (1.0 m wide) in the bench line at least one per 25 seats and never fewer than two, and the entry gap is always open to the floor.",
+   "constraints": [
+    "Wheelchair places on the grade-level tier only: at least one per 25 seats, never fewer than two (checked).",
+    "Entry gap 1.2 m clear; tiers above grade need steps (add straight stair) and are not the accessible route.",
+    "Bench seat height 0.45 m, tier depth 0.9 m."
+   ],
+   "params": {
+    "rin": {
+     "default": 2.4,
+     "min": 1.8,
+     "max": 3.6,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Clear floor radius"
+    },
+    "tiers": {
+     "default": 2,
+     "min": 1,
+     "max": 3,
+     "step": 1,
+     "unit": "count",
+     "label": "Tiers"
+    }
+   },
+   "defaults": {
+    "rin": 2.4,
+    "tiers": 2
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 8.38,
+     "depth": 8.352
+    },
+    "height": 0.75,
+    "solids": [
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        2.932,
+        1.538
+       ],
+       [
+        2.674,
+        1.958
+       ],
+       [
+        2.355,
+        2.335
+       ],
+       [
+        1.985,
+        2.661
+       ],
+       [
+        1.569,
+        2.927
+       ],
+       [
+        1.119,
+        3.128
+       ],
+       [
+        0.644,
+        3.261
+       ],
+       [
+        0.556,
+        2.819
+       ],
+       [
+        0.967,
+        2.705
+       ],
+       [
+        1.355,
+        2.531
+       ],
+       [
+        1.714,
+        2.301
+       ],
+       [
+        2.034,
+        2.02
+       ],
+       [
+        2.309,
+        1.695
+       ],
+       [
+        2.532,
+        1.332
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        -0.644,
+        3.261
+       ],
+       [
+        -1.119,
+        3.128
+       ],
+       [
+        -1.569,
+        2.927
+       ],
+       [
+        -1.985,
+        2.661
+       ],
+       [
+        -2.355,
+        2.335
+       ],
+       [
+        -2.674,
+        1.958
+       ],
+       [
+        -2.932,
+        1.538
+       ],
+       [
+        -2.532,
+        1.332
+       ],
+       [
+        -2.309,
+        1.695
+       ],
+       [
+        -2.034,
+        2.02
+       ],
+       [
+        -1.714,
+        2.301
+       ],
+       [
+        -1.355,
+        2.531
+       ],
+       [
+        -0.967,
+        2.705
+       ],
+       [
+        -0.556,
+        2.819
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        -3.262,
+        0.522
+       ],
+       [
+        -3.299,
+        0.085
+       ],
+       [
+        -3.278,
+        -0.353
+       ],
+       [
+        -3.199,
+        -0.785
+       ],
+       [
+        -3.064,
+        -1.202
+       ],
+       [
+        -2.874,
+        -1.598
+       ],
+       [
+        -2.633,
+        -1.965
+       ],
+       [
+        -2.346,
+        -2.297
+       ],
+       [
+        -2.026,
+        -1.98
+       ],
+       [
+        -2.274,
+        -1.694
+       ],
+       [
+        -2.482,
+        -1.377
+       ],
+       [
+        -2.646,
+        -1.035
+       ],
+       [
+        -2.763,
+        -0.675
+       ],
+       [
+        -2.831,
+        -0.302
+       ],
+       [
+        -2.85,
+        0.077
+       ],
+       [
+        -2.817,
+        0.454
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        -1.482,
+        -2.925
+       ],
+       [
+        -1.078,
+        -3.095
+       ],
+       [
+        -0.654,
+        -3.21
+       ],
+       [
+        -0.219,
+        -3.269
+       ],
+       [
+        0.219,
+        -3.269
+       ],
+       [
+        0.654,
+        -3.21
+       ],
+       [
+        1.078,
+        -3.095
+       ],
+       [
+        1.482,
+        -2.925
+       ],
+       [
+        1.28,
+        -2.522
+       ],
+       [
+        0.931,
+        -2.67
+       ],
+       [
+        0.565,
+        -2.769
+       ],
+       [
+        0.189,
+        -2.82
+       ],
+       [
+        -0.189,
+        -2.82
+       ],
+       [
+        -0.565,
+        -2.769
+       ],
+       [
+        -0.931,
+        -2.67
+       ],
+       [
+        -1.28,
+        -2.522
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        2.346,
+        -2.297
+       ],
+       [
+        2.633,
+        -1.965
+       ],
+       [
+        2.874,
+        -1.598
+       ],
+       [
+        3.064,
+        -1.202
+       ],
+       [
+        3.199,
+        -0.785
+       ],
+       [
+        3.278,
+        -0.353
+       ],
+       [
+        3.299,
+        0.085
+       ],
+       [
+        3.262,
+        0.522
+       ],
+       [
+        2.817,
+        0.454
+       ],
+       [
+        2.85,
+        0.077
+       ],
+       [
+        2.831,
+        -0.302
+       ],
+       [
+        2.763,
+        -0.675
+       ],
+       [
+        2.646,
+        -1.035
+       ],
+       [
+        2.482,
+        -1.377
+       ],
+       [
+        2.274,
+        -1.694
+       ],
+       [
+        2.026,
+        -1.98
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        -0.672,
+        4.17
+       ],
+       [
+        -1.28,
+        4.024
+       ],
+       [
+        -1.86,
+        3.79
+       ],
+       [
+        -2.399,
+        3.472
+       ],
+       [
+        -2.884,
+        3.077
+       ],
+       [
+        -3.305,
+        2.615
+       ],
+       [
+        -3.654,
+        2.096
+       ],
+       [
+        -3.921,
+        1.53
+       ],
+       [
+        -4.101,
+        0.931
+       ],
+       [
+        -4.19,
+        0.312
+       ],
+       [
+        -4.186,
+        -0.313
+       ],
+       [
+        -4.09,
+        -0.931
+       ],
+       [
+        -3.903,
+        -1.528
+       ],
+       [
+        -3.629,
+        -2.09
+       ],
+       [
+        -3.275,
+        -2.606
+       ],
+       [
+        -2.848,
+        -3.063
+       ],
+       [
+        -2.358,
+        -3.451
+       ],
+       [
+        -1.816,
+        -3.763
+       ],
+       [
+        -1.234,
+        -3.991
+       ],
+       [
+        -0.624,
+        -4.129
+       ],
+       [
+        0,
+        -4.176
+       ],
+       [
+        0.624,
+        -4.129
+       ],
+       [
+        1.234,
+        -3.991
+       ],
+       [
+        1.816,
+        -3.763
+       ],
+       [
+        2.358,
+        -3.451
+       ],
+       [
+        2.848,
+        -3.063
+       ],
+       [
+        3.275,
+        -2.606
+       ],
+       [
+        3.629,
+        -2.09
+       ],
+       [
+        3.903,
+        -1.528
+       ],
+       [
+        4.09,
+        -0.931
+       ],
+       [
+        4.186,
+        -0.313
+       ],
+       [
+        4.19,
+        0.312
+       ],
+       [
+        4.101,
+        0.931
+       ],
+       [
+        3.921,
+        1.53
+       ],
+       [
+        3.654,
+        2.096
+       ],
+       [
+        3.305,
+        2.615
+       ],
+       [
+        2.884,
+        3.077
+       ],
+       [
+        2.399,
+        3.472
+       ],
+       [
+        1.86,
+        3.79
+       ],
+       [
+        1.28,
+        4.024
+       ],
+       [
+        0.672,
+        4.17
+       ],
+       [
+        0.528,
+        3.281
+       ],
+       [
+        1.006,
+        3.167
+       ],
+       [
+        1.461,
+        2.983
+       ],
+       [
+        1.885,
+        2.733
+       ],
+       [
+        2.266,
+        2.423
+       ],
+       [
+        2.597,
+        2.06
+       ],
+       [
+        2.871,
+        1.652
+       ],
+       [
+        3.08,
+        1.207
+       ],
+       [
+        3.222,
+        0.737
+       ],
+       [
+        3.292,
+        0.251
+       ],
+       [
+        3.289,
+        -0.241
+       ],
+       [
+        3.214,
+        -0.726
+       ],
+       [
+        3.067,
+        -1.195
+       ],
+       [
+        2.851,
+        -1.637
+       ],
+       [
+        2.573,
+        -2.042
+       ],
+       [
+        2.238,
+        -2.401
+       ],
+       [
+        1.853,
+        -2.707
+       ],
+       [
+        1.427,
+        -2.952
+       ],
+       [
+        0.969,
+        -3.13
+       ],
+       [
+        0.49,
+        -3.239
+       ],
+       [
+        0,
+        -3.276
+       ],
+       [
+        -0.49,
+        -3.239
+       ],
+       [
+        -0.969,
+        -3.13
+       ],
+       [
+        -1.427,
+        -2.952
+       ],
+       [
+        -1.853,
+        -2.707
+       ],
+       [
+        -2.238,
+        -2.401
+       ],
+       [
+        -2.573,
+        -2.042
+       ],
+       [
+        -2.851,
+        -1.637
+       ],
+       [
+        -3.067,
+        -1.195
+       ],
+       [
+        -3.214,
+        -0.726
+       ],
+       [
+        -3.289,
+        -0.241
+       ],
+       [
+        -3.292,
+        0.251
+       ],
+       [
+        -3.222,
+        0.737
+       ],
+       [
+        -3.08,
+        1.207
+       ],
+       [
+        -2.871,
+        1.652
+       ],
+       [
+        -2.597,
+        2.06
+       ],
+       [
+        -2.266,
+        2.423
+       ],
+       [
+        -1.885,
+        2.733
+       ],
+       [
+        -1.461,
+        2.983
+       ],
+       [
+        -1.006,
+        3.167
+       ],
+       [
+        -0.528,
+        3.281
+       ]
+      ],
+      "y0": 0,
+      "y1": 0.3
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        -0.634,
+        4.176
+       ],
+       [
+        -1.245,
+        4.035
+       ],
+       [
+        -1.829,
+        3.805
+       ],
+       [
+        -2.372,
+        3.49
+       ],
+       [
+        -2.861,
+        3.098
+       ],
+       [
+        -3.287,
+        2.638
+       ],
+       [
+        -3.64,
+        2.119
+       ],
+       [
+        -3.912,
+        1.554
+       ],
+       [
+        -4.096,
+        0.954
+       ],
+       [
+        -4.189,
+        0.333
+       ],
+       [
+        -4.188,
+        -0.294
+       ],
+       [
+        -4.094,
+        -0.914
+       ],
+       [
+        -3.908,
+        -1.513
+       ],
+       [
+        -3.636,
+        -2.078
+       ],
+       [
+        -3.282,
+        -2.597
+       ],
+       [
+        -2.855,
+        -3.056
+       ],
+       [
+        -2.365,
+        -3.447
+       ],
+       [
+        -1.821,
+        -3.761
+       ],
+       [
+        -1.237,
+        -3.99
+       ],
+       [
+        -0.626,
+        -4.129
+       ],
+       [
+        0,
+        -4.176
+       ],
+       [
+        0.626,
+        -4.129
+       ],
+       [
+        1.237,
+        -3.99
+       ],
+       [
+        1.821,
+        -3.761
+       ],
+       [
+        2.365,
+        -3.447
+       ],
+       [
+        2.855,
+        -3.056
+       ],
+       [
+        3.282,
+        -2.597
+       ],
+       [
+        3.636,
+        -2.078
+       ],
+       [
+        3.908,
+        -1.513
+       ],
+       [
+        4.094,
+        -0.914
+       ],
+       [
+        4.188,
+        -0.294
+       ],
+       [
+        4.189,
+        0.333
+       ],
+       [
+        4.096,
+        0.954
+       ],
+       [
+        3.912,
+        1.554
+       ],
+       [
+        3.64,
+        2.119
+       ],
+       [
+        3.287,
+        2.638
+       ],
+       [
+        2.861,
+        3.098
+       ],
+       [
+        2.372,
+        3.49
+       ],
+       [
+        1.829,
+        3.805
+       ],
+       [
+        1.245,
+        4.035
+       ],
+       [
+        0.634,
+        4.176
+       ],
+       [
+        0.566,
+        3.731
+       ],
+       [
+        1.112,
+        3.605
+       ],
+       [
+        1.633,
+        3.4
+       ],
+       [
+        2.118,
+        3.119
+       ],
+       [
+        2.555,
+        2.769
+       ],
+       [
+        2.935,
+        2.358
+       ],
+       [
+        3.25,
+        1.895
+       ],
+       [
+        3.492,
+        1.39
+       ],
+       [
+        3.657,
+        0.854
+       ],
+       [
+        3.74,
+        0.3
+       ],
+       [
+        3.739,
+        -0.26
+       ],
+       [
+        3.655,
+        -0.814
+       ],
+       [
+        3.49,
+        -1.349
+       ],
+       [
+        3.246,
+        -1.853
+       ],
+       [
+        2.931,
+        -2.316
+       ],
+       [
+        2.549,
+        -2.726
+       ],
+       [
+        2.111,
+        -3.075
+       ],
+       [
+        1.626,
+        -3.355
+       ],
+       [
+        1.105,
+        -3.56
+       ],
+       [
+        0.559,
+        -3.684
+       ],
+       [
+        0,
+        -3.726
+       ],
+       [
+        -0.559,
+        -3.684
+       ],
+       [
+        -1.105,
+        -3.56
+       ],
+       [
+        -1.626,
+        -3.355
+       ],
+       [
+        -2.111,
+        -3.075
+       ],
+       [
+        -2.549,
+        -2.726
+       ],
+       [
+        -2.931,
+        -2.316
+       ],
+       [
+        -3.246,
+        -1.853
+       ],
+       [
+        -3.49,
+        -1.349
+       ],
+       [
+        -3.655,
+        -0.814
+       ],
+       [
+        -3.739,
+        -0.26
+       ],
+       [
+        -3.74,
+        0.3
+       ],
+       [
+        -3.657,
+        0.854
+       ],
+       [
+        -3.492,
+        1.39
+       ],
+       [
+        -3.25,
+        1.895
+       ],
+       [
+        -2.935,
+        2.358
+       ],
+       [
+        -2.555,
+        2.769
+       ],
+       [
+        -2.118,
+        3.119
+       ],
+       [
+        -1.633,
+        3.4
+       ],
+       [
+        -1.112,
+        3.605
+       ],
+       [
+        -0.566,
+        3.731
+       ]
+      ],
+      "y0": 0.3,
+      "y1": 0.75
+     }
+    ],
+    "openings": [
+     {
+      "id": "entry-gap",
+      "type": "gap",
+      "at": [
+       0,
+       4.224
+      ],
+      "width": 1.2,
+      "sill": 0,
+      "head": 0,
+      "facing": "+z"
+     }
+    ],
+    "walk": [
+     {
+      "id": "entry-aisle",
+      "kind": "path",
+      "from": [
+       0,
+       4.724
+      ],
+      "to": [
+       0,
+       0.024
+      ],
+      "width": 1.2
+     }
+    ],
+    "anchors": [
+     {
+      "id": "wheelchair-0",
+      "kind": "wheelchair",
+      "at": [
+       -2.924,
+       0.974
+      ]
+     },
+     {
+      "id": "wheelchair-1",
+      "kind": "wheelchair",
+      "at": [
+       -1.807,
+       -2.464
+      ]
+     },
+     {
+      "id": "wheelchair-2",
+      "kind": "wheelchair",
+      "at": [
+       1.807,
+       -2.464
+      ]
+     },
+     {
+      "id": "wheelchair-3",
+      "kind": "wheelchair",
+      "at": [
+       2.924,
+       0.974
+      ]
+     },
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       4.624
+      ]
+     },
+     {
+      "id": "centre",
+      "kind": "focus",
+      "at": [
+       0,
+       0.024
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "wheelchair-places",
+      "level": "rule",
+      "ok": true,
+      "rule": ">= 1 per 25 seats, minimum 2",
+      "text": "4 wheelchair places for 72 seats",
+      "value": 4
+     },
+     {
+      "id": "entry-width",
+      "level": "rule",
+      "ok": true,
+      "rule": "entry >= 0.915 m",
+      "text": "entry 1.2 m",
+      "value": 1.2
+     },
+     {
+      "id": "seat-count",
+      "level": "rule",
+      "ok": true,
+      "rule": "seats = arc length / 0.5 m",
+      "text": "72 seats",
+      "value": 72
+     }
+    ]
+   }
+  },
+  {
+   "id": "bench",
+   "name": "Bench with transfer space",
+   "kind": "learning",
+   "educationTopic": "community-stewardship",
+   "principle": "Seat height 0.45 m (within the 0.43-0.48 m range that suits sitting and standing), seat depth 0.45 m, back 0.4 m high. A clear 0.915 m x 1.525 m space beside it lets a wheelchair user park next to the seat, which is recorded as an anchor.",
+   "constraints": [
+    "Seat height 0.43-0.48 m (checked).",
+    "Keep a 0.915 m x 1.525 m clear space next to one end.",
+    "Place off the path line: the 0.915 m path stays clear."
+   ],
+   "params": {
+    "length": {
+     "default": 1.8,
+     "min": 1.2,
+     "max": 2.4,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Length"
+    },
+    "back": {
+     "default": 1,
+     "min": 0,
+     "max": 1,
+     "step": 1,
+     "unit": "flag",
+     "label": "Backrest (0 or 1)",
+     "choices": [
+      0,
+      1
+     ]
+    }
+   },
+   "defaults": {
+    "length": 1.8,
+    "back": 1
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 1.8,
+     "depth": 0.475
+    },
+    "height": 0.85,
+    "solids": [
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": 0.012,
+      "sx": 1.8,
+      "sz": 0.45,
+      "y0": 0.41,
+      "y1": 0.45
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -0.75,
+      "cz": 0.012,
+      "sx": 0.12,
+      "sz": 0.4,
+      "y0": 0,
+      "y1": 0.41
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0.75,
+      "cz": 0.012,
+      "sx": 0.12,
+      "sz": 0.4,
+      "y0": 0,
+      "y1": 0.41
+     },
+     {
+      "type": "box",
+      "material": "timber",
+      "cx": 0,
+      "cz": -0.218,
+      "sx": 1.8,
+      "sz": 0.04,
+      "y0": 0.45,
+      "y1": 0.85
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "transfer-space",
+      "kind": "clear",
+      "from": [
+       1.36,
+       0.213
+      ],
+      "to": [
+       1.36,
+       -1.312
+      ],
+      "width": 0.915
+     }
+    ],
+    "anchors": [
+     {
+      "id": "seat",
+      "kind": "seat",
+      "at": [
+       0,
+       0.063
+      ]
+     },
+     {
+      "id": "wheelchair-space",
+      "kind": "wheelchair",
+      "at": [
+       1.36,
+       -0.287
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "seat-height",
+      "level": "rule",
+      "ok": true,
+      "rule": "seat height 0.43-0.48 m",
+      "text": "seat height 0.45 m",
+      "value": 0.45
+     },
+     {
+      "id": "transfer-space",
+      "level": "rule",
+      "ok": true,
+      "rule": "clear space 0.915 x 1.525 m",
+      "text": "clear space 0.915 m x 1.525 m beside the seat",
+      "value": 1.525
+     }
+    ]
+   }
+  },
+  {
+   "id": "rill-basin",
+   "name": "Rill and basin",
+   "kind": "water",
+   "educationTopic": "water-conservation",
+   "principle": "A shallow rill leads from a circular basin: the rill is a simple 0.3 m wide channel, so water, edge and path widths can be dimensioned from the module. Depths are kept shallow (basin water 0.2 m) so the feature is low risk and uses little water.",
+   "constraints": [
+    "Concept water depth <= 0.3 m (checked); confirm pool-safety rules locally.",
+    "Path 0.915 m along both sides of the rill; basin rim 0.45 m high doubles as seating.",
+    "Water is recirculated; supply, drainage and planning approval are not designed here."
+   ],
+   "params": {
+    "length": {
+     "default": 4.8,
+     "min": 2.4,
+     "max": 7.2,
+     "step": 0.6,
+     "unit": "m",
+     "label": "Rill length"
+    },
+    "radius": {
+     "default": 1.2,
+     "min": 0.9,
+     "max": 1.5,
+     "step": 0.3,
+     "unit": "m",
+     "label": "Basin radius"
+    }
+   },
+   "defaults": {
+    "length": 4.8,
+    "radius": 1.2
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 2.4,
+     "depth": 7.2
+    },
+    "height": 0.45,
+    "solids": [
+     {
+      "type": "cylinder",
+      "material": "stone",
+      "cx": 0,
+      "cz": 2.4,
+      "r": 1.2,
+      "y0": 0,
+      "y1": 0.1
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        1.2,
+        2.4
+       ],
+       [
+        1.177,
+        2.634
+       ],
+       [
+        1.109,
+        2.859
+       ],
+       [
+        0.924,
+        2.783
+       ],
+       [
+        0.981,
+        2.595
+       ],
+       [
+        1,
+        2.4
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        1.109,
+        2.859
+       ],
+       [
+        0.998,
+        3.067
+       ],
+       [
+        0.849,
+        3.249
+       ],
+       [
+        0.707,
+        3.107
+       ],
+       [
+        0.831,
+        2.956
+       ],
+       [
+        0.924,
+        2.783
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        0.849,
+        3.249
+       ],
+       [
+        0.667,
+        3.398
+       ],
+       [
+        0.459,
+        3.509
+       ],
+       [
+        0.383,
+        3.324
+       ],
+       [
+        0.556,
+        3.231
+       ],
+       [
+        0.707,
+        3.107
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        0.459,
+        3.509
+       ],
+       [
+        0.234,
+        3.577
+       ],
+       [
+        0,
+        3.6
+       ],
+       [
+        0,
+        3.4
+       ],
+       [
+        0.195,
+        3.381
+       ],
+       [
+        0.383,
+        3.324
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        0,
+        3.6
+       ],
+       [
+        -0.234,
+        3.577
+       ],
+       [
+        -0.459,
+        3.509
+       ],
+       [
+        -0.383,
+        3.324
+       ],
+       [
+        -0.195,
+        3.381
+       ],
+       [
+        0,
+        3.4
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        -0.459,
+        3.509
+       ],
+       [
+        -0.667,
+        3.398
+       ],
+       [
+        -0.849,
+        3.249
+       ],
+       [
+        -0.707,
+        3.107
+       ],
+       [
+        -0.556,
+        3.231
+       ],
+       [
+        -0.383,
+        3.324
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        -0.849,
+        3.249
+       ],
+       [
+        -0.998,
+        3.067
+       ],
+       [
+        -1.109,
+        2.859
+       ],
+       [
+        -0.924,
+        2.783
+       ],
+       [
+        -0.831,
+        2.956
+       ],
+       [
+        -0.707,
+        3.107
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        -1.109,
+        2.859
+       ],
+       [
+        -1.177,
+        2.634
+       ],
+       [
+        -1.2,
+        2.4
+       ],
+       [
+        -1,
+        2.4
+       ],
+       [
+        -0.981,
+        2.595
+       ],
+       [
+        -0.924,
+        2.783
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        -1.2,
+        2.4
+       ],
+       [
+        -1.177,
+        2.166
+       ],
+       [
+        -1.109,
+        1.941
+       ],
+       [
+        -0.924,
+        2.017
+       ],
+       [
+        -0.981,
+        2.205
+       ],
+       [
+        -1,
+        2.4
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        -1.109,
+        1.941
+       ],
+       [
+        -0.998,
+        1.733
+       ],
+       [
+        -0.849,
+        1.551
+       ],
+       [
+        -0.707,
+        1.693
+       ],
+       [
+        -0.831,
+        1.844
+       ],
+       [
+        -0.924,
+        2.017
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        -0.849,
+        1.551
+       ],
+       [
+        -0.667,
+        1.402
+       ],
+       [
+        -0.459,
+        1.291
+       ],
+       [
+        -0.383,
+        1.476
+       ],
+       [
+        -0.556,
+        1.569
+       ],
+       [
+        -0.707,
+        1.693
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        -0.459,
+        1.291
+       ],
+       [
+        -0.234,
+        1.223
+       ],
+       [
+        0,
+        1.2
+       ],
+       [
+        0,
+        1.4
+       ],
+       [
+        -0.195,
+        1.419
+       ],
+       [
+        -0.383,
+        1.476
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        0,
+        1.2
+       ],
+       [
+        0.234,
+        1.223
+       ],
+       [
+        0.459,
+        1.291
+       ],
+       [
+        0.383,
+        1.476
+       ],
+       [
+        0.195,
+        1.419
+       ],
+       [
+        0,
+        1.4
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        0.459,
+        1.291
+       ],
+       [
+        0.667,
+        1.402
+       ],
+       [
+        0.849,
+        1.551
+       ],
+       [
+        0.707,
+        1.693
+       ],
+       [
+        0.556,
+        1.569
+       ],
+       [
+        0.383,
+        1.476
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        0.849,
+        1.551
+       ],
+       [
+        0.998,
+        1.733
+       ],
+       [
+        1.109,
+        1.941
+       ],
+       [
+        0.924,
+        2.017
+       ],
+       [
+        0.831,
+        1.844
+       ],
+       [
+        0.707,
+        1.693
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "prism",
+      "material": "stone",
+      "pts": [
+       [
+        1.109,
+        1.941
+       ],
+       [
+        1.177,
+        2.166
+       ],
+       [
+        1.2,
+        2.4
+       ],
+       [
+        1,
+        2.4
+       ],
+       [
+        0.981,
+        2.205
+       ],
+       [
+        0.924,
+        2.017
+       ]
+      ],
+      "y0": 0.1,
+      "y1": 0.45
+     },
+     {
+      "type": "cylinder",
+      "material": "water",
+      "cx": 0,
+      "cz": 2.4,
+      "r": 1,
+      "y0": 0.1,
+      "y1": 0.3
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -1.175,
+      "sx": 0.5,
+      "sz": 4.85,
+      "y0": 0,
+      "y1": 0.06
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -0.2,
+      "cz": -1.175,
+      "sx": 0.1,
+      "sz": 4.85,
+      "y0": 0.06,
+      "y1": 0.14
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0.2,
+      "cz": -1.175,
+      "sx": 0.1,
+      "sz": 4.85,
+      "y0": 0.06,
+      "y1": 0.14
+     },
+     {
+      "type": "box",
+      "material": "water",
+      "cx": 0,
+      "cz": -1.175,
+      "sx": 0.3,
+      "sz": 4.85,
+      "y0": 0.06,
+      "y1": 0.1
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "path-west",
+      "kind": "path",
+      "from": [
+       -0.758,
+       -3.6
+      ],
+      "to": [
+       -0.758,
+       2.4
+      ],
+      "width": 0.915
+     },
+     {
+      "id": "path-east",
+      "kind": "path",
+      "from": [
+       0.758,
+       -3.6
+      ],
+      "to": [
+       0.758,
+       2.4
+      ],
+      "width": 0.915
+     }
+    ],
+    "anchors": [
+     {
+      "id": "basin-centre",
+      "kind": "focus",
+      "at": [
+       0,
+       2.4
+      ]
+     },
+     {
+      "id": "rill-source",
+      "kind": "source",
+      "at": [
+       0,
+       -3.4
+      ]
+     },
+     {
+      "id": "entry-front",
+      "kind": "entry",
+      "at": [
+       0,
+       4.2
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "water-depth",
+      "level": "rule",
+      "ok": true,
+      "rule": "water depth <= 0.3 m",
+      "text": "basin water 0.2 m, rill 0.04 m",
+      "value": 0.2
+     },
+     {
+      "id": "path-width",
+      "level": "rule",
+      "ok": true,
+      "rule": "paths >= 0.915 m",
+      "text": "side paths 0.915 m",
+      "value": 0.915
+     }
+    ]
+   }
+  },
+  {
+   "id": "rain-garden",
+   "name": "Rain garden",
+   "kind": "water",
+   "educationTopic": "water-conservation",
+   "principle": "Sizing rule of thumb: basin area = 20% of the roof area drained to it, with 0.15 m of ponding depth. That stores 30 mm of rain over the roof, more than a 25 mm design storm. The basin is a golden rectangle (length = width x phi) so one area number gives its size.",
+   "constraints": [
+    "Rule of thumb only: infiltration tests, overflow route and distance from foundations (3 m minimum proposal) need a civil engineer.",
+    "Keep 0.915 m clear path on the open side; basin edge has no drop over 0.15 m.",
+    "Plant list is for the site ecologist."
+   ],
+   "params": {
+    "roof": {
+     "default": 60,
+     "min": 20,
+     "max": 200,
+     "step": 20,
+     "unit": "m2",
+     "label": "Roof area drained"
+    }
+   },
+   "defaults": {
+    "roof": 60
+   },
+   "defaultGeometry": {
+    "footprint": {
+     "width": 2.964,
+     "depth": 5.246
+    },
+    "height": 0.1,
+    "solids": [
+     {
+      "type": "box",
+      "material": "soil",
+      "cx": 0,
+      "cz": -0.3,
+      "sx": 2.723,
+      "sz": 4.406,
+      "y0": -0.45,
+      "y1": -0.15
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": -2.563,
+      "sx": 2.963,
+      "sz": 0.12,
+      "y0": 0,
+      "y1": 0.1
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 1.963,
+      "sx": 2.963,
+      "sz": 0.12,
+      "y0": 0,
+      "y1": 0.1
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": -1.422,
+      "cz": -0.3,
+      "sx": 0.12,
+      "sz": 4.406,
+      "y0": 0,
+      "y1": 0.1
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 1.422,
+      "cz": -0.3,
+      "sx": 0.12,
+      "sz": 4.406,
+      "y0": 0,
+      "y1": 0.1
+     },
+     {
+      "type": "box",
+      "material": "stone",
+      "cx": 0,
+      "cz": 2.323,
+      "sx": 1.2,
+      "sz": 0.6,
+      "y0": 0,
+      "y1": 0.05
+     }
+    ],
+    "openings": [],
+    "walk": [
+     {
+      "id": "path",
+      "kind": "path",
+      "from": [
+       -2.082,
+       -2.503
+      ],
+      "to": [
+       -2.082,
+       1.903
+      ],
+      "width": 0.915
+     }
+    ],
+    "anchors": [
+     {
+      "id": "inlet",
+      "kind": "source",
+      "at": [
+       0,
+       2.523
+      ]
+     },
+     {
+      "id": "overflow",
+      "kind": "overflow",
+      "at": [
+       0,
+       -2.623
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "id": "storage",
+      "level": "rule",
+      "ok": true,
+      "rule": "ponding volume >= 25 mm design storm on the roof",
+      "text": "stores 1.8 m3 vs 1.5 m3 storm",
+      "value": 1.8
+     },
+     {
+      "id": "golden-rectangle",
+      "level": "rule",
+      "ok": true,
+      "rule": "length / width = phi",
+      "text": "4.406 x 2.723 m",
+      "value": 1.618
+     },
+     {
+      "id": "area-rule",
+      "level": "note",
+      "ok": true,
+      "rule": "area = 20% of roof, 0.15 m ponding",
+      "text": "area 12 m2",
+      "value": 12
+     }
+    ]
+   }
+  }
+ ]
+}

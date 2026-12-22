@@ -1,0 +1,2760 @@
+{
+ "schema": "bm-arch-concept/1",
+ "revision": "L63",
+ "asset_id": "L63-EV-07",
+ "name": "Tiny Home Circle",
+ "category": "eco_village",
+ "category_label": "Eco-village and community housing",
+ "status": "CONCEPT DESIGN. Not placed, not permit-ready, not structurally certified, not engineered. For founder review and modelling only.",
+ "intended_function": "Six tiny homes (24 m² each) around a shared hexagonal bath, laundry and kitchen house.",
+ "summary": {
+  "gfa_m2": 185.6,
+  "covered_m2": 185.6,
+  "extent_m": [
+   33.0,
+   31.08
+  ],
+  "height_m": 5.55,
+  "levels": 1,
+  "rooms": 13,
+  "doors": 13,
+  "windows": 29,
+  "roof_m2": 278.9
+ },
+ "metric_dimensions": {
+  "extent_x_m": 33.0,
+  "extent_y_m": 31.08,
+  "top_of_structure_m": 5.55,
+  "levels": {
+   "0": 0.0
+  },
+  "wall_thickness_m": {
+   "exterior": 0.4,
+   "interior": 0.15
+  }
+ },
+ "sacred_geometry_construction": {
+  "logic": "Shared house: hexagon side 4.0 m. Six tiny homes 4 × 6 m on a circle of radius 13 m at 60° steps, each turned to face the centre, so all doors see the same commons. Porches touch the inner circle r = 9.5 m.",
+  "parameters": {
+   "symmetry_order": {
+    "value": 6,
+    "unit": "fold",
+    "why": ""
+   },
+   "core_circumradius": {
+    "value": 2.0,
+    "unit": "m",
+    "why": ""
+   },
+   "ring_circumradius": {
+    "value": 4.0,
+    "unit": "m",
+    "why": ""
+   },
+   "ring_to_core_ratio": {
+    "value": 2.0,
+    "unit": "-",
+    "why": ""
+   },
+   "home_circle_r": {
+    "value": 13.0,
+    "unit": "m",
+    "why": ""
+   }
+  },
+  "construction": [
+   {
+    "kind": "circle",
+    "centre": [
+     0,
+     0
+    ],
+    "radius": 2.0
+   },
+   {
+    "kind": "circle",
+    "centre": [
+     0,
+     0
+    ],
+    "radius": 4.0
+   },
+   {
+    "kind": "poly",
+    "points": [
+     [
+      -0.9999999999999996,
+      -1.7320508075688774
+     ],
+     [
+      1.0000000000000002,
+      -1.7320508075688772
+     ],
+     [
+      2.0,
+      0.0
+     ],
+     [
+      1.0000000000000002,
+      1.7320508075688772
+     ],
+     [
+      -0.9999999999999996,
+      1.7320508075688774
+     ],
+     [
+      -2.0,
+      2.4492935982947064e-16
+     ]
+    ]
+   },
+   {
+    "kind": "poly",
+    "points": [
+     [
+      -1.9999999999999991,
+      -3.464101615137755
+     ],
+     [
+      2.0000000000000004,
+      -3.4641016151377544
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      2.0000000000000004,
+      3.4641016151377544
+     ],
+     [
+      -1.9999999999999991,
+      3.464101615137755
+     ],
+     [
+      -4.0,
+      4.898587196589413e-16
+     ]
+    ]
+   },
+   {
+    "kind": "line",
+    "a": [
+     -0.9999999999999996,
+     -1.7320508075688774
+    ],
+    "b": [
+     -1.9999999999999991,
+     -3.464101615137755
+    ]
+   },
+   {
+    "kind": "line",
+    "a": [
+     1.0000000000000002,
+     -1.7320508075688772
+    ],
+    "b": [
+     2.0000000000000004,
+     -3.4641016151377544
+    ]
+   },
+   {
+    "kind": "line",
+    "a": [
+     2.0,
+     0.0
+    ],
+    "b": [
+     4.0,
+     0.0
+    ]
+   },
+   {
+    "kind": "line",
+    "a": [
+     1.0000000000000002,
+     1.7320508075688772
+    ],
+    "b": [
+     2.0000000000000004,
+     3.4641016151377544
+    ]
+   },
+   {
+    "kind": "line",
+    "a": [
+     -0.9999999999999996,
+     1.7320508075688774
+    ],
+    "b": [
+     -1.9999999999999991,
+     3.464101615137755
+    ]
+   },
+   {
+    "kind": "line",
+    "a": [
+     -2.0,
+     2.4492935982947064e-16
+    ],
+    "b": [
+     -4.0,
+     4.898587196589413e-16
+    ]
+   },
+   {
+    "kind": "circle",
+    "centre": [
+     0,
+     0
+    ],
+    "radius": 13
+   },
+   {
+    "kind": "circle",
+    "centre": [
+     0,
+     0
+    ],
+    "radius": 9.5
+   }
+  ]
+ },
+ "floor_plan": {
+  "rooms": [
+   {
+    "id": "ST",
+    "name": "Shared table",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.6,
+    "area_m2": 10.39,
+    "floor": "oak_floor",
+    "glazed": false,
+    "poly_m": [
+     [
+      -1.0,
+      -1.7321
+     ],
+     [
+      1.0,
+      -1.7321
+     ],
+     [
+      2.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.7321
+     ],
+     [
+      -1.0,
+      1.7321
+     ],
+     [
+      -2.0,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "SK",
+    "name": "Shared kitchen",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 5.2,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      -2.0,
+      -3.4641
+     ],
+     [
+      2.0,
+      -3.4641
+     ],
+     [
+      1.0,
+      -1.7321
+     ],
+     [
+      -1.0,
+      -1.7321
+     ]
+    ]
+   },
+   {
+    "id": "SB1",
+    "name": "Accessible bath 1",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 5.2,
+    "floor": "oak_floor",
+    "glazed": false,
+    "poly_m": [
+     [
+      2.0,
+      -3.4641
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      2.0,
+      0.0
+     ],
+     [
+      1.0,
+      -1.7321
+     ]
+    ]
+   },
+   {
+    "id": "SB2",
+    "name": "Accessible bath 2",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 5.2,
+    "floor": "oak_floor",
+    "glazed": false,
+    "poly_m": [
+     [
+      4.0,
+      0.0
+     ],
+     [
+      2.0,
+      3.4641
+     ],
+     [
+      1.0,
+      1.7321
+     ],
+     [
+      2.0,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "SL",
+    "name": "Laundry",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 5.2,
+    "floor": "oak_floor",
+    "glazed": false,
+    "poly_m": [
+     [
+      2.0,
+      3.4641
+     ],
+     [
+      -2.0,
+      3.4641
+     ],
+     [
+      -1.0,
+      1.7321
+     ],
+     [
+      1.0,
+      1.7321
+     ]
+    ]
+   },
+   {
+    "id": "SS",
+    "name": "Stores",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 5.2,
+    "floor": "oak_floor",
+    "glazed": false,
+    "poly_m": [
+     [
+      -2.0,
+      3.4641
+     ],
+     [
+      -4.0,
+      0.0
+     ],
+     [
+      -2.0,
+      0.0
+     ],
+     [
+      -1.0,
+      1.7321
+     ]
+    ]
+   },
+   {
+    "id": "SE",
+    "name": "Entry",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 3.2,
+    "area_m2": 5.2,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      -4.0,
+      0.0
+     ],
+     [
+      -2.0,
+      -3.4641
+     ],
+     [
+      -1.0,
+      -1.7321
+     ],
+     [
+      -2.0,
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "H1_T",
+    "name": "Tiny home",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 2.8,
+    "area_m2": 24.0,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      -6.7321,
+      7.6603
+     ],
+     [
+      -3.2679,
+      9.6603
+     ],
+     [
+      -6.2679,
+      14.8564
+     ],
+     [
+      -9.7321,
+      12.8564
+     ]
+    ]
+   },
+   {
+    "id": "H2_T",
+    "name": "Tiny home",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 2.8,
+    "area_m2": 24.0,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      -10.0,
+      -2.0
+     ],
+     [
+      -10.0,
+      2.0
+     ],
+     [
+      -16.0,
+      2.0
+     ],
+     [
+      -16.0,
+      -2.0
+     ]
+    ]
+   },
+   {
+    "id": "H3_T",
+    "name": "Tiny home",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 2.8,
+    "area_m2": 24.0,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      -3.2679,
+      -9.6603
+     ],
+     [
+      -6.7321,
+      -7.6603
+     ],
+     [
+      -9.7321,
+      -12.8564
+     ],
+     [
+      -6.2679,
+      -14.8564
+     ]
+    ]
+   },
+   {
+    "id": "H4_T",
+    "name": "Tiny home",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 2.8,
+    "area_m2": 24.0,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      6.7321,
+      -7.6603
+     ],
+     [
+      3.2679,
+      -9.6603
+     ],
+     [
+      6.2679,
+      -14.8564
+     ],
+     [
+      9.7321,
+      -12.8564
+     ]
+    ]
+   },
+   {
+    "id": "H5_T",
+    "name": "Tiny home",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 2.8,
+    "area_m2": 24.0,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      10.0,
+      2.0
+     ],
+     [
+      10.0,
+      -2.0
+     ],
+     [
+      16.0,
+      -2.0
+     ],
+     [
+      16.0,
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "H6_T",
+    "name": "Tiny home",
+    "kind": "room",
+    "level": 0,
+    "ffl_m": 0.0,
+    "clear_height_m": 2.8,
+    "area_m2": 24.0,
+    "floor": "oak_floor",
+    "glazed": true,
+    "poly_m": [
+     [
+      3.2679,
+      9.6603
+     ],
+     [
+      6.7321,
+      7.6603
+     ],
+     [
+      9.7321,
+      12.8564
+     ],
+     [
+      6.2679,
+      14.8564
+     ]
+    ]
+   }
+  ],
+  "doors": [
+   {
+    "wall": 0,
+    "link": [
+     "SK",
+     "ST"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 2,
+    "link": [
+     "SB1",
+     "ST"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 3,
+    "link": [
+     "SB2",
+     "ST"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 5,
+    "link": [
+     "SL",
+     "ST"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 7,
+    "link": [
+     "SS",
+     "ST"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 8,
+    "link": [
+     "SE",
+     "ST"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 25,
+    "link": [
+     "SE",
+     "out"
+    ],
+    "kind": "door",
+    "width_m": 1.2,
+    "head_m": 2.4
+   },
+   {
+    "wall": 27,
+    "link": [
+     "H1_T",
+     "out"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 33,
+    "link": [
+     "H2_T",
+     "out"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 38,
+    "link": [
+     "H3_T",
+     "out"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 45,
+    "link": [
+     "H4_T",
+     "out"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 51,
+    "link": [
+     "H5_T",
+     "out"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   },
+   {
+    "wall": 56,
+    "link": [
+     "H6_T",
+     "out"
+    ],
+    "kind": "door",
+    "width_m": 0.915,
+    "head_m": 2.4
+   }
+  ],
+  "windows": [
+   {
+    "wall": 10,
+    "kind": "glazing",
+    "width_m": 3.4,
+    "sill_m": 0.0,
+    "head_m": 2.95
+   },
+   {
+    "wall": 15,
+    "kind": "window",
+    "width_m": 1.8,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 17,
+    "kind": "window",
+    "width_m": 1.8,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 20,
+    "kind": "window",
+    "width_m": 1.8,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 23,
+    "kind": "window",
+    "width_m": 1.8,
+    "sill_m": 0.9,
+    "head_m": 2.4
+   },
+   {
+    "wall": 27,
+    "kind": "glazing",
+    "width_m": 2.43,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 29,
+    "kind": "glazing",
+    "width_m": 5.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 30,
+    "kind": "glazing",
+    "width_m": 3.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 32,
+    "kind": "glazing",
+    "width_m": 5.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 33,
+    "kind": "glazing",
+    "width_m": 2.44,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 34,
+    "kind": "glazing",
+    "width_m": 5.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 35,
+    "kind": "glazing",
+    "width_m": 3.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 36,
+    "kind": "glazing",
+    "width_m": 5.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 38,
+    "kind": "glazing",
+    "width_m": 2.43,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 40,
+    "kind": "glazing",
+    "width_m": 5.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 42,
+    "kind": "glazing",
+    "width_m": 3.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 43,
+    "kind": "glazing",
+    "width_m": 5.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 45,
+    "kind": "glazing",
+    "width_m": 2.43,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 47,
+    "kind": "glazing",
+    "width_m": 5.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 48,
+    "kind": "glazing",
+    "width_m": 3.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 50,
+    "kind": "glazing",
+    "width_m": 5.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 51,
+    "kind": "glazing",
+    "width_m": 2.44,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 52,
+    "kind": "glazing",
+    "width_m": 5.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 53,
+    "kind": "glazing",
+    "width_m": 3.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 54,
+    "kind": "glazing",
+    "width_m": 5.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 56,
+    "kind": "glazing",
+    "width_m": 2.43,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 58,
+    "kind": "glazing",
+    "width_m": 5.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 60,
+    "kind": "glazing",
+    "width_m": 3.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   },
+   {
+    "wall": 61,
+    "kind": "glazing",
+    "width_m": 5.4,
+    "sill_m": 0.0,
+    "head_m": 2.55
+   }
+  ],
+  "walls": [
+   {
+    "p": [
+     -1.0,
+     -1.7321
+    ],
+    "q": [
+     1.0,
+     -1.7321
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "ST",
+     "SK"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     1.0,
+     -1.7321
+    ],
+    "q": [
+     1.0009,
+     -1.7305
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "ST",
+     "SB1"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     1.0009,
+     -1.7305
+    ],
+    "q": [
+     2.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "ST",
+     "SB1"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     2.0,
+     0.0
+    ],
+    "q": [
+     1.0009,
+     1.7305
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "ST",
+     "SB2"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     1.0009,
+     1.7305
+    ],
+    "q": [
+     1.0,
+     1.7321
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "ST",
+     "SB2"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     1.0,
+     1.7321
+    ],
+    "q": [
+     -1.0,
+     1.7321
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "ST",
+     "SL"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -1.0,
+     1.7321
+    ],
+    "q": [
+     -1.0009,
+     1.7305
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "ST",
+     "SS"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -1.0009,
+     1.7305
+    ],
+    "q": [
+     -2.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "ST",
+     "SS"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -2.0,
+     0.0
+    ],
+    "q": [
+     -1.0009,
+     -1.7305
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "ST",
+     "SE"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -1.0009,
+     -1.7305
+    ],
+    "q": [
+     -1.0,
+     -1.7321
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.6,
+    "rooms": [
+     "ST",
+     "SE"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -2.0,
+     -3.4641
+    ],
+    "q": [
+     2.0,
+     -3.4641
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SK"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     2.0,
+     -3.4641
+    ],
+    "q": [
+     1.9982,
+     -3.461
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SK",
+     "SB1",
+     "SB1"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     1.9982,
+     -3.461
+    ],
+    "q": [
+     1.0,
+     -1.7321
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SK",
+     "SB1"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -1.0,
+     -1.7321
+    ],
+    "q": [
+     -1.9982,
+     -3.461
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SK",
+     "SE"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -1.9982,
+     -3.461
+    ],
+    "q": [
+     -2.0,
+     -3.4641
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SK",
+     "SE",
+     "SE"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     2.0018,
+     -3.461
+    ],
+    "q": [
+     4.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SB1"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     4.0,
+     0.0
+    ],
+    "q": [
+     2.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SB1",
+     "SB2"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     4.0,
+     0.0
+    ],
+    "q": [
+     2.0018,
+     3.461
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SB2"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     2.0018,
+     3.461
+    ],
+    "q": [
+     2.0,
+     3.4641
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SB2",
+     "SB2",
+     "SL"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     1.9982,
+     3.461
+    ],
+    "q": [
+     1.0,
+     1.7321
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SB2",
+     "SL"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     2.0,
+     3.4641
+    ],
+    "q": [
+     -2.0,
+     3.4641
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SL"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -2.0,
+     3.4641
+    ],
+    "q": [
+     -1.9982,
+     3.461
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SL",
+     "SS",
+     "SS"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -1.9982,
+     3.461
+    ],
+    "q": [
+     -1.0,
+     1.7321
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SL",
+     "SS"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -2.0018,
+     3.461
+    ],
+    "q": [
+     -4.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SS"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -4.0,
+     0.0
+    ],
+    "q": [
+     -2.0,
+     0.0
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SS",
+     "SE"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -4.0,
+     0.0
+    ],
+    "q": [
+     -2.0018,
+     -3.461
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 3.2,
+    "rooms": [
+     "SE"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -6.7321,
+     7.6603
+    ],
+    "q": [
+     -6.7306,
+     7.6611
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H1_T"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -6.7306,
+     7.6611
+    ],
+    "q": [
+     -3.2696,
+     9.6593
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H1_T"
+    ],
+    "openings": 2
+   },
+   {
+    "p": [
+     -3.2696,
+     9.6593
+    ],
+    "q": [
+     -3.2679,
+     9.6603
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H1_T",
+     "H1_T"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -3.2684,
+     9.661
+    ],
+    "q": [
+     -6.2679,
+     14.8564
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H1_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -6.2679,
+     14.8564
+    ],
+    "q": [
+     -9.729,
+     12.8582
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H1_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -9.729,
+     12.8582
+    ],
+    "q": [
+     -9.7321,
+     12.8564
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H1_T"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -9.7321,
+     12.8564
+    ],
+    "q": [
+     -6.7321,
+     7.6603
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H1_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -10.0,
+     -2.0
+    ],
+    "q": [
+     -10.0,
+     2.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H2_T"
+    ],
+    "openings": 2
+   },
+   {
+    "p": [
+     -10.0,
+     2.0
+    ],
+    "q": [
+     -16.0,
+     2.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H2_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -16.0,
+     2.0
+    ],
+    "q": [
+     -16.0,
+     -2.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H2_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -16.0,
+     -2.0
+    ],
+    "q": [
+     -10.0,
+     -2.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H2_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -3.2679,
+     -9.6603
+    ],
+    "q": [
+     -3.2696,
+     -9.6593
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H3_T",
+     "H3_T"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -3.2696,
+     -9.6593
+    ],
+    "q": [
+     -6.7306,
+     -7.6611
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H3_T"
+    ],
+    "openings": 2
+   },
+   {
+    "p": [
+     -6.7306,
+     -7.6611
+    ],
+    "q": [
+     -6.7321,
+     -7.6603
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H3_T"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -6.7321,
+     -7.6603
+    ],
+    "q": [
+     -9.7321,
+     -12.8564
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H3_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -9.7321,
+     -12.8564
+    ],
+    "q": [
+     -9.729,
+     -12.8582
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H3_T"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     -9.729,
+     -12.8582
+    ],
+    "q": [
+     -6.2679,
+     -14.8564
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H3_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     -6.2679,
+     -14.8564
+    ],
+    "q": [
+     -3.2684,
+     -9.661
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H3_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     6.7321,
+     -7.6603
+    ],
+    "q": [
+     6.7306,
+     -7.6611
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H4_T"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     6.7306,
+     -7.6611
+    ],
+    "q": [
+     3.2696,
+     -9.6593
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H4_T"
+    ],
+    "openings": 2
+   },
+   {
+    "p": [
+     3.2696,
+     -9.6593
+    ],
+    "q": [
+     3.2679,
+     -9.6603
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H4_T",
+     "H4_T"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     3.2684,
+     -9.661
+    ],
+    "q": [
+     6.2679,
+     -14.8564
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H4_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     6.2679,
+     -14.8564
+    ],
+    "q": [
+     9.729,
+     -12.8582
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H4_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     9.729,
+     -12.8582
+    ],
+    "q": [
+     9.7321,
+     -12.8564
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H4_T"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     9.7321,
+     -12.8564
+    ],
+    "q": [
+     6.7321,
+     -7.6603
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H4_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     10.0,
+     2.0
+    ],
+    "q": [
+     10.0,
+     -2.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H5_T"
+    ],
+    "openings": 2
+   },
+   {
+    "p": [
+     10.0,
+     -2.0
+    ],
+    "q": [
+     16.0,
+     -2.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H5_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     16.0,
+     -2.0
+    ],
+    "q": [
+     16.0,
+     2.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H5_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     16.0,
+     2.0
+    ],
+    "q": [
+     10.0,
+     2.0
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H5_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     3.2679,
+     9.6603
+    ],
+    "q": [
+     3.2696,
+     9.6593
+    ],
+    "level": 0,
+    "exterior": false,
+    "thickness_m": 0.15,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H6_T",
+     "H6_T"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     3.2696,
+     9.6593
+    ],
+    "q": [
+     6.7306,
+     7.6611
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H6_T"
+    ],
+    "openings": 2
+   },
+   {
+    "p": [
+     6.7306,
+     7.6611
+    ],
+    "q": [
+     6.7321,
+     7.6603
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H6_T"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     6.7321,
+     7.6603
+    ],
+    "q": [
+     9.7321,
+     12.8564
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H6_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     9.7321,
+     12.8564
+    ],
+    "q": [
+     9.729,
+     12.8582
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H6_T"
+    ],
+    "openings": 0
+   },
+   {
+    "p": [
+     9.729,
+     12.8582
+    ],
+    "q": [
+     6.2679,
+     14.8564
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H6_T"
+    ],
+    "openings": 1
+   },
+   {
+    "p": [
+     6.2679,
+     14.8564
+    ],
+    "q": [
+     3.2684,
+     9.661
+    ],
+    "level": 0,
+    "exterior": true,
+    "thickness_m": 0.4,
+    "z0": 0.0,
+    "z1": 2.8,
+    "rooms": [
+     "H6_T"
+    ],
+    "openings": 1
+   }
+  ]
+ },
+ "roofs": [
+  {
+   "kind": "facets",
+   "m": "sedum",
+   "facets": [
+    [
+     [
+      -2.45,
+      -4.2435,
+      2.75
+     ],
+     [
+      2.45,
+      -4.2435,
+      2.75
+     ],
+     [
+      1.0,
+      -1.7321,
+      4.2
+     ],
+     [
+      -1.0,
+      -1.7321,
+      4.2
+     ]
+    ],
+    [
+     [
+      2.45,
+      -4.2435,
+      2.75
+     ],
+     [
+      4.9,
+      0.0,
+      2.75
+     ],
+     [
+      2.0,
+      0.0,
+      4.2
+     ],
+     [
+      1.0,
+      -1.7321,
+      4.2
+     ]
+    ],
+    [
+     [
+      4.9,
+      0.0,
+      2.75
+     ],
+     [
+      2.45,
+      4.2435,
+      2.75
+     ],
+     [
+      1.0,
+      1.7321,
+      4.2
+     ],
+     [
+      2.0,
+      0.0,
+      4.2
+     ]
+    ],
+    [
+     [
+      2.45,
+      4.2435,
+      2.75
+     ],
+     [
+      -2.45,
+      4.2435,
+      2.75
+     ],
+     [
+      -1.0,
+      1.7321,
+      4.2
+     ],
+     [
+      1.0,
+      1.7321,
+      4.2
+     ]
+    ],
+    [
+     [
+      -2.45,
+      4.2435,
+      2.75
+     ],
+     [
+      -4.9,
+      0.0,
+      2.75
+     ],
+     [
+      -2.0,
+      0.0,
+      4.2
+     ],
+     [
+      -1.0,
+      1.7321,
+      4.2
+     ]
+    ],
+    [
+     [
+      -4.9,
+      0.0,
+      2.75
+     ],
+     [
+      -2.45,
+      -4.2435,
+      2.75
+     ],
+     [
+      -1.0,
+      -1.7321,
+      4.2
+     ],
+     [
+      -2.0,
+      0.0,
+      4.2
+     ]
+    ]
+   ],
+   "t": 0.3
+  },
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      -1.2887,
+      -2.2321,
+      3.3
+     ],
+     [
+      1.2887,
+      -2.2321,
+      3.3
+     ],
+     [
+      0.3866,
+      -0.6696,
+      4.44
+     ],
+     [
+      -0.3866,
+      -0.6696,
+      4.44
+     ]
+    ],
+    [
+     [
+      1.2887,
+      -2.2321,
+      3.3
+     ],
+     [
+      2.5774,
+      0.0,
+      3.3
+     ],
+     [
+      0.7732,
+      0.0,
+      4.44
+     ],
+     [
+      0.3866,
+      -0.6696,
+      4.44
+     ]
+    ],
+    [
+     [
+      2.5774,
+      0.0,
+      3.3
+     ],
+     [
+      1.2887,
+      2.2321,
+      3.3
+     ],
+     [
+      0.3866,
+      0.6696,
+      4.44
+     ],
+     [
+      0.7732,
+      0.0,
+      4.44
+     ]
+    ],
+    [
+     [
+      1.2887,
+      2.2321,
+      3.3
+     ],
+     [
+      -1.2887,
+      2.2321,
+      3.3
+     ],
+     [
+      -0.3866,
+      0.6696,
+      4.44
+     ],
+     [
+      0.3866,
+      0.6696,
+      4.44
+     ]
+    ],
+    [
+     [
+      -1.2887,
+      2.2321,
+      3.3
+     ],
+     [
+      -2.5774,
+      0.0,
+      3.3
+     ],
+     [
+      -0.7732,
+      0.0,
+      4.44
+     ],
+     [
+      -0.3866,
+      0.6696,
+      4.44
+     ]
+    ],
+    [
+     [
+      -2.5774,
+      0.0,
+      3.3
+     ],
+     [
+      -1.2887,
+      -2.2321,
+      3.3
+     ],
+     [
+      -0.3866,
+      -0.6696,
+      4.44
+     ],
+     [
+      -0.7732,
+      0.0,
+      4.44
+     ]
+    ]
+   ],
+   "t": 0.3
+  },
+  {
+   "kind": "dome",
+   "m": "glass",
+   "cx": 0,
+   "cy": 0,
+   "z0": 5.340000000000001,
+   "r": 0.63,
+   "rise": 0.21,
+   "inner": "glass",
+   "t": 0.05,
+   "drum": 0.9,
+   "drum_m": "glass"
+  },
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      -6.9151,
+      6.9772,
+      2.8
+     ],
+     [
+      -2.5849,
+      9.4772,
+      2.8
+     ],
+     [
+      -6.0849,
+      15.5394,
+      3.6
+     ],
+     [
+      -10.4151,
+      13.0394,
+      3.6
+     ]
+    ]
+   ],
+   "t": 0.2
+  },
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      -9.5,
+      -2.5,
+      2.8
+     ],
+     [
+      -9.5,
+      2.5,
+      2.8
+     ],
+     [
+      -16.5,
+      2.5,
+      3.6
+     ],
+     [
+      -16.5,
+      -2.5,
+      3.6
+     ]
+    ]
+   ],
+   "t": 0.2
+  },
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      -2.5849,
+      -9.4772,
+      2.8
+     ],
+     [
+      -6.9151,
+      -6.9772,
+      2.8
+     ],
+     [
+      -10.4151,
+      -13.0394,
+      3.6
+     ],
+     [
+      -6.0849,
+      -15.5394,
+      3.6
+     ]
+    ]
+   ],
+   "t": 0.2
+  },
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      6.9151,
+      -6.9772,
+      2.8
+     ],
+     [
+      2.5849,
+      -9.4772,
+      2.8
+     ],
+     [
+      6.0849,
+      -15.5394,
+      3.6
+     ],
+     [
+      10.4151,
+      -13.0394,
+      3.6
+     ]
+    ]
+   ],
+   "t": 0.2
+  },
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      9.5,
+      2.5,
+      2.8
+     ],
+     [
+      9.5,
+      -2.5,
+      2.8
+     ],
+     [
+      16.5,
+      -2.5,
+      3.6
+     ],
+     [
+      16.5,
+      2.5,
+      3.6
+     ]
+    ]
+   ],
+   "t": 0.2
+  },
+  {
+   "kind": "facets",
+   "m": "zinc",
+   "facets": [
+    [
+     [
+      2.5849,
+      9.4772,
+      2.8
+     ],
+     [
+      6.9151,
+      6.9772,
+      2.8
+     ],
+     [
+      10.4151,
+      13.0394,
+      3.6
+     ],
+     [
+      6.0849,
+      15.5394,
+      3.6
+     ]
+    ]
+   ],
+   "t": 0.2
+  }
+ ],
+ "exterior_design": "Small timber homes with shed roofs on skids or piles; a hexagonal common house with a sedum roof and a central lantern.",
+ "interior_design": "Tiny homes: sleeping loft-free, single level, built-in storage; the hex house has 2 accessible baths, laundry, shared kitchen and table for 12.",
+ "materials": [
+  {
+   "key": "cedar",
+   "name": "Western red cedar cladding and soffit",
+   "specification": "Western red cedar or thermally modified ash 19 x 90 mm on battens; class A assembly by fire-retardant treatment or rated backing (WUI)"
+  },
+  {
+   "key": "zinc",
+   "name": "Standing-seam zinc roof",
+   "specification": "Pre-weathered zinc or Galvalume standing seam on class A underlayment, 25 mm seams at 430 mm"
+  },
+  {
+   "key": "sedum",
+   "name": "Living sedum and native-grass roof",
+   "specification": "Extensive green roof 120-150 mm substrate, drought-tolerant sedum and native bunchgrass, root barrier, irrigated establishment only"
+  },
+  {
+   "key": "glass",
+   "name": "Low-iron insulated glazing",
+   "specification": "Low-iron double or triple IGU, low-e, tempered or laminated as required; WUI: one pane tempered"
+  },
+  {
+   "key": "oak_floor",
+   "name": "Wide-plank white oak floor",
+   "specification": "FSC white oak 220 mm boards, oiled, on timber battens over insulated slab"
+  },
+  {
+   "key": "gravel",
+   "name": "Stabilised decomposed granite",
+   "specification": "Stabilised DG 75 mm on compacted base, firm and stable for wheelchairs, 2 % max cross fall"
+  }
+ ],
+ "landscape_relationship": "Circular commons with fire circle and herb ring; outer ring of fruiting shrubs.",
+ "landscape_elements": {
+  "pools": [],
+  "trees": []
+ },
+ "structural_design_assumptions": "Tiny homes as moveable or permanent; common house timber with hex roof. Concept assumptions only; not engineered.",
+ "environmental_strategy": [
+  "Sun: at 34.4° N the noon sun stands at 79° in June and 32° in December. A 0.9 m eave fully shades 2.4 m-tall south glass at summer noon and lets winter sun reach about 2 m into the room.",
+  "Glazing (window-to-wall by orientation): N 0.66, E 0.65, S 0.74, W 0.63. West glass should get external shading (screens or deciduous planting).",
+  "Rain: about 279 m² of roof; at roughly 500 mm a year (to be confirmed from site records) and 80 % capture that is about 112 m³ a year for a cistern (fire reserve first).",
+  "Ventilation: cross ventilation through opposite openings; high openings (lantern, clerestory or ridge) for stack ventilation on hot days.",
+  "Energy: all-electric with heat pumps, rooftop or ground-mounted PV on the microgrid (Energy & Tech Infrastructure), and battery storage; no gas.",
+  "Materials: low embodied carbon first (earth, timber, lime); local stone; no PVC cladding; non-combustible within 1.5 m of every wall.",
+  "Living roofs slow run-off, cool the roof and give pollinator habitat."
+ ],
+ "glazing_by_orientation": {
+  "N": {
+   "wall_m2": 91.2,
+   "glazing_m2": 60.0,
+   "ratio": 0.66
+  },
+  "E": {
+   "wall_m2": 115.2,
+   "glazing_m2": 75.4,
+   "ratio": 0.65
+  },
+  "S": {
+   "wall_m2": 91.2,
+   "glazing_m2": 67.3,
+   "ratio": 0.74
+  },
+  "W": {
+   "wall_m2": 115.2,
+   "glazing_m2": 72.7,
+   "ratio": 0.63
+  }
+ },
+ "proposed_placement_status": "UNPLACED. Candidate program territory B - Earth Village Pods (program.geojson), for L02 to test against terrain, hazards, habitat, zoning and fire access. No parcel, coordinates or orientation are fixed; the drawings assume the front faces south.",
+ "candidate_territory": "B",
+ "accessibility": [
+  "Step-free arrival: finished floor at +0.00 with the surrounding grade at -0.15; the approach is graded at 1:20 or flatter, with a level 1.5 × 1.5 m landing outside each entrance and flush thresholds (13 mm max).",
+  "Door clear widths: 13 doors drawn, all ≥ 915 mm; 5 below 915 mm must be widened.",
+  "At least one bathroom on the entry level is planned for a 1.5 m turning circle and a roll-in shower; grab-bar blocking in all bathroom walls."
+ ],
+ "modeling_instructions_L08": [
+  "Import model-l63.glb (glTF 2.0, metres, Y-up; plan frame X east, Y north, Z up, glTF = (x, z, -y)). Object names carry bm_component tags (wall, floor, roof, column, stair, pool, terrace, planting, detail).",
+  "Rebuild in Blender from the specification if preferred: every dimension and parameter is in this file; keep the setting-out rule exact (do not adjust radii, angles or ratios to fit).",
+  "Replace the procedural render materials with PBR materials matching each specification (ambientCG or Poly Haven CC0); keep material keys in object custom properties.",
+  "Add what the concept model omits: door leaves and hardware, mullion profiles, gutters and downpipes, fascia details, furniture, lighting.",
+  "Budgets: LOD0 ≤ 400 k triangles for estates and halls (≤ 150 k for houses and pavilions); LOD1 at 25 %; collision mesh of walls and floors only.",
+  "Do not place the asset on the terrain: hand it to L02 for siting; keep the origin at the plan origin of this file.",
+  "Deliver back: .blend hash, GLB/LOD/collision hashes, triangle counts, bounds in metres, renders as PNG with the source commit.",
+  "Domes are modelled as spherical caps with 40 segments; use at least 128 and a real rib or gridshell pattern in production.",
+  "Ramps, pergolas, seat rings and decks are generated as simple solids; model their real members (stringers, rafters, balusters) at final size."
+ ],
+ "regulatory_and_engineering_review": [
+  "Ventura County Non-Coastal Zoning Ordinance: the use must be permitted in the zone of the parcel finally chosen (OS, AE or RA zones occur on the ranch), with height, setbacks and lot coverage checked (see L60-D14 on the OS height standard).",
+  "California Building Standards Code, Title 24: CBC or CRC as applicable, Part 6 energy (Title 24 energy compliance), Part 11 CALGreen.",
+  "Wildland-urban interface: CBC Chapter 7A / CRC R337 ignition-resistant construction; the site pack maps a CAL FIRE Very High Fire Hazard Severity Zone (State Responsibility Area) on the ranch, to be confirmed for the chosen parcel. Defensible space zones 0 (0-1.5 m), 1 (to 9 m) and 2 (to 30 m).",
+  "Ventura County Fire: fire apparatus access, turnarounds and water supply for firefighting (see L59-D11).",
+  "Structural: licensed structural engineer for gravity and lateral design (Southern California is a high-seismic region; design category to be set by site class).",
+  "Geotechnical: soils report and slope stability; landslide deposits are mapped on parts of the ranch (pack hazards layer).",
+  "Water and wastewater: Ventura County Environmental Health for wells and onsite wastewater treatment (OWTS); rainwater and greywater systems to Title 24 Part 5 plumbing code.",
+  "CEQA environmental review for any discretionary permit; biological survey before siting (habitat layer); oak protection under the county tree ordinance (see L59-D12).",
+  "Outdoor lighting: shielded, warm-colour fixtures; check the county's Ojai Valley outdoor lighting rules (dark sky).",
+  "Green roofs: saturated load in the structural design, root barrier and waterproofing warranty; irrigation only for establishment.",
+  "Shell or vault roofs: special structural review of buckling, thrust and connections."
+ ],
+ "deduplication": {
+  "nearest_registered": "Earth Village pods",
+  "why_distinct": "Tiny-home circle with shared services.",
+  "nearest_by_shape": [
+   {
+    "type": "cluster",
+    "distance": 0.311
+   },
+   {
+    "type": "house",
+    "distance": 0.713
+   },
+   {
+    "type": "pod",
+    "distance": 0.773
+   }
+  ],
+  "shape": {
+   "gfa": 185.6,
+   "aspect": 1.08,
+   "compact": 0.958,
+   "rooms": 13
+  }
+ },
+ "cultural_provenance": "No protected cultural or religious form is used; geometry is general mathematics.",
+ "files": {
+  "glb": "model-l63.glb",
+  "dxf": "plan-l63.dxf",
+  "spec": "spec-l63.json",
+  "hero": "render-hero.jpg",
+  "interior": "render-interior.jpg",
+  "elev": "elevation-south.jpg"
+ }
+}
