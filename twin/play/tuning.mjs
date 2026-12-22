@@ -1,0 +1,17 @@
+// Every speed, height and time of the play kit in one table. Metres, seconds, m/s, degrees for field of view.
+export const TUNE = {
+  walk: 1.6, run: 3.6, sprint: 7, crouch: .8,        // ground speeds; run is a stick pushed all the way, sprint is Shift, the Sprint button or a double tap forward
+  dash: 13, dashTime: .18, dashCool: .9,                // a short burst, then a cooldown
+  jump: 4.9, doubleJump: 4.4, gravity: 15,              // 0.8 m first jump, about 0.65 m more for the second
+  coyote: .12, buffer: .14, landTime: .12,              // a jump still counts just after leaving an edge or just before landing
+  dipMax: .16, dipPer: .024,                            // the landing dip of the head
+  eye: 1.62, crouchEye: 1.05, shoulder: 1.52,
+  blend: .4,                                            // every camera change eases over this long
+  fov: 55, fovRun: 6, fovDash: 10, fovKick: 2.5,
+  thirdBack: 4.3, thirdBackTall: 4.8, thirdSide: .42,   // the spring arm behind the walker (a tall screen keeps the left shoulder, clear of the stick)
+  birdHeight: 34, birdMin: 8, birdMax: 160,
+  orbitRadius: 11, orbitHeight: 5, orbitSpin: .18,
+  fly: 9, flyFast: 32,
+  doubleTap: .3,
+  lookMouse: .0022, lookDrag: .005, lookPad: 2.4,       // radians per pixel locked, per pixel dragged, per second of a full stick
+};

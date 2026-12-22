@@ -1,0 +1,78 @@
+// The camera rig: five views, cycled with C or the phone's Camera button, each change eased, never a cut.
+// Scene frame: x east, y up, z south (three.js). Yaw 0 looks north (-z); forward = (-sin yaw cos p, sin p, -cos yaw cos p).
+import { TUNE } from './tuning.mjs';
+
+export const MODES = ['third', 'first', 'bird', 'orbit', 'fly'];
+export const MODE_NAMES = { third: 'Behind', first: 'First person', bird: "Bird's-eye", orbit: 'Fly-around', fly: 'Free fly' };
+
+export const createRig = (mode = 'third') => ({ mode, shown: mode, blend: 1, from: null, pos: [0, 0, 0], look: [0, 0, -1], arm: 9,
+  birdH: TUNE.birdHeight, orbitR: TUNE.orbitRadius, spin: 0, fly: null, kick: 0, streak: 0 });
+
+export const forward = (yaw, pitch) => [-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
+
+/** Free share (0..1) of the line from `from` to `to`; solid(x,y,z) says where a camera may not be. */
+export function springArm(from, to, solid) {
+  const len = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]), n = Math.max(1, Math.ceil(len / .12));
+  for (let i = 1; i <= n; i++) { const t = i / n; if (solid(from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t, from[2] + (to[2] - from[2]) * t)) return Math.max(0, (i - 2) / n); }
+  return 1;
+}
+
+/** The next view (or `to`). Leaving free fly hands back where the camera is, so the caller can set the walker down there. */
+export function cycleCamera(rig, to) {
+  const was = rig.mode; rig.mode = to ?? MODES[(MODES.indexOf(rig.mode) + 1) % MODES.length];
+  if (rig.mode === 'fly') rig.fly = [...rig.pos];
+  if (rig.mode === 'orbit') rig.spin = 0;
+  return { was, drop: was === 'fly' && rig.fly ? [...rig.fly] : null };
+}
+
+/** Snaps the rig to its view on the next step (a new walk, a teleport). */
+export const snapRig = rig => { rig.from = null; rig.blend = 1; rig.arm = 9; rig.kick = rig.streak = 0; };
+
+/** A double jump kicks the view, a dash leaves a streak; both fade within a second. */
+export function feel(rig, events, still) {
+  if (still) return;
+  if (events.includes('double')) rig.kick = 1;
+  if (events.includes('dash')) rig.streak = 1;
+}
+
+const lerp = (a, b, s) => [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, a[2] + (b[2] - a[2]) * s];
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+
+/** ctx: feet [x,y,z], eye (m above the feet), yaw, pitch, tall (a portrait screen), solid(x,y,z), floor(x,z) the ground height there,
+ *  move {f,s,u,fast} for free fly, zoom (+ out, - in), force (a view the place needs, e.g. first person indoors), still (reduced motion).
+ *  Returns pos, look, the view shown, whether the walker's body should show, and extra field of view from the feel. */
+export function stepRig(rig, ctx, dt, t = TUNE) {
+  const { feet, yaw, pitch, still } = ctx, fwd = forward(yaw, pitch), floor = ctx.floor || (() => -Infinity);
+  const view = ctx.force || rig.mode;
+  if (view !== rig.shown) { rig.from = { pos: [...rig.pos], look: [...rig.look] }; rig.blend = still ? 1 : 0; rig.shown = view; if (view === 'third') rig.arm = .6; }
+  if (ctx.zoom) { const k = Math.exp(ctx.zoom * .1); rig.birdH = Math.min(t.birdMax, Math.max(t.birdMin, rig.birdH * k)); rig.orbitR = Math.min(40, Math.max(4, rig.orbitR * k)); }
+  let pos, look, body = true;
+  if (view === 'first') { pos = [feet[0], feet[1] + ctx.eye, feet[2]]; look = add(pos, fwd); body = false; }
+  else if (view === 'third') {
+    const side = ctx.tall ? -.32 : t.thirdSide, back = ctx.tall ? t.thirdBackTall : t.thirdBack;
+    const from = [feet[0] + Math.cos(yaw) * side, feet[1] + t.shoulder - (t.eye - ctx.eye), feet[2] - Math.sin(yaw) * side], to = add(from, fwd, -back);
+    const free = (ctx.solid ? springArm(from, to, ctx.solid) : 1) * back;
+    rig.arm = rig.arm > free ? free : rig.arm + (free - rig.arm) * Math.min(1, dt * 3);   // in at once, out slowly
+    pos = add(from, fwd, -rig.arm); look = add(pos, fwd); body = rig.arm > .8;
+  } else if (view === 'bird') {
+    const h = rig.birdH; pos = [feet[0] + Math.sin(yaw) * h * .18, feet[1] + h, feet[2] + Math.cos(yaw) * h * .18]; look = [feet[0], feet[1], feet[2]];
+  } else if (view === 'orbit') {
+    if (!still) rig.spin += dt * t.orbitSpin;
+    const a = yaw + rig.spin, r = rig.orbitR; pos = [feet[0] + Math.sin(a) * r, feet[1] + t.orbitHeight * r / t.orbitRadius, feet[2] + Math.cos(a) * r];
+    pos[1] = Math.max(pos[1], floor(pos[0], pos[2]) + 1); look = [feet[0], feet[1] + 1, feet[2]];
+  } else {
+    if (!rig.fly) rig.fly = [...rig.pos];
+    const m = ctx.move || {}, v = (m.fast ? t.flyFast : t.fly) * dt, side = [Math.cos(yaw), 0, -Math.sin(yaw)];
+    rig.fly = add(add(add(rig.fly, fwd, (m.f || 0) * v), side, (m.s || 0) * v), [0, 1, 0], (m.u || 0) * v);
+    rig.fly[1] = Math.max(rig.fly[1], floor(rig.fly[0], rig.fly[2]) + .5);
+    pos = [...rig.fly]; look = add(pos, fwd);
+  }
+  if (rig.from && rig.blend < 1) {
+    rig.blend = Math.min(1, rig.blend + dt / t.blend); const s = rig.blend * rig.blend * (3 - 2 * rig.blend);
+    pos = lerp(rig.from.pos, pos, s); look = lerp(rig.from.look, look, s);
+  }
+  const k = Math.exp(-8 * dt); rig.kick *= k; rig.streak *= Math.exp(-6 * dt);
+  pos[1] -= rig.kick * .08;
+  rig.pos = pos; rig.look = look;
+  return { pos, look, view, body, fovAdd: rig.streak * t.fovDash + rig.kick * t.fovKick };
+}
