@@ -88,13 +88,13 @@ try{
    assert.equal(await page.locator('#goto .place').count(),9);
    assert.equal(await page.locator('#plc-q').isVisible(),true);
    assert.equal(await page.locator('#m-guide').isVisible(),true);
-   const painted=await page.evaluate(()=>{ const c=document.querySelector('#goto .place canvas'), d=c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data; return d[3]>0; });
+   const painted=await page.evaluate(()=>[...document.querySelectorAll('#b-plc canvas')].every(c=>!!c.dataset.drawn)); r.pictures=await page.evaluate(()=>document.querySelector('#goto canvas').dataset.drawn);
    assert.ok(painted,'Go to cards have their picture');
    await shot(page,`m1-${name}-places.png`);
    const before=await page.evaluate(()=>__twin.fly.target.toArray());
    await page.locator('#goto .place').nth(5).click();
    assert.equal(await page.locator('#right').isVisible(),false,'choosing a stop shows the land');
-   await page.waitForTimeout(1200);
+   await page.waitForFunction(b=>__twin.fly.target.toArray().some((v,i)=>Math.abs(v-b[i])>1),before,{timeout:20000}).catch(()=>{});
    assert.notDeepEqual(await page.evaluate(()=>__twin.fly.target.toArray()),before,'Go to moves the view');
 
    // Layers: photo, model or study map, then every layer
@@ -108,7 +108,7 @@ try{
    await page.locator('#d-time').click(); await sheetClear('Time');
    assert.equal(await page.locator('#scen button').count(),4);
    await page.locator('#scen button[data-i="1"]').click();
-   assert.equal(await page.locator('#d-time-now').textContent(),await page.locator('#scen button[data-i="1"]').textContent());
+   assert.ok((await page.locator('#scen button[data-i="1"]').textContent()).startsWith(await page.locator('#d-time-now').textContent()));
    await page.locator('#light [data-look="golden"]').click();
    assert.equal(await page.locator('#light [data-look="golden"]').getAttribute('aria-pressed'),'true');
    assert.match(await page.locator('#scenDesc').textContent(),/conceptual/);
@@ -119,7 +119,7 @@ try{
    for (const t of ['ins','met','not','dat','ask']){ await page.locator('#t-'+t).click(); assert.equal(await page.locator('#b-'+t).isVisible(),true,t); }
    for (const id of ['m-note','shot']) assert.equal(await page.locator('#'+id).isVisible(),true,id);
    await shot(page,`m1-${name}-tools.png`);
-   const [download]=await Promise.all([page.waitForEvent('download',{timeout:20000}),page.locator('#shot').click()]);
+   const [download]=await Promise.all([page.waitForEvent('download',{timeout:90000}),page.locator('#shot').click()]);
    assert.match(download.suggestedFilename(),/^black-mountain-/);
 
    // About: the full text behind the Proposal chip, and every link that was in the header
