@@ -37,9 +37,10 @@ const visibleControls=page=>page.evaluate(()=>{
   return seen;
 });
 const box=(page,sel)=>page.evaluate(s=>{ const e=document.querySelector(s); if(!e) return null; const r=e.getBoundingClientRect(), cs=getComputedStyle(e); return (!r.width||cs.display==='none'||cs.visibility==='hidden'||e.hidden)?null:{x:r.left,y:r.top,w:r.width,h:r.height,text:e.textContent.trim()}; },sel);
+const shot=async(page,file)=>{ await page.screenshot({path:join(out,file)}); if (process.env.LOG_PICTURES){ const buf=await page.screenshot({type:'jpeg',quality:55}); console.log(`PICTURE ${file} ${buf.toString('base64')}`); } };
 const hit=(a,b)=>a.x<b.x+b.w-.5&&b.x<a.x+a.w-.5&&a.y<b.y+b.h-.5&&b.y<a.y+a.h-.5;
 
-const report={};
+const report={}, problems=[];
 let browser;
 try{
  browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
@@ -62,7 +63,7 @@ try{
    // first visit: the full proposal notice
    assert.equal(await page.locator('#notice').isVisible(),true,'first visit shows the notice');
    assert.match(await page.locator('#notice').textContent(),/Proposal · not surveyed · not entitled/);
-   await page.screenshot({path:join(out,`m1-${name}-first-visit.png`)});
+   await shot(page,`m1-${name}-first-visit.png`);
    await page.locator('#noticeOk').click();
    assert.equal(await page.locator('#notice').isVisible(),false);
 
@@ -77,9 +78,9 @@ try{
    if (credit&&credit.text) for (const c of first) assert.ok(!hit(credit,c),`the photo credit covers ${c.id} at ${name}px`);
    r.words=await page.evaluate(()=>document.body.innerText.split(/\s+/).filter(Boolean).length);
    assert.equal(await page.locator('#aboutBtn .tag').textContent(),'Proposal');
-   await page.screenshot({path:join(out,`m1-${name}-first-view.png`)});
+   await shot(page,`m1-${name}-first-view.png`);
 
-   const sheetClear=async label=>{ const s=await box(page,'#right'), d=await box(page,'#bottom'); assert.ok(s,`${label} sheet open`); assert.ok(s.x>=0&&s.y>=0&&s.x+s.w<=w+.5&&s.y+s.h<=h+.5,`${label} sheet runs off the screen at ${name}px`); assert.ok(!hit(s,d),`${label} sheet covers the dock at ${name}px`); };
+   const sheetClear=async label=>{ const s=await box(page,'#right'), d=await box(page,'#bottom'); assert.ok(s,`${label} sheet open`); assert.ok(s.x>=0&&s.y>=0&&s.x+s.w<=w+.5&&s.y+s.h<=h+.5,`${label} sheet runs off the screen at ${name}px`); assert.ok(!hit(s,d),`${label} sheet covers the dock at ${name}px: ${JSON.stringify({sheet:s&&{...s,text:undefined},dock:d&&{...d,text:undefined}})}`); };
 
    // Places: search, Go to cards with pictures, guided walk, the full list
    await page.locator('#d-places').click(); await sheetClear('Places');
@@ -89,7 +90,7 @@ try{
    assert.equal(await page.locator('#m-guide').isVisible(),true);
    const painted=await page.evaluate(()=>{ const c=document.querySelector('#goto .place canvas'), d=c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data; return d[3]>0; });
    assert.ok(painted,'Go to cards have their picture');
-   await page.screenshot({path:join(out,`m1-${name}-places.png`)});
+   await shot(page,`m1-${name}-places.png`);
    const before=await page.evaluate(()=>__twin.fly.target.toArray());
    await page.locator('#goto .place').nth(5).click();
    assert.equal(await page.locator('#right').isVisible(),false,'choosing a stop shows the land');
@@ -101,7 +102,7 @@ try{
    assert.ok(await page.locator('#layers input[type=checkbox]').count()>10);
    await page.locator('#view-map').click(); assert.equal(await page.locator('#view-map').getAttribute('aria-pressed'),'true');
    await page.locator('#view-model').click(); assert.equal(await page.locator('#view-model').getAttribute('aria-pressed'),'true'); assert.equal(await page.locator('#view-map').getAttribute('aria-pressed'),'false');
-   await page.screenshot({path:join(out,`m1-${name}-layers.png`)});
+   await shot(page,`m1-${name}-layers.png`);
 
    // Time: Today and the three phases, and the light
    await page.locator('#d-time').click(); await sheetClear('Time');
@@ -111,13 +112,13 @@ try{
    await page.locator('#light [data-look="golden"]').click();
    assert.equal(await page.locator('#light [data-look="golden"]').getAttribute('aria-pressed'),'true');
    assert.match(await page.locator('#scenDesc').textContent(),/conceptual/);
-   await page.screenshot({path:join(out,`m1-${name}-time.png`)});
+   await shot(page,`m1-${name}-time.png`);
 
    // Tools: Inspect, Scenario, Notes, Data, Guide, Add a note, Save picture
    await page.locator('#toolsBtn').click(); await sheetClear('Tools');
    for (const t of ['ins','met','not','dat','ask']){ await page.locator('#t-'+t).click(); assert.equal(await page.locator('#b-'+t).isVisible(),true,t); }
    for (const id of ['m-note','shot']) assert.equal(await page.locator('#'+id).isVisible(),true,id);
-   await page.screenshot({path:join(out,`m1-${name}-tools.png`)});
+   await shot(page,`m1-${name}-tools.png`);
    const [download]=await Promise.all([page.waitForEvent('download',{timeout:20000}),page.locator('#shot').click()]);
    assert.match(download.suggestedFilename(),/^black-mountain-/);
 
@@ -133,7 +134,7 @@ try{
    await page.waitForTimeout(800);
    const walking=await visibleControls(page);
    for (let i=0;i<walking.length;i++) for (let j=i+1;j<walking.length;j++) assert.ok(!hit(walking[i],walking[j]),`on foot ${walking[i].id} overlaps ${walking[j].id} at ${name}px`);
-   await page.screenshot({path:join(out,`m1-${name}-walk.png`)});
+   await shot(page,`m1-${name}-walk.png`);
    await page.locator('#m-fly').click(); await page.waitForFunction(()=>__twin.mode==='fly');
 
    // Guided walk from the Places sheet
@@ -145,7 +146,8 @@ try{
    assert.equal(await page.locator('#notice').isVisible(),false,'the notice is shown only the first time');
    assert.deepEqual(errors,[]);
    r.ok=true;
-  } finally { await context.close(); }
+  } catch(e){ problems.push(`${name}px: ${e.message}`); r.error=e.message; await shot(page,`m1-${name}-failed.png`).catch(()=>{}); } finally { await context.close(); }
  }
 } finally { await browser?.close(); server.close(); writeFileSync(join(out,'m1-report.json'),JSON.stringify(report,null,1)); }
 console.log(JSON.stringify(report));
+assert.deepEqual(problems,[],problems.join('\n'));
