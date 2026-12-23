@@ -1,0 +1,14 @@
+// Shared by the open-world browser runs: a local server, Chromium with software rendering, three.js from a local copy.
+import {createRequire} from 'node:module'; import {createServer} from 'node:http'; import {readFileSync, statSync, mkdirSync} from 'node:fs'; import {join, resolve, extname} from 'node:path'; import {execFileSync} from 'node:child_process';
+const deps = process.env.PW_ROOT; export const out = process.env.SPATIAL_EVIDENCE; if (!deps || !out) throw Error('PW_ROOT and SPATIAL_EVIDENCE required'); mkdirSync(out, {recursive:true});
+const {chromium} = createRequire(join(deps, 'package.json'))('playwright'), root = process.env.TWIN_ROOT || process.cwd(), types = {'.html':'text/html', '.mjs':'text/javascript', '.js':'text/javascript', '.json':'application/json', '.png':'image/png', '.jpg':'image/jpeg', '.webp':'image/webp', '.svg':'image/svg+xml'};
+/** The exact revision under test, and whether anything but evidence differs from it. */
+export const revision = () => ({commit:execFileSync('git', ['rev-parse', 'HEAD'], {cwd:root}).toString().trim(), changed:execFileSync('git', ['status', '--porcelain'], {cwd:root}).toString().split('\n').filter(l => l && !/evidence\/l70/.test(l))});
+export async function open({width = 1366, height = 820, mobile = false, scale = 1, query = '', wait = true, reduced = false} = {}){
+  const server = createServer((req, res) => { try { let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = resolve(root, '.'+p); if (!f.startsWith(root+'/') || !statSync(f).isFile()) throw 0; res.writeHead(200, {'Content-Type':types[extname(f)] || 'application/octet-stream'}); res.end(readFileSync(f)); } catch { res.writeHead(404); res.end(); } });
+  await new Promise(r => server.listen(0, '127.0.0.1', r)); const browser = await chromium.launch({args:['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+  const context = await browser.newContext({viewport:{width, height}, deviceScaleFactor:scale, isMobile:mobile, hasTouch:mobile, reducedMotion:reduced ? 'reduce' : 'no-preference'}), page = await context.newPage(), errors = [], notes = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (/open world|land features|gallery:/.test(m.text())) notes.push(m.text()); });
+  await page.route(u => u.hostname !== '127.0.0.1', r => { const u = new URL(r.request().url()), m = u.pathname.match(/\/three@0\.170\.0\/(.*)/); if (!m) return r.abort(); return r.fulfill({path:resolve(deps, 'node_modules/three', m[1]), contentType:'text/javascript'}); });
+  await page.goto(`http://127.0.0.1:${server.address().port}/twin/index.html${query}`); if (wait) await page.waitForFunction(() => window.__twin?.world, null, {timeout:120000});
+  return {page, errors, notes, url:`http://127.0.0.1:${server.address().port}/twin/`, close:async () => { await browser.close(); server.close(); }};
+}

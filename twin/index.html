@@ -479,7 +479,8 @@ let shown = NATURE ? 'afternoon' : 'map';               // 'map' keeps the study
 const MAP_ON = LAYERS.filter(l=>l.on).map(l=>l.id);
 if (shown!=='map') for (const l of LAYERS) l.on = false;
 const SCN = T.scenarios.map(s=>s.id);
-const inScen = b => SCN.indexOf(b.scenario) <= scenIdx;
+let sitesOff=false, world=null;                    // world: routes, travel and the gallery (twin/world), once it has loaded
+const inScen = b => SCN.indexOf(b.scenario) <= scenIdx && !(sitesOff && b.site);
 const SITED = [];                                  // concepts on candidate sites (not twin buildings): trees, grass and the drawn ground keep off them
 function redrawOverlay(){
   ox.clearRect(0,0,OC.width,OC.height);
@@ -1555,13 +1556,14 @@ function frame(now){
     return;
   }
   const dt=Math.min(.1,(now-last)/1000); last=now;
+  if (world?.gallery(now)) return void requestAnimationFrame(frame);
   if (mode==='fly'){
     if (flyAnim){ const t=Math.min(1,(now-flyAnim.t0)/1400), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; fly.target.lerpVectors(flyAnim.fromT,flyAnim.toT,e); camera.position.lerpVectors(flyAnim.fromC,flyAnim.toC,e); if(t>=1) flyAnim=null; }
     fly.update();
     const [mx,my]=M(camera.position.x,camera.position.z); const g=hAt(mx,my)+8; if (camera.position.y<g) camera.position.y=g;
     const d=camera.position.distanceTo(fly.target); markers.visible = d>350 && d<2600; markersFar.visible = d>=2600;
     if (now-lastHere>500){ lastHere=now; drawMini(); }
-  } else { markers.visible=markersFar.visible=false; stepWalk(dt); nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
+  } else { markers.visible=markersFar.visible=false; world?.ride(dt) || stepWalk(dt); nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   sound.update(dt, duskV, mode!=='fly'); if (burst.visible) burstTick(dt);
   if (regions && !studySession){ const [ex,ey]=M(camera.position.x,camera.position.z); regions.update({x:ex,y:ey,z:camera.position.y}); }
   if (!studySession){ const g=hAt(...M(camera.position.x,camera.position.z)), up=Math.max(1,camera.position.y-g); if (mode==='fly'){ const n=Math.min(30,Math.max(1,up*.04)); if (Math.abs(n/camera.near-1)>.3){ camera.near=n; camera.updateProjectionMatrix(); day.touch(); } }
@@ -1778,6 +1780,10 @@ function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=lef
 setTimeout(()=>Promise.race([placing,new Promise(r=>setTimeout(r,6000))]).then(()=>{ if (mode!=='fly'||studySession) return; if (scenIdx>=2){ bench.build(); day.adoptAll(bench.root,{cast:false}); } const kinds=new Map(); for (const b of T.buildings) if (b.enterable && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b); buildInsides([...kinds.values()]); }), 1200); setTimeout(callPerson, 1200);
 requestAnimationFrame(frame);
 window.__twin = {concepts, conceptsReady, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
+// L70: the open world (twin/world) loads after the map is up; without it everything above works as before.
+void import('./world/index.mjs').then(m=>m.openWorld({THREE, scene, camera, renderer, S, M, T, day, visitor, still, compact:light, phone:mobile, size:[TR.width,TR.height], arrival:ARRIVAL, meshAt, groundAt, blocked, trunk, onRanch:(x,y)=>ranchHas(L,x,y), LAYERS, LMAP, L, poly, line, dot, redrawOverlay, drawMini, say, esc, play, fly, resetInput, startWalk, setMode, applyScenario, flyTo, enterBuilding, exitBuilding, ownInside, inspectBuilding, inspectSite, placed, concepts, conceptsReady, drape:drapeImg,
+  mode:()=>mode, scenario:()=>scenIdx, inside:()=>inside, yaw:()=>yaw, setYaw:v=>{yaw=syaw=v;}, walkPos:()=>walkPos, setPos:(x,y,z)=>{walkPos.x=x;walkPos.y=y;walkPos.z=z;}, pose:p=>pose(p), input:dt=>play.frame(performance.now(),dt), leaveInside:()=>exitBuilding(true), under:()=>M(fly.target.x,fly.target.z), studying:()=>!!studySession,
+  get sitesOff(){return sitesOff;}, set sitesOff(v){sitesOff=v;}, cutFlight:()=>{flyAnim=null;}, setPrompt:on=>{$('prompt').style.display=on?'block':'none';}})).then(w=>{ world=w; window.__twin.world=w; }).catch(e=>console.warn('open world:',e.message));
 }
 </script>
 </body>

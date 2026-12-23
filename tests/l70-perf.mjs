@@ -1,0 +1,9 @@
+// What the open world costs: load time, bytes and frame time, for whichever checkout TWIN_ROOT names. node tests/l70-perf.mjs <label>
+// Software rendering at 480 × 320: the numbers compare two revisions on one computer. They say nothing about a real phone or graphics card.
+import {writeFileSync} from 'node:fs'; import {join} from 'node:path'; import {open, out, revision} from './l70-kit.mjs';
+const label = process.argv[2] || 'candidate', t0 = Date.now(), w = await open({width:480, height:320, query:'?quality=light', wait:false}), p = w.page;
+await p.waitForFunction(() => window.__twin, null, {timeout:90000}); const ready = Date.now()-t0; await p.waitForTimeout(9000);
+const sample = ms => p.evaluate(ms => new Promise(r => { const t = [], s = performance.now(); let l = s; const f = n => { t.push(n-l); l = n; n-s < ms ? requestAnimationFrame(f) : r(t.slice(2).sort((a, b) => a-b)); }; requestAnimationFrame(f); }), ms), sum = t => ({frames:t.length, median_ms:Math.round(t[t.length>>1]), p90_ms:Math.round(t[Math.floor(t.length*.9)])});
+const air = sum(await sample(9000)); await p.evaluate(() => __twin.startWalk(4300, 3000, 200)); await p.waitForTimeout(5000); const foot = sum(await sample(9000));
+const net = await p.evaluate(() => { const e = performance.getEntriesByType('resource').filter(e => e.name.includes('/twin/') && !e.name.includes('regions/')), own = e.filter(e => /open-world|\/world\//.test(e.name)); return {files:e.length, kb:Math.round(e.reduce((s, e) => s+e.decodedBodySize, 0)/1024), openWorldFiles:own.length, openWorldKb:Math.round(own.reduce((s, e) => s+e.decodedBodySize, 0)/1024)}; });
+const r = {label, revision:revision().commit, map_ready_ms:ready, air, on_foot:foot, downloads:net}; writeFileSync(join(out, `perf-${label}.json`), JSON.stringify(r, null, 1)+'\n'); console.log(JSON.stringify(r)); await w.close();

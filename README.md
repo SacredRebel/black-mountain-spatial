@@ -59,6 +59,7 @@ land as recorded and three future scenarios (by right, by CUP, by General Plan a
 proposed building, read what governs any spot, and leave notes for the community. Serve the repository
 (`python -m http.server`) and open `/twin/`. How it is built and what it does not claim: `docs/twin.md`.
 The lidar ground, living layers and structure registry: `docs/l63-living-earth-engine.md`.
+The open world (routes, travel, gallery, ground checks): `docs/l70-open-world.md`.
 
 ## How the layers rank
 

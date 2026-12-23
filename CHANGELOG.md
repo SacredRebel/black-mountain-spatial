@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased (L70-01 open world)
+- **Explore** in the twin: find any of 311 places, see a route with its length, time, climb and limits, then travel it on foot, by car, bicycle or horse, or glide over it. Globe, ranch, place and inside are steps you can go back through with the browser's Back. Code: `twin/world/`.
+- One joined route network: 2,166 junctions, every destination reachable, every arrival point checked. Each stretch says whether it exists, is proposed, or is open ground with no path.
+- Three views of the land: existing, proposed, and future concepts.
+- Architecture gallery for 27 designs without an approved place, in its own scene. None is on the land.
+- The 2 m ground squares were half a metre off the lidar. Rebuilt: error 0.26 m → 0.05 m. No building moved.
+- New layers: `hydrography.geojson` (USGS), `track-candidates.geojson` (39 possible old tracks, not verified), and steep faces, gullies and rocks measured from the lidar.
+- `pack.json` reconciliation: `parcel-64` added; `trail-length` and `central-lake` updated. See `docs/l70-open-world.md`.
+
 ## Unreleased (L68 integration)
 - Ten sacred-architecture masterworks (L66-04) and thirteen civic, farm and lake concepts (L66-05) on candidate sites, all labelled Concept. Two places held for consultation are not placed. The Signature Estate (L66) is in the repository but has no site, so it is not on the map.
 - A masterwork stands on graded earth banks, level with the highest ground under its whole garden. "Walk inside" shows only for a place marked `walkable` in `twin/data/placements.json`; the masterworks and civic concepts are not marked yet.
