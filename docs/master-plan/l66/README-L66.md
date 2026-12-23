@@ -22,7 +22,7 @@ The ground, skyline and trees in the pictures are the mapped Black Mountain terr
 | `library/library.v1.json` | shared versioned index: every file with SHA-256, for Spatial and Worlds |
 | `library/pack.json` | the same models as a study pack in the contract of `twin/asset-preflight.mjs` |
 | `library/lemuria-signature-estate/` | LOD 0, LOD 1, collision, navigation (one anchor per room) |
-| `drawings/`, `renders/` | PDF set at 1:100, review-size stills |
+| not here | the `.blend` master, textured GLB, drawing PDF (1:100), 17 stills and the film. `production/INTEGRATION.md` keeps these private; the owner has them and `library/library.v1.json` lists their hashes |
 | `runtime-check-l66.json`, `test_l66.py` | measured results and tests |
 
 ## Rebuild
@@ -39,6 +39,11 @@ The ground, skyline and trees in the pictures are the mapped Black Mountain terr
     L66_MASTER=... L66_ROOT=... python -m pytest -q test_l66.py
 
 A rebuild was compared: the runtime GLBs, navigation and colliders came out byte-identical. The `.blend` hash differs each time.
+
+## Versions
+
+* **1.0.0**, commit `b505190`: as drawn.
+* **1.1.0**: owner's revisions R1 and R2, open basins. Use this one; the drawing PDF that 1.0.0 carried in this public folder is withdrawn to private storage.
 
 ## Owner's revisions, 2026-12-23 (`revisions_l66.py`)
 
@@ -58,4 +63,4 @@ The review of the 4K stills found the ground sheet lying over the indoor pool. I
 
 ## Not done
 
-8K stills, walking tests inside Lemuria Worlds itself, placement on the map, engineering of any kind. The other founding estates are in the L66-02 lane.
+8K stills (seven stills are 3840 x 2160, ten are 2560 x 1440, the 18.9 s film is 960 x 540), walking tests inside Lemuria Worlds itself, placement on the map, engineering of any kind. The other founding estates are in the L66-02 lane.
