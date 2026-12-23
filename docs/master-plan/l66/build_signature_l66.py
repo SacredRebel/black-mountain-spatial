@@ -23,6 +23,7 @@ import numpy as np  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 from PIL import Image  # noqa: E402
 
+import revisions_l66 as RV  # noqa: E402
 import kit_l66 as K  # noqa: E402
 import plants_l66 as PL  # noqa: E402
 from kit_l66 import Part, coll  # noqa: E402
@@ -50,7 +51,7 @@ def inside(poly, x, y):
 
 class Estate:
     def __init__(self):
-        self.d = json.loads(SRC.read_text())
+        self.d = RV.apply(json.loads(SRC.read_text()))
         self.land = json.loads(LAND.read_text())
         self.items = self.d["envelope"]["roof"]["items"]
         self.poly = {r["id"]: r["poly_m"] for r in self.d["floors"][0]["rooms"]}
@@ -89,7 +90,7 @@ class Estate:
     def walls(self):
         W, great = self.d["walls"], next(i for i in self.items if i["id"] == "R-GREAT")
         cap = great["fascia_from"]
-        openings = [o for o in self.d["openings"] if o["type"] != "skylight"]
+        openings = self.d["wall_holes"]
         for k, w in enumerate(W):
             a, b, t = Vector(w["a"]), Vector(w["b"]), self.thickness(w)
             L = (b - a).length
@@ -149,9 +150,10 @@ class Estate:
             o.obj(f"WALL {k:03d} {w['type']} {'+'.join(w['rooms'])}", self.C["Walls"], props={"l61_wall": k, "thickness_m": t})
             spans, x = [], s0
             for s, op in sorted(mine, key=lambda q: q[0]):
-                if op["type"] == "door":
-                    spans.append((x, s - op["width_m"] / 2))
-                    x = s + op["width_m"] / 2
+                if op["type"] == "door" or op.get("door_m"):
+                    hw = op.get("door_m", op["width_m"]) / 2
+                    spans.append((x, s - hw))
+                    x = s + hw
             spans.append((x, s1))
             for x0, x1 in spans:
                 if x1 - x0 > .02:
@@ -282,7 +284,7 @@ class Estate:
 
     # ---- windows and doors
     def openings(self):
-        swing = {"D29", "D30", "D31", "D25", "D26", "D27", "D28", "D03", "D04"}
+        swing = {"D42", "D29", "D30", "D31", "D25", "D26", "D27", "D28", "D03", "D04"}
         for o in self.d["openings"]:
             if o["type"] == "skylight":
                 continue
@@ -330,7 +332,7 @@ class Estate:
             self.door_state[o["id"]] = "open" if openit else "closed"
             for i in range(leaves):
                 D = Part()
-                glazed = o["id"] in ("D32", "D34", "D31") or (o["between"][0].startswith("LS-LINK") or o["between"][1].startswith("LS-LINK"))
+                glazed = o["id"] in ("D32", "D34", "D31", "D42") or (o["between"][0].startswith("LS-LINK") or o["between"][1].startswith("LS-LINK"))
                 a, b, tk = 0, lw - .004, .05
                 if glazed:
                     for lo, hh in (((a, -tk / 2, .01), (a + .07, tk / 2, h)), ((b - .07, -tk / 2, .01), (b, tk / 2, h)), ((a + .07, -tk / 2, .01), (b - .07, tk / 2, .20)), ((a + .07, -tk / 2, h - .08), (b - .07, tk / 2, h))):
@@ -348,7 +350,7 @@ class Estate:
                             D.tube(path, .007, "brushed-bronze", 6)
                 for side in (-1, 1):                                      # pull
                     y = side * (tk / 2 + .04)
-                    x, zz, l = b - .055, 1.05, (.45 if o["id"] in ("D30", "D29", "D31", "D32") else .10)
+                    x, zz, l = b - .055, 1.05, (.45 if o["id"] in ("D30", "D29", "D31", "D32", "D42") else .10)
                     D.tube([(x, y, zz - l), (x, y, zz + l)], .010, "brushed-bronze", 8)
                     for e in (-l * .8, l * .8):
                         D.tube([(x, 0, zz + e), (x, y, zz + e)], .006, "brushed-bronze", 6)
@@ -476,10 +478,8 @@ class Estate:
             if k == "planter":
                 self.pot_plant(((x0 + x1) / 2, (y0 + y1) / 2, h - .05), self.C[r])
         self.additions()
-        for f in items:
-            if f["id"].startswith("LS-GS1:wardrobe"):
-                REVIEW.append("LS-GS1 wardrobe stands 0.72 m in front of window W59 in the drawings; built as drawn, please review the layout")
-        REVIEW.append("The ceremonial axis is a view line, not a walk: the gate pavilion meets the garden with fixed window W42, so visitors go round through a gallery (D21 or D22). Built as drawn; a pair of garden doors at W42 would open the axis")
+        for c in RV.LOG:
+            change(*c)
         self.items_now = items
 
     def pot_plant(self, p, c, r=.34, h=.95, seed=3):
@@ -912,7 +912,7 @@ class Estate:
              ("EXT 07 aerial north-east", (46, 62, 30), (0, 2, 0), 34), ("INT 01 great room", (-5.3, 10.75, 1.5), (3.9, 5.6, 1.95), 17), ("INT 02 dining", (2.5, 14.35, 1.55), (4.9, 20.4, 1.35), 19),
              ("INT 03 kitchen", (-3.0, 14.2, 1.55), (.5, 20.3, 1.45), 18), ("INT 04 wellness pool", (-15.8, 6.0, 1.55), (-20.6, -1.8, .75), 18), ("INT 05 primary suite", (-15.9, 16.4, 1.5), (-20.4, 21.2, 1.15), 18),
              ("INT 06 library", (21.3, 9.1, 1.5), (15.6, 12.9, 1.35), 19), ("INT 07 axial gallery", (-5.25, -20.2, 1.55), (-5.25, 0, 1.6), 26), ("INT 08 primary bath", (-20.1, 15.45, 1.5), (-19.75, 10.0, 1.0), 17),
-             ("INT 09 gate pavilion", (5.4, -23.4, 1.5), (-4.4, -21.3, 1.35), 18)]
+             ("INT 09 gate pavilion", (0, -23.75, 1.55), (0, 0, 1.75), 19)]
         for n, a, b, l in V:
             cams.make_camera("CAM " + n, a, b, l, self.C["Cameras"], two_point="aerial" not in n, clip_end=9000)
         bpy.context.scene.camera = bpy.data.objects["CAM EXT 01 gate and forecourt"]

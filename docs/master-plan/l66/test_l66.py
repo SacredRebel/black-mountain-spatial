@@ -6,7 +6,8 @@ import pytest
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]; KEY = "lemuria-signature-estate"
 sys.path[:0] = [str(HERE), str(ROOT / "production")]
 J = lambda p: json.loads(Path(p).read_text())
-D = J(HERE.parent / f"l61/production/{KEY}/production-l61.json"); DEV = J(HERE / "design-development-l66.json"); LIB = J(HERE / "library/library.v1.json"); PACK = J(HERE / "library/pack.json"); PLACE = J(HERE / f"library/{KEY}.placement.json")
+import revisions_l66 as RV  # noqa: E402
+D = RV.apply(J(HERE.parent / f"l61/production/{KEY}/production-l61.json")); DEV = J(HERE / "design-development-l66.json"); LIB = J(HERE / "library/library.v1.json"); PACK = J(HERE / "library/pack.json"); PLACE = J(HERE / f"library/{KEY}.placement.json")
 
 
 def test_only_l66_changed():
@@ -18,7 +19,7 @@ def test_labels_and_no_placement():
     a = LIB["assets"][0]
     assert a["class"] == "reconstruction" and "not the L08 original" in a["class_note"]
     assert "Not surveyed, engineered, approved, placed or permitted" in a["status"] and PLACE["placement"] is None and PACK["architecture"]["assets"][0]["placement"] is None
-    assert DEV["changed_from_drawings"] and DEV["review_for_L06"]
+    assert DEV["changed_from_drawings"]; assert any("R1" in str(c) for c in DEV["changed_from_drawings"]) and any("R2" in str(c) for c in DEV["changed_from_drawings"])
 
 
 @pytest.fixture(scope="module")
@@ -105,3 +106,16 @@ def test_no_horizontal_faces_share_a_plane(scene):
             if b[0] - a[0] > .0001: break
             if ins(b[2], mid(a[2])) or ins(a[2], mid(b[2])): bad.add((a[1], b[1], round(a[0], 4)))
     assert not bad
+
+
+def test_owner_revisions(scene):
+    """R1: the ceremonial axis is walkable from the forecourt to the great room door. R2: nothing stands in front of W59."""
+    for o in scene.data.objects:
+        if o.type == "MESH" and o.name.startswith(("FURN", "L66")) and "rug" not in o.name:
+            v = [o.matrix_world @ p.co for p in o.data.vertices]; x0, x1, y0, y1 = min(p.x for p in v), max(p.x for p in v), min(p.y for p in v), max(p.y for p in v)
+            assert not (x1 > -1.1 and x0 < 1.1 and y1 > -24.2 and y0 < -20.4), ("on the axis", o.name)
+            assert not (x1 > 17.45 and x0 < 19.85 and y1 > -2.4 and y0 < -1.4 and max(p.z for p in v) > .5), ("in front of W59", o.name)
+
+
+def test_the_axis_can_be_walked():
+    z = J(HERE / "runtime-check-l66.json")["axis_walk_stops_at"]; assert abs(z[0]) < .3 and z[2] < -5          # glTF z: past the entry (y 2.7 to 4.7) into the great room

@@ -17,7 +17,7 @@ The ground, skyline and trees in the pictures are the mapped Black Mountain terr
 
 | Path | Holds |
 |---|---|
-| `build_signature_l66.py`, `kit_l66.py`, `plants_l66.py`, `textures_l66.py` | the editable source; one command writes the `.blend` |
+| `build_signature_l66.py`, `revisions_l66.py`, `kit_l66.py`, `plants_l66.py`, `textures_l66.py` | the editable source; one command writes the `.blend` |
 | `render_l66.py`, `film_l66.py`, `drawings_l66.py`, `export_l66.py` | stills, walkthrough, plan and sections, runtime GLBs |
 | `library/library.v1.json` | shared versioned index: every file with SHA-256, for Spatial and Worlds |
 | `library/pack.json` | the same models as a study pack in the contract of `twin/asset-preflight.mjs` |
@@ -40,11 +40,16 @@ The ground, skyline and trees in the pictures are the mapped Black Mountain terr
 
 A rebuild was compared: the runtime GLBs, navigation and colliders came out byte-identical. The `.blend` hash differs each time.
 
+## Owner's revisions, 2026-12-23 (`revisions_l66.py`)
+
+* **R1, garden doors.** Window W42 is now a 2.4 m pair of glazed doors (D42) with sidelights, in line with the front gate. The axis can be walked from the forecourt to the great room. The gate's second sofa and its bench moved out of the way.
+* **R2, guest suite 1.** The wardrobe moved from in front of window W59 to the wall beside it.
+
+The L61 drawings and contract are unchanged; L06 may want to carry both into the next drawing issue. D42 has no roof over its garden side beyond the drawn eaves.
+
 ## For review
 
-* **Axis.** The gate meets the garden with fixed window W42, so the ceremonial axis is a view, not a walk. Garden doors at W42 would open it. Built as drawn.
 * **Wellness.** The pool and plunge rectangles overlap by 0.10 m in the drawings. L66 trims the plunge.
-* **Guest suite 1.** The wardrobe stands 0.72 m in front of window W59. Built as drawn.
 * **Sections A to C** come from the model; no structure is designed.
 
 ## Not done
