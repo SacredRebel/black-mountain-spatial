@@ -46,7 +46,7 @@ try { for (const phone of [false,true]){ const name=phone?'phone':'desktop'; if 
     // 7. return from Worlds, and layers with their wording
     await page.goto(base+'/twin/?building=b105&scenario=phase2'); await ready(); assert.deepEqual(await page.evaluate(()=>__twinArrival),{building:'b105',scenario:'phase2',inside:false});
     assert.match(await page.locator('#layers').textContent(),/Land-use zones: proposal, not approved/); assert.match(await page.locator('#layers').textContent(),/OpenStreetMap contributors/);
-    await page.locator('#t-plc').click(); await page.locator('#plc-q').fill('aqua'); assert.match(await page.locator('#plc-list').textContent(),/no assigned place/); assert.equal(await page.locator('#plc-list [data-place]').count(),0);
+    await page.locator('#d-places').click(); await page.locator('#plc-q').fill('aqua'); assert.match(await page.locator('#plc-list').textContent(),/no assigned place/); assert.equal(await page.locator('#plc-list [data-place]').count(),0);
     await page.waitForFunction(()=>/You are here/.test(document.querySelector('#plc-communities').textContent)); await page.locator('#plc-q').fill('mapped pond'); await page.locator('#plc-list [data-place]').first().click(); assert.match(page.url(),/place=water-pond/); assert.match(await page.locator('#b-ins').textContent(),/existing: wetland inventory/);
     // 8. losing the finer ground does not lose the ground
     block=true; await page.goto(base+'/twin/?place=area-g'); await ready(); await page.waitForTimeout(2500); const off=await page.evaluate(()=>({r:__twin.regions,h:__twin.hAt(4322,2252),b:__twin.hBase(4322,2252)})); assert.equal(off.r.held,0); assert.equal(off.h,off.b); block=false;
