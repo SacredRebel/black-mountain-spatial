@@ -15,7 +15,7 @@ TEXTURE = {"rammed_earth": "rammed-earth", "limestone": "limestone", "timber": "
            "ceiling_oak": "ceiling-oak", "seam": "bronze", "bronze": "bronze", "linen": "linen", "rug": "rug", "soil": "soil", "corten": "corten", "shingle": "oak-boards", "yarn_madder": "wool", "yarn_weld": "wool", "yarn_indigo": "wool", "yarn_sage": "wool", "yarn_cream": "wool"}
 TILE = {**TX.TILE, "rammed-earth": 3.0}
 TINT = {"yarn_madder": "#a4492f", "yarn_weld": "#d0a53a", "yarn_indigo": "#38506e", "yarn_sage": "#8b9776", "yarn_cream": "#e6dcc4", "timber": "#8a6240", "shingle": "#94795a"}
-PLAIN = {"ceramic": ("#f1eee7", .12, 0), "copper": ("#b06a42", .3, 1), "terracotta": ("#b0704c", .85, 0), "planted": ("#6d7a42", 1, 0), "oak_leaf": ("#5b6f36", .9, 0)}
+PLAIN = {"ceramic": ("#f1eee7", .12, 0), "copper": ("#b06a42", .3, 1), "terracotta": ("#b0704c", .85, 0), "planted": ("#6d7a42", 1, 0), "oak_leaf": ("#5b6f36", .9, 0), "bark": ("#6d6052", .95, 0)}
 METAL = {"bronze", "seam"}
 b3 = lambda p: (p[0], -p[2], p[1])
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()

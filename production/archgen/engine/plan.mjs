@@ -39,6 +39,8 @@ export function makePlan(b) {
   const plinth = hull([...rim, [tipX * .97, front], [-tipX * .97, front]]);
   const gallery = {id: 'gallery', name: b.form.kind === 'bar' ? 'Gallery' : 'Crescent gallery', use: 'gallery', s0: 0, s1: L, ra: T.glass, rb: g}; gallery.net = r2(areaOf(gallery));
   const pool = b.court.water ? {x: 0, z: b.form.kind === 'bar' ? shift + 3.4 : shift + .5, r: b.form.kind === 'bar' ? 1.3 : Math.min(2.6, Rc - 3.2)} : null;
-  return {form: b.form.kind, F: G, L, Rc: r2(Rc), d, depth, ra, rb, g, swept: r2(swept), rooms, gallery, sE, ceiling, courtDoors, over, plinth, front, pool, notes,
+  // everything that needs level ground: the terrace and the ramp
+  const px = plinth.map((p) => p[0]), pz = plinth.map((p) => p[1]), pad = {x0: Math.min(...px), x1: Math.max(...px), z0: Math.min(...pz), z1: front + 4.2};
+  return {pad: {w: r2(pad.x1 - pad.x0), d: r2(pad.z1 - pad.z0), offset: [r2(-(pad.x0 + pad.x1) / 2), r2(-(pad.z0 + pad.z1) / 2)]}, form: b.form.kind, F: G, L, Rc: r2(Rc), d, depth, ra, rb, g, swept: r2(swept), rooms, gallery, sE, ceiling, courtDoors, over, plinth, front, pool, notes,
     size: {w: r2(Math.max(...xs) - Math.min(...xs) + 2 * T.end * (b.form.kind === 'bar' ? 1 : 0)), d: r2(Math.max(...zs) - Math.min(...zs))}, netArea: r2(rooms.reduce((a, r) => a + r.net, 0) + gallery.net)};
 }
