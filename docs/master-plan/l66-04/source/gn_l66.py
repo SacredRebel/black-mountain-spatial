@@ -70,6 +70,9 @@ class G:
         idx = s.index; i = s.floor(idx / samples); t = (idx % samples) / (samples - 1)
         pts = s.n('GeometryNodePoints', Count=count * samples)
         pts = s.setpos(pts, s.xyz(*pos(i, t)))
+        if cut:                                                 # number the points before some go: the index is renumbered after a delete
+            for nm, v in (('rib', i), ('along', t)): pts = s.n('GeometryNodeStoreNamedAttribute', dict(data_type='FLOAT', domain='POINT'), Geometry=pts, Name=nm, Value=v)
+            i, t = (s.n('GeometryNodeInputNamedAttribute', dict(data_type='FLOAT'), Name=nm) for nm in ('rib', 'along')); i = s.floor(i + .5)
         if cut:                                                 # drop points past an end, so a rib stops there
             y = s.n('ShaderNodeSeparateXYZ', out=1, Vector=s.n('GeometryNodeInputPosition')); pts = s.n('GeometryNodeDeleteGeometry', Geometry=pts, Selection=s.n('FunctionNodeCompare', dict(operation='GREATER_THAN'), A=s.math('ABSOLUTE', y), B=cut + .001))
         c = s.n('GeometryNodePointsToCurves', Points=pts, Curve_Group_ID=i, Weight=t)

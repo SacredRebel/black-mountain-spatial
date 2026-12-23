@@ -135,7 +135,7 @@ def gathering(s, site):
     bed(s, 'Garden E', flat_sector(12.0, 18.2, rad(-58), rad(58), .02, 40), ['grass', 'sage', 'lavender'], .7, 2.4, 61); bed(s, 'Garden W', flat_sector(12.0, 18.2, rad(122), rad(238), .02, 40), ['grass', 'sage', 'lavender'], .7, 2.4, 62)
     s.meta['seats'] = 100; s.room('Vesica hall', sum(2 * W(y) for y in np.linspace(-E, E, 400)) * 2 * E / 400, 0, 0, 'one room, one hearth, no head of the table'); s.room('Kitchen counter', 8, 4, 7); s.room('Library wall', 8, -4, 7)
     s.sound('voice', 2.5, 6.5, 1.3, gain=.18); s.sound('birds', 12, -8, 4, gain=.3)
-    s.cam('exterior', (17, -22, 3.1), (0, 0, 3.0), 28); s.cam('interior', (0.4, -10.6, F + 1.5), (0, 2, 3.3), 16); s.cam('detail', (4.6, 1.6, F + 1.15), (-3, -2.4, 4.4), 15)
+    s.cam('exterior', (17, -22, 3.1), (0, 0, 3.0), 28); s.cam('interior', (1.1, -9.4, F + 1.75), (-.3, 2, 2.2), 15); s.cam('detail', (4.6, 1.6, F + 1.15), (-3, -2.4, 4.4), 15)
     s.meta['tour'] = [((0, -20, 1.6), (0, -6, 2.6)), ((0, -13.4, 1.8), (0, 0, 2.8)), ((0, -9.6, 1.95), (0, 3, 3.2)), ((1.1, -4.6, 1.9), (0, 2, 5)), ((4.4, 0, 1.9), (-1.5, 1, 4.2)), ((.6, 5.0, 1.9), (0, -4, 5.8))]
     s.meta['spawn'] = ((0, -17, 0), (0, 0, 2)); s.meta['height'] = zw + .09 + H(0) + .5
 
