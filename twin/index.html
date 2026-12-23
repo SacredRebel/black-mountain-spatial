@@ -272,6 +272,7 @@ import {ARRIVAL,PLANTING} from './retreat-plan.mjs';
 import {L59,architectureContext,captureReturn,resolveReturn} from './l59-map-context.mjs';
 import {captureView,restoreView,resolveDestination} from './geographic-context.mjs';
 import {screen,onRanch as ranchHas} from './placements.mjs';
+import {creationRows,GARDEN} from './creations.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {WORLDS_ORIGIN,worldsEntry,worldsReturn} from './worlds-transition.mjs';
 import {createRegions} from './terrain-regions.mjs';
@@ -1622,7 +1623,9 @@ $('loading').style.display='none'; const READY = performance.now();
 const placed=[], gltf=new GLTFLoader(), loaded=new Map();
 const offsetModel=(m,[x,z])=>{ const g=new THREE.Group(), c=m.clone(); c.position.set(x,0,z); g.add(c); return g; };
 const model=url=>{ if (!loaded.has(url)) loaded.set(url, gltf.loadAsync(url).then(g=>g.scene)); return loaded.get(url); };
-const placing=fetch('data/placements.json').then(r=>r.json()).then(({placements})=>Promise.all(placements.map(row=>Promise.all([row.near_on_approach?new THREE.Group():model(row.file),model(row.far)]).then(([near,far])=>{
+// L67: buildings from the architectural creation pipeline join the list once a person has approved them, or alone under review with ?review=<id>.
+const creations=fetch('data/creations.json').then(r=>r.ok?r.json():{creations:[]}).then(d=>creationRows(d,location.search)).catch(()=>[]);
+const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creations]).then(([{placements},made])=>Promise.all([...placements,...made].map(row=>Promise.all([row.near_on_approach?new THREE.Group():model(row.file),model(row.far)]).then(([near,far])=>{
   // `offset`: metres from the model's own origin to the centre of its footprint, for a model whose garden is not centred on its walls.
   if (row.offset) [near,far]=[near,far].map(m=>offsetModel(m,row.offset));
   // A candidate-site row (no twin building is its size) gets a stand-in record and its own group on the ground; it is
@@ -1699,7 +1702,7 @@ function modelLOD(){ for (const b of placed){ const m=b.model, on=inScen(b); m.g
   const d=camera.position.distanceTo(b.g.position); m.n.visible=d<160&&(m.ready||!m.row.near_on_approach); m.f.visible=!m.n.visible; m.tag.visible=d<260;
   if (m.row.near_on_approach && !m.asked && d<320) nearModel(m); } }
 // A large model (row.near_on_approach) sends for its detailed copy only when someone comes near; until it is here, and if it never comes, the light copy stays.
-function nearModel(m){ m.asked=true; model(m.row.file).then(g=>{ const c=m.row.offset?offsetModel(g,m.row.offset):g.clone(); c.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; }); m.n.add(c); day.adoptAll(c); day.touch(); m.ready=true; })
+function nearModel(m){ m.asked=true; model(m.row.file).then(g=>{ if (m.row.creation) g.traverse(o=>{ if (o.isMesh && GARDEN.has(o.material.name)) o.visible=false; }); const c=m.row.offset?offsetModel(g,m.row.offset):g.clone(); c.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; }); m.n.add(c); day.adoptAll(c); day.touch(); m.ready=true; })
   .catch(e=>console.warn('detailed model missing, the light copy stays:',m.row.model,e.message)); }
 function modelCard(b){ const m=b.model, c=document.createElement('div'); c.className='card';
   const rows=screen(T,b,m.row,meshAt).map(([n,v,why])=>`<dt>${esc(n)}</dt><dd><span class="chip${v==='fail'?' warn':''}">${v}</span> ${esc(why)}</dd>`).join('');
@@ -1712,6 +1715,7 @@ function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
   if (b.concept){ const d=document.createElement('div'), f='../docs/master-plan/l63/'+b.concept.folder+'/'; d.className='card';
     d.innerHTML=`<h3>Mark's drawings and spec</h3><p class="small">${[['A-100.svg','Plans, section, elevation'],['A-500.svg','Materials, structure, reviews'],['spec-l63.json','Spec'],['plan-l63.dxf','Plan DXF']].map(([n,t])=>`<a class="btn" target="_blank" rel="noopener" href="${esc(f+n)}">${t}</a>`).join(' ')}</p>`; $('b-ins').append(d); }
   if (/^https:\/\/lemuria-worlds\.vercel\.app\//.test(row.worlds||'')){ const a=document.createElement('a'); a.className='btn'; a.id='b-worlds'; a.href=row.worlds; a.textContent='Walk inside in Lemuria Worlds'; $('b-ins').append(a); }
+  if (row.creation){ const a=document.createElement('a'); a.className='btn'; a.id='b-studio'; a.href='architect/?creation='+encodeURIComponent(row.creation); a.textContent='Walk inside here'; $('b-ins').append(a); if (row.review) $('b-ins').insertAdjacentHTML('afterbegin','<p class="small" id="b-review"><span class="chip warn">in review</span> Only people with the review link see this building.</p>'); }
   showTab('ins'); }
 // the walk's shaders compile while the map is still being looked at, not on the first step: compileAsync for the colours, then
 // one hidden frame with the shadow square, the walker and the grass where most walks begin, for the shadow shaders and the uploads.

@@ -1,0 +1,11 @@
+// Versions: every accepted change is kept with its parent, so two of them can be compared and nothing is overwritten.
+import {design, summary} from './design.mjs';
+const canon = (v) => Array.isArray(v) ? '[' + v.map(canon).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}' : JSON.stringify(v);
+export async function digest(v) { const h = await globalThis.crypto.subtle.digest('SHA-256', typeof v === 'string' ? new TextEncoder().encode(v) : v instanceof Uint8Array ? v : new TextEncoder().encode(canon(v))); return [...new Uint8Array(h)].map((q) => q.toString(16).padStart(2, '0')).join(''); }
+export async function version(brief, parent = null, change = 'First design') { return {schema: 'lemuria-arch-version/1', id: (await digest(brief)).slice(0, 12), parent: parent?.id ?? null, change, brief: structuredClone(brief)}; }
+export function compare(a, b) {
+  const A = summary(design(a)), B = summary(design(b)), rows = [], row = (what, x, y) => { if (String(x) !== String(y)) rows.push({what, before: x, after: y}); }, size = (s) => `${s.footprint.width} × ${s.footprint.depth} m`;
+  row('Footprint', size(A), size(B)); row('Height', A.footprint.height + ' m', B.footprint.height + ' m'); row('Indoor area', A.net_m2 + ' m²', B.net_m2 + ' m²'); row('Shape', A.form === 'bar' ? 'straight' : `curved ${Math.round(A.sweep)}°`, B.form === 'bar' ? 'straight' : `curved ${Math.round(B.sweep)}°`);
+  for (const [k, n] of [['walls', 'Walls'], ['partition', 'Inside walls'], ['floor', 'Floor']]) row(n, a.materials[k].replace('_', ' '), b.materials[k].replace('_', ' ')); row('Roof', a.roof.covering, b.roof.covering); row('Pool', a.court.water ? 'yes' : 'no', b.court.water ? 'yes' : 'no'); row('Trees', a.court.trees, b.court.trees); row('Pieces of furniture', A.furniture, B.furniture);
+  const names = [...new Set([...a.rooms, ...b.rooms].map((r) => r.id))]; for (const id of names) { const p = a.rooms.find((r) => r.id === id), q = b.rooms.find((r) => r.id === id), at = (S, r) => r ? (S.rooms.find((v) => v.name === r.name)?.net_m2 ?? r.area) + ' m²' : 'none'; if (p && q && p.name !== q.name) row('Name of ' + p.name, p.name, q.name); if (at(A, p) !== at(B, q)) row((q ?? p).name, at(A, p), at(B, q)); } return rows;
+}
