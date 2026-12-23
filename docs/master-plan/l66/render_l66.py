@@ -88,6 +88,11 @@ def main(master, out, size, spp, *shots):
         s.view_settings.use_white_balance = pre.startswith("INT")
         s.view_settings.white_balance_temperature = WHITE
         name = cam.name[4:].lower().replace(" ", "-") + f"-{key}"
+        side = out / (name + ".json")
+        if side.is_file():                                                  # finished earlier from this very master at this size: keep it
+            m = json.loads(side.read_text())
+            if m["master_sha256"] == ms and m["resolution"] == [w, h] and m["samples_max"] == int(spp):
+                continue
         s.render.filepath = str(out / (name + ".png"))
         t = time.time()
         bpy.ops.render.render(write_still=True)
