@@ -15,7 +15,9 @@ const server=createServer((req,res)=>{ try{ const path=decodeURIComponent(new UR
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const rows=JSON.parse(readFileSync(new URL('../twin/data/placements.json',import.meta.url),'utf8')).placements;
-const seen=new Set(), jobs=rows.filter(r=>r.model&&!seen.has(r.model)&&seen.add(r.model)).map(r=>({file:thumbOf(r.model).split('/').pop(), url:/^https:/.test(r.file)?r.file:'/twin/'+r.file, turn:r.turn||0})).filter(j=>!process.env.ONLY_MISSING||!existsSync(new URL('../twin/data/thumbs/'+j.file,import.meta.url)));
+// A model that Lemuria Worlds has not published yet is read from the delivery folder of its lane, the same bytes (manifest.json there).
+const here=url=>{ const p='docs/master-plan/l70-residences/models/'+url.split('/').pop(); return existsSync(new URL('../'+p,import.meta.url))?'/'+p:null; };
+const seen=new Set(), jobs=rows.filter(r=>r.model&&!seen.has(r.model)&&seen.add(r.model)).map(r=>({file:thumbOf(r.model).split('/').pop(), url:here(r.file)||(/^https:/.test(r.file)?r.file:'/twin/'+r.file), turn:r.turn||0})).filter(j=>!process.env.ONLY_MISSING||!existsSync(new URL('../twin/data/thumbs/'+j.file,import.meta.url)));
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const page=await browser.newPage({viewport:{width:360,height:240}});
 PAGE=`<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
