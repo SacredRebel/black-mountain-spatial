@@ -68,14 +68,15 @@ function buildCampus(){
  for(let j=0;j<4;j++)for(let i=0;i<32;i++){if(i%16<5||i%16>=14)continue;let a=i*pi/16,b=(i+1)*pi/16,r=2.2+j*2.1;line('leaf2',[-68+r*Math.cos(a),.25,19+r*Math.sin(a)],[-68+r*Math.cos(b),.25,19+r*Math.sin(b)],.32,.5,true);}
  // deterministic edge planting, outside visitor routes.
  for(let i=0;i<74;i++){let a=i*2.399963,rad=78+(i%4)*2.1,x=rad*Math.cos(a),z=rad*Math.sin(a);if(Math.abs(x)>83||Math.abs(z)>91||Math.abs(x)<14&&z>63||x<-29&&x>-59&&z>24||x>38&&z>43||x>61&&z<-33)continue;let h=3.1+(i%5)*.36;cyl('wood',x,h*.43,z,.19,.32,h*.86,9,true);add('sphere',i%3?'leaf':'leaf2',[x,h,z],[2.15,1.65,2.3]);add('sphere','leaf2',[x+.9,h-.45,z+.6],[1.4,1.2,1.6]);}
- return {schema:'lemuria-resonance-campus/2',id:'L71-01-TOR',placement:null,spawn:[0,0,86],mats,shapes,solid,rooms,seats};
+ const solidGrid=new Map();for(const b of solid){const co=Math.abs(Math.cos(b.yaw)),si=Math.abs(Math.sin(b.yaw)),rx=(co*b.w+si*b.d)/2+.31,rz=(si*b.w+co*b.d)/2+.31;for(let i=Math.floor((b.x-rx)/4);i<=Math.floor((b.x+rx)/4);i++)for(let j=Math.floor((b.z-rz)/4);j<=Math.floor((b.z+rz)/4);j++){const key=i+','+j;if(!solidGrid.has(key))solidGrid.set(key,[]);solidGrid.get(key).push(b);}}
+ return {solidGrid,schema:'lemuria-resonance-campus/2',id:'L71-01-TOR',placement:null,spawn:[0,0,86],mats,shapes,solid,rooms,seats};
 }
 
 function ground(x,z){if(x<-86||x>86||z<-94||z>94)return null;if(x>-56&&x<-32&&z>30&&z<54)return -6;if(x>-47&&x<-41&&z>=54&&z<=84)return -6+(z-54)*.2;return 0;}
 
-function stand(c,x,z,oldY){const y=ground(x,z);if(y===null||Math.abs(y-oldY)>.42)return null;for(const b of c.solid){if(b.max<y+.12||b.min>y+1.8)continue;const dx=x-b.x,dz=z-b.z,co=Math.cos(b.yaw),si=Math.sin(b.yaw),u=co*dx-si*dz,v=si*dx+co*dz;if(Math.abs(u)<b.w/2+.29&&Math.abs(v)<b.d/2+.29)return null;}return y;}
+function stand(c,x,z,oldY){const y=ground(x,z);if(y===null||Math.abs(y-oldY)>.42)return null;for(const b of (c.solidGrid?.get(Math.floor(x/4)+','+Math.floor(z/4))??[])){if(b.max<y+.12||b.min>y+1.8)continue;const dx=x-b.x,dz=z-b.z,co=Math.cos(b.yaw),si=Math.sin(b.yaw),u=co*dx-si*dz,v=si*dx+co*dz;if(Math.abs(u)<b.w/2+.29&&Math.abs(v)<b.d/2+.29)return null;}return y;}
 
 function walk(c,p,dx,dz){if(![...p,dx,dz].every(Number.isFinite))return c.spawn.slice();let [x,y,z]=p,n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.15));for(let i=0;i<n;i++){for(const [a,b] of [[dx/n,dz/n],[dx/n,0],[0,dz/n]]){if(!a&&!b)continue;const f=stand(c,x+a,z+b,y);if(f!==null){x+=a;z+=b;y=f;break;}}}return [x,y,z];}
 
-function reachable(c){const start=c.spawn;const seen=new Set([start[0]+','+start[2]]),q=[start];for(let h=0;h<q.length;h++){const [x,y,z]=q[h];for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){let k=(x+a)+','+(z+b);if(seen.has(k))continue;let m=stand(c,x+a*.5,z+b*.5,y);if(m===null)continue;let f=stand(c,x+a,z+b,m);if(f===null)continue;seen.add(k);q.push([x+a,f,z+b]);}}return seen;}
+function reachable(c){const start=c.spawn,seen=new Set([start[0]+','+start[2]]),q=[start];for(let h=0;h<q.length;h++){const [x,y,z]=q[h];for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){let k=(x+a)+','+(z+b);if(seen.has(k))continue;let p=walk(c,[x,y,z],a,b);if(Math.hypot(p[0]-x-a,p[2]-z-b)>.001)continue;seen.add(k);q.push([x+a,p[1],z+b]);}}return seen;}
 export {buildCampus,ground,stand,walk,reachable};
