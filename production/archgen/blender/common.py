@@ -7,6 +7,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / "vendor")]
 import bpy
 import numpy as np
+from PIL import Image
 import plants_l66 as PL
 import textures_l66 as TX
 
@@ -36,7 +37,8 @@ def textures(out, n=2048):
     out = Path(out); out.mkdir(parents=True, exist_ok=True); make = TX.make
     TX.TILE["rammed-earth"] = 3.0; TX.make = lambda name, k: rammed_earth(k) if name == "rammed-earth" else make(name, k)
     for name in sorted(set(TEXTURE.values()) | {"bark", "grass-ground"}):
-        if not (out / f"{name}_n.png").exists(): TX.write(name, out, n)
+        if (out / f"{name}_n.jpg").exists(): continue
+        TX.write(name, out, n); f = out / f"{name}_n.png"; Image.open(f).save(out / f"{name}_n.jpg", quality=93, subsampling=0); f.unlink()   # a tenth of the size, so the master stays shareable
     TX.make = make
 
 
@@ -51,7 +53,7 @@ def material(name, tex, game=False):
     if name in TEXTURE:
         t = TEXTURE[name]; uv = N.new("ShaderNodeUVMap"); uv.uv_map = "UVMap"
         def img(k, data):
-            q = N.new("ShaderNodeTexImage"); q.image = bpy.data.images.load(str(Path(tex) / f"{t}_{k}.{'png' if k == 'n' else 'jpg'}"), check_existing=True); q.image.colorspace_settings.name = "Non-Color" if data else "sRGB"; L.new(uv.outputs[0], q.inputs[0]); return q
+            q = N.new("ShaderNodeTexImage"); q.image = bpy.data.images.load(str(Path(tex) / f"{t}_{k}.jpg"), check_existing=True); q.image.colorspace_settings.name = "Non-Color" if data else "sRGB"; L.new(uv.outputs[0], q.inputs[0]); return q
         c = img("c", False)
         if name in TINT and not game:
             mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; i = [s for s in mx.inputs if s.enabled]; i[0].default_value = 1; L.new(c.outputs[0], i[1]); base = rgb({"wool": "#bfb098", "oak": "#b58a5c", "oak-boards": "#b58a5c"}[t]); i[2].default_value = (*[min(1.6, a / max(.02, d)) for a, d in zip(rgb(TINT[name]), base)], 1); L.new(next(s for s in mx.outputs if s.enabled), b.inputs["Base Color"])

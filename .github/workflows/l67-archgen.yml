@@ -45,10 +45,15 @@ jobs:
         run: python production/archgen/blender/build_master.py out/model.json "production/archgen/creations/$ID/site.json" "$RUNNER_TEMP/tex" "out/$ID.blend"
       - name: Live-world exports
         run: python production/archgen/blender/export_game.py out/model.json "$RUNNER_TEMP/tex" out "$ID" && node production/archgen/cli.mjs validate "$ID" --out out
+      - name: Quick pictures of every view
+        if: needs.engine.outputs.stage == 'preview'
+        run: |
+          for v in arrival court "garden side" above gallery "weaving studio" "dye kitchen" "yarn library" "teaching room"; do python production/archgen/blender/render.py "out/$ID.blend" out/renders still "$v" 1280x720 40 | grep rendered; done
       - uses: actions/upload-artifact@v4
         with: {name: master, path: out, retention-days: 14}
   stills:
     needs: [engine, master]
+    if: needs.engine.outputs.stage == 'final'
     runs-on: ubuntu-24.04
     timeout-minutes: 170
     strategy:
@@ -62,10 +67,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: master, path: out}
       - run: python -m pip install --disable-pip-version-check bpy==5.3.1 numpy pillow && sudo apt-get install -y -q libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 > /dev/null
-      - env: {VIEW: '${{ matrix.view }}', STAGE: '${{ needs.engine.outputs.stage }}'}
+      - env: {VIEW: '${{ matrix.view }}'}
         run: |
-          if [ "$STAGE" = final ]; then size=3840x2160 spp=192; else size=1280x720 spp=48; fi
-          python production/archgen/blender/render.py "out/$ID.blend" renders still "$VIEW" $size $spp
+          python production/archgen/blender/render.py "out/$ID.blend" renders still "$VIEW" 3840x2160 192
           echo "NAME=$(echo "$VIEW" | tr ' ' '-')" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with: {name: 'render-${{ env.NAME }}', path: renders, retention-days: 14}
@@ -102,6 +106,7 @@ jobs:
         with: {name: master, path: out}
       - uses: actions/download-artifact@v4
         with: {pattern: render-*, path: out/renders, merge-multiple: true}
+        continue-on-error: true
       - uses: actions/download-artifact@v4
         with: {pattern: frames-*, path: frames, merge-multiple: true}
         continue-on-error: true
@@ -111,7 +116,10 @@ jobs:
       - run: node production/archgen/cli.mjs manifest "$ID" --out out --blender 5.3.1
       - name: Keep the files
         run: |
-          rm -f out/model.json; mkdir -p "$RUNNER_TEMP/keep" && cp -r out "$RUNNER_TEMP/keep/$ID"
+          rm -f out/model.json
+          # GitHub takes files up to 100 MB: a larger master travels in parts (join them with: cat name.blend.part-* > name.blend)
+          if [ "$(stat -c %s "out/$ID.blend")" -gt 95000000 ]; then split -b 90M "out/$ID.blend" "out/$ID.blend.part-" && rm "out/$ID.blend"; fi
+          mkdir -p "$RUNNER_TEMP/keep" && cp -r out "$RUNNER_TEMP/keep/$ID"
           git config user.name 'archgen pipeline'; git config user.email 'noreply@github.com'
           git checkout --orphan output && git rm -rfq . && git clean -fdq
           mkdir -p creations && cp -r "$RUNNER_TEMP/keep/$ID" creations/
