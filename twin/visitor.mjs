@@ -24,6 +24,26 @@ export function characterFromHash(hash) {
   try { return parseCharacterCard(JSON.parse(atob(hash.slice(11).replace(/-/g, '+').replace(/_/g, '/')))); } catch { return null; }
 }
 
+const KEPT = 'bmr-character-v1';
+/** The same card as an address fragment, for the way back to Lemuria Worlds. */
+export const characterHash = card => card ? '#character=' + btoa(JSON.stringify(card)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : '';
+
+/** The person's own character: the card in the address wins and is kept on this device (appearance only, never sent),
+    so the next visit, a reload or a bare link walks as the same person. */
+export function chosenCharacter(hash, store) {
+  const brought = characterFromHash(hash);
+  try { if (brought) store?.setItem(KEPT, JSON.stringify(brought)); else return parseCharacterCard(JSON.parse(store?.getItem(KEPT) ?? 'null')); } catch { /* storage blocked: the card lasts for this page */ }
+  return brought;
+}
+
+/** Which body to load and how to dye it, as Lemuria Worlds decides it (LemurianAvatarBootstrap): the linen looks are worn
+    undyed, no choice is Aarav in his own colours. null: the person chose the simple figure. */
+export function visitorModel(card) {
+  if (card?.body === 'figure') return null;
+  if (/^lemurian-linen-(feminine|masculine)$/.test(card?.outfit ?? '')) return { id: card.outfit, colors: {} };
+  return { id: card?.body ?? 'aarav', colors: card?.colors ?? {} };
+}
+
 /** Colours and proportions for the figure; a plain neutral figure without a card. */
 export function visitorLook(card) {
   const body = card?.body ?? null;
@@ -77,6 +97,7 @@ export function poseVisitor(g, p) {
   const j = g.userData.joints; if (!j) return;
   for (const [side, leg, arm] of [['L', p.left, p.armL], ['R', p.right, p.armR]]) {
     j['thigh' + side].rotation.x = leg.hip; j['shin' + side].rotation.x = -leg.knee; j['foot' + side].rotation.x = leg.ankle;
+    const out = (side === 'L' ? -1 : 1) * (p.spread || 0); j['thigh' + side].rotation.z = out; j['shin' + side].rotation.z = -out * .8;   // astride: knees apart, shins hanging
     j['arm' + side].rotation.x = arm; j['fore' + side].rotation.x = p.elbow;
   }
   j.hips.position.y = .95 - p.drop; j.spine.rotation.set(-p.lean, p.twist, 0); j.head.rotation.set(p.lean, -p.twist, 0);

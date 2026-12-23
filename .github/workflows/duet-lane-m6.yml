@@ -1,0 +1,37 @@
+# Lane M, task M6: the whole visit. Load, frame time, memory and data on main (before) and on this branch (after),
+# on software graphics at 1366 and 375 px, then a full visit. Nothing here merges, deploys or publishes.
+name: Lane M whole visit
+on:
+  push:
+    branches: ['duet/M6*']
+permissions:
+  contents: read
+jobs:
+  visit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: before
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/*.test.mjs
+      - name: Install pinned browser test dependencies outside repository
+        run: |
+          npm install --prefix "$RUNNER_TEMP/spatial-browser" --no-save --package-lock=false playwright@1.51.1 three@0.170.0
+          "$RUNNER_TEMP/spatial-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Before and after, then the whole visit
+        run: BEFORE_ROOT=before PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/m6-visit-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lane-m6-evidence
+          path: ${{ runner.temp }}/evidence
+          retention-days: 14

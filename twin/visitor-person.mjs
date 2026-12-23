@@ -1,6 +1,7 @@
-// A real person for the visitor, laptops only (about 4.7 MB). The two MIT-licensed Microsoft Rocketbox bodies are not copied
+// The person's own Lemuria Worlds character (about 4.7 MB). The two MIT-licensed Microsoft Rocketbox bodies are not copied
 // into this repo: they come from Lemuria Worlds, or from the pinned public source, and are used only when their SHA-256 matches.
 // The dye masks and the shader follow lemuria-worlds app/src/avatar-pack/dye.ts. Nothing about the visitor is sent.
+// The two linen looks are built by Lemuria Worlds from the same bodies and come only from there.
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const MODELS = ['https://lemuria-worlds.vercel.app/assets/avatars/', 'https://raw.githubusercontent.com/927tanmay/react-ai-voice-avatar/fc1398c2f8ba600c3676a5277684ed4f3e2731d7/assets/avatars/'];
@@ -17,7 +18,7 @@ async function checked(urls, sha) {
   for (const url of urls) try {
     const r = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' }); if (!r.ok) continue;
     const bytes = await r.arrayBuffer(), hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join('');
-    if (hash === sha) return bytes;
+    if (hash === sha || !sha && new DataView(bytes).getUint32(0, true) === 0x46546c67) return bytes;   // no fixed hash for a linen look: it is rebuilt with the site
   } catch { /* the next source, or the figure made in code */ }
   throw Error('person unavailable');
 }
@@ -45,11 +46,11 @@ async function dye(THREE, material, id, look) {
 
 /** The person as a group facing -z with feet at 0, posed by group.userData.pose(gait). Rejects when anything is off. */
 export async function loadPerson(THREE, id, look) {
-  const bytes = await checked(MODELS.map(m => `${m}${id}.glb`), SHA[id]);
+  const bytes = await checked((SHA[id] ? MODELS : MODELS.slice(0, 1)).map(m => `${m}${id}.glb`), SHA[id]);
   const { scene: model } = await new GLTFLoader().parseAsync(bytes, '');
   const mats = new Set(); model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; mats.add(o.material); } });
   for (const m of mats) { m.metalness = 0; m.roughness = Math.max(.7, m.roughness); if (m.transparent) { m.transparent = false; m.alphaTest = .45; m.depthWrite = true; } }
-  await Promise.all([...mats].map(m => dye(THREE, m, id, look)));
+  await Promise.all([...mats].map(m => dye(THREE, m, id, look).catch(() => {})));
   const g = new THREE.Group(), body = new THREE.Group(); body.rotation.y = Math.PI; g.add(body); body.add(model);
   model.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(model, true), k = 1.78 / (box.max.y - box.min.y); model.scale.multiplyScalar(k); model.position.y = -box.min.y * k;
@@ -67,7 +68,8 @@ export async function loadPerson(THREE, id, look) {
     turn('Spine', p.lean, 0, 0, 0); turn('Neck', p.lean * .3, 0, p.lean, 0);
     for (const [side, leg, arm, s] of [['Left', p.left, p.armL, -1], ['Right', p.right, p.armR, 1]]) {
       const shin = -(leg.hip - leg.knee), drop = s * .1, reach = -arm + p.lean;   // at rest the arms hang a little out, elbows softly bent
-      turn(side + 'UpLeg', -leg.hip, 0, p.lean, 0); turn(side + 'Leg', shin, 0, -leg.hip, 0); turn(side + 'Foot', shin - leg.ankle, 0, shin, 0);
+      const out = -s * (p.spread || 0), hang = out * .2;   // astride: knees apart, shins hanging
+      turn(side + 'UpLeg', -leg.hip, out, p.lean, 0); turn(side + 'Leg', shin, hang, -leg.hip, out); turn(side + 'Foot', shin - leg.ankle, hang, shin, hang);
       turn(side + 'Arm', reach, drop, p.lean, 0); turn(side + 'ForeArm', reach - p.elbow + .18, drop, reach, drop);
     }
     model.position.y = base - p.drop;

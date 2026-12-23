@@ -1,7 +1,7 @@
 # The open world (L70-01)
 
 The twin at `twin/index.html` is still the one map. This adds a way to find a place, travel to it, go inside and come back.
-Open **Explore** in the bottom bar.
+Open **Explore** in the dock.
 
 ## What is where
 
@@ -29,6 +29,17 @@ Status is one of **existing**, **proposed** or **concept**. No place is marked a
 Every stretch has a kind: highway, road, existing track, existing trail, proposed drive, proposed path, or open ground with no path.
 Routes are mapped, not walked. Rights of way are not confirmed. "Gentlest way" lowers the steep length; it is not a certified accessible route,
 because surface, width and side slope are unknown. Horses are kept to the track on conservation and wet ground; cars and bicycles are kept to roads, tracks and drives.
+
+## The visitor's character
+`twin/visitor.mjs` reads the v1 `#character=` card that Playground and Lemuria Worlds send, and keeps it in this browser (`bmr-character-v1`: body, colours, look; never sent). `visitorModel()` picks the same body Worlds shows:
+
+- a chosen body (Aarav or Ananya) in its colours;
+- a linen look, sent as `outfit: lemurian-linen-…` and loaded from Lemuria Worlds;
+- the simple figure, when that was chosen;
+- Aarav in his own colours, when nothing was chosen.
+
+The body is about 4.7 MB. Phones load it only once the person walks or rides; with data saving on, or if it fails, the simple figure in the same colours stands in. A model someone imported into Worlds themselves cannot travel to the map.
+`poseFor()` in `twin/world/travel.mjs` seats the person on each ride from where hands and feet belong.
 
 ## Open questions
 
