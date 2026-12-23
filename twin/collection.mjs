@@ -28,7 +28,7 @@ export function buildCollection(records, scenarioIds){
     if (!b || b.x==null || b.ground) continue;
     const phase=Math.max(0, scenarioIds.indexOf(b.scenario)), kind=kindOf(b), row=b.model?.row;
     const item={id:b.id, name:clean(row?.name||b.label), kind, district:b.territory||'', districtName:b.territory_name||'', x:b.x, y:b.y, phase,
-      model:row?.model&&!b.concept?String(row.model):null, walk:!!(row?.walkable||b.enterable), modelled:!!(row&&!b.concept), count:1, ids:[b.id]};
+      model:row?.model&&!b.concept?String(row.model):null, walk:!!(row?.walkable||b.enterable), modelled:!!(row&&!b.concept), count:1, ids:[b.id], worlds:worldsPath(row)};
     if (!item.modelled && !b.concept){ const k=b.type+'|'+b.territory+'|'+phase, g=groups.get(k);
       if (g){ g.count++; g.ids.push(b.id); continue; } groups.set(k,item); }
     out.push(item);
@@ -49,3 +49,25 @@ export function districts(items){ const m=new Map(); for (const it of items) if 
 export function lineOf(it){ const k=(KINDS.find(([id])=>id===it.kind)||[,''])[1]; return [it.count>1?it.count+' of them':null, k, it.district?it.district+' · '+it.districtName:null].filter(Boolean).join(' · '); }
 /** The stored picture of a real model: twin/data/thumbs/<model>.webp (see tests/m2-thumbs-browser.mjs). */
 export const thumbOf = model => model ? 'data/thumbs/'+model.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.webp' : null;
+
+// M5: every Lemuria Worlds page of a building leads to the same building on this map.
+/** The Worlds page of a placed model, as a path with its query: the row's own `worlds` address, or, for the village
+ * models that carry none, /worlds/village?building=<short> from the model's file name (the form village-links.ts reads). */
+export function worldsPath(row){
+  if (!row) return null;
+  const m=/^https:\/\/(?:worlds\.lemuria\.life|lemuria-worlds\.vercel\.app)(\/worlds\/[^#\s]*)$/.exec(String(row.worlds||''));
+  if (m) return m[1];
+  const v=/\/village-\d+-([a-z0-9-]+)\.glb$/i.exec(String(row.file||''));
+  return v ? '/worlds/village?building='+v[1].toLowerCase() : null;
+}
+const worldsKey=p=>{ try{ const u=new URL(p,'https://worlds.lemuria.life');
+  if (!/^\/worlds\//.test(u.pathname)) return null;
+  return (u.pathname.replace(/\/+$/,'')+'?'+[...u.searchParams].map(([k,v])=>k+'='+v).sort().join('&')).toLowerCase(); }catch(e){ return null; } };
+/** `?worlds=/worlds/residences?residence=oak-court` (or the whole Worlds address): the collection entry for that page, or null. */
+export function findByWorlds(items, value){
+  if (typeof value!=='string' || !value || value.length>200) return null;
+  const k=worldsKey(value); if (!k) return null;
+  return items.find(it=>it.worlds && worldsKey(it.worlds)===k) || null;
+}
+/** `?scenario=today` or `?scenario=vision`: the switch position, or -1 for anything else (phase ids go through worldsReturn). */
+export function switchFromQuery(value, count){ return value==='today' ? 0 : value==='vision' ? count-1 : -1; }

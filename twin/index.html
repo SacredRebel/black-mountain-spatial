@@ -363,7 +363,7 @@ import {createDaylight,HOURS} from './daylight.mjs';
 import {createNature as createLand,groundMaterial,surroundings} from './nature.mjs';
 import {createAerial,photoGrid,CREDIT} from './aerial.mjs';
 import {landPlaces,searchPlaces,placeFromQuery,loadCommunities} from './destinations.mjs';
-import {buildCollection,filterCollection,districts,lineOf,thumbOf,KINDS} from './collection.mjs';
+import {buildCollection,filterCollection,districts,lineOf,thumbOf,KINDS,findByWorlds,switchFromQuery} from './collection.mjs';
 import {handOff} from './handoff.mjs';
 import {buildPortals,checkPortals,before,crossed} from './portals.mjs';
 const T0 = performance.now();
@@ -1827,10 +1827,11 @@ if(location.hash==='#perf'){
 let si=SCN.length-1; try{ if (localStorage.getItem('bmr-scen')==='0') si=0; }catch(e){}   // opens on the vision, or on today for someone who left it there
 const mapParams=new URLSearchParams(location.search);
 const mapKeys=['map-property','map-generated','map-phase','map-object'];
-const hasWorldsReturn=['building','scenario','enter'].some(k=>mapParams.has(k));
+const hasWorldsReturn=['building','enter'].some(k=>mapParams.has(k))||(mapParams.has('scenario')&&switchFromQuery(mapParams.get('scenario'),SCN.length)<0);
 const arrival=hasWorldsReturn?worldsReturn(T,[...mapParams]):null;
 const mapDestination=!hasWorldsReturn&&mapKeys.every(k=>mapParams.getAll(k).length===1)?resolveDestination(T,Object.fromEntries(mapKeys.map(k=>[k,mapParams.get(k)]))):null;
 if(arrival||mapDestination)si=SCN.indexOf((arrival||mapDestination).scenario);
+{ const w=switchFromQuery(mapParams.get('scenario'),SCN.length); if (w>=0 && !arrival && !mapDestination) si=w; }   // M5: ?scenario=today|vision opens on that side of the switch
 applyScenario(si); renderPins();
 if(arrival||mapDestination){
  const b=T.buildings.find(b=>b.id===(arrival?arrival.building:mapDestination.id));
@@ -1946,7 +1947,13 @@ const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json
 void conceptsReady.then(()=>{ COL=buildCollection([...T.buildings,...placed.filter(b=>b.site),...concepts.list], SCN);
   $('plc-district').append(...districts(COL).map(([l,n])=>new Option(l+' · '+n,l))); renderCollection(); renderQuest();
   // ?place=<id> for a site building (a way back from Lemuria Worlds): fly there and open its card
-  const q=new URLSearchParams(location.search).getAll('place'); if (q.length===1 && !PLACES.some(p=>p.id===q[0])){ const it=COL.find(i=>i.ids.includes(q[0])); if (it){ if (it.phase>scenIdx) applyScenario(SCN.length-1); goPlace(it); } } });
+  const q=new URLSearchParams(location.search).getAll('place'); if (q.length===1 && !PLACES.some(p=>p.id===q[0])){ const it=COL.find(i=>i.ids.includes(q[0])); if (it){ if (it.phase>scenIdx) applyScenario(SCN.length-1); goPlace(it); } }
+  // M5: ?worlds=<a Lemuria Worlds page> opens the same building here; ?open=places[&kind=homes] opens the collection
+  const wp=findByWorlds(COL, new URLSearchParams(location.search).get('worlds')); if (wp){ if (wp.phase>scenIdx) applyScenario(SCN.length-1); goPlace(wp); }
+  else openFromQuery(); });
+function openFromQuery(){ const p=new URLSearchParams(location.search), o=p.get('open');
+  if (o==='places'){ const k=p.get('kind'), b=k&&[...$('kinds').children].find(x=>x.dataset.k===k); if (b) b.click(); openSheet('places'); }
+  else if (o==='layers'||o==='about') openSheet(o); }
 /** Trees, grass and the drawn ground keep off a structure on a candidate site. */
 function keepClear(b){ SITED.push(b); const r=Math.max(b.w,b.d)*.71+2; for (let i=Math.floor((b.x-r)/50);i<=Math.floor((b.x+r)/50);i++) for (let j=Math.floor((b.y-r)/50);j<=Math.floor((b.y+r)/50);j++){ const k=i*1000+j; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } }
 function conceptLOD(){ if (!concepts.blocks) return; const on=inScen(concepts.list[0]); concepts.blocks.visible=concepts.plinths.visible=concepts.tags.visible=on; if (!on) return;
