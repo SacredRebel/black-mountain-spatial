@@ -1,0 +1,218 @@
+{
+ "schema": "l66-04-space/1",
+ "asset_id": "L66-MW-09",
+ "slug": "gathering-sanctuary",
+ "name": "Community Gathering Sanctuary",
+ "status": "Concept design. Not surveyed, not engineered, not permitted, not built. Site is a candidate found by script.",
+ "origin": "new concept",
+ "origin_note": "New in L66-04. No earlier drawing or model of it was found in the repositories or the shared folder.",
+ "summary": {
+  "extent_m": [
+   37,
+   37
+  ],
+  "map_footprint_m": [
+   22,
+   36
+  ],
+  "top_m": 9.04,
+  "seats_counted": 100,
+  "rooms": [
+   {
+    "name": "Vesica hall",
+    "area_m2": 299.3,
+    "at": [
+     0,
+     0
+    ],
+    "note": "one room, one hearth, no head of the table"
+   },
+   {
+    "name": "Kitchen counter",
+    "area_m2": 8,
+    "at": [
+     4,
+     7
+    ],
+    "note": ""
+   },
+   {
+    "name": "Library wall",
+    "area_m2": 8,
+    "at": [
+     -4,
+     7
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "geometry": {
+  "vesica_radius_m": 16,
+  "length_m": 23.2,
+  "width_m": 16,
+  "rise_over_half_width": 0.9,
+  "catenary_k": 1.499,
+  "ribs_each_way": 22
+ },
+ "node_groups": [
+  "scatter",
+  "vesica_diagrid",
+  "vesica_shell"
+ ],
+ "materials": [
+  "bronze",
+  "bronze_dark",
+  "cord",
+  "glass",
+  "glow",
+  "gravel",
+  "lavender",
+  "limestone",
+  "linen",
+  "meadow",
+  "paper",
+  "plaster",
+  "rammed_earth",
+  "sage",
+  "slate",
+  "soil",
+  "timber",
+  "timber_light",
+  "travertine",
+  "wool",
+  "wool2"
+ ],
+ "acoustics": {
+  "volume_m3": 1530,
+  "rt60_500hz_s_empty": 3.4,
+  "rt60_500hz_s_occupied": 2.6,
+  "occupied_people": 50,
+  "method": "Eyring formula with textbook absorption coefficients",
+  "status": "A computed estimate. Not measured, not a promise of how it will sound; an acoustic consultant must model the real construction."
+ },
+ "site": {
+  "asset_id": "L66-MW-09",
+  "x": 3952,
+  "y": 2696,
+  "w": 22,
+  "d": 36,
+  "h": 8.9,
+  "territory": "I",
+  "territory_name": "Farm Community",
+  "elevation_m": 381.3,
+  "slope_pct": 6.7,
+  "steepest_pct": 16,
+  "falls_toward_deg": 82,
+  "clear_m": 44,
+  "archaeology": true,
+  "candidates": 171,
+  "open_view_deg": 40,
+  "open_view_alt": 1.06,
+  "sunrise": {
+   "summer_solstice": {
+    "az": 61.2,
+    "alt": 0,
+    "solar_time": 4.85
+   },
+   "equinox": {
+    "az": 94,
+    "alt": 5.8,
+    "solar_time": 6.47
+   },
+   "winter_solstice": {
+    "az": 133.3,
+    "alt": 15.2,
+    "solar_time": 8.67
+   }
+  },
+  "screen": [
+   [
+    "Inside the ranch",
+    "pass",
+    "all four corners on the ranch parcels"
+   ],
+   [
+    "30 ft from parcel lines",
+    "pass",
+    "60 ft to the nearest parcel line"
+   ],
+   [
+    "30 ft from road centrelines",
+    "pass",
+    "47 ft to the nearest mapped road"
+   ],
+   [
+    "Out of the FEMA 100-year floodplain",
+    "pass",
+    "mapped FEMA zone"
+   ],
+   [
+    "Off mapped wetlands and ponds",
+    "pass",
+    "National Wetlands Inventory"
+   ],
+   [
+    "Not on a mapped fault trace",
+    "pass",
+    "no fault setback distance is recorded"
+   ],
+   [
+    "Ground slope under 33.3%",
+    "pass",
+    "steepest 16% under the footprint"
+   ],
+   [
+    "Height 25 ft",
+    "cannot tell",
+    "29 ft to the ridge; needs the 35 ft exception (15 ft side yards)"
+   ],
+   [
+    "Use allowed in Open Space",
+    "cannot tell",
+    "this use is not in the screen's table"
+   ],
+   [
+    "Oak driplines",
+    "cannot tell",
+    "the record has no tree positions"
+   ]
+  ],
+  "why": "By the arrival village, where people already gather."
+ },
+ "model": {
+  "lod0": {
+   "file": "gathering-sanctuary.glb",
+   "sha256": "a639dfe8b89ce9d334d3f265ef807c1ff832dd15c3fc5ba379c882df5d23b078",
+   "collider_triangles": 4340,
+   "triangles": 66018,
+   "draws": 21,
+   "bytes": 3782648
+  },
+  "lod1": {
+   "file": "gathering-sanctuary-lod1.glb",
+   "sha256": "8b9f1bf957b26fa2eaf2322fc8f7a415fcf17e2da3fa9bb295f6c0dacefda801",
+   "triangles": 9118,
+   "draws": 2,
+   "bytes": 499988
+  },
+  "frame": "metres, +Y up, +Z front (south), origin at grade"
+ },
+ "drawings": [
+  "plan.svg",
+  "section.svg"
+ ],
+ "planting": {
+  "drawn": 353,
+  "note": "Generic native-type forms. No species list has been checked by a botanist."
+ },
+ "concept": {
+  "idea": "One long room around one hearth, with no head of the table.",
+  "geometry": "The plan is a vesica, the shape two equal circles share. The roof is a hanging-chain curve turned over, on a net of 22 curved ribs each way.",
+  "arrival": "A tall glazed end, then the full length of the hall.",
+  "light": "A slot of glass runs along the ridge.",
+  "sound": "The estimate gives a lively room that would need curtains or rugs for easy talk.",
+  "land": "In the farm community, close to where people already gather in the plan.",
+  "materials": "Timber ribs and boards, slate, rammed-earth base, copper hood."
+ }
+}

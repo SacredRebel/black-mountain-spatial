@@ -1,5 +1,5 @@
 {
- "about": "Building models on existing building spots of twin.json. One row per model; ids are frozen twin building ids. Footprint is width x depth in metres, height to the ridge, turn in degrees. Concept only: checked against mapped rules, not permitted. A row with \"site\" in place of \"ids\" stands on a candidate site of its own (no twin building is that size): a labelled candidate from a script search, screened against the same mapped rules, not a placement decision. `fails` names a mapped rule that a design is known to break as drawn; the card shows it. `fails` names a mapped rule that a design is known to break as drawn; the card shows it.",
+ "about": "Building models on existing building spots of twin.json. One row per model; ids are frozen twin building ids. Footprint is width x depth in metres, height to the ridge, turn in degrees. Concept only: checked against mapped rules, not permitted. A row with \"site\" in place of \"ids\" stands on a candidate site of its own (no twin building is that size): a labelled candidate from a script search, screened against the same mapped rules, not a placement decision. `fails` names a mapped rule that a design is known to break as drawn; the card shows it.",
  "placements": [
   {
    "ids": [
@@ -488,6 +488,276 @@
    "turn": 0,
    "label": "Concept",
    "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)"
+  },
+  {
+   "site": {
+    "id": "s-l66-mw-02",
+    "x": 3712,
+    "y": 2824,
+    "rot": 0,
+    "territory": "I",
+    "territory_name": "Farm Community",
+    "scenario": "phase1",
+    "why": "Far from the highway, by the wellness campus. Found by script (docs/master-plan/l66-04/site_l66.mjs): no mapped rule failed, 62 m clear of the nearest twin building, 4.4% average ground and 19% at its steepest. Mapped as archaeologically sensitive: survey and tribal consultation before any siting. No survey, no approval and no assigned place."
+   },
+   "type": "masterwork",
+   "model": "L66-MW-02 temple-of-sound",
+   "name": "Temple of Sound",
+   "file": "../docs/master-plan/l66-04/concepts/temple-of-sound/temple-of-sound.glb",
+   "far": "../docs/master-plan/l66-04/concepts/temple-of-sound/temple-of-sound-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/masterworks?space=temple-of-sound",
+   "footprint": [
+    26,
+    36
+   ],
+   "near_on_approach": true,
+   "height": 10.1,
+   "turn": 0,
+   "label": "Concept",
+   "source": "L66-04 sacred architecture and geometric masterworks (docs/master-plan/l66-04), conceptual"
+  },
+  {
+   "site": {
+    "id": "s-l66-mw-04",
+    "x": 3652,
+    "y": 2993,
+    "rot": 0,
+    "territory": "P",
+    "territory_name": "Healing Gardens",
+    "scenario": "phase1",
+    "why": "The candidate site already recorded for L63-SA-01 Sanctuary of Stillness, which this develops. Found by script (docs/master-plan/l66-04/site_l66.mjs): no mapped rule failed, 20 m clear of the nearest twin building, 11.2% average ground and 18% at its steepest. Mapped as archaeologically sensitive: survey and tribal consultation before any siting. No survey, no approval and no assigned place."
+   },
+   "type": "masterwork",
+   "model": "L66-MW-04 central-sanctuary",
+   "name": "Central Ceremonial Sanctuary",
+   "file": "../docs/master-plan/l66-04/concepts/central-sanctuary/central-sanctuary.glb",
+   "far": "../docs/master-plan/l66-04/concepts/central-sanctuary/central-sanctuary-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/masterworks?space=central-sanctuary",
+   "footprint": [
+    30.72,
+    44.36
+   ],
+   "near_on_approach": true,
+   "height": 10.6,
+   "turn": 0,
+   "label": "Concept",
+   "source": "L66-04 sacred architecture and geometric masterworks (docs/master-plan/l66-04), conceptual"
+  },
+  {
+   "site": {
+    "id": "s-l66-mw-05",
+    "x": 5316,
+    "y": 2399,
+    "rot": 0,
+    "territory": "E",
+    "territory_name": "Retreat Center",
+    "scenario": "phase1",
+    "why": "Small pavilions for the retreat grounds. Found by script (docs/master-plan/l66-04/site_l66.mjs): no mapped rule failed, 496 m clear of the nearest twin building, 15.5% average ground and 17% at its steepest. No survey, no approval and no assigned place."
+   },
+   "type": "masterwork",
+   "model": "L66-MW-05 meditation-pavilions",
+   "name": "Reciprocal Meditation Pavilions",
+   "file": "../docs/master-plan/l66-04/concepts/meditation-pavilions/meditation-pavilions.glb",
+   "far": "../docs/master-plan/l66-04/concepts/meditation-pavilions/meditation-pavilions-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/masterworks?space=meditation-pavilions",
+   "footprint": [
+    34,
+    34
+   ],
+   "near_on_approach": true,
+   "height": 5.5,
+   "turn": 0,
+   "label": "Concept",
+   "source": "L66-04 sacred architecture and geometric masterworks (docs/master-plan/l66-04), conceptual"
+  },
+  {
+   "site": {
+    "id": "s-l66-mw-06",
+    "x": 5851,
+    "y": 2193,
+    "rot": 0,
+    "territory": "A",
+    "territory_name": "Founders Estates",
+    "scenario": "phase1",
+    "why": "The highest open ground that passes, for the long view. Found by script (docs/master-plan/l66-04/site_l66.mjs): no mapped rule failed, 668 m clear of the nearest twin building, 22.6% average ground and 31% at its steepest. No survey, no approval and no assigned place."
+   },
+   "type": "masterwork",
+   "model": "L66-MW-06 mountain-observation",
+   "name": "Mountain Observation Sanctuary",
+   "file": "../docs/master-plan/l66-04/concepts/mountain-observation/mountain-observation.glb",
+   "far": "../docs/master-plan/l66-04/concepts/mountain-observation/mountain-observation-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/masterworks?space=mountain-observation",
+   "footprint": [
+    28,
+    28
+   ],
+   "near_on_approach": true,
+   "height": 6.5,
+   "turn": 0,
+   "label": "Concept",
+   "source": "L66-04 sacred architecture and geometric masterworks (docs/master-plan/l66-04), conceptual"
+  },
+  {
+   "site": {
+    "id": "s-l66-mw-07",
+    "x": 3748,
+    "y": 3194,
+    "rot": 0,
+    "territory": "H",
+    "territory_name": "Regenerative Agriculture",
+    "scenario": "phase1",
+    "why": "Near the healing gardens, on gentle ground out of the creek and wetlands. Found by script (docs/master-plan/l66-04/site_l66.mjs): no mapped rule failed, 189 m clear of the nearest twin building, 10.7% average ground and 25% at its steepest. Mapped as archaeologically sensitive: survey and tribal consultation before any siting. No survey, no approval and no assigned place."
+   },
+   "type": "masterwork",
+   "model": "L66-MW-07 water-garden",
+   "name": "Water Contemplation Garden",
+   "file": "../docs/master-plan/l66-04/concepts/water-garden/water-garden.glb",
+   "far": "../docs/master-plan/l66-04/concepts/water-garden/water-garden-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/masterworks?space=water-garden",
+   "footprint": [
+    34,
+    34
+   ],
+   "near_on_approach": true,
+   "height": 4,
+   "turn": 0,
+   "label": "Concept",
+   "source": "L66-04 sacred architecture and geometric masterworks (docs/master-plan/l66-04), conceptual"
+  },
+  {
+   "site": {
+    "id": "s-l66-mw-08",
+    "x": 5332,
+    "y": 2143,
+    "rot": 0,
+    "territory": "E",
+    "territory_name": "Retreat Center",
+    "scenario": "phase1",
+    "why": "Ground that falls to the north, so a later design can cut the seats into the slope and nobody faces the midday sun. The model itself stands on a level pad. Found by script (docs/master-plan/l66-04/site_l66.mjs): no mapped rule failed, 283 m clear of the nearest twin building, 16.4% average ground and 31% at its steepest. No survey, no approval and no assigned place."
+   },
+   "type": "masterwork",
+   "model": "L66-MW-08 amphitheatre",
+   "name": "Open-Air Amphitheatre",
+   "file": "../docs/master-plan/l66-04/concepts/amphitheatre/amphitheatre.glb",
+   "far": "../docs/master-plan/l66-04/concepts/amphitheatre/amphitheatre-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/masterworks?space=amphitheatre",
+   "footprint": [
+    38,
+    36
+   ],
+   "near_on_approach": true,
+   "height": 8,
+   "turn": 0,
+   "label": "Concept",
+   "source": "L66-04 sacred architecture and geometric masterworks (docs/master-plan/l66-04), conceptual"
+  },
+  {
+   "site": {
+    "id": "s-l66-mw-09",
+    "x": 3952,
+    "y": 2696,
+    "rot": 0,
+    "territory": "I",
+    "territory_name": "Farm Community",
+    "scenario": "phase1",
+    "why": "By the arrival village, where people already gather. Found by script (docs/master-plan/l66-04/site_l66.mjs): no mapped rule failed, 44 m clear of the nearest twin building, 6.7% average ground and 16% at its steepest. Mapped as archaeologically sensitive: survey and tribal consultation before any siting. No survey, no approval and no assigned place."
+   },
+   "type": "masterwork",
+   "model": "L66-MW-09 gathering-sanctuary",
+   "name": "Community Gathering Sanctuary",
+   "file": "../docs/master-plan/l66-04/concepts/gathering-sanctuary/gathering-sanctuary.glb",
+   "far": "../docs/master-plan/l66-04/concepts/gathering-sanctuary/gathering-sanctuary-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/masterworks?space=gathering-sanctuary",
+   "footprint": [
+    22,
+    36
+   ],
+   "near_on_approach": true,
+   "height": 9.1,
+   "turn": 0,
+   "label": "Concept",
+   "source": "L66-04 sacred architecture and geometric masterworks (docs/master-plan/l66-04), conceptual"
+  },
+  {
+   "site": {
+    "id": "s-l66-mw-10",
+    "x": 5379,
+    "y": 2433,
+    "rot": 0,
+    "territory": "A",
+    "territory_name": "Founders Estates",
+    "scenario": "phase1",
+    "why": "A labyrinth path is walked level. Found by script (docs/master-plan/l66-04/site_l66.mjs): no mapped rule failed, 433 m clear of the nearest twin building, 3.2% average ground and 21% at its steepest. No survey, no approval and no assigned place."
+   },
+   "type": "masterwork",
+   "model": "L66-MW-10 botanical-labyrinth",
+   "name": "Botanical Meditation Labyrinth",
+   "file": "../docs/master-plan/l66-04/concepts/botanical-labyrinth/botanical-labyrinth.glb",
+   "far": "../docs/master-plan/l66-04/concepts/botanical-labyrinth/botanical-labyrinth-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/masterworks?space=botanical-labyrinth",
+   "footprint": [
+    37,
+    37
+   ],
+   "near_on_approach": true,
+   "height": 4.2,
+   "turn": 0,
+   "label": "Concept",
+   "source": "L66-04 sacred architecture and geometric masterworks (docs/master-plan/l66-04), conceptual"
+  },
+  {
+   "site": {
+    "id": "s-l66-mw-11",
+    "x": 5835,
+    "y": 2817,
+    "rot": 0,
+    "territory": "A",
+    "territory_name": "Founders Estates",
+    "scenario": "phase1",
+    "why": "The lowest skyline that passes, for the widest sky. Found by script (docs/master-plan/l66-04/site_l66.mjs): no mapped rule failed, 181 m clear of the nearest twin building, 7.6% average ground and 30% at its steepest. Mapped as archaeologically sensitive: survey and tribal consultation before any siting. No survey, no approval and no assigned place."
+   },
+   "type": "masterwork",
+   "model": "L66-MW-11 celestial-pavilion",
+   "name": "Celestial Observation Pavilion",
+   "file": "../docs/master-plan/l66-04/concepts/celestial-pavilion/celestial-pavilion.glb",
+   "far": "../docs/master-plan/l66-04/concepts/celestial-pavilion/celestial-pavilion-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/masterworks?space=celestial-pavilion",
+   "footprint": [
+    26,
+    26
+   ],
+   "near_on_approach": true,
+   "height": 7,
+   "turn": 0,
+   "label": "Concept",
+   "source": "L66-04 sacred architecture and geometric masterworks (docs/master-plan/l66-04), conceptual"
+  },
+  {
+   "site": {
+    "id": "s-l66-mw-12",
+    "x": 5859,
+    "y": 2257,
+    "rot": 0,
+    "territory": "A",
+    "territory_name": "Founders Estates",
+    "scenario": "phase1",
+    "why": "An easy loop needs gentle ground near the arrival. Found by script (docs/master-plan/l66-04/site_l66.mjs): no mapped rule failed, 595 m clear of the nearest twin building, 3.7% average ground and 20% at its steepest. No survey, no approval and no assigned place."
+   },
+   "type": "masterwork",
+   "model": "L66-MW-12 geometry-trail",
+   "name": "Sculpture and Sacred Geometry Trail",
+   "file": "../docs/master-plan/l66-04/concepts/geometry-trail/geometry-trail.glb",
+   "far": "../docs/master-plan/l66-04/concepts/geometry-trail/geometry-trail-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/masterworks?space=geometry-trail",
+   "footprint": [
+    52,
+    38
+   ],
+   "near_on_approach": true,
+   "height": 6,
+   "turn": 0,
+   "label": "Concept",
+   "source": "L66-04 sacred architecture and geometric masterworks (docs/master-plan/l66-04), conceptual"
   }
  ]
 }

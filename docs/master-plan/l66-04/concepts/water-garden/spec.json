@@ -1,0 +1,203 @@
+{
+ "schema": "l66-04-space/1",
+ "asset_id": "L66-MW-07",
+ "slug": "water-garden",
+ "name": "Water Contemplation Garden",
+ "status": "Concept design. Not surveyed, not engineered, not permitted, not built. Site is a candidate found by script.",
+ "origin": "new concept",
+ "origin_note": "New in L66-04. No earlier drawing or model of it was found in the repositories or the shared folder.",
+ "summary": {
+  "extent_m": [
+   37,
+   37
+  ],
+  "map_footprint_m": [
+   34,
+   34
+  ],
+  "top_m": 3.95,
+  "seats_counted": null,
+  "rooms": [
+   {
+    "name": "Still pool",
+    "area_m2": 422.7,
+    "at": [
+     0,
+     0
+    ],
+    "note": "thirteen basins at the golden angle; the water steps down as it moves out"
+   },
+   {
+    "name": "Water pavilion",
+    "area_m2": 95.2,
+    "at": [
+     0,
+     14.4
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "geometry": {
+  "basins": 13,
+  "spacing_m": 2.45,
+  "golden_angle_deg": 137.508,
+  "pool_radius_m": 11.6,
+  "drop_per_basin_m": 0.072
+ },
+ "node_groups": [
+  "phyllotaxis",
+  "scatter"
+ ],
+ "materials": [
+  "bronze",
+  "bronze_dark",
+  "glass",
+  "glow",
+  "gravel",
+  "lavender",
+  "limestone",
+  "linen",
+  "meadow",
+  "rammed_earth",
+  "roof_sod",
+  "rush",
+  "sage",
+  "slate",
+  "soil",
+  "timber",
+  "timber_light",
+  "travertine",
+  "water"
+ ],
+ "water": {
+  "pool_m2": 423,
+  "evaporation_m3_per_year": 676,
+  "basis": "assumes 1.6 m a year of open-water evaporation, a planning figure not measured here"
+ },
+ "acoustics": null,
+ "site": {
+  "asset_id": "L66-MW-07",
+  "x": 3748,
+  "y": 3194,
+  "w": 34,
+  "d": 34,
+  "h": 4.6,
+  "territory": "H",
+  "territory_name": "Regenerative Agriculture",
+  "elevation_m": 384,
+  "slope_pct": 10.7,
+  "steepest_pct": 25,
+  "falls_toward_deg": 134,
+  "clear_m": 189,
+  "archaeology": true,
+  "candidates": 97,
+  "open_view_deg": 75,
+  "open_view_alt": 1.25,
+  "sunrise": {
+   "summer_solstice": {
+    "az": 61.9,
+    "alt": 0.9,
+    "solar_time": 4.93
+   },
+   "equinox": {
+    "az": 90.1,
+    "alt": 0.2,
+    "solar_time": 6.02
+   },
+   "winter_solstice": {
+    "az": 124.1,
+    "alt": 6.3,
+    "solar_time": 7.75
+   }
+  },
+  "screen": [
+   [
+    "Inside the ranch",
+    "pass",
+    "all four corners on the ranch parcels"
+   ],
+   [
+    "30 ft from parcel lines",
+    "pass",
+    "172 ft to the nearest parcel line"
+   ],
+   [
+    "30 ft from road centrelines",
+    "pass",
+    "1027 ft to the nearest mapped road"
+   ],
+   [
+    "Out of the FEMA 100-year floodplain",
+    "pass",
+    "mapped FEMA zone"
+   ],
+   [
+    "Off mapped wetlands and ponds",
+    "pass",
+    "National Wetlands Inventory"
+   ],
+   [
+    "Not on a mapped fault trace",
+    "pass",
+    "no fault setback distance is recorded"
+   ],
+   [
+    "Ground slope under 33.3%",
+    "pass",
+    "steepest 25% under the footprint"
+   ],
+   [
+    "Height 25 ft",
+    "pass",
+    "15 ft to the ridge"
+   ],
+   [
+    "Use allowed in Open Space",
+    "cannot tell",
+    "this use is not in the screen's table"
+   ],
+   [
+    "Oak driplines",
+    "cannot tell",
+    "the record has no tree positions"
+   ]
+  ],
+  "why": "Near the healing gardens, on gentle ground out of the creek and wetlands."
+ },
+ "model": {
+  "lod0": {
+   "file": "water-garden.glb",
+   "sha256": "58554afce5fa9c1ab707573a51c3aaa9d4f47f0e9bcf60e646e293416038c399",
+   "collider_triangles": 12688,
+   "triangles": 30896,
+   "draws": 19,
+   "bytes": 2830140
+  },
+  "lod1": {
+   "file": "water-garden-lod1.glb",
+   "sha256": "af10e62b7c7a12eca4d2c0fa415bc19adbc66a9e55f98ad4698340b14fa93a66",
+   "triangles": 11363,
+   "draws": 2,
+   "bytes": 492952
+  },
+  "frame": "metres, +Y up, +Z front (south), origin at grade"
+ },
+ "drawings": [
+  "plan.svg",
+  "section.svg"
+ ],
+ "planting": {
+  "drawn": 418,
+  "note": "Generic native-type forms. No species list has been checked by a botanist."
+ },
+ "concept": {
+  "idea": "Thirteen bronze basins stand in a dark pool, and water steps down from each to the next.",
+  "geometry": "Basins are placed at the golden angle, 137.5 degrees, so none hides another. Each sits 72 mm lower than the one before.",
+  "arrival": "A long low pavilion, then stones across the water.",
+  "light": "Sky reflected in the pool, ripples on the pavilion ceiling.",
+  "sound": "Falling water. The sound in the walk-through is made by the app, not recorded.",
+  "land": "A pool this size would lose about 676 cubic metres a year to evaporation on a planning figure. It should only go ahead with captured rain or reused water.",
+  "materials": "Dark stone, limestone rim, bronze, planted roof."
+ }
+}

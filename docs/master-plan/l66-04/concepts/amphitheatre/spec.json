@@ -1,0 +1,250 @@
+{
+ "schema": "l66-04-space/1",
+ "asset_id": "L66-MW-08",
+ "slug": "amphitheatre",
+ "name": "Open-Air Amphitheatre",
+ "status": "Concept design. Not surveyed, not engineered, not permitted, not built. Site is a candidate found by script.",
+ "origin": "new concept",
+ "origin_note": "New in L66-04. No earlier drawing or model of it was found in the repositories or the shared folder.",
+ "summary": {
+  "extent_m": [
+   37,
+   37
+  ],
+  "map_footprint_m": [
+   38,
+   36
+  ],
+  "top_m": 7.95,
+  "seats_counted": 336,
+  "rooms": [
+   {
+    "name": "Seat terrace",
+    "area_m2": 222.1,
+    "at": [
+     -6.62,
+     -8.78
+    ],
+    "note": "336 places counted at 0.5 m each"
+   },
+   {
+    "name": "Stage",
+    "area_m2": 98,
+    "at": [
+     0,
+     0
+    ],
+    "note": ""
+   },
+   {
+    "name": "Upper walk",
+    "area_m2": 60,
+    "at": [
+     0.9,
+     -16.53
+    ],
+    "note": "reached by the side ramp; the whole bowl opens below"
+   }
+  ]
+ },
+ "geometry": {
+  "rows": 9,
+  "first_row_radius_m": 7,
+  "fan_deg": 132,
+  "c_value_m": 0.09,
+  "least_c_m": 0.103,
+  "faces_deg": 37,
+  "shell_ribs": 13
+ },
+ "node_groups": [
+  "scatter",
+  "seat_terrace"
+ ],
+ "materials": [
+  "bronze",
+  "bronze_dark",
+  "glow",
+  "gravel",
+  "leaf",
+  "limestone",
+  "meadow",
+  "rammed_earth",
+  "sage",
+  "soil",
+  "timber",
+  "timber_light",
+  "travertine"
+ ],
+ "seat_profile": [
+  [
+   7,
+   0,
+   null
+  ],
+  [
+   7.95,
+   0.32,
+   0.189
+  ],
+  [
+   8.9,
+   0.64,
+   0.168
+  ],
+  [
+   9.85,
+   0.96,
+   0.152
+  ],
+  [
+   10.8,
+   1.28,
+   0.139
+  ],
+  [
+   11.75,
+   1.6,
+   0.128
+  ],
+  [
+   12.7,
+   1.92,
+   0.118
+  ],
+  [
+   13.65,
+   2.24,
+   0.11
+  ],
+  [
+   14.6,
+   2.56,
+   0.103
+  ]
+ ],
+ "acoustics": null,
+ "site": {
+  "asset_id": "L66-MW-08",
+  "x": 5332,
+  "y": 2143,
+  "w": 38,
+  "d": 36,
+  "h": 8.4,
+  "territory": "E",
+  "territory_name": "Retreat Center",
+  "elevation_m": 539.5,
+  "slope_pct": 16.4,
+  "steepest_pct": 31,
+  "falls_toward_deg": 37,
+  "clear_m": 283,
+  "archaeology": false,
+  "candidates": 100,
+  "open_view_deg": 25,
+  "open_view_alt": -3.9,
+  "sunrise": {
+   "summer_solstice": {
+    "az": 61.1,
+    "alt": -0.2,
+    "solar_time": 4.83
+   },
+   "equinox": {
+    "az": 93.4,
+    "alt": 4.9,
+    "solar_time": 6.4
+   },
+   "winter_solstice": {
+    "az": 128.8,
+    "alt": 11.1,
+    "solar_time": 8.23
+   }
+  },
+  "screen": [
+   [
+    "Inside the ranch",
+    "pass",
+    "all four corners on the ranch parcels"
+   ],
+   [
+    "30 ft from parcel lines",
+    "pass",
+    "129 ft to the nearest parcel line"
+   ],
+   [
+    "30 ft from road centrelines",
+    "pass",
+    "2867 ft to the nearest mapped road"
+   ],
+   [
+    "Out of the FEMA 100-year floodplain",
+    "pass",
+    "mapped FEMA zone"
+   ],
+   [
+    "Off mapped wetlands and ponds",
+    "pass",
+    "National Wetlands Inventory"
+   ],
+   [
+    "Not on a mapped fault trace",
+    "pass",
+    "no fault setback distance is recorded"
+   ],
+   [
+    "Ground slope under 33.3%",
+    "pass",
+    "steepest 31% under the footprint"
+   ],
+   [
+    "Height 25 ft",
+    "cannot tell",
+    "28 ft to the ridge; needs the 35 ft exception (15 ft side yards)"
+   ],
+   [
+    "Use allowed in Open Space",
+    "cannot tell",
+    "this use is not in the screen's table"
+   ],
+   [
+    "Oak driplines",
+    "cannot tell",
+    "the record has no tree positions"
+   ]
+  ],
+  "why": "Ground that falls to the north, so a later design can cut the seats into the slope and nobody faces the midday sun. The model itself stands on a level pad."
+ },
+ "model": {
+  "lod0": {
+   "file": "amphitheatre.glb",
+   "sha256": "7c2b89ee705883a35a4ac824fe9dac6c5d38ed4170a39ed456cd9dd81d5af29b",
+   "collider_triangles": 13444,
+   "triangles": 30300,
+   "draws": 13,
+   "bytes": 2589300
+  },
+  "lod1": {
+   "file": "amphitheatre-lod1.glb",
+   "sha256": "1d4a0d10ca83571e98c5205263fcec46679325b5f68b6befd482fc64f8f3f9b1",
+   "triangles": 8999,
+   "draws": 1,
+   "bytes": 416256
+  },
+  "frame": "metres, +Y up, +Z front (south), origin at grade"
+ },
+ "drawings": [
+  "plan.svg",
+  "section.svg"
+ ],
+ "planting": {
+  "drawn": 155,
+  "note": "Generic native-type forms. No species list has been checked by a botanist."
+ },
+ "concept": {
+  "idea": "A stone and timber bowl for three hundred people, with a half-dome shell behind the stage.",
+  "geometry": "Every row is raised by a sightline calculation, so each person sees over the one in front by at least 10 cm. Rows fan through 132 degrees.",
+  "arrival": "A side ramp climbs to the upper walk, and the whole bowl opens below.",
+  "light": "Seats face away from the midday sun, under a light pergola.",
+  "sound": "The shell is shaped to send sound to the seats. That has not been simulated or measured.",
+  "land": "The bowl faces 37 degrees, the way the ground falls. The model stands on a level pad; a later design would cut the seats into the slope.",
+  "materials": "Limestone, timber seats, a ribbed timber shell, rammed earth."
+ }
+}

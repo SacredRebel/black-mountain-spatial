@@ -1,0 +1,211 @@
+{
+ "schema": "l66-04-space/1",
+ "asset_id": "L66-MW-11",
+ "slug": "celestial-pavilion",
+ "name": "Celestial Observation Pavilion",
+ "status": "Concept design. Not surveyed, not engineered, not permitted, not built. Site is a candidate found by script.",
+ "origin": "new concept",
+ "origin_note": "New in L66-04. No earlier drawing or model of it was found in the repositories or the shared folder.",
+ "summary": {
+  "extent_m": [
+   33,
+   33
+  ],
+  "map_footprint_m": [
+   26,
+   26
+  ],
+  "top_m": 6.99,
+  "seats_counted": null,
+  "rooms": [
+   {
+    "name": "Hour floor",
+    "area_m2": 113,
+    "at": [
+     0,
+     0
+    ],
+    "note": "a working equatorial sundial you stand inside"
+   },
+   {
+    "name": "Column ring",
+    "area_m2": 230,
+    "at": [
+     7,
+     5
+    ],
+    "note": "24 columns, one for every 15 degrees"
+   },
+   {
+    "name": "Star couches",
+    "area_m2": 20,
+    "at": [
+     0,
+     -7.6
+    ],
+    "note": "backs at 34.4 degrees, facing the pole star"
+   }
+  ]
+ },
+ "geometry": {
+  "latitude_deg": 34.403138,
+  "polar_rod_altitude_deg": 34.4,
+  "band_radius_m": 4.7,
+  "columns": 24,
+  "degrees_per_column": 15,
+  "degrees_per_hour": 15
+ },
+ "node_groups": [
+  "hour_band",
+  "radial_array",
+  "scatter"
+ ],
+ "materials": [
+  "bronze",
+  "bronze_dark",
+  "glow",
+  "gravel",
+  "lavender",
+  "limestone",
+  "linen",
+  "meadow",
+  "plaster",
+  "rammed_earth",
+  "sage",
+  "slate",
+  "soil",
+  "timber",
+  "timber_light",
+  "travertine"
+ ],
+ "bearings": {
+  "Summer solstice sunrise": 61.1,
+  "Equinox sunrise": 89.9,
+  "Winter solstice sunrise": 120.1
+ },
+ "acoustics": null,
+ "site": {
+  "asset_id": "L66-MW-11",
+  "x": 5835,
+  "y": 2817,
+  "w": 26,
+  "d": 26,
+  "h": 8.4,
+  "territory": "A",
+  "territory_name": "Founders Estates",
+  "elevation_m": 464.3,
+  "slope_pct": 7.6,
+  "steepest_pct": 30,
+  "falls_toward_deg": 34,
+  "clear_m": 181,
+  "archaeology": true,
+  "candidates": 2185,
+  "open_view_deg": 45,
+  "open_view_alt": -4.52,
+  "sunrise": {
+   "summer_solstice": {
+    "az": 61.1,
+    "alt": -0.2,
+    "solar_time": 4.83
+   },
+   "equinox": {
+    "az": 89.9,
+    "alt": -0.2,
+    "solar_time": 5.98
+   },
+   "winter_solstice": {
+    "az": 120.1,
+    "alt": 1.6,
+    "solar_time": 7.3
+   }
+  },
+  "screen": [
+   [
+    "Inside the ranch",
+    "pass",
+    "all four corners on the ranch parcels"
+   ],
+   [
+    "30 ft from parcel lines",
+    "pass",
+    "40 ft to the nearest parcel line"
+   ],
+   [
+    "30 ft from road centrelines",
+    "pass",
+    "2406 ft to the nearest mapped road"
+   ],
+   [
+    "Out of the FEMA 100-year floodplain",
+    "pass",
+    "mapped FEMA zone"
+   ],
+   [
+    "Off mapped wetlands and ponds",
+    "pass",
+    "National Wetlands Inventory"
+   ],
+   [
+    "Not on a mapped fault trace",
+    "pass",
+    "no fault setback distance is recorded"
+   ],
+   [
+    "Ground slope under 33.3%",
+    "pass",
+    "steepest 30% under the footprint"
+   ],
+   [
+    "Height 25 ft",
+    "cannot tell",
+    "28 ft to the ridge; needs the 35 ft exception (15 ft side yards)"
+   ],
+   [
+    "Use allowed in Open Space",
+    "cannot tell",
+    "this use is not in the screen's table"
+   ],
+   [
+    "Oak driplines",
+    "cannot tell",
+    "the record has no tree positions"
+   ]
+  ],
+  "why": "The lowest skyline that passes, for the widest sky."
+ },
+ "model": {
+  "lod0": {
+   "file": "celestial-pavilion.glb",
+   "sha256": "ea8aa12dcc75bdd521f414f5ad99855693ec64e030a6f06bd38dc57ef667f9ab",
+   "collider_triangles": 3500,
+   "triangles": 22104,
+   "draws": 16,
+   "bytes": 2544212
+  },
+  "lod1": {
+   "file": "celestial-pavilion-lod1.glb",
+   "sha256": "86de949c04060c1c84d82c315e791e82ece4273fbaf4a9e8f386f3e324661405",
+   "triangles": 9000,
+   "draws": 1,
+   "bytes": 355756
+  },
+  "frame": "metres, +Y up, +Z front (south), origin at grade"
+ },
+ "drawings": [
+  "plan.svg",
+  "section.svg"
+ ],
+ "planting": {
+  "drawn": 340,
+  "note": "Generic native-type forms. No species list has been checked by a botanist."
+ },
+ "concept": {
+  "idea": "A sundial large enough to stand inside.",
+  "geometry": "The bronze rod points to the celestial pole at 34.4 degrees, the site's own latitude. Its shadow moves 15 degrees an hour round the band. Twenty-four columns stand 15 degrees apart.",
+  "arrival": "Through the ring of columns onto a dark floor.",
+  "light": "The shadow is the exhibit. It tells solar time, which differs from clock time.",
+  "sound": "Open air. No acoustic claim is made.",
+  "land": "Bronze lines mark sunrise at the solstices and equinoxes, worked out from the terrain data. They need a survey before anything is set in stone.",
+  "materials": "Bronze, tapered rammed-earth columns, dark stone, timber couches."
+ }
+}

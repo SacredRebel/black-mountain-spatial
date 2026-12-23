@@ -1,0 +1,247 @@
+{
+ "schema": "l66-04-space/1",
+ "asset_id": "L66-MW-12",
+ "slug": "geometry-trail",
+ "name": "Sculpture and Sacred Geometry Trail",
+ "status": "Concept design. Not surveyed, not engineered, not permitted, not built. Site is a candidate found by script.",
+ "origin": "new concept",
+ "origin_note": "New in L66-04. No earlier drawing or model of it was found in the repositories or the shared folder.",
+ "summary": {
+  "extent_m": [
+   52,
+   37.2
+  ],
+  "map_footprint_m": [
+   52,
+   38
+  ],
+  "top_m": 5.96,
+  "seats_counted": null,
+  "rooms": [
+   {
+    "name": "Hyperboloid",
+    "area_m2": 25,
+    "at": [
+     8.3,
+     -14.38
+    ],
+    "note": "Every rod is straight. Turn two rings against each other and straight lines draw a curved waist."
+   },
+   {
+    "name": "Catenary",
+    "area_m2": 25,
+    "at": [
+     20.84,
+     -6.49
+    ],
+    "note": "Hang a chain and it finds this curve. Turn it over and the arch stands with every stone pressing on the next."
+   },
+   {
+    "name": "Golden angle",
+    "area_m2": 25,
+    "at": [
+     20.84,
+     6.49
+    ],
+    "note": "233 discs, each turned 137.5 degrees from the last. No rows, no crowding: the spacing a sunflower uses."
+   },
+   {
+    "name": "Torus knot",
+    "area_m2": 25,
+    "at": [
+     8.3,
+     14.38
+    ],
+    "note": "One closed rod that goes twice round and three times through. It cannot be undone without cutting."
+   },
+   {
+    "name": "Triacontahedron",
+    "area_m2": 25,
+    "at": [
+     -8.3,
+     14.38
+    ],
+    "note": "Thirty equal golden diamonds make this body. Its edges point in only six directions."
+   },
+   {
+    "name": "Gyroid",
+    "area_m2": 25,
+    "at": [
+     -20.84,
+     6.49
+    ],
+    "note": "A surface that divides space into two equal mazes that never meet. It repeats in three directions with no straight lines."
+   },
+   {
+    "name": "Penrose paving",
+    "area_m2": 25,
+    "at": [
+     -20.84,
+     -6.49
+    ],
+    "note": "Two tiles that cover the ground for ever and never repeat by sliding. Look for the fives."
+   },
+   {
+    "name": "Constant width",
+    "area_m2": 25,
+    "at": [
+     -8.3,
+     -14.38
+    ],
+    "note": "Not circles, yet each roller is the same width whichever way it turns, so the bench top stays level."
+   }
+  ]
+ },
+ "geometry": {
+  "stations": 8,
+  "loop_m": 100,
+  "golden_angle_deg": 137.508
+ },
+ "node_groups": [
+  "gyroid",
+  "hyperboloid",
+  "phyllotaxis",
+  "scatter",
+  "torus_knot"
+ ],
+ "materials": [
+  "bronze",
+  "bronze_dark",
+  "glass",
+  "gravel",
+  "lavender",
+  "limestone",
+  "meadow",
+  "plaster",
+  "sage",
+  "slate",
+  "soil",
+  "timber",
+  "travertine"
+ ],
+ "acoustics": null,
+ "site": {
+  "asset_id": "L66-MW-12",
+  "x": 5859,
+  "y": 2257,
+  "w": 52,
+  "d": 38,
+  "h": 6.2,
+  "territory": "A",
+  "territory_name": "Founders Estates",
+  "elevation_m": 545.4,
+  "slope_pct": 3.7,
+  "steepest_pct": 20,
+  "falls_toward_deg": 2,
+  "clear_m": 595,
+  "archaeology": false,
+  "candidates": 619,
+  "open_view_deg": 20,
+  "open_view_alt": -4.45,
+  "sunrise": {
+   "summer_solstice": {
+    "az": 61.1,
+    "alt": -0.2,
+    "solar_time": 4.83
+   },
+   "equinox": {
+    "az": 91.8,
+    "alt": 2.7,
+    "solar_time": 6.22
+   },
+   "winter_solstice": {
+    "az": 134.3,
+    "alt": 16.1,
+    "solar_time": 8.77
+   }
+  },
+  "screen": [
+   [
+    "Inside the ranch",
+    "pass",
+    "all four corners on the ranch parcels"
+   ],
+   [
+    "30 ft from parcel lines",
+    "pass",
+    "39 ft to the nearest parcel line"
+   ],
+   [
+    "30 ft from road centrelines",
+    "pass",
+    "3332 ft to the nearest mapped road"
+   ],
+   [
+    "Out of the FEMA 100-year floodplain",
+    "pass",
+    "mapped FEMA zone"
+   ],
+   [
+    "Off mapped wetlands and ponds",
+    "pass",
+    "National Wetlands Inventory"
+   ],
+   [
+    "Not on a mapped fault trace",
+    "pass",
+    "no fault setback distance is recorded"
+   ],
+   [
+    "Ground slope under 33.3%",
+    "pass",
+    "steepest 20% under the footprint"
+   ],
+   [
+    "Height 25 ft",
+    "pass",
+    "20 ft to the ridge"
+   ],
+   [
+    "Use allowed in Open Space",
+    "cannot tell",
+    "this use is not in the screen's table"
+   ],
+   [
+    "Oak driplines",
+    "cannot tell",
+    "the record has no tree positions"
+   ]
+  ],
+  "why": "An easy loop needs gentle ground near the arrival."
+ },
+ "model": {
+  "lod0": {
+   "file": "geometry-trail.glb",
+   "sha256": "5edc5943816b75a86056d868c02d88e338e9ab428d14b15a077a1dfb872117dd",
+   "collider_triangles": 33712,
+   "triangles": 92804,
+   "draws": 13,
+   "bytes": 4511352
+  },
+  "lod1": {
+   "file": "geometry-trail-lod1.glb",
+   "sha256": "22cb6e7cf46bfa6e79625e89d164d0d35ac39934a57fe4c5dd1dcaae1a1426ac",
+   "triangles": 9026,
+   "draws": 2,
+   "bytes": 514336
+  },
+  "frame": "metres, +Y up, +Z front (south), origin at grade"
+ },
+ "drawings": [
+  "plan.svg",
+  "section.svg"
+ ],
+ "planting": {
+  "drawn": 1486,
+  "note": "Generic native-type forms. No species list has been checked by a botanist."
+ },
+ "concept": {
+  "idea": "A loop of eight sculptures, each one a piece of mathematics you can walk round.",
+  "geometry": "Hyperboloid, catenary, golden angle, torus knot, triacontahedron, gyroid, Penrose tiling and curves of constant width.",
+  "arrival": "A straight path to the ring, then left or right.",
+  "light": "Open sky. Shadows redraw each form through the day.",
+  "sound": "A soft chime and wind, made by the app.",
+  "land": "On a nearly level spot. Low planting keeps each piece in view of the next.",
+  "materials": "Timber, bronze, white stone, dark and pale paving."
+ }
+}
