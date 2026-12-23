@@ -50,7 +50,7 @@ function buildCampus(){
  for(const [a,b] of [[-56,-47],[-41,-32]])line('dark',[a,-2.8,54.15],[b,-2.8,54.15],.3,6.4,true);
  // paved arrival and pools, unobstructed 6 m central axis.
  box('ivory',0,.015,49,6,.03,74);
- for(const x of [-8,8]){box('dark',x,.12,42,8.8,.24,25,true);box('water',x,.27,42,8,.05,24,0,true);for(const dx of [-4.15,4.15])box('ivory',x+dx,.33,42,.24,.18,25);for(const dz of [-12.2,12.2])box('ivory',x,.33,42+dz,8.4,.18,.24);}
+ for(const x of [-8,8]){box('dark',x,.12,42,8.8,.24,25,0,true);box('water',x,.27,42,8,.05,24,0,true);for(const dx of [-4.15,4.15])box('ivory',x+dx,.33,42,.24,.18,25);for(const dz of [-12.2,12.2])box('ivory',x,.33,42+dz,8.4,.18,.24);}
  for(const x of [-5.5,5.5]){column(x,79,0,9,1.65);box('sand',x,1,79,2.2,2,2.2,0,true);}
  for(let j=0;j<5;j++)box(j%2?'ivory':'sand',0,9.2+j*.47,79,13-j*1.55,.52,2.5-j*.22);
  for(let j=0;j<8;j++){for(const x of [-3.65,3.65]){let z=19+j*7.6;cyl('dark',x,.3,z,.42,.48,.6,8,true);box('glow',x,.79,z,.34,.42,.34);cyl('bronze',x,1.08,z,.15,.32,.16,8);}}
@@ -65,7 +65,7 @@ function buildCampus(){
  rooms.push({id:'amphitheatre',name:'Musical Amphitheatre',x:58,z:59,y:0,r:6},{id:'garden',name:'Contemplative Garden',x:-68,z:19,y:0,r:9},{id:'arrival',name:'Ceremonial Entrance',x:0,z:86,y:0,r:5});
  cyl('wood',58,.035,59,5,5,.07,48);
  for(let j=0;j<6;j++)for(let i=0;i<20;i++){let a=i*pi/20,b=(i+1)*pi/20,r=7+j*1.5,yy=.16+j*.26;line('sand',[58+r*Math.cos(a),yy,59+r*Math.sin(a)],[58+r*Math.cos(b),yy,59+r*Math.sin(b)],1.15,.3+j*.52,true);}
- for(let j=0;j<4;j++)for(let i=0;i<32;i++){if(i%16<3)continue;let a=i*pi/16,b=(i+1)*pi/16,r=2.2+j*2.1;line('leaf2',[-68+r*Math.cos(a),.25,19+r*Math.sin(a)],[-68+r*Math.cos(b),.25,19+r*Math.sin(b)],.32,.5,true);}
+ for(let j=0;j<4;j++)for(let i=0;i<32;i++){if(i%16<5||i%16>=14)continue;let a=i*pi/16,b=(i+1)*pi/16,r=2.2+j*2.1;line('leaf2',[-68+r*Math.cos(a),.25,19+r*Math.sin(a)],[-68+r*Math.cos(b),.25,19+r*Math.sin(b)],.32,.5,true);}
  // deterministic edge planting, outside visitor routes.
  for(let i=0;i<74;i++){let a=i*2.399963,rad=78+(i%4)*2.1,x=rad*Math.cos(a),z=rad*Math.sin(a);if(Math.abs(x)>83||Math.abs(z)>91||Math.abs(x)<14&&z>63||x<-29&&x>-59&&z>24||x>38&&z>43||x>61&&z<-33)continue;let h=3.1+(i%5)*.36;cyl('wood',x,h*.43,z,.19,.32,h*.86,9,true);add('sphere',i%3?'leaf':'leaf2',[x,h,z],[2.15,1.65,2.3]);add('sphere','leaf2',[x+.9,h-.45,z+.6],[1.4,1.2,1.6]);}
  return {schema:'lemuria-resonance-campus/2',id:'L71-01-TOR',placement:null,spawn:[0,0,86],mats,shapes,solid,rooms,seats};
