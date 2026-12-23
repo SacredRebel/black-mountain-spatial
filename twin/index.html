@@ -51,6 +51,7 @@ body.in-study :is(#credit,#mini,#right,#top,#scen,#notice,#bottom,#pcard){visibi
   <button class="pill" id="aboutBtn" type="button" aria-expanded="false" aria-controls="right" title="About this map"><b>Black Mountain Ranch</b><span class="tag">Proposal</span><span class="sr-only">: not surveyed, not entitled. About this map</span></button>
 </header>
 <nav id="scen" aria-label="Today or Vision"></nav>
+<div id="fade" aria-live="polite"><span id="fade-t"></span></div>
 <section id="pcard" class="panel" aria-labelledby="pcard-t" hidden>
   <div id="pcard-pic" class="pic" aria-hidden="true"></div>
   <div class="body"><h2 id="pcard-t"></h2><p id="pcard-line" class="small"></p><span id="pcard-tag" class="tag">Concept · not permitted</span>
@@ -133,7 +134,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
   <div class="tabbody" id="b-not" hidden></div>
   <div class="tabbody" id="b-dat" hidden></div>
   <section class="tabbody" id="b-ask" hidden aria-labelledby="guide-title"><h2 id="guide-title">World guide</h2><p class="small">Local answers from the current conceptual snapshot. No connected AI or automatic movement.</p><p id="guide-context" class="small" aria-live="polite"></p><form id="guide-form"><label for="guide-question">Ask about the selected world</label><input id="guide-question" maxlength="200" required placeholder="What is this building?" style="width:100%;background:var(--glass2);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:16px"><button type="submit" class="btn">Ask guide</button></form><p id="guide-answer" role="status" aria-live="polite"></p><label id="guide-choice-label" for="guide-choice" hidden>Matching concepts</label><select id="guide-choice" hidden style="width:100%;background:var(--glass2);min-height:44px"></select><button id="guide-inspect" class="btn" hidden>Inspect concept</button> <button id="guide-view" class="btn" hidden>View from above</button><p class="small"><a href="explore.html" style="color:var(--gold)">Open the accessible explorer or prepare a local proposal</a></p></section>
-  <section class="tabbody" id="b-plc" hidden aria-label="Places"><label for="plc-q" class="sr-only">Find a place, structure or design</label><input id="plc-q" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Find a place, structure or design" class="field"><div class="chips" id="kinds" role="group" aria-label="Kind"></div><label for="plc-district" class="sr-only">District</label><select id="plc-district" class="field"><option value="">Every district</option></select><p id="col-count" class="small" role="status">Placing the buildings…</p><div id="col" class="grid"></div><h3 class="sec">Go to</h3><div id="goto" class="cards" role="list"></div><button class="card wide" id="m-guide" type="button" aria-pressed="false" title="Walk the 1.5 km path from the arrival lot to the ceremonial bench"><canvas width="160" height="96" aria-hidden="true"></canvas><span><b>Guided walk</b><span class="small">Walk the 1.5 km path from the arrival lot to the ceremonial bench</span></span></button><details id="plc-more"><summary class="sec">Areas, roads and records</summary><label for="plc-kind" class="small">Show</label> <select id="plc-kind" style="background:var(--glass2);border:1px solid var(--line);border-radius:8px;min-height:40px"><option value="">Everything</option><option value="area">Proposed areas</option><option value="viewpoint">Viewpoints</option><option value="landscape">Existing on the land</option><option value="structure">Concept structures</option><option value="design">Designs without a place</option></select><p id="plc-count" class="small" role="status"></p><div id="plc-list"></div><div id="plc-communities"></div></details></section>
+  <section class="tabbody" id="b-plc" hidden aria-label="Places"><label for="plc-q" class="sr-only">Find a place, structure or design</label><input id="plc-q" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Find a place, structure or design" class="field"><div class="chips" id="kinds" role="group" aria-label="Kind"></div><label for="plc-district" class="sr-only">District</label><select id="plc-district" class="field"><option value="">Every district</option></select><p id="col-count" class="small" role="status">Placing the buildings…</p><div id="col" class="grid"></div><h3 class="sec">Go to</h3><div id="goto" class="cards" role="list"></div><h3 class="sec">Worlds</h3><div id="portal-cards" class="cards portals"></div><button class="card wide" id="m-guide" type="button" aria-pressed="false" title="Walk the 1.5 km path from the arrival lot to the ceremonial bench"><canvas width="160" height="96" aria-hidden="true"></canvas><span><b>Guided walk</b><span class="small">Walk the 1.5 km path from the arrival lot to the ceremonial bench</span></span></button><details id="plc-more"><summary class="sec">Areas, roads and records</summary><label for="plc-kind" class="small">Show</label> <select id="plc-kind" style="background:var(--glass2);border:1px solid var(--line);border-radius:8px;min-height:40px"><option value="">Everything</option><option value="area">Proposed areas</option><option value="viewpoint">Viewpoints</option><option value="landscape">Existing on the land</option><option value="structure">Concept structures</option><option value="design">Designs without a place</option></select><p id="plc-count" class="small" role="status"></p><div id="plc-list"></div><div id="plc-communities"></div></details></section>
   <section class="tabbody" id="b-lay" hidden aria-label="Layers">
     <h3 class="sec" style="margin-top:4px">The land</h3>
     <div class="seg" role="group" aria-label="How the land is shown"><button class="btn" id="photo" type="button" aria-pressed="false" title="Lay the real aerial photograph on the ground. It is streamed from USGS and not stored here.">Aerial photo</button><button class="btn" id="view-model" type="button" aria-pressed="false" title="The land as modelled: measured trees, ground and water">Model</button><button class="btn" id="view-map" type="button" aria-pressed="false" title="Study colours and lines">Study map</button></div>
@@ -302,6 +303,13 @@ body[data-mode=fly] #m-fly,body:not([data-mode=fly]) #m-walk{display:none}
 #pcard .row{display:flex;gap:8px;margin-top:10px}
 #pcard-x{position:absolute;top:6px;right:6px;width:36px;height:36px;background:transparent;border-color:transparent}
 @media(max-width:760px){#pcard{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:calc(100% - 16px)}#pcard .pic{width:96px}}
+/* M3: the short moment between the land and a place */
+#fade{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,rgba(14,41,38,.92),#0a201e);opacity:0;pointer-events:none;transition:opacity var(--lm-slow) var(--lm-ease)}
+#fade.on{opacity:1;pointer-events:auto}
+#fade span{font:600 26px/1.2 var(--lm-serif);color:var(--ink);letter-spacing:.01em;text-align:center;padding:0 24px}
+.pic[data-kind=portal]{background:radial-gradient(circle at 50% 60%,var(--pc,#e9cc8c),#0e2926 72%)}
+.portals .pic{aspect-ratio:auto;height:84px}
+@media (prefers-reduced-motion:reduce){#fade{transition:none}}
 /* on foot the land comes first: the sheet folds away and the dock offers Fly over in Walk's place */
 .walking :is(.btn,#scen button){min-height:44px}
 .walking #prompt{top:auto;bottom:108px;left:calc(50% + 80px);transform:none}
@@ -350,6 +358,8 @@ import {createNature as createLand,groundMaterial,surroundings} from './nature.m
 import {createAerial,photoGrid,CREDIT} from './aerial.mjs';
 import {landPlaces,searchPlaces,placeFromQuery,loadCommunities} from './destinations.mjs';
 import {buildCollection,filterCollection,districts,lineOf,thumbOf,KINDS} from './collection.mjs';
+import {handOff} from './handoff.mjs';
+import {buildPortals,checkPortals,before,crossed} from './portals.mjs';
 const T0 = performance.now();
 {
 const $ = id => document.getElementById(id);
@@ -1015,7 +1025,7 @@ function inspectBuilding(b){
    const study=document.createElement('button');study.type='button';study.className='btn';study.textContent='Browse separate unplaced model studies';study.onclick=()=>{if(!$('study-ui').hidden){$('study-ui').open=true;$('study-destination').focus();}else{study.textContent='Study pack unavailable; massing retained';}};panel.append(study);$('b-ins').append(panel);
    if (b.model) $('b-ins').append(modelCard(b));
    const own=ownInside(b), href=own||worldsLink(b);
-    if(href){const link=document.createElement('a');link.className='btn';link.id='b-worlds';link.href=href;if(own)link.target='_top';link.textContent=own?'Walk inside in Lemuria Worlds':'Open in Lemuria Worlds';link.onclick=e=>{const current=own||worldsLink(b);if(!current||studySession){e.preventDefault();return;}link.href=current;};panel.append(link);
+    if(href){const link=document.createElement('a');link.className='btn';link.id='b-worlds';link.href=href;if(own)link.target='_top';link.textContent=own?'Walk inside in Lemuria Worlds':'Open in Lemuria Worlds';link.onclick=e=>{const current=own||worldsLink(b);if(!current||studySession){e.preventDefault();return;}link.href=current;if(own){e.preventDefault();walkIn(b);}};panel.append(link);
       const hint=document.createElement('p');hint.className='small';hint.textContent='Concept exploration only. Worlds verifies its own model mapping; no physical access or detailed residence match is implied.';panel.append(hint);}
    if (b.enterable&&!b.model) $('b-enter').onclick = () => enterBuilding(b);
   $('b-note').onclick = () => { if (inScen(b)) openNote(b.x, b.y, b.id); };
@@ -1326,13 +1336,48 @@ function showPlaceCard(b){
   $('pcard-t').textContent=it.count>1?(b.model?.row?.name||b.label):it.name; $('pcard-line').textContent=lineOf({...it,count:1});
   $('pcard-tag').hidden=SCN.indexOf(b.scenario)<=0;
   const walk=ownInside(b)||(T.buildings.includes(b)&&b.enterable);
-  $('pcard-walk').hidden=!walk; $('pcard-walk').onclick=()=>{ hidePlaceCard(); enterBuilding(b); };
+  $('pcard-walk').hidden=!walk; $('pcard-walk').textContent='Walk in'; $('pcard-walk').onclick=()=>{ hidePlaceCard(); walkIn(b); }; $('pcard-more').hidden=false;
   $('pcard-more').onclick=()=>{ hidePlaceCard(); b.site?inspectSite(b):inspectBuilding(b); };
   $('pcard').hidden=false;
 }
 function hidePlaceCard(){ $('pcard').hidden=true; delete $('pcard').dataset.id; }
 $('pcard-x').onclick=hidePlaceCard;
 addEventListener('keydown', e => { if (e.key==='Escape' && !$('pcard').hidden) hidePlaceCard(); });
+
+
+// ------------------------------------------------------------------ M3: walk in without leaving
+// One short moment: the view goes to the door, a soft fade with the place's name, and you stand inside. A place whose real rooms
+// are in Lemuria Worlds is handed to the game when the map is shown inside it (handoff.mjs), so the game's menu stays;
+// opened alone, the map follows the link in the same tab. Leaving brings you out of the same door or portal, facing out.
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function veil(name, then, ms=calm?0:280){ $('fade-t').textContent=name; $('fade').classList.add('on'); setTimeout(then, ms); }
+function unveil(after=0){ setTimeout(()=>$('fade').classList.remove('on'), after); }
+addEventListener('pageshow', ()=>unveil());   // coming back with the browser's Back button
+function walkIn(b){ if (!b || !inScen(b)) return; const name=shortName(b.model?.row?.name||b.label), own=ownInside(b);
+  if (own){ const go=()=>veil(name, ()=>handOff(window, own, {building:b.id, x:b.x, y:b.y, heading:((b.rot||0)*180/Math.PI+180)%360}).then(r=>{ if (r==='game') unveil(500); }));
+    if (mode==='fly' && !calm){ flyTo(b.x,b.y); setTimeout(go, 900); } else go(); return; }
+  if (mode==='fly' && !calm){ flyTo(b.x,b.y); setTimeout(()=>veil(name, ()=>{ enterBuilding(b); unveil(200); }, 280), 900); return; }
+  veil(name, ()=>{ enterBuilding(b); unveil(200); }, calm?0:220);
+}
+// Portals: one arch per world, in its own colour, on the land by the arrival lot (data/portals.v1.json).
+let PORTALS=[], portalRoot=null, lastStep=null;
+function goPortal(p){ if (!p) return; if (p.status!=='open'){ say(p.name+' is a concept: this world does not open yet', 2600); return; }
+  veil(p.name, ()=>handOff(window, p.address+'?from=black-mountain&portal='+encodeURIComponent(p.id), {portal:p.id, x:p.x, y:p.y, heading:p.heading}).then(r=>{ if (r==='game') unveil(500); })); }
+function showPortalCard(p){ closeSheet(); $('pcard').dataset.id=''; $('pcard-pic').className='pic'; $('pcard-pic').dataset.kind='portal'; $('pcard-pic').style.setProperty('--pc',p.colour); $('pcard-pic').innerHTML='';
+  $('pcard-t').textContent=p.name; $('pcard-line').textContent=p.line; $('pcard-tag').hidden=false; $('pcard-tag').textContent=p.status==='open'?'Portal · a game place, not a planned building':'Concept · not open yet';
+  $('pcard-walk').hidden=false; $('pcard-walk').textContent=p.status==='open'?'Step through':'Not open yet'; $('pcard-walk').onclick=()=>{ hidePlaceCard(); goPortal(p); }; $('pcard-more').hidden=true; $('pcard').hidden=false; }
+function portalStep(){ if (mode==='fly' || inside || !PORTALS.length){ lastStep=null; return; } const now=[walkPos.x,walkPos.y];
+  if (lastStep) for (const p of PORTALS) if (crossed(p,lastStep,now)){ lastStep=null; goPortal(p); return; }
+  lastStep=now; }
+void fetch('data/portals.v1.json').then(r=>r.ok?r.json():null).then(doc=>{ if (!doc || checkPortals(doc).length) return;
+  const built=buildPortals(THREE, doc, {S, ground:(x,y)=>meshAt(x,y), tag:tag2}); portalRoot=built.root; PORTALS=built.list; scene.add(portalRoot); day.adoptAll(portalRoot,{cast:false}); day.touch();
+  $('portal-cards').replaceChildren(...PORTALS.map(p=>{ const el=document.createElement('button'); el.type='button'; el.className='place'; el.dataset.portal=p.id;
+    el.innerHTML=`<span class="pic" data-kind="portal" style="--pc:${esc(p.colour)}"></span><b>${esc(p.name)}${p.status==='open'?'':' · Concept'}</b>`;
+    el.onclick=()=>{ closeSheet(); if (mode!=='fly') setMode('fly'); flyTo(p.x,p.y); showPortalCard(p); }; return el; }));
+  const back=new URLSearchParams(location.search).get('portal'), p=PORTALS.find(q=>q.id===back);
+  // out of the same arch, facing out, once the page has finished opening
+  if (p){ const out=()=>{ if (!window.__twin) return void setTimeout(out,150); const [x,y]=before(p,3.5); startWalk(x,y,(p.heading+180)%360); window.__twinArrival={portal:p.id}; }; out(); }
+}).catch(e=>console.warn('portals:',e.message));
 
 // Go to: the nine stops as cards, each with its own piece of the land as the picture
 function goTour(t){ closeSheet(); if (mode==='fly'){ flyTo(t.at[0],t.at[1]); } else startWalk(t.at[0],t.at[1],t.heading); }
@@ -1391,7 +1436,8 @@ renderer.domElement.addEventListener('pointerup', e => {
 function pickCenter(){ ray.setFromCamera(new THREE.Vector2(0,0), camera); pick(); }
 function pick(){
   if (studySession) return;
-  const hits = ray.intersectObjects([bRoot, groundRoot, terrain, pinRoot, markers, markersFar], true);
+  const hits = ray.intersectObjects([bRoot, groundRoot, terrain, pinRoot, markers, markersFar, ...(portalRoot?[portalRoot]:[])], true);
+  for (const h of hits){ let q=h.object; while (q && !q.userData.portal) q=q.parent; if (q){ if (!noteMode) showPortalCard(PORTALS.find(p=>p.id===q.userData.portal.id)); return; } if (h.object===terrain) break; }
   for (const h of hits){ if (h.object.userData.batch!==undefined && h.face){ const b=T.buildings[h.object.geometry.attributes.bidx.getX(h.face.a)]; if (!b || !inScen(b) || hideData[b.i*4]) continue;
       if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,b.id); return; } surveying()?inspectBuilding(b):showPlaceCard(b); return; }
     if (h.object.userData.sites){ const b=h.object.userData.sites[h.instanceId]; if (!b || !inScen(b) || !h.object.visible) continue;
@@ -1493,7 +1539,7 @@ function stepWalk(dt){
   if (a.camera && !study && !inside){ const {drop}=cycleCamera(rig); say('Camera: '+MODE_NAMES[rig.mode], 1500);
     if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } }   // leaving free fly sets you down under it
   const flying=rig.mode==='fly' && !inside && !study, f=flying?0:a.move.y, s_=flying?0:a.move.x, outdoors=mode==='walk' && !inside && !study;
-  if (a.use && !flying){ if (nearDoor) enterBuilding(nearDoor); else if (inside) exitBuilding(); }
+  if (a.use && !flying){ if (nearDoor) (typeof walkIn==='function'?walkIn:enterBuilding)(nearDoor); else if (inside) exitBuilding(); }
   const res=stepMover(body, {amount:flying?0:a.amount, run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, dt);
   feel(rig, res.events, still);
   if (mode==='guide' && guide && !flying && a.amount>.2) setStroll(false);
@@ -1553,7 +1599,7 @@ function stepWalk(dt){
     const dd = b.round ? Math.abs(Math.hypot(u,v)-b.w/2) : (Math.abs(u)<2.5 ? Math.abs(v+b.d/2) : 99); if (dd<4){ nearDoor=b; break; } }
   // a place with a site of its own is entered from any side: its front door may face anywhere
   if (!inside && !nearDoor) for (const b of placed){ if (!b.site || !ownInside(b) || !inScen(b)) continue; const [u,v]=local(b,walkPos.x,walkPos.y); if (Math.abs(u)<b.w/2+4 && Math.abs(v)<b.d/2+4){ nearDoor=b; break; } }
-  $('prompt').style.display = nearDoor ? 'block':'none'; if (nearDoor){ $('prompt').textContent = (mobile?'Tap ':'Press E or tap ')+'to enter: '+nearDoor.label; $('prompt').onclick=()=>enterBuilding(nearDoor); $('prompt').style.pointerEvents='auto'; }
+  $('prompt').style.display = nearDoor ? 'block':'none'; if (nearDoor){ $('prompt').textContent = (mobile?'Tap ':'Press E or tap ')+'to enter: '+nearDoor.label; $('prompt').onclick=()=>(typeof walkIn==='function'?walkIn:enterBuilding)(nearDoor); $('prompt').style.pointerEvents='auto'; }
   if (now-lastHere>400){ lastHere=now; const par=fNear('parcels',walkPos.x,walkPos.y)[0], ter=fNear('territories',walkPos.x,walkPos.y)[0];
     $('here').textContent = `${fmt(walkPos.z*3.28084)} ft · ${fmt(slopeAt(walkPos.x,walkPos.y))} % · ${inside? inside.label+(inside.storeys>1?' · '+(floorN?'level '+(floorN+1):'ground'):'') : par? 'parcel '+par.p.apn : 'outside the ranch'}${ter&&!inside?' · '+ter.p.letter+' '+ter.p.name:''}`;
     showBench(); updateLOD(); sendPresence(); drawMini(); discover();
@@ -1714,7 +1760,7 @@ function frame(now){
   if (!studySession){ const g=hAt(...M(camera.position.x,camera.position.z)), up=Math.max(1,camera.position.y-g); if (mode==='fly'){ const n=Math.min(30,Math.max(1,up*.04)); if (Math.abs(n/camera.near-1)>.3){ camera.near=n; camera.updateProjectionMatrix(); day.touch(); } }
     aerial?.update({x:M(camera.position.x,0)[0],y:M(0,camera.position.z)[1]},up,now); land?.update(); day.update(mode==='fly'?Math.max(up*1.6,camera.position.distanceTo(fly.target)):90, now); }
   else renderer.shadowMap.needsUpdate=true;
-  modelLOD(); conceptLOD(); declutter(now); if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); requestAnimationFrame(frame);
+  modelLOD(); conceptLOD(); declutter(now); portalStep(); if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
@@ -1849,6 +1895,7 @@ function declutter(now){ if (now-clutterAt<250) return; clutterAt=now;
   if (markers.visible) for (const s of markers.children) list.push([0,s]);
   for (const b of placed) if (b.model?.tag && shown(b.model.tag)) list.push([1,b.model.tag]);
   for (const b of concepts.list) if (b.tag && shown(b.tag)) list.push([1,b.tag]);
+  for (const p of PORTALS) if (shown(p.tag)) list.push([1,p.tag]);
   const at=list.map(([rank,s])=>{ s.getWorldPosition(clutterV); const dist=clutterV.distanceTo(camera.position); clutterV.project(camera);
     const ph=s.material.sizeAttenuation===false?s.scale.y*k:s.scale.y*k/Math.max(dist,1), pw=ph*s.scale.x/s.scale.y, x=(clutterV.x+1)/2*w, y=(1-clutterV.y)/2*h;
     return {rank,dist,s,r:[x-pw/2-3,y-ph/2-3,x+pw/2+3,y+ph/2+3],front:clutterV.z<1}; }).sort((a,b)=>a.rank-b.rank||a.dist-b.dist);
@@ -1879,7 +1926,9 @@ const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json
 }).catch(e=>console.warn('concept sites:',e.message));
 // M2: the Places collection once every model and concept site stands
 void conceptsReady.then(()=>{ COL=buildCollection([...T.buildings,...placed.filter(b=>b.site),...concepts.list], SCN);
-  $('plc-district').append(...districts(COL).map(([l,n])=>new Option(l+' · '+n,l))); renderCollection(); });
+  $('plc-district').append(...districts(COL).map(([l,n])=>new Option(l+' · '+n,l))); renderCollection();
+  // ?place=<id> for a site building (a way back from Lemuria Worlds): fly there and open its card
+  const q=new URLSearchParams(location.search).getAll('place'); if (q.length===1 && !PLACES.some(p=>p.id===q[0])){ const it=COL.find(i=>i.ids.includes(q[0])); if (it){ if (it.phase>scenIdx) applyScenario(SCN.length-1); goPlace(it); } } });
 /** Trees, grass and the drawn ground keep off a structure on a candidate site. */
 function keepClear(b){ SITED.push(b); const r=Math.max(b.w,b.d)*.71+2; for (let i=Math.floor((b.x-r)/50);i<=Math.floor((b.x+r)/50);i++) for (let j=Math.floor((b.y-r)/50);j<=Math.floor((b.y+r)/50);j++){ const k=i*1000+j; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } }
 function conceptLOD(){ if (!concepts.blocks) return; const on=inScen(concepts.list[0]); concepts.blocks.visible=concepts.plinths.visible=concepts.tags.visible=on; if (!on) return;
@@ -1917,7 +1966,7 @@ function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
   $('b-ins').append(modelCard(b));
   if (b.concept){ const d=document.createElement('div'), f='../docs/master-plan/l63/'+b.concept.folder+'/'; d.className='card';
     d.innerHTML=`<h3>Mark's drawings and spec</h3><p class="small">${[['A-100.svg','Plans, section, elevation'],['A-500.svg','Materials, structure, reviews'],['spec-l63.json','Spec'],['plan-l63.dxf','Plan DXF']].map(([n,t])=>`<a class="btn" target="_blank" rel="noopener" href="${esc(f+n)}">${t}</a>`).join(' ')}</p>`; $('b-ins').append(d); }
-  if (row.walkable && isWorldsLink(row.worlds)){ const a=document.createElement('a'); a.className='btn'; a.id='b-worlds'; a.href=row.worlds; a.target='_top'; a.textContent='Walk inside in Lemuria Worlds'; $('b-ins').append(a); }
+  if (row.walkable && isWorldsLink(row.worlds)){ const a=document.createElement('a'); a.className='btn'; a.id='b-worlds'; a.href=row.worlds; a.target='_top'; a.textContent='Walk inside in Lemuria Worlds'; a.onclick=e=>{ e.preventDefault(); walkIn(b); }; $('b-ins').append(a); }
   if (row.creation){ const a=document.createElement('a'); a.className='btn'; a.id='b-studio'; a.href='architect/?creation='+encodeURIComponent(row.creation); a.textContent='Walk inside here'; $('b-ins').append(a); if (row.review) $('b-ins').insertAdjacentHTML('afterbegin','<p class="small" id="b-review"><span class="chip warn">in review</span> Only people with the review link see this building.</p>'); }
   showTab('ins'); }
 // the walk's shaders compile while the map is still being looked at, not on the first step: compileAsync for the colours, then
@@ -1942,7 +1991,7 @@ function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=lef
   if (!b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); day.adoptAll(b.det); } setTimeout(()=>buildInsides(left), 40); }
 setTimeout(()=>Promise.race([placing,new Promise(r=>setTimeout(r,6000))]).then(()=>{ if (mode!=='fly'||studySession) return; if (scenIdx>=2){ bench.build(); day.adoptAll(bench.root,{cast:false}); } const kinds=new Map(); for (const b of T.buildings) if (b.enterable && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b); buildInsides([...kinds.values()]); }), 1200); setTimeout(callPerson, 1200);
 requestAnimationFrame(frame);
-window.__twin = {concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
+window.__twin = {get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
 }
 </script>
 </body>
