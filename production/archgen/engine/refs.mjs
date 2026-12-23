@@ -1,0 +1,12 @@
+// Reference pictures: only their colours are read, on the device, to suggest materials. A picture is never copied into a design.
+export const RIGHTS = ['own', 'project', 'licensed', 'public-domain'];
+const SWATCH = {walls: {rammed_earth: [184, 134, 92], limestone: [212, 198, 168], timber: [150, 104, 66], plaster: [235, 228, 214]}, roof: {seam: [92, 70, 48], shingle: [139, 115, 90], planted: [120, 130, 80]}, floor: {travertine: [208, 192, 160], oak: [178, 138, 94], limecrete: [196, 184, 164]}};
+/** The main colours of an RGBA picture, largest first (k-means with fixed starts, so it repeats exactly). */
+export function palette(rgba, k = 5) {
+  const px = [], step = Math.max(4, Math.floor(rgba.length / 4 / 6000) * 4); for (let i = 0; i < rgba.length; i += step) if (rgba[i + 3] > 200) px.push([rgba[i], rgba[i + 1], rgba[i + 2]]); if (!px.length) return [];
+  const lum = (p) => .3 * p[0] + .59 * p[1] + .11 * p[2], order = [...px].sort((a, b) => lum(a) - lum(b)); let c = Array.from({length: k}, (_, i) => order[Math.floor((i + .5) / k * order.length)]), n;
+  for (let t = 0; t < 14; t++) { const s = c.map(() => [0, 0, 0, 0]); for (const p of px) { let b = 0, d = 1e9; c.forEach((q, i) => { const e = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2; if (e < d) { d = e; b = i; } }); for (let j = 0; j < 3; j++) s[b][j] += p[j]; s[b][3]++; } n = s.map((q) => q[3]); c = s.map((q, i) => q[3] ? q.slice(0, 3).map((v) => v / q[3]) : c[i]); }
+  return c.map((p, i) => ({hex: '#' + p.map((v) => Math.round(v).toString(16).padStart(2, '0')).join(''), share: Math.round(n[i] / px.length * 100) / 100, rgb: p.map(Math.round)})).filter((q) => q.share > 0).sort((a, b) => b.share - a.share);
+}
+export function suggest(pal) { const near = (set) => { let best = null, d = 1e9; for (const [key, c] of Object.entries(set)) for (const p of pal) { const e = Math.hypot(...c.map((v, i) => v - p.rgb[i])) / (.35 + p.share); if (e < d) { d = e; best = {key, because: p.hex}; } } return best; }; return {walls: near(SWATCH.walls), roof: near(SWATCH.roof), floor: near(SWATCH.floor)}; }
+export function reference({name, sha256, rights, credit = '', pal}) { if (!RIGHTS.includes(rights)) throw Error('Say who owns the picture first: own, project, licensed or public-domain.'); return {name: String(name).slice(0, 120), sha256, rights, credit: String(credit).slice(0, 200), use: 'colours only', palette: pal.map(({hex, share}) => ({hex, share}))}; }

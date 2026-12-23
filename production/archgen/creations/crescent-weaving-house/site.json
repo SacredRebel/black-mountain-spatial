@@ -1,0 +1,67 @@
+{
+ "id": "s-crescent-weaving-house",
+ "x": 3669,
+ "y": 2479,
+ "rot": 0,
+ "territory": "J",
+ "territory_name": "Partner Campuses",
+ "scenario": "phase2",
+ "falls": 4.8,
+ "steepest": 11,
+ "clear": 39,
+ "opens_downhill_m": -1.3,
+ "archaeology": true,
+ "screen": [
+  [
+   "Inside the ranch",
+   "pass",
+   "all four corners on the ranch parcels"
+  ],
+  [
+   "30 ft from parcel lines",
+   "pass",
+   "36 ft to the nearest parcel line"
+  ],
+  [
+   "30 ft from road centrelines",
+   "pass",
+   "45 ft to the nearest mapped road"
+  ],
+  [
+   "Out of the FEMA 100-year floodplain",
+   "pass",
+   "mapped FEMA zone"
+  ],
+  [
+   "Off mapped wetlands and ponds",
+   "pass",
+   "National Wetlands Inventory"
+  ],
+  [
+   "Not on a mapped fault trace",
+   "pass",
+   "no fault setback distance is recorded"
+  ],
+  [
+   "Ground slope under 33.3%",
+   "pass",
+   "steepest 11% under the footprint"
+  ],
+  [
+   "Height 25 ft",
+   "pass",
+   "22 ft to the ridge"
+  ],
+  [
+   "Use allowed in Open Space",
+   "cannot tell",
+   "this use is not in the screen's table"
+  ],
+  [
+   "Oak driplines",
+   "cannot tell",
+   "the record has no tree positions"
+  ]
+ ],
+ "why": "Found by script (production/archgen/engine/site.mjs) among 28 candidates: off mapped landslide and critical habitat, 39 m clear of every twin building, no mapped rule failed, 4.8 m of fall across the footprint, and the court opens south. Mapped as archaeologically sensitive: survey and review come before any siting. A suggestion, not a placement: no survey, approval or assigned place."
+}
