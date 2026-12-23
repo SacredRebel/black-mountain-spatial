@@ -1624,7 +1624,7 @@ function openPlace(p){
   if (p.x==null) return; if (studySession) leaveStudy();
   if (p.scenario>scenIdx) applyScenario(p.scenario);
   if (mode!=='fly') setMode('fly'); flyTo(p.x,p.y);
-  const b=p.building&&T.buildings.find(q=>q.id===p.building); b?inspectBuilding(b):inspectPoint(p.x,p.y);
+  const b=p.building&&T.buildings.find(q=>q.id===p.building); if (b){ inspectBuilding(b); showPlaceCard(b); } else inspectPoint(p.x,p.y);   // the small card first; the long inspector waits under More
   try{ const u=new URL(location.href); for (const k of ['building','scenario','enter','map-property','map-generated','map-phase','map-object']) u.searchParams.delete(k); u.searchParams.set('place',p.id); history.replaceState(null,'',u); }catch(e){}
 }
 function renderPlaces(){
@@ -1948,7 +1948,7 @@ const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json
   concepts.blocks=blocks; concepts.plinths=plinths; bRoot.add(blocks, plinths); day.adoptAll(blocks); day.adoptAll(plinths,{cast:false}); day.touch(); placeTrees(); nature.refresh(); regions?.refresh();
 }).catch(e=>console.warn('concept sites:',e.message));
 // M2: the Places collection once every model and concept site stands
-void conceptsReady.then(()=>{ COL=buildCollection([...T.buildings,...placed.filter(b=>b.site),...concepts.list], SCN);
+void conceptsReady.then(()=>{ COL=buildCollection([...T.buildings,...placed.filter(b=>b.site),...concepts.list], SCN); if (!$('pcard').hidden && $('pcard').dataset.id) showPlaceCard(recordOf($('pcard').dataset.id));   // a link opened the card before the models were known
   $('plc-district').append(...districts(COL).map(([l,n])=>new Option(l+' · '+n,l))); renderCollection(); renderQuest();
   // ?place=<id> for a site building (a way back from Lemuria Worlds): fly there and open its card
   const q=new URLSearchParams(location.search).getAll('place'); if (q.length===1 && !PLACES.some(p=>p.id===q[0])){ const it=COL.find(i=>i.ids.includes(q[0])); if (it){ if (it.phase>scenIdx) applyScenario(SCN.length-1); goPlace(it); } }
