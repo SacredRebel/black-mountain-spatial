@@ -1,0 +1,54 @@
+diff --git a/src/components/catalog/ModuleCatalogCard.tsx b/src/components/catalog/ModuleCatalogCard.tsx
+index f3fdaf2..cfe7c86 100644
+--- a/src/components/catalog/ModuleCatalogCard.tsx
++++ b/src/components/catalog/ModuleCatalogCard.tsx
+@@ -16,6 +16,7 @@ export function ModuleCatalogCard({entry,headingLevel=3}:{entry:CatalogEntry;hea
+       {entry.state==='planned' && <p className="text-xs font-medium text-muted-foreground">Related Playground tools — not a zome installation</p>}
+       {entry.links.map(link=><Button key={link.to} asChild variant="outline" className="min-h-11 w-full whitespace-normal"><Link to={link.to}>{link.label}</Link></Button>)}
+     </div>}
++    {entry.external && <Button asChild variant="outline" className="min-h-11 w-full whitespace-normal"><a href={entry.external.href} target="_blank" rel="noopener noreferrer">{entry.external.label}</a></Button>}
+     {entry.links.length===0 && <p className="text-xs text-muted-foreground">No action available in this release.</p>}
+   </li>;
+ }
+diff --git a/src/lib/playground/module-catalog.d.mts b/src/lib/playground/module-catalog.d.mts
+index 494a6ab..1b92bac 100644
+--- a/src/lib/playground/module-catalog.d.mts
++++ b/src/lib/playground/module-catalog.d.mts
+@@ -1,7 +1,7 @@
+ export type CatalogState = 'workspace' | 'planned';
+ export type CatalogFilter = 'all' | CatalogState;
+ export type CatalogLink = { to: '/world-builder' | '/asset-studio' | '/avatar' | '/missions'; label: string };
+-export type CatalogEntry = { id: string; name: string; description: string; icon: string; state: CatalogState; links: readonly CatalogLink[] };
++export type CatalogEntry = { id: string; name: string; description: string; icon: string; state: CatalogState; links: readonly CatalogLink[]; external?: { href: string; label: string } };
+ export const zomeCatalog: readonly CatalogEntry[];
+ export const softwareCatalog: readonly CatalogEntry[];
+ export const hardwareCatalog: readonly CatalogEntry[];
+diff --git a/src/lib/playground/module-catalog.mjs b/src/lib/playground/module-catalog.mjs
+index fa71f1c..2487cdf 100644
+--- a/src/lib/playground/module-catalog.mjs
++++ b/src/lib/playground/module-catalog.mjs
+@@ -23,7 +23,11 @@ export const zomeCatalog = [
+         "to": "/asset-studio",
+         "label": "Open asset briefs"
+       }
+-    ]
++    ],
++    "external": {
++      "href": "https://black-mountain-spatial.vercel.app/twin/architect/",
++      "label": "Open architecture studio (concept designs)"
++    }
+   },
+   {
+     "id": "oomph",
+diff --git a/tests/module-catalog.test.ts b/tests/module-catalog.test.ts
+index fa93ae7..c4774dc 100644
+--- a/tests/module-catalog.test.ts
++++ b/tests/module-catalog.test.ts
+@@ -9,6 +9,7 @@ describe('module and creator capability catalog',()=>{
+  it('marks every hardware integration as planned and actionless',()=>expect(hardwareCatalog.every(x=>x.state==='planned'&&x.links.length===0)).toBe(true));
+  it('only links to actual declared internal routes',()=>{for(const x of all)for(const l of x.links)expect(appSource).toContain('path="'+l.to+'"')});
+  it('does not offer an active project persistence action',()=>expect(softwareCatalog.find(x=>x.id==='project-maps')?.links).toEqual([]));
++ it('opens only the architecture studio outside the app, and Render stays planned',()=>{const out=all.filter(x=>x.external);expect(out.map(x=>x.id)).toEqual(['render']);expect(out[0].state).toBe('planned');expect(out[0].external!.href).toBe('https://black-mountain-spatial.vercel.app/twin/architect/')});
+  it('gives every open workspace a destination',()=>expect(softwareCatalog.filter(x=>x.state==='workspace').every(x=>x.links.length>0)).toBe(true));
+  it('normalizes case and whitespace across words',()=>expect(searchCatalog(zomeCatalog,'  SPATIAL    design ').map(x=>x.id)).toEqual(['render']));
+  it('returns no matches for unknown text',()=>expect(searchCatalog(zomeCatalog,'missing-zz')).toEqual([]));
