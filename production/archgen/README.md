@@ -37,7 +37,10 @@ node cli.mjs build <id> --out /tmp/out                  # model.json, drawings, 
 python blender/build_master.py /tmp/out/model.json creations/<id>/site.json /tmp/tex /tmp/out/<id>.blend
 python blender/export_game.py /tmp/out/model.json /tmp/tex /tmp/out <id>
 node cli.mjs validate <id> --out /tmp/out && node cli.mjs manifest <id> --out /tmp/out && node cli.mjs register <id> --out /tmp/out
+node cli.mjs pin <id> --commit <full sha>              # assets/creations.json for Lemuria Worlds
 ```
+
+Playground: `handoff/playground-render.patch` adds a link from the planned Render module to the studio. It is for the owner of `playground-app` to apply once the studio is live.
 
 `.github/workflows/l67-archgen.yml` does all of this on GitHub's runners with Blender 5.3.1. The file `stage` says how much: `preview`, `final` (4K and the film) or `none`. Results go to the branch `l67/creations-output`.
 
