@@ -100,7 +100,7 @@ except (KeyError, TypeError, ValueError, OSError) as exc:
 FORBIDDEN = [r'\bJohny\b', r'\bJonathan\b', r'\bPaul\b', r'\bMuresan\b', r'[\w.+-]+@[\w-]+\.[A-Za-z][\w.]*']   # an address needs a letter after the dot (not a package@1.2.3 pin)
 ALLOW_EMAIL = {'paulmuresan77' + '@gmail.com'}   # the commit identity, allowed only in README / agent brief / roadmap
 for path in glob.glob(os.path.join(ROOT, '**', '*'), recursive=True):
-    if os.path.isdir(path) or '/.git/' in path or path.endswith(('.png', '.jpg', '.npz', '.pdf', '.xlsx', '.pyc', '.bin')): continue
+    if os.path.isdir(path) or '/.git/' in path or path.endswith(('.png', '.jpg', '.npz', '.pdf', '.xlsx', '.pyc', '.bin', '.glb', '.usdz')): continue
     try: txt = open(path, encoding='utf-8', errors='ignore').read()
     except Exception: continue
     for pat in FORBIDDEN:
