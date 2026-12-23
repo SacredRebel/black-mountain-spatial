@@ -41,6 +41,7 @@ const visibleControls=page=>page.evaluate(()=>{
 });
 const box=(page,sel)=>page.evaluate(s=>{ const e=document.querySelector(s); if(!e) return null; const r=e.getBoundingClientRect(), cs=getComputedStyle(e); return (!r.width||cs.display==='none'||cs.visibility==='hidden'||e.hidden)?null:{x:r.left,y:r.top,w:r.width,h:r.height,text:e.textContent.trim()}; },sel);
 const shot=async(page,file)=>{ await page.screenshot({path:join(out,file)}); if (process.env.LOG_PICTURES){ const buf=await page.screenshot({type:'jpeg',quality:55}); console.log(`PICTURE ${file} ${buf.toString('base64')}`); } };
+const open=async(page,id)=>{ if (await page.locator('#'+id).getAttribute('aria-expanded')!=='true') await page.locator('#'+id).click(); };
 const hit=(a,b)=>a.x<b.x+b.w-.5&&b.x<a.x+a.w-.5&&a.y<b.y+b.h-.5&&b.y<a.y+a.h-.5;
 
 const report={}, problems=[];
@@ -86,7 +87,7 @@ try{
    const sheetClear=async label=>{ const s=await box(page,'#right'), d=await box(page,'#bottom'); assert.ok(s,`${label} sheet open`); assert.ok(s.x>=0&&s.y>=0&&s.x+s.w<=w+.5&&s.y+s.h<=h+.5,`${label} sheet runs off the screen at ${name}px`); assert.ok(!hit(s,d),`${label} sheet covers the dock at ${name}px: ${JSON.stringify({sheet:s&&{...s,text:undefined},dock:d&&{...d,text:undefined}})}`); };
 
    // Places: search, Go to cards with pictures, guided walk, the full list
-   await page.locator('#d-places').click(); await sheetClear('Places');
+   await open(page,'d-places'); await sheetClear('Places');
    assert.equal(await page.locator('#d-places').getAttribute('aria-expanded'),'true');
    assert.equal(await page.locator('#goto .place').count(),9);
    assert.equal(await page.locator('#plc-q').isVisible(),true);
@@ -101,7 +102,7 @@ try{
    assert.notDeepEqual(await page.evaluate(()=>__twin.fly.target.toArray()),before,'Go to moves the view');
 
    // Layers: photo, model or study map, then every layer
-   await page.locator('#d-layers').click(); await sheetClear('Layers');
+   await open(page,'d-layers'); await sheetClear('Layers');
    assert.ok(await page.locator('#layers input[type=checkbox]').count()>10);
    await page.locator('#view-map').click(); assert.equal(await page.locator('#view-map').getAttribute('aria-pressed'),'true');
    await page.locator('#view-model').click(); assert.equal(await page.locator('#view-model').getAttribute('aria-pressed'),'true'); assert.equal(await page.locator('#view-map').getAttribute('aria-pressed'),'false');
@@ -115,13 +116,13 @@ try{
    await shot(page,`m1-${name}-today.png`);
    await page.locator('#scen button:last-child').click();
    assert.equal(await page.locator('#scen button:last-child').getAttribute('aria-pressed'),'true');
-   await page.locator('#d-layers').click();
+   await open(page,'d-layers');
    await page.locator('#light [data-look="golden"]').click();
    assert.equal(await page.locator('#light [data-look="golden"]').getAttribute('aria-pressed'),'true');
    // names beside the icons only where they fit
    assert.equal(await page.locator('#d-places span').isVisible(), w>=1100, 'dock names on computers only');
    // Tools: Inspect, Scenario, Notes, Data, Guide, Add a note, Save picture
-   await page.locator('#d-tools').click(); await sheetClear('Tools');
+   await open(page,'d-tools'); await sheetClear('Tools');
    for (const t of ['ins','met','not','dat','ask']){ await page.locator('#t-'+t).click(); assert.equal(await page.locator('#b-'+t).isVisible(),true,t); }
    assert.equal(await page.locator('#t-met').textContent(),'Numbers'); await page.locator('#t-met').click(); assert.equal(await page.locator('#phases button').count(),4,'the four phases under Numbers');
    for (const id of ['m-note','shot']) assert.equal(await page.locator('#'+id).isVisible(),true,id);
@@ -130,7 +131,7 @@ try{
    assert.match(download.suggestedFilename(),/^black-mountain-/);
 
    // About: the full text behind the Proposal chip, and every link that was in the header
-   await page.locator('#aboutBtn').click(); await sheetClear('About');
+   await open(page,'aboutBtn'); await sheetClear('About');
    const about=await page.locator('#b-about').textContent();
    for (const words of ['Vision','3,380 acres · 63 parcels · Upper Ojai, Ventura County.','displayed structures are concepts','Existing building inventory incomplete.','Proposal · not surveyed · not entitled','Text-based explorer','land plan','Lemuria Worlds']) assert.ok(about.includes(words),words);
    await page.locator('#sheet-x').click(); assert.equal(await page.locator('#right').isVisible(),false);
@@ -146,7 +147,7 @@ try{
    await page.locator('#m-fly').click(); await page.waitForFunction(()=>__twin.mode==='fly');
 
    // Guided walk from the Places sheet
-   await page.locator('#d-places').click(); await page.locator('#m-guide').click(); await page.waitForFunction(()=>__twin.mode==='guide');
+   await open(page,'d-places'); await page.locator('#m-guide').click(); await page.waitForFunction(()=>__twin.mode==='guide');
    await page.locator('#m-fly').click(); await page.waitForFunction(()=>__twin.mode==='fly');
 
    // the notice is shown once
