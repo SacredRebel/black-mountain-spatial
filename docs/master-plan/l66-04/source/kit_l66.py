@@ -258,7 +258,7 @@ def write_glb(path, name, groups, tex=None, extras=None, collider=None, textures
             if m == 'glass': c[3] = .18; d['alphaMode'] = 'BLEND'
             if m == 'water': c[3] = .86; d['alphaMode'] = 'BLEND'
             if m == 'glow': d['emissiveFactor'] = [1., .62, .28]
-            if m in ('leaf', 'sage', 'lavender', 'rush', 'meadow', 'glass', 'water'): d['doubleSided'] = True
+            d['doubleSided'] = True                             # shells and boards are seen from both faces
         J['materials'].append(d); pr['material'] = len(J['materials']) - 1; node(m, pr)
     if collider is not None: node('collider', prim(*collider))
     if ext: J['extensionsUsed'] = J['extensionsRequired'] = sorted(ext)
