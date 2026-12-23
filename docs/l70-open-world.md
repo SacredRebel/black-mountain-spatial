@@ -37,6 +37,7 @@ because surface, width and side slope are unknown. Horses are kept to the track 
 - **35 miles of trails.** 21.7 miles are mapped. The lidar search adds 39 leads, 8.3 km; it finds again 47 % of the hillside tracks already mapped, so it misses some and may include terraces and fuel breaks.
 - **Lake.** USGS records one 3.5-acre reservoir. It is the mapped pond. No larger lake is drawn.
 - **Soils.** Soil names are in `parcels.csv`; soil outlines are not in the pack yet.
+- **Rocks.** The outcrops are measured from the lidar; the single stones on them are drawn by hand.
 - **Ground.** The far 10 m and 20 m grids still carry the half-metre shift corrected in the close-up squares. It cannot be seen at that distance.
 
 ## Checking it
@@ -45,6 +46,7 @@ because surface, width and side slope are unknown. Horses are kept to the track 
 BMR_TMP=<cache> python scripts/l70/verify_terrain.py report.json      # every ground square, everything standing on it
 node --test tests/*.test.mjs                                          # includes l70-router
 export PW_ROOT=<folder with playwright and three@0.170> SPATIAL_EVIDENCE=<out>
+export WORLDS_ROOT=<lemuria-worlds>/assets/export                     # its built models; without them 66 buildings show the plain block
 for i in 0 1 2 3; do node tests/l70-traversal.mjs $i 4 & done; wait; node tests/l70-traversal.mjs merge
 for w in 375 820 1366; do node tests/l70-journeys.mjs $w & done; wait
 ```
