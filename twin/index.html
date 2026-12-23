@@ -1622,6 +1622,18 @@ $('loading').style.display='none'; const READY = performance.now();
 const placed=[], gltf=new GLTFLoader(), loaded=new Map();
 const offsetModel=(m,[x,z])=>{ const g=new THREE.Group(), c=m.clone(); c.position.set(x,0,z); g.add(c); return g; };
 const model=url=>{ if (!loaded.has(url)) loaded.set(url, gltf.loadAsync(url).then(g=>g.scene)); return loaded.get(url); };
+// L66-04: a masterwork stands on graded earth, not on a box: a bank from the outline of its own ground down to the land around it,
+// open in the middle so pools and sunken floors stay visible. Drawn, not engineered.
+const bankMat=new THREE.MeshStandardMaterial({color:'#7b6846', roughness:1, side:THREE.DoubleSide});
+function bank(b,m){ m.updateMatrixWorld(true); const P=[], v=new THREE.Vector3();
+  m.traverse(o=>{ if (!o.isMesh || o.name==='collider') return; const q=o.geometry.attributes.position; for (let i=0;i<q.count;i++){ v.fromBufferAttribute(q,i).applyMatrix4(o.matrixWorld); if (v.y>-.45 && v.y<.25) P.push([v.x,v.z]); } });
+  P.sort((p,q)=>p[0]-q[0]||p[1]-q[1]); const side=L=>{ const h=[]; for (const p of L){ while (h.length>1 && (h.at(-1)[0]-h.at(-2)[0])*(p[1]-h.at(-2)[1])-(h.at(-1)[1]-h.at(-2)[1])*(p[0]-h.at(-2)[0])<=0) h.pop(); h.push(p); } h.pop(); return h; };
+  const H=[...side(P),...side([...P].reverse())], R=[]; H.forEach((p,i)=>{ const q=H[(i+1)%H.length], l=Math.hypot(q[0]-p[0],q[1]-p[1]), n=Math.max(1,Math.ceil(l/2.5)); for (let k=0;k<n;k++) R.push([p[0]+(q[0]-p[0])*k/n, p[1]+(q[1]-p[1])*k/n]); });
+  const c=Math.cos(b.rot), sn=Math.sin(b.rot), land=(x,z)=>meshAt(b.x+x*c+z*sn, b.y+x*sn-z*c)-b.pad_z, pos=[], idx=[], N=R.length;
+  R.forEach((p,i)=>{ const a=R[(i+N-1)%N], q=R[(i+1)%N], tx=q[0]-a[0], tz=q[1]-a[1], l=Math.hypot(tx,tz)||1, nx=tz/l, nz=-tx/l; let out=0; for (let k=0;k<4;k++) out=Math.min(14,Math.max(.6,-land(p[0]+nx*out,p[1]+nz*out)*1.5));   // about 1 up in 1.5 out
+    pos.push(p[0],.02,p[1], p[0]+nx*out, land(p[0]+nx*out,p[1]+nz*out)-.35, p[1]+nz*out); const j=(i+1)%N; idx.push(i*2,i*2+1,j*2+1,i*2,j*2+1,j*2); });
+  R.forEach(p=>pos.push(p[0],-.86,p[1])); for (let i=1;i<N-1;i++) idx.push(N*2,N*2+i+1,N*2+i);   // soil under it, below the deepest floor, where its ground leaves a corner open
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals(); const o=new THREE.Mesh(geo,bankMat); o.receiveShadow=o.castShadow=true; return o; }
 const placing=fetch('data/placements.json').then(r=>r.json()).then(({placements})=>Promise.all(placements.map(row=>Promise.all([row.near_on_approach?new THREE.Group():model(row.file),model(row.far)]).then(([near,far])=>{
   // `offset`: metres from the model's own origin to the centre of its footprint, for a model whose garden is not centred on its walls.
   if (row.offset) [near,far]=[near,far].map(m=>offsetModel(m,row.offset));
@@ -1635,7 +1647,7 @@ const placing=fetch('data/placements.json').then(r=>r.json()).then(({placements}
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+1.4; tag.scale.multiplyScalar(2.2);
-    g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b); }
+    g.add(row.type==='masterwork'?bank(b,f):box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b); }
   for (const id of row.ids){ const b=T.buildings.find(x=>x.id===id); if (!b || b.ground) continue;
     const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=label('Concept · not permitted',26,'#1b1406','rgba(230,192,74,.92)');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
