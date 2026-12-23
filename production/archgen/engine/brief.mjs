@@ -60,8 +60,8 @@ export function briefFromText(text, {name, id} = {}) {
   // Rooms: "a weaving studio of 90 square metres", "two quiet rooms", "dye kitchen (45 m2)"
   take('\\b(a|an|one|two|three|four|five|six|\\d)?\\s*(?:(?:large|small|big|bright|calm|open)\\s+)?' + roomWord + '(?:\\s*(?:of|with|at|about|,|\\()?\\s*(?:about\\s*)?' + AREA + ')?', (m) => {
     const n = COUNT[m[1]] ?? (+m[1] || 1), area = m[3] ? metres2(+m[3], m[4]) : undefined, names = addRoom(b, m[2], area, Math.min(n, 6)); ok.push(`Room: ${names.join(', ')}${area ? ` (${Math.round(area)} m²)` : ` (${USES[useOf(m[2])].area} m², the usual size)`}`); });
-  for (const [slot, key, w] of finishIn(t)) { if (slot === 'roof') b.roof.covering = key; else b.materials[slot] = key; ok.push(`${title(slot)}: ${w}`); const i = t.indexOf(w); used.push([i, i + w.length]); }
   take('roof (?:that )?(?:rises|rising|up|lifts)(?: up)? to (?:about )?' + num + '\\s*(m|met(?:er|re)s?|ft|feet)', (m) => { b.roof.high = clamp(/f/.test(m[2]) ? +m[1] * .3048 : +m[1], LIMITS.high); ok.push(`Roof: rises to ${b.roof.high} m inside`); });
+  for (const [slot, key, w] of finishIn(t)) { if (slot === 'roof') b.roof.covering = key; else b.materials[slot] = key; ok.push(`${title(slot)}: ${w}`); const i = t.indexOf(w); used.push([i, i + w.length]); }
   take('\\b(reflecting pool|pool|pond|water)\\b', () => { b.court.water = true; }); take('\\bno (?:pool|water|pond)\\b', () => { b.court.water = false; }); ok.push('Court: ' + (b.court.water ? 'with a reflecting pool' : 'no water'));
   take('\\b(dye garden|dye plants|herb garden|kitchen garden|native garden|orchard)\\b', (m) => { b.court.garden = m[1].replace('garden', 'plants').replace('dye plants plants', 'dye plants'); ok.push('Garden: ' + m[1]); });
   take(num + '\\s*(?:olive |oak |redbud )?trees?', (m) => { b.court.trees = clamp(+m[1], [0, LIMITS.trees]); ok.push('Trees: ' + b.court.trees); });
