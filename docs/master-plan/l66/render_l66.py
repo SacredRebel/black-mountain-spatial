@@ -83,6 +83,7 @@ def main(master, out, size, spp, *shots):
         key = key or ("golden" if pre.startswith("EXT") else "day")
         set_light(s, key)
         s.camera = cam
+        s.cycles.use_light_tree = key == "dusk"                             # by day the lamps are fill only: twice as fast without it
         s.view_settings.exposure += EV.get(cam.name[4:10], 0)
         s.view_settings.use_white_balance = pre.startswith("INT")
         s.view_settings.white_balance_temperature = WHITE

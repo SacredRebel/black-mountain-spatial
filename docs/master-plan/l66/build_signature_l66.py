@@ -479,6 +479,7 @@ class Estate:
         for f in items:
             if f["id"].startswith("LS-GS1:wardrobe"):
                 REVIEW.append("LS-GS1 wardrobe stands 0.72 m in front of window W59 in the drawings; built as drawn, please review the layout")
+        REVIEW.append("The ceremonial axis is a view line, not a walk: the gate pavilion meets the garden with fixed window W42, so visitors go round through a gallery (D21 or D22). Built as drawn; a pair of garden doors at W42 would open the axis")
         self.items_now = items
 
     def pot_plant(self, p, c, r=.34, h=.95, seed=3):
@@ -592,7 +593,7 @@ class Estate:
             poly = ccw([tuple(p) for p in e["poly_m"]]) if e.get("poly_m") else None
             nm = f"{k.upper()} {e['id']} {e['name']}"[:60]
             if k == "paving":
-                top = order[e["material"]] + (i % 7) * .0006
+                top = order[e["material"]] + (i % 7) * .0006 + (.0003 if "landing" in e["name"].lower() else 0)
                 holes = [w for w in water if all(inside(poly, *(Vector(p) * .999 + Vector((sum(q[0] for q in w) / len(w), sum(q[1] for q in w) / len(w))) * .001)) for p in w)]
                 Part().flat([poly, *holes], top - .10, top, (MATS[e["material"]],) * 3).obj(nm, self.C["L Paving"], .003)
                 self.hard.append(poly)
@@ -864,10 +865,10 @@ class Estate:
         src += [bpy.data.objects.new("SRC meadow yarrow", PL.mound("meadow yarrow", .12, .27, "#7c8c58", 71, .03, 110, "#efe9d6", 6)), bpy.data.objects.new("SRC meadow poppy", PL.mound("meadow poppy", .10, .20, "#7f9060", 72, .028, 100, "#dd9130", 4))]
         PL.scatter("PLANT native meadow", p, rng.uniform(.65, 1.25, len(p)), src, self.C["L Planting"], 21)
         A = Part()                                                       # Zone 0: 1.5 m of stabilised granite round every building (L61 rule)
-        for x0, y0, x1, y1 in house:
+        for k, (x0, y0, x1, y1) in enumerate(house):
             wet = [q["bbox_m"] for q in self.d["furniture_items"] if q["kind"] in ("pool", "plunge")]      # keep the basins open
             wet = [(a, b, c, d) for a, b, c, d in wet if a < x1 and c > x0 and b < y1 and d > y0]
-            A.flat([[(x0, y0), (x1, y0), (x1, y1), (x0, y1)], *[[(max(a, x0) , max(b, y0)), (min(c, x1), max(b, y0)), (min(c, x1), min(d, y1)), (max(a, x0), min(d, y1))] for a, b, c, d in wet]], -.12, -.058, ("dg",) * 3)
+            A.flat([[(x0, y0), (x1, y0), (x1, y1), (x0, y1)], *[[(max(a, x0) , max(b, y0)), (min(c, x1), max(b, y0)), (min(c, x1), min(d, y1)), (max(a, x0), min(d, y1))] for a, b, c, d in wet]], -.12, -.050 - .0008 * k, ("dg",) * 3)          # overlapping aprons never share a plane
         A.obj("APRON zone 0, 1.5 m stabilised granite", self.C["L Paving"])
 
     # ---- light and cameras

@@ -209,6 +209,13 @@ class Part:
         return self
 
     def obj(self, name, coll, bevel=0.0, matrix=None, segments=2, props=None):
+        def area(f):                                                       # zero-area slivers come from collinear window heads
+            a, n = Vector(self.v[f[0]]), Vector()
+            for i in range(1, len(f) - 1):
+                n += (Vector(self.v[f[i]]) - a).cross(Vector(self.v[f[i + 1]]) - a)
+            return n.length / 2
+        ok = [i for i, f in enumerate(self.f) if area(f) > 1e-8]
+        self.f, self.m, self.s, self.g = ([q[i] for i in ok] for q in (self.f, self.m, self.s, self.g))
         me = bpy.data.meshes.new(name)
         me.from_pydata(self.v, [], self.f)
         names = list(dict.fromkeys(self.m))
