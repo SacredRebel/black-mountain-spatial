@@ -27,25 +27,27 @@ const frames=(page,ms)=>page.evaluate(ms=>new Promise(r=>{ const s=[]; let p=nul
 const ARRIVAL=[5269.6,3290];
 async function measure(side,W,H){
   const {context,page,errors}=await newPage(W,H), cdp=await context.newCDPSession(page); let bytes=0;
-  await cdp.send('Network.enable'); cdp.on('Network.loadingFinished',e=>{ bytes+=e.encodedDataLength||0; });
+  await cdp.send('Network.enable'); await cdp.send('Performance.enable'); cdp.on('Network.loadingFinished',e=>{ bytes+=e.encodedDataLength||0; });
   await page.goto(sides[side].base+'/twin/'); await page.waitForFunction(()=>!!window.__twin && !!window.__firstPicture,{timeout:180000});
   const first=await page.evaluate(()=>Math.round(window.__firstPicture));
   await page.evaluate(()=>window.__twin.conceptsReady); await page.waitForTimeout(4000);
   const loaded=await page.evaluate(()=>Math.round(performance.now()));
   await page.evaluate(()=>{ try{ window.__twin.setMode('fly'); }catch(e){} }); await page.waitForTimeout(1500);
-  const air=await frames(page,8000); const r1=await page.evaluate(()=>{ const i=window.__twin.renderer.info; return {draws:i.render.calls, tris:i.render.triangles}; });
+  const js=async(fn)=>{ const g=m=>Object.fromEntries(m.metrics.map(x=>[x.name,x.value])); const a=g(await cdp.send('Performance.getMetrics')), r=await fn(), b=g(await cdp.send('Performance.getMetrics')); r.script_ms_per_frame=+((b.ScriptDuration-a.ScriptDuration)*1000/Math.max(1,r.frames)).toFixed(2); r.task_ms_per_frame=+((b.TaskDuration-a.TaskDuration)*1000/Math.max(1,r.frames)).toFixed(2); return r; };
+  const air=await js(()=>frames(page,12000)); const r1=await page.evaluate(()=>{ const i=window.__twin.renderer.info; return {draws:i.render.calls, tris:i.render.triangles}; });
   await page.evaluate(([x,y])=>window.__twin.startWalk(x,y,180),ARRIVAL); await page.waitForTimeout(3500);
-  const foot=await frames(page,8000);
+  const foot=await js(()=>frames(page,12000));
   const mem=await page.evaluate(()=>{ const i=window.__twin.renderer.info; return {heap_mb:+((performance.memory?.usedJSHeapSize||0)/1048576).toFixed(1), geometries:i.memory.geometries, textures:i.memory.textures}; });
   const res={side,width:W,first_picture_ms:first,settled_ms:loaded,data_mb:+(bytes/1048576).toFixed(2),air,foot,...mem,air_draws:r1.draws,air_tris:r1.tris,errors:errors.length};
   await shot(page,`m6-${side}-${W}-foot.png`); await context.close(); return res;
 }
 const results=[];
-for (const [W,H] of [[1366,768],[375,812]]) for (const side of ['before','here','before','here']){ const r=await measure(side,W,H); results.push(r); console.log('MEASURE',JSON.stringify(r)); }
+const REPEATS=+(process.env.REPEATS||3), SIZES=[[375,812],[820,1180],[1366,768]];
+for (const [W,H] of SIZES) for (let i=0;i<REPEATS;i++) for (const side of (i%2?['here','before']:['before','here'])){ const r=await measure(side,W,H); results.push(r); console.log('MEASURE',JSON.stringify(r)); }
 const avg=(side,W,f)=>{ const v=results.filter(r=>r.side===side&&r.width===W).map(f); return v.reduce((a,b)=>a+b,0)/v.length; };
 const summary=[];
-for (const W of [1366,375]){ const row={width:W};
-  for (const [k,f] of [['first_picture_ms',r=>r.first_picture_ms],['air_fps',r=>r.air.fps],['foot_fps',r=>r.foot.fps],['air_p95_ms',r=>r.air.p95_ms],['foot_p95_ms',r=>r.foot.p95_ms],['heap_mb',r=>r.heap_mb],['data_mb',r=>r.data_mb],['textures',r=>r.textures],['geometries',r=>r.geometries],['air_draws',r=>r.air_draws]])
+for (const [W] of SIZES){ const row={width:W};
+  for (const [k,f] of [['first_picture_ms',r=>r.first_picture_ms],['air_fps',r=>r.air.fps],['foot_fps',r=>r.foot.fps],['air_p95_ms',r=>r.air.p95_ms],['air_script_ms',r=>r.air.script_ms_per_frame],['foot_script_ms',r=>r.foot.script_ms_per_frame],['air_task_ms',r=>r.air.task_ms_per_frame],['foot_p95_ms',r=>r.foot.p95_ms],['heap_mb',r=>r.heap_mb],['data_mb',r=>r.data_mb],['textures',r=>r.textures],['geometries',r=>r.geometries],['air_draws',r=>r.air_draws]])
     row[k]={before:+avg('before',W,f).toFixed(2), here:+avg('here',W,f).toFixed(2)};
   summary.push(row); console.log('SUMMARY',JSON.stringify(row)); }
 writeFileSync(join(out,'m6-measure.json'),JSON.stringify({results,summary},null,1));
