@@ -66,6 +66,7 @@ try{
     await page.waitForFunction(()=>!!window.__twin,{timeout:90000});
     assert.deepEqual(await page.locator('#scen button').allTextContents(),['Today','Vision']);
     await page.evaluate(()=>window.__twin.applyScenario(1));
+    await page.locator('#d-tools').click();   // M1: the guide lives behind Tools
     await page.locator('#t-ask').click();
     await page.locator('#guide-question').fill('Find b020');
     await page.locator('#guide-form button').click();
@@ -87,6 +88,7 @@ try{
     await page.screenshot({path:join(out,'estate-concept-desktop.png')});
     await page.locator('#scen button[data-i="0"]').click();
     assert.equal(await page.locator('#floor').isVisible(),false);
+    await page.locator('#d-tools').click();
     await page.locator('#t-ask').click();
     await page.locator('#guide-question').fill('Take me to the water sanctuary.');
     await page.locator('#guide-form button').click();
