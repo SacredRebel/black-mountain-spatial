@@ -1706,7 +1706,7 @@ function frame(now){
     if (flyAnim){ const t=Math.min(1,(now-flyAnim.t0)/1400), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; fly.target.lerpVectors(flyAnim.fromT,flyAnim.toT,e); camera.position.lerpVectors(flyAnim.fromC,flyAnim.toC,e); if(t>=1) flyAnim=null; }
     fly.update();
     const [mx,my]=M(camera.position.x,camera.position.z); const g=hAt(mx,my)+8; if (camera.position.y<g) camera.position.y=g;
-    const d=camera.position.distanceTo(fly.target); markers.visible = d>350 && d<2600; markersFar.visible = d>=2600;
+    const d=camera.position.distanceTo(fly.target); markers.visible = d>350; markersFar.visible = false;   // M2: district names from far away; declutter() keeps them apart
     if (now-lastHere>500){ lastHere=now; drawMini(); }
   } else { markers.visible=markersFar.visible=false; stepWalk(dt); nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   sound.update(dt, duskV, mode!=='fly'); if (burst.visible) burstTick(dt);
@@ -1714,7 +1714,7 @@ function frame(now){
   if (!studySession){ const g=hAt(...M(camera.position.x,camera.position.z)), up=Math.max(1,camera.position.y-g); if (mode==='fly'){ const n=Math.min(30,Math.max(1,up*.04)); if (Math.abs(n/camera.near-1)>.3){ camera.near=n; camera.updateProjectionMatrix(); day.touch(); } }
     aerial?.update({x:M(camera.position.x,0)[0],y:M(0,camera.position.z)[1]},up,now); land?.update(); day.update(mode==='fly'?Math.max(up*1.6,camera.position.distanceTo(fly.target)):90, now); }
   else renderer.shadowMap.needsUpdate=true;
-  modelLOD(); conceptLOD(); if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); requestAnimationFrame(frame);
+  modelLOD(); conceptLOD(); declutter(now); if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
@@ -1820,15 +1820,15 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
     if (pad){ const us=pad.map(p=>p[0]), vs=pad.map(p=>p[1]); for (let u=Math.min(...us);u<=Math.max(...us);u++) for (let v=Math.min(...vs);v<=Math.max(...vs);v++) if (inRing(pad,u,v)) zs.push(meshAt(s.x+u*c-v*sn, s.y+u*sn+v*c)); }
     const b={id:s.id, type:row.type, label:row.name, territory:s.territory, territory_name:s.territory_name, scenario:s.scenario, x:s.x, y:s.y, rot:s.rot, w, d, pad_z:Math.max(...zs), base_z:Math.min(...zs), pad, site:true};
     const g=new THREE.Group(), [sx,sz]=S(b.x,b.y); g.position.set(sx,b.pad_z,sz); g.rotation.y=b.rot; g.userData.site=b; b.g=g; bRoot.add(g); row.ids=[];
-    const ph=b.pad_z-b.base_z+.6, tag=label(STATUS,26,'#1b1406','rgba(230,192,74,.92)');
+    const ph=b.pad_z-b.base_z+.6, tag=tag2(shortName(row.name), STATUS);
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
-    tag.position.y=row.height+1.4; tag.scale.multiplyScalar(2.2);
+    tag.position.y=row.height+2.6;
     g.add(row.type==='masterwork'?bank(b,f):box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b); }
   for (const id of row.ids){ const b=T.buildings.find(x=>x.id===id); if (!b || b.ground) continue;
-    const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=label('Concept · not permitted',26,'#1b1406','rgba(230,192,74,.92)');
+    const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=tag2(shortName(row.name||b.label),'Concept · not permitted');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
-    tag.position.y=row.height+1.4; tag.scale.multiplyScalar(2.2);
+    tag.position.y=row.height+2.6;
     g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); b.g.add(g); day.adoptAll(g); day.touch();   // near, far and plinth: lit by the day once, not once per cascade
     b.model={w,d,row,g,n,f,tag}; hide(b,true); placed.push(b); }
 }).catch(e=>console.warn('placement model missing, the block stays:',row.model,e.message))))).catch(e=>console.warn('placement list:',e.message));
@@ -1838,6 +1838,21 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
 const CAT_COL={sacred_residence:'#e8d6a8', luxury_estate:'#dcc6a2', eco_village:'#cdbd92', sanctuary:'#ece6d4', wellness:'#d2e2d6', community:'#dbcab2', agriculture:'#c8d6a6', landscape_pavilion:'#bccbb3'};
 const CAT_NAME={sacred_residence:'Sacred residence', luxury_estate:'Estate', eco_village:'Village home', sanctuary:'Sanctuary', wellness:'Wellness', community:'Community', agriculture:'Agriculture', landscape_pavilion:'Landscape pavilion'};
 const STATUS='Concept · candidate site · not surveyed, not permitted';
+/** A model's name without its catalogue code, for the tag over it. */
+function shortName(s){ return String(s||'').replace(/\s*\((L6\d-[A-Z]+-\d+|R\d+ look)\)\s*$/,'').trim(); }
+// M2: no name covers another. District names first, then building names nearest first; a name that would overlap one already
+// placed is not drawn this time (its sprite stays where it is, only its material rests). Four times a second, a few hundred sprites.
+let clutterAt=0; const clutterV=new THREE.Vector3();
+function declutter(now){ if (now-clutterAt<250) return; clutterAt=now;
+  const h=renderer.domElement.clientHeight, w=renderer.domElement.clientWidth, k=h/(2*Math.tan(camera.fov*Math.PI/360)), boxes=[], list=[];
+  const shown=o=>{ for (let q=o;q;q=q.parent) if (!q.visible) return false; return true; };
+  if (markers.visible) for (const s of markers.children) list.push([0,s]);
+  for (const b of placed) if (b.model?.tag && shown(b.model.tag)) list.push([1,b.model.tag]);
+  for (const b of concepts.list) if (b.tag && shown(b.tag)) list.push([1,b.tag]);
+  const at=list.map(([rank,s])=>{ s.getWorldPosition(clutterV); const dist=clutterV.distanceTo(camera.position); clutterV.project(camera);
+    const ph=s.material.sizeAttenuation===false?s.scale.y*k:s.scale.y*k/Math.max(dist,1), pw=ph*s.scale.x/s.scale.y, x=(clutterV.x+1)/2*w, y=(1-clutterV.y)/2*h;
+    return {rank,dist,s,r:[x-pw/2-3,y-ph/2-3,x+pw/2+3,y+ph/2+3],front:clutterV.z<1}; }).sort((a,b)=>a.rank-b.rank||a.dist-b.dist);
+  for (const a of at){ const free=a.front && !boxes.some(r=>a.r[0]<r[2]&&r[0]<a.r[2]&&a.r[1]<r[3]&&r[1]<a.r[3]); a.s.material.visible=free; if (free) boxes.push(a.r); } }
 function tag2(name, sub){ const size=26, c=document.createElement('canvas'), x=c.getContext('2d'), f1=`700 ${size}px Manrope,sans-serif`, f2=`600 ${size*.62|0}px Manrope,sans-serif`;
   x.font=f1; const a=x.measureText(name).width; x.font=f2; const w=Math.ceil(Math.max(a, x.measureText(sub).width))+28; c.width=w; c.height=size*2+12;
   x.fillStyle='rgba(230,192,74,.92)'; x.beginPath(); x.roundRect(0,0,w,c.height,10); x.fill(); x.fillStyle='#1b1406'; x.textBaseline='middle';
