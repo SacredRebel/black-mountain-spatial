@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {buildCampus,ground,stand,walk,reachable} from './campus.mjs';
 const c=buildCampus(),seen=reachable(c);
-assert.equal(c.placement,null);assert.equal(c.rooms.length,12);
+assert.equal(c.placement,null);assert.equal(c.rooms.length,13);
 for(const r of c.rooms)assert(seen.has(r.x+','+r.z),'Unreachable '+r.id);
 assert.equal(ground(-44,42),-6);assert.equal(ground(-44,84),0);
 assert.equal(stand(c,8,42,0),null,'water collision');
