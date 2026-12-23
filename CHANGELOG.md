@@ -3,7 +3,7 @@
 ## Unreleased (L70-01 open world)
 - **Your own character.** The person in the map is the one made in Playground and Lemuria Worlds: same body, colours or linen look, on foot and on every ride, on phones too. It is kept on the device (appearance only) and goes back to Worlds with you. Without one, it is the person Worlds starts with.
 - A new horse with saddle, stirrups and reins. Riders sit astride, cyclists pedal, drivers hold the wheel.
-- Explore is a button in the dock of the new game screen; the Globe › Ranch › place steps are at the top of its panel.
+- In the new game screen Explore is the first button in Places, and in the dock once you are on foot; the Globe › Ranch › place steps are at the top of its panel.
 - **Explore** in the twin: find any of 311 places, see a route with its length, time, climb and limits, then travel it on foot, by car, bicycle or horse, or glide over it. Globe, ranch, place and inside are steps you can go back through with the browser's Back. Code: `twin/world/`.
 - One joined route network: 2,166 junctions, every destination reachable, every arrival point checked. Each stretch says whether it exists, is proposed, or is open ground with no path.
 - Three views of the land: existing, proposed, and future concepts.

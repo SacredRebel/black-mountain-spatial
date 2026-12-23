@@ -1,7 +1,7 @@
 # The open world (L70-01)
 
 The twin at `twin/index.html` is still the one map. This adds a way to find a place, travel to it, go inside and come back.
-Open **Explore** in the dock.
+From the air: **Places**, then **Ride, drive or get a route**. On foot: **Explore** in the dock. (The first view keeps to eight controls, as M1 asks.)
 
 ## What is where
 
