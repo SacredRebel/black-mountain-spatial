@@ -26,7 +26,7 @@ jobs:
         run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/m1-game-screen-browser.mjs
       - name: Pictures of the real models (Places)
         if: always() && startsWith(github.ref_name, 'duet/M2')
-        run: PW_ROOT="$RUNNER_TEMP/spatial-browser" node tests/m2-thumbs-browser.mjs
+        run: ONLY_MISSING=1 PW_ROOT="$RUNNER_TEMP/spatial-browser" node tests/m2-thumbs-browser.mjs
       - name: Places collection and card
         if: always() && hashFiles('tests/m2-places-browser.mjs') != ''
         run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/m2-places-browser.mjs

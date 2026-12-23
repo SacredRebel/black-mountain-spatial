@@ -3,19 +3,19 @@
 // branch to store under twin/data/thumbs/. Same pinned Playwright and three as the other browser checks.
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
-import {readFileSync,statSync} from 'node:fs';
+import {readFileSync,statSync,existsSync} from 'node:fs';
 import {join,resolve,extname} from 'node:path';
 import {thumbOf} from '../twin/collection.mjs';
 const deps=process.env.PW_ROOT; if(!deps)throw Error('PW_ROOT required');
 const {chromium}=createRequire(join(deps,'package.json'))('playwright');
 const three=resolve(deps,'node_modules/three');
 let PAGE='';
-const server=createServer((req,res)=>{ try{ const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname); if (path==='/'){ res.writeHead(200,{'Content-Type':'text/html'}); res.end(PAGE); return; } const file=resolve(three,'.'+path.replace(/^\/three/,''));
-  if(!file.startsWith(three+'/')||!statSync(file).isFile())throw 0; res.writeHead(200,{'Content-Type':extname(file)==='.js'?'text/javascript':'application/octet-stream'}); res.end(readFileSync(file)); }catch{ res.writeHead(404); res.end(); } });
+const server=createServer((req,res)=>{ try{ const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname); if (path==='/'){ res.writeHead(200,{'Content-Type':'text/html'}); res.end(PAGE); return; } const repo=resolve(new URL('..',import.meta.url).pathname), file=path.startsWith('/three/')?resolve(three,'.'+path.slice(6)):resolve(repo,'.'+path);
+  if(!(file.startsWith(three+'/')||file.startsWith(repo+'/'))||!statSync(file).isFile())throw 0; res.writeHead(200,{'Content-Type':/\.m?js$/.test(file)?'text/javascript':'application/octet-stream'}); res.end(readFileSync(file)); }catch{ res.writeHead(404); res.end(); } });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const rows=JSON.parse(readFileSync(new URL('../twin/data/placements.json',import.meta.url),'utf8')).placements;
-const seen=new Set(), jobs=rows.filter(r=>r.model&&!seen.has(r.model)&&seen.add(r.model)).map(r=>({file:thumbOf(r.model).split('/').pop(), url:r.file, turn:r.turn||0}));
+const seen=new Set(), jobs=rows.filter(r=>r.model&&!seen.has(r.model)&&seen.add(r.model)).map(r=>({file:thumbOf(r.model).split('/').pop(), url:/^https:/.test(r.file)?r.file:'/twin/'+r.file, turn:r.turn||0})).filter(j=>!process.env.ONLY_MISSING||!existsSync(new URL('../twin/data/thumbs/'+j.file,import.meta.url)));
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const page=await browser.newPage({viewport:{width:360,height:240}});
 PAGE=`<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
