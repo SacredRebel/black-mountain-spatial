@@ -27,11 +27,14 @@ const base='http://127.0.0.1:'+server.address().port;
 // What a visitor can touch on screen right now, and where it sits.
 const visibleControls=page=>page.evaluate(()=>{
   const seen=[], vw=innerWidth, vh=innerHeight;
+  const groups=new Set();
   for (const el of document.querySelectorAll('button,a[href],select,input,textarea,summary,canvas#minic')){
     const r=el.getBoundingClientRect(), cs=getComputedStyle(el);
     if (!r.width||!r.height||cs.visibility==='hidden'||el.closest('[hidden]')||el.closest('#loading')) continue;
     if (r.right<=0||r.bottom<=0||r.left>=vw||r.top>=vh) continue;
     const at=document.elementFromPoint(Math.min(vw-1,Math.max(0,r.left+r.width/2)),Math.min(vh-1,Math.max(0,r.top+r.height/2)));
+    const group=el.closest('#scen');   // the Today | Vision switch is one control
+    if (group){ if (groups.has(group)) continue; groups.add(group); const g=group.getBoundingClientRect(); seen.push({id:'scen',x:g.left,y:g.top,w:g.width,h:g.height,top:true}); continue; }
     seen.push({id:el.id||el.textContent.trim().slice(0,30),x:r.left,y:r.top,w:r.width,h:r.height,top:!!at&&(el===at||el.contains(at))});
   }
   return seen;
@@ -104,19 +107,23 @@ try{
    await page.locator('#view-model').click(); assert.equal(await page.locator('#view-model').getAttribute('aria-pressed'),'true'); assert.equal(await page.locator('#view-map').getAttribute('aria-pressed'),'false');
    await shot(page,`m1-${name}-layers.png`);
 
-   // Time: Today and the three phases, and the light
-   await page.locator('#d-time').click(); await sheetClear('Time');
-   assert.equal(await page.locator('#scen button').count(),4);
-   await page.locator('#scen button[data-i="1"]').click();
-   assert.ok((await page.locator('#scen button[data-i="1"]').textContent()).startsWith(await page.locator('#d-time-now').textContent()));
+   // Today | Vision: one switch in the first view; the phases in between stay under Numbers
+   assert.deepEqual(await page.locator('#scen button').allTextContents(),['Today','Vision']);
+   await page.locator('#scen button[data-i="0"]').click();
+   assert.equal(await page.locator('#scen button[data-i="0"]').getAttribute('aria-pressed'),'true');
+   assert.match(await page.locator('#scenDesc').textContent(),/Today/);
+   await shot(page,`m1-${name}-today.png`);
+   await page.locator('#scen button:last-child').click();
+   assert.equal(await page.locator('#scen button:last-child').getAttribute('aria-pressed'),'true');
+   await page.locator('#d-layers').click();
    await page.locator('#light [data-look="golden"]').click();
    assert.equal(await page.locator('#light [data-look="golden"]').getAttribute('aria-pressed'),'true');
-   assert.match(await page.locator('#scenDesc').textContent(),/conceptual/);
-   await shot(page,`m1-${name}-time.png`);
-
+   // names beside the icons only where they fit
+   assert.equal(await page.locator('#d-places span').isVisible(), w>=1100, 'dock names on computers only');
    // Tools: Inspect, Scenario, Notes, Data, Guide, Add a note, Save picture
-   await page.locator('#toolsBtn').click(); await sheetClear('Tools');
+   await page.locator('#d-tools').click(); await sheetClear('Tools');
    for (const t of ['ins','met','not','dat','ask']){ await page.locator('#t-'+t).click(); assert.equal(await page.locator('#b-'+t).isVisible(),true,t); }
+   assert.equal(await page.locator('#t-met').textContent(),'Numbers'); await page.locator('#t-met').click(); assert.equal(await page.locator('#phases button').count(),4,'the four phases under Numbers');
    for (const id of ['m-note','shot']) assert.equal(await page.locator('#'+id).isVisible(),true,id);
    await shot(page,`m1-${name}-tools.png`);
    const [download]=await Promise.all([page.waitForEvent('download',{timeout:90000}),page.locator('#shot').click()]);
@@ -125,7 +132,7 @@ try{
    // About: the full text behind the Proposal chip, and every link that was in the header
    await page.locator('#aboutBtn').click(); await sheetClear('About');
    const about=await page.locator('#b-about').textContent();
-   for (const words of ['3,380 acres · 63 parcels · Upper Ojai, Ventura County.','displayed structures are concepts','Existing building inventory incomplete.','Proposal · not surveyed · not entitled','Text-based explorer','land plan','Lemuria Worlds']) assert.ok(about.includes(words),words);
+   for (const words of ['Vision','3,380 acres · 63 parcels · Upper Ojai, Ventura County.','displayed structures are concepts','Existing building inventory incomplete.','Proposal · not surveyed · not entitled','Text-based explorer','land plan','Lemuria Worlds']) assert.ok(about.includes(words),words);
    await page.locator('#sheet-x').click(); assert.equal(await page.locator('#right').isVisible(),false);
 
    // Walk and back; the dock offers Fly over in Walk's place
@@ -134,6 +141,7 @@ try{
    await page.waitForTimeout(800);
    const walking=await visibleControls(page);
    for (let i=0;i<walking.length;i++) for (let j=i+1;j<walking.length;j++) assert.ok(!hit(walking[i],walking[j]),`on foot ${walking[i].id} overlaps ${walking[j].id} at ${name}px`);
+   const here=await box(page,'#here'); if (here) for (const c of walking) assert.ok(!hit(here,c),`on foot the position line covers ${c.id} at ${name}px`);
    await shot(page,`m1-${name}-walk.png`);
    await page.locator('#m-fly').click(); await page.waitForFunction(()=>__twin.mode==='fly');
 

@@ -23,15 +23,14 @@ three.js 0.170.0 loads from jsDelivr and the font loads from Google Fonts. The s
 
 ## The screen
 
-The first view is the land, the place name with its **Proposal** chip, and a dock of four: **Walk** (Fly over while on foot), **Places**, **Layers** and **Time**. **Tools** sits in the top corner. Each opens one sheet:
+The first view is the land, the place name with its **Proposal** chip, the switch **Today | Vision**, and a dock of four: **Walk** (Fly over while on foot), **Places**, **Layers** and **Tools**. On phones and tablets the dock shows icons only; on computers the names sit under them. Each opens one sheet:
 
 | | holds |
 |---|---|
 | **Places** | the search, Go to (nine stops as cards with a picture of their ground), the Guided walk, and the full list of places and communities |
-| **Layers** | aerial photo, model or study map, then every layer |
-| **Time** | Today and the three phases with their note, and the light (morning, midday, afternoon, golden hour) |
-| **Tools** | Inspect, Scenario, Notes, Data, Guide, Add a note, Save picture, and Sound on foot |
-| **Proposal chip** | the full text: what the map is, *Proposal · not surveyed · not entitled*, the phase note, the text-based explorer and the Lemuria links |
+| **Layers** | aerial photo, model or study map; the light (morning, midday, afternoon, golden hour); then every layer |
+| **Tools** | Inspect, Numbers (with the four phases), Notes, Data, Guide, Add a note, Save picture, and Sound on foot |
+| **Proposal chip** | the full text: what the map is, *Proposal · not surveyed · not entitled*, the note for Today or Vision, the text-based explorer and the Lemuria links |
 
 The first visit opens with the proposal notice. `Esc` or the × closes a sheet.
 
