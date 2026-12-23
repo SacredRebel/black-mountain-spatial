@@ -19,7 +19,7 @@ from bmtk import walk  # noqa: E402
 FPS = 24
 # name, light, lens, floor points the visitor walks, what the visitor looks at, exposure trim, speed
 SHOTS = [("1 approach", "golden", 30, [(-.6, -45.0, -.06), (-.4, -43.5, -.06), (-.2, -42, -.06)], (0, -22, 2.5), 0, 1.5),
-         ("2 ceremonial garden", "golden", 21, [(0, -19.0, -.06), (0, -17.5, -.06), (0, -16, -.06)], (0, 4, 2.5), 0, 1.4),
+         ("2 through the garden doors", "golden", 21, [(0, -22.3, 0), (0, -20.7, 0), (0, -19.1, -.06)], (0, 4, 2.5), 0, 1.4),
          ("3 great room", "day", 17, [(-4.9, 11.2, 0), (-4.2, 11.0, 0), (-3.4, 10.65, 0)], (3.9, 5.4, 1.9), 0, 1.0),
          ("4 wellness pool", "day", 18, [(-15.75, 6.0, 0), (-15.8, 5.2, 0), (-15.85, 4.4, 0)], (-20.8, -2.0, .7), 0, 1.0)]
 CRANE = ("5 the whole estate", "golden", 34, (-54, -60, 30), (-42, -66, 36), (0, -4, 0), 3.0)
