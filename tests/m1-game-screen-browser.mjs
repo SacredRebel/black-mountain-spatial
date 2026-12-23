@@ -127,7 +127,8 @@ try{
    assert.equal(await page.locator('#t-met').textContent(),'Numbers'); await page.locator('#t-met').click(); assert.equal(await page.locator('#phases button').count(),4,'the four phases under Numbers');
    for (const id of ['m-note','shot']) assert.equal(await page.locator('#'+id).isVisible(),true,id);
    await shot(page,`m1-${name}-tools.png`);
-   const [download]=await Promise.all([page.waitForEvent('download',{timeout:90000}),page.locator('#shot').click()]);
+   // a 4K picture on software graphics holds the page for a while, so the press is made from inside it
+   const [download]=await Promise.all([page.waitForEvent('download',{timeout:240000}),page.evaluate(()=>setTimeout(()=>document.querySelector('#shot').click(),0))]);
    assert.match(download.suggestedFilename(),/^black-mountain-/);
 
    // About: the full text behind the Proposal chip, and every link that was in the header
