@@ -37,7 +37,7 @@ try{
   await page.evaluate(()=>{ const t=window.__twin, b=t.placed.find(q=>q.id==='s-l66-mw-02'); t.startWalk(b.x+2,b.y-Math.max(b.w,b.d)/2-4,0); });
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('twin.found')||'[]').length>0,{timeout:20000});
   await page.locator('#d-places').click(); const after=await page.locator('#quest-n').textContent();
-  assert.notEqual(after,before); assert.match(after,/^1 of \d+ found$/); assert.equal(await page.locator('#col .got').count()>=1,true);
+  assert.notEqual(after,before); assert.match(after,/^\d+ of \d+ found$/); const n=t=>+(/^(\d+) of/.exec(t)||[0,0])[1]; assert.ok(n(after)>n(before),before+' -> '+after);   // the walk can pass a second building on the way assert.equal(await page.locator('#col .got').count()>=1,true);
   await shot(page,'m4-found.png'); console.log('found',before,'->',after);
   assert.deepEqual(errors,[]);
  }catch(e){ problems.push(e.message.slice(0,700)); await shot(page,'m4-failed.png'); }
