@@ -14,7 +14,7 @@ function extract(name){
   assert.ok(end>start,name);
   return source.slice(start,end+2);
 }
-const functions=['applyScenario','enterBuilding','resetInput','interruptWalk','clearDoor','startWalk','pads','setStroll'].map(extract).join('\n');
+const functions=['local','doorAt','beside','applyScenario','enterBuilding','resetInput','interruptWalk','clearDoor','startWalk','pads','setStroll'].map(extract).join('\n');
 const stubs=`
 const play=createInput({target:{addEventListener(){}}}),keys=play.keys,joy=play.stick; keys.KeyW=true; Object.assign(joy,{id:9,x:1,y:1});
 let touchy=true, scenIdx=1, inside=null, floorN=0, nearDoor=null, down={},mode='walk',guide=null,walkPos={},yaw=0,pitch=0;

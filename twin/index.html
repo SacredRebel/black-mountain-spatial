@@ -263,7 +263,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {readStudyPack, studyPackURL} from './study-pack.mjs';
 import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 import {characterFromHash,visitorLook,buildVisitor,poseVisitor} from './visitor.mjs';
-import {ease,gait,stride,trail,walk,wrap} from './walk-motion.mjs';
+import {ease,gait,stride,walk,wrap} from './walk-motion.mjs';
 import {createInput,createMover,stepMover,createRig,cycleCamera,snapRig,stepRig,feel,MODE_NAMES,TUNE} from './play/index.mjs';
 import {createSound} from './walk-sound.mjs';
 import {createNature} from './walk-nature.mjs';
@@ -607,7 +607,7 @@ function plan(b){
     if (s===0){ walls.push([-W/2,-door/2,-D/2,-D/2+t]); walls.push([door/2,W/2,-D/2,-D/2+t]); } else walls.push([-W/2,W/2,-D/2,-D/2+t]);
     const corridor = D>=11 && rooms.length>1 ? 1.8 : 0, v0 = -D/2+t+corridor, n = rooms.length, rw = (W-2*t)/n;
     if (corridor){ for (let k=0;k<n;k++){ const u0=-W/2+t+k*rw, uc=u0+rw/2; walls.push([u0, uc-.55, v0, v0+t/2]); walls.push([uc+.55, u0+rw, v0, v0+t/2]); } }
-    for (let k=1;k<n;k++){ const u=-W/2+t+k*rw; walls.push([u-t/4,u+t/4,v0+(corridor?0:1.4),D/2]); if(!corridor) walls.push([u-t/4,u+t/4,-D/2,v0+0.2]); }
+    for (let k=1;k<n;k++){ const u=-W/2+t+k*rw; walls.push([u-t/4,u+t/4,v0+(corridor?0:1.4),D/2]); if(!corridor && !(s===0 && Math.abs(u)<door/2+.35)) walls.push([u-t/4,u+t/4,-D/2,v0+0.2]); }   // no stub in the front door
     if (!corridor && n>1){ /* doorway through partitions near the front */ }
     rooms.forEach((name,k)=>rm.push({name, u0:-W/2+t+k*rw, u1:-W/2+t+(k+1)*rw, v0, v1:D/2-t}));
     storeys.push({walls, rooms:rm});
@@ -1161,7 +1161,7 @@ function foldPanels(on){
 }
 $('aboutBtn').onclick = () => $('aboutBtn').setAttribute('aria-expanded', $('top').classList.toggle('open'));
 $('infoBtn').onclick = () => $('right').classList.toggle('collapsed');
-const vel={x:0,y:0}; let face=0, phase=0, speed=0, walked=0, lookedAt=-1e9, flown=/[?&](building|scenario|destination|community|map-\w+)=/.test(location.search);   // a link that names a place keeps its place
+const vel={x:0,y:0}; let face=0, phase=0, speed=0, flown=/[?&](building|scenario|destination|community|map-\w+)=/.test(location.search);   // a link that names a place keeps its place
 fly.addEventListener('start', ()=>{ flown=true; });
 function setMode(m){
   resetInput(); clearDoor(); if (m!=='fly') endPreview();
@@ -1285,19 +1285,31 @@ function groundAt(x,y){
     if (on) return {z:b.pad_z+.2+(inside===b?floorN*b.storey_h:0), b: ins?b:null}; }
   return {z:bench.surface(x,y)??meshAt(x,y)+(onDrive(x,y)?.05:0), b:null};
 }
+// Entering and leaving move you through the door you use and never turn the view: only the player turns it.
+let door=[0,0,0,-1];   // in the building's own frame: a point on its outline and the way out from there
+/** The door someone at x,y uses: a round or open-sided building lets you in where you stand, any other at its front. */
+function doorAt(b, x, y){
+  const [u,v]=local(b,x,y), W=b.w/2, D=b.d/2, r=Math.hypot(u,v);
+  if (b.round && r) return [u/r*W, v/r*W, u/r, v/r];
+  if (b.open_sides) return W-Math.abs(u)<D-Math.abs(v) ? [Math.sign(u)*W, v, Math.sign(u), 0] : [u, Math.sign(v)*D, 0, Math.sign(v)];
+  return [0, -D, 0, -1];
+}
+/** The map point m metres out from that door (in, when m is negative). */
+function beside(b, [u,v,nu,nv], m){ const c=Math.cos(b.rot), s=Math.sin(b.rot), p=u+nu*m, q=v+nv*m; return [b.x+p*c-q*s, b.y+p*s+q*c]; }
 function enterBuilding(b){
   if (!T.buildings.includes(b) || !b.enterable || !inScen(b)) return;
   endPreview();
   resetInput(); clearDoor();
   if (!b.det){ b.det=interior(b); b.g.add(b.det); } hide(b,true); b.det.visible=true;
-  const c=Math.cos(b.rot), s=Math.sin(b.rot), v=b.round? -b.w/2+2 : -b.d/2+1.2, x=b.x+(-v*s), y=b.y+(v*c);
+  if (mode==='fly'){ door=[0,-(b.round?b.w:b.d)/2,0,-1]; yaw=b.rot; pitch=-.05; } else door=doorAt(b, walkPos.x, walkPos.y);   // from the air there is no heading to keep
+  const [x,y]=beside(b, door, b.round?-2:-1.2);
   inside=b; floorN=0; walkPos={x, y, z:b.pad_z+.2};
-  yaw = b.rot; pitch = -0.05; if (mode==='fly') setMode('walk'); else mode==='guide' && setMode('walk');
+  if (mode==='fly') setMode('walk'); else mode==='guide' && setMode('walk');
   renderFloor(); inspectBuilding(b); $('right').classList.add('collapsed');
 }
 function exitBuilding(silent){
   if (!inside) return; const b=inside; inside=null; floorN=0; $('floor').style.display='none';
-  if (!silent){ const c=Math.cos(b.rot), s=Math.sin(b.rot), v=-(b.round?b.w/2:b.d/2)-3; walkPos={x:b.x-v*s, y:b.y+v*c, z:0}; walkPos.z=groundAt(walkPos.x,walkPos.y).z; yaw=face=b.rot+Math.PI+1.1; snapRig(rig); vel.x=vel.y=0; }   // look along the front: straight ahead, the wall leaves the camera no room behind you
+  if (!silent){ const [x,y]=beside(b, door, 3); walkPos={x, y, z:groundAt(x,y).z}; face=yaw; snapRig(rig); vel.x=vel.y=0; }   // with a wall behind you the camera comes closer
 }
 function renderFloor(){
   const b=inside; if (!b){ $('floor').style.display='none'; return; }
@@ -1330,7 +1342,7 @@ const sceneFloor=(x,z)=>{ const [a,b]=M(x,z); return meshAt(a,b); }, lookAt3=new
 function stepWalk(dt){
   let mvx=0, mvy=0, moved=0;
   const now=performance.now(), a=play.frame(now, dt), study=studies?.active;
-  if (a.look.dx||a.look.dy){ lookedAt=now; yaw-=a.look.dx; pitch=Math.max(-1.3,Math.min(1.3,pitch-a.look.dy)); }
+  if (a.look.dx||a.look.dy){ yaw-=a.look.dx; pitch=Math.max(-1.3,Math.min(1.3,pitch-a.look.dy)); }
   if (a.camera && !study && !inside){ const {drop}=cycleCamera(rig); say('Camera: '+MODE_NAMES[rig.mode], 1500);
     if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } }   // leaving free fly sets you down under it
   const flying=rig.mode==='fly' && !inside && !study, f=flying?0:a.move.y, s_=flying?0:a.move.x, outdoors=mode==='walk' && !inside && !study;
@@ -1347,7 +1359,7 @@ function stepWalk(dt){
       const was=routeYaw; routeYaw = was==null ? yaw : was+wrap(ty-was)*Math.min(1,dt*2.2); yaw+=wrap(routeYaw-(was??routeYaw));   // the view turns with the path; where the walker looks on top of that stays theirs
       face+=wrap(ty-face)*Math.min(1,dt*6); vel.x=vel.y=0; } }
   else {
-    if (!flying){ if (keys.KeyQ) yaw+=dt*1.6; if (keys.KeyR) yaw-=dt*1.6; if (keys.KeyQ||keys.KeyR) lookedAt=now; }
+    if (!flying){ if (keys.KeyQ) yaw+=dt*1.6; if (keys.KeyR) yaw-=dt*1.6; }
     const sp = res.speed * (inside?0.8:1);
     // yaw 0 faces map north; forward vector in map = (-sin yaw, cos yaw)
     mvx = (f*-Math.sin(yaw) + s_*Math.cos(yaw))*sp*dt; mvy = (f*Math.cos(yaw) + s_*Math.sin(yaw))*sp*dt;
@@ -1367,13 +1379,12 @@ function stepWalk(dt){
     else ease(vel, mvx*k, mvy*k, dt, body.air);
     moved = walk(walkPos, vel, dt, blocked(walkPos.x,walkPos.y) ? ()=>false : blocked);   // whoever starts inside something may walk out of it
     if (moved>.1*dt) face += wrap(Math.atan2(-vel.x,vel.y)-face)*Math.min(1,dt*9);
-    walked = f>.3 && moved>.1*dt ? walked+dt*1000 : 0; yaw = trail(yaw, face, dt, walked, performance.now()-lookedAt);
   }
   walkPos.x=Math.max(5,Math.min(TR.width-5,walkPos.x)); walkPos.y=Math.max(5,Math.min(TR.height-5,walkPos.y));
   const g = groundAt(walkPos.x, walkPos.y); const target=g.z;
   walkPos.z += (target-walkPos.z)*Math.min(1, dt*10);
   if (res.landed){ dip=still?0:res.landed; sound.step(onDrive(walkPos.x,walkPos.y), res.landed*6); } dip*=Math.exp(-8*dt); const hz=walkPos.z+body.z;
-  if (g.b && !inside && g.b.det){ inside=g.b; floorN=0; renderFloor(); } else if (!g.b && inside){ inside=null; renderFloor(); }
+  if (g.b && !inside && g.b.det){ inside=g.b; door=doorAt(inside, walkPos.x, walkPos.y); floorN=0; renderFloor(); } else if (!g.b && inside){ inside=null; renderFloor(); }
   const [sx,sz]=S(walkPos.x,walkPos.y);
   const ph0=phase; if (dt>0) speed += (Math.min(6,moved/dt)-speed)*Math.min(1,dt*10); if (!body.air) phase += moved/stride(speed)*Math.PI*2;
   if (Math.floor(phase/Math.PI)!==Math.floor(ph0/Math.PI) && speed>.4) sound.step(onDrive(walkPos.x,walkPos.y), Math.min(1,speed/3));
@@ -1759,7 +1770,7 @@ function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=lef
   if (!b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); day.adoptAll(b.det); } setTimeout(()=>buildInsides(left), 40); }
 setTimeout(()=>Promise.race([placing,new Promise(r=>setTimeout(r,6000))]).then(()=>{ if (mode!=='fly'||studySession) return; if (scenIdx>=2){ bench.build(); day.adoptAll(bench.root,{cast:false}); } const kinds=new Map(); for (const b of T.buildings) if (b.enterable && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b); buildInsides([...kinds.values()]); }), 1200); setTimeout(callPerson, 1200);
 requestAnimationFrame(frame);
-window.__twin = {concepts, conceptsReady, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;lookedAt=performance.now();}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
+window.__twin = {concepts, conceptsReady, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
 }
 </script>
 </body>

@@ -3,6 +3,7 @@
 ## Unreleased (L68 integration)
 - Ten sacred-architecture masterworks (L66-04) and thirteen civic, farm and lake concepts (L66-05) on candidate sites, all labelled Concept. Two places held for consultation are not placed. The Signature Estate (L66) is in the repository but has no site, so it is not on the map.
 - A masterwork stands on graded earth banks, level with the highest ground under its whole garden. "Walk inside" shows only for a place marked `walkable` in `twin/data/placements.json`; the masterworks and civic concepts are not marked yet.
+- Going in or out of a building never turns the view, by E, the prompt, "Step outside" or on foot. You come out where you went in. The view no longer swings round while you walk at a slant, and the stub of an inner wall that blocked the front door of small homes is gone. `tests/walk-heading.test.mjs` checks all 163 enterable buildings.
 - Links to Lemuria Worlds go to https://worlds.lemuria.life; the first address is still accepted.
 - `models/study-packs/pack.json` and `twin/data/creations.json` exist and are empty, so the page no longer asks for missing files.
 
