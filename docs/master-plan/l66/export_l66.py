@@ -18,9 +18,10 @@ import numpy as np
 
 HERE, KEY = Path(__file__).resolve().parent, "lemuria-signature-estate"
 sys.path.insert(0, str(HERE))
+import revisions_l66 as RV  # noqa: E402
 import textures_l66 as TX  # noqa: E402
 
-D = json.loads((HERE.parent / f"l61/production/{KEY}/production-l61.json").read_text())
+D = RV.apply(json.loads((HERE.parent / f"l61/production/{KEY}/production-l61.json").read_text()))
 METAL = {"bronze", "seam", "brushed-bronze", "steel-dark", "mirror"}
 SPECIAL = {"glass": ((.80, .90, .88, .22), 0, .04), "leaf sedum roof": ((.13, .16, .05, 1), 0, .95), "water": ((.16, .40, .40, .78), 0, .05), "mirror": ((.86, .88, .88, 1), 1, .05),
            "glow": ((1, .82, .58, 1), 0, .6), "glow-soft": ((1, .86, .66, 1), 0, .6), "glow-fire": ((1, .50, .16, 1), 0, .6)}

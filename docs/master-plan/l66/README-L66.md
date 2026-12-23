@@ -17,12 +17,12 @@ The ground, skyline and trees in the pictures are the mapped Black Mountain terr
 
 | Path | Holds |
 |---|---|
-| `build_signature_l66.py`, `kit_l66.py`, `plants_l66.py`, `textures_l66.py` | the editable source; one command writes the `.blend` |
+| `build_signature_l66.py`, `revisions_l66.py`, `kit_l66.py`, `plants_l66.py`, `textures_l66.py` | the editable source; one command writes the `.blend` |
 | `render_l66.py`, `film_l66.py`, `drawings_l66.py`, `export_l66.py` | stills, walkthrough, plan and sections, runtime GLBs |
 | `library/library.v1.json` | shared versioned index: every file with SHA-256, for Spatial and Worlds |
 | `library/pack.json` | the same models as a study pack in the contract of `twin/asset-preflight.mjs` |
 | `library/lemuria-signature-estate/` | LOD 0, LOD 1, collision, navigation (one anchor per room) |
-| `drawings/`, `renders/` | PDF set at 1:100, review-size stills |
+| not here | the `.blend` master, textured GLB, drawing PDF (1:100), 17 stills and the film. `production/INTEGRATION.md` keeps these private; the owner has them and `library/library.v1.json` lists their hashes |
 | `runtime-check-l66.json`, `test_l66.py` | measured results and tests |
 
 ## Rebuild
@@ -40,13 +40,27 @@ The ground, skyline and trees in the pictures are the mapped Black Mountain terr
 
 A rebuild was compared: the runtime GLBs, navigation and colliders came out byte-identical. The `.blend` hash differs each time.
 
+## Versions
+
+* **1.0.0**, commit `b505190`: as drawn.
+* **1.1.0**: owner's revisions R1 and R2, open basins. Use this one; the drawing PDF that 1.0.0 carried in this public folder is withdrawn to private storage.
+
+## Owner's revisions, 2026-12-23 (`revisions_l66.py`)
+
+* **R1, garden doors.** Window W42 is now a 2.4 m pair of glazed doors (D42) with sidelights, in line with the front gate. The axis can be walked from the forecourt to the great room. The gate's second sofa and its bench moved out of the way.
+* **R2, guest suite 1.** The wardrobe moved from in front of window W59 to the wall beside it.
+
+The L61 drawings and contract are unchanged; L06 may want to carry both into the next drawing issue. D42 has no roof over its garden side beyond the drawn eaves.
+
 ## For review
 
-* **Axis.** The gate meets the garden with fixed window W42, so the ceremonial axis is a view, not a walk. Garden doors at W42 would open it. Built as drawn.
 * **Wellness.** The pool and plunge rectangles overlap by 0.10 m in the drawings. L66 trims the plunge.
-* **Guest suite 1.** The wardrobe stands 0.72 m in front of window W59. Built as drawn.
 * **Sections A to C** come from the model; no structure is designed.
+
+## Which model each picture shows
+
+The review of the 4K stills found the ground sheet lying over the indoor pool. It is now cut open at all four waters, and `test_water_shows_its_basin` guards it. Five stills without water (INT 01, INT 02, INT 09, EXT 01 dusk, EXT 02) and film frames 1 to 230 come from the master just before that fix (`b2c9e79f...`). The two masters were rendered at the still cameras with the same seed and compared: those five views differ only by scattered sampling noise. Each still's row in `library/library.v1.json` names its own master.
 
 ## Not done
 
-8K stills, walking tests inside Lemuria Worlds itself, placement on the map, engineering of any kind. The other founding estates are in the L66-02 lane.
+8K stills (seven stills are 3840 x 2160, ten are 2560 x 1440, the 18.9 s film is 960 x 540), walking tests inside Lemuria Worlds itself, placement on the map, engineering of any kind. The other founding estates are in the L66-02 lane.

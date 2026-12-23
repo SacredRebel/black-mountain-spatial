@@ -24,8 +24,8 @@ const [a, b, c] = [await file(`${id}.glb`, 'lod-0'), await file(`${id}-mobile.gl
 const nav = JSON.parse(await readFile(join(dir, 'navigation.json'), 'utf8')), physics = createStudyCollision(c.scene);
 for (const n of nav.anchors) physics.place(n.position);                    // throws when an anchor has no floor or is obstructed
 const walker = new Vector3(0, -.06, 48);                                    // walk the ceremonial axis with the real controller
-for (let i = 0; i < 400; i++) physics.move(walker, 0, -.1);
-const catalog = {schema: 1, pack_id: 'lemuria-masterworks', assets: [{id, version: '1.0.0', authority: 'proposal', placement: null, units: 'm', axes: 'gltf-y-up', source_sha256: sha(await readFile(join(dir, nav.build_source))),
+for (let i = 0; i < 580; i++) physics.move(walker, 0, -.1);
+const catalog = {schema: 1, pack_id: 'lemuria-masterworks', assets: [{id, version: '1.1.0', authority: 'proposal', placement: null, units: 'm', axes: 'gltf-y-up', source_sha256: sha(await readFile(join(dir, nav.build_source))),
   material_refs: [], navigation_anchors: nav.anchors.map(n => ({id: n.id, position_m: n.position})), lods: [{level: 0, ...a.entry}, {level: 1, ...b.entry}], collision: c.entry}]};
 validateCatalog(catalog, 'lemuria-masterworks');
 const pack = {schema: 1, id: 'lemuria-masterworks', name: 'Lemuria architectural masterworks', authority: 'synthetic', frame: 'local-metres',

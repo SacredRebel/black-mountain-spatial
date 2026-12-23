@@ -6,7 +6,8 @@ import pytest
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]; KEY = "lemuria-signature-estate"
 sys.path[:0] = [str(HERE), str(ROOT / "production")]
 J = lambda p: json.loads(Path(p).read_text())
-D = J(HERE.parent / f"l61/production/{KEY}/production-l61.json"); DEV = J(HERE / "design-development-l66.json"); LIB = J(HERE / "library/library.v1.json"); PACK = J(HERE / "library/pack.json"); PLACE = J(HERE / f"library/{KEY}.placement.json")
+import revisions_l66 as RV  # noqa: E402
+D = RV.apply(J(HERE.parent / f"l61/production/{KEY}/production-l61.json")); DEV = J(HERE / "design-development-l66.json"); LIB = J(HERE / "library/library.v1.json"); PACK = J(HERE / "library/pack.json"); PLACE = J(HERE / f"library/{KEY}.placement.json")
 
 
 def test_only_l66_changed():
@@ -18,7 +19,7 @@ def test_labels_and_no_placement():
     a = LIB["assets"][0]
     assert a["class"] == "reconstruction" and "not the L08 original" in a["class_note"]
     assert "Not surveyed, engineered, approved, placed or permitted" in a["status"] and PLACE["placement"] is None and PACK["architecture"]["assets"][0]["placement"] is None
-    assert DEV["changed_from_drawings"] and DEV["review_for_L06"]
+    assert DEV["changed_from_drawings"]; assert any("R1" in str(c) for c in DEV["changed_from_drawings"]) and any("R2" in str(c) for c in DEV["changed_from_drawings"])
 
 
 @pytest.fixture(scope="module")
@@ -74,7 +75,10 @@ def test_files_match_the_library():
     for f in LIB["assets"][0]["files"]: assert hashlib.sha256((Path(root) / f["path"]).read_bytes()).hexdigest() == f["sha256"], f["path"]
     F = {f["role"]: f["sha256"] for f in LIB["assets"][0]["files"]}; a = PACK["architecture"]["assets"][0]
     assert [l["sha256"] for l in a["lods"]] == [F["runtime-lod-0"], F["runtime-lod-1"]] and a["collision"]["sha256"] == F["runtime-collision"]
-    assert {f["master_sha256"] for f in LIB["assets"][0]["files"] if f["role"] == "still"} <= {F["editable-master"]}      # every still comes from this very master
+    # every still comes from this very master, except five dry views kept from the one before it: that differs only by the ground sheet inside the pools
+    before = {"int-01-great-room-day", "int-02-dining-day", "int-09-gate-pavilion-day", "ext-01-gate-and-forecourt-dusk", "ext-02-ceremonial-garden-golden"}
+    for f in LIB["assets"][0]["files"]:
+        if f["role"] == "still": assert f["master_sha256"] == F["editable-master"] or (Path(f["path"]).stem in before and f["master_sha256"] == "b2c9e79ff61863d2cb14c1f00543ea23f1b69864893ee6382005edfe25b827e0"), f["path"]
 
 
 def test_runtime_glbs_are_valid():
@@ -105,3 +109,32 @@ def test_no_horizontal_faces_share_a_plane(scene):
             if b[0] - a[0] > .0001: break
             if ins(b[2], mid(a[2])) or ins(a[2], mid(b[2])): bad.add((a[1], b[1], round(a[0], 4)))
     assert not bad
+
+
+def test_owner_revisions(scene):
+    """R1: the ceremonial axis is walkable from the forecourt to the great room door. R2: nothing stands in front of W59."""
+    for o in scene.data.objects:
+        if o.type == "MESH" and o.name.startswith(("FURN", "L66")) and "rug" not in o.name:
+            v = [o.matrix_world @ p.co for p in o.data.vertices]; x0, x1, y0, y1 = min(p.x for p in v), max(p.x for p in v), min(p.y for p in v), max(p.y for p in v)
+            assert not (x1 > -1.1 and x0 < 1.1 and y1 > -24.2 and y0 < -20.4), ("on the axis", o.name)
+            assert not (x1 > 17.45 and x0 < 19.85 and y1 > -2.4 and y0 < -1.4 and max(p.z for p in v) > .5), ("in front of W59", o.name)
+
+
+def test_the_axis_can_be_walked():
+    z = J(HERE / "runtime-check-l66.json")["axis_walk_stops_at"]; assert abs(z[0]) < .3 and z[2] < -5          # glTF z: past the entry (y 2.7 to 4.7) into the great room
+
+
+def test_water_shows_its_basin(scene):
+    """Seen from above, every pool is water first and its own basin next: no lawn, terrain or paving over or under the surface."""
+    dg, n = scene.context.evaluated_depsgraph_get(), 0
+    for o in scene.data.objects:
+        if not o.name.startswith("WATER") or o.name.endswith("basin"): continue
+        v = [o.matrix_world @ p.co for p in o.data.vertices]; x0, x1, y0, y1, z = min(p.x for p in v), max(p.x for p in v), min(p.y for p in v), max(p.y for p in v), v[0].z; n += 1
+        for fx in (.2, .5, .8):
+            for fy in (.2, .5, .8):
+                hit, c = [], z + .3
+                while len(hit) < 2:
+                    ok, l, _, _, h, _ = scene.context.scene.ray_cast(dg, (x0 + fx * (x1 - x0), y0 + fy * (y1 - y0), c), (0, 0, -1)); assert ok, o.name
+                    hit.append(h.name); c = l.z - .001
+                assert hit[0] == o.name and hit[1].lower().startswith(("basin", "water")) and hit[1] != o.name, (o.name, hit)
+    assert n == 4

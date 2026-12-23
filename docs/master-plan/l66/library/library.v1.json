@@ -6,7 +6,7 @@
   {
    "id": "lemuria-signature-estate",
    "name": "Lemuria Signature Estate",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "identity": "bm-l60/estate/lemuria-signature-estate",
    "class": "reconstruction",
    "class_note": "Rebuilt from the founder-approved L60/L61 drawings. It is not the L08 original: no original .blend, GLB or render of this estate has been found.",
@@ -90,6 +90,21 @@
      "element": "nightstands in LS-GS3",
      "drawing": "stand apart from the bed",
      "l66": "one on each side of the bed"
+    },
+    {
+     "element": "R1 window W42, gate pavilion to ceremonial garden",
+     "drawing": "fixed window 3.6 x 2.7 m; the axis was a view only",
+     "l66": "same opening: a 2.4 x 2.7 m pair of glazed garden doors (D42) in line with the front gate, with a 0.6 m sidelight on each side; the axis can be walked"
+    },
+    {
+     "element": "R1 sofa 2 and bench 8 in the gate pavilion",
+     "drawing": "stood in the way of the new doors",
+     "l66": "sofa faces sofa 5 across the rug, bench stands on the south wall; 2.4 m clear on the axis"
+    },
+    {
+     "element": "R2 wardrobe in guest suite 1",
+     "drawing": "0.72 m in front of window W59",
+     "l66": "on the south wall beside the window, which is now clear"
     }
    ],
    "status": "Concept design. Reconstruction from the L60/L61 drawings with L66 design development. Not surveyed, engineered, approved, placed or permitted.",
@@ -102,76 +117,320 @@
     "lemuria-worlds": "same GLBs through GLTFLoader (Y up, metres, front +Z); collision and navigation.json carry floors, walls and one anchor per room. Generate or fetch at build time: that repository takes no binaries"
    },
    "storage": {
-    "in_git": "library/lemuria-signature-estate/ holds lod-0, lod-1, collision and navigation; drawings/ the PDF set; renders/ review JPGs",
-    "not_in_git": "the .blend master, textured GLB, 4K PNG stills and film (production/INTEGRATION.md keeps private binaries out). They go to the owner and must match these hashes. The master rebuilds with one command, see README-L66.md",
+    "in_git": "library/lemuria-signature-estate/ holds lod-0, lod-1, collision and navigation",
+    "not_in_git": "the .blend master, textured GLB, PNG stills, film and drawings (production/INTEGRATION.md keeps private binaries out). They go to the owner and must match these hashes. The master rebuilds with one command, see README-L66.md",
     "fetch_for_worlds": "https://raw.githubusercontent.com/SacredRebel/black-mountain-spatial/<commit>/docs/master-plan/l66/library/lemuria-signature-estate/<file>, pinned to a commit and checked against sha256 at build time"
    },
    "files": [
     {
      "role": "runtime-collision",
      "path": "delivery/lemuria-signature-estate/lemuria-signature-estate-collision.glb",
-     "bytes": 179240,
-     "sha256": "d94fa9bcc23660e73bc41158f9cf64c41dbd6c488b7cdc102f7ca96016b3281a"
+     "bytes": 179888,
+     "sha256": "ff4c48a104927439244b27d6aa25e06c0683df4efb939af454e6b8dbd0911880"
     },
     {
      "role": "runtime-lod-1",
      "path": "delivery/lemuria-signature-estate/lemuria-signature-estate-mobile.glb",
-     "bytes": 6646340,
-     "sha256": "31b925a104478ca85891e3aaf91dbb059a4a189435a820c8a97cf7635afc90c8"
+     "bytes": 6667452,
+     "sha256": "3b60f1f13869a50877f497b96cd2ae9012d0c0622570e765873757dfa9bb9590"
     },
     {
      "role": "runtime-textured",
      "path": "delivery/lemuria-signature-estate/lemuria-signature-estate-textured.glb",
-     "bytes": 33270836,
-     "sha256": "a01cc82830137083b674adfb3cfe7ca23bdab39af834f5994aa83724d8b14700"
+     "bytes": 33294520,
+     "sha256": "06812ef5fc1037e94a808e9a7adfccdacc1dd74f6e9425c07a80ce90553eb35f"
     },
     {
      "role": "runtime-lod-0",
      "path": "delivery/lemuria-signature-estate/lemuria-signature-estate.glb",
-     "bytes": 23742216,
-     "sha256": "7e1826121deb69e76073ee2db4f5eb942d8b8a9d9c49dff855eb12f09906d7a5"
+     "bytes": 23763328,
+     "sha256": "936b37242139fbf723e7ef2c7eb5ffa856097225fb7b04a1ec731e940f2855fa"
     },
     {
      "role": "runtime-navigation",
      "path": "delivery/lemuria-signature-estate/navigation.json",
      "bytes": 4462,
-     "sha256": "8667abe47000630f2b694144ca6c5e23753559d5e88ecbbdcab330b55d2ea20a"
+     "sha256": "427e22242abc44090cda3b883822978298bacd19e59f72787644207f24b73b64"
     },
     {
      "role": "drawing",
      "path": "drawings/A-101-floor-plan.svg",
-     "bytes": 1540737,
-     "sha256": "cf6985b1a11092f19d2cabb7274c62399c369d932214094123c9cefbf2125193"
+     "bytes": 1543655,
+     "sha256": "9965dee9bbf5349fcdf8bee96709fce33b64ee7f6def599fe071efe114966347"
     },
     {
      "role": "drawing",
      "path": "drawings/A-301-section.svg",
-     "bytes": 143862,
-     "sha256": "818528121d1d4f478dd3f7a36de7e246bd566244eaf04e58bfd11ef304bdde19"
+     "bytes": 143852,
+     "sha256": "56c94f8920672607917fc0eb55e5d7a767dcef4fb8f3525a809e7d81167e1a51"
     },
     {
      "role": "drawing",
      "path": "drawings/A-302-section.svg",
-     "bytes": 135517,
-     "sha256": "14108342853354ec3d6b8c0dc167c0ba6d1934a73a5d1bfaca18f21991d12a32"
+     "bytes": 135381,
+     "sha256": "174a163024459077b52f5dd694119a186c77dc338e9d4661e4507ee701e77340"
     },
     {
      "role": "drawing",
      "path": "drawings/A-303-section.svg",
-     "bytes": 119365,
-     "sha256": "57106b784a320952bad036c8d26ca8b3d81a8669b4fe7a60e22a5ef95eae6efa"
+     "bytes": 119317,
+     "sha256": "8f7198dfa063b135365180d2ae5ecdec8d9d9ce07af1ef6af9dc4d9d3793f9ea"
     },
     {
      "role": "drawing-set",
      "path": "drawings/lemuria-signature-estate-drawings-L66.pdf",
-     "bytes": 1510316,
-     "sha256": "0c1c7887de2406131264ef8e21125b452a00c40919c8656b9e890e80f565358d"
+     "bytes": 1512349,
+     "sha256": "4e21deadf853d346d115bea86cc3d8cc37509311db79e6992ab1715cf47f5c27"
+    },
+    {
+     "role": "film",
+     "path": "film/lemuria-signature-estate-walkthrough-l66.mp4",
+     "bytes": 12098664,
+     "sha256": "7b440cdff61676d01a668d41b77a4b99a1fed1bd3856dc94b04ee1d7ef101fc5"
     },
     {
      "role": "editable-master",
      "path": "lemuria-signature-estate-l66.blend",
-     "bytes": 59878402,
-     "sha256": "228f0ed780a22d3d6f25c64a45022b43c7086cdf236343d1c36d3b9965f17816"
+     "bytes": 59928680,
+     "sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/ext-01-gate-and-forecourt-dusk.png",
+     "bytes": 8787844,
+     "sha256": "a6696c9fc6e8444073a04f4888539e29fd9cd2514d7fc3c7ed96b8c33e0c4379",
+     "resolution": [
+      3840,
+      2160
+     ],
+     "samples_max": 24,
+     "light": "dusk",
+     "camera": "CAM EXT 01 gate and forecourt",
+     "master_sha256": "b2c9e79ff61863d2cb14c1f00543ea23f1b69864893ee6382005edfe25b827e0"
+    },
+    {
+     "role": "still",
+     "path": "stills/ext-01-gate-and-forecourt-golden.png",
+     "bytes": 4723670,
+     "sha256": "dd1a169e47b4d6b787b8aad2367f1d5dc818db47e2be4b60d7213228e3739b8b",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "samples_max": 24,
+     "light": "golden",
+     "camera": "CAM EXT 01 gate and forecourt",
+     "master_sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/ext-02-ceremonial-garden-golden.png",
+     "bytes": 10218889,
+     "sha256": "dd16be6d1e7356848dd3e38cc97881ec3264ca77a30491a1f050560157fd23fb",
+     "resolution": [
+      3840,
+      2160
+     ],
+     "samples_max": 24,
+     "light": "golden",
+     "camera": "CAM EXT 02 ceremonial garden",
+     "master_sha256": "b2c9e79ff61863d2cb14c1f00543ea23f1b69864893ee6382005edfe25b827e0"
+    },
+    {
+     "role": "still",
+     "path": "stills/ext-03-aerial-south-west-golden.png",
+     "bytes": 15516186,
+     "sha256": "036a858e90f31e08969f7dfe95d891c7ac9547ec70236f0eaf34270c56f8d1b0",
+     "resolution": [
+      3840,
+      2160
+     ],
+     "samples_max": 24,
+     "light": "golden",
+     "camera": "CAM EXT 03 aerial south-west",
+     "master_sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/ext-04-wellness-court-golden.png",
+     "bytes": 4186404,
+     "sha256": "39cb3fa0fac93ce4a991c6eb3a639b390f48a7f1d146873090b2076cd9430b99",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "samples_max": 24,
+     "light": "golden",
+     "camera": "CAM EXT 04 wellness court",
+     "master_sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/ext-05-emerald-garden-and-great-room-golden.png",
+     "bytes": 4939609,
+     "sha256": "bf45d281a7e114f1f58a525f4398cafce9516d371e3b43c822668e2ebbc84728",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "samples_max": 24,
+     "light": "golden",
+     "camera": "CAM EXT 05 emerald garden and great room",
+     "master_sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/ext-06-kitchen-garden-golden.png",
+     "bytes": 5533709,
+     "sha256": "01b3277dbe86f35c832edc31b973bc05d9f119bc7311f31f029d0239e5689b50",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "samples_max": 24,
+     "light": "golden",
+     "camera": "CAM EXT 06 kitchen garden",
+     "master_sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/ext-07-aerial-north-east-golden.png",
+     "bytes": 6803796,
+     "sha256": "18d136391e3391e170d4cf0c75ba53812b9bed9c621aa7621fc0a2e44e46265b",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "samples_max": 24,
+     "light": "golden",
+     "camera": "CAM EXT 07 aerial north-east",
+     "master_sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/int-01-great-room-day.png",
+     "bytes": 10147204,
+     "sha256": "f8a44a0f657053b37229d4d20d6fc8653a819171de077f102ae990a260773f47",
+     "resolution": [
+      3840,
+      2160
+     ],
+     "samples_max": 24,
+     "light": "day",
+     "camera": "CAM INT 01 great room",
+     "master_sha256": "b2c9e79ff61863d2cb14c1f00543ea23f1b69864893ee6382005edfe25b827e0"
+    },
+    {
+     "role": "still",
+     "path": "stills/int-02-dining-day.png",
+     "bytes": 10746313,
+     "sha256": "a0b704e217252e3e89510f6ea5ab4c638333a6f8066791ec12f6739b6caf1562",
+     "resolution": [
+      3840,
+      2160
+     ],
+     "samples_max": 24,
+     "light": "day",
+     "camera": "CAM INT 02 dining",
+     "master_sha256": "b2c9e79ff61863d2cb14c1f00543ea23f1b69864893ee6382005edfe25b827e0"
+    },
+    {
+     "role": "still",
+     "path": "stills/int-03-kitchen-day.png",
+     "bytes": 4284304,
+     "sha256": "e1448e9bf54768f46229be4a13f2a3047f8ffe2c678fc1ef1d7f6a2b4951bdfc",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "samples_max": 24,
+     "light": "day",
+     "camera": "CAM INT 03 kitchen",
+     "master_sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/int-04-wellness-pool-day.png",
+     "bytes": 10709953,
+     "sha256": "7b3cf60c0222ca6773f10c3d680044303e7a3d1ecf622dabb4fcdeeafd271bce",
+     "resolution": [
+      3840,
+      2160
+     ],
+     "samples_max": 24,
+     "light": "day",
+     "camera": "CAM INT 04 wellness pool",
+     "master_sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/int-05-primary-suite-day.png",
+     "bytes": 4803980,
+     "sha256": "ba8dfe5505b515be673fdc1d75e962b364df4b2755c1de578622bc37d066cfaf",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "samples_max": 24,
+     "light": "day",
+     "camera": "CAM INT 05 primary suite",
+     "master_sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/int-06-library-day.png",
+     "bytes": 4294759,
+     "sha256": "68cd7796dfc89b0e242aa84251c5da0c876e0ce0030986f354ad4eb8dcc11c05",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "samples_max": 24,
+     "light": "day",
+     "camera": "CAM INT 06 library",
+     "master_sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/int-07-axial-gallery-day.png",
+     "bytes": 4665297,
+     "sha256": "d78d862180cfd51be155935f348dca72aaf6c858291774335a97bfc81945cd09",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "samples_max": 24,
+     "light": "day",
+     "camera": "CAM INT 07 axial gallery",
+     "master_sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/int-08-primary-bath-day.png",
+     "bytes": 4028982,
+     "sha256": "f45b0de010d51515e3e9821249a9a3e125677c90472a6ed16123dbf1b7dd94cc",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "samples_max": 24,
+     "light": "day",
+     "camera": "CAM INT 08 primary bath",
+     "master_sha256": "0dfd2362c1378a9ac2a06c8a64e2088a1207aba7eaca1ed5bf028e77ad0c043b"
+    },
+    {
+     "role": "still",
+     "path": "stills/int-09-gate-pavilion-day.png",
+     "bytes": 10018819,
+     "sha256": "3cb57c29f87e61772329693856e71ee588161a3f8143ef41cfb5c3e535bc4700",
+     "resolution": [
+      3840,
+      2160
+     ],
+     "samples_max": 24,
+     "light": "day",
+     "camera": "CAM INT 09 gate pavilion",
+     "master_sha256": "b2c9e79ff61863d2cb14c1f00543ea23f1b69864893ee6382005edfe25b827e0"
     }
    ]
   }

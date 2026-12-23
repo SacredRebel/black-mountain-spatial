@@ -23,6 +23,7 @@ import numpy as np  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 from PIL import Image  # noqa: E402
 
+import revisions_l66 as RV  # noqa: E402
 import kit_l66 as K  # noqa: E402
 import plants_l66 as PL  # noqa: E402
 from kit_l66 import Part, coll  # noqa: E402
@@ -50,7 +51,7 @@ def inside(poly, x, y):
 
 class Estate:
     def __init__(self):
-        self.d = json.loads(SRC.read_text())
+        self.d = RV.apply(json.loads(SRC.read_text()))
         self.land = json.loads(LAND.read_text())
         self.items = self.d["envelope"]["roof"]["items"]
         self.poly = {r["id"]: r["poly_m"] for r in self.d["floors"][0]["rooms"]}
@@ -89,7 +90,7 @@ class Estate:
     def walls(self):
         W, great = self.d["walls"], next(i for i in self.items if i["id"] == "R-GREAT")
         cap = great["fascia_from"]
-        openings = [o for o in self.d["openings"] if o["type"] != "skylight"]
+        openings = self.d["wall_holes"]
         for k, w in enumerate(W):
             a, b, t = Vector(w["a"]), Vector(w["b"]), self.thickness(w)
             L = (b - a).length
@@ -149,9 +150,10 @@ class Estate:
             o.obj(f"WALL {k:03d} {w['type']} {'+'.join(w['rooms'])}", self.C["Walls"], props={"l61_wall": k, "thickness_m": t})
             spans, x = [], s0
             for s, op in sorted(mine, key=lambda q: q[0]):
-                if op["type"] == "door":
-                    spans.append((x, s - op["width_m"] / 2))
-                    x = s + op["width_m"] / 2
+                if op["type"] == "door" or op.get("door_m"):
+                    hw = op.get("door_m", op["width_m"]) / 2
+                    spans.append((x, s - hw))
+                    x = s + hw
             spans.append((x, s1))
             for x0, x1 in spans:
                 if x1 - x0 > .02:
@@ -282,7 +284,7 @@ class Estate:
 
     # ---- windows and doors
     def openings(self):
-        swing = {"D29", "D30", "D31", "D25", "D26", "D27", "D28", "D03", "D04"}
+        swing = {"D42", "D29", "D30", "D31", "D25", "D26", "D27", "D28", "D03", "D04"}
         for o in self.d["openings"]:
             if o["type"] == "skylight":
                 continue
@@ -330,7 +332,7 @@ class Estate:
             self.door_state[o["id"]] = "open" if openit else "closed"
             for i in range(leaves):
                 D = Part()
-                glazed = o["id"] in ("D32", "D34", "D31") or (o["between"][0].startswith("LS-LINK") or o["between"][1].startswith("LS-LINK"))
+                glazed = o["id"] in ("D32", "D34", "D31", "D42") or (o["between"][0].startswith("LS-LINK") or o["between"][1].startswith("LS-LINK"))
                 a, b, tk = 0, lw - .004, .05
                 if glazed:
                     for lo, hh in (((a, -tk / 2, .01), (a + .07, tk / 2, h)), ((b - .07, -tk / 2, .01), (b, tk / 2, h)), ((a + .07, -tk / 2, .01), (b - .07, tk / 2, .20)), ((a + .07, -tk / 2, h - .08), (b - .07, tk / 2, h))):
@@ -348,7 +350,7 @@ class Estate:
                             D.tube(path, .007, "brushed-bronze", 6)
                 for side in (-1, 1):                                      # pull
                     y = side * (tk / 2 + .04)
-                    x, zz, l = b - .055, 1.05, (.45 if o["id"] in ("D30", "D29", "D31", "D32") else .10)
+                    x, zz, l = b - .055, 1.05, (.45 if o["id"] in ("D30", "D29", "D31", "D32", "D42") else .10)
                     D.tube([(x, y, zz - l), (x, y, zz + l)], .010, "brushed-bronze", 8)
                     for e in (-l * .8, l * .8):
                         D.tube([(x, 0, zz + e), (x, y, zz + e)], .006, "brushed-bronze", 6)
@@ -476,10 +478,8 @@ class Estate:
             if k == "planter":
                 self.pot_plant(((x0 + x1) / 2, (y0 + y1) / 2, h - .05), self.C[r])
         self.additions()
-        for f in items:
-            if f["id"].startswith("LS-GS1:wardrobe"):
-                REVIEW.append("LS-GS1 wardrobe stands 0.72 m in front of window W59 in the drawings; built as drawn, please review the layout")
-        REVIEW.append("The ceremonial axis is a view line, not a walk: the gate pavilion meets the garden with fixed window W42, so visitors go round through a gallery (D21 or D22). Built as drawn; a pair of garden doors at W42 would open the axis")
+        for c in RV.LOG:
+            change(*c)
         self.items_now = items
 
     def pot_plant(self, p, c, r=.34, h=.95, seed=3):
@@ -757,7 +757,6 @@ class Estate:
         gx, gy = np.r_[0, (R * np.cos(TH)).ravel()], np.r_[0, (R * np.sin(TH)).ravel()]
         gx, gy = np.clip(gx + X, 5, 6250) - X, np.clip(gy + Y, 5, 4668) - Y
         V = np.c_[gx, gy, z(gx, gy)]
-        # the house and its courts stand in a hole of the ground sheet, so nothing pokes through a floor
         F = [(0, 1 + j, 1 + (j + 1) % A) for j in range(A)]
         n = len(r) - 1
         F += [(1 + i * A + j, 1 + (i + 1) * A + j, 1 + (i + 1) * A + (j + 1) % A, 1 + i * A + (j + 1) % A) for i in range(n - 1) for j in range(A)]
@@ -773,6 +772,7 @@ class Estate:
         mu.data.foreach_set("uv", np.c_[(V[li][:, 0] + X) / T["width"], (V[li][:, 1] + Y) / T["height"]].astype(np.float32).ravel())
         o = bpy.data.objects.new("GROUND Black Mountain (USGS 3DEP 10 m)", me)
         self.C["Site context"].objects.link(o)
+        self.ground_mesh = me
         g = K.material("grass-ground").copy()
         g.name = "ground recorded colour"
         nt = g.node_tree
@@ -871,6 +871,31 @@ class Estate:
             A.flat([[(x0, y0), (x1, y0), (x1, y1), (x0, y1)], *[[(max(a, x0) , max(b, y0)), (min(c, x1), max(b, y0)), (min(c, x1), min(d, y1)), (max(a, x0), min(d, y1))] for a, b, c, d in wet]], -.12, -.050 - .0008 * k, ("dg",) * 3)          # overlapping aprons never share a plane
         A.obj("APRON zone 0, 1.5 m stabilised granite", self.C["L Paving"])
 
+    def open_ground_at_water(self):
+        """Cut the ground sheet away inside every basin, indoors and out: water shows its basin, not a lawn just under or over the surface."""
+        import bmesh
+        bm = bmesh.new()
+        bm.from_mesh(self.ground_mesh)
+        for o in [o for o in bpy.data.objects if o.name.startswith("WATER") and not o.name.endswith("basin")]:
+            v = [(o.matrix_world @ q.co) for q in o.data.vertices]
+            x0, x1, y0, y1 = min(q.x for q in v) - .03, max(q.x for q in v) + .03, min(q.y for q in v) - .03, max(q.y for q in v) + .03
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            if len(v) > 12:                                               # a bowl
+                P = [(cx + (x1 - x0) / 2 * math.cos(t), cy + (y1 - y0) / 2 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 16, endpoint=False)]
+            else:
+                P = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+            def near():
+                return [f for f in bm.faces if min(q.co.x for q in f.verts) < x1 and max(q.co.x for q in f.verts) > x0 and min(q.co.y for q in f.verts) < y1 and max(q.co.y for q in f.verts) > y0]
+            for a, b in zip(P, P[1:] + P[:1]):
+                fs = near()
+                bmesh.ops.bisect_plane(bm, geom=fs + list({e for f in fs for e in f.edges}) + list({q for f in fs for q in f.verts}), dist=1e-5, plane_co=(*a, 0), plane_no=(b[1] - a[1], a[0] - b[0], 0))
+            gone = [f for f in near() if inside(P, *f.calc_center_median()[:2])]
+            assert gone, o.name
+            bmesh.ops.delete(bm, geom=gone, context="FACES")
+        bm.to_mesh(self.ground_mesh)
+        bm.free()
+
     # ---- light and cameras
     def lights(self):
         L = self.C["Lights"]
@@ -912,7 +937,7 @@ class Estate:
              ("EXT 07 aerial north-east", (46, 62, 30), (0, 2, 0), 34), ("INT 01 great room", (-5.3, 10.75, 1.5), (3.9, 5.6, 1.95), 17), ("INT 02 dining", (2.5, 14.35, 1.55), (4.9, 20.4, 1.35), 19),
              ("INT 03 kitchen", (-3.0, 14.2, 1.55), (.5, 20.3, 1.45), 18), ("INT 04 wellness pool", (-15.8, 6.0, 1.55), (-20.6, -1.8, .75), 18), ("INT 05 primary suite", (-15.9, 16.4, 1.5), (-20.4, 21.2, 1.15), 18),
              ("INT 06 library", (21.3, 9.1, 1.5), (15.6, 12.9, 1.35), 19), ("INT 07 axial gallery", (-5.25, -20.2, 1.55), (-5.25, 0, 1.6), 26), ("INT 08 primary bath", (-20.1, 15.45, 1.5), (-19.75, 10.0, 1.0), 17),
-             ("INT 09 gate pavilion", (5.4, -23.4, 1.5), (-4.4, -21.3, 1.35), 18)]
+             ("INT 09 gate pavilion", (0, -23.75, 1.55), (0, 0, 1.75), 19)]
         for n, a, b, l in V:
             cams.make_camera("CAM " + n, a, b, l, self.C["Cameras"], two_point="aerial" not in n, clip_end=9000)
         bpy.context.scene.camera = bpy.data.objects["CAM EXT 01 gate and forecourt"]
@@ -926,7 +951,7 @@ def main(out, tex):
     s = bpy.context.scene
     s.unit_settings.system, s.unit_settings.scale_length = "METRIC", 1
     e = Estate()
-    for step in (e.floors_ceilings, e.walls, e.roofs, e.openings, e.furniture, e.landscape, e.terrain, e.meadow, e.lights, e.cameras):
+    for step in (e.floors_ceilings, e.walls, e.roofs, e.openings, e.furniture, e.landscape, e.terrain, e.meadow, e.open_ground_at_water, e.lights, e.cameras):
         step()
         print("built", step.__name__, len(bpy.data.objects), flush=True)
     sys.path.insert(0, str(ROOT / "production"))
