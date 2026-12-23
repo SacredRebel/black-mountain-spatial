@@ -10,6 +10,6 @@ Every page this repository serves, where it goes, and whether its old address st
 | L61 review | `/docs/master-plan/l61/review/` | review record for the architect; not linked from the map | yes, unchanged |
 | L63 review | `/docs/master-plan/l63/review/` | review record for the architect; not linked from the map | yes, unchanged |
 
-Pages in this repository: 5 before M1, 5 after. M1 to M5 added none.
+Pages in this repository: 5 before M1, 5 after. M1 to M6 added none.
 
 M5: the map's own links (one page, many ways in): `?scenario=today|vision`, `?worlds=<Worlds page>`, `?open=places|layers|about` with `&kind=`, plus the kept `?place=`, `?building=…&scenario=…`, `?portal=`, `?look=`. Full list in [M5.md](M5.md).
