@@ -40,7 +40,7 @@ body.in-study #study-ui{bottom:14px;max-height:calc(100% - 128px);overflow:auto}
 #study-ui p{margin:6px 0 0}
 #study-ui select{width:100%}
 #credit{position:fixed;right:12px;bottom:6px;z-index:3;color:#fff;font-size:11px;opacity:.9;text-shadow:0 0 3px #000;pointer-events:none;max-width:calc(50% - 196px);text-align:right}
-body.in-study :is(#credit,#mini,#right,#top,#scen,#notice,#bottom){visibility:hidden}
+body.in-study :is(#credit,#mini,#right,#top,#scen,#notice,#bottom,#pcard){visibility:hidden}
 #study-ui a{color:var(--gold)}
 #study-ui [hidden]{display:none}
 @media(max-width:760px){#study-ui{bottom:134px;width:min(244px,calc(100% - 24px))}}
@@ -51,6 +51,12 @@ body.in-study :is(#credit,#mini,#right,#top,#scen,#notice,#bottom){visibility:hi
   <button class="pill" id="aboutBtn" type="button" aria-expanded="false" aria-controls="right" title="About this map"><b>Black Mountain Ranch</b><span class="tag">Proposal</span><span class="sr-only">: not surveyed, not entitled. About this map</span></button>
 </header>
 <nav id="scen" aria-label="Today or Vision"></nav>
+<section id="pcard" class="panel" aria-labelledby="pcard-t" hidden>
+  <div id="pcard-pic" class="pic" aria-hidden="true"></div>
+  <div class="body"><h2 id="pcard-t"></h2><p id="pcard-line" class="small"></p><span id="pcard-tag" class="tag">Concept · not permitted</span>
+  <div class="row"><button class="btn gold" id="pcard-walk" type="button">Walk in</button><button class="btn" id="pcard-more" type="button">More</button></div></div>
+  <button class="iconbtn" id="pcard-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</section>
 <section id="notice" class="panel" aria-labelledby="notice-t" hidden>
   <h2 id="notice-t">Black Mountain Ranch is a proposal</h2>
   <p class="small">3,380 acres · 63 parcels · Upper Ojai, Ventura County. Mapped ground (USGS 3DEP, county record); displayed structures are concepts. Existing building inventory incomplete.</p>
@@ -127,7 +133,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
   <div class="tabbody" id="b-not" hidden></div>
   <div class="tabbody" id="b-dat" hidden></div>
   <section class="tabbody" id="b-ask" hidden aria-labelledby="guide-title"><h2 id="guide-title">World guide</h2><p class="small">Local answers from the current conceptual snapshot. No connected AI or automatic movement.</p><p id="guide-context" class="small" aria-live="polite"></p><form id="guide-form"><label for="guide-question">Ask about the selected world</label><input id="guide-question" maxlength="200" required placeholder="What is this building?" style="width:100%;background:var(--glass2);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:16px"><button type="submit" class="btn">Ask guide</button></form><p id="guide-answer" role="status" aria-live="polite"></p><label id="guide-choice-label" for="guide-choice" hidden>Matching concepts</label><select id="guide-choice" hidden style="width:100%;background:var(--glass2);min-height:44px"></select><button id="guide-inspect" class="btn" hidden>Inspect concept</button> <button id="guide-view" class="btn" hidden>View from above</button><p class="small"><a href="explore.html" style="color:var(--gold)">Open the accessible explorer or prepare a local proposal</a></p></section>
-  <section class="tabbody" id="b-plc" hidden aria-label="Places"><label for="plc-q" class="sr-only">Find a place, structure or design</label><input id="plc-q" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Find a place, structure or design" class="field"><h3 class="sec">Go to</h3><div id="goto" class="cards" role="list"></div><button class="card wide" id="m-guide" type="button" aria-pressed="false" title="Walk the 1.5 km path from the arrival lot to the ceremonial bench"><canvas width="160" height="96" aria-hidden="true"></canvas><span><b>Guided walk</b><span class="small">Walk the 1.5 km path from the arrival lot to the ceremonial bench</span></span></button><h3 class="sec">All places</h3><label for="plc-kind" class="small">Show</label> <select id="plc-kind" style="background:var(--glass2);border:1px solid var(--line);border-radius:8px;min-height:40px"><option value="">Everything</option><option value="area">Proposed areas</option><option value="viewpoint">Viewpoints</option><option value="landscape">Existing on the land</option><option value="structure">Concept structures</option><option value="design">Designs without a place</option></select><p id="plc-count" class="small" role="status"></p><div id="plc-list"></div><div id="plc-communities"></div></section>
+  <section class="tabbody" id="b-plc" hidden aria-label="Places"><label for="plc-q" class="sr-only">Find a place, structure or design</label><input id="plc-q" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Find a place, structure or design" class="field"><div class="chips" id="kinds" role="group" aria-label="Kind"></div><label for="plc-district" class="sr-only">District</label><select id="plc-district" class="field"><option value="">Every district</option></select><p id="col-count" class="small" role="status">Placing the buildings…</p><div id="col" class="grid"></div><h3 class="sec">Go to</h3><div id="goto" class="cards" role="list"></div><button class="card wide" id="m-guide" type="button" aria-pressed="false" title="Walk the 1.5 km path from the arrival lot to the ceremonial bench"><canvas width="160" height="96" aria-hidden="true"></canvas><span><b>Guided walk</b><span class="small">Walk the 1.5 km path from the arrival lot to the ceremonial bench</span></span></button><details id="plc-more"><summary class="sec">Areas, roads and records</summary><label for="plc-kind" class="small">Show</label> <select id="plc-kind" style="background:var(--glass2);border:1px solid var(--line);border-radius:8px;min-height:40px"><option value="">Everything</option><option value="area">Proposed areas</option><option value="viewpoint">Viewpoints</option><option value="landscape">Existing on the land</option><option value="structure">Concept structures</option><option value="design">Designs without a place</option></select><p id="plc-count" class="small" role="status"></p><div id="plc-list"></div><div id="plc-communities"></div></details></section>
   <section class="tabbody" id="b-lay" hidden aria-label="Layers">
     <h3 class="sec" style="margin-top:4px">The land</h3>
     <div class="seg" role="group" aria-label="How the land is shown"><button class="btn" id="photo" type="button" aria-pressed="false" title="Lay the real aerial photograph on the ground. It is streamed from USGS and not stored here.">Aerial photo</button><button class="btn" id="view-model" type="button" aria-pressed="false" title="The land as modelled: measured trees, ground and water">Model</button><button class="btn" id="view-map" type="button" aria-pressed="false" title="Study colours and lines">Study map</button></div>
@@ -266,6 +272,36 @@ body[data-mode=fly] #m-fly,body:not([data-mode=fly]) #m-walk{display:none}
   #floor{right:8px;bottom:auto;top:116px;flex-wrap:wrap}
   #joy{bottom:120px}
 }
+/* M2: the Places collection and the card over the land */
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px 0 8px;padding-bottom:2px;scrollbar-width:none}
+.chips button{flex:none;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(246,241,227,.06);color:var(--dim);font-weight:700;font-size:13px}
+.chips button[aria-pressed=true]{background:var(--gold);color:#142b28;border-color:var(--gold)}
+#plc-district{margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.18);min-height:44px;transition:transform var(--lm-fast) var(--lm-ease),border-color var(--lm-fast)}
+.item:hover{border-color:var(--gold)}
+.item b{display:block;padding:8px 10px 0;font-size:13px;line-height:1.3}
+.item .small{display:block;padding:2px 10px 10px;font-size:11.5px}
+.pic{position:relative;aspect-ratio:3/2;width:100%;background:#17403a;display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic svg{width:38%;height:38%;fill:none;stroke:rgba(246,241,227,.75);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.pic[data-kind=homes]{background:linear-gradient(160deg,#3c5a45,#1d3b33)}.pic[data-kind=stays]{background:linear-gradient(160deg,#4b5a3a,#223a31)}
+.pic[data-kind=wellness]{background:linear-gradient(160deg,#2f5e5a,#173a37)}.pic[data-kind=sacred]{background:linear-gradient(160deg,#6a5a34,#2d3a2d)}
+.pic[data-kind=civic]{background:linear-gradient(160deg,#4a5257,#20363a)}.pic[data-kind=farm]{background:linear-gradient(160deg,#56603a,#29402c)}
+.pic[data-kind=nature]{background:linear-gradient(160deg,#3a6450,#173a30)}
+.pic .n{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:700;background:rgba(10,32,30,.8);border-radius:999px;padding:1px 7px}
+.grid .dist{grid-column:1/-1;margin:12px 0 0}
+#plc-more{margin-top:14px;border-top:1px solid var(--line)}
+#plc-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}
+#pcard{left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100% - 24px));display:flex;gap:12px;padding:10px;border-radius:22px;z-index:6;animation:sheetIn var(--lm-slow) var(--lm-ease)}
+#pcard[hidden]{display:none}
+#pcard .pic{width:132px;flex:none;border-radius:14px;aspect-ratio:auto;min-height:100px}
+#pcard .body{min-width:0;flex:1;padding-right:34px}
+#pcard h2{font:600 18px/1.2 var(--lm-serif);margin:2px 0 4px}
+#pcard p{margin:0 0 6px}
+#pcard .row{display:flex;gap:8px;margin-top:10px}
+#pcard-x{position:absolute;top:6px;right:6px;width:36px;height:36px;background:transparent;border-color:transparent}
+@media(max-width:760px){#pcard{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:calc(100% - 16px)}#pcard .pic{width:96px}}
 /* on foot the land comes first: the sheet folds away and the dock offers Fly over in Walk's place */
 .walking :is(.btn,#scen button){min-height:44px}
 .walking #prompt{top:auto;bottom:108px;left:calc(50% + 80px);transform:none}
@@ -313,6 +349,7 @@ import {createDaylight,HOURS} from './daylight.mjs';
 import {createNature as createLand,groundMaterial,surroundings} from './nature.mjs';
 import {createAerial,photoGrid,CREDIT} from './aerial.mjs';
 import {landPlaces,searchPlaces,placeFromQuery,loadCommunities} from './destinations.mjs';
+import {buildCollection,filterCollection,districts,lineOf,thumbOf,KINDS} from './collection.mjs';
 const T0 = performance.now();
 {
 const $ = id => document.getElementById(id);
@@ -873,6 +910,7 @@ function applyScenario(i){
   document.querySelectorAll('#scen button').forEach(el=>el.setAttribute('aria-pressed', (+el.dataset.i>0)===(i>0)));
   const s = T.scenarios[i]; $('scenDesc').innerHTML = i===0?`<b>Today.</b> What stands on the land now. ${TODAY_NOTE}`:`<b>${i===SCN.length-1?'Vision':esc(s.name)}.</b> ${i===SCN.length-1?'Everything planned, together on one map.':esc(scenarioTitle(s))+'.'} All of it is concept: siting and approvals are unconfirmed.`;
   regions?.refresh(); placeTrees(); nature.refresh(); showBench(); redrawOverlay(); renderMetrics(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
+  if (typeof onScenarioChange==='function') onScenarioChange();
 }
 // One map, two views: what is here today, and the whole vision. The phases in between are under Numbers.
 $('scen').innerHTML = [[0,'Today'],[SCN.length-1,'Vision']].map(([i,name])=>`<button aria-pressed="false" data-i="${i}" title="${esc(scenarioTitle(T.scenarios[i]))}"><i style="background:${SC_COL[SCN[i]]}"></i>${name}</button>`).join('');
@@ -987,6 +1025,7 @@ function inspectBuilding(b){
 const SHEET_TITLE={tools:'Tools',places:'Places',layers:'Layers',about:'About this map'}, SHEET_BTN={tools:'d-tools',places:'d-places',layers:'d-layers',about:'aboutBtn'};
 let toolTab='ins';
 function openSheet(name, tab){
+  $('pcard').hidden=true;
   const R=$('right'); R.dataset.sheet=name; R.classList.remove('collapsed'); $('sheet-t').textContent=SHEET_TITLE[name];
   if (name==='tools' && tab) toolTab=tab;
   const body={places:'plc',layers:'lay',about:'about'}[name]||toolTab;
@@ -1213,7 +1252,7 @@ async function configureStudies() {
   }
 }
 // on foot the panels fold to buttons; from the air they are as they were
-function foldPanels(on){ closeSheet(); }
+function foldPanels(on){ closeSheet(); $('pcard').hidden=true; }
 const vel={x:0,y:0}; let face=0, phase=0, speed=0, flown=/[?&](building|scenario|destination|community|map-\w+)=/.test(location.search);   // a link that names a place keeps its place
 fly.addEventListener('start', ()=>{ flown=true; });
 function setMode(m){
@@ -1250,6 +1289,51 @@ $('m-walk').onclick = () => { if (mode==='walk') return;
   if (mode==='fly' && !flown && scenIdx>=2) return startWalk(...ARRIVAL);
   const [mx,my]=M(fly.target.x, fly.target.z); startWalk(mode==='fly'?mx:walkPos.x, mode==='fly'?my:walkPos.y); };
 $('m-guide').onclick = () => { if(studySession)leaveStudy();const p=T.walk_route.p; startWalk(p[0][0],p[0][1]); setMode('guide'); guide={i:0,t:0,pace:4.2}; routeYaw=null; };   // the tour's pace; F strolls at 1.6
+
+// ------------------------------------------------------------------ M2: one Places collection, organised by district
+// Everything on the land, from the records the page already holds: twin buildings, placed models and concept sites.
+let COL=[], colKind='', THUMBS=new Set();
+const KIND_GLYPH={homes:'<path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/>', stays:'<path d="M3 18l9-12 9 12z"/><path d="M10 18v-4h4v4"/>', wellness:'<path d="M12 20c-4-3-7-6-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 4-3 7-7 10z"/>', sacred:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/>', civic:'<path d="M4 20h16M6 20V10h12v10M4 10l8-5 8 5"/>', farm:'<path d="M12 20V9M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 11c3 0 5-2 5-5-3 0-5 2-5 5z"/>', nature:'<path d="M12 21v-5M7 16h10l-5-11z"/>'};
+function picHTML(it){ const src=it.model&&THUMBS.has(thumbOf(it.model))?thumbOf(it.model):null;
+  return src?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async">`:`<svg viewBox="0 0 24 24">${KIND_GLYPH[it.kind]||''}</svg>`; }
+const recordOf=id=>T.buildings.find(b=>b.id===id)||placed.find(b=>b.id===id)||concepts.list.find(b=>b.id===id);
+const itemOf=b=>COL.find(it=>it.ids.includes(b.id));
+function renderCollection(){
+  if (!COL.length) return;
+  const found=filterCollection(COL,{query:$('plc-q').value,kind:colKind,district:$('plc-district').value,phase:scenIdx});
+  $('col-count').textContent=found.length?`${fmt(found.length)} ${found.length===1?'place':'places'}${scenIdx===0?' standing today':''}`:(scenIdx===0?'Nothing planned shows in Today. Switch to Vision to see it.':'No place matches.');
+  // one heading per district, every place under it: two taps to any place, three to walk in
+  const byD=new Map(); for (const it of found) (byD.get(it.district)||byD.set(it.district,[]).get(it.district)).push(it);
+  $('col').replaceChildren(...[...byD].sort((a,b)=>a[0].localeCompare(b[0])).flatMap(([d,list])=>{ const h=document.createElement('h3'); h.className='sec dist'; h.textContent=d+' · '+list[0].districtName;
+    return [h, ...list.map(it=>{ const el=document.createElement('button'); el.type='button'; el.className='item'; el.dataset.id=it.id;
+    el.innerHTML=`<span class="pic" data-kind="${it.kind}">${picHTML(it)}${it.count>1?`<span class="n">×${it.count}</span>`:''}</span><b>${esc(it.name)}</b><span class="small">${esc(lineOf(it))}</span>`;
+    el.onclick=()=>goPlace(it); return el; })]; }));
+  $('plc-more').open=!!$('plc-q').value.trim();
+}
+function onScenarioChange(){ renderCollection(); const b=$('pcard').dataset.id&&recordOf($('pcard').dataset.id); if (b&&!inScen(b)) hidePlaceCard(); }
+$('kinds').innerHTML=[['','All'],...KINDS].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===''}">${n}</button>`).join('');
+$('kinds').onclick=e=>{ const b=e.target.closest('button'); if (!b) return; colKind=b.dataset.k; for (const x of $('kinds').children) x.setAttribute('aria-pressed', x===b); renderCollection(); };
+$('plc-district').onchange=renderCollection;
+$('plc-q').addEventListener('input',renderCollection);
+void fetch('data/thumbs/index.json').then(r=>r.ok?r.json():[]).then(l=>{ THUMBS=new Set(l.map(f=>'data/thumbs/'+f)); renderCollection(); }).catch(()=>{});
+function goPlace(it){ const b=recordOf(it.ids[0]); if (!b) return; closeSheet(); if (studySession) leaveStudy(); if (mode!=='fly') setMode('fly'); flyTo(b.x,b.y); showPlaceCard(b); }
+// The card over the land: picture, name, one line, Walk in and More. The long inspector stays under Tools.
+const surveying=()=>!$('right').classList.contains('collapsed') && $('right').dataset.sheet==='tools' && toolTab==='ins';
+function showPlaceCard(b){
+  if (!b || !inScen(b)) return; const it=itemOf(b)||{kind:'civic',name:b.label,count:1,district:b.territory,districtName:b.territory_name};
+  closeSheet(); $('pcard').dataset.id=b.id;
+  $('pcard-pic').dataset.kind=it.kind; $('pcard-pic').className='pic'; $('pcard-pic').innerHTML=picHTML(it);
+  $('pcard-t').textContent=it.count>1?(b.model?.row?.name||b.label):it.name; $('pcard-line').textContent=lineOf({...it,count:1});
+  $('pcard-tag').hidden=SCN.indexOf(b.scenario)<=0;
+  const walk=ownInside(b)||(T.buildings.includes(b)&&b.enterable);
+  $('pcard-walk').hidden=!walk; $('pcard-walk').onclick=()=>{ hidePlaceCard(); enterBuilding(b); };
+  $('pcard-more').onclick=()=>{ hidePlaceCard(); b.site?inspectSite(b):inspectBuilding(b); };
+  $('pcard').hidden=false;
+}
+function hidePlaceCard(){ $('pcard').hidden=true; delete $('pcard').dataset.id; }
+$('pcard-x').onclick=hidePlaceCard;
+addEventListener('keydown', e => { if (e.key==='Escape' && !$('pcard').hidden) hidePlaceCard(); });
+
 // Go to: the nine stops as cards, each with its own piece of the land as the picture
 function goTour(t){ closeSheet(); if (mode==='fly'){ flyTo(t.at[0],t.at[1]); } else startWalk(t.at[0],t.at[1],t.heading); }
 $('goto').append(...T.tours.map(t=>{ const b=document.createElement('button'); b.type='button'; b.className='place'; b.dataset.x=t.at[0]; b.dataset.y=t.at[1]; b.innerHTML=`<canvas width="300" height="168" aria-hidden="true"></canvas><b>${esc(t.name)}</b>`; b.onclick=()=>goTour(t); return b; }));
@@ -1309,16 +1393,16 @@ function pick(){
   if (studySession) return;
   const hits = ray.intersectObjects([bRoot, groundRoot, terrain, pinRoot, markers, markersFar], true);
   for (const h of hits){ if (h.object.userData.batch!==undefined && h.face){ const b=T.buildings[h.object.geometry.attributes.bidx.getX(h.face.a)]; if (!b || !inScen(b) || hideData[b.i*4]) continue;
-      if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,b.id); return; } inspectBuilding(b); return; }
+      if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,b.id); return; } surveying()?inspectBuilding(b):showPlaceCard(b); return; }
     if (h.object.userData.sites){ const b=h.object.userData.sites[h.instanceId]; if (!b || !inScen(b) || !h.object.visible) continue;
-      if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,b.id); return; } inspectSite(b); return; }
+      if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,b.id); return; } surveying()?inspectSite(b):showPlaceCard(b); return; }
     let o=h.object; while(o && !o.userData.b && !o.userData.site && !o.userData.note && !o.userData.v && o!==terrain) o=o.parent; if (!o) continue; { let q=h.object, ok=true; while(q){ if(!q.visible){ok=false;break;} q=q.parent; } if(!ok) continue; }
     if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,o.userData.b?.id); return; }
-    if (o.userData.b){ if (!o.visible) continue; inspectBuilding(o.userData.b); return; }
-    if (o.userData.site){ if (!o.visible || noteMode) continue; inspectSite(o.userData.site); return; }
+    if (o.userData.b){ if (!o.visible) continue; surveying()?inspectBuilding(o.userData.b):showPlaceCard(o.userData.b); return; }
+    if (o.userData.site){ if (!o.visible || noteMode) continue; surveying()?inspectSite(o.userData.site):showPlaceCard(o.userData.site); return; }
     if (o.userData.note){ showNote(o.userData.note); return; }
     if (o.userData.v){ const v=o.userData.v; const [mx,my]=[v.x,v.y]; inspectPoint(mx,my); return; }
-    if (o===terrain){ const [x,y]=M(h.point.x,h.point.z); inspectPoint(x,y); return; } }
+    if (o===terrain){ hidePlaceCard(); if (!surveying()) return; const [x,y]=M(h.point.x,h.point.z); inspectPoint(x,y); return; } }
 }
 
 // ------------------------------------------------------------------ walking physics, doors, interiors
@@ -1778,6 +1862,9 @@ const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json
   blocks.userData.sites=plinths.userData.sites=concepts.list; blocks.computeBoundingSphere(); plinths.computeBoundingSphere();
   concepts.blocks=blocks; concepts.plinths=plinths; bRoot.add(blocks, plinths); day.adoptAll(blocks); day.adoptAll(plinths,{cast:false}); day.touch(); placeTrees(); nature.refresh(); regions?.refresh();
 }).catch(e=>console.warn('concept sites:',e.message));
+// M2: the Places collection once every model and concept site stands
+void conceptsReady.then(()=>{ COL=buildCollection([...T.buildings,...placed.filter(b=>b.site),...concepts.list], SCN);
+  $('plc-district').append(...districts(COL).map(([l,n])=>new Option(l+' · '+n,l))); renderCollection(); });
 /** Trees, grass and the drawn ground keep off a structure on a candidate site. */
 function keepClear(b){ SITED.push(b); const r=Math.max(b.w,b.d)*.71+2; for (let i=Math.floor((b.x-r)/50);i<=Math.floor((b.x+r)/50);i++) for (let j=Math.floor((b.y-r)/50);j<=Math.floor((b.y+r)/50);j++){ const k=i*1000+j; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } }
 function conceptLOD(){ if (!concepts.blocks) return; const on=inScen(concepts.list[0]); concepts.blocks.visible=concepts.plinths.visible=concepts.tags.visible=on; if (!on) return;
@@ -1840,7 +1927,7 @@ function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=lef
   if (!b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); day.adoptAll(b.det); } setTimeout(()=>buildInsides(left), 40); }
 setTimeout(()=>Promise.race([placing,new Promise(r=>setTimeout(r,6000))]).then(()=>{ if (mode!=='fly'||studySession) return; if (scenIdx>=2){ bench.build(); day.adoptAll(bench.root,{cast:false}); } const kinds=new Map(); for (const b of T.buildings) if (b.enterable && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b); buildInsides([...kinds.values()]); }), 1200); setTimeout(callPerson, 1200);
 requestAnimationFrame(frame);
-window.__twin = {concepts, conceptsReady, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
+window.__twin = {concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
 }
 </script>
 </body>
