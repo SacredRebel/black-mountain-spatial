@@ -1,5 +1,5 @@
 {
-  "geometryBlob": "6e39212b37eba31a0bff9d797650c3081a8eff6a",
+  "geometryBlob": "213f1df51e5938ac1e15bd7b7859f8f9a62bd0d7",
   "stageBlob": "83cfce5e0d33215241bd424831ad608f3e7dcc96",
   "identicalGeometry": true,
   "identicalRenderer": true,
@@ -12,7 +12,6 @@
       "id": "grand",
       "pass": true,
       "steps": 86,
-      "meters": 86,
       "final": [
         0,
         0,
@@ -23,7 +22,6 @@
       "id": "earth",
       "pass": true,
       "steps": 148,
-      "meters": 148,
       "final": [
         -52,
         0,
@@ -32,23 +30,18 @@
     },
     {
       "id": "water",
-      "pass": false,
-      "at": [
-        -42,
+      "pass": true,
+      "steps": 171,
+      "final": [
+        -45,
         0,
-        -35
-      ],
-      "actual": [
-        -41.14285714285713,
-        0,
-        -35.00000000000001
+        -40
       ]
     },
     {
       "id": "solar",
       "pass": true,
       "steps": 164,
-      "meters": 164,
       "final": [
         -20,
         0,
@@ -59,7 +52,6 @@
       "id": "air",
       "pass": true,
       "steps": 164,
-      "meters": 164,
       "final": [
         20,
         0,
@@ -70,7 +62,6 @@
       "id": "resonance",
       "pass": true,
       "steps": 171,
-      "meters": 171,
       "final": [
         47,
         0,
@@ -81,7 +72,6 @@
       "id": "celestial",
       "pass": true,
       "steps": 144,
-      "meters": 144,
       "final": [
         52,
         0,
@@ -92,7 +82,6 @@
       "id": "silence",
       "pass": true,
       "steps": 104,
-      "meters": 104,
       "final": [
         40,
         0,
@@ -103,7 +92,6 @@
       "id": "underground",
       "pass": true,
       "steps": 88,
-      "meters": 88,
       "final": [
         -44,
         -6,
@@ -114,7 +102,6 @@
       "id": "observatory",
       "pass": true,
       "steps": 207,
-      "meters": 207,
       "final": [
         73,
         0,
@@ -125,7 +112,6 @@
       "id": "amphitheatre",
       "pass": true,
       "steps": 87,
-      "meters": 87,
       "final": [
         58,
         0,
@@ -134,23 +120,18 @@
     },
     {
       "id": "garden",
-      "pass": false,
-      "at": [
-        -64,
+      "pass": true,
+      "steps": 135,
+      "final": [
+        -68,
         0,
-        24
-      ],
-      "actual": [
-        -63.99999999999998,
-        0,
-        24.714285714285708
+        19
       ]
     },
     {
       "id": "arrival",
       "pass": true,
       "steps": 0,
-      "meters": 0,
       "final": [
         0,
         0,
@@ -158,11 +139,12 @@
       ]
     }
   ],
-  "allRoutes": false,
+  "allRoutes": true,
   "poolBlocked": true,
   "boundaryBlocked": true,
   "rampFloor": true,
   "invalidPoseRecovered": true,
+  "broadPhaseMatches5000": true,
   "rendererSyntax": true,
   "browserRun": false,
   "hostedMultiplayer": false
