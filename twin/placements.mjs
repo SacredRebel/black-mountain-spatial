@@ -10,7 +10,7 @@ const USE = {
   village_shop: () => ['fail', 'village retail is not listed for Open Space: General Plan amendment, SOAR vote and rezone'],
 };
 
-function inRing(r, x, y){ let inn = false;
+export function inRing(r, x, y){ let inn = false;
   for (let i = 0, j = r.length - 1; i < r.length; j = i++){ const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inn = !inn; }
   return inn; }
 const rings = layer => layer.flatMap(f => f.g === 'poly' ? f.c.map(p => p[0]) : []);
@@ -33,6 +33,13 @@ const touches = (P, rs) => rs.some(r => P.some(([x, y]) => inRing(r, x, y))) || 
 /** The model's footprint on the ground, as the audit builds a building's: centre, turn, width along u, depth along v. */
 export function footprint(b, w, d){ const c = Math.cos(b.rot), s = Math.sin(b.rot);
   return [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]].map(([u, v]) => [b.x + u * c - v * s, b.y + u * s + v * c]); }
+
+/** The outline round a set of ground points (convex, counter-clockwise), `margin` metres wider: the pad under a model whose garden reaches past its walls. */
+export function outline(points, margin = 0){
+  const ps = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = q => { const o = []; for (const p of q){ while (o.length > 1 && (o.at(-1)[0] - o.at(-2)[0]) * (p[1] - o.at(-2)[1]) - (o.at(-1)[1] - o.at(-2)[1]) * (p[0] - o.at(-2)[0]) <= 0) o.pop(); o.push(p); } o.pop(); return o; };
+  const ring = half(ps).concat(half(ps.reverse())), cx = ring.reduce((t, p) => t + p[0], 0) / ring.length, cy = ring.reduce((t, p) => t + p[1], 0) / ring.length;
+  return ring.map(([x, y]) => { const k = 1 + margin / (Math.hypot(x - cx, y - cy) || 1); return [cx + (x - cx) * k, cy + (y - cy) * k]; }); }
 
 /** Each rule: [name, 'pass' | 'fail' | 'cannot tell', why]. heightAt(x,y) gives the ground in metres. */
 export function screen(T, b, row, heightAt){

@@ -13,7 +13,9 @@ naip*.jpg
 
 # V21 local architectural study exports and dependencies
 /node_modules/
-/models/study-packs/
+# the empty pack is published so the page has something to ask; built packs stay local
+/models/study-packs/*
+!/models/study-packs/pack.json
 /models/oak-sanctuary/*.blend*
 /models/oak-sanctuary/*.glb
 /models/oak-sanctuary/navigation.json

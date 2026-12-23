@@ -1,6 +1,9 @@
 import {destinationFields} from './geographic-context.mjs';
 // L60-07 consumer contract. No URL or account authority from caller data.
-export const WORLDS_ORIGIN='https://lemuria-worlds.vercel.app';
+export const WORLDS_ORIGIN='https://worlds.lemuria.life';
+// The first address keeps working: old links lead there, and visitors come back from it with the same return fields.
+export const WORLDS_ORIGINS=[WORLDS_ORIGIN,'https://lemuria-worlds.vercel.app'];
+export const isWorldsLink=url=>typeof url==='string'&&WORLDS_ORIGINS.some(o=>url.startsWith(o+'/'));
 const idOK=id=>typeof id==='string'&&/^b\d{3,4}$/.test(id);
 const phases=['phase1','phase2','phase3'];
 export function worldsEntry(d,phase,id,context){
@@ -32,7 +35,7 @@ export function worldsDestination(d,phase,id,context,appearance=''){
  const b=visibleTwinBuilding(d,phase,id);
  if(!b||!['inspect','walk','inside'].includes(context)||!(/^[a-z_]{1,32}$/.test(b.type)))return null;
  const from=context==='inside'&&!b.enterable?'inspect':context;
- return 'https://lemuria-worlds.vercel.app/worlds/black-mountain?twin='+b.id+'&phase='+phase+'&type='+b.type+'&from='+from+(/^#character=[A-Za-z0-9_-]{1,4096}$/.test(appearance)?appearance:'');
+ return WORLDS_ORIGIN+'/worlds/black-mountain?twin='+b.id+'&phase='+phase+'&type='+b.type+'&from='+from+(/^#character=[A-Za-z0-9_-]{1,4096}$/.test(appearance)?appearance:'');
 }
 export function resolveWorldsReturn(d,search){
  if(typeof search!=='string'||search.length>512||!search.startsWith('?'))return null;

@@ -71,7 +71,7 @@ try{
     await page.locator('#guide-inspect').click();
     assert.match(await page.locator('#b-ins h2').textContent(),/Estate residence/);
     const worldsURL=new URL(await page.locator('#b-worlds').getAttribute('href'));
-    assert.equal(worldsURL.origin,'https://lemuria-worlds.vercel.app');
+    assert.equal(worldsURL.origin,'https://worlds.lemuria.life');
     assert.equal(worldsURL.searchParams.get('twin'),'b001');
     assert.equal(worldsURL.searchParams.get('phase'),'phase1');
     assert.equal(worldsURL.searchParams.get('from'),'inspect');
@@ -79,7 +79,7 @@ try{
     await page.waitForFunction(()=>window.__twin.mode==='walk');
     assert.equal(await page.locator('#floor').isVisible(),true);
     const outbound=new URL(await page.locator('#b-worlds').getAttribute('href'));
-    assert.equal(outbound.origin,'https://lemuria-worlds.vercel.app');
+    assert.equal(outbound.origin,'https://worlds.lemuria.life');
     assert.equal(outbound.searchParams.get('twin'),'b001');
     assert.equal(outbound.searchParams.get('phase'),'phase1');
     assert.equal(outbound.searchParams.get('from'),'inside');

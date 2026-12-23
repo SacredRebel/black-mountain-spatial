@@ -14,7 +14,7 @@ for f in sorted((HERE / "worlds-source").glob("*.json")):
     dx, dy = fx * math.cos(a) + fz * math.sin(a), -(-fx * math.sin(a) + fz * math.cos(a))        # the same step on the map (y north)
     w, d = r["x1"] - r["x0"], r["z1"] - r["z0"]; fp = [d, w] if s["planTurn"] % 180 else [w, d]; short = s["id"].split("-", 3)[3]
     row = dict(site=dict(id=sid, x=round(c["x"] + s["siteShift"][0] + dx, 2), y=round(c["y"] + s["siteShift"][1] + dy, 2), rot=c["rot"], territory=c["territory"], territory_name=c["territory_name"], scenario="phase1", why=c["why"]),
-               type="concept", model=s["id"], name=f"{s['name']} ({s['concept']})", file=f"{base}/{s['id']}.glb", far=f"{base}/{s['id']}-lod1.glb", worlds=f"{base}?building={short}",
+               type="concept", model=s["id"], name=f"{s['name']} ({s['concept']})", file=f"{base}/{s['id']}.glb", far=f"{base}/{s['id']}-lod1.glb", worlds=f"https://worlds.lemuria.life/worlds/sacred?building={short}",
                footprint=[round(v, 1) for v in fp], near_on_approach=True, height=round(g["height"], 1), turn=-s["planTurn"], label="Concept", source="Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)")
     if abs(fx) + abs(fz) > .1: row["offset"] = [round(-fx, 2), round(-fz, 2)]
     if row["height"] / .3048 > 35: row["fails"] = ["Height 25 ft"]

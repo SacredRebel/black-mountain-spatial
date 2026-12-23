@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (L68 integration)
+- Ten sacred-architecture masterworks (L66-04) and thirteen civic, farm and lake concepts (L66-05) on candidate sites, all labelled Concept. Two places held for consultation are not placed. The Signature Estate (L66) is in the repository but has no site, so it is not on the map.
+- The pad under a masterwork follows the outline of its garden, so nothing hangs over the slope.
+- Links to Lemuria Worlds go to https://worlds.lemuria.life; the first address is still accepted.
+- `models/study-packs/pack.json` and `twin/data/creations.json` exist and are empty, so the page no longer asks for missing files.
+
 ## Unreleased (L63 realistic view, merged with the play kit and the sacred collection)
 - Merged into one page: the realistic view (land, trees, sun, sky, shadows) and main's play kit (five cameras, jump, dash, sprint, phone buttons, sound) and the 60 L63-06 sacred concepts. Concept blocks, plinths and placed models are lit by the day's shadows; trees are hidden under concept sites as under buildings.
 - 60 concepts of the L63-06 collection on candidate sites (`twin/data/concept-sites.json`, `docs/master-plan/l63/site_collection_l63.mjs`): 51 inside the program territory the collection gives each, 9 on the nearest territory that passes the land checks (M, N and O are almost all mapped landslide), each labelled "Concept · candidate site · not surveyed, not permitted".

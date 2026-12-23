@@ -14,6 +14,7 @@ export async function readStudyPack(packURL) {
   const catalog = validateCatalog(pack.architecture, pack.id);
   if (pack.authority !== 'synthetic' || pack.frame !== 'local-metres' || typeof pack.name !== 'string' ||
       !Array.isArray(pack.destinations) || pack.destinations.length !== catalog.length) throw Error('Invalid synthetic study pack');
+  if (!catalog.length) throw Error('Study pack unavailable');   // the published pack is empty: the studies are built locally
   const seen = new Set();
   const destinations = pack.destinations.map(site => {
     const asset = catalog.find(candidate => candidate.id === site.id);

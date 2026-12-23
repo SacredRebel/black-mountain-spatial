@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {worldsEntry,worldsReturn,WORLDS_ORIGIN} from '../twin/worlds-transition.mjs';
+import {worldsEntry,worldsReturn,WORLDS_ORIGIN,WORLDS_ORIGINS,isWorldsLink} from '../twin/worlds-transition.mjs';
 function verify(d,check){
  const phases=['phase1','phase2','phase3'];
  for(const b of d.buildings){
@@ -32,7 +32,10 @@ function verify(d,check){
  check(!worldsReturn({...d,id:'other'},good),'foreign pack');
  check(!worldsEntry({...d,id:'other'},'phase1','b029','inside'),'foreign entry');
  check(!worldsEntry(d,'phase1','https://bad.example','inside'),'invalid id');
- check(WORLDS_ORIGIN==='https://lemuria-worlds.vercel.app','fixed origin');
+ check(WORLDS_ORIGIN==='https://worlds.lemuria.life','fixed origin');
+ check(WORLDS_ORIGINS.join()==='https://worlds.lemuria.life,https://lemuria-worlds.vercel.app','both addresses, no other');
+ for(const o of WORLDS_ORIGINS)check(isWorldsLink(o+'/worlds/sacred?building=x'),'link '+o);
+ for(const u of ['https://worlds.lemuria.life.bad.example/worlds/','http://worlds.lemuria.life/worlds/','javascript:1','/worlds/',undefined])check(!isWorldsLink(u),'not a Worlds link '+u);
 }
 const d=JSON.parse(readFileSync(new URL('../twin/data/twin.json',import.meta.url),'utf8'));
 let n=0;verify(d,(ok,msg)=>{assert.ok(ok,msg);n++});console.log(n+' Worlds transition assertions passed');
@@ -41,7 +44,7 @@ function verifyReciprocal(d,visibleTwinBuilding,worldsDestination,resolveWorldsR
  for(const b of d.buildings){
   check(visibleTwinBuilding(d,b.scenario,b.id)===b,'visible '+b.id);
   for(const mode of ['inspect','walk','inside']){
-   check(worldsDestination(d,b.scenario,b.id,mode)==='https://lemuria-worlds.vercel.app/worlds/black-mountain?twin='+b.id+'&phase='+b.scenario+'&type='+b.type+'&from='+(mode==='inside'&&!b.enterable?'inspect':mode),'out '+b.id+' '+mode);
+   check(worldsDestination(d,b.scenario,b.id,mode)==='https://worlds.lemuria.life/worlds/black-mountain?twin='+b.id+'&phase='+b.scenario+'&type='+b.type+'&from='+(mode==='inside'&&!b.enterable?'inspect':mode),'out '+b.id+' '+mode);
   }
   check(resolveWorldsReturn(d,'?building='+b.id+'&scenario='+b.scenario+'&enter=1')?.enter===Boolean(b.enterable),'return '+b.id);
   check(resolveWorldsReturn(d,'?building='+b.id+'&scenario=existing')===null,'hidden '+b.id);

@@ -40,7 +40,7 @@ test('a candidate-site row stands on its own ground: no twin ids, labelled, clea
     const s = r.site;
     assert.ok(!r.ids && r.label === 'Concept' && r.file.endsWith('.glb') && r.far.endsWith('.glb') && /^s-/.test(s.id) && s.why, r.model);
     assert.ok(!T.buildings.some(b => b.id === s.id), 'the site id is not a twin building id');
-    assert.match(r.worlds, /^https:\/\/lemuria-worlds\.vercel\.app\/worlds\//);
+    assert.match(r.worlds, /^https:\/\/worlds\.lemuria\.life\/worlds\//);
     // The default asks for the Founders Estates, where the homes go; a civic concept (L66-05) or a masterwork (L66-04) must stand inside the territory its row names.
     const c = checkSite(T, h, s.x, s.y, Math.max(...r.footprint), r, ...(['concept', 'masterwork'].includes(r.type) ? [(x, y) => inLayer([T.layers.territories[T.vision.findIndex(v => v.letter === s.territory)]], x, y)] : []));
     // L66-05: a design may break a mapped rule as drawn, but only one its row admits to; the siting rules have no exceptions.
