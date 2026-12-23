@@ -64,7 +64,9 @@ try{
    if(!mobile){
     await page.goto(base+'/twin/');
     await page.waitForFunction(()=>!!window.__twin,{timeout:90000});
+    await page.locator('#d-time').click();   // M1: the phases live behind Time, the guide behind Tools
     await page.locator('#scen button[data-i="1"]').click();
+    await page.locator('#toolsBtn').click();
     await page.locator('#t-ask').click();
     await page.locator('#guide-question').fill('Find b001');
     await page.locator('#guide-form button').click();
@@ -84,8 +86,10 @@ try{
     assert.equal(outbound.searchParams.get('phase'),'phase1');
     assert.equal(outbound.searchParams.get('from'),'inside');
     await page.screenshot({path:join(out,'estate-concept-desktop.png')});
+    await page.locator('#d-time').click();
     await page.locator('#scen button[data-i="0"]').click();
     assert.equal(await page.locator('#floor').isVisible(),false);
+    await page.locator('#toolsBtn').click();
     await page.locator('#t-ask').click();
     await page.locator('#guide-question').fill('Take me to the water sanctuary.');
     await page.locator('#guide-form button').click();
