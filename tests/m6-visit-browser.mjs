@@ -24,7 +24,8 @@ const newPage=async(W,H)=>{ const context=await browser.newContext({viewport:{wi
   await page.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',route=>{ const rel=new URL(route.request().url()).pathname.split('/three@0.170.0/')[1], folder=resolve(deps,'node_modules/three'), file=resolve(folder,rel||''); if(!file.startsWith(folder+'/'))return route.abort(); return route.fulfill({path:file,contentType:'text/javascript'}); });
   return {context,page,errors}; };
 const frames=(page,ms)=>page.evaluate(ms=>new Promise(r=>{ const s=[]; let p=null, tot=0; const t=now=>{ if(p!==null){ s.push(now-p); tot+=now-p; } p=now; if(tot<ms) requestAnimationFrame(t); else { s.sort((a,b)=>a-b); r({fps:+(1000*s.length/tot).toFixed(2), p95_ms:+s[Math.ceil(.95*s.length)-1].toFixed(1), frames:s.length}); } }; requestAnimationFrame(t); }),ms);
-const ARRIVAL=[5269.6,3290];
+// on foot: just south of the world doors (twin/data/portals.v1.json), looking north at them, where the doors cost the most
+const ARRIVAL=[5279.6,3290];
 async function measure(side,W,H){
   const {context,page,errors}=await newPage(W,H), cdp=await context.newCDPSession(page); let bytes=0;
   await cdp.send('Network.enable'); await cdp.send('Performance.enable'); cdp.on('Network.loadingFinished',e=>{ bytes+=e.encodedDataLength||0; });
@@ -35,7 +36,7 @@ async function measure(side,W,H){
   await page.evaluate(()=>{ try{ window.__twin.setMode('fly'); }catch(e){} }); await page.waitForTimeout(1500);
   const js=async(fn)=>{ const g=m=>Object.fromEntries(m.metrics.map(x=>[x.name,x.value])); const a=g(await cdp.send('Performance.getMetrics')), r=await fn(), b=g(await cdp.send('Performance.getMetrics')); r.script_ms_per_frame=+((b.ScriptDuration-a.ScriptDuration)*1000/Math.max(1,r.frames)).toFixed(2); r.task_ms_per_frame=+((b.TaskDuration-a.TaskDuration)*1000/Math.max(1,r.frames)).toFixed(2); return r; };
   const air=await js(()=>frames(page,12000)); const r1=await page.evaluate(()=>{ const i=window.__twin.renderer.info; return {draws:i.render.calls, tris:i.render.triangles}; });
-  await page.evaluate(([x,y])=>window.__twin.startWalk(x,y,180),ARRIVAL); await page.waitForTimeout(3500);
+  await page.evaluate(([x,y])=>window.__twin.startWalk(x,y,0),ARRIVAL); await page.waitForTimeout(3500);
   const foot=await js(()=>frames(page,12000));
   const mem=await page.evaluate(()=>{ const i=window.__twin.renderer.info; return {heap_mb:+((performance.memory?.usedJSHeapSize||0)/1048576).toFixed(1), geometries:i.memory.geometries, textures:i.memory.textures}; });
   const res={side,width:W,first_picture_ms:first,settled_ms:loaded,data_mb:+(bytes/1048576).toFixed(2),air,foot,...mem,air_draws:r1.draws,air_tris:r1.tris,errors:errors.length};
