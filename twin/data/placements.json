@@ -1,5 +1,5 @@
 {
- "about": "Building models on existing building spots of twin.json. One row per model; ids are frozen twin building ids. Footprint is width x depth in metres, height to the ridge, turn in degrees. Concept only: checked against mapped rules, not permitted. A row with \"site\" in place of \"ids\" stands on a candidate site of its own (no twin building is that size): a labelled candidate from a script search, screened against the same mapped rules, not a placement decision.",
+ "about": "Building models on existing building spots of twin.json. One row per model; ids are frozen twin building ids. Footprint is width x depth in metres, height to the ridge, turn in degrees. Concept only: checked against mapped rules, not permitted. A row with \"site\" in place of \"ids\" stands on a candidate site of its own (no twin building is that size): a labelled candidate from a script search, screened against the same mapped rules, not a placement decision. `fails` names a mapped rule that a design is known to break as drawn; the card shows it. `fails` names a mapped rule that a design is known to break as drawn; the card shows it.",
  "placements": [
   {
    "ids": [
@@ -115,6 +115,379 @@
    "turn": 0,
    "label": "Concept",
    "source": "Lemuria Worlds founding estates, conceptual: the R10 look on this repository's Oak source V42-A (models/oak-sanctuary/v34 at 110622d), not the R10 Blender file"
+  },
+  {
+   "site": {
+    "id": "s-l63-ag-01",
+    "x": 1526.0,
+    "y": 2106.38,
+    "rot": 0,
+    "territory": "Q",
+    "territory_name": "Research & Demonstration",
+    "scenario": "phase1",
+    "why": "Nearest open spot to the twin's research shed (257 m), the kind of building it relates to (Research and demonstration shed (concept 30)), inside the Research & Demonstration that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 10%, 213 m clear of every twin building and clear of the other concepts."
+   },
+   "type": "concept",
+   "model": "l63-ag-01-seed-vault-and-seed-library",
+   "name": "Seed Vault and Seed Library (L63-AG-01)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ag-01-seed-vault-and-seed-library.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ag-01-seed-vault-and-seed-library-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=seed-vault-and-seed-library",
+   "footprint": [
+    13.9,
+    25.1
+   ],
+   "near_on_approach": true,
+   "height": 5.7,
+   "turn": 0,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)"
+  },
+  {
+   "site": {
+    "id": "s-l63-ag-03",
+    "x": 3740.0,
+    "y": 3081.45,
+    "rot": 0,
+    "territory": "H",
+    "territory_name": "Regenerative Agriculture",
+    "scenario": "phase1",
+    "why": "Nearest open spot to the twin's greenhouse (190 m), the kind of building it relates to (Market farm greenhouses), inside the Regenerative Agriculture that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 12%, 159 m clear of every twin building and clear of the other concepts. Mapped as archaeologically sensitive: survey and review before any siting."
+   },
+   "type": "concept",
+   "model": "l63-ag-03-sunken-earth-greenhouse",
+   "name": "Sunken Earth Greenhouse (L63-AG-03)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ag-03-sunken-earth-greenhouse.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ag-03-sunken-earth-greenhouse-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=sunken-earth-greenhouse",
+   "footprint": [
+    22.1,
+    8.4
+   ],
+   "near_on_approach": true,
+   "height": 3.3,
+   "turn": -90,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)"
+  },
+  {
+   "site": {
+    "id": "s-l63-ag-04",
+    "x": 3708.0,
+    "y": 3050.0,
+    "rot": 0,
+    "territory": "H",
+    "territory_name": "Regenerative Agriculture",
+    "scenario": "phase1",
+    "why": "Nearest open spot to the twin's greenhouse (145 m), the kind of building it relates to (Market farm greenhouses (concept 17)), inside the Regenerative Agriculture that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 12%, 109 m clear of every twin building and clear of the other concepts. Mapped as archaeologically sensitive: survey and review before any siting."
+   },
+   "type": "concept",
+   "model": "l63-ag-04-fibonacci-propagation-range",
+   "name": "Fibonacci Propagation Range (L63-AG-04)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ag-04-fibonacci-propagation-range.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ag-04-fibonacci-propagation-range-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=fibonacci-propagation-range",
+   "footprint": [
+    30.0,
+    21.7
+   ],
+   "near_on_approach": true,
+   "height": 8.5,
+   "turn": 90,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)"
+  },
+  {
+   "site": {
+    "id": "s-l63-ag-05",
+    "x": 3940.0,
+    "y": 3122.0,
+    "rot": 0,
+    "territory": "H",
+    "territory_name": "Regenerative Agriculture",
+    "scenario": "phase1",
+    "why": "Nearest open spot to the twin's farm barn (427 m), the kind of building it relates to (Market barn (concept 17)), inside the Regenerative Agriculture that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 15%, 33 m clear of every twin building and clear of the other concepts. Mapped as archaeologically sensitive: survey and review before any siting."
+   },
+   "type": "concept",
+   "model": "l63-ag-05-food-forest-field-station",
+   "name": "Food Forest Field Station (L63-AG-05)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ag-05-food-forest-field-station.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ag-05-food-forest-field-station-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=food-forest-field-station",
+   "footprint": [
+    22.0,
+    13.6
+   ],
+   "near_on_approach": true,
+   "height": 7.0,
+   "turn": 0,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)",
+   "offset": [
+    -0.0,
+    -2.5
+   ]
+  },
+  {
+   "site": {
+    "id": "s-l63-ag-06",
+    "x": 3852.05,
+    "y": 3226.02,
+    "rot": 0,
+    "territory": "H",
+    "territory_name": "Regenerative Agriculture",
+    "scenario": "phase1",
+    "why": "Nearest open spot to the twin's research shed (2316 m), the kind of building it relates to (Research and demonstration shed (concept 30)), inside the Regenerative Agriculture that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 15%, 89 m clear of every twin building and clear of the other concepts. Mapped as archaeologically sensitive: survey and review before any siting."
+   },
+   "type": "concept",
+   "model": "l63-ag-06-soil-and-compost-lab",
+   "name": "Soil and Compost Lab (L63-AG-06)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ag-06-soil-and-compost-lab.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ag-06-soil-and-compost-lab-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=soil-and-compost-lab",
+   "footprint": [
+    38.2,
+    9.4
+   ],
+   "near_on_approach": true,
+   "height": 6.3,
+   "turn": 0,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)",
+   "offset": [
+    12.01,
+    0.22
+   ]
+  },
+  {
+   "site": {
+    "id": "s-l63-ce-01",
+    "x": 3373.0,
+    "y": 2380.0,
+    "rot": 0,
+    "territory": "J",
+    "territory_name": "Partner Campuses",
+    "scenario": "phase1",
+    "why": "Nearest open spot to the twin's partner campus hall (73 m), the kind of building it relates to (Partner campus hall prototype (concept 19); D6 partner headquarters (open)), inside the Partner Campuses that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 19%, 25 m clear of every twin building and clear of the other concepts. Mapped as archaeologically sensitive: survey and review before any siting."
+   },
+   "type": "concept",
+   "model": "l63-ce-01-lemuria-headquarters",
+   "name": "Lemuria Headquarters (L63-CE-01)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ce-01-lemuria-headquarters.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ce-01-lemuria-headquarters-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=lemuria-headquarters",
+   "footprint": [
+    40.0,
+    38.1
+   ],
+   "near_on_approach": true,
+   "height": 7.5,
+   "turn": 0,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)"
+  },
+  {
+   "site": {
+    "id": "s-l63-ce-02",
+    "x": 3477.0,
+    "y": 2507.6,
+    "rot": 0,
+    "territory": "J",
+    "territory_name": "Partner Campuses",
+    "scenario": "phase1",
+    "why": "Nearest open spot to the twin's partner campus hall (172 m), the kind of building it relates to (Partner campus hall (concept 19)), inside the Partner Campuses that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 25%, 21 m clear of every twin building and clear of the other concepts. Mapped as archaeologically sensitive: survey and review before any siting."
+   },
+   "type": "concept",
+   "model": "l63-ce-02-learning-commons",
+   "name": "Learning Commons (L63-CE-02)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ce-02-learning-commons.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ce-02-learning-commons-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=learning-commons",
+   "footprint": [
+    35.9,
+    19.2
+   ],
+   "near_on_approach": true,
+   "height": 3.6,
+   "turn": 0,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)",
+   "offset": [
+    -0.0,
+    -1.29
+   ]
+  },
+  {
+   "site": {
+    "id": "s-l63-ce-03",
+    "x": 4995.0,
+    "y": 2951.01,
+    "rot": 0,
+    "territory": "L",
+    "territory_name": "Lemuria Village (arrival)",
+    "scenario": "phase1",
+    "why": "Nearest open spot to the twin's retreat hall (1726 m), the kind of building it relates to (Retreat center hall (concept 14)), inside the Lemuria Village (arrival) that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 19%, 28 m clear of every twin building and clear of the other concepts. Mapped as archaeologically sensitive: survey and review before any siting."
+   },
+   "type": "concept",
+   "model": "l63-ce-03-gathering-hall",
+   "name": "Gathering Hall (L63-CE-03)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ce-03-gathering-hall.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ce-03-gathering-hall-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=gathering-hall",
+   "footprint": [
+    35.1,
+    34.9
+   ],
+   "near_on_approach": true,
+   "height": 11.7,
+   "turn": 0,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)",
+   "offset": [
+    -0.0,
+    -2.49
+   ],
+   "fails": [
+    "Height 25 ft"
+   ]
+  },
+  {
+   "site": {
+    "id": "s-l63-ce-04",
+    "x": 4030.0,
+    "y": 3060.0,
+    "rot": 0,
+    "territory": "F",
+    "territory_name": "Majestic Studios",
+    "scenario": "phase1",
+    "why": "Nearest open spot to the Majestic Studios centre (391 m) inside the Majestic Studios that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 6%, 76 m clear of every twin building and clear of the other concepts. Mapped as archaeologically sensitive: survey and review before any siting."
+   },
+   "type": "concept",
+   "model": "l63-ce-04-makers-barn",
+   "name": "Makers' Barn (L63-CE-04)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ce-04-makers-barn.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ce-04-makers-barn-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=makers-barn",
+   "footprint": [
+    31.0,
+    19.1
+   ],
+   "near_on_approach": true,
+   "height": 6.9,
+   "turn": -90,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)"
+  },
+  {
+   "site": {
+    "id": "s-l63-ce-05",
+    "x": 5187.0,
+    "y": 3063.0,
+    "rot": 0,
+    "territory": "L",
+    "territory_name": "Lemuria Village (arrival)",
+    "scenario": "phase1",
+    "why": "Nearest open spot to the Lemuria Village (arrival) centre (157 m) inside the Lemuria Village (arrival) that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 15%, 37 m clear of every twin building and clear of the other concepts. Mapped as archaeologically sensitive: survey and review before any siting."
+   },
+   "type": "concept",
+   "model": "l63-ce-05-library-rotunda",
+   "name": "Library Rotunda (L63-CE-05)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ce-05-library-rotunda.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ce-05-library-rotunda-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=library-rotunda",
+   "footprint": [
+    21.2,
+    21.2
+   ],
+   "near_on_approach": true,
+   "height": 10.9,
+   "turn": 0,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)",
+   "fails": [
+    "Height 25 ft"
+   ]
+  },
+  {
+   "site": {
+    "id": "s-l63-ce-06",
+    "x": 3860.0,
+    "y": 3065.9,
+    "rot": 0,
+    "territory": "H",
+    "territory_name": "Regenerative Agriculture",
+    "scenario": "phase1",
+    "why": "Nearest open spot to the twin's kitchen & dining hall (693 m), the kind of building it relates to (Healing campus kitchen hall (concept 13)), inside the Regenerative Agriculture that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 15%, 129 m clear of every twin building and clear of the other concepts. Mapped as archaeologically sensitive: survey and review before any siting."
+   },
+   "type": "concept",
+   "model": "l63-ce-06-community-kitchen-and-food-hall",
+   "name": "Community Kitchen and Food Hall (L63-CE-06)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ce-06-community-kitchen-and-food-hall.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-ce-06-community-kitchen-and-food-hall-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=community-kitchen-and-food-hall",
+   "footprint": [
+    21.8,
+    21.8
+   ],
+   "near_on_approach": true,
+   "height": 5.4,
+   "turn": -90,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)"
+  },
+  {
+   "site": {
+    "id": "s-l63-lp-06",
+    "x": 3572.0,
+    "y": 3515.4,
+    "rot": 0,
+    "territory": "R",
+    "territory_name": "Conservation Sanctuary",
+    "scenario": "phase1",
+    "why": "Water & Recreation (O), its program territory, has no spot that passes the land checks for its 28 m footprint (100% of it is mapped landslide or liquefaction zone), so it sits with the Conservation Sanctuary. Nearest open spot to the Conservation Sanctuary centre (398 m) inside the Conservation Sanctuary that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 21%, 451 m clear of every twin building and clear of the other concepts. Mapped as archaeologically sensitive: survey and review before any siting."
+   },
+   "type": "concept",
+   "model": "l63-lp-06-pond-bird-hide",
+   "name": "Pond Bird Hide (L63-LP-06)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-lp-06-pond-bird-hide.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-lp-06-pond-bird-hide-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=pond-bird-hide",
+   "footprint": [
+    7.1,
+    2.8
+   ],
+   "near_on_approach": true,
+   "height": 3,
+   "turn": -180,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)"
+  },
+  {
+   "site": {
+    "id": "s-l63-wr-06",
+    "x": 5195.99,
+    "y": 2369.51,
+    "rot": 0,
+    "territory": "E",
+    "territory_name": "Retreat Center",
+    "scenario": "phase1",
+    "why": "Water & Recreation (O), its program territory, has no spot that passes the land checks for its 14 m footprint (100% of it is mapped landslide or liquefaction zone), so it sits with the Retreat Center. Nearest open spot to the Retreat Center centre (1300 m) inside the Retreat Center that the land checks allow: on the ranch, off mapped landslide and critical habitat, out of floodplain and wetlands, 30 ft from roads and parcel lines, steepest ground 14%, 496 m clear of every twin building and clear of the other concepts."
+   },
+   "type": "concept",
+   "model": "l63-wr-06-sauna-and-plunge-pavilion",
+   "name": "Sauna and Plunge Pavilion (L63-WR-06)",
+   "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-wr-06-sauna-and-plunge-pavilion.glb",
+   "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-wr-06-sauna-and-plunge-pavilion-lod1.glb",
+   "worlds": "https://lemuria-worlds.vercel.app/worlds/sacred?building=sauna-and-plunge-pavilion",
+   "footprint": [
+    13.8,
+    8.9
+   ],
+   "near_on_approach": true,
+   "height": 6.6,
+   "turn": 0,
+   "label": "Concept",
+   "source": "Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)"
   }
  ]
 }

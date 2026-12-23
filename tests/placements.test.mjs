@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {screen, onRanch} from '../twin/placements.mjs';
 import {readTerrain} from '../twin/terrain-heights.mjs';
-import {checkSite} from '../docs/master-plan/l63/site_l63.mjs';
+import {checkSite, inLayer} from '../docs/master-plan/l63/site_l63.mjs';
 
 const T = JSON.parse(fs.readFileSync(new URL('../twin/data/twin.json', import.meta.url), 'utf8'));
 const P = JSON.parse(fs.readFileSync(new URL('../twin/data/placements.json', import.meta.url), 'utf8')).placements;
@@ -41,9 +41,12 @@ test('a candidate-site row stands on its own ground: no twin ids, labelled, clea
     assert.ok(!r.ids && r.label === 'Concept' && r.file.endsWith('.glb') && r.far.endsWith('.glb') && /^s-/.test(s.id) && s.why, r.model);
     assert.ok(!T.buildings.some(b => b.id === s.id), 'the site id is not a twin building id');
     assert.match(r.worlds, /^https:\/\/lemuria-worlds\.vercel\.app\/worlds\//);
-    const c = checkSite(T, h, s.x, s.y, Math.max(...r.footprint), r);
-    assert.equal(c.ok, true, r.model + ': ' + c.why);
+    const c = checkSite(T, h, s.x, s.y, Math.max(...r.footprint), r, ...(r.type === 'concept' ? [(x, y) => inLayer([T.layers.territories[T.vision.findIndex(v => v.letter === s.territory)]], x, y)] : []));
+    // L66-05: a design may break a mapped rule as drawn, but only one its row admits to; the siting rules have no exceptions.
+    const known = r.fails || [], fails = (c.screen || []).filter(q => q[1] === 'fail').map(q => q[0]);
+    assert.ok(c.screen, r.model + ': ' + c.why); assert.deepEqual(fails, known, r.model); assert.ok(known.every(n => n === 'Height 25 ft'), r.model);
+    if (!known.length) assert.equal(c.ok, true, r.model + ': ' + c.why);
     assert.ok(c.clear >= 20, r.model + ' is ' + c.clear.toFixed(1) + ' m from the nearest twin building');
-    assert.ok(c.screen.every(([n, v, why]) => n && ['pass', 'cannot tell'].includes(v) && why));
+    assert.ok(c.screen.every(([n, v, why]) => n && (['pass', 'cannot tell'].includes(v) || known.includes(n)) && why));
   }
 });
