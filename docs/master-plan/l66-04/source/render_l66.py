@@ -130,8 +130,8 @@ def film(s, ter, a, w, h):
         pose(i / max(N - 1, 1)); sc.view_settings.exposure = float(np.interp(i / max(N - 1, 1), *zip(*key))); sc.cycles.seed = 7; sc.render.filepath = f; t = time.time(); bpy.ops.render.render(write_still=True)
         if i % 20 == 0: print(f'{a.slug} frame {i}/{N} {time.time() - t:.1f}s', flush=True)
 def main():
-    p = argparse.ArgumentParser(); p.add_argument('slug'); p.add_argument('cams'); p.add_argument('--out', required=True); p.add_argument('--res', default='960x540'); p.add_argument('--spp', type=int, default=48); p.add_argument('--tex', required=True); p.add_argument('--decl', type=float); p.add_argument('--hour', type=float); p.add_argument('--suffix', default=''); p.add_argument('--frames', type=int, default=120); p.add_argument('--only'); a = p.parse_args(); os.makedirs(a.out, exist_ok=True)
-    t0 = time.time(); s, ter = prepare(a.slug, a.tex); w, h = map(int, a.res.split('x')); settings(w, h, a.spp)
+    p = argparse.ArgumentParser(); p.add_argument('slug'); p.add_argument('cams'); p.add_argument('--out', required=True); p.add_argument('--res', default='960x540'); p.add_argument('--spp', type=int, default=48); p.add_argument('--tex', required=True); p.add_argument('--decl', type=float); p.add_argument('--hour', type=float); p.add_argument('--suffix', default=''); p.add_argument('--thr', type=float, default=.02); p.add_argument('--frames', type=int, default=120); p.add_argument('--only'); a = p.parse_args(); os.makedirs(a.out, exist_ok=True)
+    t0 = time.time(); s, ter = prepare(a.slug, a.tex); w, h = map(int, a.res.split('x')); settings(w, h, a.spp, a.thr)
     if a.cams == 'film': return film(s, ter, a, w, h)
     for cam in a.cams.split(','):
         q = s.meta['cams'][cam]; d, hr = (INNER if cam != 'exterior' else SUN).get(a.slug, SUN.get(a.slug, SUN['default'])); d = d if a.decl is None else a.decl; hr = hr if a.hour is None else a.hour; sky(d, hr); pos = list(q['pos'])
