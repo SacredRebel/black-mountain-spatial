@@ -1382,7 +1382,7 @@ function portalStep(){ if (mode==='fly' || inside || !PORTALS.length){ lastStep=
   if (lastStep) for (const p of PORTALS) if (crossed(p,lastStep,now)){ lastStep=null; goPortal(p); return; }
   lastStep=now; }
 void fetch('data/portals.v1.json').then(r=>r.ok?r.json():null).then(doc=>{ if (!doc || checkPortals(doc).length) return;
-  const built=buildPortals(THREE, doc, {S, ground:(x,y)=>meshAt(x,y), tag:tag2}); portalRoot=built.root; PORTALS=built.list; scene.add(portalRoot); day.adoptAll(portalRoot,{cast:false}); day.touch();
+  const built=buildPortals(THREE, doc, {S, ground:(x,y)=>meshAt(x,y), tag:tag2, merge:g=>mergeGeometries(g,false)}); portalRoot=built.root; PORTALS=built.list; scene.add(portalRoot); day.adoptAll(portalRoot,{cast:false}); day.touch();
   $('portal-cards').replaceChildren(...PORTALS.map(p=>{ const el=document.createElement('button'); el.type='button'; el.className='place'; el.dataset.portal=p.id;
     el.innerHTML=`<span class="pic" data-kind="portal" style="--pc:${esc(p.colour)}"></span><b>${esc(p.name)}${p.status==='open'?'':' · Concept'}</b>`;
     el.onclick=()=>{ closeSheet(); if (mode!=='fly') setMode('fly'); flyTo(p.x,p.y); showPortalCard(p); }; return el; }));
