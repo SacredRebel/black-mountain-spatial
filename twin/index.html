@@ -1882,7 +1882,7 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
     const ph=b.pad_z-b.base_z+.6, tag=tag2(shortName(row.name), STATUS);
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+2.6;
-    g.add(row.type==='masterwork'?bank(b,f):box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); if (row.type!=='masterwork'){ const st=steps(w+1.2,d+1.2,b.pad_z-b.base_z); if (st) g.add(st); } day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b); }
+    g.add(row.type==='masterwork'?bank(b,f):plinthWithSteps(w+1.2,ph,d+1.2,b.pad_z-b.base_z), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b); }
   for (const id of row.ids){ const b=T.buildings.find(x=>x.id===id); if (!b || b.ground) continue;
     const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=tag2(shortName(row.name||b.label),'Concept · not permitted');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
@@ -1902,7 +1902,11 @@ const STATUS='Concept · candidate site · not surveyed, not permitted';
 function steps(W, D, h){ if (!(h>=.35)) return null; const n=Math.min(14,Math.ceil(h/.17)), rise=h/n, tread=.32, geos=[];
   for (const [side,len] of [[0,W],[1,W],[2,D],[3,D]]){ const wide=Math.min(3.2,len*.4); for (let k=0;k<n;k++){ const tall=rise*(k+1), out=tread*(n-k-.5), g=new THREE.BoxGeometry(side<2?wide:tread, tall, side<2?tread:wide);
       g.translate(side===2?-(W/2+out):side===3?W/2+out:0, -h+tall/2+.05, side===0?-(D/2+out):side===1?D/2+out:0); geos.push(g); } }
-  const m=new THREE.Mesh(mergeGeometries(geos,false), plinthMat); m.receiveShadow=m.castShadow=true; m.userData.steps=true; return m; }
+  const m=new THREE.Mesh(mergeGeometries(geos,false), plinthMat); m.userData.steps=true; return m; }
+/** M6: the plinth and its steps as one mesh, so the steps cost no extra draw call. */
+function plinthWithSteps(W, h, D, rise){ const p=box(W,h,D,plinthMat,0,-h/2+.05,0), st=steps(W,D,rise); if (!st) return p;
+  const g=p.geometry.clone().translate(0,-h/2+.05,0), m=new THREE.Mesh(mergeGeometries([g, st.geometry],false), plinthMat);
+  p.geometry.dispose(); g.dispose(); st.geometry.dispose(); m.userData.steps=true; return m; }
 /** A model's name without its catalogue code, for the tag over it. */
 function shortName(s){ return String(s||'').replace(/\s*\((L6\d-[A-Z]+-\d+|R\d+ look)\)\s*$/,'').trim(); }
 // M2: no name covers another. District names first, then building names nearest first; a name that would overlap one already
