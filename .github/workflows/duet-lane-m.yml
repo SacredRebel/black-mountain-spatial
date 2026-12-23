@@ -33,6 +33,9 @@ jobs:
       - name: Walk in and portals
         if: always() && hashFiles('tests/m3-walk-in-browser.mjs') != ''
         run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/m3-walk-in-browser.mjs
+      - name: Up close
+        if: always() && hashFiles('tests/m4-up-close-browser.mjs') != ''
+        run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/m4-up-close-browser.mjs
       - name: The rest of the map still works
         if: always()
         run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" node tests/spatial-browser-smoke.mjs

@@ -134,7 +134,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
   <div class="tabbody" id="b-not" hidden></div>
   <div class="tabbody" id="b-dat" hidden></div>
   <section class="tabbody" id="b-ask" hidden aria-labelledby="guide-title"><h2 id="guide-title">World guide</h2><p class="small">Local answers from the current conceptual snapshot. No connected AI or automatic movement.</p><p id="guide-context" class="small" aria-live="polite"></p><form id="guide-form"><label for="guide-question">Ask about the selected world</label><input id="guide-question" maxlength="200" required placeholder="What is this building?" style="width:100%;background:var(--glass2);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:16px"><button type="submit" class="btn">Ask guide</button></form><p id="guide-answer" role="status" aria-live="polite"></p><label id="guide-choice-label" for="guide-choice" hidden>Matching concepts</label><select id="guide-choice" hidden style="width:100%;background:var(--glass2);min-height:44px"></select><button id="guide-inspect" class="btn" hidden>Inspect concept</button> <button id="guide-view" class="btn" hidden>View from above</button><p class="small"><a href="explore.html" style="color:var(--gold)">Open the accessible explorer or prepare a local proposal</a></p></section>
-  <section class="tabbody" id="b-plc" hidden aria-label="Places"><label for="plc-q" class="sr-only">Find a place, structure or design</label><input id="plc-q" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Find a place, structure or design" class="field"><div class="chips" id="kinds" role="group" aria-label="Kind"></div><label for="plc-district" class="sr-only">District</label><select id="plc-district" class="field"><option value="">Every district</option></select><p id="col-count" class="small" role="status">Placing the buildings…</p><div id="col" class="grid"></div><h3 class="sec">Go to</h3><div id="goto" class="cards" role="list"></div><h3 class="sec">Worlds</h3><div id="portal-cards" class="cards portals"></div><button class="card wide" id="m-guide" type="button" aria-pressed="false" title="Walk the 1.5 km path from the arrival lot to the ceremonial bench"><canvas width="160" height="96" aria-hidden="true"></canvas><span><b>Guided walk</b><span class="small">Walk the 1.5 km path from the arrival lot to the ceremonial bench</span></span></button><details id="plc-more"><summary class="sec">Areas, roads and records</summary><label for="plc-kind" class="small">Show</label> <select id="plc-kind" style="background:var(--glass2);border:1px solid var(--line);border-radius:8px;min-height:40px"><option value="">Everything</option><option value="area">Proposed areas</option><option value="viewpoint">Viewpoints</option><option value="landscape">Existing on the land</option><option value="structure">Concept structures</option><option value="design">Designs without a place</option></select><p id="plc-count" class="small" role="status"></p><div id="plc-list"></div><div id="plc-communities"></div></details></section>
+  <section class="tabbody" id="b-plc" hidden aria-label="Places"><div id="quest" class="quest" hidden><div class="qtop"><b id="quest-n"></b><span id="quest-left" class="small"></span></div><div class="qbar"><i id="quest-bar"></i></div></div><label for="plc-q" class="sr-only">Find a place, structure or design</label><input id="plc-q" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Find a place, structure or design" class="field"><div class="chips" id="kinds" role="group" aria-label="Kind"></div><label for="plc-district" class="sr-only">District</label><select id="plc-district" class="field"><option value="">Every district</option></select><p id="col-count" class="small" role="status">Placing the buildings…</p><div id="col" class="grid"></div><h3 class="sec">Go to</h3><div id="goto" class="cards" role="list"></div><h3 class="sec">Worlds</h3><div id="portal-cards" class="cards portals"></div><button class="card wide" id="m-guide" type="button" aria-pressed="false" title="Walk the 1.5 km path from the arrival lot to the ceremonial bench"><canvas width="160" height="96" aria-hidden="true"></canvas><span><b>Guided walk</b><span class="small">Walk the 1.5 km path from the arrival lot to the ceremonial bench</span></span></button><details id="plc-more"><summary class="sec">Areas, roads and records</summary><label for="plc-kind" class="small">Show</label> <select id="plc-kind" style="background:var(--glass2);border:1px solid var(--line);border-radius:8px;min-height:40px"><option value="">Everything</option><option value="area">Proposed areas</option><option value="viewpoint">Viewpoints</option><option value="landscape">Existing on the land</option><option value="structure">Concept structures</option><option value="design">Designs without a place</option></select><p id="plc-count" class="small" role="status"></p><div id="plc-list"></div><div id="plc-communities"></div></details></section>
   <section class="tabbody" id="b-lay" hidden aria-label="Layers">
     <h3 class="sec" style="margin-top:4px">The land</h3>
     <div class="seg" role="group" aria-label="How the land is shown"><button class="btn" id="photo" type="button" aria-pressed="false" title="Lay the real aerial photograph on the ground. It is streamed from USGS and not stored here.">Aerial photo</button><button class="btn" id="view-model" type="button" aria-pressed="false" title="The land as modelled: measured trees, ground and water">Model</button><button class="btn" id="view-map" type="button" aria-pressed="false" title="Study colours and lines">Study map</button></div>
@@ -303,6 +303,12 @@ body[data-mode=fly] #m-fly,body:not([data-mode=fly]) #m-walk{display:none}
 #pcard .row{display:flex;gap:8px;margin-top:10px}
 #pcard-x{position:absolute;top:6px;right:6px;width:36px;height:36px;background:transparent;border-color:transparent}
 @media(max-width:760px){#pcard{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:calc(100% - 16px)}#pcard .pic{width:96px}}
+/* M4: places found and places left */
+.quest{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(233,204,140,.08)}
+.quest .qtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.quest b{font:600 16px/1.2 var(--lm-serif)}
+.qbar{height:6px;border-radius:3px;background:rgba(246,241,227,.12);margin-top:8px;overflow:hidden}.qbar i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px;transition:width var(--lm-slow) var(--lm-ease)}
+.item .got{position:absolute;left:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#142b28;display:grid;place-items:center;font-size:13px;font-weight:800}
 /* M3: the short moment between the land and a place */
 #fade{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,rgba(14,41,38,.92),#0a201e);opacity:0;pointer-events:none;transition:opacity var(--lm-slow) var(--lm-ease)}
 #fade.on{opacity:1;pointer-events:auto}
@@ -1316,11 +1322,17 @@ function renderCollection(){
   const byD=new Map(); for (const it of found) (byD.get(it.district)||byD.set(it.district,[]).get(it.district)).push(it);
   $('col').replaceChildren(...[...byD].sort((a,b)=>a[0].localeCompare(b[0])).flatMap(([d,list])=>{ const h=document.createElement('h3'); h.className='sec dist'; h.textContent=d+' · '+list[0].districtName;
     return [h, ...list.map(it=>{ const el=document.createElement('button'); el.type='button'; el.className='item'; el.dataset.id=it.id;
-    el.innerHTML=`<span class="pic" data-kind="${it.kind}">${picHTML(it)}${it.count>1?`<span class="n">×${it.count}</span>`:''}</span><b>${esc(it.name)}</b><span class="small">${esc(lineOf(it))}</span>`;
+    const got=it.modelled&&it.ids.some(id=>{ const b=recordOf(id); return b&&foundHas(b.label); });
+    el.innerHTML=`<span class="pic" data-kind="${it.kind}">${picHTML(it)}${it.count>1?`<span class="n">×${it.count}</span>`:''}${got?'<span class="got" aria-label="found">✓</span>':''}</span><b>${esc(it.name)}</b><span class="small">${esc(lineOf(it))}</span>`;
     el.onclick=()=>goPlace(it); return el; })]; }));
   $('plc-more').open=!!$('plc-q').value.trim();
 }
-function onScenarioChange(){ renderCollection(); const b=$('pcard').dataset.id&&recordOf($('pcard').dataset.id); if (b&&!inScen(b)) hidePlaceCard(); }
+// `found` is declared further down the page; until it exists nothing has been found yet
+const foundHas=n=>{ try{ return found.has(n); }catch(e){ return false; } };
+function renderQuest(){ if (!COL.length) return; const names=new Set(placed.filter(inScen).map(b=>b.label)), lodge=T.buildings.find(b=>b.id==='b057'); if (lodge&&inScen(lodge)) names.add(lodge.label);
+  const got=[...names].filter(foundHas).length, all=names.size; $('quest').hidden=!all; if (!all) return;
+  $('quest-n').textContent=got?`${got} of ${all} found`:'Walk up to a building to find it'; $('quest-left').textContent=got?`${all-got} to go`:`${all} to find`; $('quest-bar').style.width=(got/all*100)+'%'; }
+function onScenarioChange(){ renderCollection(); renderQuest(); const b=$('pcard').dataset.id&&recordOf($('pcard').dataset.id); if (b&&!inScen(b)) hidePlaceCard(); }
 $('kinds').innerHTML=[['','All'],...KINDS].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===''}">${n}</button>`).join('');
 $('kinds').onclick=e=>{ const b=e.target.closest('button'); if (!b) return; colKind=b.dataset.k; for (const x of $('kinds').children) x.setAttribute('aria-pressed', x===b); renderCollection(); };
 $('plc-district').onchange=renderCollection;
@@ -1869,13 +1881,13 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
     const ph=b.pad_z-b.base_z+.6, tag=tag2(shortName(row.name), STATUS);
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+2.6;
-    g.add(row.type==='masterwork'?bank(b,f):box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b); }
+    g.add(row.type==='masterwork'?bank(b,f):box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); if (row.type!=='masterwork'){ const st=steps(w+1.2,d+1.2,b.pad_z-b.base_z); if (st) g.add(st); } day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b); }
   for (const id of row.ids){ const b=T.buildings.find(x=>x.id===id); if (!b || b.ground) continue;
     const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=tag2(shortName(row.name||b.label),'Concept · not permitted');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+2.6;
-    g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); b.g.add(g); day.adoptAll(g); day.touch();   // near, far and plinth: lit by the day once, not once per cascade
+    g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); { const st=steps(w+1.2,d+1.2,b.pad_z-b.base_z); if (st) g.add(st); } b.g.add(g); day.adoptAll(g); day.touch();   // near, far and plinth: lit by the day once, not once per cascade
     b.model={w,d,row,g,n,f,tag}; hide(b,true); placed.push(b); }
 }).catch(e=>console.warn('placement model missing, the block stays:',row.model,e.message))))).catch(e=>console.warn('placement list:',e.message));
 // L63-06: the rest of Mark's sacred collection on candidate sites (data/concept-sites.json, docs/master-plan/l63/site_collection_l63.mjs,
@@ -1884,6 +1896,12 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
 const CAT_COL={sacred_residence:'#e8d6a8', luxury_estate:'#dcc6a2', eco_village:'#cdbd92', sanctuary:'#ece6d4', wellness:'#d2e2d6', community:'#dbcab2', agriculture:'#c8d6a6', landscape_pavilion:'#bccbb3'};
 const CAT_NAME={sacred_residence:'Sacred residence', luxury_estate:'Estate', eco_village:'Village home', sanctuary:'Sanctuary', wellness:'Wellness', community:'Community', agriculture:'Agriculture', landscape_pavilion:'Landscape pavilion'};
 const STATUS='Concept · candidate site · not surveyed, not permitted';
+// M4: a plinth that stands above the ground gets steps in the middle of each side, so no door faces a blank wall of stone.
+// The model's own door may face any side, so all four sides get them. Steps of about 17 cm, treads of 32 cm, stone like the plinth.
+function steps(W, D, h){ if (!(h>=.35)) return null; const n=Math.min(14,Math.ceil(h/.17)), rise=h/n, tread=.32, geos=[];
+  for (const [side,len] of [[0,W],[1,W],[2,D],[3,D]]){ const wide=Math.min(3.2,len*.4); for (let k=0;k<n;k++){ const tall=rise*(k+1), out=tread*(n-k-.5), g=new THREE.BoxGeometry(side<2?wide:tread, tall, side<2?tread:wide);
+      g.translate(side===2?-(W/2+out):side===3?W/2+out:0, -h+tall/2+.05, side===0?-(D/2+out):side===1?D/2+out:0); geos.push(g); } }
+  const m=new THREE.Mesh(mergeGeometries(geos,false), plinthMat); m.receiveShadow=m.castShadow=true; m.userData.steps=true; return m; }
 /** A model's name without its catalogue code, for the tag over it. */
 function shortName(s){ return String(s||'').replace(/\s*\((L6\d-[A-Z]+-\d+|R\d+ look)\)\s*$/,'').trim(); }
 // M2: no name covers another. District names first, then building names nearest first; a name that would overlap one already
@@ -1926,7 +1944,7 @@ const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json
 }).catch(e=>console.warn('concept sites:',e.message));
 // M2: the Places collection once every model and concept site stands
 void conceptsReady.then(()=>{ COL=buildCollection([...T.buildings,...placed.filter(b=>b.site),...concepts.list], SCN);
-  $('plc-district').append(...districts(COL).map(([l,n])=>new Option(l+' · '+n,l))); renderCollection();
+  $('plc-district').append(...districts(COL).map(([l,n])=>new Option(l+' · '+n,l))); renderCollection(); renderQuest();
   // ?place=<id> for a site building (a way back from Lemuria Worlds): fly there and open its card
   const q=new URLSearchParams(location.search).getAll('place'); if (q.length===1 && !PLACES.some(p=>p.id===q[0])){ const it=COL.find(i=>i.ids.includes(q[0])); if (it){ if (it.phase>scenIdx) applyScenario(SCN.length-1); goPlace(it); } } });
 /** Trees, grass and the drawn ground keep off a structure on a candidate site. */
@@ -1941,7 +1959,7 @@ burst.frustumCulled=false; burst.visible=false; burst.t=0; scene.add(burst);
 function discover(){ if (inside) return;
   for (const b of [T.buildings.find(b=>b.id==='b057'), ...placed]){ if (!b || !inScen(b) || found.has(b.label)) continue;
     const [u,v]=local(b,walkPos.x,walkPos.y), w=b.model?.w ?? b.w, d=b.model?.d ?? b.d; if (Math.abs(u)>w/2+8 || Math.abs(v)>d/2+8) continue;
-    found.add(b.label); try{ localStorage.setItem('twin.found', JSON.stringify([...found])); }catch(e){} sound.chime(); say(`Found: ${b.label}, Concept · not permitted`, 5000);
+    found.add(b.label); try{ localStorage.setItem('twin.found', JSON.stringify([...found])); }catch(e){} sound.chime(); say(`Found: ${b.label}, Concept · not permitted`, 5000); renderQuest(); renderCollection();
     const [bx,bz]=S(b.x,b.y), y0=meshAt(b.x,b.y)+(b.model?.row.height ?? 6)*.6, pos=burst.geometry.attributes.position;
     for (let i=0;i<BN;i++){ const th=Math.random()*6.28, ph=Math.acos(Math.random()*2-1), r=.5+Math.random()*2, sp=1.5+Math.random()*3.5;
       pos.setXYZ(i, bx+Math.sin(ph)*Math.cos(th)*r, y0+Math.cos(ph)*r*.6, bz+Math.sin(ph)*Math.sin(th)*r);
