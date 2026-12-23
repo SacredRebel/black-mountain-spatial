@@ -1,0 +1,59 @@
+diff --git a/app/scripts/assets/build-living-earth.mjs b/app/scripts/assets/build-living-earth.mjs
+index af00a31..a35337e 100644
+--- a/app/scripts/assets/build-living-earth.mjs
++++ b/app/scripts/assets/build-living-earth.mjs
+@@ -38,7 +38,7 @@ const WALK_IN = [['b029', 'village-01-farm-stand'], ['b105', 'village-02-visitor
+ /** Proposed areas to walk to. G (a ceremonial proposal) is left out: this game does not depict or stage ceremony. */
+ const AREAS = 'ABCDEFHIJKLMNOPQR'.split('');
+ /** Short names for the parts of the land, by territory letter. G is absent: nothing is ever placed there. */
+-const DISTRICTS = {A: 'Founders Estates', B: 'Earth Village', C: 'Resort & Wellness', D: 'Healing Campus', E: 'Retreat Center', F: 'Majestic Studios', H: 'Regenerative Farm', I: 'Farm Community', J: 'Partner Campuses', K: 'Energy Hub', L: 'Lemuria Village', N: 'Ranch', O: 'Lakeside', P: 'Healing Gardens', Q: 'Research', R: 'Conservation'};
++const DISTRICTS = {M: 'Chalets & Ridge Retreat', A: 'Founders Estates', B: 'Earth Village', C: 'Resort & Wellness', D: 'Healing Campus', E: 'Retreat Center', F: 'Majestic Studios', H: 'Regenerative Farm', I: 'Farm Community', J: 'Partner Campuses', K: 'Energy Hub', L: 'Lemuria Village', N: 'Ranch', O: 'Lakeside', P: 'Healing Gardens', Q: 'Research', R: 'Conservation'};
+ const VILLAGE_NAMES = {'village-01-farm-stand': 'Farm Stand', 'village-02-visitor-centre': 'Visitor Centre', 'village-03-shop-row': 'Shop Row'};
+ /** Drawings whose own size matches no box, and the twin type that shows the same use. Within SPARE metres of the box is accepted. */
+ const SAME_USE = {'drawn-h-market-barn-barn': 'barn', 'drawn-h-greenhouses-gh1': 'greenhouse', 'drawn-h-greenhouses-gh2': 'greenhouse', 'drawn-h-greenhouses-gh3': 'greenhouse', 'drawn-i-farmworker-homes-home1': 'farmworker', 'drawn-i-farmworker-homes-home3': 'farmworker'};
+diff --git a/app/tests/live-multiplayer.test.ts b/app/tests/live-multiplayer.test.ts
+index 61a5c86..ceac1d8 100644
+--- a/app/tests/live-multiplayer.test.ts
++++ b/app/tests/live-multiplayer.test.ts
+@@ -58,7 +58,7 @@ describe('places on the land',()=>{
+    const w=residenceWorld(ix),d=ix.doors[0],gate:Place={level:0,p:{x:ix.markers.exit[0],z:ix.site.z1-1.2}},door:Place={level:0,p:{x:d.position[0]-d.normal[0]*1.3,z:d.position[2]-d.normal[1]*1.3}};
+    for(const at of[gate.p,{x:0,z:Math.min(12,ix.site.z1-1.2)}]){const spot=standBeside(w,gate,0,at);expect(spot&&planRoute(w,spot,door),f+' '+JSON.stringify(at)).toBeTruthy()}
+   }
+-  expect(houses).toBe(23);
++  expect(houses).toBe(32);
+  });
+  it('no shared step or tour stop stands in or against a building: arriving there would move people to its door',()=>{
+   const w=JSON.parse(readFileSync(new URL('../../assets/export/worlds/living-earth/world.json',import.meta.url),'utf8')) as {buildings:{name:string;x:number;z:number;yaw:number;w:number;d:number}[]};
+diff --git a/app/tests/living-earth-places.test.ts b/app/tests/living-earth-places.test.ts
+index 83b4b90..60c39ab 100644
+--- a/app/tests/living-earth-places.test.ts
++++ b/app/tests/living-earth-places.test.ts
+@@ -26,13 +26,13 @@ describe.runIf(made)('places on the open land',()=>{
+   expect(w.buildings.slice(10).every(b=>b.basis==='concept')).toBe(true);
+   expect(new Set(w.buildings.map(b=>b.id)).size).toBe(w.buildings.length);
+   const count=(f:string)=>w.buildings.filter(b=>b.folder===f).length;
+-  expect(FOLDERS.map(count)).toEqual([10,10,13,21,w.buildings.some(b=>b.id==='b057')?1:0]);
++  expect(FOLDERS.map(count)).toEqual([10,10,22,21,w.buildings.some(b=>b.id==='b057')?1:0]);
+   for(const b of w.buildings){expect(b.name.length).toBeGreaterThan(3);expect(b.district.length).toBeGreaterThan(3)}
+   expect(w.notPlaced!.every(q=>q.model&&q.why)).toBe(true);
+   expect(count('drawn')+w.notPlaced!.length).toBe(30);
+  });
+  it('never uses territory G, and says nothing of parcels or positions on Earth',()=>{
+-  const parts=['Founders Estates','Earth Village','Resort & Wellness','Healing Campus','Retreat Center','Majestic Studios','Regenerative Farm','Farm Community','Energy Hub','Lemuria Village','Ranch','Lakeside','Healing Gardens','Research','Partner Campuses','Conservation'];
++  const parts=['Founders Estates','Earth Village','Resort & Wellness','Healing Campus','Retreat Center','Majestic Studios','Regenerative Farm','Farm Community','Energy Hub','Lemuria Village','Ranch','Lakeside','Healing Gardens','Research','Partner Campuses','Conservation','Chalets & Ridge Retreat'];
+   for(const b of w.buildings)expect(parts).toContain(b.district);
+   expect(w.buildings.some(b=>/temple|buffalo|sacred site/i.test(b.name+b.district+b.model))).toBe(false);
+   expect(raw).not.toMatch(/apn|parcel|address|"lat|"lng|longitude|latitude|epsg|well(?!ness)/i);
+diff --git a/assets/canon.v1.json b/assets/canon.v1.json
+index e3b368f..ca666f3 100644
+--- a/assets/canon.v1.json
++++ b/assets/canon.v1.json
+@@ -50,7 +50,7 @@
+     {"id": "founding-estates", "dir": "worlds/estates", "files": ["estate-aqua-sanctuary", "estate-golden-solar-estate", "estate-lemuria-signature-estate", "estate-regenerative-garden-estate", "estate-sacred-geometry-estate"], "class": "estate-lod0", "lod1Class": "estate-lod1", "generator": "founding-estate-generator.mjs", "lod1": true, "status": "design drawings"},
+     {"id": "founding-estates-storeyed", "dir": "worlds/estates", "files": ["estate-crystal-light-residence", "estate-earth-sanctuary", "estate-forest-sanctuary", "estate-mountain-panorama"], "class": "storeyed-lod0", "lod1Class": "storeyed-lod1", "generator": "founding-estate-generator.mjs", "lod1": true, "status": "design drawings", "note": "two levels or a curved plan (storeyed-estate-generator.mjs); Forest Sanctuary keeps two lofts closed until decision L61-D21"},
+     {"id": "resort", "dir": "worlds/resort", "files": ["resort-arrival-house", "resort-retreat-lodge", "resort-garden-suites", "resort-retreat-villa", "l63-wr-05-guest-lodge-of-three-courts", "resort-international-healing-center", "resort-water-court", "l63-wr-01-thermal-bath-house", "l63-wr-06-sauna-and-plunge-pavilion", "l63-wr-02-movement-hall", "resort-meadow-yoga-pavilion", "resort-still-water-pavilion", "resort-orchard-table"], "class": "resort-lod0", "lod1Class": "resort-lod1", "generator": "resort-generator.mjs", "lod1": true, "status": "conceptual", "note": "L66 Lemuria World Resort and International Healing Center: five recovered originals (L59, L63) and eight new concepts, fully furnished, so the budget is higher than an unfurnished building"},
+-    {"id": "sacred-collection", "dir": "worlds/sacred", "files": ["l63-sg-01-octave-hearth-house", "l63-ag-01-seed-vault-and-seed-library", "l63-ag-03-sunken-earth-greenhouse", "l63-ag-04-fibonacci-propagation-range", "l63-ag-05-food-forest-field-station", "l63-ag-06-soil-and-compost-lab", "l63-ce-01-lemuria-headquarters", "l63-ce-02-learning-commons", "l63-ce-03-gathering-hall", "l63-ce-04-makers-barn", "l63-ce-05-library-rotunda", "l63-ce-06-community-kitchen-and-food-hall", "l63-lp-06-pond-bird-hide"], "class": "civic-lod0", "lod1Class": "civic-lod1", "generator": "sacred-collection-generator.mjs", "lod1": true, "status": "conceptual", "note": "L63-06 sacred architecture collection (black-mountain-spatial docs/master-plan/l63): Octave Hearth House, and twelve of the thirteen civic, farm and lake concepts of L66-05 (the sauna pavilion is in the resort family); the other L63 concepts are design files there, not Worlds assets yet"},
++    {"id": "sacred-collection", "dir": "worlds/sacred", "files": ["l63-sg-01-octave-hearth-house", "l63-ag-01-seed-vault-and-seed-library", "l63-ag-03-sunken-earth-greenhouse", "l63-ag-04-fibonacci-propagation-range", "l63-ag-05-food-forest-field-station", "l63-ag-06-soil-and-compost-lab", "l63-ce-01-lemuria-headquarters", "l63-ce-02-learning-commons", "l63-ce-03-gathering-hall", "l63-ce-04-makers-barn", "l63-ce-05-library-rotunda", "l63-ce-06-community-kitchen-and-food-hall", "l63-lp-06-pond-bird-hide","l63-sg-02-pentagram-court-house","l63-sg-03-honeycomb-court-house","l63-sg-04-golden-spiral-house","l63-sg-06-sun-wheel-house","l63-sg-07-ad-quadratum-house","l63-sg-08-sunflower-pavilions","l63-sg-09-ring-house","l63-sg-10-pentagonal-tower-house","l63-sg-11-isometric-hex-house"], "class": "civic-lod0", "lod1Class": "civic-lod1", "generator": "sacred-collection-generator.mjs", "lod1": true, "status": "conceptual", "note": "L63-06 sacred architecture collection (black-mountain-spatial docs/master-plan/l63): Octave Hearth House, and twelve of the thirteen civic, farm and lake concepts of L66-05 (the sauna pavilion is in the resort family); the other L63 concepts are design files there, not Worlds assets yet"},
+     {"id": "masterworks", "dir": "worlds/masterworks", "files": ["temple-of-sound", "central-sanctuary", "meditation-pavilions", "mountain-observation", "water-garden", "amphitheatre", "gathering-sanctuary", "botanical-labyrinth", "celestial-pavilion", "geometry-trail"], "class": "masterwork", "generator": "import-masterworks.mjs", "lod1": false, "status": "conceptual", "note": "L66-04 (black-mountain-spatial docs/master-plan/l66-04), fetched at a pinned commit. The light far copies are used by the map there, not here. The White Buffalo temple and the Indigenous Wisdom Center are held: no asset"}
+   ],
+   "intermediates": ["worlds/sanctuary-kit/source-sanctuary", "worlds/sanctuary-kit/rebuilt-source/sanctuary"],
