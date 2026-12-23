@@ -1,0 +1,7 @@
+# L71-01 v0.2 — unplaced Temple of Resonance
+
+This additive concept folder is the Spatial side of the shared sanctuary prototype. Same geometry and renderer blobs as the Worlds branch. It contains a complete standalone first-person preview, candidate manifest, deterministic procedural architectural geometry and validation. Serve the repository root with a local static HTTP server (e.g. Python http.server) and open /docs/master-plan/l71-01-walkable/index.html. Uses the same pinned Three.js CDN version as the existing twin; network access to that dependency is required. No new service. No placement, surveyed terrain or physical access claim.
+
+All 13 anchors have verified numerical substep walking routes, including a 6 m underground descent. This is not browser/device acceptance or physical accessibility. The ramp slope is virtual concept only. The 97 cushions are authored seat anchors, not an occupancy or capacity determination. No generated 8K, GLB master or photorealistic rendering in this revision. Existing L66-MW-02 stays independent.
+
+Paul: add an unplaced catalog link to this preview, then link the canonical /worlds/resonance route only after Worlds route acceptance. Do not insert a fake pin, set walkable true in placements.json, or reuse the earlier archaeologically sensitive candidate location. Keep shared map files under Paul ownership. The viewer is solo; shared meditation belongs in Worlds under existing authenticated Live gate. See the Worlds branch integration README. No merge, deployment, permissions or hosted financial changes.
