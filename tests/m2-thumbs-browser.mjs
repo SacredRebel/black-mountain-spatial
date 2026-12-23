@@ -9,7 +9,8 @@ import {thumbOf} from '../twin/collection.mjs';
 const deps=process.env.PW_ROOT; if(!deps)throw Error('PW_ROOT required');
 const {chromium}=createRequire(join(deps,'package.json'))('playwright');
 const three=resolve(deps,'node_modules/three');
-const server=createServer((req,res)=>{ try{ const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname), file=resolve(three,'.'+path.replace(/^\/three/,''));
+let PAGE='';
+const server=createServer((req,res)=>{ try{ const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname); if (path==='/'){ res.writeHead(200,{'Content-Type':'text/html'}); res.end(PAGE); return; } const file=resolve(three,'.'+path.replace(/^\/three/,''));
   if(!file.startsWith(three+'/')||!statSync(file).isFile())throw 0; res.writeHead(200,{'Content-Type':extname(file)==='.js'?'text/javascript':'application/octet-stream'}); res.end(readFileSync(file)); }catch{ res.writeHead(404); res.end(); } });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
@@ -17,7 +18,7 @@ const rows=JSON.parse(readFileSync(new URL('../twin/data/placements.json',import
 const seen=new Set(), jobs=rows.filter(r=>r.model&&!seen.has(r.model)&&seen.add(r.model)).map(r=>({file:thumbOf(r.model).split('/').pop(), url:r.file, turn:r.turn||0}));
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const page=await browser.newPage({viewport:{width:360,height:240}});
-await page.setContent(`<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"${base}/three/build/three.module.js","three/addons/":"${base}/three/examples/jsm/"}}</script>
+PAGE=`<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(360,240); r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; document.body.append(r.domElement);
@@ -29,7 +30,8 @@ window.shoot=async(url,turn)=>{ const g=(await load.loadAsync(url)).scene; g.rot
   cam.position.set(c.x+d*.62,c.y+d*.48,c.z+d*.62); cam.lookAt(c.x,c.y-s.y*.05,c.z); r.render(scene,cam);
   const out=r.domElement.toDataURL('image/webp',.78); scene.remove(g); g.traverse(o=>{ o.geometry?.dispose(); [].concat(o.material||[]).forEach(m=>m.dispose()); }); return out; };
 window.ready=true;
-</script>`);
+</script>`;
+await page.goto(base+'/');
 await page.waitForFunction(()=>window.ready,null,{timeout:60000});
 let ok=0; const failed=[];
 for (const j of jobs){ try{ const url=await page.evaluate(([u,t])=>window.shoot(u,t),[j.url,j.turn]); console.log('THUMB',j.file,url.split(',')[1]); ok++; }catch(e){ failed.push(j.file+': '+e.message.slice(0,120)); } }
