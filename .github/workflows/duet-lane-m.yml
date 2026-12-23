@@ -9,7 +9,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,6 +24,21 @@ jobs:
           "$RUNNER_TEMP/spatial-browser/node_modules/.bin/playwright" install --with-deps chromium
       - name: Game screen at three sizes
         run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/m1-game-screen-browser.mjs
+      - name: Pictures of the real models (Places)
+        if: always() && startsWith(github.ref_name, 'duet/M2')
+        run: ONLY_MISSING=1 PW_ROOT="$RUNNER_TEMP/spatial-browser" node tests/m2-thumbs-browser.mjs
+      - name: Places collection and card
+        if: always() && hashFiles('tests/m2-places-browser.mjs') != ''
+        run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/m2-places-browser.mjs
+      - name: Walk in and portals
+        if: always() && hashFiles('tests/m3-walk-in-browser.mjs') != ''
+        run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/m3-walk-in-browser.mjs
+      - name: M5 links (375 and 1366 px)
+        if: always()
+        run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/m5-links-browser.mjs
+      - name: Up close
+        if: always() && hashFiles('tests/m4-up-close-browser.mjs') != ''
+        run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/m4-up-close-browser.mjs
       - name: The rest of the map still works
         if: always()
         run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" node tests/spatial-browser-smoke.mjs
