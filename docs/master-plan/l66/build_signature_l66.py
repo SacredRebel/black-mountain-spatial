@@ -757,7 +757,6 @@ class Estate:
         gx, gy = np.r_[0, (R * np.cos(TH)).ravel()], np.r_[0, (R * np.sin(TH)).ravel()]
         gx, gy = np.clip(gx + X, 5, 6250) - X, np.clip(gy + Y, 5, 4668) - Y
         V = np.c_[gx, gy, z(gx, gy)]
-        # the house and its courts stand in a hole of the ground sheet, so nothing pokes through a floor
         F = [(0, 1 + j, 1 + (j + 1) % A) for j in range(A)]
         n = len(r) - 1
         F += [(1 + i * A + j, 1 + (i + 1) * A + j, 1 + (i + 1) * A + (j + 1) % A, 1 + i * A + (j + 1) % A) for i in range(n - 1) for j in range(A)]
@@ -773,6 +772,7 @@ class Estate:
         mu.data.foreach_set("uv", np.c_[(V[li][:, 0] + X) / T["width"], (V[li][:, 1] + Y) / T["height"]].astype(np.float32).ravel())
         o = bpy.data.objects.new("GROUND Black Mountain (USGS 3DEP 10 m)", me)
         self.C["Site context"].objects.link(o)
+        self.ground_mesh = me
         g = K.material("grass-ground").copy()
         g.name = "ground recorded colour"
         nt = g.node_tree
@@ -871,6 +871,31 @@ class Estate:
             A.flat([[(x0, y0), (x1, y0), (x1, y1), (x0, y1)], *[[(max(a, x0) , max(b, y0)), (min(c, x1), max(b, y0)), (min(c, x1), min(d, y1)), (max(a, x0), min(d, y1))] for a, b, c, d in wet]], -.12, -.050 - .0008 * k, ("dg",) * 3)          # overlapping aprons never share a plane
         A.obj("APRON zone 0, 1.5 m stabilised granite", self.C["L Paving"])
 
+    def open_ground_at_water(self):
+        """Cut the ground sheet away inside every basin, indoors and out: water shows its basin, not a lawn just under or over the surface."""
+        import bmesh
+        bm = bmesh.new()
+        bm.from_mesh(self.ground_mesh)
+        for o in [o for o in bpy.data.objects if o.name.startswith("WATER") and not o.name.endswith("basin")]:
+            v = [(o.matrix_world @ q.co) for q in o.data.vertices]
+            x0, x1, y0, y1 = min(q.x for q in v) - .03, max(q.x for q in v) + .03, min(q.y for q in v) - .03, max(q.y for q in v) + .03
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            if len(v) > 12:                                               # a bowl
+                P = [(cx + (x1 - x0) / 2 * math.cos(t), cy + (y1 - y0) / 2 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 16, endpoint=False)]
+            else:
+                P = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+            def near():
+                return [f for f in bm.faces if min(q.co.x for q in f.verts) < x1 and max(q.co.x for q in f.verts) > x0 and min(q.co.y for q in f.verts) < y1 and max(q.co.y for q in f.verts) > y0]
+            for a, b in zip(P, P[1:] + P[:1]):
+                fs = near()
+                bmesh.ops.bisect_plane(bm, geom=fs + list({e for f in fs for e in f.edges}) + list({q for f in fs for q in f.verts}), dist=1e-5, plane_co=(*a, 0), plane_no=(b[1] - a[1], a[0] - b[0], 0))
+            gone = [f for f in near() if inside(P, *f.calc_center_median()[:2])]
+            assert gone, o.name
+            bmesh.ops.delete(bm, geom=gone, context="FACES")
+        bm.to_mesh(self.ground_mesh)
+        bm.free()
+
     # ---- light and cameras
     def lights(self):
         L = self.C["Lights"]
@@ -926,7 +951,7 @@ def main(out, tex):
     s = bpy.context.scene
     s.unit_settings.system, s.unit_settings.scale_length = "METRIC", 1
     e = Estate()
-    for step in (e.floors_ceilings, e.walls, e.roofs, e.openings, e.furniture, e.landscape, e.terrain, e.meadow, e.lights, e.cameras):
+    for step in (e.floors_ceilings, e.walls, e.roofs, e.openings, e.furniture, e.landscape, e.terrain, e.meadow, e.open_ground_at_water, e.lights, e.cameras):
         step()
         print("built", step.__name__, len(bpy.data.objects), flush=True)
     sys.path.insert(0, str(ROOT / "production"))

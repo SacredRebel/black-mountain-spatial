@@ -52,6 +52,10 @@ The L61 drawings and contract are unchanged; L06 may want to carry both into the
 * **Wellness.** The pool and plunge rectangles overlap by 0.10 m in the drawings. L66 trims the plunge.
 * **Sections A to C** come from the model; no structure is designed.
 
+## Which model each picture shows
+
+The review of the 4K stills found the ground sheet lying over the indoor pool. It is now cut open at all four waters, and `test_water_shows_its_basin` guards it. Five stills without water (INT 01, INT 02, INT 09, EXT 01 dusk, EXT 02) and film frames 1 to 230 come from the master just before that fix (`b2c9e79f...`). The two masters were rendered at the still cameras with the same seed and compared: those five views differ only by scattered sampling noise. Each still's row in `library/library.v1.json` names its own master.
+
 ## Not done
 
 8K stills, walking tests inside Lemuria Worlds itself, placement on the map, engineering of any kind. The other founding estates are in the L66-02 lane.
