@@ -67,6 +67,7 @@ def temple_of_sound(s, site):
     cushion(s, 'Floor cushions', [(*P(r, A(k * n / m + q)), z, k) for r, z, m, q in ((3.7, zp, 13, .4), (4.95, F - .45, 17, .6), (6.3, F, 13, .5)) for k in range(m) if abs(((k * n / m + q) + 4.5) % 9 - 4.5) > .45], 'wool'); s.add('Wool rug', disc(2.3, zp, zp + .015, 48), 'wool2')
     for k in (2, 3, 6, 7): bench(s, 'Wall bench', 8.15, A(k) - .24, A(k) + .24, F, .45, .45, 8, 'timber', 'timber')
     lantern(s, 'Lanterns', [(*P(9.0, A(k + .5)), F) for k in range(1, 8)])
+    y = P(R, A(.5))[1]; s.add('Entry bay walls', merge(*[prism([(sg * 1.5, y - .3), (sg * 3.1, y - .3), (sg * 3.1, y + .35), (sg * 1.5, y + .35)], 0, zc) for sg in (-1, 1)], box(0, y, 3.0, 3.1, .5, zc - 3.0)), 'rammed_earth', col=True, bevel=.02)
     # the quiet passage: a bend, so no straight line for outside noise
     cl = [(0, y) for y in np.linspace(-9.3, -12.4, 6)] + arc(3.4, math.pi, 1.5 * math.pi, 14, 3.4, -12.4)[1:] + [(x, -15.8) for x in np.linspace(4.2, 7.2, 5)]
     for d in (1.32, -1.32): s.add('Passage wall', strip(offset(cl, d), .5, 0, 3.0), 'rammed_earth', col=True, bevel=.02)
@@ -127,7 +128,7 @@ def central_sanctuary(s, site):
     for i, (a, b) in enumerate(((rad(-55), rad(235)),)): bed(s, f'Garden ring', flat_sector(17.6, 23.6, a, b, .02, 72), ['lavender', 'sage', 'grass'], .66, 2.4, 4)
     s.room('Sanctuary hall', 432, 0, 0, 'open to every tradition and none; nothing iconographic'); s.room('Entry porch', 20, 0, -13.4); s.room('Water court', 144, 0, -21.6); s.room('Eleven alcoves', 223, 9.5, 9, 'each with a garden window')
     s.sound('water', -3.6, -21.6, .3, gain=.35); s.sound('water', 3.6, -21.6, .3, gain=.35); s.sound('drip', 0, 0, .6, gain=.6)
-    s.cam('exterior', (21, -38, 3.2), (0, -10, 4.2), 28); s.cam('interior', (.2, -10.3, F + 1.5), (0, 3, 3.9), 15); s.cam('detail', (9.6, -4.6, F + 1.2), (-6, 4, 4.6), 18)
+    s.cam('exterior', (15, -40, 8.2), (-.5, -12, 2.4), 27); s.cam('interior', (.2, -10.3, F + 1.5), (0, 3, 3.9), 15); s.cam('detail', (.9, -2.6, F + .75), (-.15, .5, 9.6), 15)
     s.meta['tour'] = [((0, -35, 1.6), (0, -20, 2.2)), ((0, -27, 1.95), (0, -12, 2.4)), ((0, -16, 1.95), (0, 0, 2.2)), ((0, -11, 1.95), (0, 4, 3.6)), ((3.4, -3.4, 1.9), (-3, 5, 5)), ((2.6, 1.2, 1.7), (0, .4, 9.5))]
     s.meta['spawn'] = ((0, -31, 0), (0, -10, 2)); s.meta['height'] = zs + rise + .27
 def prism_ring(a, b, z0, z1):
@@ -201,8 +202,8 @@ def observation(s, site):
         for r_, up in ((.95, .2), (rr(t) + .75, .2), (rr(t) + .75, .27), (.95, .27)): v.append((*Q(r_, t), z + 1.0 * (1 - (r_ - .55) / (rr(t) + .0)) * (r_ < 2) + up))
     for i in range(m): p, q = i * 4, i * 4 + 4; f += [(p + 3, p + 2, q + 2, q + 3), (p + 1, p, q, q + 1), (p + 2, p + 1, q + 1, q + 2), (p, p + 3, q + 3, q)]
     s.add('Copper spiral roof', (v, f), 'bronze', smooth=rad(40)); s.add('Eye mast ring', lathe([(.5, H + 1.1), (.62, H + 1.1), (.62, H + 1.7), (.5, H + 1.7)], 28, close=True), 'bronze_dark')
-    s.add('Heart floor', disc(6.2, F - .3, F, 80), 'travertine', col=True)
-    T = np.linspace(math.pi * 1.0, full, 90); fl = [Q(rr(t) - .1, t) for t in T] + [Q(5.8, t) for t in T[::-1]]; s.add('Spiral walk', poly_strip([Q(rr(t) - .1, t) for t in T], [Q(min(5.9, rr(t) - .3), t) for t in T], F - .3, lambda t: F * (1 - t) ** .0 if t < .7 else F * max(0, 1 - (t - .7) / .28)), 'travertine', col=True)
+    s.add('Heart floor', disc(6.2, F - .3, F - .008, 80), 'travertine', col=True)
+    T = np.linspace(math.pi * 1.0, full, 90); fl = [Q(rr(t) - .1, t) for t in T] + [Q(5.8, t) for t in T[::-1]]; s.add('Spiral walk', poly_strip([Q(rr(t) - .1, t) for t in T], [Q(min(5.9, rr(t) - .3), t) for t in T], F - .32, lambda t: F - .004 if t < .7 else .012 + (F - .016) * max(0, 1 - (t - .7) / .28)), 'travertine', col=True)
     tv = np.linspace(tw - 1.05, tw + 1.05, 40); s.add('View terrace', poly_strip([Q(11.4, t) for t in tv], [Q(rr(t) - .2, t) for t in tv], -.1, lambda t: F), 'limestone', col=True)
     s.add('Terrace parapet', strip([Q(11.2, t) for t in tv], .42, 0, F + .46), 'rammed_earth', col=True, bevel=.02); s.add('Terrace seat', strip([Q(11.2, t) for t in tv], .52, F + .46, F + .53), 'timber', col=True, bevel=.012)
     b0, b1 = .9, ta - .1; bt = np.linspace(b0, b1, 40); s.add('Heart bench', poly_strip([Q(rr(t) - .5, t) for t in bt], [Q(rr(t) - .98, t) for t in bt], F, lambda t: F + .44), 'timber', col=True); cushion(s, 'Heart cushions', [(*Q(rr(t) - .74, t), F + .44, t) for t in np.linspace(b0 + .3, b1 - .3, 6)], 'wool')

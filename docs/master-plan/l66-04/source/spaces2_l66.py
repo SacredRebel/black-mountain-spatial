@@ -61,7 +61,7 @@ def amphitheatre(s, site):
     rows, r0, tread = 9, 7.0, .95; prof = X.seat_profile(rows, r0, tread); zt = prof[-1][1]; half = rad(66); face = rad(90 - site['falls_toward_deg']); up = face + math.pi; f0, f1 = up - half, up + half; Q = lambda r, t: P(r, up + t)
     s.meta['params'] = dict(rows=rows, first_row_radius_m=r0, fan_deg=132, c_value_m=.09, least_c_m=round(min(q[2] for q in prof[1:]), 3), faces_deg=site['falls_toward_deg'], shell_ribs=13); s.meta['seat_profile'] = [[round(a, 3), round(b, 3), None if c is None else round(c, 3)] for a, b, c in prof]
     ground(s, 18.5); s.add('Stage', disc(5.6, 0, F, 72), 'timber_light', col=True, bevel=.02); s.add('Stage kerb', sector(5.6, 5.85, 0, TAU, 0, F - .02, 72), 'limestone', col=True); s.add('Orchestra', sector(5.85, r0 + .02, f0 - .5, f1 + .5, 0, .02, 60), 'travertine', col=True)
-    s.gn('Seat terrace', 'seat_terrace', 'limestone', col=True, rows=rows, first_radius=r0, tread=tread, eye_height=1.18, focus_height=.4, c=.09, least_rise=.32, **{'from': f0, 'to': f1}, base=0., segments=72)
+    s.gn('Seat terrace', 'seat_terrace', 'limestone', col=True, rows=rows, first_radius=r0, tread=tread, eye_height=1.18, focus_height=.4, c=.09, least_rise=.32, **{'from': f0, 'to': f1}, base=.03, segments=72)
     aisles = [-.62, 0, .62]; blocks = [(-half + .02, -.62 - .0), (-.62, 0), (0, .62), (.62, half - .02)]; seats = 0; sm = []
     for i in range(1, rows):
         r, z, _ = prof[i]
@@ -90,15 +90,14 @@ def amphitheatre(s, site):
     e0 = [tuple(np.array(shell(1, -1 + 2 * i / m))) for i in range(m + 1)]; e1 = [v[(n - 1) * (m + 1) + i] for i in range(m + 1)]; s.add('Shell lip', (e0 + e1, [(i, i + 1, m + 2 + i, m + 1 + i) for i in range(m)]), 'timber')
     s.add('Stage back', sector(5.0, 5.4, face - .5, face + .5, F, 2.6, 20), 'rammed_earth', col=True, bevel=.02); s.add('Stage plinths', merge(*[box(*P(3.2, face + a), F, .5, .5, .45, face + a) for a in (-.5, 0, .5)]), 'limestone', col=True, bevel=.015); lantern(s, 'Stage lanterns', [(*P(5.7, up + a), 0) for a in (-1.0, -.5, .5, 1.0)])
     lantern(s, 'Aisle lanterns', [(*Q(prof[i][0] + .7, a + .62 / prof[i][0]), prof[i][1]) for i in (3, 6) for a in aisles])
-    g = Q(re + 1.0, 0); s.add('Upper portal', merge(*[move(box(0, x, zt, .5, .5, 2.9), *Q(re + 1.75, 0), 0, up) for x in (-1.5, 1.5)], move(box(0, 0, zt + 2.9, .6, 4.0, .36), *Q(re + 1.75, 0), 0, up)), 'limestone', col=True, bevel=.02)
     s.add('Upper pergola', merge(*[beam((*Q(re + .2, a), zt + 2.55), (*Q(re + 2.3, a), zt + 2.75), .09, .2) for a in np.linspace(-half + .06, half - .06, 41) if abs(a) > .12], *[lathe([(.07, zt), (.06, zt + 2.6)], 10, *Q(re + 1.5, a))[:2] for a in np.linspace(-half + .06, half - .06, 14) if abs(a) > .12]), 'timber')
     t = np.linspace(0, 1, 22); side = [Q(r0 - .9 + (re + 2.6 - r0 + .9) * q, half + .19 + .05 * math.sin(q * 3)) for q in t]; s.add('Accessible ramp', strip(side, 1.6, -.05, lambda q: .02 + (zt - .02) * max(0, q - .06) / .94), 'travertine', col=True); s.add('Ramp landing', sector(re, re + 1.9, f1 - .02, up + half + .34, -.1, zt, 6), 'travertine', col=True)
     for i, (a, b) in enumerate(((f1 + .55, face + TAU - .75 if face + TAU - .75 > f1 else face - .75 + 2 * TAU),)): pass
     bed(s, 'Slope planting L', flat_sector(11.5, 18.2, up + half + .5, up + half + 1.15, .02, 20), ['grass', 'sage', 'shrub'], .75, 2.0, 51); bed(s, 'Slope planting R', flat_sector(9.5, 18.2, up - half - 1.15, up - half - .1, .02, 20), ['grass', 'sage', 'shrub'], .75, 2.0, 52)
-    s.room('Seat terrace', (f1 - f0) / 2 * (re ** 2 - r0 ** 2), *Q(11, 0), f'{seats} places counted at 0.5 m each'); s.room('Stage', 98, 0, 0); s.room('Upper walk', 60, *Q(re + 1, .7), 'arrive at the top and look down the hill')
+    s.room('Seat terrace', (f1 - f0) / 2 * (re ** 2 - r0 ** 2), *Q(11, 0), f'{seats} places counted at 0.5 m each'); s.room('Stage', 98, 0, 0); s.room('Upper walk', 60, *Q(re + 1, .7), 'reached by the side ramp; the whole bowl opens below')
     s.sound('voice', *P(1.0, up), 1.6, gain=.5); s.sound('wind', *Q(17, .5), 6, gain=.3); s.sound('birds', *Q(16, -1.3), 4, gain=.35)
-    c = Q(17.6, half + .55); s.cam('exterior', (*Q(23, half + .42), 7.2), (*P(1.5, face), 2.2), 26); s.cam('interior', (*Q(re - .5, .34), zt + 1.25), (*P(2.2, face), 2.7), 17); s.cam('detail', (*P(2.6, face + .5), F + 1.55), (*Q(10, .1), 2.4), 17)
-    s.meta['tour'] = [((*Q(re + 5.5, 0), zt + 1.7), (*Q(4, 0), 2.6)), ((*Q(re + 1.0, 0), zt + 1.65), (*Q(0, 0), 2)), ((*Q(12, 0), prof[5][1] + 1.6), (0, 0, 2.2)), ((*Q(7.2, 0), 1.7), (*P(3, face), 3)), ((*Q(2, 0), F + 1.6), (*P(4, face), 5)), ((*P(3.0, face), F + 1.6), (*Q(12, 0), 2.6))]
+    c = Q(17.6, half + .55); s.cam('exterior', (*Q(22, .62), 9.6), (*P(1.5, face), 1.8), 25); s.cam('interior', (*Q(re - .5, .34), zt + 1.25), (*P(2.2, face), 2.7), 17); s.cam('detail', (*P(2.6, face + .5), F + 1.55), (*Q(10, .1), 2.4), 17)
+    s.meta['tour'] = [((*Q(re + .9, .62), zt + 1.62), (*Q(0, 0), 2.6)), ((*Q(re + .9, 0), zt + 1.62), (*Q(0, 0), 2.2)), ((*Q(12, 0), prof[5][1] + 1.6), (0, 0, 2.2)), ((*Q(7.2, 0), 1.7), (*P(3, face), 3)), ((*Q(2, 0), F + 1.6), (*P(4, face), 5)), ((*P(3.0, face), F + 1.6), (*Q(12, 0), 2.6))]
     s.meta['spawn'] = ((*Q(re + .9, 0), zt), (0, 0, 1.6)); s.meta['height'] = 7.95
 
 # ------------------------------------------------------------------ 09
@@ -110,8 +109,8 @@ def gathering(s, site):
     for sg in (-1, 1):
         ln = [(sg * (W(y) + .1), y) for y in Y]; s.add('Springing wall', strip(ln, .62, 0, zw), 'rammed_earth', col=True, bevel=.02); s.add('Springing cap', strip(ln, .72, zw, zw + .09), 'limestone')
         s.gn(f'Vault skin {sg}', 'vesica_shell', 'slate', loc=(0, 0, zw + .09), along=80, across=22, vesica_radius=R, end=E + .55, rise_ratio=rise, catenary_k=k, crown_gap=.115, lift=.3, thickness=.12, side=float(sg)); s.gn(f'Vault lining {sg}', 'vesica_shell', 'timber_light', loc=(0, 0, zw + .09), along=80, across=22, vesica_radius=R, end=E + .5, rise_ratio=rise, catenary_k=k, crown_gap=.115, lift=.17, thickness=.05, side=float(sg))
-    s.gn('Diagrid', 'vesica_diagrid', 'timber', loc=(0, 0, zw + .09), ribs_each_way=22, samples=34, vesica_radius=R, end=E, rise_ratio=rise, catenary_k=k, lean=6.6, rib_width=.12, rib_depth=.3)
-    gp = lambda y: .115 * max(1 - (y / (E * .8)) ** 2, 0) * W(y); yy = np.linspace(-E * .79, E * .79, 40); zc = lambda y: H(y) + zw + .09 + .36; v = [(sg * (gp(y) + .1), y, zc(y)) for y in yy for sg in (-1, 1)] + []; s.add('Almond skylight', (v, [(i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2) for i in range(39)]), 'glass'); s.add('Skylight bars', merge(*[beam((-gp(y) - .12, y, zc(y) - .03), (gp(y) + .12, y, zc(y) - .03), .05, .08) for y in yy[1::3]]), 'bronze_dark')
+    s.gn('Diagrid', 'vesica_diagrid', 'timber', loc=(0, 0, zw + .09), ribs_each_way=22, samples=40, vesica_radius=R, end=E, rise_ratio=rise, catenary_k=k, lean=6.6, rib_width=.12, rib_depth=.3)
+    gp = lambda y: .115 * max(1 - (y / (E * .8)) ** 2, 0) * W(y); yy = np.linspace(-E * .79, E * .79, 40); zc = lambda y: H(y) + zw + .09 + .27; v = [(sg * (gp(y) + .1), y, zc(y)) for y in yy for sg in (-1, 1)] + []; s.add('Almond skylight', (v, [(i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2) for i in range(39)]), 'glass'); s.add('Skylight bars', merge(*[beam((-gp(y), y, zc(y) - .06), (gp(y), y, zc(y) - .06), .05, .08) for y in yy[1::3]]), 'bronze_dark')
     # end portals: glass under the last arch, with the door in the south one
     for e in (-1, 1):
         y = e * E; w = W(y); cat = lambda x: zw + .09 + X.catenary(x, w, rise * w); xs = np.linspace(-w, w, 11); s.add('End glass', ([(x, y, z) for x in xs for z in (F + (2.35 if e < 0 and abs(x) < 1.01 else 0), max(cat(x), zw))], [(i * 2, i * 2 + 2, i * 2 + 3, i * 2 + 1) for i in range(10) if not (e < 0 and abs((xs[i] + xs[i + 1]) / 2) < .0)]), 'glass', col=False)
@@ -144,14 +143,14 @@ def gathering(s, site):
 def labyrinth(s, site):
     pitch, r_in, n = 2.0, 3.4, 7; _, seq, p, clr = X.choose_labyrinth(n); L = X.path_length(p); Ro = r_in + n * pitch
     s.meta['params'] = dict(rings=n, sequence=list(seq), path_m=round(L), path_width_m=1.5, ring_pitch_m=pitch, least_gap_m=round(clr, 2), sequences_considered=len(X.sat_sequences(n)), not_the='Cretan sequence 3 2 1 4 7 6 5'); s.meta['path'] = [[round(a, 2), round(b, 2)] for a, b in p[::5]] + [[0, 0]]
-    ground(s, 19.5, 0, 'soil'); s.add('Path', strip(p[::3] + [p[-1]], 1.5, -.05, .05), 'travertine', col=True); s.add('Centre floor', disc(r_in - .35, -.05, .055, 60), 'travertine', col=True)
+    ground(s, 19.5, 0, 'soil'); s.add('Path', disc(Ro + .75, -.05, .05, 96), 'travertine', col=True)
     # planting sits wherever the ground is at least 0.76 m from the path centreline
-    from scipy.spatial import cKDTree; t = cKDTree(np.array(p)); g = np.arange(-19, 19, .1); xx, yy = np.meshgrid(g, g); q = np.c_[xx.ravel(), yy.ravel()]; d, _ = t.query(q); rr = np.hypot(*q.T); far = d.reshape(xx.shape); R_ = rr.reshape(xx.shape)
+    from scipy.spatial import cKDTree; t = cKDTree(np.array(p)); g = np.arange(-19, 19, .16); xx, yy = np.meshgrid(g, g); q = np.c_[xx.ravel(), yy.ravel()]; d, _ = t.query(q); rr = np.hypot(*q.T); far = d.reshape(xx.shape); R_ = rr.reshape(xx.shape)
     ok = (far > .80) & (R_ > r_in - .1) & (R_ < Ro + 1.15); m = ok[:-1, :-1] & ok[1:, :-1] & ok[:-1, 1:] & ok[1:, 1:]; ids = -np.ones(xx.size, int); f = []; v = []; w = xx.shape[1]
     for i, j in zip(*np.nonzero(m)):
         c = [i * w + j, i * w + j + 1, (i + 1) * w + j + 1, (i + 1) * w + j]
         for a in c:
-            if ids[a] < 0: ids[a] = len(v); v.append((*q[a], .03))
+            if ids[a] < 0: ids[a] = len(v); v.append((*q[a], .075))
         f.append(tuple(ids[a] for a in c))
     s.add('Hedge ground', (v, f), 'soil'); s.plants('Hedge planting', s.obs[-1], ['lavender', 'sage'], spacing=.27, density=13., seed=5, small=.62, large=1.0)
     kerb = lambda sg: [a for a in offset(p[::3], sg * .79)]
@@ -159,10 +158,10 @@ def labyrinth(s, site):
     parts = []
     for sg in (1, -1):
         l = clean(kerb(sg)); cut = np.flatnonzero(np.linalg.norm(np.diff(l, axis=0), axis=1) > .8) + 1
-        parts += [strip([tuple(a) for a in c], .09, 0, .12) for c in np.split(l, cut) if len(c) > 3]
+        parts += [strip([tuple(a) for a in c[::2]] + [tuple(c[-1])], .09, 0, .12) for c in np.split(l, cut) if len(c) > 5]
     s.add('Stone kerbs', merge(*parts), 'limestone')
     s.gn('Living arbour', 'hyperboloid', 'timber', loc=(0, 0, .05), rods_each_way=16, base_radius=2.75, top_radius=2.35, height=4.0, turn=1.15, rib_width=.07, rib_depth=.07); s.add('Arbour rings', merge(*[lathe([(r - .06, z), (r + .06, z), (r + .06, z + .12), (r - .06, z + .12)], 48, close=True)[:2] for r, z in ((2.35, 3.98),)]), 'timber')
-    hb = lambda z, a: P(math.hypot(*(np.array(P(2.75, a)) * (1 - z / 4) + np.array(P(2.35, a + 1.15)) * (z / 4))), a); s.add('Arbour vines', _leaves([(*hb(z, a), z) for a in np.linspace(.9 - math.pi / 2, 1.5 * math.pi - .9, 30) for z in (.7, 1.4, 2.1, 2.8, 3.4, 3.9)], [.3] * 180, 2600, .085, 71), 'leaf')
+    hb = lambda z, a: P(math.hypot(*(np.array(P(2.75, a)) * (1 - z / 4) + np.array(P(2.35, a + 1.15)) * (z / 4))), a); s.add('Arbour vines', _leaves([(*hb(z, a), z) for a in np.linspace(.9 - math.pi / 2, 1.5 * math.pi - .9, 30) for z in (.7, 1.4, 2.1, 2.8, 3.4, 3.9)], [.3] * 180, 5200, .055, 71), 'leaf')
     bench(s, 'Centre bench', 1.95, S90 + .75, S90 + TAU - .75, .055, .45, .44, 40); s.add('Centre stone', move(lathe([(.02, .0), (.42, 0), (.5, .16), (.44, .34), (.36, .36), (.3, .3), (.02, .27)], 32)[:2], 0, 0, .055), 'slate', smooth=rad(50), col=True); s.add('Centre water', disc(.32, .37, .375, 24), 'water'); s.sound('drip', 0, 0, .5, gain=.6)
     x0 = p[0][0]; s.add('Entry stones', merge(*[box(x0 + a, -19.1, 0, .5, .6, 2.1) for a in (-1.25, 1.25)]), 'rammed_earth', col=True, bevel=.03); s.add('Entry apron', box(x0, -18.9, -.05, 2.0, 1.6, .1), 'travertine', col=True)
     s.gn('Orchard ring', 'scatter', plants=plant_collection(s, ['shrub']), ground=s.add('Outer bed', flat_sector(18.5, 19.4, rad(-84), rad(256), .02, 60), 'soil'), spacing=1.5, density=1., seed=8, small=.5, large=.8)
@@ -179,10 +178,11 @@ def celestial(s, site):
     s.gn('Hour band', 'hour_band', 'bronze', loc=(0, 0, zc + F), latitude=X.LAT, radius=Rb, band=1.15, thickness=.12, first_hour=5.5, last_hour=18.5, segments=78)
     ax = np.array([0, math.cos(la), math.sin(la)]); o = np.array([0, 0, zc + F]); foot = o - ax * (zc / math.sin(la)); s.add('Polar rod', sweep([tuple(foot), tuple(o + ax * 4.2)], [.085, .035], 16), 'bronze', smooth=True, col=True); s.add('Rod footing', disc(.34, F, F + .3, 28, foot[0], foot[1]), 'limestone', col=True)
     def bp(h, a, r=Rb): e = np.array(X.equatorial_point(h, r)); return tuple(o + e + ax * a)
-    s.add('Hour marks', merge(*[sweep([bp(h, -.5 if h == int(h) else .28, Rb - .012), bp(h, .5, Rb - .012)], .022 if h == int(h) else .011, 6) for h in np.arange(6, 18.01, .5)]), 'plaster'); s.meta['hours'] = [dict(h=h, at=glpos(*bp(h, 0, Rb - .03))) for h in range(6, 19)]
+    s.add('Hour marks', merge(*[sweep([bp(h, -.5 if h == int(h) else .28, Rb - .125), bp(h, .5, Rb - .125)], .022 if h == int(h) else .011, 6) for h in np.arange(6, 18.01, .5)]), 'plaster'); s.meta['hours'] = [dict(h=h, at=glpos(*bp(h, 0, Rb - .14))) for h in range(6, 19)]
     s.add('Band cradles', merge(*[merge(sweep([bp(h, a, Rb + .1), (bp(h, a, Rb + .1)[0] * 1.0, bp(h, a, Rb + .1)[1], F)], .05, 8)) for h in (6, 7.5, 9, 15, 16.5, 18) for a in (-.45, .45)], box(0, float(bp(12, 0)[1]), F, .8, 1.3, max(.05, bp(12, 0, Rb + .1)[2] - F - .14))), 'bronze_dark', col=True)
     sr = site['sunrise']; az = {'Summer solstice sunrise': sr['summer_solstice']['az'], 'Equinox sunrise': sr['equinox']['az'], 'Winter solstice sunrise': sr['winter_solstice']['az']}; s.meta['bearings'] = {k: v for k, v in az.items()}
-    col = s.proto('column', lathe([(.30, 0), (.33, 0), (.33, .14), (.255, .2), (.215, 3.9), (.3, 4.02), (.3, 4.15), (.0, 4.15)], 24), 'limestone', smooth=False); c = s.gn('Twenty-four columns', 'radial_array', loc=(0, 0, F), object=col, count=24, radius=Rc, start_angle=rad(7.5), col=True)
+    lens = lambda L, w, m=9: [(L / 2 * math.sin(q), w / 2 * math.cos(q) ** 2) for q in np.linspace(-math.pi / 2, math.pi / 2, m)] + [(L / 2 * math.sin(q), -w / 2 * math.cos(q) ** 2) for q in np.linspace(math.pi / 2, -math.pi / 2, m)[1:-1]]; lo, hi = lens(1.05, .46), lens(.72, .28); nl = len(lo)
+    blade = ([(x, y, 0) for x, y in lo] + [(x, y, 4.15) for x, y in hi], [tuple(range(nl)), tuple(range(nl, 2 * nl))[::-1]] + [(i, nl + i, nl + (i + 1) % nl, (i + 1) % nl) for i in range(nl)]); col = s.proto('lens column', blade, 'rammed_earth'); c = s.gn('Twenty-four columns', 'radial_array', loc=(0, 0, F), object=col, count=24, radius=Rc, start_angle=rad(7.5), col=True)
     s.add('Entablature', sector(Rc - .42, Rc + .42, 0, TAU, F + 4.15, F + 4.55, 96), 'limestone', bevel=.02); s.add('Star roof', sector(Rc - 1.7, Rc + .75, 0, TAU, F + 4.55, F + 4.67, 96), 'timber_light'); s.add('Roof edge', sector(Rc + .72, Rc + .8, 0, TAU, F + 4.45, F + 4.72, 96), 'bronze'); s.add('Roof joists', merge(*[beam((*P(Rc - 1.65, a), F + 4.46), (*P(Rc + .7, a), F + 4.46), .08, .17) for a in np.linspace(0, TAU, 72, endpoint=False)]), 'timber')
     m = lambda b: rad(90 - b); lines = []
     for nm, b in az.items():
@@ -199,7 +199,7 @@ def celestial(s, site):
     bed(s, 'Moon garden', flat_sector(12.3, 16.2, rad(-74), rad(254), .02, 72), ['sage', 'grass', 'lavender'], .62, 2.6, 81)
     s.station('Read the hour', 'The rod points to the celestial pole. Its shadow crosses the bronze band 15 degrees every hour, on every day of the year. This is solar time, not clock time.', 1.4, -3.4, 1.5)
     s.room('Hour floor', 113, 0, 0, 'a working equatorial sundial you stand inside'); s.room('Column ring', 230, 7, 5, '24 columns, one for every 15 degrees'); s.room('Star couches', 20, 0, -7.6, 'backs at 34.4 degrees, facing the pole star'); s.sound('wind', 0, 9, 5, gain=.35); s.sound('crickets', -9, -9, .3, gain=.15, night=True); s.sound('crickets', 9, -7, .3, gain=.15, night=True)
-    s.cam('exterior', (15, -21, 3.4), (0, 0, 3.0), 28); s.cam('interior', (-3.6, -5.8, F + 1.4), (1.0, 2.6, 3.4), 17); s.cam('detail', (1.6, .6, F + 1.3), (-2.6, 3.4, 3.0), 18)
+    s.cam('exterior', (15, -21, 3.4), (0, 0, 3.0), 28); s.cam('interior', (-3.6, -5.8, F + 1.4), (1.0, 2.6, 3.4), 17); s.cam('detail', (.9, -2.4, F + 1.75), (-.5, 3.0, 1.1), 21)
     s.meta['tour'] = [((0, -20, 1.6), (0, 0, 3)), ((0, -12, 1.8), (0, 2, 3.2)), ((-3.2, -6.0, 1.9), (0, 2, 3.4)), ((-3.6, -1.2, 1.9), (1, 2.8, 3)), ((2.0, -1.4, 1.8), (0, 3, 3.5)), ((1.4, -7.0, 1.3), (0, 6, 7.5))]; s.meta['spawn'] = ((0, -15.6, 0), (0, 0, 2.6)); s.meta['height'] = zc + F + 4.2 * math.sin(la)
 
 # ------------------------------------------------------------------ 12
@@ -218,11 +218,11 @@ def trail(s, site):
         (a, za), (b, zb) = pts[i], pts[i + 1]; d = np.array([b - a, zb - za]); d /= np.linalg.norm(d); nn = np.array([-d[1], d[0]]); th = .26 + .16 * abs(i - m / 2 + .5) / (m / 2); g = .012; q = [(a + d[0] * g, za + d[1] * g), (b - d[0] * g, zb - d[1] * g)]; w = .42 + .3 * abs(i - m / 2 + .5) / (m / 2)
         qq = [q[0] + nn * -th / 2, q[1] + nn * -th / 2, q[1] + nn * th / 2, q[0] + nn * th / 2]; v = [(p[0], sg * w / 2, max(p[1], 0) + .06) for sg in (-1, 1) for p in qq]; vs.append((v, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]))
     s.add('Catenary arch', move(merge(*vs), x, y, 0, rot), 'limestone', col=True, bevel=.012)
-    x, y = pad(2, 3.4, 3.2); dk = s.proto('trail disc', lathe([(.0, .05), (.085, .045), (.1, .0), (.0, -.02)], 14), 'bronze', smooth=True); s.gn('Phyllotaxis dome', 'phyllotaxis', loc=(x, y, -.55), object=dk, count=233, spacing=.142, first=1, scale=.75, growth=.0032, dome=2.45); s.add('Dome core', move(lathe([(2.2, .06)] + [(2.36 * math.cos(q), 2.36 * math.sin(q) - .55) for q in np.linspace(.27, math.pi / 2, 14)], 40)[:2], x, y), 'slate', col=True, smooth=True)
+    x, y = pad(2, 3.4, 3.2); dk = s.proto('trail disc', lathe([(.0, .05), (.085, .045), (.1, .0)], 10), 'bronze', smooth=True); s.gn('Phyllotaxis dome', 'phyllotaxis', loc=(x, y, -.55), object=dk, count=233, spacing=.142, first=1, scale=.75, growth=.0032, dome=2.45); s.add('Dome core', move(lathe([(2.2, .06)] + [(2.36 * math.cos(q), 2.36 * math.sin(q) - .55) for q in np.linspace(.27, math.pi / 2, 14)], 40)[:2], x, y), 'slate', col=True, smooth=True)
     x, y = pad(3, 3.2, 2.6); s.gn('Torus knot', 'torus_knot', 'bronze', loc=(x, y, 2.05), ring_radius=1.12, tube_radius=.52, rod=.125, samples=260); s.obs[-1].rotation_euler = (math.pi / 2, 0, math.atan2(y, x) + math.pi / 2); s.add('Knot plinth', disc(.62, .06, .5, 40, x, y), 'slate', col=True, bevel=.015)
     x, y = pad(4, 3.4, 3.0); k = 1.22; T = [[tuple(k * np.array(p)) for p in f] for f in X.triacontahedron()]; E = {tuple(sorted((tuple(np.round(a, 4)), tuple(np.round(b, 4))))) for f in T for a, b in zip(f, f[1:] + f[:1])}; zl = -min(p[2] for f in T for p in f)
     keep = lambda a, b: True; s.add('Triacontahedron frame', move(merge(*[sweep([a, b], .05, 6) for a, b in E]), x, y, zl + .1), 'timber', smooth=True); s.add('Diamond panels', move(merge(*[([tuple(np.mean(f, 0) + (np.array(p) - np.mean(f, 0)) * .9) for p in f], [(0, 1, 2, 3)]) for f in T if np.mean(f, 0)[2] > .9]), x, y, zl + .1), 'glass')
-    x, y = pad(5, 3.3, 2.7); s.gn('Gyroid', 'gyroid', 'plaster', loc=(x, y, 1.55), radius=1.35, cell=1.35, wall=.3, resolution=56, col=True); s.add('Gyroid plinth', disc(.8, .06, .38, 40, x, y), 'slate', col=True, bevel=.015)
+    x, y = pad(5, 3.3, 2.7); s.gn('Gyroid', 'gyroid', 'plaster', loc=(x, y, 1.55), radius=1.35, cell=1.35, wall=.3, resolution=40, col=True); s.add('Gyroid plinth', disc(.8, .06, .38, 40, x, y), 'slate', col=True, bevel=.015)
     x, y = pad(6, 3.6, 3.6); R = 3.4; q = [(kd, shrink([(a + x, b + y) for a, b in t], .97)) for kd, t in X.penrose(R, 4)]; s.add('Penrose thick', merge(*[prism(t, .06, .085) for kd, t in q if kd]), 'limestone'); s.add('Penrose thin', merge(*[prism(t, .06, .085) for kd, t in q if not kd]), 'slate')
     x, y = pad(7, 3.2, 2.7); rot = math.atan2(y, x) + math.pi / 2; w = .46
     def reu(c, a): v = [np.array(P(w / math.sqrt(3), a + k * TAU / 3)) for k in range(3)]; o = []; [o.extend([v[k] + w * np.array(P(1, math.atan2(*(v[(k + 1) % 3] - v[k])[::-1]) + u)) for u in np.linspace(0, math.pi / 3, 10)[:-1]]) for k in range(3)]; b = min(p[1] for p in o); return [(c + p[0], p[1] - b) for p in o]
@@ -230,8 +230,9 @@ def trail(s, site):
     for i, (c, a) in enumerate(((-1.35, .1), (-.45, .55), (.45, 1.0), (1.35, 1.45))): pr = reu(c, a); n = len(pr); rl.append(([(p, -.62, z + .06) for p, z in pr] + [(p, .62, z + .06) for p, z in pr], [tuple(range(n)), tuple(range(n, 2 * n))[::-1]] + [(j, n + j, n + (j + 1) % n, (j + 1) % n) for j in range(n)]))
     s.add('Reuleaux rollers', move(merge(*rl), x, y, 0, rot), 'bronze', smooth=rad(40), col=True); s.add('Level bench', move(box(0, 0, .06 + w, 3.6, 1.0, .09), x, y, 0, rot), 'timber', col=True, bevel=.012)
     for i, (a, b) in enumerate(text): px, py = at(i, 1.35); u = math.atan2(-py, -px); s.add(f'Marker {i + 1}', merge(beam((px, py, 0), (px, py, .85), .09, .09), box(px, py, .85, .3, .5, .03, u)), 'bronze_dark', col=True); s.station(a, b, *at(i, 1.35), 1.25); s.room(a, 25, *at(i, 3.4), b)
-    cx = [(random.Random(9).uniform(-9, 9), 0)]; bench(s, 'Centre ring seat', 3.4, .5, TAU - .5, 0, .5, .46, 48); s.add('Centre floor', disc(4.0, -.05, .05, 60), 'gravel', col=True); s.add('Entry walk', strip([(0, -18.5), (0, -11.2)], 2.2, -.05, .06), 'travertine', col=True)
-    inner = [(q * math.cos(t), k_ * math.sin(t), .02) for t in np.linspace(0, TAU, 60, endpoint=False) for q, k_ in ((4.6, 4.6), (18.0, 10.6))]; s.add('Inner bed', (inner, [(i * 2, i * 2 + 1, ((i + 1) % 60) * 2 + 1, ((i + 1) % 60) * 2) for i in range(60)]), 'soil'); s.plants('Meadow planting', s.obs[-1], ['grass', 'sage', 'lavender'], spacing=.62, density=2.6, seed=91, small=.7, large=1.3)
+    pads = [(*at(i, 3.4), 3.7) for i in range(8)]; masked_bed(s, 'Outer meadow', lambda a, b: (a / 25.6) ** 2 + (b / 18.2) ** 2 < 1 and (a / 20.8) ** 2 + (b / 13.3) ** 2 > 1 and all(math.dist((a, b), q[:2]) > q[2] for q in pads) and not (abs(a) < 1.5 and b < 0), 27, ['grass', 'sage', 'lavender', 'grass'], spacing=.5, density=4., seed=97, small=.8, large=1.5)
+    bench(s, 'Centre ring seat', 3.4, .5, TAU - .5, 0, .5, .46, 48); s.add('Centre floor', disc(4.0, -.05, .05, 60), 'gravel', col=True); s.add('Entry walk', strip([(0, -18.5), (0, -11.2)], 2.2, -.05, .06), 'travertine', col=True)
+    inner = [(q * math.cos(t), k_ * math.sin(t), .02) for t in np.linspace(0, TAU, 60, endpoint=False) for q, k_ in ((4.6, 4.6), (18.0, 10.6))]; s.add('Inner bed', (inner, [(i * 2, i * 2 + 1, ((i + 1) % 60) * 2 + 1, ((i + 1) % 60) * 2) for i in range(60)]), 'soil'); s.plants('Meadow planting', s.obs[-1], ['grass', 'sage', 'lavender', 'grass'], spacing=.45, density=4.6, seed=91, small=.8, large=1.4)
     s.meta['params'] = dict(stations=8, loop_m=round(X.path_length(line)), golden_angle_deg=round(math.degrees(X.GOLDEN_ANGLE), 3)); s.sound('wind', *at(0, 3.4), 5, gain=.35); s.sound('birds', 0, 3, 3, gain=.4); s.sound('chime', *at(3, 3.2), 2, gain=.25)
     x, y = at(0, 3.4); s.cam('exterior', (3, -31, 10.5), (0, -1, 1.2), 27); s.cam('interior', (x + .2, y - .3, 1.3), (x - .1, y + .3, 5.5), 13); x, y = at(3, 3.2); s.cam('detail', (x - 3.9, y - 3.6, 1.5), (x + .1, y + .1, 1.9), 28)
     tp = [((0, -20, 1.7), (3, -8, 2))]

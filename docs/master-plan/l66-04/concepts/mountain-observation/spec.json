@@ -1,0 +1,203 @@
+{
+ "schema": "l66-04-space/1",
+ "asset_id": "L66-MW-06",
+ "slug": "mountain-observation",
+ "name": "Mountain Observation Sanctuary",
+ "status": "Concept design. Not surveyed, not engineered, not permitted, not built. Site is a candidate found by script.",
+ "origin": "new concept",
+ "origin_note": "New in L66-04. No earlier drawing or model of it was found in the repositories or the shared folder.",
+ "summary": {
+  "extent_m": [
+   31,
+   31
+  ],
+  "map_footprint_m": [
+   28,
+   28
+  ],
+  "top_m": 6.5,
+  "seats_counted": null,
+  "rooms": [
+   {
+    "name": "Heart chamber",
+    "area_m2": 38,
+    "at": [
+     0,
+     0
+    ],
+    "note": "dark, one long opening to the lowest skyline"
+   },
+   {
+    "name": "Spiral walk",
+    "area_m2": 70,
+    "at": [
+     -1.61,
+     -6.19
+    ],
+    "note": "walls rise as you go in and the view is withheld"
+   },
+   {
+    "name": "View terrace",
+    "area_m2": 60,
+    "at": [
+     -3.72,
+     7.98
+    ],
+    "note": "faces 335 degrees"
+   }
+  ]
+ },
+ "geometry": {
+  "growth_per_half_turn": "phi",
+  "inner_radius_m": 2.6,
+  "turns": 1.5,
+  "view_bearing_deg": 335,
+  "fins": 34
+ },
+ "node_groups": [
+  "helicoid_roof",
+  "scatter",
+  "spiral_wall"
+ ],
+ "materials": [
+  "bronze",
+  "bronze_dark",
+  "glow",
+  "gravel",
+  "leaf",
+  "limestone",
+  "meadow",
+  "rammed_earth",
+  "sage",
+  "slate",
+  "soil",
+  "timber",
+  "travertine",
+  "wool"
+ ],
+ "acoustics": null,
+ "site": {
+  "asset_id": "L66-MW-06",
+  "x": 5851,
+  "y": 2193,
+  "w": 28,
+  "d": 28,
+  "h": 6.6,
+  "territory": "A",
+  "territory_name": "Founders Estates",
+  "elevation_m": 547,
+  "slope_pct": 22.6,
+  "steepest_pct": 31,
+  "falls_toward_deg": 257,
+  "clear_m": 668,
+  "archaeology": false,
+  "candidates": 3565,
+  "open_view_deg": 335,
+  "open_view_alt": -3.24,
+  "sunrise": {
+   "summer_solstice": {
+    "az": 62.9,
+    "alt": 2.2,
+    "solar_time": 5.05
+   },
+   "equinox": {
+    "az": 101,
+    "alt": 15.6,
+    "solar_time": 7.27
+   },
+   "winter_solstice": {
+    "az": 136.4,
+    "alt": 17.7,
+    "solar_time": 8.95
+   }
+  },
+  "screen": [
+   [
+    "Inside the ranch",
+    "pass",
+    "all four corners on the ranch parcels"
+   ],
+   [
+    "30 ft from parcel lines",
+    "pass",
+    "119 ft to the nearest parcel line"
+   ],
+   [
+    "30 ft from road centrelines",
+    "pass",
+    "3139 ft to the nearest mapped road"
+   ],
+   [
+    "Out of the FEMA 100-year floodplain",
+    "pass",
+    "mapped FEMA zone"
+   ],
+   [
+    "Off mapped wetlands and ponds",
+    "pass",
+    "National Wetlands Inventory"
+   ],
+   [
+    "Not on a mapped fault trace",
+    "pass",
+    "no fault setback distance is recorded"
+   ],
+   [
+    "Ground slope under 33.3%",
+    "pass",
+    "steepest 31% under the footprint"
+   ],
+   [
+    "Height 25 ft",
+    "pass",
+    "22 ft to the ridge"
+   ],
+   [
+    "Use allowed in Open Space",
+    "cannot tell",
+    "this use is not in the screen's table"
+   ],
+   [
+    "Oak driplines",
+    "cannot tell",
+    "the record has no tree positions"
+   ]
+  ],
+  "why": "The highest open ground that passes, for the long view."
+ },
+ "model": {
+  "lod0": {
+   "file": "mountain-observation.glb",
+   "sha256": "1beeed8f3eed9d0e64dc9d61d52fc7f2e2ef12117bd7893bed1535cc1f7ac32b",
+   "collider_triangles": 6880,
+   "triangles": 15196,
+   "draws": 14,
+   "bytes": 1946676
+  },
+  "lod1": {
+   "file": "mountain-observation-lod1.glb",
+   "sha256": "e5497ed7b8b56000cc28b7649a0e9857dcc7b1cab2272c235b7027e5bb1256a2",
+   "triangles": 9000,
+   "draws": 1,
+   "bytes": 319020
+  },
+  "frame": "metres, +Y up, +Z front (south), origin at grade"
+ },
+ "drawings": [
+  "plan.svg",
+  "section.svg"
+ ],
+ "planting": {
+  "drawn": 92,
+  "note": "Generic native-type forms. No species list has been checked by a botanist."
+ },
+ "concept": {
+  "idea": "A spiral that takes the view away and then gives it back.",
+  "geometry": "A logarithmic spiral that grows by the golden ratio each half turn. Thirty-four timber fins follow it as a rising roof.",
+  "arrival": "The walls climb as the path curls in, until only sky is left.",
+  "light": "The heart chamber is dark, with one long opening.",
+  "sound": "Open to wind. No acoustic claim is made.",
+  "land": "The opening faces 335 degrees, the widest low skyline the terrain data shows from this spot.",
+  "materials": "Rammed earth, oak fins, stone floor, bronze lamps."
+ }
+}

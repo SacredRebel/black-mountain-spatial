@@ -1,0 +1,231 @@
+{
+ "schema": "l66-04-space/1",
+ "asset_id": "L66-MW-04",
+ "slug": "central-sanctuary",
+ "name": "Central Ceremonial Sanctuary",
+ "status": "Concept design. Not surveyed, not engineered, not permitted, not built. Site is a candidate found by script.",
+ "origin": "development",
+ "origin_note": "Develops L63-SA-01 Sanctuary of Stillness. Plan, dome span, dome rise, oculus and seat rings are kept as recorded; the springing is 1.4 m lower so the top stays under 35 ft.",
+ "summary": {
+  "extent_m": [
+   48,
+   56.1
+  ],
+  "map_footprint_m": [
+   30.72,
+   44.36
+  ],
+  "top_m": 10.56,
+  "seats_counted": 246,
+  "rooms": [
+   {
+    "name": "Sanctuary hall",
+    "area_m2": 432,
+    "at": [
+     0,
+     0
+    ],
+    "note": "open to every tradition and none; nothing iconographic"
+   },
+   {
+    "name": "Entry porch",
+    "area_m2": 20,
+    "at": [
+     0,
+     -13.4
+    ],
+    "note": ""
+   },
+   {
+    "name": "Water court",
+    "area_m2": 144,
+    "at": [
+     0,
+     -21.6
+    ],
+    "note": ""
+   },
+   {
+    "name": "Eleven alcoves",
+    "area_m2": 223,
+    "at": [
+     9.5,
+     9
+    ],
+    "note": "each with a garden window"
+   }
+  ]
+ },
+ "geometry": {
+  "sides": 12,
+  "hall_circumradius_m": 12,
+  "ring_circumradius_m": 15,
+  "dome_span_m": 24,
+  "dome_rise_m": 5.67,
+  "oculus_m": 1.5,
+  "seat_rings_m": [
+   5,
+   6.6,
+   8.2
+  ],
+  "recorded_top_m": 11.67,
+  "springing_m": 4.62
+ },
+ "node_groups": [
+  "meridian_dome",
+  "scatter"
+ ],
+ "materials": [
+  "bronze",
+  "bronze_dark",
+  "glass",
+  "glow",
+  "gravel",
+  "lavender",
+  "limestone",
+  "linen",
+  "meadow",
+  "plaster",
+  "rammed_earth",
+  "roof_sod",
+  "sage",
+  "slate",
+  "soil",
+  "timber",
+  "timber_light",
+  "travertine",
+  "water"
+ ],
+ "acoustics": {
+  "volume_m3": 3869,
+  "rt60_500hz_s_empty": 7.9,
+  "rt60_500hz_s_occupied": 4.7,
+  "occupied_people": 120,
+  "method": "Eyring formula with textbook absorption coefficients",
+  "status": "A computed estimate. Not measured, not a promise of how it will sound; an acoustic consultant must model the real construction."
+ },
+ "site": {
+  "asset_id": "L66-MW-04",
+  "x": 3652,
+  "y": 2993,
+  "w": 30.72,
+  "d": 44.36,
+  "h": 10.6,
+  "territory": "P",
+  "territory_name": "Healing Gardens",
+  "elevation_m": 376.4,
+  "slope_pct": 11.2,
+  "steepest_pct": 18,
+  "falls_toward_deg": 174,
+  "clear_m": 20,
+  "archaeology": true,
+  "candidates": 1,
+  "open_view_deg": 65,
+  "open_view_alt": 1.29,
+  "sunrise": {
+   "summer_solstice": {
+    "az": 61.8,
+    "alt": 0.7,
+    "solar_time": 4.92
+   },
+   "equinox": {
+    "az": 91,
+    "alt": 1.4,
+    "solar_time": 6.12
+   },
+   "winter_solstice": {
+    "az": 125.2,
+    "alt": 7.5,
+    "solar_time": 7.87
+   }
+  },
+  "screen": [
+   [
+    "Inside the ranch",
+    "pass",
+    "all four corners on the ranch parcels"
+   ],
+   [
+    "30 ft from parcel lines",
+    "pass",
+    "61 ft to the nearest parcel line"
+   ],
+   [
+    "30 ft from road centrelines",
+    "pass",
+    "1229 ft to the nearest mapped road"
+   ],
+   [
+    "Out of the FEMA 100-year floodplain",
+    "pass",
+    "mapped FEMA zone"
+   ],
+   [
+    "Off mapped wetlands and ponds",
+    "pass",
+    "National Wetlands Inventory"
+   ],
+   [
+    "Not on a mapped fault trace",
+    "pass",
+    "no fault setback distance is recorded"
+   ],
+   [
+    "Ground slope under 33.3%",
+    "pass",
+    "steepest 18% under the footprint"
+   ],
+   [
+    "Height 25 ft",
+    "cannot tell",
+    "35 ft to the ridge; needs the 35 ft exception (15 ft side yards)"
+   ],
+   [
+    "Use allowed in Open Space",
+    "cannot tell",
+    "this use is not in the screen's table"
+   ],
+   [
+    "Oak driplines",
+    "cannot tell",
+    "the record has no tree positions"
+   ]
+  ],
+  "why": "The candidate site already recorded for L63-SA-01 Sanctuary of Stillness, which this develops."
+ },
+ "model": {
+  "lod0": {
+   "file": "central-sanctuary.glb",
+   "sha256": "b3f02337afa691ed14c5586b5adb3895c031c93bfcf53559d029696b567ee669",
+   "collider_triangles": 4156,
+   "triangles": 35784,
+   "draws": 19,
+   "bytes": 3043764
+  },
+  "lod1": {
+   "file": "central-sanctuary-lod1.glb",
+   "sha256": "cd5e0d9dd9c3f8cb6013a98e95d3d18247691bdb9c1dc0fb7ca95d1919bb31c1",
+   "triangles": 9600,
+   "draws": 2,
+   "bytes": 431564
+  },
+  "frame": "metres, +Y up, +Z front (south), origin at grade"
+ },
+ "drawings": [
+  "plan.svg",
+  "section.svg"
+ ],
+ "planting": {
+  "drawn": 597,
+  "note": "Generic native-type forms. No species list has been checked by a botanist."
+ },
+ "concept": {
+  "idea": "The calm centre of the collection: a twelve-sided hall under one shallow dome, with no image, symbol or altar, open to every tradition and to none.",
+  "geometry": "Regular dodecagon. Hall circle 12 m, ring circle 15 m, dome span 24 m, seat rings at 5.0, 6.6 and 8.2 m, all kept from the recorded L63 design.",
+  "arrival": "A gate, a causeway across still water, a low porch, then the full height of the hall.",
+  "light": "A round roof opening and a thin band of glass under the dome. Eleven alcoves each hold one garden window.",
+  "sound": "The estimate gives a very long decay when empty. It would suit silence and slow singing, not speech, unless soft surfaces are added.",
+  "land": "Stands on the site already recorded for this concept. The dome was lowered 1.1 m overall to stay under the 35 ft exception height.",
+  "materials": "Rammed earth, limestone, lime plaster, timber ribs, bronze, water."
+ }
+}

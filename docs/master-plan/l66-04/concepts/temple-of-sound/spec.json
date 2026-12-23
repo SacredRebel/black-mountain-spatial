@@ -1,0 +1,257 @@
+{
+ "schema": "l66-04-space/1",
+ "asset_id": "L66-MW-02",
+ "slug": "temple-of-sound",
+ "name": "Temple of Sound",
+ "status": "Concept design. Not surveyed, not engineered, not permitted, not built. Site is a candidate found by script.",
+ "origin": "new concept",
+ "origin_note": "New in L66-04. No earlier drawing or model of it was found in the repositories or the shared folder.",
+ "summary": {
+  "extent_m": [
+   36,
+   36
+  ],
+  "map_footprint_m": [
+   26,
+   36
+  ],
+  "top_m": 10.08,
+  "seats_counted": null,
+  "rooms": [
+   {
+    "name": "Hall of listening",
+    "area_m2": 255,
+    "at": [
+     0,
+     3
+    ],
+    "note": "nine walls, none facing a parallel one"
+   },
+   {
+    "name": "Still floor",
+    "area_m2": 64,
+    "at": [
+     0,
+     0
+    ],
+    "note": "0.9 m below the hall"
+   },
+   {
+    "name": "Quiet passage",
+    "area_m2": 25,
+    "at": [
+     2,
+     -14
+    ],
+    "note": "bends 90 degrees to cut the direct path of noise"
+   }
+  ]
+ },
+ "geometry": {
+  "sides": 9,
+  "radius_m": 10,
+  "inward_bow_m": 0.9,
+  "dome_rise_m": 4.55,
+  "oculus_m": 1.231,
+  "ribs_each_way": 18,
+  "residue_prime": 7,
+  "residue_unit_m": 0.07
+ },
+ "node_groups": [
+  "lamella_dome",
+  "scatter"
+ ],
+ "materials": [
+  "bronze",
+  "bronze_dark",
+  "cord",
+  "glass",
+  "glow",
+  "gravel",
+  "lavender",
+  "limestone",
+  "meadow",
+  "plaster",
+  "rammed_earth",
+  "roof_sod",
+  "sage",
+  "slate",
+  "soil",
+  "timber",
+  "timber_light",
+  "travertine",
+  "water",
+  "wool",
+  "wool2"
+ ],
+ "tubes": [
+  {
+   "hz": 96,
+   "length_m": 1.6
+  },
+  {
+   "hz": 108,
+   "length_m": 1.509
+  },
+  {
+   "hz": 120,
+   "length_m": 1.431
+  },
+  {
+   "hz": 128,
+   "length_m": 1.386
+  },
+  {
+   "hz": 144,
+   "length_m": 1.307
+  },
+  {
+   "hz": 160,
+   "length_m": 1.239
+  },
+  {
+   "hz": 180,
+   "length_m": 1.169
+  },
+  {
+   "hz": 192,
+   "length_m": 1.131
+  },
+  {
+   "hz": 216,
+   "length_m": 1.067
+  }
+ ],
+ "acoustics": {
+  "volume_m3": 2068,
+  "rt60_500hz_s_empty": 5.4,
+  "rt60_500hz_s_occupied": 4.1,
+  "occupied_people": 40,
+  "method": "Eyring formula with textbook absorption coefficients",
+  "status": "A computed estimate. Not measured, not a promise of how it will sound; an acoustic consultant must model the real construction."
+ },
+ "site": {
+  "asset_id": "L66-MW-02",
+  "x": 3712,
+  "y": 2824,
+  "w": 26,
+  "d": 36,
+  "h": 10.5,
+  "territory": "I",
+  "territory_name": "Farm Community",
+  "elevation_m": 380.9,
+  "slope_pct": 4.4,
+  "steepest_pct": 19,
+  "falls_toward_deg": 16,
+  "clear_m": 62,
+  "archaeology": true,
+  "candidates": 212,
+  "open_view_deg": 50,
+  "open_view_alt": 1.01,
+  "sunrise": {
+   "summer_solstice": {
+    "az": 61.3,
+    "alt": 0.2,
+    "solar_time": 4.87
+   },
+   "equinox": {
+    "az": 91.6,
+    "alt": 2.3,
+    "solar_time": 6.18
+   },
+   "winter_solstice": {
+    "az": 127.3,
+    "alt": 9.7,
+    "solar_time": 8.08
+   }
+  },
+  "screen": [
+   [
+    "Inside the ranch",
+    "pass",
+    "all four corners on the ranch parcels"
+   ],
+   [
+    "30 ft from parcel lines",
+    "pass",
+    "177 ft to the nearest parcel line"
+   ],
+   [
+    "30 ft from road centrelines",
+    "pass",
+    "656 ft to the nearest mapped road"
+   ],
+   [
+    "Out of the FEMA 100-year floodplain",
+    "pass",
+    "mapped FEMA zone"
+   ],
+   [
+    "Off mapped wetlands and ponds",
+    "pass",
+    "National Wetlands Inventory"
+   ],
+   [
+    "Not on a mapped fault trace",
+    "pass",
+    "no fault setback distance is recorded"
+   ],
+   [
+    "Ground slope under 33.3%",
+    "pass",
+    "steepest 19% under the footprint"
+   ],
+   [
+    "Height 25 ft",
+    "cannot tell",
+    "34 ft to the ridge; needs the 35 ft exception (15 ft side yards)"
+   ],
+   [
+    "Use allowed in Open Space",
+    "cannot tell",
+    "this use is not in the screen's table"
+   ],
+   [
+    "Oak driplines",
+    "cannot tell",
+    "the record has no tree positions"
+   ]
+  ],
+  "why": "Far from the highway, by the wellness campus."
+ },
+ "model": {
+  "lod0": {
+   "file": "temple-of-sound.glb",
+   "sha256": "d443a10b39774d28ec98a333b8091545d6b5bb2364c9b356cac068a89a9b9c38",
+   "collider_triangles": 5052,
+   "triangles": 41986,
+   "draws": 21,
+   "bytes": 3189800
+  },
+  "lod1": {
+   "file": "temple-of-sound-lod1.glb",
+   "sha256": "e1d48939e0f6bce8861949fc7b679b4895a0580a4d21810d0f0252b332afd43c",
+   "triangles": 9371,
+   "draws": 2,
+   "bytes": 480864
+  },
+  "frame": "metres, +Y up, +Z front (south), origin at grade"
+ },
+ "drawings": [
+  "plan.svg",
+  "section.svg"
+ ],
+ "planting": {
+  "drawn": 395,
+  "note": "Generic native-type forms. No species list has been checked by a botanist."
+ },
+ "concept": {
+  "idea": "A room for listening. Nine rammed-earth walls bow inward so no wall faces a parallel one, and a woven timber dome gathers above a sunken floor.",
+  "geometry": "A nine-sided plan. Quadratic residues of 7 set the depths of the timber panels. Eighteen ribs each way weave the dome. Nine bronze tubes are cut to lengths worked out from their notes.",
+  "arrival": "A planted passage turns ninety degrees, so the outside is lost from sight before the hall opens.",
+  "light": "One round opening overhead and narrow slots between the walls. The patch of sun crosses the floor through the day.",
+  "sound": "The bowed walls are meant to avoid flutter between parallel surfaces and the panels to scatter sound. The estimate still shows a long decay for a room this size.",
+  "land": "Low planted roof over the passage; the dome is the only thing that rises.",
+  "materials": "Rammed earth, oak ribs, wool, bronze, travertine, slate."
+ }
+}

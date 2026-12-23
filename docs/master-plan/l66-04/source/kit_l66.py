@@ -55,7 +55,7 @@ def sweep(pts, r, seg=8, closed=False):
     return v, f
 def offset(line, d):
     """Parallel of a plan line, to its left for d > 0."""
-    p = np.array(line, float); t = np.gradient(p, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]; return [tuple(q) for q in p + d * np.stack([-t[:, 1], t[:, 0]], 1)]
+    p = np.array(line, float); p = p + np.linspace(0, 1e-7, len(p))[:, None]; t = np.gradient(p, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]; return [tuple(q) for q in p + d * np.stack([-t[:, 1], t[:, 0]], 1)]
 def strip(line, w, z0, z1):
     """Wall or kerb of width w along a plan line. z1 may be a function of the fraction along it."""
     L, Rr = offset(line, w / 2), offset(line, -w / 2); n = len(line); h = z1 if callable(z1) else (lambda t: z1); b = z0 if callable(z0) else (lambda t: z0); v, f = [], []
@@ -78,7 +78,7 @@ def beam(a, b, w, h):
 
 # ---- finishes
 FLAT = dict(glass=('#cfe0de', .06, 0), water=('#24483f', .04, 0), bronze_dark=('#3a2a1a', .42, 1), leaf=('#5d6f3a', .8, 0), sage=('#8c9a78', .9, 0), lavender=('#7a6a9a', .9, 0), rush=('#6f7f45', .85, 0), bark=('#5a4a38', .95, 0),
-            meadow=('#a39a5c', .95, 0), roof_sod=('#7a8048', .95, 0), cord=('#2a241c', .8, 0), glow=('#ffcf8a', .5, 0), wool=('#8a5a3c', .95, 0), wool2=('#6b7a78', .95, 0), paper=('#f1e7d0', .8, 0))
+            meadow=('#a39a5c', .95, 0), roof_sod=('#7a8048', .95, 0), cord=('#2a241c', .8, 0), glow=('#ffcf8a', .5, 0), wool=('#9c7a5e', .95, 0), wool2=('#6b7a78', .95, 0), paper=('#f1e7d0', .8, 0))
 def lin(h): c = TX.srgb(h); return tuple(np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)) + (1.,)
 def material(name, tex):
     m = bpy.data.materials.get(name)
@@ -134,6 +134,16 @@ class Space:
     def sound(s, kind, x, y, z, **k): s.meta['audio'].append(dict(kind=kind, at=glpos(x, y, z), **k))
     def station(s, title, text, x, y, z=1.2): s.meta['stations'].append(dict(title=title, text=text, at=glpos(x, y, z)))
     def cam(s, name, pos, look, lens=28, **k): s.meta['cams'][name] = dict(pos=pos, look=look, lens=lens, **k)
+def masked_bed(s, name, inside, lim, kinds, z=.03, step=.3, **k):
+    """Planted ground wherever inside(x, y) holds."""
+    g = np.arange(-lim, lim, step); xx, yy = np.meshgrid(g, g); ok = np.vectorize(inside)(xx, yy); w = len(g); m = ok[:-1, :-1] & ok[1:, :-1] & ok[:-1, 1:] & ok[1:, 1:]; ids, v, f = {}, [], []
+    for i, j in zip(*np.nonzero(m)):
+        c = []
+        for a in ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)):
+            if a not in ids: ids[a] = len(v); v.append((xx[a], yy[a], z))
+            c.append(ids[a])
+        f.append(tuple(c))
+    s.add(name, (v, f), 'soil'); s.plants(name + ' plants', s.obs[-1], kinds, **k)
 def glpos(x, y, z): return [round(x, 3), round(z, 3), round(-y, 3)]
 
 # ---- planting (generic native-type forms, not surveyed species)

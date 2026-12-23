@@ -14,7 +14,7 @@ export const SPACES = [
   {id: 'L66-MW-04', w: 30.72, d: 44.36, h: 10.6, fixed: [3652, 2993], in: ['P'], why: 'The candidate site already recorded for L63-SA-01 Sanctuary of Stillness, which this develops.'},
   {id: 'L66-MW-12', w: 52, d: 38, h: 6.2, in: ['L', 'F', 'C'], slope: [0, 12], why: 'An easy loop needs gentle ground near the arrival.'},
   {id: 'L66-MW-10', w: 37, d: 37, h: 4.2, in: ['H', 'D', 'P'], slope: [0, 9], why: 'A labyrinth path is walked level.'},
-  {id: 'L66-MW-08', w: 38, d: 36, h: 8.4, in: ['J', 'C', 'F', 'L', 'D', 'H'], slope: [9, 25], fall: 0, why: 'Ground that falls to the north, so seats follow the slope and nobody faces the sun.'},
+  {id: 'L66-MW-08', w: 38, d: 36, h: 8.4, in: ['J', 'C', 'F', 'L', 'D', 'H'], slope: [9, 25], fall: 0, why: 'Ground that falls to the north, so a later design can cut the seats into the slope and nobody faces the midday sun. The model itself stands on a level pad.'},
   {id: 'L66-MW-07', w: 34, d: 34, h: 4.6, in: ['D', 'P', 'H', 'I'], slope: [0, 15], why: 'Near the healing gardens, on gentle ground out of the creek and wetlands.'},
   {id: 'L66-MW-02', w: 26, d: 36, h: 10.5, in: ['C', 'D', 'E'], slope: [0, 15], why: 'Far from the highway, by the wellness campus.', quiet: true},
   {id: 'L66-MW-09', w: 22, d: 36, h: 8.9, in: ['L', 'F', 'C'], slope: [0, 15], why: 'By the arrival village, where people already gather.'},

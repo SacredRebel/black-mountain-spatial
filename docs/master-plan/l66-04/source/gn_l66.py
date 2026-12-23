@@ -65,11 +65,13 @@ class G:
         return F(s, k.outputs[0])
     def mat(s, geo, m): return s.n('GeometryNodeSetMaterial', Geometry=geo, Material=m)
     def smooth(s, geo, on=True): return s.n('GeometryNodeSetShadeSmooth', Mesh=geo, Shade_Smooth=on)
-    def ribs(s, count, samples, pos, w, d, m, smooth=False):
+    def ribs(s, count, samples, pos, w, d, m, smooth=False, cut=None):
         """`count` ribs of `samples` points. pos(i, t) -> (x, y, z) fields, i = rib number, t = 0..1 along it. Rectangular section, upright."""
         idx = s.index; i = s.floor(idx / samples); t = (idx % samples) / (samples - 1)
         pts = s.n('GeometryNodePoints', Count=count * samples)
         pts = s.setpos(pts, s.xyz(*pos(i, t)))
+        if cut:                                                 # drop points past an end, so a rib stops there
+            y = s.n('ShaderNodeSeparateXYZ', out=1, Vector=s.n('GeometryNodeInputPosition')); pts = s.n('GeometryNodeDeleteGeometry', Geometry=pts, Selection=s.n('FunctionNodeCompare', dict(operation='GREATER_THAN'), A=s.math('ABSOLUTE', y), B=cut + .001))
         c = s.n('GeometryNodePointsToCurves', Points=pts, Curve_Group_ID=i, Weight=t)
         c = s.znormal(c)
         prof = s.n('GeometryNodeCurvePrimitiveQuadrilateral', Width=d, Height=w)
@@ -136,10 +138,10 @@ def vesica_diagrid():
     R, E, k = g['Vesica radius'], g['End'], g['Catenary k']
     def pos(i, t):
         q = g.floor(i / 2); d = (i % 2) * 2 - 1; N = g['Ribs each way']; span = E * 2 + g['Lean']
-        y = (q + .5) / N * span - span / 2 + d * g['Lean'] * (t - .5); y = g.max(g.min(y, E), -E)
-        w = g.sqrt(R * R - y * y) - R / 2; u = t * 2 - 1
+        y = (q + .5) / N * span - span / 2 + d * g['Lean'] * (t - .5)
+        w = g.sqrt(g.max(R * R - y * y, 0)) - R / 2; u = t * 2 - 1
         return w * u, y, w * g['Rise ratio'] * (1 - (g.cosh(k * u) - 1) / (g.cosh(k) - 1))
-    return g, g.done(g.ribs(g['Ribs each way'] * 2, g['Samples'], pos, g['Rib width'], g['Rib depth'], g['Material']))
+    return g, g.done(g.ribs(g['Ribs each way'] * 2, g['Samples'], pos, g['Rib width'], g['Rib depth'], g['Material'], cut=E))
 
 def vesica_shell():
     g = G('L66 Vesica Catenary Shell', 'The skin over the diagrid, with an almond opening along the crown.',
@@ -257,7 +259,7 @@ def hour_band():
         H = (g['First hour'] + u * (g['Last hour'] - g['First hour']) - 12) * (math.pi / 12); a = (v - .5) * g['Band']; R = g['Radius']
         c, s = g.cos(H), g.sin(H)
         return R * s, R * c * g.sin(la) + a * g.cos(la), R * c * g.cos(la) * -1 + a * g.sin(la)
-    return g, g.done(g.mat(g.smooth(g.thick(g.grid(g['Segments'], 3, pos), g['Thickness'])), g['Material']))
+    return g, g.done(g.mat(g.thick(g.grid(g['Segments'], 3, pos), g['Thickness']), g['Material']))
 
 def scatter():
     g = G('L66 Planting Scatter', 'Plants scattered over a ground surface with a least spacing.', [('Ground', 'obj', None, 'Surface to plant'), ('Plants', 'col', None, 'One is picked at random'), ('Spacing', 'length', .5, 'Least distance, m'), ('Density', 'float', 3., 'Most plants per m2'), ('Small', 'float', .7, ''), ('Large', 'float', 1.3, ''), ('Seed', 'int', 1, '')])

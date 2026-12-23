@@ -1,0 +1,213 @@
+{
+ "schema": "l66-04-space/1",
+ "asset_id": "L66-MW-05",
+ "slug": "meditation-pavilions",
+ "name": "Reciprocal Meditation Pavilions",
+ "status": "Concept design. Not surveyed, not engineered, not permitted, not built. Site is a candidate found by script.",
+ "origin": "new concept",
+ "origin_note": "New in L66-04. No earlier drawing or model of it was found in the repositories or the shared folder.",
+ "summary": {
+  "extent_m": [
+   37,
+   37
+  ],
+  "map_footprint_m": [
+   34,
+   34
+  ],
+  "top_m": 5.46,
+  "seats_counted": null,
+  "rooms": [
+   {
+    "name": "Pavilion of 5",
+    "area_m2": 36.3,
+    "at": [
+     -7.6,
+     -4.6
+    ],
+    "note": "enclosed: sit low by a small fire"
+   },
+   {
+    "name": "Pavilion of 8",
+    "area_m2": 58.8,
+    "at": [
+     7,
+     -5.2
+    ],
+    "note": "screened: tea and talk"
+   },
+   {
+    "name": "Pavilion of 13",
+    "area_m2": 95.1,
+    "at": [
+     -0.4,
+     9
+    ],
+    "note": "open: rain falls through the eye"
+   }
+  ]
+ },
+ "geometry": {
+  "beams": [
+   5,
+   8,
+   13
+  ],
+  "radii_m": [
+   3.4,
+   4.32,
+   5.5
+  ],
+  "area_ratio": "1 : phi : phi^2"
+ },
+ "node_groups": [
+  "phyllotaxis",
+  "radial_array",
+  "reciprocal_frame",
+  "scatter"
+ ],
+ "materials": [
+  "bronze",
+  "bronze_dark",
+  "glow",
+  "gravel",
+  "lavender",
+  "limestone",
+  "linen",
+  "meadow",
+  "rammed_earth",
+  "sage",
+  "slate",
+  "soil",
+  "timber",
+  "timber_light",
+  "travertine",
+  "water",
+  "wool"
+ ],
+ "acoustics": null,
+ "site": {
+  "asset_id": "L66-MW-05",
+  "x": 5316,
+  "y": 2399,
+  "w": 34,
+  "d": 34,
+  "h": 5.4,
+  "territory": "E",
+  "territory_name": "Retreat Center",
+  "elevation_m": 478.5,
+  "slope_pct": 15.5,
+  "steepest_pct": 17,
+  "falls_toward_deg": 50,
+  "clear_m": 496,
+  "archaeology": false,
+  "candidates": 35,
+  "open_view_deg": 45,
+  "open_view_alt": -0.96,
+  "sunrise": {
+   "summer_solstice": {
+    "az": 61.1,
+    "alt": -0.2,
+    "solar_time": 4.83
+   },
+   "equinox": {
+    "az": 93.3,
+    "alt": 4.7,
+    "solar_time": 6.38
+   },
+   "winter_solstice": {
+    "az": 130.6,
+    "alt": 12.9,
+    "solar_time": 8.42
+   }
+  },
+  "screen": [
+   [
+    "Inside the ranch",
+    "pass",
+    "all four corners on the ranch parcels"
+   ],
+   [
+    "30 ft from parcel lines",
+    "pass",
+    "37 ft to the nearest parcel line"
+   ],
+   [
+    "30 ft from road centrelines",
+    "pass",
+    "2328 ft to the nearest mapped road"
+   ],
+   [
+    "Out of the FEMA 100-year floodplain",
+    "pass",
+    "mapped FEMA zone"
+   ],
+   [
+    "Off mapped wetlands and ponds",
+    "pass",
+    "National Wetlands Inventory"
+   ],
+   [
+    "Not on a mapped fault trace",
+    "pass",
+    "no fault setback distance is recorded"
+   ],
+   [
+    "Ground slope under 33.3%",
+    "pass",
+    "steepest 17% under the footprint"
+   ],
+   [
+    "Height 25 ft",
+    "pass",
+    "18 ft to the ridge"
+   ],
+   [
+    "Use allowed in Open Space",
+    "cannot tell",
+    "this use is not in the screen's table"
+   ],
+   [
+    "Oak driplines",
+    "cannot tell",
+    "the record has no tree positions"
+   ]
+  ],
+  "why": "Small pavilions for the retreat grounds."
+ },
+ "model": {
+  "lod0": {
+   "file": "meditation-pavilions.glb",
+   "sha256": "d66af157f6b8fd31db8fa77214a68a5ac9d200f535755cdeccb696f7f3f91387",
+   "collider_triangles": 7072,
+   "triangles": 45656,
+   "draws": 17,
+   "bytes": 3676604
+  },
+  "lod1": {
+   "file": "meditation-pavilions-lod1.glb",
+   "sha256": "c623114d098118223397dbb82b6136f428629c712cc687ad0a94a6b37de737e1",
+   "triangles": 9156,
+   "draws": 2,
+   "bytes": 506736
+  },
+  "frame": "metres, +Y up, +Z front (south), origin at grade"
+ },
+ "drawings": [
+  "plan.svg",
+  "section.svg"
+ ],
+ "planting": {
+  "drawn": 361,
+  "note": "Generic native-type forms. No species list has been checked by a botanist."
+ },
+ "concept": {
+  "idea": "Three small shelters, each held up by beams that rest only on one another.",
+  "geometry": "Reciprocal frames of 5, 8 and 13 beams. Floor areas grow by the golden ratio from one to the next.",
+  "arrival": "Stepping stones, one stride apart, lead between them.",
+  "light": "An open eye where the beams meet. The largest pavilion lets rain fall through into a bowl.",
+  "sound": "Open air. No acoustic claim is made.",
+  "land": "Set among oaks on a gentle bench in the retreat area.",
+  "materials": "Round oak beams, board roofs, stone paving, rammed-earth screens."
+ }
+}

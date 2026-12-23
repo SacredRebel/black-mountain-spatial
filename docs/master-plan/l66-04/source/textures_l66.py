@@ -29,7 +29,7 @@ def rammed_earth(n):
     r = np.random.default_rng(5); L = 22; pos = np.sort((np.arange(L) + r.random(L) * .7) / L); c = r.random(L); y2 = (y + w) % 1
     i = np.searchsorted(pos, y2.ravel()).reshape(y.shape) % L; tone = c[i]; d = np.min([np.abs(((y2 - p + .5) % 1) - .5) for p in pos], 0)
     g = noise(n, 1.0, 7); big = noise(n, 2.4, 9)
-    col = mix(srgb('#a9794f'), srgb('#c9a075'), np.clip(tone * .8 + (big - .5) * .7 + .1, 0, 1)); col = mix(col, srgb('#8a5a3a'), (tone > .82) * .55)
+    col = mix(srgb('#a08468'), srgb('#c2a88a'), np.clip(tone * .8 + (big - .5) * .7 + .1, 0, 1)); col = mix(col, srgb('#85664e'), (tone > .82) * .55)
     line = 1 - sstep(.0, .0035, d); col = col * (1 - .28 * line[..., None]) * (.86 + .28 * g[..., None])
     peb = sstep(.80, .9, noise(n, .6, 12, lo=20)); col = mix(col, srgb('#d8c3a0'), peb * .5)
     return col, .86 + .1 * (g - .5), g * .5 + big * .3 - line * .6 + peb * .15, 3.0, .012
@@ -49,8 +49,8 @@ def wood(n, a, b, seed, boards=0):
     if boards:
         j = np.floor(y * boards).astype(int); q = np.random.default_rng(seed).random(boards)[j]; e = np.minimum(y * boards - j, 1 - (y * boards - j)); m = sstep(.01, .035, e); col = col * (.82 + .3 * q[..., None]) * (.35 + .65 * m[..., None]); h = h * .5 + m
     return col, .6 + .16 * (f - .5), h, 1.6, .004
-def timber(n): return wood(n, '#6b4426', '#a87448', 31)
-def timber_light(n): return wood(n, '#b98d5e', '#dcb98a', 41, 12)
+def timber(n): return wood(n, '#63503c', '#9a7c5e', 31)
+def timber_light(n): return wood(n, '#b09676', '#d3bc9b', 41, 12)
 def bronze(n):
     g = noise(n, 1.8, 51); f = noise(n, 1.0, 52); return mix(srgb('#6d4a26'), srgb('#a9793f'), np.clip(g * 1.3 - .15 + (f - .5) * .3, 0, 1)), .36 + .26 * (g - .5), f * .3 + g * .3, 1.5, .002
 def gravel(n):
