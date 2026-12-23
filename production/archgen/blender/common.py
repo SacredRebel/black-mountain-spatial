@@ -15,7 +15,7 @@ import textures_l66 as TX
 TEXTURE = {"rammed_earth": "rammed-earth", "limestone": "limestone", "timber": "oak", "plaster": "plaster", "paving": "paving", "travertine": "travertine", "oak": "oak", "limecrete": "limecrete",
            "ceiling_oak": "ceiling-oak", "seam": "bronze", "bronze": "bronze", "linen": "linen", "rug": "rug", "soil": "soil", "corten": "corten", "shingle": "oak-boards", "yarn_madder": "wool", "yarn_weld": "wool", "yarn_indigo": "wool", "yarn_sage": "wool", "yarn_cream": "wool"}
 TILE = {**TX.TILE, "rammed-earth": 3.0}
-TINT = {"yarn_madder": "#a4492f", "yarn_weld": "#d0a53a", "yarn_indigo": "#38506e", "yarn_sage": "#8b9776", "yarn_cream": "#e6dcc4", "timber": "#8a6240", "shingle": "#94795a"}
+TINT = {"yarn_madder": "#a4492f", "yarn_weld": "#d0a53a", "yarn_indigo": "#38506e", "yarn_sage": "#8b9776", "yarn_cream": "#e6dcc4", "timber": "#8a6240", "shingle": "#94795a", "seam": "#7d5c3c"}
 PLAIN = {"ceramic": ("#f1eee7", .12, 0), "copper": ("#b06a42", .3, 1), "terracotta": ("#b0704c", .85, 0), "planted": ("#6d7a42", 1, 0), "oak_leaf": ("#5b6f36", .9, 0), "bark": ("#6d6052", .95, 0)}
 METAL = {"bronze", "seam"}
 b3 = lambda p: (p[0], -p[2], p[1])
@@ -56,7 +56,7 @@ def material(name, tex, game=False):
             q = N.new("ShaderNodeTexImage"); q.image = bpy.data.images.load(str(Path(tex) / f"{t}_{k}.jpg"), check_existing=True); q.image.colorspace_settings.name = "Non-Color" if data else "sRGB"; L.new(uv.outputs[0], q.inputs[0]); return q
         c = img("c", False)
         if name in TINT and not game:
-            mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; i = [s for s in mx.inputs if s.enabled]; i[0].default_value = 1; L.new(c.outputs[0], i[1]); base = rgb({"wool": "#bfb098", "oak": "#b58a5c", "oak-boards": "#b58a5c"}[t]); i[2].default_value = (*[min(1.6, a / max(.02, d)) for a, d in zip(rgb(TINT[name]), base)], 1); L.new(next(s for s in mx.outputs if s.enabled), b.inputs["Base Color"])
+            mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; i = [s for s in mx.inputs if s.enabled]; i[0].default_value = 1; L.new(c.outputs[0], i[1]); base = rgb({"wool": "#bfb098", "oak": "#b58a5c", "oak-boards": "#b58a5c", "bronze": "#4d3b28"}[t]); i[2].default_value = (*[min(1.6, a / max(.02, d)) for a, d in zip(rgb(TINT[name]), base)], 1); L.new(next(s for s in mx.outputs if s.enabled), b.inputs["Base Color"])
         else: L.new(c.outputs[0], b.inputs["Base Color"])
         if not game:
             L.new(img("r", True).outputs[0], b.inputs["Roughness"]); nm = N.new("ShaderNodeNormalMap"); nm.uv_map = "UVMap"; L.new(img("n", True).outputs[0], nm.inputs["Color"]); L.new(nm.outputs[0], b.inputs["Normal"])
@@ -80,6 +80,9 @@ def material(name, tex, game=False):
     return m
 
 
+GRAIN = {"oak", "oak-boards"}   # these pictures run along u, so u follows the longest edge of each face
+
+
 def mesh_of(name, objs, tex, game=False, only=None):
     """One Blender mesh from one or more engine objects, with UVs in metres divided by each texture's real tile size."""
     V, F, M, S, UV, names = [], [], [], [], [], []
@@ -97,7 +100,9 @@ def mesh_of(name, objs, tex, game=False, only=None):
         if u:
             for li, q in zip(p.loop_indices, u): data[li * 2:li * 2 + 2] = q[0] / t, q[1] / t
         else:
-            n = np.array(p.normal); a = np.array([1., 0, 0]) if abs(n[2]) > .7 else np.cross([0, 0, 1.], n); a = a - n * a.dot(n); a /= np.linalg.norm(a) + 1e-9; w = np.cross(n, a)
+            n = np.array(p.normal); a = np.array([1., 0, 0]) if abs(n[2]) > .7 else np.cross([0, 0, 1.], n)
+            if TEXTURE.get(names[mi]) in GRAIN: q = [np.array(me.vertices[v].co) for v in p.vertices]; e = [q[(k + 1) % len(q)] - q[k] for k in range(len(q))]; a = max(e, key=lambda v: v.dot(v))
+            a = a - n * a.dot(n); a /= np.linalg.norm(a) + 1e-9; w = np.cross(n, a)
             for li in p.loop_indices: co = np.array(me.vertices[me.loops[li].vertex_index].co); data[li * 2:li * 2 + 2] = co.dot(a) / t, co.dot(w) / t
     uv.data.foreach_set("uv", data); return me
 

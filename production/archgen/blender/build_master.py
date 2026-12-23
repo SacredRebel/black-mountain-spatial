@@ -41,10 +41,13 @@ def main(model, site, tex, out):
     root = coll(b["name"]); s["status"] = d["status"]; s["archgen_brief"] = json.dumps(b); s["archgen_engine"] = d["engine"]
     for o in d["objects"]:
         if o["kind"] == "foliage-game": continue
+        pot = o["props"].get("piece") == "pot"   # the live model's leaf lumps give way to a real plant
+        if pot: keep = [i for i, m in enumerate(o["m"]) if o["mats"][m] != "oak_leaf"]; o = {**o, **{k: [o[k][i] for i in keep] if o[k] else o[k] for k in ("f", "m", "uv", "smooth")}}
         me = mesh_of(o["name"], [o], tex)
         if o["bevel"] or o["smooth"]: weld(me)
         ob = bpy.data.objects.new(o["name"], me); coll(o["coll"], root).objects.link(ob); ob["kind"] = o["kind"]
         for k, v in o["props"].items(): ob[k] = v
+        if pot: c = np.array([me.vertices[v].co for p in me.polygons for v in p.vertices]); leaf = bpy.data.objects.new(o["name"] + " · plant", bpy.data.meshes.get("plant indoor") or PL.mound("indoor", .34, .85, "#4f6236", 31, .13, 420, aspect=.3)); leaf.location = (*c[:, :2].mean(0), c[:, 2].max() - .04); coll(o["coll"], root).objects.link(leaf)
         if o["bevel"]: q = ob.modifiers.new("Soft edge", "BEVEL"); q.width = o["bevel"]; q.segments = 2; q.limit_method = "ANGLE"; q.angle_limit = math.radians(38); q.harden_normals = True
     land = coll("Landscape", root); g, ground, pad = terrain(si, d); me = g; me.materials.append(ground_material(tex)); context = coll("Site context"); context.objects.link(bpy.data.objects.new(me.name, me)); bark = bpy.data.materials.new("bark"); bark.use_nodes = True; principled(bark).inputs["Base Color"].default_value = (*PL.hexrgb("#6d6052"), 1); principled(bark).inputs["Roughness"].default_value = .95
     for i, t in enumerate(d["trees"]): o = bpy.data.objects.new(f"Tree {i + 1} · {t['species']}", PL.tree_mesh(t["species"], t["h"], t["r"], 670 + i, bark)); land.objects.link(o); o.location = (t["x"], -t["z"], -.03)

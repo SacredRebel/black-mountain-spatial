@@ -19,13 +19,30 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
-      - run: node --test production/archgen/tests/*.test.mjs
+      - run: node --test production/archgen/tests/*.test.mjs tests/creations.test.mjs tests/placements.test.mjs
       - run: node production/archgen/cli.mjs build "$ID" --out out
       - uses: actions/upload-artifact@v4
         with: {name: design, path: out, retention-days: 14}
       # production/archgen/stage says how much to make: preview (small pictures, minutes) or final (4K and the film)
       - id: s
         run: echo "stage=$(tr -d '[:space:]' < production/archgen/stage)" >> "$GITHUB_OUTPUT"
+  map:
+    needs: engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm install --prefix "$RUNNER_TEMP/b" --no-save --package-lock=false playwright@1.51.1 three@0.170.0 && "$RUNNER_TEMP/b/node_modules/.bin/playwright" install --with-deps chromium
+      - name: The building on the real map and inside, desktop and phone
+        run: PW_ROOT="$RUNNER_TEMP/b" SPATIAL_EVIDENCE="$RUNNER_TEMP/e" node tests/creations-browser.mjs
+      - name: The rest of the map still works
+        run: PW_ROOT="$RUNNER_TEMP/b" SPATIAL_EVIDENCE="$RUNNER_TEMP/e" node tests/spatial-browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: map-evidence, path: '${{ runner.temp }}/e', retention-days: 14}
   master:
     needs: engine
     if: needs.engine.outputs.stage != 'none'
@@ -89,7 +106,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: master, path: out}
       - run: python -m pip install --disable-pip-version-check bpy==5.3.1 numpy pillow && sudo apt-get install -y -q libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 > /dev/null
-      - run: python production/archgen/blender/render.py "out/$ID.blend" frames film ${{ matrix.shard }}/10 1280x720 40
+      - run: python production/archgen/blender/render.py "out/$ID.blend" frames film ${{ matrix.shard }}/10 1280x720 24
       - uses: actions/upload-artifact@v4
         with: {name: 'frames-${{ matrix.shard }}', path: frames, retention-days: 7}
   collect:
@@ -112,7 +129,7 @@ jobs:
         continue-on-error: true
       - name: Film
         if: needs.film.result == 'success'
-        run: sudo apt-get install -y -q ffmpeg > /dev/null && test "$(ls frames/f*.jpg | wc -l)" = 720 && ffmpeg -v error -framerate 24 -i frames/f%04d.jpg -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -movflags +faststart "out/$ID-walk.mp4" && ffprobe -v error -show_entries stream=width,height,nb_frames,duration -of csv "out/$ID-walk.mp4"
+        run: sudo apt-get install -y -q ffmpeg > /dev/null && test "$(ls frames/f*.jpg | wc -l)" = 576 && ffmpeg -v error -framerate 24 -i frames/f%04d.jpg -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -movflags +faststart "out/$ID-walk.mp4" && ffprobe -v error -show_entries stream=width,height,nb_frames,duration -of csv "out/$ID-walk.mp4"
       - run: node production/archgen/cli.mjs manifest "$ID" --out out --blender 5.3.1
       - name: Keep the files
         run: |

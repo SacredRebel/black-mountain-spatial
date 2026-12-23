@@ -7,8 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import *
 from mathutils import Vector
 # sun height, compass bearing, sun strength, colour, sky strength, exposure, lamps
-LIGHT = {"golden": (24, 236, 5.0, (1, .80, .60), .40, .15, 1.0), "morning": (30, 122, 4.4, (1, .90, .76), .42, .1, .5), "interior": (36, 205, 4.6, (1, .93, .85), .8, 1.0, .5), "dusk": (-3, 250, 0, (1, .7, .5), 1.0, 1.4, 1.6)}
-FPS, SECONDS = 24, 30
+LIGHT = {"golden": (24, 236, 5.0, (1, .80, .60), .40, .15, 1.0), "morning": (30, 122, 4.4, (1, .90, .76), .42, .1, .5), "interior": (36, 205, 4.6, (1, .93, .85), .8, 1.0, .5), "gallery": (36, 205, 4.6, (1, .93, .85), .6, -.35, .8), "dusk": (-3, 250, 0, (1, .7, .5), 1.0, 1.4, 1.6)}
+FPS, SECONDS = 24, 24
 
 
 def light(s, key):
@@ -39,13 +39,13 @@ def path(s):
 def main(master, out, mode, what, size, spp, key=None):
     out = Path(out); out.mkdir(parents=True, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=str(Path(master).resolve())); s = bpy.context.scene; setup(s, size, int(spp)); ms = sha(master); info = {"engine": "Cycles", "blender": bpy.app.version_string, "device": "CPU", "samples_max": int(spp), "denoiser": "OpenImageDenoise", "master_sha256": ms, "status": s["status"], "acceptance": "pending-human-visual-review"}
     if mode == "still":
-        o = bpy.data.objects["CAM " + what]; key = key or ("interior" if o["kind"] == "interior" else "golden"); light(s, key); s.camera = o; f = out / f"{what.replace(' ', '-')}-{key}.png"; s.render.filepath = str(f); t = time.time(); bpy.ops.render.render(write_still=True)
+        o = bpy.data.objects["CAM " + what]; key = key or ("gallery" if what == "gallery" else "interior" if o["kind"] == "interior" else "golden"); light(s, key); s.camera = o; f = out / f"{what.replace(' ', '-')}-{key}.png"; s.render.filepath = str(f); t = time.time(); bpy.ops.render.render(write_still=True)
         f.with_suffix(".json").write_text(json.dumps({"image": f.name, "sha256": sha(f), "resolution": size, "camera": o.name, "lens_mm": o.data.lens, "light": key, "render_s": round(time.time() - t, 1), "category": "geometry-render", **info}, indent=1) + "\n"); print("rendered", f.name, round(time.time() - t), "s", flush=True); return
     a, n = map(int, what.split("/")); F, eye, P = path(s); cam = bpy.data.objects.new("CAM film", bpy.data.cameras.new("CAM film")); s.collection.objects.link(cam); cam.data.lens = 21; cam.data.clip_end = 3000; s.camera = cam; rise = lambda z: .3 * min(1, max(0, (P[1][1] + .2 - z) / 4.2))
     for i in range(a, len(F), n):   # interleaved, so every shard does the same mix of outside and inside
         f = out / f"f{i:04d}.jpg"
         if f.exists(): continue
-        p, q = F[i]; k = min(1, max(0, (i / len(F) - .5) / .12)); light(s, "golden"); s.view_settings.exposure = .15 + .85 * k * k * (3 - 2 * k); cam.location = (p[0], -p[1], rise(p[1]) + eye); cam.rotation_euler = Vector((q[0], -q[1], .01)).to_track_quat("-Z", "Y").to_euler(); s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 94; s.render.filepath = str(f); bpy.ops.render.render(write_still=True)
+        p, q = F[i]; k = min(1, max(0, (i / len(F) - .5) / .12)); light(s, "golden"); s.view_settings.exposure = .15 + (.75 * k * k * (3 - 2 * k)); cam.location = (p[0], -p[1], rise(p[1]) + eye); cam.rotation_euler = Vector((q[0], -q[1], .01)).to_track_quat("-Z", "Y").to_euler(); s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 94; s.render.filepath = str(f); bpy.ops.render.render(write_still=True)
     (out / f"film-{a}.json").write_text(json.dumps({"shard": what, "fps": FPS, "frames": len(F), "resolution": size, "category": "walkthrough-film", **info}) + "\n")
 
 

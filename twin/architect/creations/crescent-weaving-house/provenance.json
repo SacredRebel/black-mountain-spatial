@@ -1,0 +1,219 @@
+{
+ "schema": "lemuria-arch-provenance/1",
+ "creation": "crescent-weaving-house",
+ "name": "Crescent Weaving House",
+ "status": "conceptual design study — not surveyed, engineered, permitted, placed or entitled",
+ "made": "2026-12-23T03:10:35.808Z",
+ "repository": "SacredRebel/black-mountain-spatial",
+ "commit": "32497396d879bd4567352453185024abd437787c",
+ "engine": "archgen/1.0.0",
+ "blender": "5.3.1",
+ "brief_sha256": "601af82a82755eb7600cf37c3999261cb255eb6889cdb560ba1eef066be3024f",
+ "words": {
+  "text": "A crescent building called the Crescent Weaving House, a fibre-craft school that curves around a sunny court. It has an entry hall of 34 square metres, a weaving studio of 92 square metres, a dye kitchen of 48 square metres, a yarn library of 36 square metres, a teaching room of 44 square metres, a quiet room of 22 square metres, an accessible washroom and a store. Rammed earth walls, a bronze roof that rises to 5.8 metres over the door, and a stone floor. A reflecting pool, a dye garden and 9 trees. Curve it 210 degrees.",
+  "parsedBy": "archgen grammar 1"
+ },
+ "versions": [
+  {
+   "id": "d3bb9a395f3e",
+   "parent": null,
+   "change": "First design"
+  },
+  {
+   "id": "c24f25a9726a",
+   "parent": "d3bb9a395f3e",
+   "change": "Yarn library: 36 to 43.2 m²"
+  },
+  {
+   "id": "24d6daa6756c",
+   "parent": "c24f25a9726a",
+   "change": "Roof rises to 6 m inside"
+  },
+  {
+   "id": "601af82a8275",
+   "parent": "24d6daa6756c",
+   "change": "Reference picture: today.jpg"
+  }
+ ],
+ "references": [
+  {
+   "name": "today.jpg",
+   "sha256": "d04a438c8a2af502daa873ae8fa7af660cc423a805536c39193b8f83195dd09c",
+   "rights": "project",
+   "credit": "Black Mountain Spatial, T1 map capture",
+   "use": "colours only",
+   "palette": [
+    {
+     "hex": "#243019",
+     "share": 0.3
+    },
+    {
+     "hex": "#9a9453",
+     "share": 0.22
+    },
+    {
+     "hex": "#3f5028",
+     "share": 0.21
+    },
+    {
+     "hex": "#b6aa6e",
+     "share": 0.14
+    },
+    {
+     "hex": "#636a46",
+     "share": 0.12
+    }
+   ]
+  }
+ ],
+ "materials": "made from numbers by blender/common.py and blender/vendor/textures_l66.py; no downloaded pictures",
+ "tools": [
+  "Node.js",
+  "Blender (bpy) with Cycles and OpenImageDenoise",
+  "FFmpeg"
+ ],
+ "sources": {
+  "engine/asset.mjs": "2ad4bd38f766718fda8686e5bb5d71c90fce46c3656613539d54b314d99cbfb9",
+  "engine/brief.mjs": "1a0dcbe9cf4c72feb22fceb007e707f296e292e8c0712f528070c2bcf309c9b2",
+  "engine/check.mjs": "4de1bd39e146308185ad7b4a0699a675ad357a5e5b3ff9ca352037295a87a689",
+  "engine/design.mjs": "0ef88cf7f18d4febd3f059e1704858a664c9cca16aca8b3dc8eb5b4b2d4fc762",
+  "engine/drawings.mjs": "ad47d479675b144aac1db749223f086e5e6ee2f1abe856ff48937ffa0d14ad3a",
+  "engine/frame.mjs": "5ebc999206f7ed46a9b141a156c584a3557c4b8f3ab9d869e25647930281eaf7",
+  "engine/glb.mjs": "fd17122623fff688caab353b1a4eb67156f62f4c919c16f427d8c52daa8424e8",
+  "engine/interior.mjs": "9bdd35f42b7298975a20ade93f36157b68c72a3b51c03ebefa1ac6c59a597d5e",
+  "engine/landscape.mjs": "858d8cb5fc3617ce855af34211107fa3ba6b844f6c379a2b74acbb4edc0ec28a",
+  "engine/lod1.mjs": "3e5e48b7dd2552b33402f217c8b52ae103f03ecdc799ccbad291b2c91f3ed593",
+  "engine/nav.mjs": "7da36b2c46638948666f2ece7ad07cfb9f6a5dfc22d99ee74fbf29ef65883db2",
+  "engine/plan.mjs": "07a3ad03d726d2366c59dc773d9b1adbfe207775605bcfbbb15c3187544b7fb2",
+  "engine/refs.mjs": "17e143e1bd86b78f4e4acbf493fc7c6f04de75665d2713028fa30ead6b1bf570",
+  "engine/review.mjs": "a673d28f8e9f316f30668f4b59ac14bfe31ea2283f3772af673b06d0680ff4e3",
+  "engine/shell.mjs": "ea941a7761512f859411b0f2a9c31a8386427c1ec6daf82e7f16b2d7935c9a95",
+  "engine/site.mjs": "4cd789b519b1099dd7af5b4564207acd8d82fcb7df530766f3e15f8be8cf43e8",
+  "engine/solids.mjs": "780d0feb9e52874b4bd6998e755ed4600b19279ae12da36a44145af4433fe8df",
+  "engine/versions.mjs": "c3cd3c756729ca843a3b5e9a61681ac9d896f49f33242c2d175a445cf29b4eeb",
+  "blender/build_master.py": "6b8b64fa5acb22a12fbe318cecc29ced1d300d1bd72d49397bf47dcf5e1fb99f",
+  "blender/common.py": "98657d8dd279b34e77ea182ec09643586a7422b8b8054b95cd148ab625a0f96d",
+  "blender/export_game.py": "777206f4219b5efd7826fd7c88467e9f335ab9ab8c24634ae821002a66bd2fa6",
+  "blender/render.py": "3bf16648ec30e05416397fefd042aa3b95b84759be9b7418d45ddc835be49c7f",
+  "blender/vendor/plants_l66.py": "2079499502a90708d866b24ed6007aba7126c930aacab23c2620ff69b122c7df",
+  "blender/vendor/textures_l66.py": "6d47d263c4b4c5ac6f3351aefb85d809ab7c52e2241cd87f41c5a6d64d700ea5"
+ },
+ "files": {
+  "asset-check.json": {
+   "bytes": 713,
+   "sha256": "826d3bf30421d6e68105c352291b73e81fbcc8db6b2a700f0f5b7ea01bd5c1f0"
+  },
+  "checks.json": {
+   "bytes": 3183,
+   "sha256": "33a20d8d201ddd20c55b1a5536db412f2f912fb48056cee72cb39e3c1ee29c5a"
+  },
+  "crescent-weaving-house-collision.glb": {
+   "bytes": 418036,
+   "sha256": "fd35eb4ec618342763885ab2ef830011002b28504b5d8e5244819611fb1bf4f8"
+  },
+  "crescent-weaving-house-lod1.glb": {
+   "bytes": 287472,
+   "sha256": "7f3387f2deedcf90858f99a9e3c63c6cecd728b9230c16b2a5348a1abf090839"
+  },
+  "crescent-weaving-house-navmesh.glb": {
+   "bytes": 90620,
+   "sha256": "e2b5b94894ad5883131217d57423274a6713d5b064453a2bdf497886b4a870b0"
+  },
+  "crescent-weaving-house-plan.svg": {
+   "bytes": 75544,
+   "sha256": "993fb9871dc4a7d1468e4b573087dea2611b1106742716ba97ca080353126595"
+  },
+  "crescent-weaving-house-section.svg": {
+   "bytes": 1431,
+   "sha256": "cce3db246e36098580bcc2fbdfe1bc8c12beded56d47db0d63271c584e2d93e8"
+  },
+  "crescent-weaving-house-tabletop.usdz": {
+   "bytes": 1897020,
+   "sha256": "04429e121952b6bd29a4e203e78b63a7075d41bd8313d6118e2709ac31d357d2"
+  },
+  "crescent-weaving-house.blend": {
+   "bytes": 104935924,
+   "sha256": "31e836efafb978ef8dd83754a148122a97509f98a1560ba019ed7cc1ca1eac5a"
+  },
+  "crescent-weaving-house.glb": {
+   "bytes": 2688368,
+   "sha256": "7f5711c59422be4d11a8ce8ca8bf28606a23062ee11d98a0ae370889ba419b51"
+  },
+  "model.json": {
+   "bytes": 2766674,
+   "sha256": "ed6150392ebf75c533dbffa805c49d84f551ba0eedeb9985bf9f161fbc722a7e"
+  },
+  "renders/above-golden.json": {
+   "bytes": 598,
+   "sha256": "564bc0756863fb69c1f1688dd1305607d7be2b43994fbc732edf02b15c36c62e"
+  },
+  "renders/above-golden.png": {
+   "bytes": 1641270,
+   "sha256": "099d3882434e2f5449126313e6a6dec58b36eda997d3545dacd3beb63fc5fcec"
+  },
+  "renders/arrival-golden.json": {
+   "bytes": 602,
+   "sha256": "35844aca08fd3ec682ff7b35edc5f7e2b723efcdf3797c54103abea14ec4e61d"
+  },
+  "renders/arrival-golden.png": {
+   "bytes": 1452133,
+   "sha256": "ae58f35da52720f0cbdf03977481a6db7f8ebf264f69df7109120346c3675dd6"
+  },
+  "renders/court-golden.json": {
+   "bytes": 598,
+   "sha256": "8c6d3fb2138e1de834fa5a9dc62a13744bc9523840edc63d88d048513bd918f4"
+  },
+  "renders/court-golden.png": {
+   "bytes": 1154003,
+   "sha256": "39f79f84b98f7191a31fcc27c8b5bb01d5c549831ff967b7efec80218caafb92"
+  },
+  "renders/dye-kitchen-interior.json": {
+   "bytes": 615,
+   "sha256": "70d837596f1a46c717e02a9338ed24a27f9466d8584a6e4884e36613b1f7f3cb"
+  },
+  "renders/dye-kitchen-interior.png": {
+   "bytes": 1104466,
+   "sha256": "4bc97ff0ec1397ae18a7c39decf59390b1d50b26b410c7b77f48a06dd3fb820e"
+  },
+  "renders/gallery-interior.json": {
+   "bytes": 607,
+   "sha256": "269a12edc3104d2666f1f64e26629d041462471e72adbe68c79af92fdcf0906e"
+  },
+  "renders/gallery-interior.png": {
+   "bytes": 1081248,
+   "sha256": "16635137f5f339538f549d772ced1b68b6d6c66993eed3b5e5b42c18244faa69"
+  },
+  "renders/garden-side-golden.json": {
+   "bytes": 610,
+   "sha256": "275bd6c5adb25c146d815b380af152a58a7b4ef641ce65faa67f271ed133ed3c"
+  },
+  "renders/garden-side-golden.png": {
+   "bytes": 1569788,
+   "sha256": "3944c022a5f59409ff4d468c6d20d4e2a373be7fd720bb5a0f0720045eef8a1a"
+  },
+  "renders/teaching-room-interior.json": {
+   "bytes": 619,
+   "sha256": "0aee55b25e04d19704c927b533cb9cf08b734123638094961286b7217946500e"
+  },
+  "renders/teaching-room-interior.png": {
+   "bytes": 1157195,
+   "sha256": "0108e615f0bee4ce5648aafcc99ae8bce35568b7bf20f20bcc588f4629d7ac0e"
+  },
+  "renders/weaving-studio-interior.json": {
+   "bytes": 621,
+   "sha256": "7b27a8950ecf3fdc8c99348b4df8a2d2162d1e99da19fa4ff3fdce539ce8099a"
+  },
+  "renders/weaving-studio-interior.png": {
+   "bytes": 1146815,
+   "sha256": "2ca4be1a585dcbc890112ff114220a3e701d78d2d0e2bfb13da593fb28281013"
+  },
+  "renders/yarn-library-interior.json": {
+   "bytes": 617,
+   "sha256": "bca4237b2f7b07a582a4dab6e53e525366c116afb786a3c7a171e0c3cb842822"
+  },
+  "renders/yarn-library-interior.png": {
+   "bytes": 1184238,
+   "sha256": "41fcccdfafd3bf3312f637ff972a1bda440d4e65a9db1eff853f34cdd063b616"
+  }
+ }
+}
