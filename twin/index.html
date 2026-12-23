@@ -519,7 +519,7 @@ let aerialPixel = null, land = null, ring = null; const GP = coverImg && (() => 
   const g=(im)=>{ const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0); return x.getImageData(0,0,c.width,c.height); }, a=g(groundImg), b=g(coverImg), lin=v=>(v/255)**2.2, o={};
   return (x,y)=>{ const k=(Math.min(a.height-1,((TR.height-y)/TR.height*a.height)|0)*a.width+Math.min(a.width-1,(x/TR.width*a.width)|0))*4; o.r=lin(a.data[k]); o.g=lin(a.data[k+1]); o.b=lin(a.data[k+2]); o.cover=b.data[k]/255; o.bare=b.data[k+1]/255; o.road=b.data[k+2]/255; aerialPixel?.(x,y,o); return o; }; })();
 function underBuilding(pad){ const cell=60, grid=new Map(); for (const b of T.buildings.concat(SITED)) if (inScen(b)){ const r=Math.max(b.w,b.d)*.71+pad+9; for (let i=Math.floor((b.x-r)/cell); i<=Math.floor((b.x+r)/cell); i++) for (let j=Math.floor((b.y-r)/cell); j<=Math.floor((b.y+r)/cell); j++){ const k=i*1000+j; (grid.get(k)||grid.set(k,[]).get(k)).push([b,Math.cos(b.rot),Math.sin(b.rot)]); } }
-  return (x,y,r=0)=>{ for (const [b,c,s] of grid.get(Math.floor(x/cell)*1000+Math.floor(y/cell))||[]){ const dx=x-b.x, dy=y-b.y; if (Math.abs(dx*c+dy*s)<b.w/2+pad+r*.7 && Math.abs(-dx*s+dy*c)<b.d/2+pad+r*.7) return true; } return false; }; }
+  return (x,y,r=0)=>{ for (const [b,c,s] of grid.get(Math.floor(x/cell)*1000+Math.floor(y/cell))||[]){ const dx=x-b.x, dy=y-b.y, u=dx*c+dy*s, v=-dx*s+dy*c; if (Math.abs(u)<b.w/2+pad+r*.7 && Math.abs(v)<b.d/2+pad+r*.7 || b.pad && inRing(b.pad,u*.95,v*.95)) return true; } return false; }; }
 function placeTrees(only){ if (!land) return; if (only) land.relift(only); else { const drive=T.drives.filter(d=>SCN.indexOf(d.scenario)<=scenIdx), onDrive=(x,y)=>drive.some(d=>d.p.some((p,i)=>{ if(!i) return false; const q=d.p[i-1], vx=p[0]-q[0], vy=p[1]-q[1], k=Math.max(0,Math.min(1,((x-q[0])*vx+(y-q[1])*vy)/(vx*vx+vy*vy||1))); return Math.hypot(x-q[0]-k*vx,y-q[1]-k*vy)<3.4; })), hit=underBuilding(2.5), near=underBuilding(.5), path=(x,y)=>scenIdx>=2&&bench.bare(x,y); land.setBlocked((x,y)=>near(x,y)||onDrive(x,y), (x,y,r)=>hit(x,y,r)||onDrive(x,y)||path(x,y)); } }
 if (NATURE){ prog(.88, 'Planting the measured trees…');
   try { const far = await heights(await fetchBuf('data/'+NATURE.far.file,.88,.9,'Reading the mountains…'));
@@ -761,7 +761,7 @@ const near=(p,x,y,far)=>{ for (let i=0;i<p.length-1;i++){ const [x0,y0]=p[i], dx
 const onRoute=(x,y)=>near(T.walk_route.p,x,y,1.1);
 for (const d of T.drives){ const xs=d.p.map(p=>p[0]), ys=d.p.map(p=>p[1]); d.bb=[Math.min(...xs)-4,Math.min(...ys)-4,Math.max(...xs)+4,Math.max(...ys)+4]; }
 function onDrive(x,y){ for (const d of T.drives){ if (!d.mesh.visible || x<d.bb[0] || y<d.bb[1] || x>d.bb[2] || y>d.bb[3]) continue; if (near(d.p,x,y,3.2)) return true; } return false; }
-function onBuilding(x,y){ for (const b of T.buildings.concat(SITED)){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w || !inScen(b)) continue; const [u,v]=local(b,x,y); if (b.round? Math.hypot(u,v)<b.w/2+.9 : Math.abs(u)<b.w/2+.9 && Math.abs(v)<b.d/2+.9) return true; } return false; }
+function onBuilding(x,y){ for (const b of T.buildings.concat(SITED)){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w || !inScen(b)) continue; const [u,v]=local(b,x,y); if (b.pad? inRing(b.pad,u,v) : b.round? Math.hypot(u,v)<b.w/2+.9 : Math.abs(u)<b.w/2+.9 && Math.abs(v)<b.d/2+.9) return true; } return false; }
 // Grass, stones and the bench's planted oaks close to the walker. The land, the measured trees and the sunlight are nature.mjs and daylight.mjs.
 const nature = createNature({THREE, scene, S, heightAt:meshAt, trees:[], compact:light, still:matchMedia('(prefers-reduced-motion:reduce)').matches, treeHidden:()=>false, hideFar(){}, farChanged(){ day.touch(); },
   bare:(x,y)=>onBuilding(x,y)||onDrive(x,y)||onRoute(x,y)||bench.bare(x,y)||(GP?.(x,y).road||0)>.35, plantingOn:()=>bench.root.visible, tone:GP});
@@ -782,7 +782,9 @@ for (const v of T.vision){ if (v.x==null) continue; const [a,c]=S(v.x,v.y), z=hA
 // ------------------------------------------------------------------ streamed ground
 const gradeCells = new Map();                      // structures by 50 m cell: under a visible one the drawn ground stops just below its pad
 for (const b of T.buildings) if (!b.ground){ const r=Math.max(b.w,b.d)*.71+2; for (let i=Math.floor((b.x-r)/50);i<=Math.floor((b.x+r)/50);i++) for (let j=Math.floor((b.y-r)/50);j<=Math.floor((b.y+r)/50);j++){ const k=i*1000+j; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } }
-function grade(x, y, z){ const c=gradeCells.get(Math.floor(x/50)*1000+Math.floor(y/50)); if (c) for (const b of c) if (z>b.pad_z-.08 && inScen(b)){ const [u,v]=local(b,x,y); if (b.pad ? inRing(b.pad,u,v) : Math.abs(u)<b.w/2+.6 && Math.abs(v)<b.d/2+.6) z=b.pad_z-(b.pad?.3:.08); } return z; }
+function grade(x, y, z){ const c=gradeCells.get(Math.floor(x/50)*1000+Math.floor(y/50)); if (c) for (const b of c) if (z>b.pad_z-(b.pad?.9:.08) && inScen(b)){ const [u,v]=local(b,x,y);
+  if (b.pad){ if (inRing(b.pad,u,v)) z=Math.min(z,b.pad_z-(inRing(b.pad,u*1.3,v*1.3)?.9:.3)); }   // lower in the middle, where a masterwork may have a pool or a sunken floor
+  else if (Math.abs(u)<b.w/2+.6 && Math.abs(v)<b.d/2+.6) z=b.pad_z-.08; } return z; }
 function baseEdge(x, y){ // height on the page mesh exactly as its triangles draw it
   const fi=Math.min(Math.max((G.ytop-y)/G.step,0),G.ny-1.001), fj=Math.min(Math.max((x-G.x0)/G.step,0),G.nx-1.001), i=fi|0, j=fj|0, a=fi-i, b=fj-j, h=(p,q)=>TR.zmin+G.H[p*G.nx+q]/65535*ZR, B=h(i,j+1), C=h(i+1,j);
   if (a+b<=1){ const A=h(i,j); return A+(B-A)*b+(C-A)*a; } const D=h(i+1,j+1); return D+(C-D)*(1-b)+(B-D)*(1-a);
@@ -1627,6 +1629,18 @@ function groundOutline(m){ const at=[], v=new THREE.Vector3(); m.updateMatrixWor
   return outline(at,.6); }
 const offsetModel=(m,[x,z])=>{ const g=new THREE.Group(), c=m.clone(); c.position.set(x,0,z); g.add(c); return g; };
 const model=url=>{ if (!loaded.has(url)) loaded.set(url, gltf.loadAsync(url).then(g=>g.scene)); return loaded.get(url); };
+// L66-04: a masterwork stands on graded earth, not on a box: a bank from the outline of its own ground down to the land around it,
+// open in the middle so pools and sunken floors stay visible. Drawn, not engineered.
+const bankMat=new THREE.MeshStandardMaterial({color:'#7b6846', roughness:1, side:THREE.DoubleSide});
+function bank(b,m){ m.updateMatrixWorld(true); const P=[], v=new THREE.Vector3();
+  m.traverse(o=>{ if (!o.isMesh || o.name==='collider') return; const q=o.geometry.attributes.position; for (let i=0;i<q.count;i++){ v.fromBufferAttribute(q,i).applyMatrix4(o.matrixWorld); if (v.y>-.45 && v.y<.25) P.push([v.x,v.z]); } });
+  P.sort((p,q)=>p[0]-q[0]||p[1]-q[1]); const side=L=>{ const h=[]; for (const p of L){ while (h.length>1 && (h.at(-1)[0]-h.at(-2)[0])*(p[1]-h.at(-2)[1])-(h.at(-1)[1]-h.at(-2)[1])*(p[0]-h.at(-2)[0])<=0) h.pop(); h.push(p); } h.pop(); return h; };
+  const H=[...side(P),...side([...P].reverse())], R=[]; H.forEach((p,i)=>{ const q=H[(i+1)%H.length], l=Math.hypot(q[0]-p[0],q[1]-p[1]), n=Math.max(1,Math.ceil(l/2.5)); for (let k=0;k<n;k++) R.push([p[0]+(q[0]-p[0])*k/n, p[1]+(q[1]-p[1])*k/n]); });
+  const c=Math.cos(b.rot), sn=Math.sin(b.rot), land=(x,z)=>meshAt(b.x+x*c+z*sn, b.y+x*sn-z*c)-b.pad_z, pos=[], idx=[], N=R.length;
+  R.forEach((p,i)=>{ const a=R[(i+N-1)%N], q=R[(i+1)%N], tx=q[0]-a[0], tz=q[1]-a[1], l=Math.hypot(tx,tz)||1, nx=tz/l, nz=-tx/l; let out=0; for (let k=0;k<4;k++) out=Math.min(14,Math.max(.6,-land(p[0]+nx*out,p[1]+nz*out)*1.5));   // about 1 up in 1.5 out; the foot goes 1.8 m under, since the finer ground streamed near the walker can lie lower than this one
+    pos.push(p[0],.02,p[1], p[0]+nx*out, land(p[0]+nx*out,p[1]+nz*out)-1.8, p[1]+nz*out); const j=(i+1)%N; idx.push(i*2,i*2+1,j*2+1,i*2,j*2+1,j*2); });
+  R.forEach(p=>pos.push(p[0],-.86,p[1])); for (let i=1;i<N-1;i++) idx.push(N*2,N*2+i+1,N*2+i);   // soil under it, below the deepest floor, where its ground leaves a corner open
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals(); const o=new THREE.Mesh(geo,bankMat); o.receiveShadow=o.castShadow=true; return o; }
 // L67: buildings from the architectural creation pipeline join the list once a person has approved them, or alone under review with ?review=<id>.
 const creations=fetch('data/creations.json').then(r=>r.ok?r.json():{creations:[]}).then(d=>creationRows(d,location.search)).catch(()=>[]);
 const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creations]).then(([{placements},made])=>Promise.all([...placements,...made].map(row=>Promise.all([row.near_on_approach?new THREE.Group():model(row.file),model(row.far)]).then(([near,far])=>{
@@ -1644,9 +1658,7 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
     const ph=b.pad_z-b.base_z+.6, tag=label(STATUS,26,'#1b1406','rgba(230,192,74,.92)');
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+1.4; tag.scale.multiplyScalar(2.2);
-    let base; if (pad){ base=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pad.map(p=>new THREE.Vector2(...p))),{depth:ph,bevelEnabled:false}),plinthMat); base.rotation.x=-Math.PI/2; base.position.y=-ph-.2; const uv=base.geometry.attributes.uv; for (let i=0;i<uv.array.length;i++) uv.array[i]/=4; }   // its top 0.2 m down: the model brings its own paving and pools
-    else base=box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0);
-    g.add(base, n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b); }
+    g.add(row.type==='masterwork'?bank(b,f):box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b); }
   for (const id of row.ids){ const b=T.buildings.find(x=>x.id===id); if (!b || b.ground) continue;
     const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=label('Concept · not permitted',26,'#1b1406','rgba(230,192,74,.92)');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
@@ -1722,7 +1734,7 @@ function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
   $('b-ins').append(modelCard(b));
   if (b.concept){ const d=document.createElement('div'), f='../docs/master-plan/l63/'+b.concept.folder+'/'; d.className='card';
     d.innerHTML=`<h3>Mark's drawings and spec</h3><p class="small">${[['A-100.svg','Plans, section, elevation'],['A-500.svg','Materials, structure, reviews'],['spec-l63.json','Spec'],['plan-l63.dxf','Plan DXF']].map(([n,t])=>`<a class="btn" target="_blank" rel="noopener" href="${esc(f+n)}">${t}</a>`).join(' ')}</p>`; $('b-ins').append(d); }
-  if (isWorldsLink(row.worlds)){ const a=document.createElement('a'); a.className='btn'; a.id='b-worlds'; a.href=row.worlds; a.textContent='Walk inside in Lemuria Worlds'; $('b-ins').append(a); }
+  if (row.walkable && isWorldsLink(row.worlds)){ const a=document.createElement('a'); a.className='btn'; a.id='b-worlds'; a.href=row.worlds; a.textContent='Walk inside in Lemuria Worlds'; $('b-ins').append(a); }
   if (row.creation){ const a=document.createElement('a'); a.className='btn'; a.id='b-studio'; a.href='architect/?creation='+encodeURIComponent(row.creation); a.textContent='Walk inside here'; $('b-ins').append(a); if (row.review) $('b-ins').insertAdjacentHTML('afterbegin','<p class="small" id="b-review"><span class="chip warn">in review</span> Only people with the review link see this building.</p>'); }
   showTab('ins'); }
 // the walk's shaders compile while the map is still being looked at, not on the first step: compileAsync for the colours, then

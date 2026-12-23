@@ -20,7 +20,7 @@ if (process.argv.includes('--write')){
   for (const slug of ORDER){ const f = `concepts/${slug}/spec.json`, p = read(f); p.concept = TEXT[slug]; fs.writeFileSync(at(f), JSON.stringify(p, null, 1) + '\n'); }
   const M = build(); fs.writeFileSync(at('manifest-l66-04.json'), JSON.stringify(M, null, 1) + '\n'); console.log(M.spaces.length, 'spaces,', M.held.length, 'held');
   if (process.argv.includes('--place')){
-    const D = '../../../twin/data/', P = read(D + 'placements.json'), C = read(D + 'concept-sites.json'), R = rows(M);
+    const D = '../../../twin/data/', P = read(D + 'placements.json'), C = read(D + 'concept-sites.json'), live = new Set(P.placements.filter(r => r.walkable).map(r => r.model)), R = rows(M).map(r => live.has(r.model) ? {...r, walkable: true} : r);
     P.placements = [...P.placements.filter(r => !/^s-l66-mw-/.test(r.site?.id || '')), ...R]; fs.writeFileSync(at(D + 'placements.json'), JSON.stringify(P, null, 1) + '\n');
     const raw = fs.readFileSync(at(D + 'concept-sites.json'), 'utf8'); if (!C.sites.find(s => s.asset_id === 'L63-SA-01').model_site){ const next = raw.replace(/("id": "c-l63-sa-01",)(\s*)/, '$1$2"model_site": "s-l66-mw-04",$2'); if (next === raw) throw Error('SA-01 row not found'); fs.writeFileSync(at(D + 'concept-sites.json'), next); }
     console.log(R.length, 'rows placed'); } }

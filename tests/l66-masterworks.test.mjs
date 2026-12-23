@@ -28,7 +28,7 @@ test('every model has a walk mesh, a start, a tour, sound and a light far copy',
 });
 
 test('the map rows come from the manifest, stand outside territory G and link to Worlds', () => {
-  const mine = P.filter(r => /^s-l66-mw-/.test(r.site?.id ?? '')); assert.deepEqual(mine, rows(M)); assert.equal(mine.length, 10);
+  const mine = P.filter(r => /^s-l66-mw-/.test(r.site?.id ?? '')); assert.deepEqual(mine.map(({walkable, ...r}) => r), rows(M)); assert.equal(mine.length, 10);
   for (const r of mine){ assert.notEqual(r.site.territory, 'G'); assert.ok(r.height * 1 >= 0 && r.near_on_approach); for (const f of [r.file, r.far]) assert.ok(fs.existsSync(new URL(f, at('twin/index.html'))), f); assert.ok(T.vision.some(v => v.letter === r.site.territory)); }
   assert.equal(read('twin/data/concept-sites.json').sites.find(s => s.asset_id === 'L63-SA-01').model_site, 's-l66-mw-04');
 });

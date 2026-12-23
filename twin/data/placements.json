@@ -1,5 +1,5 @@
 {
- "about": "Building models on existing building spots of twin.json. One row per model; ids are frozen twin building ids. Footprint is width x depth in metres, height to the ridge, turn in degrees. Concept only: checked against mapped rules, not permitted. A row with \"site\" in place of \"ids\" stands on a candidate site of its own (no twin building is that size): a labelled candidate from a script search, screened against the same mapped rules, not a placement decision. `fails` names a mapped rule that a design is known to break as drawn; the card shows it.",
+ "about": "Building models on existing building spots of twin.json. One row per model; ids are frozen twin building ids. Footprint is width x depth in metres, height to the ridge, turn in degrees. Concept only: checked against mapped rules, not permitted. A row with \"site\" in place of \"ids\" stands on a candidate site of its own (no twin building is that size): a labelled candidate from a script search, screened against the same mapped rules, not a placement decision. `fails` names a mapped rule that a design is known to break as drawn; the card shows it. `walkable`: true shows the button to its `worlds` page; set it only when that page is live.",
  "placements": [
   {
    "ids": [
@@ -76,6 +76,7 @@
    "file": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-sg-01-octave-hearth-house.glb",
    "far": "https://lemuria-worlds.vercel.app/worlds/sacred/l63-sg-01-octave-hearth-house-lod1.glb",
    "worlds": "https://worlds.lemuria.life/worlds/sacred?building=octave-hearth-house",
+   "walkable": true,
    "footprint": [
     23.4,
     23.4
@@ -102,6 +103,7 @@
    "file": "https://lemuria-worlds.vercel.app/worlds/estates/estate-oak-sanctuary.glb",
    "far": "https://lemuria-worlds.vercel.app/worlds/estates/estate-oak-sanctuary-lod1.glb",
    "worlds": "https://worlds.lemuria.life/worlds/estates?estate=oak-sanctuary",
+   "walkable": true,
    "footprint": [
     63.8,
     57.8

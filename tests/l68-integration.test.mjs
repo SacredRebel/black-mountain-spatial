@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {validateCatalog} from '../twin/asset-preflight.mjs';
 import {creationRows} from '../twin/creations.mjs';
+import {isWorldsLink} from '../twin/worlds-transition.mjs';
 import {outline, inRing, onRanch} from '../twin/placements.mjs';
 import {inLayer} from '../docs/master-plan/l63/site_l63.mjs';
 
@@ -57,4 +58,11 @@ test('files served from this site are here; the study pack and the creations lis
   for (const r of P) for (const f of [r.file, r.far]) if (!/^https:/.test(f)) assert.ok(fs.existsSync(new URL(f, at('twin/index.html'))), f);
   const pack = read('models/study-packs/pack.json'); assert.equal(validateCatalog(pack.architecture, pack.id).length, 0); assert.deepEqual(pack.destinations, []);
   assert.deepEqual(creationRows(read('twin/data/creations.json')).filter(r => r.review), []);
+});
+
+test('Walk inside shows only for a place marked walkable, and every place keeps its Worlds address', () => {
+  assert.match(fs.readFileSync(at('twin/index.html'), 'utf8'), /if \(row\.walkable && isWorldsLink\(row\.worlds\)\)/);
+  for (const r of rows){ assert.ok(isWorldsLink(r.worlds), r.name); assert.ok(r.walkable === undefined || r.walkable === true, r.name); }
+  // Change this list together with the flag, once the page is live on Lemuria Worlds.
+  assert.deepEqual(rows.filter(r => r.walkable).map(r => r.site.id).sort(), ['s-l63-sg-01', 's-l65-oak']);
 });

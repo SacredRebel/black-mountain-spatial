@@ -18,6 +18,7 @@ for f in sorted((HERE / "worlds-source").glob("*.json")):
                footprint=[round(v, 1) for v in fp], near_on_approach=True, height=round(g["height"], 1), turn=-s["planTurn"], label="Concept", source="Lemuria Worlds civic collection, conceptual: the L63 plan, furnished in L66-05 (docs/master-plan/l66-05)")
     if abs(fx) + abs(fz) > .1: row["offset"] = [round(-fx, 2), round(-fz, 2)]
     if row["height"] / .3048 > 35: row["fails"] = ["Height 25 ft"]
+    if any(r["model"] == row["model"] and r.get("walkable") for r in P["placements"]): row["walkable"] = True
     c["model_site"] = sid; rows.append(row)
 P["placements"] = [r for r in P["placements"] if r["model"] not in {q["model"] for q in rows}] + rows
 if "near" not in P["about"]: P["about"] += " `fails` names a mapped rule that a design is known to break as drawn; the card shows it."
