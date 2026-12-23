@@ -42,7 +42,12 @@ def ground_mat():
 def landscape(s, ter, quality=1.):
     """Oaks, brush and grass over the hillside: instances, generic native-type forms, not a survey."""
     o, zf, h, z0, rx = ter; r = np.random.default_rng(int(s.id[-2:]) * 7 + 1); cams = [np.array(c['pos'][:2]) for c in s.meta['cams'].values()] + [np.array(p[:2]) for p, _ in s.meta['tour']]; looks = [np.array(c['look'][:2]) for c in s.meta['cams'].values()]
+    from mathutils.bvhtree import BVHTree; V, F = [], []
+    for q in bpy.data.objects:                                          # what is built, seen from above: nothing grows through a pool or a floor
+        if q.name.endswith(' render') and q.type == 'MESH': n = len(V); V += [tuple(v.co) for v in q.data.vertices]; F += [tuple(n + i for i in p.vertices) for p in q.data.polygons]
+    built = BVHTree.FromPolygons(V, F)
     def clear(x, y, d):
+        if built.ray_cast((x, y, 60.), (0, 0, -1.))[0] is not None: return False
         p = np.array([x, y])
         if d < 2: return all(np.linalg.norm(p - c) > 1.7 for c in cams)
         for c in cams:
@@ -119,7 +124,7 @@ def spline(P, u):
     return .5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - e) * f * f + (3 * b - a - 3 * c + e) * f ** 3)
 def film(s, ter, a, w, h):
     """One walk through a space. Exposure is metered at five points and eased between them, like an eye adapting."""
-    N = a.frames; T = s.meta['tour']; PT = [np.r_[p, l] for p, l in T]; ez = lambda t: t + .0 * t; key = []; sc = bpy.context.scene; d, hr = INNER.get(a.slug, SUN.get(a.slug, SUN['default'])); sky(d, hr)
+    N = a.frames; T = s.meta['tour']; PT = [np.r_[p, l] for p, l in T]; u0, u1 = map(float, a.span.split(',')); ez = lambda t: u0 + (u1 - u0) * t; key = []; sc = bpy.context.scene; d, hr = INNER.get(a.slug, SUN.get(a.slug, SUN['default'])); sky(d, hr)
     def pose(u):
         q = spline(PT, ez(u)); r = math.hypot(q[0], q[1]); lift = ter[1](q[0], q[1]) if r > s.pad else 0; camera((q[0], q[1], q[2] + max(lift, 0)), tuple(q[3:]), 19)
     for u in np.linspace(0, 1, 5): pose(u); key.append((u, expose(f'{a.out}/m', .42)))
@@ -130,7 +135,7 @@ def film(s, ter, a, w, h):
         pose(i / max(N - 1, 1)); sc.view_settings.exposure = float(np.interp(i / max(N - 1, 1), *zip(*key))); sc.cycles.seed = 7; sc.render.filepath = f; t = time.time(); bpy.ops.render.render(write_still=True)
         if i % 20 == 0: print(f'{a.slug} frame {i}/{N} {time.time() - t:.1f}s', flush=True)
 def main():
-    p = argparse.ArgumentParser(); p.add_argument('slug'); p.add_argument('cams'); p.add_argument('--out', required=True); p.add_argument('--res', default='960x540'); p.add_argument('--spp', type=int, default=48); p.add_argument('--tex', required=True); p.add_argument('--decl', type=float); p.add_argument('--hour', type=float); p.add_argument('--suffix', default=''); p.add_argument('--thr', type=float, default=.02); p.add_argument('--frames', type=int, default=120); p.add_argument('--only'); a = p.parse_args(); os.makedirs(a.out, exist_ok=True)
+    p = argparse.ArgumentParser(); p.add_argument('slug'); p.add_argument('cams'); p.add_argument('--out', required=True); p.add_argument('--res', default='960x540'); p.add_argument('--spp', type=int, default=48); p.add_argument('--tex', required=True); p.add_argument('--decl', type=float); p.add_argument('--hour', type=float); p.add_argument('--suffix', default=''); p.add_argument('--thr', type=float, default=.02); p.add_argument('--span', default='0,1', help='film: the part of the walk to show, 0..1'); p.add_argument('--frames', type=int, default=120); p.add_argument('--only'); a = p.parse_args(); os.makedirs(a.out, exist_ok=True)
     t0 = time.time(); s, ter = prepare(a.slug, a.tex); w, h = map(int, a.res.split('x')); settings(w, h, a.spp, a.thr)
     if a.cams == 'film': return film(s, ter, a, w, h)
     for cam in a.cams.split(','):
