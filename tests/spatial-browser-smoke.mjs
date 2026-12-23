@@ -64,15 +64,16 @@ try{
    if(!mobile){
     await page.goto(base+'/twin/');
     await page.waitForFunction(()=>!!window.__twin,{timeout:90000});
-    await page.locator('#scen button[data-i="1"]').click();
+    assert.deepEqual(await page.locator('#scen button').allTextContents(),['Today','Vision']);
+    await page.evaluate(()=>window.__twin.applyScenario(1));
     await page.locator('#t-ask').click();
-    await page.locator('#guide-question').fill('Find b001');
+    await page.locator('#guide-question').fill('Find b020');
     await page.locator('#guide-form button').click();
     await page.locator('#guide-inspect').click();
-    assert.match(await page.locator('#b-ins h2').textContent(),/Estate residence/);
+    assert.match(await page.locator('#b-ins h2').textContent(),/Farmworker dwelling/);
     const worldsURL=new URL(await page.locator('#b-worlds').getAttribute('href'));
     assert.equal(worldsURL.origin,'https://worlds.lemuria.life');
-    assert.equal(worldsURL.searchParams.get('twin'),'b001');
+    assert.equal(worldsURL.searchParams.get('twin'),'b020');
     assert.equal(worldsURL.searchParams.get('phase'),'phase1');
     assert.equal(worldsURL.searchParams.get('from'),'inspect');
     await page.locator('#b-enter').click();
@@ -80,7 +81,7 @@ try{
     assert.equal(await page.locator('#floor').isVisible(),true);
     const outbound=new URL(await page.locator('#b-worlds').getAttribute('href'));
     assert.equal(outbound.origin,'https://worlds.lemuria.life');
-    assert.equal(outbound.searchParams.get('twin'),'b001');
+    assert.equal(outbound.searchParams.get('twin'),'b020');
     assert.equal(outbound.searchParams.get('phase'),'phase1');
     assert.equal(outbound.searchParams.get('from'),'inside');
     await page.screenshot({path:join(out,'estate-concept-desktop.png')});

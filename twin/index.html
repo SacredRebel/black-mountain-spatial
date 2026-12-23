@@ -128,7 +128,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 <aside id="right" class="panel" aria-label="Details">
   <div class="tabs" role="tablist">
     <button role="tab" id="t-ins" aria-selected="true">Inspect</button>
-    <button role="tab" id="t-met" aria-selected="false">Scenario</button>
+    <button role="tab" id="t-met" aria-selected="false">Numbers</button>
     <button role="tab" id="t-not" aria-selected="false">Notes <span id="ncount" class="small"></span></button>
     <button role="tab" id="t-dat" aria-selected="false">Data</button>
     <button role="tab" id="t-ask" aria-selected="false">Guide</button>
@@ -838,12 +838,14 @@ function applyScenario(i){
   for (const b of T.buildings){ b.g.visible = inScen(b); if (b.gm) b.gm.visible = inScen(b); }
   for (const m of batchMeshes) m.visible = SCN.indexOf(m.userData.batch) <= scenIdx;
   for (const d of T.drives) d.mesh.visible = SCN.indexOf(d.scenario) <= scenIdx;
-  document.querySelectorAll('#scen button').forEach((el,k)=>el.setAttribute('aria-pressed', k===i));
-  const s = T.scenarios[i]; $('scenDesc').innerHTML = `<b>${esc(scenarioTitle(s))}.</b> ${i===0?TODAY_NOTE:'All displayed development is conceptual; siting and approvals are unconfirmed.'}`;
+  document.querySelectorAll('#scen button').forEach(el=>el.setAttribute('aria-pressed', (+el.dataset.i>0)===(i>0)));
+  const s = T.scenarios[i]; $('scenDesc').innerHTML = i===0?`<b>Today.</b> What stands on the land now. ${TODAY_NOTE}`:`<b>${i===SCN.length-1?'Vision':esc(s.name)}.</b> ${i===SCN.length-1?'Everything planned, together on one map.':esc(scenarioTitle(s))+'.'} All of it is concept: siting and approvals are unconfirmed.`;
   regions?.refresh(); placeTrees(); nature.refresh(); showBench(); redrawOverlay(); renderMetrics(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
 }
-$('scen').innerHTML = T.scenarios.map((s,i)=>`<button aria-pressed="false" data-i="${i}" title="${esc(scenarioTitle(s))}"><i style="background:${SC_COL[s.id]}"></i>${esc(s.name)}</button>`).join('');
+// One map, two views: what is here today, and the whole vision. The phases in between are under Numbers.
+$('scen').innerHTML = [[0,'Today'],[SCN.length-1,'Vision']].map(([i,name])=>`<button aria-pressed="false" data-i="${i}" title="${esc(scenarioTitle(T.scenarios[i]))}"><i style="background:${SC_COL[SCN[i]]}"></i>${name}</button>`).join('');
 $('scen').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) applyScenario(+b.dataset.i); });
+$('b-met').addEventListener('click', e=>{ const b=e.target.closest('#phases button'); if(b) applyScenario(+b.dataset.i); });
 
 // ------------------------------------------------------------------ metrics
 function placementRows(s){
@@ -857,7 +859,7 @@ function renderMetrics(){
     ['Habitable buildings in Very High fire zone','in_very_high_fire_zone'],['On mapped landslide deposits','on_mapped_landslide'],['Water demand (gal/day)','water_gpd'],['Energy use (kWh/day)','energy_kwh_day'],
     ['Cultivated: fields, orchards, gardens (ac)','cultivated_ac',1],['New drive length steeper than 10 % (%)','drive_over10_pct',1],['… steeper than 15 % (%)','drive_over15_pct',1],['… steeper than 20 % (%)','drive_over20_pct',1],['Water mains, wells → tanks (km)','water_main_km',2],['Clusters with no ranch well within 1.5 km','clusters_without_ranch_well'],['Microgrid feeders (km)','power_feeder_km',2],['Solar capacity (kW)','solar_kw'],['Solar yield (kWh/day)','solar_kwh_day'],['Daily vehicle trips','daily_trips'],['Ranch left open (%)','open_land_pct',1]];
   const s=T.scenarios[scenIdx], m=s.metrics, mx = T.scenarios[3].metrics;
-  $('b-met').innerHTML = `<h2>${esc(s.name)}</h2><p class="small" style="margin-top:0">${esc(scenarioTitle(s))}</p>
+  $('b-met').innerHTML = `<h2>${esc(s.name)}</h2><p class="small" style="margin-top:0">${esc(scenarioTitle(s))}</p><p id="phases" class="small" role="group" aria-label="Show the land at one phase">${T.scenarios.map((x,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="${i===scenIdx}">${esc(x.name.split(' · ')[0])}</button>`).join(' ')}</p>
    <p class="small">Cumulative modeled proposal counts only; Today does not inventory existing buildings. Planning tiers do not establish approvals.</p>
    ${s.placed_adds?`<div class="card"><h3>Requested vs modeled placement (this phase)</h3>${placementRows(s).length?placementRows(s).map(r=>`<p class="small">${esc(r.territory)} · ${esc(r.type)}: requested ${fmt(r.requested)}, modeled ${fmt(r.placed)}</p>`).join(''):'<p class="small">Requested and modeled incremental counts match.</p>'}<p class="small">Differences reflect conceptual placement, not approved relocation.</p></div>`:''}
    <div class="card"><div class="kv" style="margin:0"><dt>Tier 1 (assumed)</dt><dd>${m.by_tier['1']} buildings</dd><dt>CUP (Tier 2)</dt><dd>${m.by_tier['2']} buildings</dd><dt>GPA + SOAR (Tier 3)</dt><dd>${m.by_tier['3']} buildings</dd>
@@ -942,8 +944,8 @@ function inspectBuilding(b){
    if(arch.unplaced.length){const p=document.createElement('p');p.className='small';p.textContent='Unplaced studies: '+arch.unplaced.map(t=>t.id).join(', ');panel.append(p);}
    const study=document.createElement('button');study.type='button';study.className='btn';study.textContent='Browse separate unplaced model studies';study.onclick=()=>{if(!$('study-ui').hidden){$('study-ui').open=true;$('study-destination').focus();}else{study.textContent='Study pack unavailable; massing retained';}};panel.append(study);$('b-ins').append(panel);
    if (b.model) $('b-ins').append(modelCard(b));
-   const href=worldsLink(b);
-    if(href){const link=document.createElement('a');link.className='btn';link.id='b-worlds';link.href=href;link.textContent='Open in Lemuria Worlds';link.onclick=e=>{const current=worldsLink(b);if(!current||studySession){e.preventDefault();return;}link.href=current;};panel.append(link);
+   const own=ownInside(b), href=own||worldsLink(b);
+    if(href){const link=document.createElement('a');link.className='btn';link.id='b-worlds';link.href=href;if(own)link.target='_top';link.textContent=own?'Walk inside in Lemuria Worlds':'Open in Lemuria Worlds';link.onclick=e=>{const current=own||worldsLink(b);if(!current||studySession){e.preventDefault();return;}link.href=current;};panel.append(link);
       const hint=document.createElement('p');hint.className='small';hint.textContent='Concept exploration only. Worlds verifies its own model mapping; no physical access or detailed residence match is implied.';panel.append(hint);}
    if (b.enterable&&!b.model) $('b-enter').onclick = () => enterBuilding(b);
   $('b-note').onclick = () => { if (inScen(b)) openNote(b.x, b.y, b.id); };
@@ -1296,7 +1298,10 @@ function doorAt(b, x, y){
 }
 /** The map point m metres out from that door (in, when m is negative). */
 function beside(b, [u,v,nu,nv], m){ const c=Math.cos(b.rot), s=Math.sin(b.rot), p=u+nu*m, q=v+nv*m; return [b.x+p*c-q*s, b.y+p*s+q*c]; }
+/** The page where a placed building's real rooms are walked, if it has one. */
+const ownInside=b=>b.model?.row.walkable&&isWorldsLink(b.model.row.worlds)?b.model.row.worlds:null;
 function enterBuilding(b){
+  if (ownInside(b)) return void open(ownInside(b),'_top');   // its real rooms, not the plain box interior; _top: also right when the map is shown inside Lemuria Worlds
   if (!T.buildings.includes(b) || !b.enterable || !inScen(b)) return;
   endPreview();
   resetInput(); clearDoor();
@@ -1404,6 +1409,8 @@ function stepWalk(dt){
   nearDoor=null;
   if (!inside) for (const b of T.buildings){ if (!b.enterable || !inScen(b)) continue; const [u,v]=local(b,walkPos.x,walkPos.y);
     const dd = b.round ? Math.abs(Math.hypot(u,v)-b.w/2) : (Math.abs(u)<2.5 ? Math.abs(v+b.d/2) : 99); if (dd<4){ nearDoor=b; break; } }
+  // a place with a site of its own is entered from any side: its front door may face anywhere
+  if (!inside && !nearDoor) for (const b of placed){ if (!b.site || !ownInside(b) || !inScen(b)) continue; const [u,v]=local(b,walkPos.x,walkPos.y); if (Math.abs(u)<b.w/2+4 && Math.abs(v)<b.d/2+4){ nearDoor=b; break; } }
   $('prompt').style.display = nearDoor ? 'block':'none'; if (nearDoor){ $('prompt').textContent = (mobile?'Tap ':'Press E or tap ')+'to enter: '+nearDoor.label; $('prompt').onclick=()=>enterBuilding(nearDoor); $('prompt').style.pointerEvents='auto'; }
   if (now-lastHere>400){ lastHere=now; const par=fNear('parcels',walkPos.x,walkPos.y)[0], ter=fNear('territories',walkPos.x,walkPos.y)[0];
     $('here').textContent = `${fmt(walkPos.z*3.28084)} ft · ${fmt(slopeAt(walkPos.x,walkPos.y))} % · ${inside? inside.label+(inside.storeys>1?' · '+(floorN?'level '+(floorN+1):'ground'):'') : par? 'parcel '+par.p.apn : 'outside the ranch'}${ter&&!inside?' · '+ter.p.letter+' '+ter.p.name:''}`;
@@ -1612,7 +1619,7 @@ if(location.hash==='#perf'){
  requestAnimationFrame(tick);
 }
 
-let si=2; try{ const v=+localStorage.getItem('bmr-scen'); if (v>=0&&v<=3&&localStorage.getItem('bmr-scen')!==null) si=v; }catch(e){}
+let si=SCN.length-1; try{ if (localStorage.getItem('bmr-scen')==='0') si=0; }catch(e){}   // opens on the vision, or on today for someone who left it there
 const mapParams=new URLSearchParams(location.search);
 const mapKeys=['map-property','map-generated','map-phase','map-object'];
 const hasWorldsReturn=['building','scenario','enter'].some(k=>mapParams.has(k));
@@ -1737,7 +1744,7 @@ function nearModel(m){ m.asked=true; model(m.row.file).then(g=>{ if (m.row.creat
   .catch(e=>console.warn('detailed model missing, the light copy stays:',m.row.model,e.message)); }
 function modelCard(b){ const m=b.model, c=document.createElement('div'); c.className='card';
   const rows=screen(T,b,m.row,meshAt).map(([n,v,why])=>`<dt>${esc(n)}</dt><dd><span class="chip${v==='fail'?' warn':''}">${v}</span> ${esc(why)}</dd>`).join('');
-  c.innerHTML=`<h3>Concept · not permitted</h3><p class="small">${esc(m.row.model)} (${m.row.footprint.join(' × ')} m, ${fmt(m.row.height,1)} m high) from ${esc(m.row.source)}, ${b.site?'shown on a candidate site found by script, not a placement':'placed on this building\'s spot'}. Checked against mapped rules, not permitted.</p><dl class="kv">${rows}</dl>`;
+  c.innerHTML=`<h3>Concept · not permitted</h3><p class="small">${esc(m.row.name||m.row.model)} (${m.row.footprint.join(' × ')} m, ${fmt(m.row.height,1)} m high) from ${esc(m.row.source)}, ${b.site?'shown on a candidate site found by script, not a placement':'placed on this building\'s spot'}. Checked against mapped rules, not permitted.</p><dl class="kv">${rows}</dl>`;
   return c; }
 // A candidate site's card: the screen, why the spot was suggested, and the walk-in in Lemuria Worlds.
 function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
@@ -1745,7 +1752,7 @@ function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
   $('b-ins').append(modelCard(b));
   if (b.concept){ const d=document.createElement('div'), f='../docs/master-plan/l63/'+b.concept.folder+'/'; d.className='card';
     d.innerHTML=`<h3>Mark's drawings and spec</h3><p class="small">${[['A-100.svg','Plans, section, elevation'],['A-500.svg','Materials, structure, reviews'],['spec-l63.json','Spec'],['plan-l63.dxf','Plan DXF']].map(([n,t])=>`<a class="btn" target="_blank" rel="noopener" href="${esc(f+n)}">${t}</a>`).join(' ')}</p>`; $('b-ins').append(d); }
-  if (row.walkable && isWorldsLink(row.worlds)){ const a=document.createElement('a'); a.className='btn'; a.id='b-worlds'; a.href=row.worlds; a.textContent='Walk inside in Lemuria Worlds'; $('b-ins').append(a); }
+  if (row.walkable && isWorldsLink(row.worlds)){ const a=document.createElement('a'); a.className='btn'; a.id='b-worlds'; a.href=row.worlds; a.target='_top'; a.textContent='Walk inside in Lemuria Worlds'; $('b-ins').append(a); }
   if (row.creation){ const a=document.createElement('a'); a.className='btn'; a.id='b-studio'; a.href='architect/?creation='+encodeURIComponent(row.creation); a.textContent='Walk inside here'; $('b-ins').append(a); if (row.review) $('b-ins').insertAdjacentHTML('afterbegin','<p class="small" id="b-review"><span class="chip warn">in review</span> Only people with the review link see this building.</p>'); }
   showTab('ins'); }
 // the walk's shaders compile while the map is still being looked at, not on the first step: compileAsync for the colours, then

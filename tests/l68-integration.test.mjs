@@ -63,6 +63,6 @@ test('files served from this site are here; the study pack and the creations lis
 test('Walk inside shows only for a place marked walkable, and every place keeps its Worlds address', () => {
   assert.match(fs.readFileSync(at('twin/index.html'), 'utf8'), /if \(row\.walkable && isWorldsLink\(row\.worlds\)\)/);
   for (const r of rows){ assert.ok(isWorldsLink(r.worlds), r.name); assert.ok(r.walkable === undefined || r.walkable === true, r.name); }
-  // Change this list together with the flag, once the page is live on Lemuria Worlds.
-  assert.deepEqual(rows.filter(r => r.walkable).map(r => r.site.id).sort(), ['s-l63-sg-01', 's-l65-oak']);
+  // Every one of Mark's places on the map can be walked into; publish the page on Lemuria Worlds before the flag.
+  assert.deepEqual(rows.filter(r => !r.walkable).map(r => r.site.id), []);
 });

@@ -16,8 +16,9 @@ test('building ids are frozen: same ids, types and spots as when models were fir
 test('every placement names existing buildings of its type, with a model file and a concept label', () => {
   for (const r of P.filter(x => !x.site)){
     assert.ok(r.ids.length && r.file.endsWith('.glb') && r.label === 'Concept' && r.footprint.length === 2 && r.height > 0, r.model);
+    // 1.5 m: a drawn roof may reach past its box, the tolerance the same buildings already have on the walkable land in Lemuria Worlds
     for (const id of r.ids){ const b = T.buildings.find(x => x.id === id); assert.ok(b, id); assert.equal(b.type, r.type, id);
-      assert.ok(r.footprint[0] <= b.w + .5 && r.footprint[1] <= b.d + .5, id + ' model fits its spot'); }
+      assert.ok(r.footprint[0] <= b.w + 1.5 && r.footprint[1] <= b.d + 1.5, id + ' model fits its spot'); }
   }
 });
 
