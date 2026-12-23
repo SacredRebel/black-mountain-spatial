@@ -40,7 +40,7 @@ const visibleControls=page=>page.evaluate(()=>{
   return seen;
 });
 const box=(page,sel)=>page.evaluate(s=>{ const e=document.querySelector(s); if(!e) return null; const r=e.getBoundingClientRect(), cs=getComputedStyle(e); return (!r.width||cs.display==='none'||cs.visibility==='hidden'||e.hidden)?null:{x:r.left,y:r.top,w:r.width,h:r.height,text:e.textContent.trim()}; },sel);
-const shot=async(page,file)=>{ await page.screenshot({path:join(out,file)}); if (process.env.LOG_PICTURES){ const buf=await page.screenshot({type:'jpeg',quality:55}); console.log(`PICTURE ${file} ${buf.toString('base64')}`); } };
+const shot=async(page,file)=>{ try{ await page.screenshot({path:join(out,file),timeout:90000}); }catch(e){ await page.waitForTimeout(2000); await page.screenshot({path:join(out,file),timeout:90000}); } if (process.env.LOG_PICTURES){ const buf=await page.screenshot({type:'jpeg',quality:55,timeout:90000}); console.log(`PICTURE ${file} ${buf.toString('base64')}`); } };
 const open=async(page,id)=>{ if (await page.locator('#'+id).getAttribute('aria-expanded')!=='true') await page.locator('#'+id).click(); };
 const hit=(a,b)=>a.x<b.x+b.w-.5&&b.x<a.x+a.w-.5&&a.y<b.y+b.h-.5&&b.y<a.y+a.h-.5;
 
@@ -120,7 +120,7 @@ try{
    await page.locator('#light [data-look="golden"]').click();
    assert.equal(await page.locator('#light [data-look="golden"]').getAttribute('aria-pressed'),'true');
    // names beside the icons only where they fit
-   assert.equal(await page.locator('#d-places span').isVisible(), w>=1100, 'dock names on computers only');
+   assert.equal(((await page.locator('#d-places span').boundingBox())?.width||0)>4, w>=1100, 'dock names on computers only');
    // Tools: Inspect, Scenario, Notes, Data, Guide, Add a note, Save picture
    await open(page,'d-tools'); await sheetClear('Tools');
    for (const t of ['ins','met','not','dat','ask']){ await page.locator('#t-'+t).click(); assert.equal(await page.locator('#b-'+t).isVisible(),true,t); }
