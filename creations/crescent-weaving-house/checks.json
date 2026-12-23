@@ -1,0 +1,144 @@
+{
+ "engine": "archgen/1.0.0",
+ "summary": {
+  "name": "Crescent Weaving House",
+  "form": "arc",
+  "sweep": 213.54,
+  "footprint": {
+   "width": 36.14,
+   "depth": 23.29,
+   "height": 6.67
+  },
+  "level_pad": {
+   "w": 37.75,
+   "d": 30.05,
+   "offset": [
+    0,
+    -2.58
+   ]
+  },
+  "net_m2": 400.78,
+  "rooms": [
+   {
+    "name": "Dye kitchen",
+    "use": "kitchen",
+    "net_m2": 48,
+    "asked_m2": 48
+   },
+   {
+    "name": "Weaving studio",
+    "use": "studio",
+    "net_m2": 92,
+    "asked_m2": 92
+   },
+   {
+    "name": "Entry hall",
+    "use": "entry",
+    "net_m2": 34,
+    "asked_m2": 34
+   },
+   {
+    "name": "Store",
+    "use": "store",
+    "net_m2": 18.12,
+    "asked_m2": 14
+   },
+   {
+    "name": "Accessible washroom",
+    "use": "wc",
+    "net_m2": 18.12,
+    "asked_m2": 12
+   },
+   {
+    "name": "Yarn library",
+    "use": "library",
+    "net_m2": 43.2,
+    "asked_m2": 43.2
+   },
+   {
+    "name": "Teaching room",
+    "use": "teaching",
+    "net_m2": 44,
+    "asked_m2": 44
+   },
+   {
+    "name": "Quiet room",
+    "use": "quiet",
+    "net_m2": 22,
+    "asked_m2": 22
+   },
+   {
+    "name": "Crescent gallery",
+    "use": "gallery",
+    "net_m2": 81.34,
+    "asked_m2": null
+   }
+  ],
+  "windows": 16,
+  "doors": 11,
+  "furniture": 67,
+  "trees": 9,
+  "notes": [
+   "Accessible washroom is wider than asked: 2.4 m is the least that works beside a door.",
+   "Store is wider than asked: 2.4 m is the least that works beside a door."
+  ]
+ },
+ "checks": [
+  {
+   "name": "Every room can be reached on foot",
+   "result": "pass",
+   "detail": "10 spaces reached from the front door by a 0.7 m wide body"
+  },
+  {
+   "name": "You can walk out again",
+   "result": "pass",
+   "detail": "front door to the end of the approach path"
+  },
+  {
+   "name": "Doorways are at least 0.9 m clear",
+   "result": "pass",
+   "detail": "11 doorways, the narrowest 1.02 m"
+  },
+  {
+   "name": "Approach",
+   "result": "note",
+   "detail": "a ramp drawn at 1 in 14, without handrails or landings"
+  },
+  {
+   "name": "Rooms are close to the sizes asked for",
+   "result": "pass",
+   "detail": "all within 12% except Store, 18.12 m² for 14 asked; Accessible washroom, 18.12 m² for 12 asked"
+  },
+  {
+   "name": "Headroom under the beams is at least 2.3 m",
+   "result": "pass",
+   "detail": "lowest 2.63 m"
+  },
+  {
+   "name": "Roof is under 25 ft",
+   "result": "pass",
+   "detail": "6.67 m, 21.9 ft above the entrance ground"
+  },
+  {
+   "name": "Rooms people stay in have outside windows",
+   "result": "pass",
+   "detail": "window area at least 6% of floor area, before the borrowed light from the gallery"
+  },
+  {
+   "name": "Geometry is sound",
+   "result": "pass",
+   "detail": "246 objects, 41,447 triangles"
+  },
+  {
+   "name": "Furniture",
+   "result": "note",
+   "detail": "67 pieces placed, 5 left out for want of space"
+  }
+ ],
+ "not_checked": [
+  "Structure: no member, wall, foundation or seismic design has been made.",
+  "Building code, fire, exits, energy and accessibility law: not assessed.",
+  "Permits, zoning use and entitlement: not assessed here; the map shows a screen against mapped rules only.",
+  "Soil, drainage, water and power: not assessed."
+ ]
+}
