@@ -1,0 +1,107 @@
+"""L66 acceptance.  L66_MASTER=.../lemuria-signature-estate-l66.blend L66_ROOT=<delivery root> python -m pytest -q test_l66.py
+Model tests need bpy and the master; the file tests need the delivery root; the rest run anywhere."""
+import hashlib, json, math, os, subprocess, sys
+from pathlib import Path
+import pytest
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]; KEY = "lemuria-signature-estate"
+sys.path[:0] = [str(HERE), str(ROOT / "production")]
+J = lambda p: json.loads(Path(p).read_text())
+D = J(HERE.parent / f"l61/production/{KEY}/production-l61.json"); DEV = J(HERE / "design-development-l66.json"); LIB = J(HERE / "library/library.v1.json"); PACK = J(HERE / "library/pack.json"); PLACE = J(HERE / f"library/{KEY}.placement.json")
+
+
+def test_only_l66_changed():
+    o = subprocess.run(["git", "diff", "--name-only", "4363cb4981e1f6aeef28c69ebb545f047b821db1", "--"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    assert all(p.startswith("docs/master-plan/l66/") for p in o)
+
+
+def test_labels_and_no_placement():
+    a = LIB["assets"][0]
+    assert a["class"] == "reconstruction" and "not the L08 original" in a["class_note"]
+    assert "Not surveyed, engineered, approved, placed or permitted" in a["status"] and PLACE["placement"] is None and PACK["architecture"]["assets"][0]["placement"] is None
+    assert DEV["changed_from_drawings"] and DEV["review_for_L06"]
+
+
+@pytest.fixture(scope="module")
+def scene():
+    m = os.environ.get("L66_MASTER")
+    if not m: pytest.skip("L66_MASTER not set")
+    bpy = pytest.importorskip("bpy"); bpy.ops.wm.open_mainfile(filepath=m); return bpy
+
+
+def test_rooms_measure_as_drawn(scene):
+    for r in D["floors"][0]["rooms"]:
+        o = scene.data.objects["FLOOR " + r["id"]]; top = sum(p.area for p in o.data.polygons if p.normal.z > .99 and p.center.z > -.001)
+        wet = sum((f["bbox_m"][2] - f["bbox_m"][0]) * (f["bbox_m"][3] - f["bbox_m"][1]) for f in D["furniture_items"] if f["room"] == r["id"] and f["kind"] in ("pool", "plunge"))
+        P = r["poly_m"]; want = abs(sum(P[i - 1][0] * P[i][1] - P[i][0] * P[i - 1][1] for i in range(len(P)))) / 2
+        assert abs(top + wet - want) < 1.2 if wet else abs(top - want) < .02, (r["id"], top, want)
+
+
+def test_every_wall_opening_and_furniture_item_is_built(scene):
+    names = [o.name for o in scene.data.objects]; blob = "\n".join(names)
+    assert sum(n.startswith("WALL ") for n in names) >= len(D["walls"])
+    for o in D["openings"]: assert f" {o['id']} " in blob + " " or f" {o['id']}\n" in blob + "\n", o["id"]
+    for f in D["furniture_items"]:
+        if f["kind"] not in ("pool", "plunge"): assert "FURN " + f["id"].replace(":", " ") in blob, f["id"]
+
+
+def test_openings_are_open(scene):
+    """A ray through the middle of every door meets no wall."""
+    from mathutils import Vector
+    W = [o for o in scene.data.collections["Walls"].objects]; dg = scene.context.evaluated_depsgraph_get()
+    for d in D["openings"]:
+        if d["type"] == "skylight": continue
+        n = Vector((*d["normal"], 0)).normalized(); c = Vector((*d["at_xy"], (d["z0_m"] + d["z1_m"]) / 2)); a = c - n * .4
+        for o in W:
+            i = o.matrix_world.inverted(); hit = o.evaluated_get(dg).ray_cast(i @ a, i.to_3x3() @ n, distance=.8)
+            assert not hit[0], (d["id"], o.name)
+
+
+def test_geometry_and_materials_are_sound(scene):
+    from bmtk import integrity
+    arch = [o for n in ("Walls", "Roofs", "Ceilings", "Enclosed floors") for o in scene.data.collections[n].objects if o.type == "MESH"]
+    f, _ = integrity.mesh_integrity(arch); assert not [x for x in f if x["severity"] == "error"], f[:5]
+    for o in scene.data.objects:
+        if o.type == "MESH" and len(o.data.polygons) and o.users_collection and not o.name.startswith("SRC"): assert o.data.materials and all(o.data.materials), o.name
+
+
+def test_every_room_can_be_walked():
+    root = os.environ.get("L66_ROOT") or pytest.skip("L66_ROOT not set"); nav = J(Path(root) / f"delivery/{KEY}/navigation.json")
+    assert not nav["unreachable_rooms"] and len(nav["anchors"]) == len(D["rooms"]) + 1 and nav["body_radius_m"] >= .3
+
+
+def test_files_match_the_library():
+    root = os.environ.get("L66_ROOT") or pytest.skip("L66_ROOT not set")
+    for f in LIB["assets"][0]["files"]: assert hashlib.sha256((Path(root) / f["path"]).read_bytes()).hexdigest() == f["sha256"], f["path"]
+    F = {f["role"]: f["sha256"] for f in LIB["assets"][0]["files"]}; a = PACK["architecture"]["assets"][0]
+    assert [l["sha256"] for l in a["lods"]] == [F["runtime-lod-0"], F["runtime-lod-1"]] and a["collision"]["sha256"] == F["runtime-collision"]
+    assert {f["master_sha256"] for f in LIB["assets"][0]["files"] if f["role"] == "still"} <= {F["editable-master"]}      # every still comes from this very master
+
+
+def test_runtime_glbs_are_valid():
+    root = os.environ.get("L66_ROOT") or pytest.skip("L66_ROOT not set")
+    from bmprod import glb
+    for p in (Path(root) / f"delivery/{KEY}").glob("*.glb"):
+        r = glb.validate(p); assert r["valid"] and not [x for x in r["findings"] if x["severity"] == "error"], r["findings"]; assert r["bytes"] <= 32 * 1024 * 1024 and not r["extensions_used"]
+
+
+def test_stills_are_real_pictures():
+    root = os.environ.get("L66_ROOT") or pytest.skip("L66_ROOT not set")
+    from bmprod import imageqa
+    for p in (Path(root) / "stills").glob("*.png"):
+        bad = [x for x in imageqa.check(p, clip_fraction=.2) if x["severity"] == "error"]; assert not bad, (p.name, bad)
+
+
+def test_no_horizontal_faces_share_a_plane(scene):
+    """Overlapping faces in one plane render as black patches."""
+    F = []; Q = lambda P, q: [(P[k] - P[k - 1]).cross(q - P[k - 1]) for k in range(len(P))]
+    for c in ("L Paving", "L Walls and seats", "L Water", "Enclosed floors", "Roofs", "Ceilings"):
+        for o in scene.data.collections[c].objects:
+            if o.type == "MESH":
+                for p in o.data.polygons:
+                    if p.normal.z > .999 and p.area > .02: F.append((o.data.vertices[p.vertices[0]].co.z + o.location.z, o.name, [(o.matrix_world @ o.data.vertices[i].co).to_2d() for i in p.vertices]))
+    F.sort(key=lambda f: f[0]); bad = set(); mid = lambda P: sum(P, P[0] * 0) / len(P); ins = lambda P, q: min(Q(P, q)) > 1e-3 or max(Q(P, q)) < -1e-3
+    for i, a in enumerate(F):
+        for b in F[i + 1:]:
+            if b[0] - a[0] > .0001: break
+            if ins(b[2], mid(a[2])) or ins(a[2], mid(b[2])): bad.add((a[1], b[1], round(a[0], 4)))
+    assert not bad

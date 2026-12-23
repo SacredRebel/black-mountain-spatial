@@ -1,0 +1,179 @@
+{
+ "schema": "lemuria-asset-library/1",
+ "revision": "L66",
+ "frame": "glTF Y up, metres, building-local; finished floor y = 0; front +Z",
+ "assets": [
+  {
+   "id": "lemuria-signature-estate",
+   "name": "Lemuria Signature Estate",
+   "version": "1.0.0",
+   "identity": "bm-l60/estate/lemuria-signature-estate",
+   "class": "reconstruction",
+   "class_note": "Rebuilt from the founder-approved L60/L61 drawings. It is not the L08 original: no original .blend, GLB or render of this estate has been found.",
+   "new_in_l66": [
+    "doors, frames, vesica transoms, handles and sills",
+    "bronze seed-of-life relief, 1.24 m, over the gate door",
+    "hearth and chimney, sofa, rugs, tables, reading table, light rings in the great room",
+    "counters, tall units, range wall, stools and pendants in the kitchen",
+    "table and ten chairs in the dining room",
+    "bookcases and table in the library; bath, double vanity, mirrors and mat in the primary bath; bronze relief in the wellness studio",
+    "stone roundel with bronze mandala joints in the ceremonial garden floor",
+    "path lights, gate wall lights, canopy light and room lighting"
+   ],
+   "changed_from_drawings": [
+    {
+     "element": "wellness plunge",
+     "drawing": "west edge x -18.200, overlapping the pool by 0.10 m",
+     "l66": "west edge x -17.800, which leaves a 0.30 m dividing wall"
+    },
+    {
+     "element": "great room ceiling",
+     "drawing": "4.4 m in the room schedule under a 6.6 m roof",
+     "l66": "raised to 6.44 m with exposed glulam ribs, so the clerestory lights the room"
+    },
+    {
+     "element": "envelope_faces EF-001 to EF-008 (high walls drawn at the eaves line)",
+     "drawing": "1.2 m and 1.8 m stone bands hung 0.65 m outside the walls",
+     "l66": "walls run up to their own roof on the wall line, so the stepped roofs float over them; no band in the air"
+    },
+    {
+     "element": "partitions round the great room and at the link, hall and gallery doors",
+     "drawing": "0.12 m, set back from the 0.35 m stone walls on the same line",
+     "l66": "0.35 m, so wall faces run through; they also carry the clerestory"
+    },
+    {
+     "element": "great room above 4.8 m",
+     "drawing": "blank high wall; the drawings leave one face open above the entry side (L65-XR note to L06)",
+     "l66": "closed on all four sides by a clerestory: 0.55 m stone sill, 1.09 m of glass, bronze fins on the 0.6 m module"
+    },
+    {
+     "element": "LS-PRI bed and armchair",
+     "drawing": "bed 0.42 m from the wardrobe, armchair at the headboard",
+     "l66": "bed moved 0.35 m west, armchair to the west window"
+    },
+    {
+     "element": "LS-PRI:bed:1",
+     "drawing": "stands 0.72 m off its wall",
+     "l66": "headboard on the wall"
+    },
+    {
+     "element": "nightstands in LS-PRI",
+     "drawing": "stand apart from the bed",
+     "l66": "one on each side of the bed"
+    },
+    {
+     "element": "LS-GS1:bed:1",
+     "drawing": "stands 0.12 m off its wall",
+     "l66": "headboard on the wall"
+    },
+    {
+     "element": "nightstands in LS-GS1",
+     "drawing": "stand apart from the bed",
+     "l66": "one on each side of the bed"
+    },
+    {
+     "element": "LS-GS2:bed:1",
+     "drawing": "stands 0.27 m off its wall",
+     "l66": "headboard on the wall"
+    },
+    {
+     "element": "nightstands in LS-GS2",
+     "drawing": "stand apart from the bed",
+     "l66": "one on each side of the bed"
+    },
+    {
+     "element": "LS-GS3:bed:1",
+     "drawing": "stands 0.12 m off its wall",
+     "l66": "headboard on the wall"
+    },
+    {
+     "element": "nightstands in LS-GS3",
+     "drawing": "stand apart from the bed",
+     "l66": "one on each side of the bed"
+    }
+   ],
+   "status": "Concept design. Reconstruction from the L60/L61 drawings with L66 design development. Not surveyed, engineered, approved, placed or permitted.",
+   "source": {
+    "drawing_contract": "docs/master-plan/l61/production/lemuria-signature-estate/production-l61.json",
+    "sha256": "f2ee0fc07bdc63f72b10a0c977aee44e0184f4fd8ab99c258e09fde2bff41851"
+   },
+   "readers": {
+    "black-mountain-spatial": "library/pack.json is a study pack in the contract of twin/asset-preflight.mjs; the files copy to models/study-packs/models/<id>/",
+    "lemuria-worlds": "same GLBs through GLTFLoader (Y up, metres, front +Z); collision and navigation.json carry floors, walls and one anchor per room. Generate or fetch at build time: that repository takes no binaries"
+   },
+   "storage": {
+    "in_git": "library/lemuria-signature-estate/ holds lod-0, lod-1, collision and navigation; drawings/ the PDF set; renders/ review JPGs",
+    "not_in_git": "the .blend master, textured GLB, 4K PNG stills and film (production/INTEGRATION.md keeps private binaries out). They go to the owner and must match these hashes. The master rebuilds with one command, see README-L66.md",
+    "fetch_for_worlds": "https://raw.githubusercontent.com/SacredRebel/black-mountain-spatial/<commit>/docs/master-plan/l66/library/lemuria-signature-estate/<file>, pinned to a commit and checked against sha256 at build time"
+   },
+   "files": [
+    {
+     "role": "runtime-collision",
+     "path": "delivery/lemuria-signature-estate/lemuria-signature-estate-collision.glb",
+     "bytes": 179240,
+     "sha256": "d94fa9bcc23660e73bc41158f9cf64c41dbd6c488b7cdc102f7ca96016b3281a"
+    },
+    {
+     "role": "runtime-lod-1",
+     "path": "delivery/lemuria-signature-estate/lemuria-signature-estate-mobile.glb",
+     "bytes": 6646340,
+     "sha256": "31b925a104478ca85891e3aaf91dbb059a4a189435a820c8a97cf7635afc90c8"
+    },
+    {
+     "role": "runtime-textured",
+     "path": "delivery/lemuria-signature-estate/lemuria-signature-estate-textured.glb",
+     "bytes": 33270836,
+     "sha256": "a01cc82830137083b674adfb3cfe7ca23bdab39af834f5994aa83724d8b14700"
+    },
+    {
+     "role": "runtime-lod-0",
+     "path": "delivery/lemuria-signature-estate/lemuria-signature-estate.glb",
+     "bytes": 23742216,
+     "sha256": "7e1826121deb69e76073ee2db4f5eb942d8b8a9d9c49dff855eb12f09906d7a5"
+    },
+    {
+     "role": "runtime-navigation",
+     "path": "delivery/lemuria-signature-estate/navigation.json",
+     "bytes": 4462,
+     "sha256": "8667abe47000630f2b694144ca6c5e23753559d5e88ecbbdcab330b55d2ea20a"
+    },
+    {
+     "role": "drawing",
+     "path": "drawings/A-101-floor-plan.svg",
+     "bytes": 1540737,
+     "sha256": "cf6985b1a11092f19d2cabb7274c62399c369d932214094123c9cefbf2125193"
+    },
+    {
+     "role": "drawing",
+     "path": "drawings/A-301-section.svg",
+     "bytes": 143862,
+     "sha256": "818528121d1d4f478dd3f7a36de7e246bd566244eaf04e58bfd11ef304bdde19"
+    },
+    {
+     "role": "drawing",
+     "path": "drawings/A-302-section.svg",
+     "bytes": 135517,
+     "sha256": "14108342853354ec3d6b8c0dc167c0ba6d1934a73a5d1bfaca18f21991d12a32"
+    },
+    {
+     "role": "drawing",
+     "path": "drawings/A-303-section.svg",
+     "bytes": 119365,
+     "sha256": "57106b784a320952bad036c8d26ca8b3d81a8669b4fe7a60e22a5ef95eae6efa"
+    },
+    {
+     "role": "drawing-set",
+     "path": "drawings/lemuria-signature-estate-drawings-L66.pdf",
+     "bytes": 1510316,
+     "sha256": "0c1c7887de2406131264ef8e21125b452a00c40919c8656b9e890e80f565358d"
+    },
+    {
+     "role": "editable-master",
+     "path": "lemuria-signature-estate-l66.blend",
+     "bytes": 59878402,
+     "sha256": "228f0ed780a22d3d6f25c64a45022b43c7086cdf236343d1c36d3b9965f17816"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "schema": "bm-l66-placement/1",
+ "id": "lemuria-signature-estate",
+ "placement": null,
+ "authority": "proposal",
+ "why_not_placed": "D3 (site) and D4 (ranch programme) are open decisions of the owner. Nothing in L66 writes to twin/data or to Lemuria Worlds.",
+ "candidate": {
+  "frame": "twin frame, metres (same as twin/data/placements.json)",
+  "x": 5860,
+  "y": 2250,
+  "rot": 0,
+  "floor_datum_m": 545.38,
+  "use": "view context of the L66 renders only",
+  "screen": {
+   "tool": "site_signature.mjs",
+   "ground_fall_m": 3.9,
+   "steepest_pct": 19,
+   "nearest_twin_building_m": 604,
+   "nearest_other_concept_m": 278,
+   "mapped_archaeologically_sensitive": false,
+   "note": "desk screen on mapped data; not a survey, geotechnical, cultural or biological clearance"
+  }
+ },
+ "footprint_with_landscape_m": {
+  "x": [
+   -63.96,
+   66.01
+  ],
+  "y": [
+   -54.55,
+   41.96
+  ]
+ },
+ "to_place": "set x, y, rot and the floor datum, then world = place(local) as in localToPack() of twin/asset-preflight.mjs"
+}
