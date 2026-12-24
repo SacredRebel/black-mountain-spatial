@@ -7,6 +7,7 @@ import {LOOKS, GROUP_ICON, GROUP_SOURCE, WORDS, legendOf} from './menu-layers.mj
 import {createStage} from './menu-stage.mjs';
 
 const PIC = 'data/menu/', LIVING_EARTH = 'living-earth';
+const ARCHES = ['living-earth', 'sanctuary', 'skysea', 'seven-worlds', 'future-earth'];   // the order of the arches in the design, and in Lemuria Worlds
 const KIND_ICON = {homes:'home', stays:'stay', wellness:'water', sacred:'sacred', civic:'hq', farm:'leaf', nature:'hill', land:'eye'};
 const KIND_NAME = {homes:'Homes', stays:'Stays', wellness:'Wellness', sacred:'Sacred', civic:'Civic', farm:'Farm', nature:'Nature', land:'The land itself'};
 const VIEWS = [['third', 'character', 'Behind'], ['first', 'eye', 'Your eyes'], ['bird', 'map', 'From above'], ['orbit', 'journey', 'Around you'], ['fly', 'wing', 'Free fly']];
@@ -140,7 +141,7 @@ export async function openMenu(){
   const petPage = () => ({kind:'list', rows:[], empty:'', hint:'', detail:() => ({type:'soon', name:'Companion', text:'An animal friend that walks with you. It is planned and not built yet, so there is nothing to choose here.'})});
 
   // ---- worlds ---------------------------------------------------------------------------------------------------------------------------------
-  function worldsPage(){ return {kind:'arc', rows:[...c.PORTALS.map(p => ({id:p.id, name:p.name, line:p.line, colour:p.colour, picture:`${PIC}${p.id}.webp`, off:p.status !== 'open'})), {id:'build', name:'Build your own', line:'The world builder', colour:'#ecd08f', seeds:['#fff3cf', '#7fc77a', '#6cc4e8', '#ecd08f', '#e9a06c', '#b49cff', '#5fd3b4']}], detail:id => ({type:'inside', parts:INSIDE[id] || []}), main:id => id && {name:'Walk through', run:() => id === 'build' ? c.follow('Build your own', 'https://worlds.lemuria.life/builder') : through(id)}}; }
+  function worldsPage(){ return {kind:'arc', rows:[...[...c.PORTALS].sort((a, b) => ARCHES.indexOf(a.id)-ARCHES.indexOf(b.id)).map(p => ({id:p.id, name:p.name, line:p.line, colour:p.colour, picture:`${PIC}${p.id}.webp`, off:p.status !== 'open'})), {id:'build', name:'Build your own', line:'The world builder', colour:'#ecd08f', seeds:['#fff3cf', '#7fc77a', '#6cc4e8', '#ecd08f', '#e9a06c', '#b49cff', '#5fd3b4']}], detail:id => ({type:'inside', parts:INSIDE[id] || []}), main:id => id && {name:'Walk through', run:() => id === 'build' ? c.follow('Build your own', 'https://worlds.lemuria.life/builder') : through(id)}}; }
 
   // ---- settings: only what really changes something ---------------------------------------------------------------------------------------------
   const on = (icon, name, key, line) => ({type:'pick', icon, name, line, value:set[key] ? 'on' : 'off', options:[{id:'off', name:'Off'}, {id:'on', name:'On'}], set:v => put(key, v === 'on')}), range = (icon, name, key) => ({type:'range', icon, name, value:set[key], set:v => put(key, v)});
