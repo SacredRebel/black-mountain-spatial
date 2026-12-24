@@ -1190,8 +1190,8 @@ const readyPerson=person=>renderer.compileAsync(person,camera,scene).then(async(
 /** Someone else to be: their body takes the place of the one that is worn. null: the simple figure. */
 function wearPerson(person){ if (visitor.userData.other) visitor.remove(visitor.userData.other); for (const part of [...visitor.children]) part.visible=!person; visitor.userData.other=person; visitor.userData.person=person?.userData.body; pose=person?person.userData.pose:p=>poseVisitor(visitor,p); if (person) visitor.add(person); moving=null; day.touch(); }
 let moving=null;
-function callPerson(){
-  const me=visitorModel(myCard); if (personAsked || welcome.mine || !me || mobile&&mode==='fly' || navigator.connection?.saveData || !globalThis.crypto?.subtle) return; personAsked=true;
+function callPerson(sure){
+  const me=visitorModel(myCard); if (personAsked || welcome.mine || !me || mobile&&mode==='fly'&&!sure || navigator.connection?.saveData || !globalThis.crypto?.subtle) return; personAsked=true;
   import('./visitor-person.mjs').then(m=>m.loadPerson(THREE, me.id, me.colors))
     .then(readyPerson)   // shaders ready and one picture uploaded per frame before the swap, so it never stalls a step
     .then(person=>{ wearPerson(person); return warmWalk(); })

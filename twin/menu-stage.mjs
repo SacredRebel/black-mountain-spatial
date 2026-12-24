@@ -5,7 +5,7 @@ import {ring} from './menu/geometry.mjs';
 
 const LAYER = 11, FOV = 30, TAN = Math.tan(FOV*Math.PI/360), GOLD = '#ecd08f';
 /** Where the person stands on the screen: middle and feet as parts of the screen, height as part of its height. Same places as the approved pictures. */
-export const PLACES = {circle:[[.225, .945, .7], [.5, .6, .5]], character:[[.675, .915, .745], [.5, .53, .47]], settings:[[.79, .88, .62], [.5, .5, .42]]};
+export const PLACES = {circle:[[.225, .945, .7], [.5, .6, .5]], character:[[.675, .915, .745], [.5, .49, .44]], settings:[[.79, .88, .62], [.5, .49, .41]]};
 /** How far the camera stands, how high above the feet, and how far to the side, so that someone `tall` metres high stands on [x, y, h]. */
 export function shot([x, y, h], tall, aspect){ const d = tall/(h*2*TAN); return {d, up:(2*y-1)*TAN*d, side:(1-2*x)*TAN*aspect*d}; }
 
