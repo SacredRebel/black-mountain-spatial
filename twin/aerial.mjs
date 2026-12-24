@@ -25,8 +25,8 @@ export function planPhotos(eye, w, h, slots, held=new Set()){
 }
 
 export function createAerial({renderer, uniforms, frame, width, height, phone, ring=null, onState=()=>{}}){
-  const px=phone?512:1024, slots=phone?4:16, C=Math.ceil(width/SQUARE), RW=Math.ceil(height/SQUARE), data=new Uint8Array(px*px*4*slots), near=new THREE.DataArrayTexture(data,px,px,slots);
-  near.colorSpace=THREE.SRGBColorSpace; near.format=THREE.RGBAFormat; near.minFilter=THREE.LinearMipmapLinearFilter; near.magFilter=THREE.LinearFilter; near.generateMipmaps=true; near.anisotropy=phone?2:8; near.needsUpdate=true;
+  const px=phone?512:1024, C=Math.ceil(width/SQUARE), RW=Math.ceil(height/SQUARE), make=(data,n,sharp)=>{ const near=new THREE.DataArrayTexture(data,px,px,n); near.colorSpace=THREE.SRGBColorSpace; near.format=THREE.RGBAFormat; near.minFilter=THREE.LinearMipmapLinearFilter; near.magFilter=THREE.LinearFilter; near.generateMipmaps=true; near.anisotropy=sharp; near.needsUpdate=true; return near; };
+  let slots=phone?4:16, data=new Uint8Array(px*px*4*slots), near=make(data,slots,phone?2:8);
   const table=new Uint8Array(C*RW*4), slot=new THREE.DataTexture(table,C,RW,THREE.RGBAFormat); slot.needsUpdate=true;
   const grey=new THREE.DataTexture(new Uint8Array([128,128,128,255]),1,1); grey.needsUpdate=true;
   uniforms.photoNear.value=near; uniforms.photoSlot.value=slot; uniforms.photoFar.value=grey;
@@ -44,6 +44,8 @@ export function createAerial({renderer, uniforms, frame, width, height, phone, r
   return {
     get state(){ return state; }, get canvas(){ return on&&state==='on'?canvas:null; }, get stats(){ return {state, held:held.size, loading:busy.size, slots, around:ringReady}; },
     pixel(x,y,o){ if (!on||state!=='on') return false; const {pixels:d,w,h}=small, k=(Math.max(0,Math.min(h-1,((height-y)/height*h)|0))*w+Math.max(0,Math.min(w-1,(x/width*w)|0)))*4, l=v=>(v/255)**2.2; o.r=l(d[k])*.55; o.g=l(d[k+1])*.53; o.b=l(d[k+2])*.46; return true; },
+    /** Room for more squares of the closest photograph, for a device that has the speed for them. What is there stays. */
+    grow(n){ if (n<=slots) return; let more; try{ more=new Uint8Array(px*px*4*n); }catch(e){ return; } more.set(data); const old=near; data=more; slots=n; near=make(data,n,renderer.capabilities.getMaxAnisotropy()); uniforms.photoNear.value=near; old.dispose(); },
     set(v){ on=v; if (v && (state==='off'||state==='unavailable')) void start(); else say(state); },
     update(eye, up, now){ if (!on || state!=='on' || now-last<400 || fails>6 || up>(phone?500:1500)) return; last=now;
       const want=planPhotos(eye,width,height,slots,new Set(held.keys())), keep=new Set(want.map(p=>p.k)), used=new Set([...held.values(),...busy.values()]);
