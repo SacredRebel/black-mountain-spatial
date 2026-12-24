@@ -1,7 +1,7 @@
 // Pictures of the open world, for people. node tests/l70-screens.mjs <name> [name…]   (PW_ROOT, SPATIAL_EVIDENCE as in l70-kit.mjs)
 import {join} from 'node:path'; import {open, out} from './l70-kit.mjs';
 const scale = +process.env.SCALE || 2, go = {
-  ride:(p, how, id, at) => p.evaluate(([how, id, at]) => { const w = __twin.world, x = w.travel, real = __twin.play.frame; w.setView('concept'); w.toggle(false); w.arrive('stop-1'); w.profile = how; w.choose(id); w.pace = 1; w.takeMe(); for (let i = 0; i < 20000 && x.following && x.following.at < at*x.following.of; i++) x.step(.05); }, [how, id, at]),
+  ride:(p, how, id, at) => p.evaluate(async ([how, id, at]) => { const w = __twin.world, x = w.travel, real = __twin.play.frame; w.setView('concept'); w.toggle(false); w.arrive('stop-1'); w.profile = how; w.choose(id); w.pace = 1; w.takeMe(); await x.ready(); for (let i = 0; i < 20000 && x.following && x.following.at < at*x.following.of; i++) x.step(.05); }, [how, id, at]),
 };
 const near = p => p.evaluate(() => { window.view = () => { const {visitor:v, camera:c} = __twin, h = v.rotation.y, f = [-Math.sin(h), -Math.cos(h)], q = v.position; c.position.set(q.x+f[0]*3.6+f[1]*2.9, q.y+1.5, q.z+f[1]*3.6-f[0]*2.9); c.lookAt(q.x+f[0]*.4, q.y+.75, q.z+f[1]*.4); }; });   // from in front, to see who is riding
 const ME = '#character='+Buffer.from(JSON.stringify({v:1, body:'ananya', colors:{skin:'#b97a57', hair:'#33251d', outfit:'#7a2f4d', eyes:null}, outfit:null, items:[]})).toString('base64url');

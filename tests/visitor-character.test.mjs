@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {characterFromHash,characterHash,chosenCharacter,visitorLook,visitorModel} from '../twin/visitor.mjs';
+import {readFileSync} from 'node:fs';
 import {RIDES,poseFor} from '../twin/world/travel.mjs';
 
 const card={v:1,body:'ananya',colors:{skin:'#8D5A3B',hair:'#1f1410',outfit:'#2f7d6d',eyes:null},outfit:null,items:['sun-hat']};
@@ -60,4 +61,12 @@ test('riders: feet stay on the turning pedals, and nobody sits through the horse
       assert.ok(Math.hypot(fy-(.4+s*.165*Math.cos(t)),fz-(.05+s*.165*Math.sin(t)))<.01,`pedal at ${t}`); } }
   for(const k of Object.keys(RIDES)) for(const v of [poseFor(k,1).armL,poseFor(k,1).elbow,poseFor(k,1).left.hip,poseFor(k,1).right.knee]) assert.ok(Number.isFinite(v),k);
   assert.ok(poseFor('ride').spread>.5);
+});
+
+test('the horse: its model, hair and tack, four gaits, and the maker named',()=>{
+  const b=readFileSync(new URL('../twin/assets/horse.glb',import.meta.url)), j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)));
+  assert.equal(b.readUInt32LE(0),0x46546c67); assert.equal(b.readUInt32LE(8),b.length); assert.ok(b.length<1.1e6,'stays light');
+  assert.deepEqual(j.animations.map(a=>a.name),['Idle','Walk','Trot','Canter']); assert.deepEqual(j.materials.map(m=>m.name),['Coat','Tack']);
+  const s=j.asset.extras.stride; assert.ok(s.Walk<s.Trot&&s.Trot<s.Canter);
+  assert.match(j.asset.copyright,/Microsoft, MIT/); assert.match(readFileSync(new URL('../twin/assets/HORSE-LICENSE.txt',import.meta.url),'utf8'),/Copyright \(c\) 2020 Microsoft/);
 });
