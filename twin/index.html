@@ -366,6 +366,7 @@ import {loadDrawings,ownerOf} from './drawings.mjs';
 import {pickNear} from './screen-size.mjs';
 import {warmUp} from './warm.mjs';
 import {createTerrainLOD,slopePicture,readSlopes} from './terrain-lod.mjs';
+import {batchFar,HIT_LAYER} from './far-batch.mjs';
 import {landPlaces,searchPlaces,placeFromQuery,loadCommunities} from './destinations.mjs';
 import {buildCollection,filterCollection,districts,lineOf,thumbOf,KINDS,findByWorlds,switchFromQuery} from './collection.mjs';
 import {handOff} from './handoff.mjs';
@@ -1449,7 +1450,7 @@ document.addEventListener('visibilitychange', ()=>{ if (document.hidden) interru
 document.addEventListener('pointerlockchange', ()=>{ if (!document.pointerLockElement) resetInput(); });
 
 // ------------------------------------------------------------------ picking
-const ray = new THREE.Raycaster(); let down=null, noteMode=false;
+const ray = new THREE.Raycaster(); ray.layers.enable(HIT_LAYER); let down=null, noteMode=false;
 renderer.domElement.addEventListener('pointerup', e => {
   if (!down || Math.hypot(e.clientX-down.x, e.clientY-down.y)>6 || performance.now()-down.t>500) return;
   if (mode!=='fly' && !noteMode) { if (document.pointerLockElement) pickCenter(); return; }
@@ -1783,7 +1784,7 @@ function frame(now){
   if (!studySession){ const g=hAt(...M(camera.position.x,camera.position.z)), up=Math.max(1,camera.position.y-g); if (mode==='fly'){ const n=Math.min(30,Math.max(1,up*.04)); if (Math.abs(n/camera.near-1)>.3){ camera.near=n; camera.updateProjectionMatrix(); day.touch(); } }
     aerial?.update({x:M(camera.position.x,0)[0],y:M(0,camera.position.z)[1]},up,now); land?.update(); day.update(mode==='fly'?Math.max(up*1.6,camera.position.distanceTo(fly.target)):90, now); }
   else renderer.shadowMap.needsUpdate=true;
-  conceptLOD(); modelLOD(now); declutter(now); portalStep(); if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); requestAnimationFrame(frame);
+  conceptLOD(); modelLOD(now); syncFar(); declutter(now); portalStep(); if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
@@ -1993,6 +1994,11 @@ function discover(){ if (inside) return;
 function burstTick(dt){ burst.t+=dt; const pos=burst.geometry.attributes.position, a=pos.array, k=Math.exp(-1.1*dt);
   for (let i=0;i<BN*3;i+=3){ burstV[i]*=k; burstV[i+2]*=k; burstV[i+1]=burstV[i+1]*k-.6*dt; a[i]+=burstV[i]*dt; a[i+1]+=burstV[i+1]*dt; a[i+2]+=burstV[i+2]*dt; }
   pos.needsUpdate=true; burst.material.opacity=Math.min(1,burst.t*5)*Math.max(0,1-burst.t/4); if (burst.t>4) burst.visible=false; }
+// Q2: once every building has arrived, their far copies and plinths are drawn together (far-batch.mjs): one mesh for each material and square
+// kilometre or so, instead of some three hundred.
+let farBatch=null; void placing.then(()=>setTimeout(()=>{ const pieces=[]; placed.forEach((b,i)=>{ const m=b.model; m.g.updateWorldMatrix(true,true); if (m.f.parent!==m.g) return; for (const part of m.g.children) if (part!==m.n && part!==m.tag) part.traverse(o=>{ if (o.isMesh && !Array.isArray(o.material) && !o.isInstancedMesh && !o.isSkinnedMesh) pieces.push({mesh:o, owner:part===m.f?i*2:i*2+1}); }); });
+  if (pieces.length){ farBatch=batchFar({THREE,pieces}); bRoot.add(farBatch.root); syncFar(); day.adoptAll(farBatch.root); day.touch(); } },0)).catch(e=>console.warn('far copies together:',e.message));
+function syncFar(){ if (!farBatch) return; let any=false; placed.forEach((b,i)=>{ const m=b.model, on=m.g.visible&&b.g.visible; any=farBatch.show(i*2,on&&m.f.visible)||any; any=farBatch.show(i*2+1,on)||any; }); if (any) day.touch(); }
 // Q1: the detailed copy goes to what is big on the screen (screen-size.mjs), for Mark's models and for the drawings alike. A weak device
 // (keepSmooth already draws fewer pixels) and data saver get it only close by. Decided ten times a second, applied at once.
 let nearAt=0; const nearList=[];
@@ -2032,7 +2038,7 @@ async function warmParts(){ const go=()=>mode==='fly'&&!studySession; if (!go())
   // plants, stones and grass where most walks begin (the sun moves on every other update, hence two)
   for (let i=0;i<2;i++){ nature.setActive(true); nature.update(ax,ay,z,0); nature.setActive(false); await breath(); if (!go()) return; }
   const kinds=new Map(); for (const b of T.buildings) if (b.det && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b);   // one inside of each kind, for its materials and name plates
-  const known=new Set(), more=o=>{ if (o.isMesh||o.isSprite||o.isPoints) known.add(o); };
+  const known=new Set(), more=o=>{ if ((o.isMesh||o.isSprite||o.isPoints) && o.layers.mask&1) known.add(o); };
   for (const r of [visitor, nature.root, bench.root, burst, ...[...kinds.values()].map(b=>b.det)]) r?.traverse(more); const own=new Set(known);
   for (const b of placed) b.model.g.traverse(more); scene.traverse(o=>{ if (o.castShadow) more(o); }); const things=[...known];   // every placed model, near and far copy, and whatever else throws a shadow
   const at=new THREE.Vector3(); await warmUp({renderer,scene,camera,things,own:o=>own.has(o),go,slice:mobile?40:60, before:()=>{ at.copy(visitor.position); visitor.position.set(sx,z,sz); }, after:()=>{ visitor.position.copy(at); day.touch(); }}); }
