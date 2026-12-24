@@ -1,0 +1,15 @@
+// Q2: getting the walk ready is spread over many short pictures and leaves everything as it was.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {warmUp,queueOf,nextCount} from '../twin/warm.mjs';
+globalThis.innerWidth??=800; globalThis.innerHeight??=600;
+const layers=()=>({mask:1,set(n){this.mask=1<<n;},enable(n){this.mask|=1<<n;}});
+const thing=(m,extra={})=>({isMesh:true,type:'Mesh',material:{uuid:m},geometry:{attributes:{position:1},index:{}},layers:layers(),visible:true,frustumCulled:true,...extra});
+function stage(list,cost=()=>10){ let t=0; const drawn=[], shots=[], scene={traverse(f){ f(light); list.forEach(f); }}, light={isLight:true,layers:layers()}, camera={layers:layers()};
+  const renderer={shadowMap:{},domElement:{clientWidth:800,clientHeight:600},compileAsync:async()=>{},setScissorTest(){},setScissor(...a){ shots.push(a); },render(){ const on=list.filter(o=>o.visible&&(o.layers.mask&camera.layers.mask)&&(function up(p){ return !p||p.visible&&up(p.parent); })(o.parent)); assert.ok(light.layers.mask&camera.layers.mask,'the lights stay on'); drawn.push(on); t+=cost(on); }};
+  return {scene,camera,renderer,drawn,shots,now:()=>t,rest:async()=>{ t+=16; },light}; }
+test('one of each kind comes first, the rest only where the walk shows them',()=>{ const a=thing('x'), b=thing('x'), c=thing('y'), d=thing('x',{isInstancedMesh:true}); const q=queueOf([a,b,c,d],o=>o===b); assert.deepEqual(q.first,[a,c,d]); assert.deepEqual(q.rest,[b]); assert.deepEqual(queueOf([a,b]).rest,[]); });
+test('no hidden picture takes much longer than allowed',()=>{ assert.equal(nextCount(8,300,60),1); assert.equal(nextCount(8,10,60),16); assert.equal(nextCount(8,60,60),8); assert.equal(nextCount(24,1,60),24); });
+test('everything is drawn once and put back as it was',async()=>{ const off={visible:false,parent:null}, list=[thing('a',{parent:off}),thing('b',{visible:false}),thing('c',{isInstancedMesh:true,count:0}),...Array.from({length:30},(_,i)=>thing('m'+i))], s=stage(list), before=JSON.stringify(list.map(o=>[o.layers.mask,o.visible,o.count,o.frustumCulled]));
+  assert.equal(await warmUp({...s,things:list,go:()=>true}),true); assert.deepEqual(new Set(s.drawn.flat()),new Set(list)); assert.ok(s.drawn.length>3); assert.equal(JSON.stringify(list.map(o=>[o.layers.mask,o.visible,o.count,o.frustumCulled])),before); assert.equal(off.visible,false); assert.equal(s.camera.layers.mask,1); assert.deepEqual(s.shots.at(-1),[0,0,800,600]); });
+test('it stops when someone starts to walk',async()=>{ const list=Array.from({length:20},(_,i)=>thing('m'+i)), s=stage(list,()=>100); let n=0; assert.equal(await warmUp({...s,things:list,go:()=>++n<8}),false); assert.ok(s.drawn.length<8); });

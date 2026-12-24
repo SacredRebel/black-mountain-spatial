@@ -364,6 +364,8 @@ import {createNature as createLand,groundMaterial,surroundings} from './nature.m
 import {createAerial,photoGrid,CREDIT} from './aerial.mjs';
 import {loadDrawings,ownerOf} from './drawings.mjs';
 import {pickNear} from './screen-size.mjs';
+import {warmUp} from './warm.mjs';
+import {createTerrainLOD,slopePicture,readSlopes} from './terrain-lod.mjs';
 import {landPlaces,searchPlaces,placeFromQuery,loadCommunities} from './destinations.mjs';
 import {buildCollection,filterCollection,districts,lineOf,thumbOf,KINDS,findByWorlds,switchFromQuery} from './collection.mjs';
 import {handOff} from './handoff.mjs';
@@ -462,7 +464,7 @@ const {material:tmat, uniforms:GU} = groundMaterial(day, {ground:groundTex, cove
 // the page mesh casts the hills' shadows, a little low so it never shades the finer ground above it
 const hillDepth = new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}); hillDepth.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y -= 6.;'); };
 // Share the complete vertex data so tile edges retain the original normals and UVs.
-const terrain = new THREE.Group();
+const terrain = new THREE.Group(), groundTiles = [];
 {
 const terrainColumns = G.nx, terrainRows = G.ny;
 const terrainIndices = tgeo.index.array, terrainPositions = tgeo.attributes.position;
@@ -491,7 +493,7 @@ for (let row=0; row<terrainRows-1; row+=rowsPerTile){
     geometry.setIndex(new THREE.BufferAttribute(index,1));
     geometry.boundingBox=bounds;
     geometry.boundingSphere=bounds.getBoundingSphere(new THREE.Sphere());
-    const part=new THREE.Mesh(geometry,tmat); part.castShadow=part.receiveShadow=true; part.customDepthMaterial=hillDepth; terrain.add(part);
+    const part=new THREE.Mesh(geometry,tmat); part.castShadow=part.receiveShadow=true; part.customDepthMaterial=hillDepth; terrain.add(part); groundTiles.push({mesh:part, span:[row,rowEnd,column,columnEnd], bounds});
   }
 }
 tgeo.setIndex(null);
@@ -889,6 +891,12 @@ function reseat(list){ // things that lie on the ground follow it; buildings kee
   if (bench.root.visible && bench.list.some(b=>list.some(r=>inRegion({x:r.x-90,y:r.y-90,w:r.w+180,h:r.h+180},b.x,b.y)))) { bench.reground(); day.sweep(); day.touch(); }
 }
 if (REGIONS?.schema==='bm-ground-regions/1' && REGIONS.property===T.id) regions = createRegions({THREE, manifest:REGIONS, baseURL:'data/', decode:heights, scene, material:tmat, toScene:S, width:TR.width, height:TR.height, baseEdge, grade, onChange:reseat, phone:light});
+// Q2: the page's ground is drawn no finer than it can be seen, and not at all where the finer squares lie over it (terrain-lod.mjs)
+const PAGE = mobile?{nx:TR.nx20,ny:TR.ny20,x0:TR.x020,ytop:TR.ytop20,step:TR.step20}:{nx:TR.nx,ny:TR.ny,x0:TR.x0,ytop:TR.ytop,step:TR.step};
+readSlopes(tmat, slopePicture(THREE, k=>tgeo.attributes.position.getY(k), PAGE.nx, PAGE.ny, PAGE.step), {...PAGE,width:TR.width,height:TR.height});
+const groundLOD = createTerrainLOD({THREE, tiles:groundTiles, nx:PAGE.nx, depth:hillDepth, onReady:()=>day.touch()});
+const groundCovered = t => { const [a,b,c,d]=t.span; return !!regions?.covers(PAGE.x0+c*PAGE.step, PAGE.ytop-b*PAGE.step, PAGE.x0+d*PAGE.step, PAGE.ytop-a*PAGE.step); };
+(function thinner(){ setTimeout(()=>{ if (groundLOD.step()) thinner(); }, 30); })();
 
 // Existing buildings seen from the air: the recorded outline at the height the lidar measured. Plain on purpose; nobody has inspected them.
 function existingShapes(){ const wall=day.adopt(new THREE.MeshStandardMaterial({color:'#b9b2a4', roughness:.9})), roof=day.adopt(new THREE.MeshStandardMaterial({color:'#8d8b86', roughness:.7}));
@@ -1146,7 +1154,7 @@ function callPerson(){
   import('./visitor-person.mjs').then(m=>m.loadPerson(THREE, look.body==='neutral'?'aarav':look.body, look.body==='neutral'?{}:look))
     .then(person=>renderer.compileAsync(person,camera,scene).then(async()=>{ const maps=new Set(); person.traverse(o=>{ for (const m of [].concat(o.material||[])) for (const k in m) if (m[k]?.isTexture) maps.add(m[k]); });
       for (const t of maps){ renderer.initTexture(t); await new Promise(r=>requestAnimationFrame(r)); } return person; }))   // shaders ready and one picture uploaded per frame before the swap, so it never stalls a step
-    .then(person=>{ for (const part of [...visitor.children]) part.visible=false; visitor.add(person); visitor.userData.person=person.userData.body; pose=person.userData.pose; warmWalk(); })
+    .then(person=>{ for (const part of [...visitor.children]) part.visible=false; visitor.add(person); visitor.userData.person=person.userData.body; pose=person.userData.pose; return warmWalk(); })
     .catch(()=>{});
 }
 let studies = null;
@@ -1771,6 +1779,7 @@ function frame(now){
   } else { markers.visible=markersFar.visible=false; stepWalk(dt); nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   sound.update(dt, duskV, mode!=='fly'); if (burst.visible) burstTick(dt);
   if (regions && !studySession){ const [ex,ey]=M(camera.position.x,camera.position.z); regions.update({x:ex,y:ey,z:camera.position.y}); }
+  if (!studySession) groundLOD.update(camera.position, renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360)), groundCovered);
   if (!studySession){ const g=hAt(...M(camera.position.x,camera.position.z)), up=Math.max(1,camera.position.y-g); if (mode==='fly'){ const n=Math.min(30,Math.max(1,up*.04)); if (Math.abs(n/camera.near-1)>.3){ camera.near=n; camera.updateProjectionMatrix(); day.touch(); } }
     aerial?.update({x:M(camera.position.x,0)[0],y:M(0,camera.position.z)[1]},up,now); land?.update(); day.update(mode==='fly'?Math.max(up*1.6,camera.position.distanceTo(fly.target)):90, now); }
   else renderer.shadowMap.needsUpdate=true;
@@ -2013,29 +2022,29 @@ function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
   if (row.walkable && isWorldsLink(row.worlds)){ const a=document.createElement('a'); a.className='btn'; a.id='b-worlds'; a.href=row.worlds; a.target='_top'; a.textContent='Walk inside in Lemuria Worlds'; a.onclick=e=>{ e.preventDefault(); walkIn(b); }; $('b-ins').append(a); }
   if (row.creation){ const a=document.createElement('a'); a.className='btn'; a.id='b-studio'; a.href='architect/?creation='+encodeURIComponent(row.creation); a.textContent='Walk inside here'; $('b-ins').append(a); if (row.review) $('b-ins').insertAdjacentHTML('afterbegin','<p class="small" id="b-review"><span class="chip warn">in review</span> Only people with the review link see this building.</p>'); }
   showTab('ins'); }
-// the walk's shaders compile while the map is still being looked at, not on the first step: compileAsync for the colours, then
-// one hidden frame with the shadow square, the walker and the grass where most walks begin, for the shadow shaders and the uploads.
-function warmWalk(){
-  if (mode!=='fly'||studySession) return; const [ax,ay]=ARRIVAL, [sx,sz]=S(ax,ay), at=visitor.position.clone(), on=v=>{ nature.setActive(v); bench.root.visible=visitor.visible=v; };
-  // every program is used once here: the graphics driver finishes a program only on its first draw (the sun moves on every other update, hence two)
-  lieDown(true); lieDown(false);   // the drives' walking surfaces are built once, here
-  on(true); nature.update(ax,ay,meshAt(ax,ay),0); nature.update(ax,ay,meshAt(ax,ay),0); visitor.position.set(sx,meshAt(ax,ay),sz);
-  // things that stand elsewhere, or outside the shadow square, still get their shadow shaders
+// Q2: the walk's shaders, shadows and buffers are made ready a few at a time while the map is being looked at (warm.mjs), so that neither
+// the first step nor the map itself ever waits for all of them. What was ready already is quick to go through again.
+let warming=null, warmAgain=false;
+function warmWalk(){ if (warming){ warmAgain=true; return warming; } return warming=warmParts().catch(e=>console.warn('preparing the walk:',e.message)).then(()=>{ warming=null; if (warmAgain){ warmAgain=false; return warmWalk(); } }); }
+const breath=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+async function warmParts(){ const go=()=>mode==='fly'&&!studySession; if (!go()) return; const [ax,ay]=ARRIVAL, [sx,sz]=S(ax,ay), z=meshAt(ax,ay);
+  lieDown(true); lieDown(false); await breath(); if (!go()) return;   // the drives' walking surfaces are built once, here
+  // plants, stones and grass where most walks begin (the sun moves on every other update, hence two)
+  for (let i=0;i<2;i++){ nature.setActive(true); nature.update(ax,ay,z,0); nature.setActive(false); await breath(); if (!go()) return; }
   const kinds=new Map(); for (const b of T.buildings) if (b.det && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b);   // one inside of each kind, for its materials and name plates
-  for (const b of kinds.values()) b.det.visible=true;
-  const empty=[], culled=[]; scene.traverse(o=>{ if (o.isInstancedMesh && !o.count){ o.count=1; empty.push(o); } if (o.castShadow && o.frustumCulled){ o.frustumCulled=false; culled.push(o); } });
-  burst.visible=true; burst.position.set(sx,meshAt(ax,ay),sz);
-  for (const b of placed){ const m=b.model; m.g.visible=m.n.visible=m.f.visible=true; m.g.traverse(o=>{ if (o.frustumCulled){ o.frustumCulled=false; culled.push(o); } }); }   // every placed model, near and far copy, whatever the phase shown
-  // on the screen itself, one pixel of it: a render target would compile other variants (its colour space), and the next frame paints over the pixel
-  day.touch(); renderer.setScissorTest(true); renderer.setScissor(0,0,1,1); renderer.render(scene,camera); renderer.setScissorTest(false); renderer.setScissor(0,0,innerWidth,innerHeight);   // with the shadow pass, so its depth shaders are ready too; three keeps the pixel's scissor after a shadow pass, so the rectangle goes back to the whole screen
-  for (const o of empty) o.count=0; for (const o of culled) o.frustumCulled=true; for (const b of kinds.values()) b.det.visible=false; visitor.position.copy(at); on(false); burst.visible=false; burst.position.set(0,0,0);
-}
+  const known=new Set(), more=o=>{ if (o.isMesh||o.isSprite||o.isPoints) known.add(o); };
+  for (const r of [visitor, nature.root, bench.root, burst, ...[...kinds.values()].map(b=>b.det)]) r?.traverse(more); const own=new Set(known);
+  for (const b of placed) b.model.g.traverse(more); scene.traverse(o=>{ if (o.castShadow) more(o); }); const things=[...known];   // every placed model, near and far copy, and whatever else throws a shadow
+  const at=new THREE.Vector3(); await warmUp({renderer,scene,camera,things,own:o=>own.has(o),go,slice:mobile?40:60, before:()=>{ at.copy(visitor.position); visitor.position.set(sx,z,sz); }, after:()=>{ visitor.position.copy(at); day.touch(); }}); }
 // the insides are built a kind at a time while the map is idle (each takes a few ms), then compiled and drawn once
-function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=left.pop(); if (!b) return renderer.compileAsync(scene,camera).then(warmWalk);
+function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=left.pop(); if (!b) return warmWalk();
   if (!b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); day.adoptAll(b.det); } setTimeout(()=>buildInsides(left), 40); }
-setTimeout(()=>Promise.race([placing,new Promise(r=>setTimeout(r,6000))]).then(()=>{ if (mode!=='fly'||studySession) return; if (scenIdx>=2){ bench.build(); day.adoptAll(bench.root,{cast:false}); } const kinds=new Map(); for (const b of T.buildings) if (b.enterable && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b); buildInsides([...kinds.values()]); }), 1200); setTimeout(callPerson, 1200);
+setTimeout(()=>Promise.race([placing,new Promise(r=>setTimeout(r,6000))]).then(()=>{ if (mode!=='fly'||studySession) return; if (scenIdx>=2){ bench.build(); day.adoptAll(bench.root,{cast:false}); } const kinds=new Map(); for (const b of T.buildings) if (b.enterable && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b); buildInsides([...kinds.values()]); }), 1200); 
+// Q2: the person comes when someone reaches for Walk, or once the map has nothing else to do; never in the first seconds.
+let touched=0; for (const e of ['pointerdown','pointermove','wheel','keydown']) addEventListener(e,()=>{ touched=performance.now(); },{passive:true}); for (const e of ['pointerenter','focus','touchstart']) $('m-walk').addEventListener(e,callPerson,{once:true,passive:true});
+(function whenIdle(){ if (personAsked) return; const now=performance.now(), quiet=now>15000 && !warming && now-touched>2500 && lag<.5 && !document.hidden && (!regions||regions.stats.settled) && aerial?.state!=='loading'; if (quiet) callPerson(); else setTimeout(whenIdle,1000); })();
 requestAnimationFrame(frame);
-window.__twin = {get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
+window.__twin = {get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, groundLOD, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
 }
 </script>
 </body>

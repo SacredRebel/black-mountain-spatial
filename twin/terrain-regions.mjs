@@ -87,6 +87,8 @@ export function createRegions({THREE, manifest, baseURL, decode, scene, material
   return {
     root,
     at(x, y){ const r = x>=0&&y>=0&&x<M.extent[0]&&y<M.extent[1] ? at(Math.floor(x/size), Math.floor(y/size)) : null, t = r&&tiles.get(r.id); return t?sampleTile(t, x, y):null; },
+    /** Every square under this rectangle (map metres) has arrived. */
+    covers(x0, y0, x1, y1){ if (x0<0||y0<0||x1>M.extent[0]||y1>M.extent[1]) return false; for (let r=Math.floor(y0/size); r<=Math.floor((y1-1e-6)/size); r++) for (let c=Math.floor(x0/size); c<=Math.floor((x1-1e-6)/size); c++){ const q=at(c, r); if (!q || !tiles.has(q.id)) return false; } return true; },
     update(eye, now=performance.now()){
       if (dirty.length && now>flushAt){ const d=dirty; dirty=[]; flushAt=now+300; onChange(d); }
       if (!enabled || now-last<200) return; last = now;

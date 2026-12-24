@@ -2,6 +2,7 @@
 // Data: twin/data/nature.json (scripts/l63/build_nature.py). Everything degrades to the plain terrain if a file is missing.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {thinGrid,inSquares} from './thin-grid.mjs';
 
 const KINDS = 3, VARIANTS = 2, ELEV = 5;                    // atlas: one row per kind and variant, one column per viewing height
 export const TREE_STRIDE = 8;
@@ -199,19 +200,24 @@ export async function createNature({renderer, scene, camera, day, toScene, width
 }
 
 // ------------------------------------------------------------------ the mountains around the map, so the land does not end in a cut edge
+/** The ball round what an index really uses, when many geometries share their points. */
+export function ballOf(THREE,g){ const p=g.attributes.position, b=new THREE.Box3(), v=new THREE.Vector3(); for (const i of g.index.array) b.expandByPoint(v.fromBufferAttribute(p,i)); g.boundingBox=b; g.boundingSphere=b.getBoundingSphere(new THREE.Sphere()); }
 export function surroundings({scene, day, detail, H, meta, width, height, edge, phone, colours}){
-  const st=meta.step, N=meta.n, sk=phone?2:1, pos=[], col=[], id=new Int32Array(N*N).fill(-1), z=(i,j)=>H[i*N+j]/65535*meta.zmax, idx=[], c=new THREE.Color(), R=mulberry(5);
+  const st=meta.step, N=meta.n, pos=[], col=[], id=new Int32Array(N*N).fill(-1), z=(i,j)=>H[i*N+j]/65535*meta.zmax, nor=[], c=new THREE.Color(), R=mulberry(5);
   const inX=x=>x>0&&x<width, inY=y=>y>0&&y<height, dry=new THREE.Color(colours.dry), brush=new THREE.Color(colours.brush), rock=new THREE.Color(colours.rock), sea=new THREE.Color('#2c4f63');
   const vert=(i,j)=>{ if (id[i*N+j]>=0) return id[i*N+j]; let x=meta.x0+j*st, y=meta.ytop-i*st, h=z(i,j);
     if (inX(x)&&inY(y)){ const d=[x,width-x,y,height-y], m=d.indexOf(Math.min(...d)); const E=9; if (m===0) x=E; else if (m===1) x=width-E; if (m>1||x<E*2&&y<E*3||0){ if (m===2) y=E; else if (m===3) y=height-E; } h=edge(x,y)-2.5; }
-    const a=Math.max(1,Math.min(N-2,i)), b=Math.max(1,Math.min(N-2,j)), gx=(z(a,b+1)-z(a,b-1))/(2*st), gy=(z(a-1,b)-z(a+1,b))/(2*st), s=Math.hypot(gx,gy), north=-gy/Math.max(s,.05), t=Math.max(0,Math.min(1,.38+north*.34+(h>500?.18:0)+(R()-.5)*.35));
-    c.copy(dry).lerp(brush,t).lerp(rock,Math.max(0,Math.min(.6,(s-.55)*1.4))); if (h<1.5) c.copy(sea); id[i*N+j]=pos.length/3; pos.push(x-width/2,h,height/2-y); col.push(c.r,c.g,c.b); return id[i*N+j]; };
-  for (let i=0;i+sk<N;i+=sk) for (let j=0;j+sk<N;j+=sk){ const x0=meta.x0+j*st, x1=x0+sk*st, y1=meta.ytop-i*st, y0=y1-sk*st; if (inX(x0)&&inX(x1)&&inY(y0)&&inY(y1)) continue; const a=vert(i,j), b=vert(i,j+sk), d=vert(i+sk,j), e=vert(i+sk,j+sk); idx.push(a,d,b,b,d,e); }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setIndex(idx); g.computeVertexNormals();
+    const a=Math.max(1,Math.min(N-2,i)), b=Math.max(1,Math.min(N-2,j)), gx=(z(a,b+1)-z(a,b-1))/(2*st), gy=(z(a-1,b)-z(a+1,b))/(2*st), s=Math.hypot(gx,gy), L=Math.hypot(s,1), north=-gy/Math.max(s,.05), t=Math.max(0,Math.min(1,.38+north*.34+(h>500?.18:0)+(R()-.5)*.35));
+    c.copy(dry).lerp(brush,t).lerp(rock,Math.max(0,Math.min(.6,(s-.55)*1.4))); if (h<1.5) c.copy(sea); id[i*N+j]=pos.length/3; pos.push(x-width/2,h,height/2-y); col.push(c.r,c.g,c.b); nor.push(-gx/L,1/L,gy/L); return id[i*N+j]; };
+  // Q2: the hills are drawn as finely as they can be told apart from the ranch (about a pixel and a half), whole around the ranch, and in squares so that those behind the camera are left out
+  const away=(i,j)=>{ const x=meta.x0+j*st, y=meta.ytop-i*st; return Math.hypot(Math.max(-x,0,x-width),Math.max(-y,0,y-height)); }, all=thinGrid(N,z,(i,j)=>{ const d=away(i,j); return d<st*4?(phone?6:0):Math.max(d,1500)*(phone?.003:.0015); });
+  const inside=k=>inX(meta.x0+(k%N)*st)&&inY(meta.ytop-(k/N|0)*st), seen=[]; for (let t=0;t<all.length;t+=3) if (!(inside(all[t])&&inside(all[t+1])&&inside(all[t+2]))) seen.push(all[t],all[t+1],all[t+2]);
+  const squares=[...inSquares(seen,N,84).values()].map(l=>l.map(k=>vert(k/N|0,k%N))), P=new THREE.Float32BufferAttribute(pos,3), C=new THREE.Float32BufferAttribute(col,3), NN=new THREE.Float32BufferAttribute(nor,3), root=new THREE.Group(); root.name='surroundings';
   const blank=new THREE.DataTexture(new Uint8Array(4),1,1); blank.needsUpdate=true; const uniforms={ringMap:{value:blank}, ringOn:{value:0}}, box=[meta.x0,meta.ytop-(N-1)*st,(N-1)*st,(N-1)*st];
   const m=new THREE.MeshLambertMaterial({vertexColors:true}); m.onBeforeCompile=sh=>{ Object.assign(sh.uniforms,uniforms); sh.uniforms.detailMap=detail; sh.uniforms.brushCol={value:brush}; sh.vertexShader='varying vec3 vW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvW=transformed;');
     sh.fragmentShader='varying vec3 vW; uniform sampler2D detailMap, ringMap; uniform vec3 brushCol; uniform float ringOn;\n'+PHOTO+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
   { float d=length(vViewPosition), a=texture2D(detailMap,vW.xz/1900.).r, b=texture2D(detailMap,vW.zx/410.).a, c=texture2D(detailMap,vW.xz/93.).a, land=step(1.5,vW.y), f=1.-smoothstep(1500.,7000.,d);
     float k=smoothstep(.46,.58,a*.4+b*.35+mix(.5,c,f)*.25+(1.-dot(diffuseColor.rgb,vec3(1.2)))*.16); diffuseColor.rgb=mix(diffuseColor.rgb, mix(diffuseColor.rgb*1.1, brushCol*(.62+.5*c), k), land*.62);
-    if (ringOn>.5){ vec2 q=vec2((vW.x+${(width/2).toFixed(1)}-(${box[0].toFixed(1)}))/${box[2].toFixed(1)}, (${(height/2).toFixed(1)}-vW.z-(${box[1].toFixed(1)}))/${box[3].toFixed(1)}); diffuseColor.rgb=surface(texture2D(ringMap,q).rgb)*(.86+.28*mix(.5,c,f)); } }`); }; m.customProgramCacheKey=()=>'far-hills'; day.adopt(m); const mesh=new THREE.Mesh(g,m); mesh.name='surroundings'; mesh.raycast=()=>{}; mesh.receiveShadow=true; scene.add(mesh); return {mesh, uniforms, box};
+    if (ringOn>.5){ vec2 q=vec2((vW.x+${(width/2).toFixed(1)}-(${box[0].toFixed(1)}))/${box[2].toFixed(1)}, (${(height/2).toFixed(1)}-vW.z-(${box[1].toFixed(1)}))/${box[3].toFixed(1)}); diffuseColor.rgb=surface(texture2D(ringMap,q).rgb)*(.86+.28*mix(.5,c,f)); } }`); }; m.customProgramCacheKey=()=>'far-hills'; day.adopt(m); for (const l of squares){ const g=new THREE.BufferGeometry(); g.setAttribute('position',P); g.setAttribute('color',C); g.setAttribute('normal',NN); g.setIndex(new THREE.BufferAttribute(new Uint32Array(l),1)); ballOf(THREE,g); const mesh=new THREE.Mesh(g,m); mesh.name='far hills'; mesh.raycast=()=>{}; mesh.receiveShadow=true; root.add(mesh); }
+  scene.add(root); return {mesh:root, uniforms, box};
 }

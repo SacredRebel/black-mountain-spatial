@@ -1,0 +1,31 @@
+// Getting the walk ready while the map is still being looked at, a little at a time. A graphics driver finishes a shader on its first
+// draw, so everything a walk needs is drawn once beforehand, onto one pixel that the next picture paints over. That used to be one
+// hidden frame with all of it, a freeze of seconds on a weak PC. Here it is many small ones, each about as long as `slice` allows.
+const LAYER = 9;   // only what is being prepared stands on it, so everything else is skipped while the lights stay
+
+/** What decides whether two things share a finished shader and a set of buffers' formats. */
+export function kindOf(o){ const m=[].concat(o.material).map(x=>x?.uuid).join(), g=o.geometry;
+  return [m, o.type, !!o.instanceColor, !!o.isSkinnedMesh, !!o.isInstancedMesh, o.receiveShadow, o.castShadow, o.customDepthMaterial?.uuid, g?Object.keys(g.attributes).join():'', g?.index?1:0].join('|'); }
+/** One of each kind first (their shaders are what takes long), then, of the `own` things a walk shows at once, the rest (for their buffers). */
+export function queueOf(things, own=()=>false){ const seen=new Set(), first=[], rest=[]; for (const o of things){ const k=kindOf(o); if (!seen.has(k)){ seen.add(k); first.push(o); } else if (own(o)) rest.push(o); } return {first,rest}; }
+/** How many to take next, from how long the last ones took. */
+export const nextCount=(n,ms,slice)=>Math.max(1,Math.min(24,ms>slice*1.5?Math.floor(n*slice/ms):ms<slice*.5?n*2:n));
+
+/** `things`: meshes, sprites and points, wherever they hang and whether shown or not. `go()` false stops it (someone started to walk). Resolves to true when all of it ran. */
+export async function warmUp({renderer, scene, camera, things, own, go, slice=60, before=()=>{}, after=()=>{}, now=()=>performance.now(), rest=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)))}){
+  scene.traverse(o=>{ if (o.isLight) o.layers.enable(LAYER); });
+  const {first,rest:others}=queueOf(things,own), queue=[...first,...others]; let n=1, i=0;
+  while (i<queue.length){ if (!go()) return false; const some=queue.slice(i,i+n); i+=some.length;
+    // compiled off to the side first, where the driver can; the draw below then only has to pick the result up
+    if (i<=first.length+n) { await Promise.race([Promise.all(some.map(o=>renderer.compileAsync(o,camera,scene).catch(()=>{}))), new Promise(r=>setTimeout(r,1500))]); if (!go()) return false; }
+    const undo=[], t0=now();
+    for (const o of some){ const mask=o.layers.mask, culled=o.frustumCulled, count=o.count, visible=o.visible; o.layers.set(LAYER); o.frustumCulled=false; o.visible=true; if (o.isInstancedMesh&&!count) o.count=1;
+      undo.push(()=>{ o.layers.mask=mask; o.frustumCulled=culled; o.visible=visible; if (o.isInstancedMesh) o.count=count; });
+      for (let p=o.parent;p;p=p.parent) if (!p.visible){ const q=p; q.visible=true; undo.push(()=>{ q.visible=false; }); } }
+    const mask=camera.layers.mask; camera.layers.set(LAYER); before();
+    renderer.setScissorTest(true); renderer.setScissor(0,0,1,1);
+    try{ renderer.shadowMap.needsUpdate=true; renderer.render(scene,camera); }catch(e){ console.warn('preparing the walk:',e.message); }
+    renderer.setScissorTest(false); renderer.setScissor(0,0,renderer.domElement.clientWidth||innerWidth,renderer.domElement.clientHeight||innerHeight);   // three keeps the pixel's scissor after a shadow pass, so the rectangle goes back to the whole screen
+    camera.layers.mask=mask; for (const f of undo.reverse()) f(); after(); n=nextCount(some.length,now()-t0,slice); await rest(); }
+  return true;
+}
