@@ -32,7 +32,7 @@ let exited=0,entered=0,opened=null;
 const isWorldsLink=()=>true,open=url=>{opened=url;};
 const endPreview=()=>{},regions=null,TODAY_NOTE='';
 const exitBuilding=()=>{exited++;inside=null;floorN=0};
-const NEW=false,hide=()=>{entered++},renderFloor=()=>{},inspectBuilding=()=>{},setMode=m=>mode=m,placeTrees=()=>{},redrawOverlay=()=>{},renderMetrics=()=>{},hAt=()=>0;
+const hide=()=>{entered++},renderFloor=()=>{},inspectBuilding=()=>{},setMode=m=>mode=m,placeTrees=()=>{},redrawOverlay=()=>{},renderMetrics=()=>{},hAt=()=>0;
 `;
 function verify(name,body){test(name,()=>assert.equal(new Function('createInput',stubs+functions+'\n'+body)(createInput),true));}
 verify('hidden building entry blocked','scenIdx=0;enterBuilding(b);return entered===0&&inside===null;');
