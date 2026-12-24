@@ -17,3 +17,11 @@ test('the real shadow pictures are not touched, and an update that was due stays
   for (const due of [false,true]){ s.renderer.shadowMap.needsUpdate=due; await warmUp({...s,things:list,go:()=>true}); assert.equal(s.renderer.shadowMap.needsUpdate,due); assert.equal(s.light.shadow.map,real); } assert.ok(during.length&&during.every(m=>m!==real&&m.gone)); });
 test('with a hidden picture the screen is left alone',async()=>{ const list=[thing('a'),thing('b')], s=stage(list), to=[]; let gone=0; s.renderer.setRenderTarget=t=>to.push(t); s.renderer.setScissorTest=s.renderer.setScissor=()=>assert.fail('the screen was touched');
   const target={dispose(){ gone++; }}; assert.equal(await warmUp({...s,things:list,go:()=>true,target}),true); assert.ok(to.length>=2); assert.ok(to.every((t,i)=>t===(i%2?null:target))); assert.equal(gone,1); });
+
+test('the page waits for the graphics card beside the queue, not in it, and never for ever', async () => {
+  const {drained} = await import('../twin/warm.mjs'); let asked = 0, freed = 0, flushed = 0;
+  const gl = ready => ({SIGNALED:1, SYNC_STATUS:2, SYNC_GPU_COMMANDS_COMPLETE:3, fenceSync:() => ({}), flush:() => { flushed++; }, getSyncParameter:() => { asked++; return ready() ? 1 : 0; }, deleteSync:() => { freed++; }});
+  await drained(gl(() => asked > 3)); assert.equal(asked, 4); assert.equal(freed, 1); assert.equal(flushed, 1);
+  await drained(gl(() => false), {patience:20}); assert.equal(freed, 2);
+  await drained(null); await drained({});
+});
