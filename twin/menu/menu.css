@@ -2696,3 +2696,15 @@ a.btn {
     height: 56px;
   }
 }
+/* a reading panel outside the map stands under its list on a phone, never over it */
+@media (max-width: 760px) {
+  .s:not(.map) > #detail > :is(.info, .soon) {
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin-top: 14px;
+  }
+  .s:not(.map) > #detail > .info.long {
+    max-height: none;
+  }
+}
