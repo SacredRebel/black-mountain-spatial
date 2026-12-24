@@ -13,7 +13,7 @@ const sides={}; for (const n of names) sides[n]=await serve(n==='before'?process
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-precise-memory-info']});
 /** A model that Lemuria Worlds has not published yet is read from its delivery folder here, the same bytes. */
 const WAITING=['docs/master-plan/l70-residences/models/','docs/master-plan/l69-b/models/'];
-export async function open(side,query=''){
+export async function open(side,query='',early=()=>{}){
   const phone=W<500, context=await browser.newContext({viewport:{width:W,height:H},deviceScaleFactor:Number(process.env.DPR)||1,isMobile:phone,hasTouch:phone}), page=await context.newPage(), errors=[]; page.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>{ try{ localStorage.setItem('bmr-notice','1'); }catch(e){} window.__tasks=[]; new PerformanceObserver(l=>{ for (const e of l.getEntries()) window.__tasks.push([Math.round(e.startTime),Math.round(e.duration)]); }).observe({type:'longtask',buffered:true});
     // When the graphics card has really finished the first whole picture for the screen: a fence behind it, looked at without waiting.
@@ -23,7 +23,7 @@ export async function open(side,query=''){
   await page.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',r=>{ const folder=resolve(deps,'node_modules/three'), f=resolve(folder,new URL(r.request().url()).pathname.split('/three@0.170.0/')[1]||''); return f.startsWith(folder+'/')?r.fulfill({path:f,contentType:'text/javascript'}):r.abort(); });
   await page.route(/lemuria(-worlds\.vercel\.app|\.life)\/worlds\/.*\.glb$/,async r=>{ const n=new URL(r.request().url()).pathname.split('/').pop(), here=WAITING.map(d=>d+n).find(f=>existsSync(f)); return here?r.fulfill({path:here,contentType:'model/gltf-binary',headers:{'access-control-allow-origin':'*'}}):r.continue(); });
   let bytes=0; const cdp=await context.newCDPSession(page); await cdp.send('Network.enable'); cdp.on('Network.loadingFinished',e=>{ bytes+=e.encodedDataLength||0; });
-  await page.goto(sides[side].base+'/twin/'+query); await page.waitForFunction(()=>window.__twin&&window.__first,null,{timeout:240000});
+  early(page); await page.goto(sides[side].base+'/twin/'+query); await page.waitForFunction(()=>window.__twin&&window.__first,null,{timeout:240000});
   return {context,page,errors,bytes:()=>bytes}; }
 const median=v=>[...v].sort((a,b)=>a-b)[v.length>>1], quiet=(page,ms=6000,most=150000,least=0)=>page.evaluate(([ms,most,least])=>new Promise(r=>{ const t0=performance.now(), t=setInterval(()=>{ const now=performance.now(), last=Math.max(window.__first,...window.__tasks.filter(q=>q[1]>400).map(q=>q[0]+q[1])); if (window.__twin.warming) window.__ready=now; if (now-last>ms&&now-window.__first>least&&!window.__twin.warming||now-t0>most){ clearInterval(t); r(Math.round(last)); } },500); }),[ms,most,least]);
 /** Cameras: [eye east, north, metres above the ground, look east, north, above the ground]. */

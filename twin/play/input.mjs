@@ -85,7 +85,7 @@ export function createInput({ target = globalThis, accept = () => true, bind = K
     padPrev = pb;
     const on = a => bind[a].some(c => keys[c]) || !!held[a] || (pad && pb[PAD[a]]);
     const m = moveFrom(api.enabled ? keys : {}, stick, pv, bind);
-    const out = { move: { x: m.x, y: m.y }, amount: m.amount, look: { ...look }, zoom,
+    const out = { move: { x: m.x, y: m.y }, amount: m.amount, look: { dx: look.dx, dy: look.dy * TUNE.lookUp }, zoom,
       sprint: on('sprint') || !!(pad && pb[PAD.sprint2]) || doubleTap(tap, m.y, now / 1000), run: m.analog > .95,
       crouch: on('crouch'), jump: edges.has('jump'), dash: edges.has('dash'), camera: edges.has('camera'), use: edges.has('use'),
       up: on('up'), down: on('down') };

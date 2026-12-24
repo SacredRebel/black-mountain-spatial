@@ -3,7 +3,7 @@
 name: Lane X and Q check
 on:
   push:
-    branches: ['duet/X2-*', 'duet/X3-*', 'duet/Q*', 'duet/release']
+    branches: ['duet/X2-*', 'duet/X3-*', 'duet/Q*', 'duet/release', 'duet/G-*']
     paths-ignore: ['docs/tasks/**']
 # A newer push of the same branch takes the place of the older run.
 concurrency:
@@ -22,6 +22,7 @@ jobs:
         with: {node-version: '22'}
       - run: node --test tests/*.test.mjs
   bench:
+    if: "!startsWith(github.ref_name, 'duet/G-') || contains(github.event.head_commit.message, '[whole]')"
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -48,6 +49,7 @@ jobs:
           "$RUNNER_TEMP/spatial-browser/node_modules/.bin/playwright" install --with-deps chromium
       - run: BEFORE_ROOT=before PARTS="${{ matrix.parts }}" SIZE=${{ matrix.size }} PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/x-map-bench-browser.mjs
   still-works:
+    if: "!startsWith(github.ref_name, 'duet/G-') || contains(github.event.head_commit.message, '[whole]')"
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -64,6 +66,26 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/spatial-browser" --no-save --package-lock=false playwright@1.51.1 three@0.170.0
           "$RUNNER_TEMP/spatial-browser/node_modules/.bin/playwright" install --with-deps chromium
       - run: f=tests/${{ matrix.test }}-browser.mjs; test -f $f || f=tests/${{ matrix.test }}.mjs; ONLY_MISSING=1 PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node $f
+  # The new menu (?menu=new): every page at both sizes with pictures named like docs/tasks/game-menu/screens in playground-app.
+  menu:
+    if: startsWith(github.ref_name, 'duet/G-') || github.ref_name == 'duet/release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [1366x768, 375x812]
+        part: [land, pages, hands]
+    name: menu ${{ matrix.part }} ${{ matrix.size }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/spatial-browser" --no-save --package-lock=false playwright@1.51.1 three@0.170.0
+          "$RUNNER_TEMP/spatial-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - run: SIZE=${{ matrix.size }} PART=${{ matrix.part }} PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/menu-browser.mjs
   # The finished branch as one visit: the gate, riding and routes, buildings, a door into Lemuria Worlds and back.
   whole-visit:
     if: github.ref_name == 'duet/release'

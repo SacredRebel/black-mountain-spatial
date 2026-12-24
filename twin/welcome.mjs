@@ -103,12 +103,12 @@ export function createWelcome(host){
   function menu(){
     const b = el('button', {id: 'wl-menu', type: 'button', title: 'Your poses', innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.1"/><path d="M3 8.5l6.2 1.6h5.6L21 8.5M9.2 10.1V15l-1.4 6M14.8 10.1V15l1.4 6M9.4 15h5.2"/></svg>'}), list = el('div', {id: 'wl-list'}); b.setAttribute('aria-label', 'Your poses'); b.setAttribute('aria-expanded', 'false');
     const open = v => { list.classList.toggle('on', v); b.setAttribute('aria-expanded', v); }, note = el('p', {hidden: true}); note.setAttribute('role', 'status'); b.onclick = () => open(!list.classList.contains('on'));
-    const add = (text, f) => list.append(el('button', {type: 'button', textContent: text, onclick: e => { e.currentTarget.blur(); f(); }})), pose = n => () => { open(false); if (gate.open < 1) gate.set(1); host.face(); me.play(n); };
+    W.moves = []; const ICONS = ['wave', 'heart', 'sit', 'map', 'journey', 'character'], add = (text, f) => W.moves.push({name: text, icon: ICONS[W.moves.length], run: f}) && list.append(el('button', {type: 'button', textContent: text, onclick: e => { e.currentTarget.blur(); f(); }})), pose = n => () => { open(false); if (gate.open < 1) gate.set(1); host.face(); me.play(n); };
     add('Action pose', pose('main')); add('Arms open', pose('sky')); add('Head bowed', pose('bow'));
     // leaning needs something to lean on, so this one happens at the closed gate
     add('Lean at the gate', () => { open(false); host.vision(); gate.set(0); host.startWalk(...fromGate(-.67, .235), GATE.out + 180); host.face(GATE.out); me.play('lean'); });
     add('See the entrance again', () => { open(false); if (W.meta) W.replay(); else opening.then(({meta}) => entrance(meta)); });
-    add('Claim my character', () => { note.hidden = false; note.textContent = 'Claiming opens when your account is ready. Until then your character stays on this device.'; }); list.append(note);
+    add('Claim my character', () => { note.hidden = false; host.say?.(note.textContent = 'Claiming opens when your account is ready. Until then your character stays on this device.'); }); list.append(note);
     addEventListener('keydown', e => { if (e.code === 'Escape') open(false); if (!W.playing && me?.playing && /^(Key[WASD]|Arrow|Space)/.test(e.code) && !e.target?.closest?.('input,textarea,select')) me.play(null); });
     document.body.append(b, list);
   }

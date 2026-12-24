@@ -9,9 +9,9 @@ export const TUNE = {
   blend: .4,                                            // every camera change eases over this long
   fov: 55, fovRun: 6, fovDash: 10, fovKick: 2.5,
   thirdBack: 4.3, thirdBackTall: 4.8, thirdSide: .42,   // the spring arm behind the walker (a tall screen keeps the left shoulder, clear of the stick)
-  birdHeight: 34, birdMin: 8, birdMax: 160,
-  orbitRadius: 11, orbitHeight: 5, orbitSpin: .18,
+  birdHeight: 15, birdMin: 8, birdMax: 160,
+  orbitRadius: 11, orbitHeight: 5, orbitSpin: .18, orbitMin: 3.5,
   fly: 9, flyFast: 32,
   doubleTap: .3,
-  lookMouse: .0022, lookDrag: .005, lookPad: 2.4,       // radians per pixel locked, per pixel dragged, per second of a full stick
+  lookMouse: .0022, lookDrag: .005, lookPad: 2.4, lookUp: 1,       // lookUp -1 turns up and down around; radians per pixel locked, per pixel dragged, per second of a full stick
 };

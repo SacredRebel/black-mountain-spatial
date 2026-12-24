@@ -5,7 +5,7 @@ import { TUNE } from './tuning.mjs';
 export const MODES = ['third', 'first', 'bird', 'orbit', 'fly'];
 export const MODE_NAMES = { third: 'Behind', first: 'First person', bird: "Bird's-eye", orbit: 'Fly-around', fly: 'Free fly' };
 
-export const createRig = (mode = 'third') => ({ mode, shown: mode, blend: 1, from: null, pos: [0, 0, 0], look: [0, 0, -1], arm: 9,
+export const createRig = (mode = 'third') => ({ mode, shown: mode, blend: 1, from: null, pos: [0, 0, 0], look: [0, 0, -1], arm: 9, ring: 1,
   birdH: TUNE.birdHeight, orbitR: TUNE.orbitRadius, spin: 0, fly: null, trauma: 0, shakeT: 0, streak: 0 });
 
 export const forward = (yaw, pitch) => [-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
@@ -45,7 +45,8 @@ const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
 export function stepRig(rig, ctx, dt, t = TUNE) {
   const { feet, yaw, pitch, still } = ctx, fwd = forward(yaw, pitch), floor = ctx.floor || (() => -Infinity);
   const view = ctx.force || rig.mode;
-  if (view !== rig.shown) { rig.from = { pos: [...rig.pos], look: [...rig.look] }; rig.blend = still ? 1 : 0; rig.shown = view; if (view === 'third') rig.arm = .6; }
+  const fresh = view !== rig.shown;
+  if (fresh) { rig.from = { pos: [...rig.pos], look: [...rig.look] }; rig.blend = still ? 1 : 0; rig.shown = view; if (view === 'third') rig.arm = .6; }
   if (ctx.zoom) { const k = Math.exp(ctx.zoom * .1); rig.birdH = Math.min(t.birdMax, Math.max(t.birdMin, rig.birdH * k)); rig.orbitR = Math.min(40, Math.max(4, rig.orbitR * k)); }
   let pos, look, body = true;
   if (view === 'first') { pos = [feet[0], feet[1] + ctx.eye, feet[2]]; look = add(pos, fwd); body = false; }
@@ -61,6 +62,9 @@ export function stepRig(rig, ctx, dt, t = TUNE) {
     if (!still) rig.spin += dt * t.orbitSpin;
     const a = yaw + rig.spin, r = rig.orbitR; pos = [feet[0] + Math.sin(a) * r, feet[1] + t.orbitHeight * r / t.orbitRadius, feet[2] + Math.cos(a) * r];
     pos[1] = Math.max(pos[1], floor(pos[0], pos[2]) + 1); look = [feet[0], feet[1] + 1, feet[2]];
+    // never inside leaves, a stem or a wall: the circle draws in towards the walker, softly, and widens again once it is clear
+    const hits = ctx.leafy || ctx.solid; if (hits) { const len = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]), free = Math.max(Math.min(1, t.orbitMin / len), springArm(look, pos, hits));
+      rig.ring = fresh || still ? free : rig.ring + (free - rig.ring) * (1 - Math.exp(-(free < rig.ring ? 9 : 1.5) * dt)); if (free < rig.ring - .25) rig.ring = free + .25; pos = lerp(look, pos, rig.ring); pos[1] = Math.max(pos[1], floor(pos[0], pos[2]) + .6); }
   } else {
     if (!rig.fly) rig.fly = [...rig.pos];
     const m = ctx.move || {}, v = (m.fast ? t.flyFast : t.fly) * dt, side = [Math.cos(yaw), 0, -Math.sin(yaw)];
