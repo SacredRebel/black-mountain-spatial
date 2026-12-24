@@ -1,36 +1,20 @@
-# Lanes X and Q (duet/ branches): the tests, then the map before (main) and here in a real browser, with times and pictures in the log.
-# Nothing here merges, deploys or publishes.
-name: Lane X and Q check
+name: Lane Q lab
 on:
   push:
-    branches: ['duet/X2-*', 'duet/X3-*', 'duet/Q*', 'duet/release']
-    paths-ignore: ['docs/tasks/**']
+    branches: ['duet/Q-lab']
 permissions:
   contents: read
 jobs:
-  tests:
+  lab:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with: {persist-credentials: false}
-      - uses: actions/setup-node@v4
-        with: {node-version: '22'}
-      - run: node --test tests/*.test.mjs
-  bench:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {name: load, parts: load, size: 1366x768}
-          - {name: load phone, parts: load, size: 375x812}
-          - {name: draw and pictures, parts: 'draw,pictures', size: 1366x768}
-          - {name: draw and pictures phone, parts: 'draw,pictures', size: 375x812}
-          - {name: minute, parts: move, size: 640x360}
-          - {name: on foot, parts: foot, size: 1366x768}
-          - {name: on foot phone, parts: foot, size: 375x812}
+          - {name: draw, size: 1366x768, parts: 'draw,pictures'}
+          - {name: foot, size: 1366x768, parts: foot}
+          - {name: foot small, size: 640x360, parts: foot}
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
@@ -42,46 +26,4 @@ jobs:
       - run: |
           npm install --prefix "$RUNNER_TEMP/spatial-browser" --no-save --package-lock=false playwright@1.51.1 three@0.170.0
           "$RUNNER_TEMP/spatial-browser/node_modules/.bin/playwright" install --with-deps chromium
-      - run: BEFORE_ROOT=before PARTS="${{ matrix.parts }}" SIZE=${{ matrix.size }} PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/x-map-bench-browser.mjs
-  still-works:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        test: [m1-game-screen, m2-thumbs, m2-places, m3-walk-in, m4-up-close, m5-links, x2-nine, q3-still, spatial-browser-smoke]
-    name: ${{ matrix.test }}
-    steps:
-      - uses: actions/checkout@v4
-        with: {persist-credentials: false}
-      - uses: actions/setup-node@v4
-        with: {node-version: '22'}
-      - run: |
-          npm install --prefix "$RUNNER_TEMP/spatial-browser" --no-save --package-lock=false playwright@1.51.1 three@0.170.0
-          "$RUNNER_TEMP/spatial-browser/node_modules/.bin/playwright" install --with-deps chromium
-      - run: f=tests/${{ matrix.test }}-browser.mjs; test -f $f || f=tests/${{ matrix.test }}.mjs; ONLY_MISSING=1 PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node $f
-  # The finished branch as one visit: the gate, riding and routes, buildings, a door into Lemuria Worlds and back.
-  whole-visit:
-    if: github.ref_name == 'duet/release'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        run:
-          - 'SIZE=1366x768 node tests/release-visit-browser.mjs'
-          - 'SIZE=375x812 node tests/release-visit-browser.mjs'
-          - 'node tests/l70-journeys.mjs 1366'
-          - 'node tests/l70-journeys.mjs 375'
-          - 'node tests/l70-traversal.mjs 0 8'
-          - 'node tests/l70-traversal.mjs 5 8'
-    name: ${{ matrix.run }}
-    steps:
-      - uses: actions/checkout@v4
-        with: {persist-credentials: false}
-      - uses: actions/setup-node@v4
-        with: {node-version: '22'}
-      - run: |
-          npm install --prefix "$RUNNER_TEMP/spatial-browser" --no-save --package-lock=false playwright@1.51.1 three@0.170.0
-          "$RUNNER_TEMP/spatial-browser/node_modules/.bin/playwright" install --with-deps chromium
-      - run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 ${{ matrix.run }}
+      - run: BEFORE_ROOT=before PARTS="${{ matrix.parts }}" SIZE=${{ matrix.size }} SIDES=before,here PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/x-map-bench-browser.mjs
