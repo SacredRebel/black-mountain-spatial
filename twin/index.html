@@ -943,7 +943,7 @@ const look=visitorLook(myCard),
   // without a card: the person Lemuria Worlds starts with, in the same colours
   visitor=buildVisitor(THREE, look.body==='neutral'?{...look, skin:'#b97a57', hair:'#33251d', outfit:'#176b5b', eyes:'#493525'}:look); visitor.visible=false; scene.add(visitor);
 let pose=p=>poseVisitor(visitor,p), personAsked=false;
-const readyPerson=person=>renderer.compileAsync(person,camera,scene).then(async()=>{ const maps=new Set(); person.traverse(o=>{ for (const m of [].concat(o.material||[])) for (const k in m) if (m[k]?.isTexture) maps.add(m[k]); });
+const readyPerson=person=>(person.traverse(o=>{ for (const m of [].concat(o.material||[])) day.adopt(m); }), renderer).compileAsync(person,camera,scene).then(async()=>{ const maps=new Set(); person.traverse(o=>{ for (const m of [].concat(o.material||[])) for (const k in m) if (m[k]?.isTexture) maps.add(m[k]); });
   for (const t of maps){ renderer.initTexture(t); await new Promise(r=>requestAnimationFrame(r)); } return person; });
 // their real body (4.7 MB from Lemuria Worlds): ready early on laptops, on phones only once they walk or ride; data savers and any failure keep the figure above
 /** Someone else to be: their body takes the place of the one that is worn. null: the simple figure. */
