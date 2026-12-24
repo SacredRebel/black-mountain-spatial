@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'; import {mkdirSync,writeFileSync} from 'node:fs'; import {join} from 'node:path';
 process.env.PARTS='none'; process.env.SIDES='here'; process.env.SIZE??='640x360'; process.env.DPR??='2'; const {open}=await import('./x-map-bench-browser.mjs'), out=process.env.SPATIAL_EVIDENCE||'test-results'; mkdirSync(out,{recursive:true});
 const {context,page,errors}=await open('here','?quality=max&sharp=1'), want=Number(process.env.DPR); await page.evaluate(()=>window.__twin.conceptsReady);
+await page.evaluate(()=>{ window.__twin.menu.covers=()=>false; });   // the land rests behind the start picture; here it is looked at from the air
 for (const [name,x,y,z,tx,ty,tz] of [['estates',5560,2560,170,5555,2945,0],['pentagram',5600,2860,45,5555,2945,2]]){
   await page.evaluate(([x,y,z,tx,ty,tz])=>{ const t=window.__twin, [ax,az]=t.S(x,y), [bx,bz]=t.S(tx,ty); if (t.fly){ t.fly.enableDamping=false; t.fly.target.set(bx,t.hAt(tx,ty)+tz,bz); } t.camera.position.set(ax,t.hAt(x,y)+z,az); t.fly?.update?.(); },[x,y,z,tx,ty,tz]);
   await page.waitForFunction(()=>window.__twin.sharp.stats.state==='off',null,{timeout:120000,polling:200}).catch(()=>{});
