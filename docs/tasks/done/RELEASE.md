@@ -11,14 +11,14 @@ Everything you listed is merged, tested as a whole and works as one visit: map, 
 
 | Repository | Branch | Last commit before this report | Base (`main`) |
 |---|---|---|---|
-| lemuria-worlds | `duet/release` | 1d9dc93 | `5c1a3e4` |
+| lemuria-worlds | `duet/release` | 6fe139c (with the fix after it) | `5c1a3e4` |
 | black-mountain-spatial | `duet/release` | 6c641f2 | `dcadb6e` |
 | playground-app | `duet/release` | `main` itself, this report is the only commit, not on `main` | `11661ba` |
 | lemuria-life | none | FINISH.md lists nothing for it and nothing here needs a change there | |
 
 **On `main`:** first lemuria-worlds, then black-mountain-spatial, because the map asks Worlds for its models. Both moved forward to exactly the tested commit; no history was changed. Worlds is live by itself; **the map is still to be published by the architect**. Please merge there without squashing: Worlds names the map commits `c0a643c` and `35ed7c6` as the source of the nine homes and the Signature Estate.
 
-**Back to before:** the tag `before-release` in each repository is the old `main`.
+**Back to before:** the branch `duet/before-release` in each repository is the old `main`.
 
 **How it fits the new interface.** Nothing in this release changes how a menu looks. The new menu comes on top, step by step behind `?menu=new`, and it draws on what is here: the pictures of Places, Mark's routes, rides and gallery, the character that walks over, and the quiet land behind an open menu.
 
