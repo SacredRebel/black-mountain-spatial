@@ -943,7 +943,7 @@ const look=visitorLook(myCard),
   // without a card: the person Lemuria Worlds starts with, in the same colours
   visitor=buildVisitor(THREE, look.body==='neutral'?{...look, skin:'#b97a57', hair:'#33251d', outfit:'#176b5b', eyes:'#493525'}:look); visitor.visible=false; scene.add(visitor);
 let pose=p=>poseVisitor(visitor,p), personAsked=false;
-const readyPerson=person=>renderer.compileAsync(person,camera,scene).then(async()=>{ const maps=new Set(); person.traverse(o=>{ for (const m of [].concat(o.material||[])) for (const k in m) if (m[k]?.isTexture) maps.add(m[k]); });
+const readyPerson=person=>(person.traverse(o=>{ for (const m of [].concat(o.material||[])) day.adopt(m); }), renderer).compileAsync(person,camera,scene).then(async()=>{ const maps=new Set(); person.traverse(o=>{ for (const m of [].concat(o.material||[])) for (const k in m) if (m[k]?.isTexture) maps.add(m[k]); });
   for (const t of maps){ renderer.initTexture(t); await new Promise(r=>requestAnimationFrame(r)); } return person; });
 // their real body (4.7 MB from Lemuria Worlds): ready early on laptops, on phones only once they walk or ride; data savers and any failure keep the figure above
 /** Someone else to be: their body takes the place of the one that is worn. null: the simple figure. */
@@ -1484,7 +1484,7 @@ function frame(now){
   const dt=Math.min(.1,(now-last)/1000); if (!atRest) pace+=(Math.min(2000,now-last)-pace)*.12; last=now;   // a frame that drew nothing says nothing about how long a picture takes
   if (world?.gallery(now, !!menu?.menu.open)){ menu?.gallery(now); sharp?.stop(); return void requestAnimationFrame(frame); }
   if (menu && welcome.playing && menu.part!=='none') menu.menu.show('none'); else if (menu?.part==='none' && !welcome.playing) menu.walk();
-  if (menu?.covers(now,dt)){ sound.update(dt, duskV, false); return void requestAnimationFrame(frame); }   // the start picture or the person is on the screen: the land rests
+  if (menu?.covers(now,dt)){ sound.update(dt, duskV, false); renderer.getContext().flush(); return void requestAnimationFrame(frame); }   // the start picture or the person is on the screen: the land rests. What is being prepared meanwhile is still handed on: a shader is only finished once the driver was given it, and without a picture nothing else does that
   const sky=!!menu?.sky, air=mode==='fly'||sky;   // from above: the first view, or the new menu's map while the walk waits
   if (sky){ markers.visible=markersFar.visible=false; menu.flySky(dt); }
   else if (mode==='fly'){
@@ -1601,7 +1601,7 @@ function bank(b,m){ m.updateMatrixWorld(true); const P=[], v=new THREE.Vector3()
   const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals(); const o=new THREE.Mesh(geo,bankMat); o.receiveShadow=o.castShadow=true; return o; }
 // L67: buildings from the architectural creation pipeline join the list once a person has approved them, or alone under review with ?review=<id>.
 const creations=fetch('data/creations.json').then(r=>r.ok?r.json():{creations:[]}).then(d=>creationRows(d,location.search)).catch(()=>[]);
-const prepared=o=>Promise.race([renderer.compileAsync(o,camera,scene).catch(()=>{}), new Promise(r=>setTimeout(r,8000))]);
+const prepared=o=>{ const made=renderer.compileAsync(o,camera,scene).catch(()=>{}); renderer.getContext().flush(); return Promise.race([made, new Promise(r=>setTimeout(r,8000))]); };
 const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creations]).then(([{placements},made])=>Promise.all([...placements,...made].map(row=>Promise.all([row.near_on_approach?new THREE.Group():model(row.file),model(row.far,true)]).then(async([near,far])=>{
   day.adoptAll(far); await prepared(far);   // Q2: its shaders are finished before it stands there, so no picture waits for them
   // `offset`: metres from the model's own origin to the centre of its footprint, for a model whose garden is not centred on its walls.
@@ -1776,7 +1776,7 @@ let touched=0; for (const e of ['pointerdown','pointermove','wheel','keydown']) 
 (function whenIdle(){ if (personAsked || mobile) return;   // on phones: once they walk or ride
   const now=performance.now(), quiet=now>15000 && !warming && now-touched>2500 && lag<.5 && !document.hidden && (!regions||regions.stats.settled) && aerial?.state!=='loading'; if (quiet) callPerson(); else setTimeout(whenIdle,1000); })();
 // Q2: the shaders of the first picture are made ready behind the opening picture, off to the side where the driver can, instead of in one long first frame.
-let opened=false; void Promise.race([renderer.compileAsync(scene,camera).catch(()=>{}), new Promise(r=>setTimeout(r,9000))]).then(()=>requestAnimationFrame(frame));
+let opened=false; { const made=renderer.compileAsync(scene,camera).catch(()=>{}); renderer.getContext().flush(); void Promise.race([made, new Promise(r=>setTimeout(r,9000))]).then(()=>requestAnimationFrame(frame)); }   // flush: the driver starts on them now, not with the first picture
 window.__twin = {get within(){return inside}, exitBuilding, toFloor, get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, groundLOD, get warming(){return !!warming}, get warmed(){return warmed}, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, sharp, get strong(){return strong}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
 // L70: the open world (twin/world) loads after the map is up; without it everything above works as before.
 void import('./world/index.mjs').then(m=>m.openWorld({THREE, scene, camera, renderer, S, M, T, day, visitor, still, compact:light, phone:mobile, size:[TR.width,TR.height], arrival:ARRIVAL, meshAt, groundAt, blocked, trunk, onRanch:(x,y)=>ranchHas(L,x,y), LAYERS, LMAP, L, poly, line, dot, redrawOverlay, say, esc, play, fly, resetInput, startWalk, setMode:m=>menu&&m==='fly'?menu.toMap():setMode(m), applyScenario, flyTo, enterBuilding, exitBuilding, ownInside, fromAbove:()=>mode==='fly'||!!menu?.sky, fromAbove:()=>mode==='fly'||!!menu?.sky, inspectBuilding, inspectSite, placed, concepts, conceptsReady, drape:drapeImg,
