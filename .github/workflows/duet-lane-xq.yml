@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - uses: actions/checkout@v4
-        with: {ref: main, path: before, persist-credentials: false}
+        with: {ref: dcadb6eab8179ce03bdd6bfec52f267390e2f81b, path: before, persist-credentials: false}   # the map before the release (tag before-release)
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - run: |
