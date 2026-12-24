@@ -69,6 +69,12 @@ export function rigPerson(THREE, model, height = 1.78, sex = 'masculine') {
   const e = new THREE.Euler(), R = new THREE.Quaternion(), P = new THREE.Quaternion();
   const turn = (name, x, z, px, pz) => { const b = bones[name]; P.setFromEuler(e.set(px, 0, pz)).invert(); R.setFromEuler(e.set(x, 0, z));   // order XYZ: first the side turn, then the swing
     b.bone.quaternion.copy(b.up).multiply(P).multiply(R).multiply(b.rest); };
+  // closing the hand: the fingers bend toward the palm, the thumb stays along them
+  const fingers = []; model.traverse(o => { if (o.isBone && /Hand(Index|Middle|Ring|Pinky)[123]$/.test(o.name)) {   // they fold about the line across the knuckles
+    const s = o.name.startsWith('Left') ? 'Left' : 'Right', at = n => model.getObjectByName(s + 'Hand' + n)?.getWorldPosition(new THREE.Vector3()), a = at('Index1'), b = at('Pinky1');
+    if (a && b) fingers.push({ o, open: o.quaternion.clone(), axis: b.sub(a).normalize().multiplyScalar(s === 'Left' ? 1 : -1).applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion()).invert()) });
+  } });
+  let held = 0; const grip = a => { if (a === held) return; held = a; for (const f of fingers) f.o.quaternion.copy(f.open).multiply(R.setFromAxisAngle(f.axis, a)); };
   // the untouched body, parents first, seen from `body`, where it faces +z: the clips are turned onto it, and gait() starts from it again after them
   const rest = []; model.traverse(o => { if (o.isBone) { const parent = rest.findIndex(r => r.bone === o.parent), over = restOf(o.parent);
     rest.push({ bone: o, parent, over, turn: restOf(o), quaternion: o.quaternion.clone(), position: o.position.clone(), at: body.worldToLocal(o.getWorldPosition(new THREE.Vector3())), into: o.parent.matrixWorld.clone().invert().multiply(body.matrixWorld) }); } });
@@ -76,13 +82,14 @@ export function rigPerson(THREE, model, height = 1.78, sex = 'masculine') {
   import('./walk-clips.mjs').then(m => m.createWalk(THREE, g, rest, sex)).then(w => { g.userData.walk = w; }, () => { /* gait() keeps walking */ });
   g.userData.pose = p => {
     const walk = g.userData.walk; if (walk && p.speed !== undefined) { walk.pose(p); model.position.y = base; clipped = true; return; }
-    if (clipped) { for (const r of rest) { r.bone.quaternion.copy(r.quaternion); r.bone.position.copy(r.position); } clipped = false; }
+    if (clipped) { for (const r of rest) { r.bone.quaternion.copy(r.quaternion); r.bone.position.copy(r.position); } clipped = false; held = 0; }
+    grip(p.grip || 0);
     turn('Spine', p.lean, 0, 0, 0); turn('Neck', p.lean * .3, 0, p.lean, 0);
     for (const [side, leg, arm, s] of [['Left', p.left, p.armL, -1], ['Right', p.right, p.armR, 1]]) {
       const shin = -(leg.hip - leg.knee), drop = s * .1, reach = -arm + p.lean;   // at rest the arms hang a little out, elbows softly bent
       const out = -s * (p.spread || 0), hang = out * .2;   // astride: knees apart, shins hanging
       turn(side + 'UpLeg', -leg.hip, out, p.lean, 0); turn(side + 'Leg', shin, hang, -leg.hip, out); turn(side + 'Foot', shin - leg.ankle, hang, shin, hang);
-      turn(side + 'Arm', reach, drop, p.lean, 0); turn(side + 'ForeArm', reach - p.elbow + .18, drop, reach, drop);
+      turn(side + 'Arm', reach, drop, p.lean, 0); turn(side + 'ForeArm', reach - p.elbow + .18, drop + s * (p.close || 0), reach, drop);
     }
     model.position.y = base - p.drop;
   };

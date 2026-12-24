@@ -9,6 +9,7 @@ From the air: **Places**, then **Ride, drive or get a route**. On foot: **Explor
 |---|---|
 | route finder, movement grid | `twin/world/router.mjs` (no page needed, tested in Node) |
 | car, bicycle, horse, wing | `twin/world/travel.mjs` |
+| the horse | `twin/assets/horse.glb` ← `scripts/l70/build_horse.mjs`, from the Rocketbox horse (MIT) that Lemuria Worlds uses |
 | architecture gallery | `twin/world/gallery.mjs` |
 | panel, journey, compass, layers | `twin/world/index.mjs` |
 | network, places, arrival points | `twin/data/open-world.json`, `twin/data/open-world-grid.png` ← `scripts/l70/build_open_world.py` |
@@ -29,6 +30,10 @@ Status is one of **existing**, **proposed** or **concept**. No place is marked a
 Every stretch has a kind: highway, road, existing track, existing trail, proposed drive, proposed path, or open ground with no path.
 Routes are mapped, not walked. Rights of way are not confirmed. "Gentlest way" lowers the steep length; it is not a certified accessible route,
 because surface, width and side slope are unknown. Horses are kept to the track on conservation and wet ground; cars and bicycles are kept to roads, tracks and drives.
+
+## The horse
+The body, skeleton and coat are a Microsoft Rocketbox model (MIT, notice in `twin/assets/HORSE-LICENSE.txt`). The script smooths the skin, grows mane and tail in strands, fits saddle, pad, girth and bridle to the body, and makes idle, walk, trot and canter. It needs a `lemuria-worlds/app` checkout with its packages and built `horse.glb`; the same input gives the same file.
+The distance covered sets the step, so hooves do not slide. Until the file arrives, or if it cannot, the visitor goes on foot.
 
 ## The visitor's character
 `twin/visitor.mjs` reads the v1 `#character=` card that Playground and Lemuria Worlds send, and keeps it in this browser (`bmr-character-v1`: body, colours, look; never sent). `visitorModel()` picks the same body Worlds shows:
