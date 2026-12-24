@@ -151,7 +151,7 @@ ${!game.views?.length ? '' : `<div class="views" role="group" aria-label="Camera
 
   // ---- golden dust, only while the menu is open, not on a slow computer ----------------------------------------------------------------------
   const cv = $('#dust'), P = Array.from({length:46}, () => [Math.random(), Math.random(), .6+Math.random()*1.6, Math.random()*6]); let dustAt = 0;
-  function dustTick(t){ const on = S !== 'hud' && S !== 'none' && !game.still && !game.slow; cv.hidden = !on; if (!on || t-dustAt < 33) return; dustAt = t; const x = cv.getContext('2d'), w = cv.width = innerWidth, h = cv.height = innerHeight; x.fillStyle = '#f6dfa4'; for (const q of P){ q[1] = (q[1]-.00028*q[2]+1)%1; x.globalAlpha = .16+.17*(1+Math.sin(t/1100+q[3])); x.beginPath(); x.arc((q[0]+Math.sin(t/5200+q[3])*.012)*w, q[1]*h, q[2], 0, 7); x.fill(); } }
+  function dustTick(t){ const on = S !== 'hud' && S !== 'none' && !game.still && !game.slow; if (cv.hidden === on) cv.hidden = !on; if (!on || t-dustAt < 33) return; dustAt = t; const x = cv.getContext('2d'), w = cv.width = innerWidth, h = cv.height = innerHeight; x.fillStyle = '#f6dfa4'; for (const q of P){ q[1] = (q[1]-.00028*q[2]+1)%1; x.globalAlpha = .16+.17*(1+Math.sin(t/1100+q[3])); x.beginPath(); x.arc((q[0]+Math.sin(t/5200+q[3])*.012)*w, q[1]*h, q[2], 0, 7); x.fill(); } }
 
   // ---- over everything: a portal opening, a quest ending, something loading, somebody talking ---------------------------------------------------
   const closeOver = () => { $('#over').innerHTML = ''; over = null; if (S === 'hud') game.opened?.(false); }; let over = null;

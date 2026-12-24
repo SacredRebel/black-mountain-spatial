@@ -1641,6 +1641,12 @@ button.key {
   width: 100%;
   height: 100%;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+  /* the ring turns as one finished picture: turned inside, it would be painted anew for every picture of the world */
+  animation: sp 160s linear infinite;
+  will-change: transform;
+}
+.mini .spin {
+  animation: none;
 }
 .mini:after {
   content: '';
@@ -2060,9 +2066,13 @@ a {
   opacity: 0;
   transition: opacity 0.35s;
 }
+/* the page around the menu can ask for the walking signs to step aside (--beside), and for the way into the menu too (--open) */
 [data-s='hud'] #hud {
-  visibility: visible;
+  visibility: var(--beside, visible);
   opacity: 1;
+}
+[data-s='hud'] #hud .open:not(.two) {
+  visibility: var(--open, visible);
 }
 #hud :is(button, a) {
   pointer-events: auto;
@@ -2249,6 +2259,12 @@ a {
   overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--gold) transparent;
+}
+/* words under a page that scrolls stand clear of it */
+.read + p {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 .legend {
   list-style: none;
