@@ -367,6 +367,7 @@ import {pickNear} from './screen-size.mjs';
 import {warmUp, hiddenPicture} from './warm.mjs';
 import {createTerrainLOD,slopePicture,readSlopes} from './terrain-lod.mjs';
 import {batchFar,HIT_LAYER} from './far-batch.mjs';
+import {takenBy, pictureLimit, picturesFor} from './arrivals.mjs';
 import {createSharp, createRest} from './sharp.mjs';
 import {landPlaces,searchPlaces,placeFromQuery,loadCommunities} from './destinations.mjs';
 import {buildCollection,filterCollection,districts,lineOf,thumbOf,KINDS,findByWorlds,switchFromQuery} from './collection.mjs';
@@ -1890,13 +1891,14 @@ void configureStudies();
 const READY = performance.now(); prog(.97,'Drawing the first picture…');   // the opening picture goes once the map itself is drawn (Q2, at the end of this file)
 // Building models from the placement list sit on their building's spot and pad, flat on a plinth like the block they replace.
 // A model that does not load leaves the block as it was. The far copy is the light one, the near copy has the detail.
-const placed=[], gltf=new GLTFLoader(), loaded=new Map();
+const placed=[], loaded=new Map(), readerFor=far=>new GLTFLoader().register(picturesFor(()=>pictureLimit({far, phone:mobile, weak:light||pace>=200||!!navigator.connection?.saveData, memory:navigator.deviceMemory||8, chip:renderer.capabilities.maxTextureSize, ask:+new URLSearchParams(location.search).get('pictures')||0})));   // arrivals.mjs: a picture is read at the size this device can show
+const gltf=readerFor(false), gltfFar=readerFor(true);
 /** A masterwork's garden reaches past its walls: its pad follows the ground-level outline of the light copy, [u,v] with v to the north. */
 function groundOutline(m){ const at=[], v=new THREE.Vector3(); m.updateMatrixWorld(true);
   m.traverse(o=>{ if (!o.isMesh || o.name==='collider') return; const p=o.geometry.attributes.position; for (let i=0;i<p.count;i++){ v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld); if (v.y<.1) at.push([v.x,-v.z]); } });
   return outline(at,.6); }
 const offsetModel=(m,[x,z])=>{ const g=new THREE.Group(), c=m.clone(); c.position.set(x,0,z); g.add(c); return g; };
-const model=url=>{ if (!loaded.has(url)) loaded.set(url, gltf.loadAsync(url).then(g=>g.scene)); return loaded.get(url); };
+const model=(url,far=false)=>{ if (!loaded.has(url)) loaded.set(url, (far?gltfFar:gltf).loadAsync(url).then(g=>g.scene)); return loaded.get(url); };
 // L66-04: a masterwork stands on graded earth, not on a box: a bank from the outline of its own ground down to the land around it,
 // open in the middle so pools and sunken floors stay visible. Drawn, not engineered.
 const bankMat=new THREE.MeshStandardMaterial({color:'#7b6846', roughness:1, side:THREE.DoubleSide});
@@ -1912,7 +1914,7 @@ function bank(b,m){ m.updateMatrixWorld(true); const P=[], v=new THREE.Vector3()
 // L67: buildings from the architectural creation pipeline join the list once a person has approved them, or alone under review with ?review=<id>.
 const creations=fetch('data/creations.json').then(r=>r.ok?r.json():{creations:[]}).then(d=>creationRows(d,location.search)).catch(()=>[]);
 const prepared=o=>Promise.race([renderer.compileAsync(o,camera,scene).catch(()=>{}), new Promise(r=>setTimeout(r,8000))]);
-const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creations]).then(([{placements},made])=>Promise.all([...placements,...made].map(row=>Promise.all([row.near_on_approach?new THREE.Group():model(row.file),model(row.far)]).then(async([near,far])=>{
+const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creations]).then(([{placements},made])=>Promise.all([...placements,...made].map(row=>Promise.all([row.near_on_approach?new THREE.Group():model(row.file),model(row.far,true)]).then(async([near,far])=>{
   day.adoptAll(far); await prepared(far);   // Q2: its shaders are finished before it stands there, so no picture waits for them
   // `offset`: metres from the model's own origin to the centre of its footprint, for a model whose garden is not centred on its walls.
   if (row.offset) [near,far]=[near,far].map(m=>offsetModel(m,row.offset));
@@ -1978,7 +1980,7 @@ function tag2(name, sub){ const size=26, c=document.createElement('canvas'), x=c
 const concepts={list:[], blocks:null, plinths:null, drawn:null, tags:new THREE.Group()}; scene.add(concepts.tags);
 // Q1: a drawing without a finished model stands here with its own walls, openings and roof (drawings.mjs); a plain block only when those files did not come.
 const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json()), loadDrawings('data/').catch(e=>{ console.warn('drawings:',e.message); return null; }), placing]).then(([doc,drawings])=>{
-  const sites=doc.sites.filter(s=>!s.model_site || !placed.some(b=>b.id===s.model_site));   // SG-01: its block only when its model did not load
+  const sites=doc.sites.filter(s=>!takenBy(s,placed));   // its drawing only while no finished model stands there
   const isDrawn=s=>!!drawings?.has(s.asset_id), plain=sites.filter(s=>!isDrawn(s)), drawn=[], n=sites.length, geo=new THREE.BoxGeometry(1,1,1).translate(0,.5,0), M4=new THREE.Matrix4(), Q=new THREE.Quaternion(), U=new THREE.Vector3(0,1,0), col=new THREE.Color();
   const blocks=new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({roughness:.8, metalness:0}), plain.length), plinths=new THREE.InstancedMesh(geo, plinthMat, n);
   blocks.castShadow=blocks.receiveShadow=plinths.receiveShadow=true;
