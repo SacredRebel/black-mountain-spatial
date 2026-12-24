@@ -2627,10 +2627,15 @@ a.btn {
   }
 }
 @media (max-width: 760px) {
+  /* the person stands beside the button, behind the words */
   .figure {
-    right: -6px;
+    right: -10px;
     bottom: 0;
-    height: min(44vh, 100%);
+    height: min(31vh, 100%);
+  }
+  .tale:has(~ .figure) {
+    position: relative;
+    z-index: 1;
   }
   .gate .wait {
     left: 18px;
