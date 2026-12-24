@@ -9,7 +9,7 @@ const deps=process.env.PW_ROOT, out=process.env.SPATIAL_EVIDENCE;
 if(!deps||!out)throw Error('PW_ROOT and SPATIAL_EVIDENCE required');
 const {chromium}=createRequire(join(deps,'package.json'))('playwright');
 const root=process.cwd(); mkdirSync(out,{recursive:true});
-const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.glb':'model/gltf-binary','.bin':'application/octet-stream'};
+const types={'.html':'text/html','.css':'text/css','.woff2':'font/woff2','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.glb':'model/gltf-binary','.bin':'application/octet-stream'};
 const MAP='https://black-mountain-spatial.vercel.app', WORLDS='https://worlds.lemuria.life';
 const shot=async(page,file)=>{ await page.screenshot({path:join(out,file),timeout:90000}).catch(()=>{}); if (process.env.LOG_PICTURES){ const buf=await page.screenshot({type:'jpeg',quality:55,timeout:90000}).catch(()=>null); if (buf) console.log(`PICTURE ${file} ${buf.toString('base64')}`); } };
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});

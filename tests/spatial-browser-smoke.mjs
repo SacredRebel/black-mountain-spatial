@@ -12,7 +12,7 @@ if(!deps||!out)throw Error('PW_ROOT and SPATIAL_EVIDENCE required');
 const {chromium}=createRequire(join(deps,'package.json'))('playwright');
 const root=process.cwd();
 mkdirSync(out,{recursive:true});
-const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'};
+const types={'.html':'text/html','.css':'text/css','.woff2':'font/woff2','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'};
 const server=createServer((req,res)=>{
  try{
   let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);

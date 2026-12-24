@@ -11,7 +11,7 @@ const deps=process.env.PW_ROOT, out=process.env.SPATIAL_EVIDENCE, beforeRoot=pro
 if(!deps||!out||!beforeRoot)throw Error('PW_ROOT, SPATIAL_EVIDENCE and BEFORE_ROOT required');
 const {chromium}=createRequire(join(deps,'package.json'))('playwright');
 mkdirSync(out,{recursive:true});
-const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.glb':'model/gltf-binary','.bin':'application/octet-stream'};
+const types={'.html':'text/html','.css':'text/css','.woff2':'font/woff2','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.glb':'model/gltf-binary','.bin':'application/octet-stream'};
 const serve=async root=>{ root=resolve(root); const s=createServer((req,res)=>{ try{ let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname); if(path.endsWith('/'))path+='index.html';
   const file=resolve(root,'.'+path); if(!file.startsWith(root+'/')||!statSync(file).isFile())throw 0; res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'}); res.end(readFileSync(file)); }catch{ res.writeHead(404); res.end(); } });
   await new Promise(r=>s.listen(0,'127.0.0.1',r)); return {server:s, base:'http://127.0.0.1:'+s.address().port}; };

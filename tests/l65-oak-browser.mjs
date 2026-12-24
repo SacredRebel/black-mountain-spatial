@@ -14,7 +14,7 @@ if (!deps || !out || !models) throw Error('PW_ROOT, SPATIAL_EVIDENCE and OAK_MOD
 mkdirSync(out, {recursive: true});
 const {chromium} = createRequire(join(deps, 'package.json'))('playwright'), root = process.cwd();
 const row = JSON.parse(readFileSync('twin/data/placements.json', 'utf8')).placements.find(p => p.model === 'estate-oak-sanctuary');
-const types = {'.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml'};
+const types = {'.html': 'text/html','.css':'text/css','.woff2':'font/woff2', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml'};
 const server = createServer((q, s) => { try { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = resolve(root, '.' + p);
   if (!f.startsWith(root + '/') || !statSync(f).isFile()) throw 0; s.writeHead(200, {'content-type': types[extname(f)] || 'application/octet-stream'}); s.end(readFileSync(f)); } catch { s.writeHead(404); s.end(); } });
 await new Promise(r => server.listen(0, '127.0.0.1', r));

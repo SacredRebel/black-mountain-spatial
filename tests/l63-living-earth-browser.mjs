@@ -8,7 +8,7 @@ import {readFileSync, statSync, mkdirSync, writeFileSync} from 'node:fs';
 import {join, resolve, extname} from 'node:path';
 const deps=process.env.PW_ROOT, out=process.env.SPATIAL_EVIDENCE; if (!deps||!out) throw Error('PW_ROOT and SPATIAL_EVIDENCE required'); mkdirSync(out,{recursive:true});
 const {chromium}=createRequire(join(deps,'package.json'))('playwright'), root=process.cwd(), registry=JSON.parse(readFileSync('structure-registry.json'));
-const types={'.html':'text/html','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml'};
+const types={'.html':'text/html','.css':'text/css','.woff2':'font/woff2','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml'};
 const server=createServer((q,s)=>{ try { let p=decodeURIComponent(new URL(q.url,'http://x').pathname); if (p.endsWith('/')) p+='index.html'; const f=resolve(root,'.'+p); if (!f.startsWith(root+'/')||!statSync(f).isFile()) throw 0; s.writeHead(200,{'Content-Type':types[extname(f)]||'application/octet-stream'}); s.end(readFileSync(f)); } catch { s.writeHead(404); s.end(); } });
 await new Promise(r=>server.listen(0,'127.0.0.1',r)); const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
