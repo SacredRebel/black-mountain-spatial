@@ -14,7 +14,7 @@ const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-u
 /** A model that Lemuria Worlds has not published yet is read from its delivery folder here, the same bytes. */
 const WAITING=['docs/master-plan/l70-residences/models/','docs/master-plan/l69-b/models/'];
 export async function open(side,query=''){
-  const phone=W<500, context=await browser.newContext({viewport:{width:W,height:H},isMobile:phone,hasTouch:phone}), page=await context.newPage(), errors=[]; page.on('pageerror',e=>errors.push(e.message));
+  const phone=W<500, context=await browser.newContext({viewport:{width:W,height:H},deviceScaleFactor:Number(process.env.DPR)||1,isMobile:phone,hasTouch:phone}), page=await context.newPage(), errors=[]; page.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>{ try{ localStorage.setItem('bmr-notice','1'); }catch(e){} window.__tasks=[]; new PerformanceObserver(l=>{ for (const e of l.getEntries()) window.__tasks.push([Math.round(e.startTime),Math.round(e.duration)]); }).observe({type:'longtask',buffered:true});
     document.addEventListener('DOMContentLoaded',()=>{ const l=document.getElementById('loading'); if (l) new MutationObserver(()=>{ if (l.style.display==='none'&&!window.__first){ window.__first=performance.now(); requestAnimationFrame(()=>requestAnimationFrame(()=>{ window.__seen=performance.now(); })); } }).observe(l,{attributes:true,attributeFilter:['style']}); }); });
   await page.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',r=>{ const folder=resolve(deps,'node_modules/three'), f=resolve(folder,new URL(r.request().url()).pathname.split('/three@0.170.0/')[1]||''); return f.startsWith(folder+'/')?r.fulfill({path:f,contentType:'text/javascript'}):r.abort(); });

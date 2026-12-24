@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [m1-game-screen, m2-thumbs, m2-places, m3-walk-in, m4-up-close, m5-links, x2-nine, spatial-browser-smoke]
+        test: [m1-game-screen, m2-thumbs, m2-places, m3-walk-in, m4-up-close, m5-links, x2-nine, q3-still, spatial-browser-smoke]
     name: ${{ matrix.test }}
     steps:
       - uses: actions/checkout@v4
