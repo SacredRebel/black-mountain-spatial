@@ -8,3 +8,8 @@ test('it is light, whole and stays close to the walls',()=>{ const n=d.position.
 test('every door stays open',()=>{ for (const [side,a,b,h] of OPEN) for (let t=0;t<d.position.length;t+=9){ const u=[2,5,8].map(k=>d.position[t+k]), x=[0,3,6].map(k=>d.position[t+k]), y=[1,4,7].map(k=>d.position[t+k]); if (side==='w'?Math.max(...x)>-22:Math.min(...x)<22) continue; const U=u.reduce((p,q)=>p+q)/3, Y=y.reduce((p,q)=>p+q)/3; assert.ok(!(U>a+.05&&U<b-.05&&Y<h-.05),`${side} ${U.toFixed(2)} ${Y.toFixed(2)}`); } });
 test('only the row that asks gets it, and a model with pictures of its own never does',()=>{ assert.deepEqual(rows.filter(r=>r.dress).map(r=>r.model),['drawn-f-majestic-stage-b']); class G{ setAttribute(){} computeBoundingSphere(){} } const T={BufferGeometry:G,Float32BufferAttribute:class{},MeshStandardMaterial:class{},Mesh:class{ constructor(g){ this.geometry=g; } }}, model=map=>({traverse:f=>f({isMesh:true,material:{map}})});
   assert.equal(dressFor(T,{},model(null)),null); assert.equal(dressFor(T,{dress:'stage'},model(null),model({})),null); const a=dressFor(T,{dress:'stage'},model(null)), b=dressFor(T,{dress:'stage'},model(null)); assert.ok(a&&a.geometry===b.geometry); });
+
+test('every finished model still goes into the scene: the line that hangs it up is code, not the end of a comment', () => {
+  const page = readFileSync(new URL('../twin/index.html', import.meta.url), 'utf8').split('\n'), lines = page.filter(l => l.replace(/\/\/ .*$/, '').includes('b.g.add(g); day.adoptAll(g);'));
+  assert.equal(lines.length, 1);
+});
