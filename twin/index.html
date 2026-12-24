@@ -1769,7 +1769,8 @@ $('shot').onclick=()=>{ const old=renderer.getPixelRatio(), r=Math.min(Math.max(
   c.toBlob(blob=>{ const l=document.createElement('a'), q=URL.createObjectURL(blob); l.href=q; l.download='black-mountain-'+SCN[scenIdx]+'.jpg'; l.click(); setTimeout(()=>URL.revokeObjectURL(q),2000); },'image/jpeg',.93); };
 // Q3: half a second after the camera comes to rest, one picture at the screen's own resolution (sharp.mjs). ?sharp=0 leaves it out.
 let pressed=false, touches=0; { const g=renderer.domElement; g.addEventListener('pointerdown',()=>{ pressed=true; }); for (const e of ['pointerup','pointercancel','blur']) addEventListener(e,()=>{ pressed=false; }); const t=day.touch; day.touch=()=>{ touches++; t(); }; }
-const sharp=new URLSearchParams(location.search).get('sharp')==='0'?null:createSharp({renderer, scene, camera, force:new URLSearchParams(location.search).get('sharp')==='1', slice:mobile?80:100, most:mobile?6e6:34e6,
+const forced=new URLSearchParams(location.search).get('sharp')==='1'; let pace=0, arrived=false;   // milliseconds from one picture to the next; whether every building stands
+const sharp=new URLSearchParams(location.search).get('sharp')==='0'?null:createSharp({renderer, scene, camera, force:forced, slice:mobile?80:100, most:mobile?6e6:34e6,
   before:h=>groundLOD.update(camera.position, h/(2*Math.tan(camera.fov*Math.PI/360)), groundCovered), after:()=>{}});
 // Q3: a device that draws a whole picture in a few milliseconds (measured while the view rested, never guessed from its name) gets more:
 // the closest aerial photograph over a wider part of the ranch, detailed buildings from further off, and textures that stay clear at a flat angle.
@@ -1784,7 +1785,7 @@ function frame(now){
     requestAnimationFrame(frame);
     return;
   }
-  const dt=Math.min(.1,(now-last)/1000); last=now;
+  const dt=Math.min(.1,(now-last)/1000); pace+=(Math.min(2000,now-last)-pace)*.12; last=now;
   if (mode==='fly'){
     if (flyAnim){ const t=Math.min(1,(now-flyAnim.t0)/1400), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; fly.target.lerpVectors(flyAnim.fromT,flyAnim.toT,e); camera.position.lerpVectors(flyAnim.fromC,flyAnim.toC,e); if(t>=1) flyAnim=null; }
     fly.update();
@@ -1800,7 +1801,7 @@ function frame(now){
   else renderer.shadowMap.needsUpdate=true;
   conceptLOD(); modelLOD(now); syncFar(); declutter(now); portalStep();
   if (!strong && sharp?.cost) goFiner();
-  if (sharp?.tick(now, mode==='fly' && !flyAnim && !studySession && !pressed && !burst.visible && !warming, sceneMark())){ requestAnimationFrame(frame); return; }   // the still picture is up: nothing else to draw
+  if (sharp?.tick(now, mode==='fly' && !flyAnim && !studySession && !pressed && !burst.visible && !warming && arrived && (forced || pace<200), sceneMark())){ requestAnimationFrame(frame); return; }   // the still picture is up: nothing else to draw
   if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); if (!opened){ opened=true; requestAnimationFrame(()=>{ $('loading').style.display='none'; }); } requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
@@ -1980,7 +1981,7 @@ const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json
   concepts.blocks=blocks; concepts.plinths=plinths; if (plain.length) bRoot.add(blocks); bRoot.add(plinths); day.adoptAll(blocks); day.adoptAll(plinths,{cast:false}); day.touch(); placeTrees(); nature.refresh(); regions?.refresh();
 }).catch(e=>console.warn('concept sites:',e.message));
 // M2: the Places collection once every model and concept site stands
-void conceptsReady.then(()=>{ COL=buildCollection([...T.buildings,...placed.filter(b=>b.site),...concepts.list], SCN); if (!$('pcard').hidden && $('pcard').dataset.id) showPlaceCard(recordOf($('pcard').dataset.id));   // a link opened the card before the models were known
+void conceptsReady.then(()=>{ setTimeout(()=>{ arrived=true; },1500); COL=buildCollection([...T.buildings,...placed.filter(b=>b.site),...concepts.list], SCN); if (!$('pcard').hidden && $('pcard').dataset.id) showPlaceCard(recordOf($('pcard').dataset.id));   // a link opened the card before the models were known
   $('plc-district').append(...districts(COL).map(([l,n])=>new Option(l+' · '+n,l))); renderCollection(); renderQuest();
   // ?place=<id> for a site building (a way back from Lemuria Worlds): fly there and open its card
   const q=new URLSearchParams(location.search).getAll('place'); if (q.length===1 && !PLACES.some(p=>p.id===q[0])){ const it=COL.find(i=>i.ids.includes(q[0])); if (it){ if (it.phase>scenIdx) applyScenario(SCN.length-1); goPlace(it); } }
