@@ -19,7 +19,7 @@ export function poseFor(k, turn = 0){
   const arms = (hy, hz, lean) => { const [t, h, elbow] = bend(z-hz-SHOULDER*Math.sin(lean), y+HIP+SHOULDER*Math.cos(lean)-hy, ARM, FORE); return {armL:t-h, armR:t-h, elbow, lean}; };
   if (k === 'drive') return {left:{hip:1.45, knee:1, ankle:.1}, right:{hip:1.45, knee:.95, ankle:.1}, ...arms(1.3, -.36, .02), drop:0, twist:0};
   if (k === 'cycle') return {left:leg(.4-.165*Math.cos(turn), .05-.165*w), right:leg(.4+.165*Math.cos(turn), .05+.165*w), ...arms(1.045, -.42, .66), drop:0, twist:0};
-  if (k === 'ride') return {left:{hip:.72, knee:.86, ankle:.12}, right:{hip:.72, knee:.86, ankle:.12}, ...arms(1.86, -.36, .05+.025*w), drop:0, twist:0, spread:.62};
+  if (k === 'ride') return {left:{hip:.72, knee:.86, ankle:.12}, right:{hip:.72, knee:.86, ankle:.12}, ...arms(1.8, -.36, .05+.025*w), drop:0, twist:0, spread:.62};
   return {left:{hip:1.1, knee:.75, ankle:-.2}, right:{hip:1.2, knee:.85, ankle:-.2}, ...arms(.36, -.42, -.1), drop:0, twist:0};
 }
 
@@ -55,7 +55,7 @@ export function shapes(THREE){
       loft(o, [[1.7,-.48,.01,.01],[1.75,-.56,.05,.03],[1.9,-.77,.075,.035],[2.07,-.96,.075,.035],[2.19,-1.07,.05,.035],[2.16,-1.17,.03,.03],[2.06,-1.27,.01,.02]], mane, 8);
       const tail = g(); tail.position.set(0, 1.5, .93); o.add(tail); loft(tail, [[.02,-.03,.02,.02],[0,.05,.04,.035],[-.16,.16,.06,.05],[-.5,.2,.075,.06],[-.78,.15,.05,.04],[-.9,.12,.01,.01]], mane, 10);
       for (const s of [-1, 1]){ add(o, new THREE.ConeGeometry(.036, .14, 8).scale(1, 1, .6), hide, s*.055, 2.215, -1.08, 0, 0, -s*.12); add(o, ball(.018, .02, .02), dark, s*.088, 2.0, -1.225);
-        tube(o, [s*.085,2.1,-1.13], [s*.066,1.8,-1.44], .008, strap); tube(o, [s*.066,1.8,-1.44], [s*.17,1.86,-.36], .007, strap); tube(o, [s*.3,1.5,-.03], [s*.405,1.1,-.17], .014, strap); add(o, new THREE.TorusGeometry(.065, .009, 6, 16), steel, s*.405, 1.04, -.18); }
+        tube(o, [s*.085,2.1,-1.13], [s*.066,1.8,-1.44], .008, strap); tube(o, [s*.066,1.8,-1.44], [s*.19,1.89,-.33], .007, strap); tube(o, [s*.3,1.5,-.03], [s*.405,1.1,-.17], .014, strap); add(o, new THREE.TorusGeometry(.065, .009, 6, 16), steel, s*.405, 1.04, -.18); }
       wrapped(.312, .358, .68, 1.62, cloth, .04); wrapped(.32, .368, .34, 1.75, leather, 0); add(o, ball(.15, .055, .25), leather, 0, 1.69, .02); add(o, ball(.15, .075, .05), leather, 0, 1.735, .25); add(o, ball(.065, .085, .05), leather, 0, 1.745, -.22);
       for (const x of [-.135, .135]) for (const z of [-.46, .66]){ const back = z > 0, up = g(), low = g(); up.position.set(x, 1.12, z); add(up, back ? ball(.12, .3, .2) : ball(.095, .26, .16), hide, 0, back ? .06 : .05, 0); taper(up, 0, -.52, back ? .115 : .088, .052, hide); add(up, ball(.056, .066, .062), hide, 0, -.52, 0); low.position.y = -.52; taper(low, 0, -.4, .046, .036, hide); add(low, ball(.045, .05, .05), mane, 0, -.42, 0); taper(low, -.42, -.52, .04, .046, mane, 0, -.03); add(low, new THREE.CylinderGeometry(.048, .066, .085, 12), hoof, 0, -.557, -.035); up.add(low); o.add(up); legs.push({up, low, p:(x < 0 ? 0 : Math.PI)+(back ? Math.PI/2 : 0)}); }
       let t = 0; o.userData.move = (d, v) => { t += d/(1.1+Math.min(3, Math.abs(v))*.35)*Math.PI; const a = Math.min(.62, .16+Math.abs(v)*.09)*(Math.abs(v) > .1 ? 1 : 0); for (const l of legs){ const s = Math.sin(t+l.p); l.up.rotation.x = s*a; l.low.rotation.x = -Math.max(0, Math.cos(t+l.p))*a*1.4; } tail.rotation.set(a*.5, 0, Math.sin(t*.5)*.08); o.userData.bob = Math.abs(v) > .1 ? Math.sin(t*2)*.035*Math.min(2, Math.abs(v)/3) : 0; }; return o; },

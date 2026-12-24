@@ -22,6 +22,7 @@ const CSS = `
 @media(max-width:1199px){#ow-compass{left:202px;bottom:84px}}
 body:not(.walking) :is(#bottom #ow-btn,#ow-compass){display:none}   /* the first view keeps to eight controls: from the air, Explore is in Places */
 #ow-map{width:100%;border-radius:10px;display:block;cursor:crosshair}
+#here:empty{display:none!important}
 .in-study :is(#ow,#ow-hud,#ow-compass){display:none!important}
 .in-gallery.in-gallery :is(#top,#scen,#scenDesc,#left,#right,#mini,#bottom,#here,#prompt,#hud,#credit,#notice,#pcard,#study-ui,#ow-compass,#jumpb,.pad){display:none!important}
 .in-gallery #ow-hud{top:12px!important;bottom:auto!important}.ow-riding :is(#jumpb,#dashb){display:none!important}@media(pointer:coarse){.in-gallery #joy{display:block!important}}
