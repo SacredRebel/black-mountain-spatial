@@ -28,22 +28,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: why village, parts: draw, size: 1366x768, views: village}
-          - {name: why hamlet, parts: draw, size: 1366x768, views: hamlet}
-          - {name: why courts, parts: draw, size: 1366x768, views: courts}
-          - {name: draw a, parts: 'draw,pictures', size: 1366x768, views: 'opening,gate,estates,pentagram'}
-          - {name: draw b, parts: 'draw,pictures', size: 1366x768, views: 'land,retreat,longhouse'}
-          - {name: draw c, parts: 'draw,pictures', size: 1366x768, views: 'cabins,cluster,today'}
-          - {name: foot, parts: foot, size: 1366x768}
+          - {name: pair 1, views: 'retreat,longhouse'}
+          - {name: pair 2, views: 'village,hamlet'}
+          - {name: pair 3, views: 'courts,opening,gate'}
+          - {name: pair 4, views: 'estates,pentagram,land'}
+          - {name: pair 5, views: 'cabins,cluster'}
+          - {name: pair foot 1, views: 'arrival,gate-outside', foot: '1'}
+          - {name: pair foot 2, views: 'gate-inside,stages,courts', foot: '1'}
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - uses: actions/checkout@v4
-        with: {ref: main, path: before, persist-credentials: false}
+        with: {ref: dcadb6eab8179ce03bdd6bfec52f267390e2f81b, path: before, persist-credentials: false}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - run: |
           npm install --prefix "$RUNNER_TEMP/spatial-browser" --no-save --package-lock=false playwright@1.51.1 three@0.170.0
           "$RUNNER_TEMP/spatial-browser/node_modules/.bin/playwright" install --with-deps chromium
-      - run: BEFORE_ROOT=before PARTS="${{ matrix.parts }}" SIZE=${{ matrix.size }} PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 VIEWS=${{ matrix.views }} WHY=${{ startsWith(matrix.name,'why') && '1' || '' }} node tests/x-map-bench-browser.mjs
+      - run: BEFORE_ROOT=before SIZE=1366x768 PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" VIEWS=${{ matrix.views }} FOOT=${{ matrix.foot }} node tests/pair-bench-browser.mjs
