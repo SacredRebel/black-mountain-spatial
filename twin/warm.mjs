@@ -13,7 +13,11 @@ export const nextCount=(n,ms,slice)=>Math.max(1,Math.min(24,ms>slice*1.5?Math.fl
 
 /** `things`: meshes, sprites and points, wherever they hang and whether shown or not. `go()` false stops it (someone started to walk). Resolves to true when all of it ran. */
 export async function warmUp({renderer, scene, camera, things, own, go, slice=60, patience=20000, before=()=>{}, after=()=>{}, now=()=>performance.now(), rest=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)))}){
-  scene.traverse(o=>{ if (o.isLight) o.layers.enable(LAYER); });
+  // The real shadow pictures stay as they are: while something is prepared, its shadow goes into a tiny picture of the same kind. Otherwise
+  // the map would have to draw all its shadows again after every one of these small steps.
+  const small=[]; scene.traverse(o=>{ if (!o.isLight) return; o.layers.enable(LAYER); if (o.castShadow&&o.shadow?.map){ const map=o.shadow.map.clone(); map.setSize(8,8); small.push({shadow:o.shadow,map}); } });
+  try{ return await steps(); }finally{ for (const s of small) s.map.dispose(); }
+  async function steps(){
   const {first,rest:others}=queueOf(things,own), queue=[...first,...others]; let n=1, i=0;
   while (i<queue.length){ if (!go()) return false; const some=queue.slice(i,i+n); i+=some.length;
     // compiled off to the side first, where the driver can, however long that takes; the draw below then only has to pick the result up.
@@ -25,8 +29,10 @@ export async function warmUp({renderer, scene, camera, things, own, go, slice=60
       for (let p=o.parent;p;p=p.parent) if (!p.visible){ const q=p; q.visible=true; undo.push(()=>{ q.visible=false; }); } }
     const mask=camera.layers.mask; camera.layers.set(LAYER); before();
     renderer.setScissorTest(true); renderer.setScissor(0,0,1,1);
+    const due=renderer.shadowMap.needsUpdate, real=small.map(s=>{ const m=s.shadow.map; s.shadow.map=s.map; return m; });
     try{ renderer.shadowMap.needsUpdate=true; renderer.render(scene,camera); }catch(e){ console.warn('preparing the walk:',e.message); }
+    small.forEach((s,k)=>{ s.shadow.map=real[k]; }); renderer.shadowMap.needsUpdate=due||!small.length;
     renderer.setScissorTest(false); renderer.setScissor(0,0,renderer.domElement.clientWidth||innerWidth,renderer.domElement.clientHeight||innerHeight);   // three keeps the pixel's scissor after a shadow pass, so the rectangle goes back to the whole screen
     camera.layers.mask=mask; for (const f of undo.reverse()) f(); after(); n=nextCount(some.length,now()-t0,slice); await rest(); }
-  return true;
+  return true; }
 }
