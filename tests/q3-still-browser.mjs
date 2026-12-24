@@ -12,5 +12,6 @@ for (const [name,x,y,z,tx,ty,tz] of [['estates',5560,2560,170,5555,2945,0],['pen
   if (process.env.LOG_PICTURES) for (const [k,u] of [['moving',host.url],['resting',s.url]]) console.log('PICTURE',`still-${name}-${k}.jpg`,u.split(',')[1]);
   console.log('STILL',name,JSON.stringify({moving:[host.w,host.h],resting:[s.width,s.height],finer:s.finer,tiles:s.tiles,seconds:Math.round((Date.now()-t0)/1000)}));
   assert.equal(s.shown,'block'); assert.equal(s.width,Math.round(s.css[0]*want)); assert.equal(s.height,Math.round(s.css[1]*want));
-  await page.evaluate(()=>{ window.__twin.camera.position.x+=4; window.__twin.fly?.update?.(); }); await page.waitForFunction(()=>window.__twin.sharp.canvas.style.display==='none',null,{timeout:120000,polling:200}); }
+  // it goes for one picture and may come back at once at the new view, so the moment is noted, not looked for
+  await page.evaluate(()=>{ const t=window.__twin, c=t.sharp.canvas; window.__gone=false; new MutationObserver(()=>{ if (c.style.display==='none') window.__gone=true; }).observe(c,{attributes:true,attributeFilter:['style']}); t.camera.position.x+=4; t.fly?.update?.(); }); await page.waitForFunction(()=>window.__gone,null,{timeout:120000,polling:200}); }
 assert.deepEqual(errors,[]); await context.close(); console.log('ok the sharp picture comes at rest and goes at the first movement'); process.exit(0);
