@@ -1800,7 +1800,7 @@ function frame(now){
   conceptLOD(); modelLOD(now); syncFar(); declutter(now); portalStep();
   if (!strong && sharp?.cost) goFiner();
   if (sharp?.tick(now, mode==='fly' && !flyAnim && !studySession && !pressed && !burst.visible && !warming, sceneMark())){ requestAnimationFrame(frame); return; }   // the still picture is up: nothing else to draw
-  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); requestAnimationFrame(frame);
+  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); if (!opened){ opened=true; requestAnimationFrame(()=>{ $('loading').style.display='none'; }); } requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
@@ -1871,7 +1871,7 @@ else if(!hasWorldsReturn&&!mapKeys.some(k=>mapParams.has(k))){ const p=placeFrom
 { let v=mapParams.get('look'); try{ v=v||localStorage.getItem('bmr-look'); }catch(e){} setLook(NATURE?(v in HOURS||v==='map'?v:'afternoon'):'map'); }
 if (LIVING && NATURE) existingShapes();
 void configureStudies();
-$('loading').style.display='none'; const READY = performance.now();
+const READY = performance.now(); prog(.97,'Drawing the first picture…');   // the opening picture goes once the map itself is drawn (Q2, at the end of this file)
 // Building models from the placement list sit on their building's spot and pad, flat on a plinth like the block they replace.
 // A model that does not load leaves the block as it was. The far copy is the light one, the near copy has the detail.
 const placed=[], gltf=new GLTFLoader(), loaded=new Map();
@@ -2046,7 +2046,7 @@ function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
   showTab('ins'); }
 // Q2: the walk's shaders, shadows and buffers are made ready a few at a time while the map is being looked at (warm.mjs), so that neither
 // the first step nor the map itself ever waits for all of them. What was ready already is quick to go through again.
-let warming=null, warmAgain=false;
+let warming=null, warmAgain=false, warmed=0;
 function warmWalk(){ if (warming){ warmAgain=true; return warming; } return warming=warmParts().catch(e=>console.warn('preparing the walk:',e.message)).then(()=>{ warming=null; if (warmAgain){ warmAgain=false; return warmWalk(); } }); }
 const breath=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
 async function warmParts(){ const go=()=>mode==='fly'&&!studySession; if (!go()) return; const [ax,ay]=ARRIVAL, [sx,sz]=S(ax,ay), z=meshAt(ax,ay);
@@ -2057,7 +2057,7 @@ async function warmParts(){ const go=()=>mode==='fly'&&!studySession; if (!go())
   const known=new Set(), more=o=>{ if ((o.isMesh||o.isSprite||o.isPoints) && o.layers.mask&1) known.add(o); };
   for (const r of [visitor, nature.root, bench.root, burst, ...[...kinds.values()].map(b=>b.det)]) r?.traverse(more); const own=new Set(known);
   for (const b of placed) b.model.g.traverse(more); scene.traverse(o=>{ if (o.castShadow) more(o); }); const things=[...known];   // every placed model, near and far copy, and whatever else throws a shadow
-  const at=new THREE.Vector3(); await warmUp({renderer,scene,camera,things,own:o=>own.has(o),go,slice:mobile?40:60, before:()=>{ at.copy(visitor.position); visitor.position.set(sx,z,sz); }, after:()=>{ visitor.position.copy(at); day.touch(); }}); }
+  const at=new THREE.Vector3(); await warmUp({renderer,scene,camera,things,own:o=>own.has(o),go,slice:mobile?40:60, before:()=>{ at.copy(visitor.position); visitor.position.set(sx,z,sz); }, after:()=>{ visitor.position.copy(at); day.touch(); }}); warmed++; }
 // the insides are built a kind at a time while the map is idle (each takes a few ms), then compiled and drawn once
 function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=left.pop(); if (!b) return warmWalk();
   if (!b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); day.adoptAll(b.det); } setTimeout(()=>buildInsides(left), 40); }
@@ -2065,8 +2065,9 @@ setTimeout(()=>Promise.race([placing,new Promise(r=>setTimeout(r,6000))]).then((
 // Q2: the person comes when someone reaches for Walk, or once the map has nothing else to do; never in the first seconds.
 let touched=0; for (const e of ['pointerdown','pointermove','wheel','keydown']) addEventListener(e,()=>{ touched=performance.now(); },{passive:true}); for (const e of ['pointerenter','focus','touchstart']) $('m-walk').addEventListener(e,callPerson,{once:true,passive:true});
 (function whenIdle(){ if (personAsked) return; const now=performance.now(), quiet=now>15000 && !warming && now-touched>2500 && lag<.5 && !document.hidden && (!regions||regions.stats.settled) && aerial?.state!=='loading'; if (quiet) callPerson(); else setTimeout(whenIdle,1000); })();
-requestAnimationFrame(frame);
-window.__twin = {get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, groundLOD, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, sharp, get strong(){return strong}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
+// Q2: the shaders of the first picture are made ready behind the opening picture, off to the side where the driver can, instead of in one long first frame.
+let opened=false; void Promise.race([renderer.compileAsync(scene,camera).catch(()=>{}), new Promise(r=>setTimeout(r,9000))]).then(()=>requestAnimationFrame(frame));
+window.__twin = {get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, groundLOD, get warming(){return !!warming}, get warmed(){return warmed}, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, sharp, get strong(){return strong}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
 }
 </script>
 </body>
