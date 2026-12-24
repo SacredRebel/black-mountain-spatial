@@ -1999,7 +1999,7 @@ function openFromQuery(){ const p=new URLSearchParams(location.search), o=p.get(
   else if (o==='layers'||o==='about') openSheet(o); }
 /** Trees, grass and the drawn ground keep off a structure on a candidate site. */
 function keepClear(b){ SITED.push(b); const r=Math.max(b.w,b.d)*.71+2; for (let i=Math.floor((b.x-r)/50);i<=Math.floor((b.x+r)/50);i++) for (let j=Math.floor((b.y-r)/50);j<=Math.floor((b.y+r)/50);j++){ const k=i*1000+j; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } }
-function conceptLOD(){ if (!concepts.blocks) return; const on=inScen(concepts.list[0]); concepts.blocks.visible=concepts.plinths.visible=concepts.tags.visible=on; if (concepts.drawn) concepts.drawn.visible=on; if (!on) return;
+function conceptLOD(){ if (!concepts.blocks) return; const on=inScen(concepts.list[0]); concepts.blocks.visible=concepts.plinths.visible=concepts.tags.visible=on; if (concepts.drawn) concepts.drawn.visible=on; if (!on){ for (const b of concepts.drawn?.userData.of||[]) drawnNear(b,false); return; }   // a detailed drawing goes with the rest
   for (const b of concepts.list){ const dx=camera.position.x-b.tag.position.x, dz=camera.position.z-b.tag.position.z; b.tag.visible=dx*dx+dz*dz<260*260; } }
 // Discovery: the first time the walker reaches the lodge or a building with a placement, a burst of light, a chime and a card.
 // What was found is kept in this browser. shortcut: the list is fixed here, a placement row could carry it once there are more.
