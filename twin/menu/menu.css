@@ -2750,6 +2750,13 @@ a.btn {
   .s.map {
     padding-bottom: 4px !important;
   }
+  /* the name of a group stands beside its rows here, in a column of its own */
+  [data-s='journey'] .grp {
+    flex: none;
+    align-self: center;
+    width: 84px;
+    margin: 0 0 0 4px;
+  }
   /* between the walking thumb on the left and the buttons on the right */
   .prompt,
   .extra {
