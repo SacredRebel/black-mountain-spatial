@@ -33,7 +33,7 @@ try{
    assert.equal(listed.real,107,JSON.stringify(listed)); assert.equal(listed.realShown,107,JSON.stringify(listed)); assert.equal(listed.shown,listed.all,JSON.stringify(listed)); assert.ok(listed.districts>=15,JSON.stringify(listed));
    await shot(page,`m2-${name}-places.png`);
    // every real building: its card leads inside
-   const noWalk=await page.evaluate(()=>{ const t=window.__twin, bad=[]; for (const it of t.collection.filter(i=>i.modelled)){ t.menu.place(it.ids[0]); if (![...t.menu.menu.root.querySelectorAll('#detail .btn')].some(b=>/Go inside/.test(b.textContent))) bad.push(it.id+' '+it.name); } return bad; });
+   const noWalk=await page.evaluate(()=>{ const t=window.__twin, bad=[]; for (const it of t.collection.filter(i=>i.modelled)){ t.menu.place(it.ids[0]); if (![...t.menu.menu.root.querySelectorAll('#detail button')].some(b=>/Go inside/.test(b.textContent))) bad.push(it.id+' '+it.name); } return bad; });
    assert.deepEqual(noWalk,[],'every real building can be walked into');
    // one place: its card, and what is known about it
    await ui.find(page,'temple of sound'); await ui.pick(page,(await ui.rows(page))[0].id); await ui.card(page,/Temple of Sound/); assert.match(await ui.text(page,'#detail .tag'),/Concept/);

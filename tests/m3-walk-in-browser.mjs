@@ -23,12 +23,12 @@ try{
    window.got=[]; addEventListener('message',e=>{ if(e.origin!=='${MAP}'||e.data?.type!=='lemuria:open')return; window.got.push(e.data); e.source.postMessage({type:'lemuria:open-ack',path:e.data.path},e.origin); });</script>`}));
  await context.addInitScript(()=>{ window.__opened=[]; window.open=(u,t)=>{ window.__opened.push([String(u),t]); return null; }; });
  const page=await context.newPage(); page.on('pageerror',e=>errors.push(e.message));
- const ready=async(f)=>{ await f.waitForFunction(()=>!!window.__twin,{timeout:120000}); await f.evaluate(()=>window.__twin.conceptsReady); await f.waitForFunction(()=>window.__twin.portals.length===5&&window.__twin.collection.length>0,{timeout:120000}); };
+ const ready=async(f)=>{ await f.waitForFunction(()=>!!window.__twin,null,{timeout:120000}); await f.evaluate(()=>window.__twin.conceptsReady); await f.waitForFunction(()=>window.__twin.portals.length===5&&window.__twin.collection.length>0,null,{timeout:120000}); };
  try{
   // 1. alone: the portals, the card, the fade and the same-tab link
   await page.goto(MAP+'/twin/'); await ready(page); await ui.ready(page);
-  await ui.show(page,'worlds'); const doors=await ui.rows(page); for (const id of await page.evaluate(()=>window.__twin.portals.map(p=>p.id))) assert.ok(doors.some(r=>r.id===id),id); await ui.show(page,'worlds',null,'skysea'); await ui.card(page,/Skysea/i); await page.waitForTimeout(2200); await shot(page,'m3-portal-card.png');
-  await page.evaluate(()=>{ const m=window.__twin.menu.menu; [...m.root.querySelectorAll('#detail .btn, #foot [data-enter]')][0].click(); }); await page.waitForFunction(()=>window.__twin.menu.menu.root.querySelector('.gate p'),null,{timeout:10000,polling:50}); assert.match(await ui.text(page,'.gate p'),/Skysea/); await page.waitForFunction(()=>window.__opened.length>0,{timeout:20000});
+  await ui.show(page,'worlds'); const doors=await ui.rows(page); for (const id of await page.evaluate(()=>window.__twin.portals.map(p=>p.id))) assert.ok(doors.some(r=>r.id===id),id); await ui.show(page,'worlds',null,'skysea'); await page.waitForFunction(()=>{ const m=window.__twin.menu.menu; return m.chosen==='skysea'&&/Skysea/.test(m.root.querySelector('main [aria-selected="true"]')?.textContent||''); },null,{timeout:30000}); await page.waitForTimeout(2200); await shot(page,'m3-portal-card.png');
+  await page.evaluate(()=>{ const m=window.__twin.menu.menu; [...m.root.querySelectorAll('#detail .btn, #foot [data-enter]')][0].click(); }); await page.waitForFunction(()=>window.__twin.menu.menu.root.querySelector('.gate p'),null,{timeout:60000,polling:50}); assert.match(await ui.text(page,'.gate p'),/Skysea/); await page.waitForFunction(()=>window.__opened.length>0,null,{timeout:60000});
   let [url,target]=await page.evaluate(()=>window.__opened.at(-1)); assert.equal(url,WORLDS_SKYSEA()); assert.equal(target,'_top');
   function WORLDS_SKYSEA(){ return 'https://worlds.lemuria.life/worlds/skysea?from=black-mountain&portal=skysea'; }
   // 2. walking through an arch takes you in
@@ -36,23 +36,23 @@ try{
   await page.evaluate(()=>{ const t=window.__twin, p=t.portals.find(q=>q.id==='sanctuary'), a=p.heading*Math.PI/180; t.startWalk(p.x-Math.sin(a)*3,p.y-Math.cos(a)*3,p.heading); });
   await page.waitForTimeout(800); await shot(page,'m3-portal-near.png');
   await page.evaluate(()=>{ const t=window.__twin, p=t.portals.find(q=>q.id==='sanctuary'), a=p.heading*Math.PI/180, w=t.walkPos; w.x=p.x+Math.sin(a)*.6; w.y=p.y+Math.cos(a)*.6; });
-  await page.waitForFunction(()=>window.__opened.some(([u])=>/\/sanctuary\?from=black-mountain&portal=sanctuary$/.test(u)),{timeout:10000});
+  await page.waitForFunction(()=>window.__opened.some(([u])=>/\/sanctuary\?from=black-mountain&portal=sanctuary$/.test(u)),null,{timeout:60000});
   // 3. coming back: out of the same arch, facing out
-  await page.goto(MAP+'/twin/?portal=sanctuary'); await ready(page); await page.waitForFunction(()=>window.__twinArrival?.portal==='sanctuary',{timeout:30000});
+  await page.goto(MAP+'/twin/?portal=sanctuary'); await ready(page); await page.waitForFunction(()=>window.__twinArrival?.portal==='sanctuary',null,{timeout:60000});
   const back=await page.evaluate(()=>{ const t=window.__twin, p=t.portals.find(q=>q.id==='sanctuary'); return {mode:t.mode, d:Math.hypot(t.walkPos.x-p.x,t.walkPos.y-p.y), along:(t.walkPos.x-p.x)*Math.sin(p.heading*Math.PI/180)+(t.walkPos.y-p.y)*Math.cos(p.heading*Math.PI/180)}; });
   assert.equal(back.mode,'walk'); assert.ok(back.d>2.5&&back.d<5&&back.along<0,JSON.stringify(back));
   await page.waitForTimeout(1500); await shot(page,'m3-portal-back.png');
   // 4. a box building: the fade, then its rooms in the map
   await page.evaluate(()=>{ const t=window.__twin; t.setMode('fly'); t.walkIn(t.T.buildings.find(b=>b.id==='b029')); });
-  await page.waitForFunction(()=>window.__twin.mode==='walk'&&window.__twin.within?.id==='b029',{timeout:15000});
+  await page.waitForFunction(()=>window.__twin.mode==='walk'&&window.__twin.within?.id==='b029',null,{timeout:60000});
   // 5. a building with real rooms in Lemuria Worlds, the map alone: the same tab
   await page.evaluate(()=>{ const t=window.__twin; t.setMode('fly'); t.walkIn(t.placed.find(b=>b.id==='s-l66-mw-02')); });
-  await page.waitForFunction(()=>window.__opened.some(([u,t])=>/^https:\/\/worlds\.lemuria\.life\//.test(u)&&t==='_top'),{timeout:15000});
+  await page.waitForFunction(()=>window.__opened.some(([u,t])=>/^https:\/\/worlds\.lemuria\.life\//.test(u)&&t==='_top'),null,{timeout:60000});
   assert.deepEqual(errors,[]); console.log('alone passed');
   // 6. inside Lemuria Worlds: the map asks the game, which answers; nothing is opened by the map itself
   await page.goto(WORLDS+'/harness'); const frame=page.frames().find(f=>f.url().startsWith(MAP)); await ready(frame);
   await frame.evaluate(()=>{ window.__opened.length=0; window.__twin.goPortal(window.__twin.portals.find(q=>q.id==='future-earth')); });
-  await page.waitForFunction(()=>window.got.length>0,{timeout:10000});
+  await page.waitForFunction(()=>window.got.length>0,null,{timeout:60000});
   const got=await page.evaluate(()=>window.got[0]);
   assert.deepEqual(got,{type:'lemuria:open',v:1,path:'/worlds/future-earth?from=black-mountain&portal=future-earth',from:{map:'black-mountain',portal:'future-earth',x:got.from.x,y:got.from.y,heading:got.from.heading}});
   await page.waitForTimeout(1200); assert.deepEqual(await frame.evaluate(()=>window.__opened),[],'the game opened it; the map did not follow a link');

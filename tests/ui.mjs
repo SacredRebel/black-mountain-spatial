@@ -12,7 +12,7 @@ export const text = (p, q = '#detail') => p.evaluate(q => [...window.__twin.menu
 export const find = async (p, words) => { if (await at(p) !== 'map/places') await show(p, 'map', 'places'); await p.locator('#menu [data-find]').fill(words); await p.waitForTimeout(400); };
 /** Waits until the card of a place (or world) says this. */
 export const card = (p, name, ms = 30000) => p.waitForFunction(([n, f]) => { const m = window.__twin.menu.menu, d = m.root.querySelector('#detail'); return m.open && d && new RegExp(n, f).test(d.textContent); }, name instanceof RegExp ? [name.source, name.flags] : [name, ''], {timeout:ms});
-export const button = (p, name) => p.locator('#menu main .btn, #menu #detail .btn, #menu #foot button').filter({hasText:name}).first();
+export const button = (p, name) => p.locator('#menu main .btn, #menu #detail button, #menu #foot button').filter({hasText:name}).first();
 /** Presses it as a click does, wherever the slow test machine has got to with its pictures. */
 export const press = async (p, name) => { const b = button(p, name); await b.waitFor({state:'attached', timeout:30000}); await b.evaluate(e => e.click()); };
 export const land = async (p, which) => { if (!/^map/.test(await at(p))) await show(p, 'map', 'places'); await p.locator(`#menu [data-side="${which}"]`).evaluate(e => e.click()); await p.waitForTimeout(600); };

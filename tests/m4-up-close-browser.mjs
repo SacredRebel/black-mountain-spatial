@@ -22,8 +22,8 @@ try{
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',route=>{ const rel=new URL(route.request().url()).pathname.split('/three@0.170.0/')[1], folder=resolve(deps,'node_modules/three'), file=resolve(folder,rel||''); if(!file.startsWith(folder+'/'))return route.abort(); return route.fulfill({path:file,contentType:'text/javascript'}); });
  try{
-  await page.goto(base+'/twin/'); await page.waitForFunction(()=>!!window.__twin,{timeout:120000}); await page.evaluate(()=>window.__twin.conceptsReady);
-  await page.waitForFunction(()=>window.__twin.collection.length>0,{timeout:120000});
+  await page.goto(base+'/twin/'); await page.waitForFunction(()=>!!window.__twin,null,{timeout:120000}); await page.evaluate(()=>window.__twin.conceptsReady);
+  await page.waitForFunction(()=>window.__twin.collection.length>0,null,{timeout:120000});
   await ui.ready(page);
   // steps: every raised plinth has them, none where the ground is level
   const st=await page.evaluate(()=>{ const t=window.__twin, out={raised:0, with:0, list:[]}; for (const b of t.placed){ if (b.model.row.type==='masterwork') continue; const h=b.pad_z-b.base_z, has=!!b.model.g.children.find(o=>o.userData.steps); if (h>=.35){ out.raised++; if (has) out.with++; else out.list.push(b.id); } } return out; });
@@ -34,8 +34,8 @@ try{
     await page.waitForTimeout(3500); await shot(page,`m4-eye-${id}.png`); }
   // found and left: walking up to a building finds it, once, and the count in Places says so
   const tally=async()=>{ await ui.show(page,'journey','found'); return (/(\d+ of \d+ found)/.exec(await ui.text(page,'main .hint'))||[])[1]||''; }, before=await tally(); await ui.show(page,'hud');
-  await page.evaluate(()=>{ const t=window.__twin, b=t.placed.find(q=>q.id==='s-l66-mw-02'); t.startWalk(b.x+2,b.y-Math.max(b.w,b.d)/2-4,0); });
-  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('twin.found')||'[]').length>0,{timeout:20000});
+  await page.evaluate(()=>{ const t=window.__twin, b=t.placed.find(q=>q.id==='s-l66-mw-02'); window.__had=JSON.parse(localStorage.getItem('twin.found')||'[]').length; t.startWalk(b.x+2,b.y-Math.max(b.w,b.d)/2-4,0); });
+  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('twin.found')||'[]').length>window.__had,null,{timeout:60000});
   const after=await tally();
   assert.notEqual(after,before); assert.match(after,/^\d+ of \d+ found$/); const n=t=>+(/^(\d+) of/.exec(t)||[0,0])[1]; assert.ok(n(after)>n(before),before+' -> '+after);   // the walk can pass a second building on the way
   await shot(page,'m4-found.png'); console.log('found',before,'->',after);

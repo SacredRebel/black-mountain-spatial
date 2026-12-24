@@ -35,6 +35,7 @@ h2{font-size:15px;margin:0 0 6px;font-weight:700}
 html{--glass:rgba(8,29,27,.84);--glass2:rgba(8,29,27,.94);--ink:#f8f2e2;--dim:#c9d4c9;--line:rgba(236,208,143,.34);--gold:#ecd08f}
 html body{background:#081c1a;font-size:16px}
 :root.menu-open #joy{display:none!important}
+@media (max-width:760px){html #joy{bottom:142px}}
 #joy{border:1px solid var(--line);background:rgba(8,29,27,.4)}html #joy i{background:var(--gold);opacity:.75;border-radius:4px;transform-origin:50% 50%}
 html #study-ui{z-index:24}html #dlg{z-index:26;background:rgba(4,14,13,.6)}html #dlg form,html #study-ui{position:static;border-radius:4px;border:1px solid var(--line);background:var(--glass2);padding:20px 22px}html #study-ui{position:fixed;left:16px;bottom:60px}
 html #dlg h2{font:600 25px/1.2 var(--lm-serif);color:var(--gold)}html #dlg :is(select,textarea,input),html .reading :is(input,select){border-radius:3px!important;border:1px solid var(--line)!important;background:rgba(4,16,15,.5)!important;color:var(--ink)}
@@ -834,7 +835,8 @@ function worldsLink(b){
  const entry=worldsEntry(T,SCN[scenIdx],b.id,inside===b?'inside':mode==='walk'?'walk':'inspect');
  return entry?WORLDS_ORIGIN+'/worlds/black-mountain?'+new URLSearchParams(entry).toString()+characterHash(myCard):null;
 }
-function inspectBuilding(b){
+/** quiet: only the words are written, the menu is left as it is. */
+function inspectBuilding(b, quiet=false){
   if (!T.buildings.includes(b) || !inScen(b)) return;
   endPreview();
   const gfa = b.w*b.d*b.storeys*10.7639, H=b.storeys*b.storey_h;
@@ -862,7 +864,7 @@ function inspectBuilding(b){
       const hint=document.createElement('p');hint.className='small';hint.textContent='Concept exploration only. Worlds verifies its own model mapping; no physical access or detailed residence match is implied.';panel.append(hint);}
    if (b.enterable&&!b.model) $('b-enter').onclick = () => enterBuilding(b);
   $('b-note').onclick = () => { if (inScen(b)) openNote(b.x, b.y, b.id); };
-  showTab('ins');
+  if (!quiet) showTab('ins');
 }
 // What the page has to say opens in the menu: Map, Study (what a spot is, numbers, notes, sources, the guide) or About.
 let toolTab='ins';
@@ -871,8 +873,9 @@ const showTab=k=>openSheet('tools', k);
 
 // The same deterministic guide contract used by the accessible explorer.
 let guideContext=null;
+const guideObject=()=>$('b-ins').querySelector('[data-guide-object]')?.dataset.guideObject;
 function currentGuideContext(){
-  const selected=$('b-ins').querySelector('[data-guide-object]')?.dataset.guideObject;
+  const selected=guideObject();
   const b=T.buildings.find(o=>o.id===selected&&inScen(o));
   return {scenario:SCN[scenIdx],objectId:b?.id||''};
 }
@@ -1240,10 +1243,12 @@ function enterBuilding(b){
   const [x,y]=beside(b, door, b.round?-2:-1.2);
   inside=b; floorN=0; walkPos={x, y, z:b.pad_z+.2};
   if (mode==='fly') setMode('walk'); else mode==='guide' && setMode('walk');
+  inspectBuilding(b, true);   // Study tells about the building you stand in
 }
 function exitBuilding(silent){
   if (!inside) return; const b=inside; inside=null; floorN=0;
   if (!silent){ const [x,y]=beside(b, door, 3); walkPos={x, y, z:groundAt(x,y).z}; face=yaw; snapRig(rig); vel.x=vel.y=0; }   // with a wall behind you the camera comes closer
+  if (guideObject()===b.id) inspectBuilding(b, true);
 }
 /** Another floor of the same building: you stand in its first room. */
 function toFloor(n){ const b=inside, r=b?.plan[n]?.rooms[0]; if (!r) return; floorN=n; const [u,v]=[(r.u0+r.u1)/2,(r.v0+r.v1)/2], c=Math.cos(b.rot), s=Math.sin(b.rot); walkPos.x=b.x+u*c-v*s; walkPos.y=b.y+u*s+v*c; }
@@ -1562,7 +1567,7 @@ welcome=createWelcome({THREE,gate,camera,visitor,S,still,gait,ground:meshAt,star
   face:h=>{ face=h!=null?-h*Math.PI/180:yaw+Math.PI; }, prepare:readyPerson, wear:(person,f)=>{ person.userData.pose=f; ownPerson=person; wearPerson(person); }, say});
 if(arrival||mapDestination){
  const b=T.buildings.find(b=>b.id===(arrival?arrival.building:mapDestination.id));
- setMode('fly');flyTo(b.x,b.y);inspectBuilding(b);
+ setMode('fly');flyTo(b.x,b.y);inspectBuilding(b,!!arrival?.enter);
  if(arrival?.enter){flyAnim=null;enterBuilding(b);}
  if(arrival)window.__twinArrival={building:b.id,scenario:SCN[scenIdx],inside:inside===b};
 }
@@ -1798,7 +1803,7 @@ void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_K
     setCharacter:async({body,outfit})=>{ const card={v:1, body, colors:myCard?.colors??{skin:'#b97a57',hair:'#33251d',outfit:'#176b5b',eyes:'#493525'}, outfit, items:myCard?.items??[]}, me=visitorModel(card);
       try{ const person=me&&await import('./visitor-person.mjs').then(m=>m.loadPerson(THREE,me.id,me.colors)).then(readyPerson); personAsked=true; myCard=card; try{ localStorage.setItem('bmr-character-v1',JSON.stringify(card)); }catch(e){} wearPerson(person||null); return true; }catch(e){ console.warn('look:',e.message); return false; } },
     moves:async()=>{ const p=visitor.userData.other; if (!p) return null; if (!movers.has(p)) movers.set(p, import('./moves.mjs').then(m=>m.createMoves(THREE, p, /ananya|feminine/.test(p.userData.body)?'lemurian-linen-feminine':'lemurian-linen-masculine'))); return movers.get(p); }});
-  menu=up; window.__twin.menu=up; if (shownFirst) up.ready(); const last=askedEarly.pop(); last?.(up);
+  menu=up; window.__twin.menu=up; if (shownFirst) up.ready(); const last=askedEarly.pop(); if (last) last(up); else if (mode!=='fly') up.walk();   // back out of a portal, or straight into a building: you stand there, without the start
 }).catch(e=>console.warn('menu:',e.message));
 }
 </script>

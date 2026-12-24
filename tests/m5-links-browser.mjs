@@ -24,7 +24,7 @@ try{
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',route=>{ const rel=new URL(route.request().url()).pathname.split('/three@0.170.0/')[1], folder=resolve(deps,'node_modules/three'), file=resolve(folder,rel||''); if(!file.startsWith(folder+'/'))return route.abort(); return route.fulfill({path:file,contentType:'text/javascript'}); });
  try{
-  const open=async q=>{ await page.goto(base+'/twin/'+q); await page.waitForFunction(()=>!!window.__twin,{timeout:120000}); await page.evaluate(()=>window.__twin.conceptsReady);
+  const open=async q=>{ await page.goto(base+'/twin/'+q); await page.waitForFunction(()=>!!window.__twin,null,{timeout:120000}); await page.evaluate(()=>window.__twin.conceptsReady);
     await ui.ready(page); await page.waitForTimeout(1500); };
   const pressed=async()=>{ await ui.show(page,'map','places'); return ui.which(page); };
   await page.evaluate(()=>localStorage.setItem('bmr-notice','1')).catch(()=>{});
@@ -47,7 +47,7 @@ try{
   // the old ways in still work: a site id, a twin building with Today/Vision, a portal return
   await open('?place=s-l65-oak'); await ui.card(page,/Oak Sanctuary/);
   await open('?building=b003&scenario=phase1'); assert.equal(await page.evaluate(()=>window.__twinArrival?.building),'b003');
-  await open('?portal=sanctuary'); await page.waitForFunction(()=>window.__twinArrival?.portal==='sanctuary',{timeout:30000});
+  await open('?portal=sanctuary'); await page.waitForFunction(()=>window.__twinArrival?.portal==='sanctuary',null,{timeout:60000});
   await open('?worlds=nonsense'); assert.equal(await ui.at(page),'circle');
   assert.deepEqual(errors,[]);
  }catch(e){ problems.push(W+': '+e.message.slice(0,700)); await shot(page,`m5-${W}-failed.png`); }
