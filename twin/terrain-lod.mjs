@@ -34,7 +34,7 @@ export function createTerrainLOD({THREE, tiles, nx, depth, onReady=()=>{}}){
   for (const t of tiles){ t.levels=[t.mesh.geometry]; t.now=0; MISS.forEach((m,i)=>jobs.push([i,()=>{ t.levels[i+1]=copy(t,coarser(h,nx,t.span,m)); }])); }
   jobs.sort((a,b)=>b[0]-a[0]);   // the coarsest first, they save the most
   // hills throw their shadows from a coarse copy that is only there for the shadow pictures
-  function casters(){ for (const t of tiles){ const g=t.levels[2].clone(); g.setIndex(t.levels[2].index); for (const [n,a] of Object.entries(t.levels[2].attributes)) g.setAttribute(n,a); g.boundingBox=t.mesh.geometry.boundingBox; g.boundingSphere=t.mesh.geometry.boundingSphere;
+  function casters(){ for (const t of tiles){ const g=new THREE.BufferGeometry(); g.setIndex(t.levels[2].index); for (const [n,a] of Object.entries(t.levels[2].attributes)) g.setAttribute(n,a); g.boundingBox=t.mesh.geometry.boundingBox; g.boundingSphere=t.mesh.geometry.boundingSphere;
       const m=new THREE.Mesh(g,t.mesh.material); m.name='hill shadow'; m.castShadow=true; m.receiveShadow=true; m.customDepthMaterial=depth; m.raycast=()=>{}; g.setDrawRange(0,0); m.onBeforeShadow=()=>g.setDrawRange(0,Infinity); m.onAfterShadow=()=>g.setDrawRange(0,0); t.mesh.castShadow=false; t.mesh.parent.add(m); t.caster=m; } }
   return { get ready(){ return ready; },
     /** One tile's copy per call; true while there is more to do. */

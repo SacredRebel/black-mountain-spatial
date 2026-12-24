@@ -60,7 +60,7 @@ export async function openWorld(c){
 
   // ---- three ways to see the land: what is there, what is proposed, what is imagined ----------------------------------------------
   function setView(v){ if (v !== 'existing' && !VIEWS.some(x => x[0] === v)) return; view = v; c.sitesOff = v === 'proposed'; travelSafe(); c.applyScenario(v === 'existing' ? 0 : last); syncView(); }
-  function syncView(){ if (!c.scenario()) view = 'existing'; else if (view === 'existing') view = c.sitesOff ? 'proposed' : 'concept'; for (const b of seg.children) b.setAttribute('aria-pressed', b.dataset.view === view); segNote.textContent = VIEWS.find(x => x[0] === view)[2]; }
+  function syncView(){ view = !c.scenario() ? 'existing' : c.sitesOff ? 'proposed' : 'concept'; for (const b of seg.children) b.setAttribute('aria-pressed', b.dataset.view === view); segNote.textContent = VIEWS.find(x => x[0] === view)[2]; }
   const shows = p => p.status === 'existing' || p.kind === 'area' || (p.status === 'concept' ? view === 'concept' : view !== 'existing') && p.s <= c.scenario();
   function need(p){ if (!shows(p)) setView(p.status === 'concept' ? 'concept' : 'proposed'); }
 

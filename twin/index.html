@@ -366,7 +366,7 @@ import {createAerial,photoGrid,CREDIT} from './aerial.mjs';
 import {dressFor} from './dress.mjs';
 import {loadDrawings,ownerOf} from './drawings.mjs';
 import {pickNear, LAST} from './screen-size.mjs';
-import {warmUp, hiddenPicture} from './warm.mjs';
+import {warmUp, hiddenPicture, drained} from './warm.mjs';
 import {createTerrainLOD,slopePicture,readSlopes} from './terrain-lod.mjs';
 import {batchFar,HIT_LAYER} from './far-batch.mjs';
 import {takenBy, pictureLimit, picturesFor} from './arrivals.mjs';
@@ -916,7 +916,7 @@ function existingShapes(){ const wall=day.adopt(new THREE.MeshStandardMaterial({
 
 // ------------------------------------------------------------------ architectural preview: the outside of a drawn design, on its record's pad
 let preview = null;
-function endPreview(){ if (!preview) return; const {b,mesh}=preview; preview=null; b.g.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); hide(b, !!b.det?.visible); if ($('b-preview')){ $('b-preview').setAttribute('aria-pressed','false'); $('b-preview').textContent='Preview the drawn design here'; } $('preview-note')?.remove(); }
+function endPreview(){ if (!preview) return; const {b,mesh}=preview; preview=null; b.g.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); hide(b, !!b.det?.visible); if ($('b-preview')){ $('b-preview').setAttribute('aria-pressed','false'); $('b-preview').textContent='Preview the drawn design here'; } $('preview-note')?.remove(); day.touch(); }
 function startPreview(b){
   endPreview(); const rec=REGISTRY?.records[b.id], shell=rec?.asset.preview && SHELLS?.shells[rec.asset.shell]; if (!shell || !inScen(b)) return false;
   if (mode!=='fly') setMode('fly');
@@ -954,7 +954,7 @@ function applyScenario(i){
 }
 // One map, two views: what is here today, and the whole vision. The phases in between are under Numbers.
 $('scen').innerHTML = [[0,'Today'],[SCN.length-1,'Vision']].map(([i,name])=>`<button aria-pressed="false" data-i="${i}" title="${esc(scenarioTitle(T.scenarios[i]))}"><i style="background:${SC_COL[SCN[i]]}"></i>${name}</button>`).join('');
-$('scen').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) applyScenario(+b.dataset.i); });
+$('scen').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b){ sitesOff=false; applyScenario(+b.dataset.i); } });   // Vision at the top always means all of it, whatever Explore was set to
 $('b-met').addEventListener('click', e=>{ const b=e.target.closest('#phases button'); if(b) applyScenario(+b.dataset.i); });
 
 // ------------------------------------------------------------------ metrics
@@ -1817,7 +1817,7 @@ function frame(now){
   if (!strong && sharp?.cost) goFiner();
   if (sharp?.tick(now, mode==='fly' && !flyAnim && !studySession && !pressed && !burst.visible && arrived && (forced || pace<200), sceneMark())){ requestAnimationFrame(frame); return; }   // the still picture is up: nothing else to draw
   atRest=resting.keeps(now, opened && mode==='fly' && !flyAnim && !studySession && !pressed && !burst.visible && !nextPR && !document.hidden && pace>=200, sceneMark()); if (atRest){ requestAnimationFrame(frame); return; }   // every picture takes long here: the one on the screen stays while nothing changes
-  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); resting.drawn(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); if (!opened){ opened=true; requestAnimationFrame(()=>{ $('loading').style.display='none'; }); } requestAnimationFrame(frame);
+  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); resting.drawn(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); if (!opened){ opened=true; void drained(renderer.getContext()).then(()=>{ $('loading').style.display='none'; }); } requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
@@ -1938,7 +1938,8 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+2.6;
-    g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); { const st=steps(w+1.2,d+1.2,b.pad_z-b.base_z); if (st) g.add(st); } const skin=dressFor(THREE,row,near,far); if (skin){ skin.rotation.y=n.rotation.y; g.add(skin); }   // the stages behind the gate (dress.mjs) b.g.add(g); day.adoptAll(g); day.touch();   // near, far and plinth: lit by the day once, not once per cascade
+    g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); { const st=steps(w+1.2,d+1.2,b.pad_z-b.base_z); if (st) g.add(st); } const skin=dressFor(THREE,row,near,far); if (skin){ skin.rotation.y=n.rotation.y; g.add(skin); }   // the stages behind the gate (dress.mjs)
+    b.g.add(g); day.adoptAll(g); day.touch();   // near, far and plinth: lit by the day once, not once per cascade
     b.model={w,d,row,g,n,f,tag}; hide(b,true); placed.push(b); }
 }).catch(e=>console.warn('placement model missing, the block stays:',row.model,e.message))))).catch(e=>console.warn('placement list:',e.message));
 // L63-06: the rest of Mark's sacred collection on candidate sites (data/concept-sites.json, docs/master-plan/l63/site_collection_l63.mjs,
@@ -2013,7 +2014,7 @@ function openFromQuery(){ const p=new URLSearchParams(location.search), o=p.get(
   else if (o==='layers'||o==='about') openSheet(o); }
 /** Trees, grass and the drawn ground keep off a structure on a candidate site. */
 function keepClear(b){ SITED.push(b); const r=Math.max(b.w,b.d)*.71+2; for (let i=Math.floor((b.x-r)/50);i<=Math.floor((b.x+r)/50);i++) for (let j=Math.floor((b.y-r)/50);j<=Math.floor((b.y+r)/50);j++){ const k=i*1000+j; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } }
-function conceptLOD(){ if (!concepts.blocks) return; const on=inScen(concepts.list[0]); concepts.blocks.visible=concepts.plinths.visible=concepts.tags.visible=on; if (concepts.drawn) concepts.drawn.visible=on; if (!on) return;
+function conceptLOD(){ if (!concepts.blocks) return; const on=inScen(concepts.list[0]); concepts.blocks.visible=concepts.plinths.visible=concepts.tags.visible=on; if (concepts.drawn) concepts.drawn.visible=on; if (!on){ for (const b of concepts.drawn?.userData.of||[]) drawnNear(b,false); return; }   // a detailed drawing goes with the rest
   for (const b of concepts.list){ const dx=camera.position.x-b.tag.position.x, dz=camera.position.z-b.tag.position.z; b.tag.visible=dx*dx+dz*dz<260*260; } }
 // Discovery: the first time the walker reaches the lodge or a building with a placement, a burst of light, a chime and a card.
 // What was found is kept in this browser. shortcut: the list is fixed here, a placement row could carry it once there are more.
