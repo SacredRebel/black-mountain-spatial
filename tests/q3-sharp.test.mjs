@@ -1,7 +1,7 @@
 // Q3: the still picture covers the whole screen at its own resolution, in tiles that never hold the page, and goes at the first movement.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sharpSize,nextTile,createSharp,stirred,hopeless} from '../twin/sharp.mjs';
+import {sharpSize,nextTile,createSharp,createRest,stirred,hopeless} from '../twin/sharp.mjs';
 test('the picture is as large as the screen, never wider than 7680 or what the chip holds',()=>{
   assert.deepEqual(sharpSize(1920,1080,1),[1920,1080]); assert.deepEqual(sharpSize(1280,720,3),[3840,2160]); assert.deepEqual(sharpSize(3840,2160,2),[7680,4320]); assert.deepEqual(sharpSize(3840,2160,3),[7680,4320]); assert.equal(sharpSize(3840,2160,2,{chip:4096})[0],4096);
   const [w,h]=sharpSize(390,844,3,{most:2e6}); assert.ok(w*h<=2.01e6); });
@@ -19,3 +19,7 @@ test('a quick device draws it twice as fine; a slow one in small tiles',()=>{ co
 test('while something is dragged or flying nothing is started, and a change redraws it in place',()=>{ const s=stage({ms:30}); for (let i=0;i<60;i++){ s.sharp.tick(s.pass(16),false,'a'); s.sharp.rendered(s.pass(1)); } assert.equal(s.sharp.stats.state,'off'); s.sharp.tick(s.pass(1),true,'a'); s.pass(600); s.sharp.tick(s.pass(1),true,'a'); s.sharp.rendered(s.pass(1)); let n=0; while (s.sharp.stats.state!=='shown'&&n++<200) s.sharp.tick(s.pass(16),true,'a'); s.pass(500); assert.equal(s.sharp.tick(s.pass(1),true,'b'),true); assert.equal(s.sharp.stats.state,'drawing'); assert.equal(s.over.style.display,'block'); });
 test('gliding out by less than a pixel is rest, a real move is not',()=>{ const a=[1,0,0,0,0,1,0,0,0,0,1,0,100,900,-40,1], b=[...a]; b[12]+=.005; assert.equal(stirred(a,b),false); b[12]+=.1; assert.equal(stirred(a,b),true); const c=[...a]; c[1]=1e-4; assert.equal(stirred(a,c),true); });
 test('a device that is slow even for a small tile is left alone from then on',()=>{ assert.equal(hopeless([1920,1080],[1920,1080],900,100),false); assert.equal(hopeless([480,270],[1920,1080],900,100),true); assert.equal(hopeless([480,270],[1920,1080],150,100),false); });
+test('where every picture takes long, a view at rest keeps the one it has until something changes',()=>{ const camera={fov:50,matrixWorld:{elements:new Float64Array(16)},updateMatrixWorld(){}}, host={width:800,height:600}, r=createRest({camera,host}); let t=0, drawn=0;
+  const step=(mark='a',may=true)=>{ t+=16; if (r.keeps(t,may,mark)) return true; t+=500; drawn++; r.drawn(t); return false; };
+  for (let i=0;i<5;i++) step(); const n=drawn; assert.ok(n<=4); for (let i=0;i<50;i++) assert.equal(step(),true); assert.equal(drawn,n);
+  assert.equal(step('b'),false); while (!step('b')); camera.matrixWorld.elements[12]=3; assert.equal(step('b'),false); while (!step('b')); host.width=400; assert.equal(step('b'),false); while (!step('b')); assert.equal(step('b',false),false); assert.equal(step('b',false),false); });
