@@ -18,8 +18,8 @@ const CSS = `
 #ow .chip{font-size:11.5px}#ow #ow-crumb :is(a,button){min-height:44px}#ow ol{margin:6px 0;padding-left:20px;font-size:13px}#ow ol li{margin:3px 0}#ow a{color:var(--gold)}
 #ow-crumb{font-size:12.5px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}#ow-crumb :is(a,button){background:none;border:0;padding:0 3px;min-height:32px;display:inline-flex;align-items:center;color:var(--gold);font-weight:600;text-decoration:none}#ow-crumb [aria-current]{padding:0 3px;font-weight:600;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ow-hud{left:50%;top:130px;transform:translateX(-50%);z-index:5;display:none;padding:8px 10px;gap:10px;align-items:center;width:max-content;max-width:min(560px,94vw)}#ow-hud.open{display:flex}#ow-hud .t{min-width:0}#ow-hud b{display:block;font-size:13.5px}#ow-hud .row{display:flex;gap:6px;flex:none}
-#ow-compass{position:fixed;left:214px;bottom:166px;width:44px;height:44px;border-radius:50%;z-index:4;padding:0;background:var(--glass);border:1px solid var(--line)}#ow-compass svg{width:100%;height:100%;display:block}
-@media(max-width:1199px){#ow-compass{left:170px;bottom:126px}}
+#ow-compass{position:fixed;left:270px;bottom:12px;width:44px;height:44px;border-radius:50%;z-index:4;padding:0;background:var(--glass);border:1px solid var(--line)}#ow-compass svg{width:100%;height:100%;display:block}
+@media(max-width:1199px){#ow-compass{left:202px;bottom:84px}}
 body:not(.walking) :is(#bottom #ow-btn,#ow-compass){display:none}   /* the first view keeps to eight controls: from the air, Explore is in Places */
 #ow-map{width:100%;border-radius:10px;display:block;cursor:crosshair}
 .in-study :is(#ow,#ow-hud,#ow-compass){display:none!important}
