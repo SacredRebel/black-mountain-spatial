@@ -1325,12 +1325,12 @@ function stepWalk(dt){
   if (g.b && !inside && g.b.det){ inside=g.b; door=doorAt(inside, walkPos.x, walkPos.y); floorN=0; } else if (!g.b && inside) inside=null;
   const [sx,sz]=S(walkPos.x,walkPos.y);
   const ph0=phase; if (dt>0) speed += (Math.min(6,moved/dt)-speed)*Math.min(1,dt*10); if (!body.air) phase += moved/stride(speed)*Math.PI*2;
-  if (Math.floor(phase/Math.PI)!==Math.floor(ph0/Math.PI) && speed>.4) sound.step(onDrive(walkPos.x,walkPos.y), Math.min(1,speed/3));
+  if (Math.floor(phase/Math.PI+.5)!==Math.floor(ph0/Math.PI+.5) && speed>.4) sound.step(onDrive(walkPos.x,walkPos.y), Math.min(1,speed/3));
   const e=1-Math.exp(-(still?60:22)*dt); if (Math.abs(wrap(yaw-syaw))>1.2){ syaw=yaw; spitch=pitch; } syaw+=wrap(yaw-syaw)*e; spitch+=(pitch-spitch)*e;
   // the view is the kit's camera: behind the shoulder by default (it comes closer where a wall, post, trunk or slope is in the way; the left shoulder
   // on tall screens, clear of the stick), first person, bird's-eye, fly-around or free fly with C or the Camera button; indoors always first person
   const tilt = inside || rig.mode!=='third' ? spitch : Math.max(-1.1, Math.min(.5, spitch-.07));
-  if (!inside){ visitor.position.set(sx, hz, sz); visitor.rotation.y=face; pose(gait(phase, speed)); }
+  if (!inside){ visitor.position.set(sx, hz, sz); visitor.rotation.y=face; const p=gait(phase, speed); p.air=body.air; pose(p); phase=visitor.userData.other?.userData.walk?.phase??phase; }
   const cam=stepRig(rig, {feet:[sx,hz,sz], eye:body.state==='crouch'?TUNE.crouchEye:TUNE.eye, yaw:syaw, pitch:tilt, tall:camera.aspect<1, solid:camSolid, leafy:rig.mode==='orbit'&&leafy, floor:sceneFloor,
     force:inside?'first':null, still, zoom:a.zoom, move:{f:a.move.y, s:a.move.x, u:(a.up?1:0)-(a.down?1:0), fast:a.sprint}}, dt);
   visitor.visible = !inside && cam.body;

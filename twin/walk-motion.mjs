@@ -46,7 +46,7 @@ export function gait(phase, speed) {
   };
   const left = leg(phase), right = leg(phase + Math.PI);
   return { left, right, armL: -swing * .75 * Math.sin(phase), armR: swing * .75 * Math.sin(phase), elbow: .18 + go * .2 + run * 1.1,
-    twist: go * .06 * Math.sin(phase), lean: run * .14, drop: THIGH + SHIN - Math.max(left.reach, right.reach) };
+    speed, twist: go * .06 * Math.sin(phase), lean: run * .14, drop: THIGH + SHIN - Math.max(left.reach, right.reach) };
 }
 
 /** The camera swings in behind someone who keeps walking and has left the view alone for a while; never while they look around. */

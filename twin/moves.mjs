@@ -19,7 +19,7 @@ export async function createMoves(THREE, person, file) {
     const dot = t.name.lastIndexOf('.'), bone = byName.get(t.name.slice(0, dot)), what = t.name.slice(dot + 1);
     if (!bone || what !== 'quaternion' && !(what === 'position' && bone === hips)) return [];   // bone lengths stay this body's own
     return [{ to: bone[what], at: t.createInterpolant(), shift: what === 'position' }]; }) }]));
-  const from = bones.map(b => b.quaternion.clone()), home = hips.position.clone(), base = home.toArray(), rested = rest.toArray(), hipFrom = home.clone(), q = new THREE.Quaternion(), v = new THREE.Vector3(), out = [];
+  const from = bones.map(b => b.quaternion.clone()), home = (person.userData.rest?.find(r => r.bone === hips) ?? hips).position.clone(), base = home.toArray(), rested = rest.toArray(), hipFrom = home.clone(), q = new THREE.Quaternion(), v = new THREE.Vector3(), out = [];
   let playing = null, time = 0, melt = 1;
   const hold = () => { bones.forEach((b, i) => from[i].copy(b.quaternion)); hipFrom.copy(hips.position); melt = 0; };
   const api = { names: Object.keys(clips), get playing() { return playing; }, get busy() { return !!playing || melt < 1; },
@@ -31,7 +31,6 @@ export async function createMoves(THREE, person, file) {
       if (playing) { const c = clips[playing]; time += dt; if (time >= c.length) { if (ONCE.has(playing)) { time = c.length; } else time %= c.length; }
         for (const t of c.tracks) { const a = t.at.evaluate(time); if (t.shift) { for (let i = 0; i < 3; i++) out[i] = base[i] + (a[i] - rested[i]) * k; t.to.fromArray(out); } else t.to.fromArray(a); }
         if (ONCE.has(playing) && time >= c.length) { hold(); playing = null; } }
-      else hips.position.copy(home);
       if (melt < 1) { melt = Math.min(1, melt + dt / MELT); const s = smooth(melt); bones.forEach((b, i) => { q.copy(b.quaternion); b.quaternion.copy(from[i]).slerp(q, s); }); v.copy(hips.position); hips.position.copy(hipFrom).lerp(v, s); }
       return true;
     } };
