@@ -758,7 +758,7 @@ function applyScenario(i){
   for (const d of T.drives) d.mesh.visible = SCN.indexOf(d.scenario) <= scenIdx;
   const s = T.scenarios[i]; $('scenDesc').innerHTML = i===0?`<b>Today.</b> What stands on the land now. ${TODAY_NOTE}`:`<b>${i===SCN.length-1?'Vision':esc(s.name)}.</b> ${i===SCN.length-1?'Everything planned, together on one map.':esc(scenarioTitle(s))+'.'} All of it is concept: siting and approvals are unconfirmed.`;
   regions?.refresh(); placeTrees(); nature.refresh(); showBench(); redrawOverlay(); renderMetrics(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
- gate.show(i===SCN.length-1);
+ gate.show(i===SCN.length-1); horses?.step(0,0,0,false);   // hidden at once; the next step on foot shows them again in the Vision
 }
 $('b-met').addEventListener('click', e=>{ const b=e.target.closest('#phases button'); if(b) applyScenario(+b.dataset.i); });
 
@@ -1198,11 +1198,11 @@ function pick(){
 }
 
 // ------------------------------------------------------------------ walking physics, doors, interiors
-let nearDoor=null;
+let nearDoor=null, horses=null;
 function clearDoor(){ nearDoor=null; }
 function local(b, x, y){ const dx=x-b.x, dy=y-b.y, c=Math.cos(b.rot), s=Math.sin(b.rot); return [dx*c+dy*s, -dx*s+dy*c]; }
 function blocked(x, y){
-  if (bench.solid(x,y) || trunk(x,y) || gate.solid(x,y)) return true;
+  if (bench.solid(x,y) || trunk(x,y) || gate.solid(x,y) || horses?.solid(x,y)) return true;
   for (const b of T.buildings){ if (!inScen(b)) continue; const R=Math.max(b.w,b.d); if (Math.abs(x-b.x)>R || Math.abs(y-b.y)>R) continue;
     const [u,v]=local(b,x,y), r=.32;
     if (b.round){ const d=Math.hypot(u,v), R2=b.w/2; if (!b.enterable){ if (d<R2+r) return true; continue; }
@@ -1285,7 +1285,7 @@ function stepWalk(dt){
   if (a.camera && !study && !inside){ const {drop}=cycleCamera(rig); say('Camera: '+MODE_NAMES[rig.mode], 1500);
     if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } }   // leaving free fly sets you down under it
   const flying=rig.mode==='fly' && !inside && !study, f=flying?0:a.move.y, s_=flying?0:a.move.x, outdoors=mode==='walk' && !inside && !study;
-  if (a.use && !flying){ if (nearDoor) (typeof walkIn==='function'?walkIn:enterBuilding)(nearDoor); else if (inside) exitBuilding(); }
+  if (a.use && !flying){ if (nearDoor) (typeof walkIn==='function'?walkIn:enterBuilding)(nearDoor); else if (inside) exitBuilding(); else if (horses?.near) horses.ride(); }
   const res=stepMover(body, {amount:flying?0:a.amount, run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, dt);
   feel(rig, res.events, still);
   if (mode==='guide' && guide && !flying && a.amount>.2) setStroll(false);
@@ -1492,7 +1492,7 @@ function frame(now){
     fly.update();
     const [mx,my]=M(camera.position.x,camera.position.z); const g=hAt(mx,my)+8; if (camera.position.y<g) camera.position.y=g;
     const d=camera.position.distanceTo(fly.target); markers.visible = d>350; markersFar.visible = false;   // M2: district names from far away; declutter() keeps them apart
-  } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); world?.ride(dt) || stepWalk(dt); if (menu) afterStep(dt); } nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
+  } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); world?.ride(dt) || stepWalk(dt); horses?.step(dt, walkPos.x, walkPos.y, scenIdx===SCN.length-1 && !inside && !studySession); if (menu) afterStep(dt); } nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   sound.update(dt, duskV, !air); if (burst.visible) burstTick(dt);
   if (regions && !studySession){ const [ex,ey]=M(camera.position.x,camera.position.z); regions.update({x:ex,y:ey,z:camera.position.y}); }
   if (!studySession) groundLOD.update(camera.position, renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360)), groundCovered);
@@ -1781,7 +1781,8 @@ window.__twin = {get within(){return inside}, exitBuilding, toFloor, get portals
 // L70: the open world (twin/world) loads after the map is up; without it everything above works as before.
 void import('./world/index.mjs').then(m=>m.openWorld({THREE, scene, camera, renderer, S, M, T, day, visitor, still, compact:light, phone:mobile, size:[TR.width,TR.height], arrival:ARRIVAL, meshAt, groundAt, blocked, trunk, onRanch:(x,y)=>ranchHas(L,x,y), LAYERS, LMAP, L, poly, line, dot, redrawOverlay, say, esc, play, fly, resetInput, startWalk, setMode:m=>menu&&m==='fly'?menu.toMap():setMode(m), applyScenario, flyTo, enterBuilding, exitBuilding, ownInside, fromAbove:()=>mode==='fly'||!!menu?.sky, fromAbove:()=>mode==='fly'||!!menu?.sky, inspectBuilding, inspectSite, placed, concepts, conceptsReady, drape:drapeImg,
   mode:()=>mode, scenario:()=>scenIdx, inside:()=>inside, yaw:()=>yaw, setYaw:v=>{yaw=syaw=v;}, walkPos:()=>walkPos, setPos:(x,y,z)=>{walkPos.x=x;walkPos.y=y;walkPos.z=z;}, pose:p=>pose(p), input:dt=>play.frame(performance.now(),dt), leaveInside:()=>exitBuilding(true), under:()=>M(fly.target.x,fly.target.z), studying:()=>!!studySession,
-  get sitesOff(){return sitesOff;}, set sitesOff(v){sitesOff=v;}, cutFlight:()=>{flyAnim=null;}})).then(w=>{ world=w; window.__twin.world=w; }).catch(e=>console.warn('open world:',e.message));
+  get sitesOff(){return sitesOff;}, set sitesOff(v){sitesOff=v;}, cutFlight:()=>{flyAnim=null;}})).then(w=>{ world=w; window.__twin.world=w; return import('./world/horses.mjs'); }).then(m=>{   // horses that wait on the land of the Vision
+  horses=window.__twin.horses=m.createHorses({S, groundAt:(x,y)=>groundAt(x,y).z, travel:()=>world.travel, touch:()=>day.touch(), make:()=>{ const o=world.travel.horse(); o.name='horse'; scene.add(o); return o; }, prepare:o=>{ day.adoptAll(o); return readyPerson(o); }}); }).catch(e=>console.warn('open world:',e.message));
 // ------------------------------------------------------------------ the new menu: everything it may read and do (menu-map.mjs says what it makes of it)
 void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_KEY}]=await Promise.all([import('./world/router.mjs'),import('./living-earth.mjs')]); let movers=new Map();
   const cam=id=>{ if (world?.travel.kind || inside) return; const {drop}=cycleCamera(rig,id); if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } };
@@ -1804,6 +1805,7 @@ void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_K
     setCharacter:async({body,outfit})=>{ const card={v:1, body, colors:myCard?.colors??{skin:'#b97a57',hair:'#33251d',outfit:'#176b5b',eyes:'#493525'}, outfit, items:myCard?.items??[]}, me=visitorModel(card);
       try{ const person=me&&await import('./visitor-person.mjs').then(m=>m.loadPerson(THREE,me.id,me.colors)).then(readyPerson); personAsked=true; myCard=card; try{ localStorage.setItem('bmr-character-v1',JSON.stringify(card)); }catch(e){} wearPerson(person||null); return true; }catch(e){ console.warn('look:',e.message); return false; } },
     moves:async()=>{ const p=visitor.userData.other; if (!p) return null; if (!movers.has(p)) movers.set(p, import('./moves.mjs').then(m=>m.createMoves(THREE, p, /ananya|feminine/.test(p.userData.body)?'lemurian-linen-feminine':'lemurian-linen-masculine'))); return movers.get(p); }});
+  { const hud=up.game.hud; up.game.hud=()=>{ const h=hud(); if (!h.act && horses?.near && mode!=='fly') h.act={icon:'horse', name:'Ride', run:()=>horses.ride()}; return h; }; }
   menu=up; window.__twin.menu=up; if (shownFirst) up.ready(); const last=askedEarly.pop(); if (last) last(up); else if (mode!=='fly') up.walk();   // back out of a portal, or straight into a building: you stand there, without the start
 }).catch(e=>console.warn('menu:',e.message));
 }

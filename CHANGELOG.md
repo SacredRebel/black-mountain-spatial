@@ -4,6 +4,7 @@
 - Mouse: a drag only looks around; a plain click captures the mouse; Esc frees it and a held key keeps walking.
 - Letting go stands still within a quarter of a second, from a sprint too. A worn stick, an odd device, a text field, or a card over a guided stroll no longer walk you on. Check: `node tests/m3-input-browser.mjs`.
 - The body walks, runs, sprints, jumps and lands on Lemuria Worlds' captured motion clips, turned by the ground it really covers: a planted foot now moves about 1 cm a step (41 cm before). Until the clips are there the old formula walks. Checks: `node tests/m3-foot-browser.mjs`, `node tests/m3-bodies-browser.mjs`.
+- **Horses that wait for you.** One horse stands by the arrival and two by the riding arena, part of the Vision and as much a concept as the rest of it. Walk up and the game offers `E Ride`; `E` gets you off beside it, and it waits there. It uses the ride and its rules as they were.
 
 ## Unreleased (ranch gate and partner welcome)
 - In Vision a ranch gate stands where the mapped driveway enters from the highway. It is open and never blocks the walk; Today is unchanged.
