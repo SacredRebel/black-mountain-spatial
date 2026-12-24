@@ -2064,7 +2064,7 @@ async function warmParts(){ const go=()=>mode==='fly'&&!studySession; if (!go())
   const known=new Set(), more=o=>{ if ((o.isMesh||o.isSprite||o.isPoints) && o.layers.mask&1) known.add(o); };
   for (const r of [visitor, nature.root, bench.root, burst, ...[...kinds.values()].map(b=>b.det)]) r?.traverse(more); const own=new Set(known);
   for (const b of placed) b.model.g.traverse(more); scene.traverse(o=>{ if (o.castShadow) more(o); }); const things=[...known];   // every placed model, near and far copy, and whatever else throws a shadow
-  const at=new THREE.Vector3(); await warmUp({renderer,scene,camera,things,own:o=>own.has(o),go,slice:mobile?40:60, target:hiddenPicture(THREE,renderer), before:()=>{ at.copy(visitor.position); visitor.position.set(sx,z,sz); }, after:()=>{ visitor.position.copy(at); }}); warmed++; }
+  const at=new THREE.Vector3(); await warmUp({renderer,scene,camera,things,own:o=>own.has(o),go,slice:pace>=200?400:mobile?40:60, target:hiddenPicture(THREE,renderer), before:()=>{ at.copy(visitor.position); visitor.position.set(sx,z,sz); }, after:()=>{ visitor.position.copy(at); }}); warmed++; }
 // the insides are built a kind at a time while the map is idle (each takes a few ms), then compiled and drawn once
 function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=left.pop(); if (!b) return warmWalk();
   if (!b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); day.adoptAll(b.det); } setTimeout(()=>buildInsides(left), 40); }
