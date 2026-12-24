@@ -88,7 +88,7 @@ jobs:
       - run: SIZE=${{ matrix.size }} PART=${{ matrix.part }} PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/menu-browser.mjs
   # The finished branch as one visit: the gate, riding and routes, buildings, a door into Lemuria Worlds and back.
   whole-visit:
-    if: github.ref_name == 'duet/release'
+    if: github.ref_name == 'duet/release' || contains(github.event.head_commit.message, '[whole]')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
