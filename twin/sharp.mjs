@@ -8,11 +8,14 @@ export function sharpSize(cssW, cssH, ratio, {widest=WIDEST, chip=16384, most=34
 /** The next tile's width and height after one that took `ms`; both even, so halves of a finer picture fall on whole pixels. */
 export function nextTile([w,h], ms, slice, [maxW,maxH]){ const k=ms>slice?Math.max(.3,Math.sqrt(slice/ms)*.9):ms<slice*.35?1.5:1, even=(v,m)=>Math.max(128,Math.min(m,Math.round(v*k/2)*2)); return [even(w,maxW&~1), even(h,maxH&~1)]; }
 
+/** Smaller tiles only help while pixels are what takes the time. A small tile that is still far too slow says the device has enough to do without this. */
+export function hopeless([w,h], [W,H], ms, slice){ return w*h<=W*H/8 && ms>slice*2.5; }
+
 /** Has the camera moved by more than a small part of a pixel? The controls glide out over seconds, long after anything can be seen of it. */
 export function stirred(a, b){ const far=2e-5*Math.max(20,Math.abs(b[13])); for (let i=0;i<16;i++) if (Math.abs(a[i]-b[i])>(i>11?far:2e-5)) return true; return false; }
 
-export function createSharp({renderer, scene, camera, before=()=>{}, after=()=>{}, slice=100, wait=500, most, fineBelow=22}){
-  const gl=renderer.getContext(), host=renderer.domElement, over=document.createElement('canvas'), px=new Uint8Array(4), seen=new Float64Array(16); let x2=null, state='off', since=0, stamp='', fov=0, size='', job=null, tile=[1e5,1e5], fine=false, last=0, cost=null;
+export function createSharp({renderer, scene, camera, before=()=>{}, after=()=>{}, slice=100, wait=500, most, fineBelow=22, force=false}){
+  const gl=renderer.getContext(), host=renderer.domElement, over=document.createElement('canvas'), px=new Uint8Array(4), seen=new Float64Array(16); let x2=null, state='off', since=0, stamp='', fov=0, size='', job=null, tile=[1e5,1e5], fine=false, last=0, cost=null, tooSlow=false;
   over.id='gl-sharp'; over.setAttribute('aria-hidden','true'); Object.assign(over.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none',display:'none'}); host.after(over);
   const stop=()=>{ if (state!=='off'){ over.style.display='none'; state='off'; job=null; } };
   function begin(now){ const W=host.clientWidth||innerWidth, H=host.clientHeight||innerHeight, [w,h]=sharpSize(W,H,devicePixelRatio,{chip:renderer.capabilities.maxTextureSize,most}), k=fine?2:1;
@@ -22,19 +25,19 @@ export function createSharp({renderer, scene, camera, before=()=>{}, after=()=>{
     camera.setViewOffset(j.w,j.h,j.x,j.y,tw,th); renderer.setViewport(0,0,tw/pr,th/pr); renderer.setScissor(0,0,tw/pr,th/pr); renderer.setScissorTest(true);
     try{ renderer.render(scene,camera); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px); x2.drawImage(host,0,host.height-th,tw,th,j.x/j.k,j.y/j.k,tw/j.k,th/j.k); }
     finally{ camera.clearViewOffset(); camera.updateProjectionMatrix(); renderer.setScissorTest(false); renderer.setViewport(0,0,host.width/pr,host.height/pr); renderer.setScissor(0,0,host.width/pr,host.height/pr); }
-    const ms=last=performance.now()-t0; j.tiles++; if (tw>=(host.width&~1)&&th>=(host.height&~1)) j.whole.push(ms); j.worst=Math.max(j.worst,ms); j.x+=tw; if (j.x>=j.w){ j.x=0; j.y+=th; } tile=nextTile([Math.min(tile[0],host.width),Math.min(tile[1],host.height)],ms,slice,[host.width,host.height]); return j.y<j.h; }
+    const ms=last=performance.now()-t0; j.tiles++; if (tw>=(host.width&~1)&&th>=(host.height&~1)) j.whole.push(ms); j.worst=Math.max(j.worst,ms); if (!force&&hopeless([tw,th],[host.width,host.height],ms,slice)) tooSlow=true; j.x+=tw; if (j.x>=j.w){ j.x=0; j.y+=th; } tile=nextTile([Math.min(tile[0],host.width),Math.min(tile[1],host.height)],ms,slice,[host.width,host.height]); return j.y<j.h; }
   return {
     /** Call right after an ordinary picture was drawn: starts the sharp one when the view has rested long enough. */
-    rendered(now){ if (state==='off' && now-since>=wait && !begin(now)) since=Infinity; },
+    rendered(now){ if (!tooSlow && state==='off' && now-since>=wait && !begin(now)) since=Infinity; },
     /** Call once a frame, before drawing. `may`: the view could be left alone (map view, nothing flying or being dragged). `mark`: changes whenever something in the scene did. True: this frame needs no drawing. */
     tick(now, may, mark){ const s=host.clientWidth+'x'+host.clientHeight+'@'+devicePixelRatio, moved=stirred(seen,camera.matrixWorld.elements)||fov!==camera.fov||s!==size; if (moved){ seen.set(camera.matrixWorld.elements); fov=camera.fov; size=s; }
-      if (moved||!may||document.hidden){ stop(); since=now; stamp=mark; return false; }
+      if (moved||!may||tooSlow||document.hidden){ stop(); since=now; stamp=mark; return false; }
       if (state==='off'){ if (mark!==stamp){ stamp=mark; since=Math.max(since,now-wait*.5); } return false; }   // things still arriving: a moment longer
       if (mark!==stamp && now-job.t0>400){ stamp=mark; begin(now); }   // something arrived: drawn again over the picture, which stays
       if (state==='drawing'){ before(job.h); const t0=performance.now(); let more=true; try{ do more=one(); while (more&&performance.now()-t0+last<slice*.6); }catch(e){ console.warn('sharp picture:',e.message); stop(); since=Infinity; after(); return false; }
-        after(); if (!more){ state='shown'; job.took=now-job.t0; if (fine&&job.whole.length>2) cost=[...job.whole].sort((a,b)=>a-b)[job.whole.length>>1]; const quick=job.worst<fineBelow; if (quick&&!fine){ fine=true; begin(now); } else if (!quick&&job.worst>slice) fine=false; } }
+        after(); if (tooSlow){ stop(); return false; } if (!more){ state='shown'; job.took=now-job.t0; if (fine&&job.whole.length>2) cost=[...job.whole].sort((a,b)=>a-b)[job.whole.length>>1]; const quick=job.worst<fineBelow; if (quick&&!fine){ fine=true; begin(now); } else if (!quick&&job.worst>slice) fine=false; } }
       return true; },
     /** Milliseconds for one ordinary picture, measured while nothing moved; null until a quick device has shown it. */
     get cost(){ return cost; },
-    stop, get stats(){ return {state, width:over.width, height:over.height, finer:job?.k||0, tiles:job?.tiles||0, worst:Math.round(job?.worst||0)}; }, canvas:over };
+    stop, get stats(){ return {state, tooSlow, width:over.width, height:over.height, finer:job?.k||0, tiles:job?.tiles||0, worst:Math.round(job?.worst||0)}; }, canvas:over };
 }
