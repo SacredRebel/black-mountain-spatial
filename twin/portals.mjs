@@ -23,7 +23,7 @@ export function crossed(p, prev, now){
   const a=p.heading*Math.PI/180, fx=Math.sin(a), fy=Math.cos(a), along=([x,y])=>(x-p.x)*fx+(y-p.y)*fy, side=([x,y])=>Math.abs((x-p.x)*fy-(y-p.y)*fx);
   return along(prev)<0 && along(now)>=0 && side(now)<PORTAL_W/2-.3;
 }
-export function buildPortals(THREE, doc, {S, ground, tag}){
+export function buildPortals(THREE, doc, {S, ground, tag, merge}){
   const root=new THREE.Group(), list=[];
   const stone=new THREE.MeshStandardMaterial({color:'#e8dcc2', roughness:.75});
   const pillar=new THREE.CylinderGeometry(.32,.38,PORTAL_H-PORTAL_W/2,10).translate(0,(PORTAL_H-PORTAL_W/2)/2,0);
@@ -35,10 +35,15 @@ export function buildPortals(THREE, doc, {S, ground, tag}){
     g.position.set(sx,z,sz); g.rotation.y=-p.heading*Math.PI/180;
     const glow=new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:open?.55:.12, side:THREE.DoubleSide, depthWrite:false});
     const trim=new THREE.MeshStandardMaterial({color:col, roughness:.4, emissive:col, emissiveIntensity:open?.6:.05});
-    for (const s of [-1,1]){ const m=new THREE.Mesh(pillar, stone); m.position.x=s*PORTAL_W/2; m.castShadow=true; g.add(m); }
     const top=new THREE.Mesh(arc, trim); top.position.y=PORTAL_H-PORTAL_W/2; g.add(top);
-    const v1=new THREE.Mesh(veil, glow); v1.position.y=PORTAL_H-PORTAL_W/2; const v2=new THREE.Mesh(body, glow); v2.position.y=(PORTAL_H-PORTAL_W/2)/2; g.add(v1,v2);
-    const r=new THREE.Mesh(ring, glow); r.position.y=.06; g.add(r);
+    if (merge){   // M6: one stone mesh and one glow mesh per door, so the five doors cost few draw calls
+      const ps=merge([-1,1].map(s=>pillar.clone().translate(s*PORTAL_W/2,0,0))), m=new THREE.Mesh(ps, stone); m.castShadow=true; g.add(m);
+      g.add(new THREE.Mesh(merge([veil.clone().translate(0,PORTAL_H-PORTAL_W/2,0), body.clone().translate(0,(PORTAL_H-PORTAL_W/2)/2,0), ring.clone().translate(0,.06,0)]), glow));
+    } else {
+      for (const s of [-1,1]){ const m=new THREE.Mesh(pillar, stone); m.position.x=s*PORTAL_W/2; m.castShadow=true; g.add(m); }
+      const v1=new THREE.Mesh(veil, glow); v1.position.y=PORTAL_H-PORTAL_W/2; const v2=new THREE.Mesh(body, glow); v2.position.y=(PORTAL_H-PORTAL_W/2)/2; g.add(v1,v2);
+      const r=new THREE.Mesh(ring, glow); r.position.y=.06; g.add(r);
+    }
     const t=tag(p.name, open?'Portal · '+p.line:'Concept · this world does not open yet'); t.position.y=PORTAL_H+1.8; g.add(t);
     g.userData.portal=p; root.add(g); list.push({...p, g, glow, tag:t});
   }
