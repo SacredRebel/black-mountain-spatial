@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {thinGrid,inSquares} from './thin-grid.mjs';
+import {LAST} from './screen-size.mjs';
 
 const KINDS = 3, VARIANTS = 2, ELEV = 5;                    // atlas: one row per kind and variant, one column per viewing height
 export const TREE_STRIDE = 8;
@@ -218,6 +219,6 @@ export function surroundings({scene, day, detail, H, meta, width, height, edge, 
     sh.fragmentShader='varying vec3 vW; uniform sampler2D detailMap, ringMap; uniform vec3 brushCol; uniform float ringOn;\n'+PHOTO+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
   { float d=length(vViewPosition), a=texture2D(detailMap,vW.xz/1900.).r, b=texture2D(detailMap,vW.zx/410.).a, c=texture2D(detailMap,vW.xz/93.).a, land=step(1.5,vW.y), f=1.-smoothstep(1500.,7000.,d);
     float k=smoothstep(.46,.58,a*.4+b*.35+mix(.5,c,f)*.25+(1.-dot(diffuseColor.rgb,vec3(1.2)))*.16); diffuseColor.rgb=mix(diffuseColor.rgb, mix(diffuseColor.rgb*1.1, brushCol*(.62+.5*c), k), land*.62);
-    if (ringOn>.5){ vec2 q=vec2((vW.x+${(width/2).toFixed(1)}-(${box[0].toFixed(1)}))/${box[2].toFixed(1)}, (${(height/2).toFixed(1)}-vW.z-(${box[1].toFixed(1)}))/${box[3].toFixed(1)}); diffuseColor.rgb=surface(texture2D(ringMap,q).rgb)*(.86+.28*mix(.5,c,f)); } }`); }; m.customProgramCacheKey=()=>'far-hills'; day.adopt(m); for (const l of squares){ const g=new THREE.BufferGeometry(); g.setAttribute('position',P); g.setAttribute('color',C); g.setAttribute('normal',NN); g.setIndex(new THREE.BufferAttribute(new Uint32Array(l),1)); ballOf(THREE,g); const mesh=new THREE.Mesh(g,m); mesh.name='far hills'; mesh.raycast=()=>{}; mesh.receiveShadow=true; root.add(mesh); }
+    if (ringOn>.5){ vec2 q=vec2((vW.x+${(width/2).toFixed(1)}-(${box[0].toFixed(1)}))/${box[2].toFixed(1)}, (${(height/2).toFixed(1)}-vW.z-(${box[1].toFixed(1)}))/${box[3].toFixed(1)}); diffuseColor.rgb=surface(texture2D(ringMap,q).rgb)*(.86+.28*mix(.5,c,f)); } }`); }; m.customProgramCacheKey=()=>'far-hills'; day.adopt(m); for (const l of squares){ const g=new THREE.BufferGeometry(); g.setAttribute('position',P); g.setAttribute('color',C); g.setAttribute('normal',NN); g.setIndex(new THREE.BufferAttribute(new Uint32Array(l),1)); ballOf(THREE,g); const mesh=new THREE.Mesh(g,m); mesh.name='far hills'; mesh.renderOrder=LAST.hills; mesh.raycast=()=>{}; mesh.receiveShadow=true; root.add(mesh); }
   scene.add(root); return {mesh:root, uniforms, box};
 }

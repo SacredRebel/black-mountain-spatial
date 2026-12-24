@@ -12,3 +12,7 @@ export function pickNear(list, {height, fov, limit=150, budget=1e6, reach=30}){
   for (const [px,i] of want){ const t=list[i].tris||0; if (px<1e6 && t>left) continue; left-=t; out.add(i); }   // what stands right before the eye is always detailed
   return out;
 }
+
+/** Drawn after everything that stands before it, in this order: the ground, the far hills, the sky. Their colours take the longest to work out for each
+ *  pixel, and behind trees and buildings nobody sees them; drawn last, the graphics card skips every covered pixel by itself. */
+export const LAST={ground:900, hills:950, sky:1000};

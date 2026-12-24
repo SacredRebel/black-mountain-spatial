@@ -365,7 +365,7 @@ import {createNature as createLand,groundMaterial,surroundings} from './nature.m
 import {createAerial,photoGrid,CREDIT} from './aerial.mjs';
 import {dressFor} from './dress.mjs';
 import {loadDrawings,ownerOf} from './drawings.mjs';
-import {pickNear} from './screen-size.mjs';
+import {pickNear, LAST} from './screen-size.mjs';
 import {warmUp, hiddenPicture} from './warm.mjs';
 import {createTerrainLOD,slopePicture,readSlopes} from './terrain-lod.mjs';
 import {batchFar,HIT_LAYER} from './far-batch.mjs';
@@ -501,7 +501,7 @@ for (let row=0; row<terrainRows-1; row+=rowsPerTile){
     geometry.setIndex(new THREE.BufferAttribute(index,1));
     geometry.boundingBox=bounds;
     geometry.boundingSphere=bounds.getBoundingSphere(new THREE.Sphere());
-    const part=new THREE.Mesh(geometry,tmat); part.castShadow=part.receiveShadow=true; part.customDepthMaterial=hillDepth; terrain.add(part); groundTiles.push({mesh:part, span:[row,rowEnd,column,columnEnd], bounds});
+    const part=new THREE.Mesh(geometry,tmat); part.renderOrder=LAST.ground; part.castShadow=part.receiveShadow=true; part.customDepthMaterial=hillDepth; terrain.add(part); groundTiles.push({mesh:part, span:[row,rowEnd,column,columnEnd], bounds});
   }
 }
 tgeo.setIndex(null);

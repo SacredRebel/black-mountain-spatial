@@ -1,6 +1,7 @@
 // Streams finer ground around the camera, one 500 m square at a time. The 10 m / 20 m mesh of the page stays loaded
 // everywhere; where a square has arrived the page mesh is masked out in its shader, so the ground is always continuous.
 // Data: twin/data/regions.json (scripts/l63/build_ground.py).
+import {LAST} from './screen-size.mjs';
 export const BUDGET = {
   desktop: {near:[450, 8], mid:[2000, 36], parallel:4},   // [metres from the camera, most squares held]
   phone:   {near:[300, 3], mid:[1000, 9],  parallel:2},
@@ -69,7 +70,7 @@ export function createRegions({THREE, manifest, baseURL, decode, scene, material
     let o=0; for (let i=0;i<ny-1;i++) for (let j=0;j<nx-1;j++){ const a=i*nx+j,b=a+1,c=a+nx,d=c+1; idx[o++]=a;idx[o++]=c;idx[o++]=b;idx[o++]=b;idx[o++]=c;idx[o++]=d; }
     for (let s=0;s<t.rim.length-1;s++){ const a=t.rim[s],b=t.rim[s+1],c=nx*ny+s,d=c+1; idx[o++]=a;idx[o++]=b;idx[o++]=c;idx[o++]=b;idx[o++]=d;idx[o++]=c; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3)); g.setAttribute('normal', new THREE.BufferAttribute(nor,3)); g.setAttribute('uv', new THREE.BufferAttribute(uv,2)); g.setIndex(new THREE.BufferAttribute(idx,1)); g.computeBoundingSphere();
-    t.mesh = new THREE.Mesh(g, detail); t.mesh.userData.region = r.id; t.mesh.receiveShadow = true; return t;
+    t.mesh = new THREE.Mesh(g, detail); t.mesh.renderOrder = LAST.ground; t.mesh.userData.region = r.id; t.mesh.receiveShadow = true; return t;
   }
   const around = r => { const out=[]; for (let c=-1;c<2;c++) for (let q=-1;q<2;q++) if (c||q){ const n=at(r.c+c, r.r+q), t=n&&tiles.get(n.id); if (t) out.push(t); } return out; };
   let dirty = [], flushAt = 0;
