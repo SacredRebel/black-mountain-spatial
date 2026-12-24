@@ -41,7 +41,8 @@ try { for (const phone of [false,true]){ const name=phone?'phone':'desktop'; if 
     let holes=0; for (const [x,y,up] of [[3000,2000,420],[2500,1500,800]]){ await over(x,y,up); holes+=await page.evaluate(()=>{ const t=__twin,g=t.renderer.getContext(),w=g.drawingBufferWidth,h=g.drawingBufferHeight,a=new Uint8Array(w*h*4); t.renderer.render(t.scene,t.camera); g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,a); let n=0; for (let i=0;i<a.length;i+=4) if (a[i]>170&&a[i+2]>170&&a[i+1]<90) n++; return n; }); }
     assert.equal(holes,0,'pixels of backdrop through the ground'); report.holes=holes;
     // 6. walking stands on the finer ground
-    await page.evaluate(()=>{ __twin.setMode('walk'); __twin.startWalk(3010,2030); }); await page.waitForTimeout(1500); await settle(); await page.waitForTimeout(1500);
+    await ui.show(page,'hud'); await page.evaluate(()=>{ __twin.setMode('walk'); __twin.startWalk(3010,2030); }); await page.waitForTimeout(1500); await settle();   // the menu closed: behind an open menu the walk waits
+    await page.waitForFunction(()=>Math.abs(__twin.walkPos.z-__twin.hAt(__twin.walkPos.x,__twin.walkPos.y))<.3,null,{timeout:30000,polling:300}).catch(()=>{});
     const w=await page.evaluate(()=>({z:__twin.walkPos.z,h:__twin.hAt(__twin.walkPos.x,__twin.walkPos.y)})); assert.ok(Math.abs(w.z-w.h)<.3,JSON.stringify(w));
     // 6b. every lit surface in view answers to the one sun: a material left out is lit once per shadow cascade
     await page.evaluate(()=>{ __twin.applyScenario(2); __twin.startWalk(4858,3077.4,149.7); }); await page.waitForTimeout(2500); await settle(); await page.waitForTimeout(3000);
