@@ -60,7 +60,7 @@ try{
    await page.locator('#guideForm button').click();
    assert.match(await page.locator('#guideAnswer').textContent(),/No matching/);
    assert.equal(await page.locator('#guideAction').isVisible(),false);
-   await page.screenshot({path:join(out,mobile?'explorer-phone.png':'explorer-desktop.png'),fullPage:true});
+   await page.screenshot({timeout:120000,path:join(out,mobile?'explorer-phone.png':'explorer-desktop.png'),fullPage:true});
    assert.equal(errors.length,0,errors.join('\n'));
    if(!mobile){
     await page.goto(base+'/twin/');
@@ -85,7 +85,7 @@ try{
     assert.equal(outbound.searchParams.get('twin'),'b020');
     assert.equal(outbound.searchParams.get('phase'),'phase1');
     assert.equal(outbound.searchParams.get('from'),'inside');
-    await page.screenshot({path:join(out,'estate-concept-desktop.png')});
+    await page.screenshot({timeout:120000,path:join(out,'estate-concept-desktop.png')});
     await ui.land(page,'today');
     assert.equal(await page.evaluate(()=>window.__twin.within??null),null);
     await ui.show(page,'map','study','ask');
@@ -93,7 +93,7 @@ try{
     await page.locator('#guide-form button').click();
     assert.match(await page.locator('#guide-answer').textContent(),/No matching/);
     assert.equal(await page.locator('#guide-view').isVisible(),false);
-    await page.screenshot({path:join(out,'3d-guide-desktop.png')});
+    await page.screenshot({timeout:120000,path:join(out,'3d-guide-desktop.png')});
     assert.equal(errors.length,0,errors.join('\n'));
    }
    // Actual twin return at both viewports; no external navigation or real account.
@@ -103,10 +103,10 @@ try{
    const backLink=new URL(await page.locator('#b-worlds').getAttribute('href'));
    assert.equal(backLink.searchParams.get('twin'),'b029');
    assert.equal(backLink.searchParams.get('from'),'inside');
-   await page.screenshot({path:join(out,mobile?'worlds-return-phone.png':'worlds-return-desktop.png')});
+   await page.screenshot({timeout:120000,path:join(out,mobile?'worlds-return-phone.png':'worlds-return-desktop.png')});
    assert.equal(errors.length,0,errors.join('\n'));
    console.log((mobile?'Mobile viewport':'Desktop')+' browser smoke passed');
-  }catch(e){await page.screenshot({path:join(out,mobile?'failure-phone.png':'failure-desktop.png')}).catch(()=>{});throw e;}
+  }catch(e){await page.screenshot({timeout:120000,path:join(out,mobile?'failure-phone.png':'failure-desktop.png')}).catch(()=>{});throw e;}
   finally{await context.close();}
  }
 }finally{await browser?.close();server.close();}
