@@ -1,4 +1,4 @@
-// M2: one Places collection. Every one of the 107 real buildings found, reached and entered in at most three taps;
+// M2: one Places collection. Every one of the 119 real buildings found, reached and entered in at most three taps;
 // Today shows nothing planned; the small card over the land; pictures at 375 and 1366 px.
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -29,7 +29,7 @@ try{
    // tap 1: Places. Every place is listed under its district.
    await page.locator('#d-places').click(); await page.waitForFunction(()=>document.querySelectorAll('#col .item').length>0);
    const listed=await page.evaluate(()=>{ const col=window.__twin.collection, ids=new Set([...document.querySelectorAll('#col .item')].map(e=>e.dataset.id)); return {all:col.length, shown:ids.size, real:col.filter(i=>i.modelled).length, realShown:col.filter(i=>i.modelled&&ids.has(i.id)).length, districts:document.querySelectorAll('#col .dist').length}; });
-   assert.equal(listed.real,107,JSON.stringify(listed)); assert.equal(listed.realShown,107,JSON.stringify(listed)); assert.equal(listed.shown,listed.all,JSON.stringify(listed)); assert.ok(listed.districts>=15);
+   assert.equal(listed.real,119,JSON.stringify(listed)); assert.equal(listed.realShown,119,JSON.stringify(listed)); assert.equal(listed.shown,listed.all,JSON.stringify(listed)); assert.ok(listed.districts>=15);
    await shot(page,`m2-${name}-places.png`);
    // every real building: its card offers Walk in (tap 3)
    const noWalk=await page.evaluate(()=>{ const t=window.__twin, bad=[]; for (const it of t.collection.filter(i=>i.modelled)){ const b=t.placed.find(q=>q.id===it.ids[0])||t.T.buildings.find(q=>q.id===it.ids[0]); t.showPlaceCard(b); if (document.querySelector('#pcard').hidden||document.querySelector('#pcard-walk').hidden) bad.push(it.id+' '+it.name); } document.querySelector('#pcard-x').click(); return bad; });

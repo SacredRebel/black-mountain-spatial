@@ -354,6 +354,7 @@ import {ARRIVAL,PLANTING} from './retreat-plan.mjs';
 import {L59,architectureContext,captureReturn,resolveReturn} from './l59-map-context.mjs';
 import {captureView,restoreView,resolveDestination} from './geographic-context.mjs';
 import {screen,onRanch as ranchHas,outline,inRing} from './placements.mjs';
+import * as WALK from './walk-models.mjs';
 import {creationRows,GARDEN} from './creations.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {WORLDS_ORIGIN,isWorldsLink,worldsEntry,worldsReturn} from './worlds-transition.mjs';
@@ -1347,8 +1348,8 @@ function showPlaceCard(b){
   $('pcard-pic').dataset.kind=it.kind; $('pcard-pic').className='pic'; $('pcard-pic').innerHTML=picHTML(it);
   $('pcard-t').textContent=it.count>1?(b.model?.row?.name||b.label):it.name; $('pcard-line').textContent=lineOf({...it,count:1});
   $('pcard-tag').hidden=SCN.indexOf(b.scenario)<=0;
-  const walk=ownInside(b)||(T.buildings.includes(b)&&b.enterable);
-  $('pcard-walk').hidden=!walk; $('pcard-walk').textContent='Walk in'; $('pcard-walk').onclick=()=>{ hidePlaceCard(); walkIn(b); }; $('pcard-more').hidden=false;
+  const walk=ownInside(b)||b.floors||(T.buildings.includes(b)&&b.enterable);
+  $('pcard-walk').hidden=!walk; $('pcard-walk').textContent='Walk in'; $('pcard-walk').onclick=()=>{ hidePlaceCard(); b.floors?enterHere(b):walkIn(b); }; $('pcard-more').hidden=false;
   $('pcard-more').onclick=()=>{ hidePlaceCard(); b.site?inspectSite(b):inspectBuilding(b); };
   $('pcard').hidden=false;
 }
@@ -1363,6 +1364,8 @@ addEventListener('keydown', e => { if (e.key==='Escape' && !$('pcard').hidden) h
 // opened alone, the map follows the link in the same tab. Leaving brings you out of the same door or portal, facing out.
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function veil(name, then, ms=calm?0:280){ $('fade-t').textContent=name; $('fade').classList.add('on'); setTimeout(then, ms); }
+/** A model with its own floors here (row.walk): you are set down at its south door, facing in. */
+function enterHere(b){ veil(shortName(b.label), ()=>Promise.resolve(b.floors).then(()=>{ if (b.solids) startWalk(b.x, b.y-b.d/2+.6, 0); unveil(200); })); }
 function unveil(after=0){ setTimeout(()=>$('fade').classList.remove('on'), after); }
 addEventListener('pageshow', ()=>unveil());   // coming back with the browser's Back button
 function walkIn(b){ if (!b || !inScen(b)) return; const name=shortName(b.model?.row?.name||b.label), own=ownInside(b);
@@ -1467,8 +1470,10 @@ function pick(){
 let nearDoor=null;
 function clearDoor(){ nearDoor=null; $('prompt').style.display='none'; $('prompt').onclick=null; }
 function local(b, x, y){ const dx=x-b.x, dy=y-b.y, c=Math.cos(b.rot), s=Math.sin(b.rot); return [dx*c+dy*s, -dx*s+dy*c]; }
+const WALKED=[];   // L72-06: models with a walk file (row.walk): their floors and walls are real on this map
 function blocked(x, y){
   if (bench.solid(x,y) || trunk(x,y)) return true;
+  for (const b of WALKED){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.d || !inScen(b)) continue; const [u,v]=local(b,x,y); if (WALK.meets(b.solids,u,v)) return true; }
   for (const b of T.buildings){ if (!inScen(b)) continue; const R=Math.max(b.w,b.d); if (Math.abs(x-b.x)>R || Math.abs(y-b.y)>R) continue;
     const [u,v]=local(b,x,y), r=.32;
     if (b.round){ const d=Math.hypot(u,v), R2=b.w/2; if (!b.enterable){ if (d<R2+r) return true; continue; }
@@ -1481,6 +1486,7 @@ function blocked(x, y){
   return false;
 }
 function groundAt(x,y){
+  for (const b of WALKED){ if (Math.abs(x-b.x)>b.w/2+16 || Math.abs(y-b.y)>b.d/2+16 || !inScen(b)) continue; const [u,v]=local(b,x,y), z=WALK.surface(b.w,b.d,b.pad_z,meshAt(x,y),u,v); if (z!=null) return {z, b:null}; }
   for (const b of T.buildings){ if (!inScen(b) || !b.enterable) continue; if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w) continue;
     const [u,v]=local(b,x,y), e = bench.root.visible&&bench.has(b)?.1:.6, on = b.round ? Math.hypot(u,v)<b.w/2+e : (Math.abs(u)<b.w/2+e && Math.abs(v)<b.d/2+e);
     const ins = b.round ? Math.hypot(u,v)<b.w/2-.3 : (Math.abs(u)<b.w/2-.2 && Math.abs(v)<b.d/2-.2);
@@ -1538,6 +1544,7 @@ const fwd = new THREE.Vector3();
 /** Where the camera behind the walker may not be: under the ground, in a wall, a roof, a post or a trunk. */
 function camSolid(sx, z, sz){
   const [x,y]=M(sx,sz); if (z < meshAt(x,y)+.3 || z < walkPos.z+3 && (bench.solid(x,y,.2,true) || trunk(x,y)) || bench.roofed(x,y,z)) return true;
+  for (const b of WALKED){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.d || !inScen(b)) continue; const [u,v]=local(b,x,y); if (Math.abs(u)<b.w/2 && Math.abs(v)<b.d/2 && z<b.pad_z+.15 || WALK.inside(b.solids,u,v,z-b.pad_z)) return true; }
   for (const b of T.buildings){ if (b.ground || b.open_sides || b.roof==='panel' || Math.abs(x-b.x)>b.w+1 || Math.abs(y-b.y)>b.w+1 || !inScen(b)) continue; const [u,v]=local(b,x,y), top=b.pad_z+b.storeys*b.storey_h+1.2;
     if (z<top && (b.round? Math.hypot(u,v)<b.w/2+.35 : Math.abs(u)<b.w/2+.35 && Math.abs(v)<b.d/2+.35)) return true; }
   return false;
@@ -1846,7 +1853,7 @@ void configureStudies();
 $('loading').style.display='none'; const READY = performance.now();
 // Building models from the placement list sit on their building's spot and pad, flat on a plinth like the block they replace.
 // A model that does not load leaves the block as it was. The far copy is the light one, the near copy has the detail.
-const placed=[], gltf=new GLTFLoader(), loaded=new Map();
+const placed=[], gltf=new GLTFLoader(), loaded=new Map(), walkFiles=new Map(), walkFile=u=>walkFiles.get(u)||walkFiles.set(u,fetch(u).then(r=>{ if (!r.ok) throw Error(r.status); return r.json(); })).get(u);
 /** A masterwork's garden reaches past its walls: its pad follows the ground-level outline of the light copy, [u,v] with v to the north. */
 function groundOutline(m){ const at=[], v=new THREE.Vector3(); m.updateMatrixWorld(true);
   m.traverse(o=>{ if (!o.isMesh || o.name==='collider') return; const p=o.geometry.attributes.position; for (let i=0;i<p.count;i++){ v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld); if (v.y<.1) at.push([v.x,-v.z]); } });
@@ -1882,7 +1889,8 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
     const ph=b.pad_z-b.base_z+.6, tag=tag2(shortName(row.name), STATUS);
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+2.6;
-    g.add(row.type==='masterwork'?bank(b,f):plinthWithSteps(w+1.2,ph,d+1.2,b.pad_z-b.base_z), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b); }
+    g.add(row.type==='masterwork'?bank(b,f):plinthWithSteps(w+1.2,ph,d+1.2,b.pad_z-b.base_z), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b);
+    if (row.walk) b.floors=walkFile(row.walk[0]).then(j=>{ b.solids=WALK.solids(j.models[row.walk[1]]); WALKED.push(b); }).catch(e=>{ b.floors=null; console.warn('walk file missing, the model is only to look at:',row.model,e.message); }); }
   for (const id of row.ids){ const b=T.buildings.find(x=>x.id===id); if (!b || b.ground) continue;
     const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=tag2(shortName(row.name||b.label),'Concept · not permitted');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
@@ -1995,6 +2003,7 @@ function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
   $('b-ins').append(modelCard(b));
   if (b.concept){ const d=document.createElement('div'), f='../docs/master-plan/l63/'+b.concept.folder+'/'; d.className='card';
     d.innerHTML=`<h3>Mark's drawings and spec</h3><p class="small">${[['A-100.svg','Plans, section, elevation'],['A-500.svg','Materials, structure, reviews'],['spec-l63.json','Spec'],['plan-l63.dxf','Plan DXF']].map(([n,t])=>`<a class="btn" target="_blank" rel="noopener" href="${esc(f+n)}">${t}</a>`).join(' ')}</p>`; $('b-ins').append(d); }
+  if (b.floors){ const a=document.createElement('button'); a.type='button'; a.className='btn'; a.id='b-inside'; a.textContent='Walk inside here'; a.onclick=()=>enterHere(b); $('b-ins').append(a); }
   if (row.walkable && isWorldsLink(row.worlds)){ const a=document.createElement('a'); a.className='btn'; a.id='b-worlds'; a.href=row.worlds; a.target='_top'; a.textContent='Walk inside in Lemuria Worlds'; a.onclick=e=>{ e.preventDefault(); walkIn(b); }; $('b-ins').append(a); }
   if (row.creation){ const a=document.createElement('a'); a.className='btn'; a.id='b-studio'; a.href='architect/?creation='+encodeURIComponent(row.creation); a.textContent='Walk inside here'; $('b-ins').append(a); if (row.review) $('b-ins').insertAdjacentHTML('afterbegin','<p class="small" id="b-review"><span class="chip warn">in review</span> Only people with the review link see this building.</p>'); }
   showTab('ins'); }
@@ -2020,7 +2029,7 @@ function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=lef
   if (!b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); day.adoptAll(b.det); } setTimeout(()=>buildInsides(left), 40); }
 setTimeout(()=>Promise.race([placing,new Promise(r=>setTimeout(r,6000))]).then(()=>{ if (mode!=='fly'||studySession) return; if (scenIdx>=2){ bench.build(); day.adoptAll(bench.root,{cast:false}); } const kinds=new Map(); for (const b of T.buildings) if (b.enterable && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b); buildInsides([...kinds.values()]); }), 1200); setTimeout(callPerson, 1200);
 requestAnimationFrame(frame);
-window.__twin = {get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
+window.__twin = {blocked, groundAt, WALKED, get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
 }
 </script>
 </body>
