@@ -27,3 +27,10 @@ test('the page waits for the graphics card beside the queue, not in it, and neve
   await drained(gl(() => false), {patience:20}); assert.equal(freed, 2);
   await drained(null); await drained({});
 });
+
+test('what is to be compiled is handed to the driver at once, also when no picture is drawn meanwhile', async () => {
+  const list = [thing('a'), thing('b')], s = stage(list); let made = 0, given = 0;
+  s.renderer.compileAsync = () => { made++; return new Promise(r => { const t = setInterval(() => { if (given >= made){ clearInterval(t); r(); } }, 1); }); };
+  s.renderer.getContext = () => ({flush:() => { given = made; }}); const t0 = Date.now();
+  assert.equal(await warmUp({...s, things:list, go:() => true, patience:3000}), true); assert.equal(made, 2); assert.ok(Date.now()-t0 < 2000);
+});
