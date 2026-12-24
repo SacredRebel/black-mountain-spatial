@@ -20,7 +20,7 @@ const world = new Function('kit', 'b', `const {${Object.keys(names).join(',')}} 
   const T = { buildings: [b] }, inScen = () => true, bench = { solid: off, roofed: off, has: off, surface: () => undefined, root: { visible: false } }, trunk = off, gate = { solid: off }, onDrive = off, meshAt = () => 0, ranchHas = () => true;
   const S = (x, y) => [x, -y], M = (x, z) => [x, -z], sceneFloor = () => 0, lookAt3 = { set: (...p) => p }, fwd = {}, sound = { step: none }, say = none, pose = none, visitor = { position: { set: none }, rotation: {} };
   const camera = { aspect: 1.6, position: { set: (...p) => { camera.at = p; } }, updateProjectionMatrix: none, lookAt: p => { seen = Math.atan2(camera.at[0] - p[0], camera.at[2] - p[2]); } };
-  const endPreview = none, resetInput = () => input.reset(), clearDoor = () => { nearDoor = null; }, hide = none, renderFloor = none, inspectBuilding = none, setMode = m => { mode = m; }, setStroll = none, drawAll = none;
+  const NEW = false, endPreview = none, resetInput = () => input.reset(), clearDoor = () => { nearDoor = null; }, hide = none, renderFloor = none, inspectBuilding = none, setMode = m => { mode = m; }, setStroll = none, drawAll = none;
   ${isDoor}\n${page}
   b.g = { add: none }; b.det = {}; b.plan = plan(b);
   return { get seen() { return seen; }, get inside() { return inside === b; }, get at() { return local(b, walkPos.x, walkPos.y); }, vel, keys: input.keys, press: a => input.press(a), leave: () => exitBuilding(), set mode(m) { mode = m; },
