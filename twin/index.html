@@ -344,7 +344,7 @@ import {MapControls} from 'three/addons/controls/MapControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {readStudyPack, studyPackURL} from './study-pack.mjs';
 import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
-import {characterFromHash,visitorLook,buildVisitor,poseVisitor} from './visitor.mjs';
+import {chosenCharacter,characterHash,visitorLook,visitorModel,buildVisitor,poseVisitor} from './visitor.mjs';
 import {ease,gait,stride,walk,wrap} from './walk-motion.mjs';
 import {createInput,createMover,stepMover,createRig,cycleCamera,snapRig,stepRig,feel,MODE_NAMES,TUNE} from './play/index.mjs';
 import {createSound} from './walk-sound.mjs';
@@ -374,6 +374,7 @@ import {handOff} from './handoff.mjs';
 import {buildPortals,checkPortals,before,crossed} from './portals.mjs';
 import {createRanchGate,clearOfTrees} from './ranch-gate.mjs';
 import {createWelcome} from './welcome.mjs';
+const myCard=chosenCharacter(location.hash, (()=>{ try{ return localStorage; }catch{ return null; } })());   // the visitor's own character
 const T0 = performance.now();
 {
 const $ = id => document.getElementById(id);
@@ -572,7 +573,8 @@ let shown = NATURE ? 'afternoon' : 'map';               // 'map' keeps the study
 const MAP_ON = LAYERS.filter(l=>l.on).map(l=>l.id);
 if (shown!=='map') for (const l of LAYERS) l.on = false;
 const SCN = T.scenarios.map(s=>s.id);
-const inScen = b => SCN.indexOf(b.scenario) <= scenIdx;
+let sitesOff=false, world=null;                    // world: routes, travel and the gallery (twin/world), once it has loaded
+const inScen = b => SCN.indexOf(b.scenario) <= scenIdx && !(sitesOff && b.site);
 const SITED = [];                                  // concepts on candidate sites (not twin buildings): trees, grass and the drawn ground keep off them
 let drawnLayers=0;
 function redrawOverlay(){ drawnLayers++;
@@ -1024,7 +1026,7 @@ function svc(b){
 }
 function worldsLink(b){
  const entry=worldsEntry(T,SCN[scenIdx],b.id,inside===b?'inside':mode==='walk'?'walk':'inspect');
- return entry?WORLDS_ORIGIN+'/worlds/black-mountain?'+new URLSearchParams(entry).toString()+(characterFromHash(location.hash)?location.hash:''):null;
+ return entry?WORLDS_ORIGIN+'/worlds/black-mountain?'+new URLSearchParams(entry).toString()+characterHash(myCard):null;
 }
 function inspectBuilding(b){
   if (!T.buildings.includes(b) || !inScen(b)) return;
@@ -1152,17 +1154,17 @@ function setStroll(on){
   else guide=null;
   mode=on?'guide':'walk'; for (const k of ['fly','walk','guide']) $('m-'+k).setAttribute('aria-pressed', mode===k); pads();
 }
-// the visitor's own figure in Walk: appearance only, from the Playground's #character= card; a plain neutral figure without one
-const look=visitorLook(characterFromHash(location.hash)), 
-  // without a card the visitor is still a person, not a mannequin
-  visitor=buildVisitor(THREE, look.body==='neutral'?{...look, skin:'#b97a57', hair:'#33251d', outfit:'#3f6f62', legs:'#5a4c3c', eyes:'#493525'}:look); visitor.visible=false; scene.add(visitor);
+// the visitor is the character made in Playground and Lemuria Worlds (#character= card, appearance only), everywhere: on foot, riding, gliding
+const look=visitorLook(myCard), 
+  // without a card: the person Lemuria Worlds starts with, in the same colours
+  visitor=buildVisitor(THREE, look.body==='neutral'?{...look, skin:'#b97a57', hair:'#33251d', outfit:'#176b5b', eyes:'#493525'}:look); visitor.visible=false; scene.add(visitor);
 let pose=p=>poseVisitor(visitor,p), personAsked=false;
 const readyPerson=person=>renderer.compileAsync(person,camera,scene).then(async()=>{ const maps=new Set(); person.traverse(o=>{ for (const m of [].concat(o.material||[])) for (const k in m) if (m[k]?.isTexture) maps.add(m[k]); });
   for (const t of maps){ renderer.initTexture(t); await new Promise(r=>requestAnimationFrame(r)); } return person; });
-// a real person on laptops (4.7 MB from Lemuria Worlds); phones, data savers and any failure keep the figure above
+// their real body (4.7 MB from Lemuria Worlds): ready early on laptops, on phones only once they walk or ride; data savers and any failure keep the figure above
 function callPerson(){
-  if (personAsked || welcome.mine || mobile || navigator.connection?.saveData || !globalThis.crypto?.subtle || look.body==='figure') return; personAsked=true;
-  import('./visitor-person.mjs').then(m=>m.loadPerson(THREE, look.body==='neutral'?'aarav':look.body, look.body==='neutral'?{}:look))
+  const me=visitorModel(myCard); if (personAsked || welcome.mine || !me || mobile&&mode==='fly' || navigator.connection?.saveData || !globalThis.crypto?.subtle) return; personAsked=true;
+  import('./visitor-person.mjs').then(m=>m.loadPerson(THREE, me.id, me.colors))
     .then(readyPerson)   // shaders ready and one picture uploaded per frame before the swap, so it never stalls a step
     .then(person=>{ for (const part of [...visitor.children]) part.visible=false; visitor.add(person); visitor.userData.person=person.userData.body; pose=person.userData.pose; return warmWalk(); })
     .catch(()=>{});
@@ -1385,8 +1387,9 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function veil(name, then, ms=calm?0:280){ $('fade-t').textContent=name; $('fade').classList.add('on'); setTimeout(then, ms); }
 function unveil(after=0){ setTimeout(()=>$('fade').classList.remove('on'), after); }
 addEventListener('pageshow', ()=>unveil());   // coming back with the browser's Back button
+const asMe={follow:u=>window.open(u+(u.includes('#')?'':characterHash(myCard)),'_top')};   // a followed link takes the visitor's character along; inside the game it is already there
 function walkIn(b){ if (!b || !inScen(b)) return; const name=shortName(b.model?.row?.name||b.label), own=ownInside(b);
-  if (own){ const go=()=>veil(name, ()=>handOff(window, own, {building:b.id, x:b.x, y:b.y, heading:((b.rot||0)*180/Math.PI+180)%360}).then(r=>{ if (r==='game') unveil(500); }));
+  if (own){ const go=()=>veil(name, ()=>handOff(window, own, {building:b.id, x:b.x, y:b.y, heading:((b.rot||0)*180/Math.PI+180)%360}, asMe).then(r=>{ if (r==='game') unveil(500); }));
     if (mode==='fly' && !calm){ flyTo(b.x,b.y); setTimeout(go, 900); } else go(); return; }
   if (mode==='fly' && !calm){ flyTo(b.x,b.y); setTimeout(()=>veil(name, ()=>{ enterBuilding(b); unveil(200); }, 280), 900); return; }
   veil(name, ()=>{ enterBuilding(b); unveil(200); }, calm?0:220);
@@ -1394,7 +1397,7 @@ function walkIn(b){ if (!b || !inScen(b)) return; const name=shortName(b.model?.
 // Portals: one arch per world, in its own colour, on the land by the arrival lot (data/portals.v1.json).
 let PORTALS=[], portalRoot=null, lastStep=null;
 function goPortal(p){ if (!p) return; if (p.status!=='open'){ say(p.name+' is a concept: this world does not open yet', 2600); return; }
-  veil(p.name, ()=>handOff(window, p.address+'?from=black-mountain&portal='+encodeURIComponent(p.id), {portal:p.id, x:p.x, y:p.y, heading:p.heading}).then(r=>{ if (r==='game') unveil(500); })); }
+  veil(p.name, ()=>handOff(window, p.address+'?from=black-mountain&portal='+encodeURIComponent(p.id), {portal:p.id, x:p.x, y:p.y, heading:p.heading}, asMe).then(r=>{ if (r==='game') unveil(500); })); }
 function showPortalCard(p){ closeSheet(); $('pcard').dataset.id=''; $('pcard-pic').className='pic'; $('pcard-pic').dataset.kind='portal'; $('pcard-pic').style.setProperty('--pc',p.colour); $('pcard-pic').innerHTML='';
   $('pcard-t').textContent=p.name; $('pcard-line').textContent=p.line; $('pcard-tag').hidden=false; $('pcard-tag').textContent=p.status==='open'?'Portal · a game place, not a planned building':'Concept · not open yet';
   $('pcard-walk').hidden=false; $('pcard-walk').textContent=p.status==='open'?'Step through':'Not open yet'; $('pcard-walk').onclick=()=>{ hidePlaceCard(); goPortal(p); }; $('pcard-more').hidden=true; $('pcard').hidden=false; }
@@ -1792,13 +1795,14 @@ function frame(now){
     return;
   }
   const dt=Math.min(.1,(now-last)/1000); pace+=(Math.min(2000,now-last)-pace)*.12; last=now;
+  if (world?.gallery(now)){ sharp?.stop(); return void requestAnimationFrame(frame); }
   if (mode==='fly'){
     if (flyAnim){ const t=Math.min(1,(now-flyAnim.t0)/1400), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; fly.target.lerpVectors(flyAnim.fromT,flyAnim.toT,e); camera.position.lerpVectors(flyAnim.fromC,flyAnim.toC,e); if(t>=1) flyAnim=null; }
     fly.update();
     const [mx,my]=M(camera.position.x,camera.position.z); const g=hAt(mx,my)+8; if (camera.position.y<g) camera.position.y=g;
     const d=camera.position.distanceTo(fly.target); markers.visible = d>350; markersFar.visible = false;   // M2: district names from far away; declutter() keeps them apart
     if (now-lastHere>500){ lastHere=now; drawMini(); }
-  } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); stepWalk(dt); } nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
+  } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); world?.ride(dt) || stepWalk(dt); } nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   sound.update(dt, duskV, mode!=='fly'); if (burst.visible) burstTick(dt);
   if (regions && !studySession){ const [ex,ey]=M(camera.position.x,camera.position.z); regions.update({x:ex,y:ey,z:camera.position.y}); }
   if (!studySession) groundLOD.update(camera.position, renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360)), groundCovered);
@@ -2076,10 +2080,15 @@ function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=lef
 setTimeout(()=>Promise.race([placing,new Promise(r=>setTimeout(r,6000))]).then(()=>{ if (mode!=='fly'||studySession) return; if (scenIdx>=2){ bench.build(); day.adoptAll(bench.root,{cast:false}); } const kinds=new Map(); for (const b of T.buildings) if (b.enterable && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b); buildInsides([...kinds.values()]); }), 1200); 
 // Q2: the person comes when someone reaches for Walk, or once the map has nothing else to do; never in the first seconds.
 let touched=0; for (const e of ['pointerdown','pointermove','wheel','keydown']) addEventListener(e,()=>{ touched=performance.now(); },{passive:true}); for (const e of ['pointerenter','focus','touchstart']) $('m-walk').addEventListener(e,callPerson,{once:true,passive:true});
-(function whenIdle(){ if (personAsked) return; const now=performance.now(), quiet=now>15000 && !warming && now-touched>2500 && lag<.5 && !document.hidden && (!regions||regions.stats.settled) && aerial?.state!=='loading'; if (quiet) callPerson(); else setTimeout(whenIdle,1000); })();
+(function whenIdle(){ if (personAsked || mobile) return;   // on phones: once they walk or ride
+  const now=performance.now(), quiet=now>15000 && !warming && now-touched>2500 && lag<.5 && !document.hidden && (!regions||regions.stats.settled) && aerial?.state!=='loading'; if (quiet) callPerson(); else setTimeout(whenIdle,1000); })();
 // Q2: the shaders of the first picture are made ready behind the opening picture, off to the side where the driver can, instead of in one long first frame.
 let opened=false; void Promise.race([renderer.compileAsync(scene,camera).catch(()=>{}), new Promise(r=>setTimeout(r,9000))]).then(()=>requestAnimationFrame(frame));
 window.__twin = {get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, groundLOD, get warming(){return !!warming}, get warmed(){return warmed}, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, sharp, get strong(){return strong}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
+// L70: the open world (twin/world) loads after the map is up; without it everything above works as before.
+void import('./world/index.mjs').then(m=>m.openWorld({THREE, scene, camera, renderer, S, M, T, day, visitor, still, compact:light, phone:mobile, size:[TR.width,TR.height], arrival:ARRIVAL, meshAt, groundAt, blocked, trunk, onRanch:(x,y)=>ranchHas(L,x,y), LAYERS, LMAP, L, poly, line, dot, redrawOverlay, drawMini, say, esc, play, fly, resetInput, startWalk, setMode, applyScenario, flyTo, enterBuilding, exitBuilding, ownInside, inspectBuilding, inspectSite, placed, concepts, conceptsReady, drape:drapeImg,
+  mode:()=>mode, scenario:()=>scenIdx, inside:()=>inside, yaw:()=>yaw, setYaw:v=>{yaw=syaw=v;}, walkPos:()=>walkPos, setPos:(x,y,z)=>{walkPos.x=x;walkPos.y=y;walkPos.z=z;}, pose:p=>pose(p), input:dt=>play.frame(performance.now(),dt), leaveInside:()=>exitBuilding(true), under:()=>M(fly.target.x,fly.target.z), studying:()=>!!studySession,
+  get sitesOff(){return sitesOff;}, set sitesOff(v){sitesOff=v;}, cutFlight:()=>{flyAnim=null;}, setPrompt:on=>{$('prompt').style.display=on?'block':'none';}})).then(w=>{ world=w; window.__twin.world=w; }).catch(e=>console.warn('open world:',e.message));
 }
 </script>
 </body>

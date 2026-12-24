@@ -39,5 +39,6 @@ class Lidar:
         """Heights at pack-frame metres."""
         X, Y = _utm(F['origin_lng']+np.asarray(x, float)/F['metres_per_deg_lng'], F['origin_lat']+np.asarray(y, float)/F['metres_per_deg_lat'])
         r, c = self.y1-Y-.5, X-self.x0-.5
+        if int(round(cell)) % 2 == 0: r, c = r+.5, c+.5   # an even window of pixels is centred between two of them
         if r.min() < 0 or c.min() < 0 or r.max() > self.z.shape[0]-1 or c.max() > self.z.shape[1]-1: raise ValueError('outside the lidar window')
         return ndimage.map_coordinates(self.smooth(cell), [r, c], order=1)

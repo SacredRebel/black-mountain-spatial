@@ -32,6 +32,8 @@ layer appear in `parcels.csv`.
 - **USDA NAIP** via USGS National Map — `https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer`
   (basemap of the study maps; streamed, not committed) and
   `https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer` (XYZ fallback for the world).
+- **USGS National Hydrography Dataset** High Resolution, hydrologic unit 18070101 (staged product, read 2026-12-23) — `hydrography.geojson`.
+- **USGS National Transportation Dataset / Census TIGER** (read 2026-12-23) — compared with the mapped tracks; it adds none, so nothing from it is stored.
 - FEMA NFHL, CGS seismic hazard zones, CAL FIRE FHSZ, NOAA/USFWS critical habitat, USFWS NWI,
   CalGEM and DWR well locations — all via the county services above.
 

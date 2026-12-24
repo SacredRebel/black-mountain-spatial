@@ -1,0 +1,138 @@
+{
+ "schema": "bmr-l70-terrain-check/1",
+ "pass": true,
+ "checks": {
+  "squares, level 1": {
+   "pass": true,
+   "squares": 130,
+   "bad": []
+  },
+  "seams, level 1": {
+   "pass": true,
+   "largest step between neighbours, m": 0.02
+  },
+  "spikes, level 1": {
+   "pass": true,
+   "samples over 12 m from their neighbours": 0
+  },
+  "height against 1 m lidar, level 1": {
+   "pass": true,
+   "points": 52000,
+   "rms_m": 0.204,
+   "mean_m": 0.001,
+   "p99_m": 0.8,
+   "max_m": 2.43
+  },
+  "squares, level 2": {
+   "pass": true,
+   "squares": 130,
+   "bad": []
+  },
+  "seams, level 2": {
+   "pass": true,
+   "largest step between neighbours, m": 0.02
+  },
+  "spikes, level 2": {
+   "pass": true,
+   "samples over 12 m from their neighbours": 0
+  },
+  "height against 1 m lidar, level 2": {
+   "pass": true,
+   "points": 52000,
+   "rms_m": 0.052,
+   "mean_m": -0.0,
+   "p99_m": 0.21,
+   "max_m": 1.35
+  },
+  "base mesh against 1 m lidar": {
+   "pass": true,
+   "rms_m": 0.6,
+   "mean_m": -0.06
+  },
+  "scale": {
+   "pass": true,
+   "largest distance error over up to 7.8 km, m": 2.69
+  },
+  "ranch area": {
+   "pass": true,
+   "acres on the ellipsoid": 3365.5,
+   "km2": 13.62,
+   "acres in the frame": 3366.2
+  },
+  "distant mountains": {
+   "pass": true,
+   "cells": [
+    420,
+    420
+   ]
+  },
+  "trees": {
+   "pass": true,
+   "trees": 216192,
+   "off the ground squares": 0
+  },
+  "rocks": {
+   "pass": true,
+   "rocks": 2600
+  },
+  "structures: note": "Gardens, courts and other ground records are draped on the land, so only buildings can float or be buried.",
+  "no structure floats": {
+   "pass": true,
+   "buildings": 186,
+   "worst gap under a plinth corner, m": -0.03
+  },
+  "no structure is buried": {
+   "pass": true,
+   "worst ground above a floor, m": 0.58,
+   "over 0.1 m (known: pads-on-lidar)": [
+    [
+     "b030",
+     0.27
+    ],
+    [
+     "b032",
+     0.18
+    ],
+    [
+     "b093",
+     0.51
+    ],
+    [
+     "b106",
+     0.17
+    ],
+    [
+     "b108",
+     0.58
+    ],
+    [
+     "b177",
+     0.16
+    ],
+    [
+     "b196",
+     0.16
+    ],
+    [
+     "b199",
+     0.55
+    ]
+   ]
+  },
+  "arrival points": {
+   "pass": true,
+   "points": 311,
+   "off the ranch": 0,
+   "steepest ground, %": 43
+  },
+  "routes": {
+   "pass": true,
+   "edges": 2973,
+   "junctions": 2166,
+   "cut off": 0,
+   "largest gap at a junction, m": 0.71,
+   "points off the ground squares": 0,
+   "height against the ground, p99 m": 0.21
+  }
+ }
+}
