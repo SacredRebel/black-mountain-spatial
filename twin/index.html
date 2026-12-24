@@ -365,7 +365,7 @@ import {createAerial,photoGrid,CREDIT} from './aerial.mjs';
 import {dressFor} from './dress.mjs';
 import {loadDrawings,ownerOf} from './drawings.mjs';
 import {pickNear, LAST} from './screen-size.mjs';
-import {warmUp, hiddenPicture} from './warm.mjs';
+import {warmUp, hiddenPicture, drained} from './warm.mjs';
 import {createTerrainLOD,slopePicture,readSlopes} from './terrain-lod.mjs';
 import {batchFar,HIT_LAYER} from './far-batch.mjs';
 import {landPlaces,searchPlaces,placeFromQuery,loadCommunities} from './destinations.mjs';
@@ -1786,7 +1786,7 @@ function frame(now){
   if (!studySession){ const g=hAt(...M(camera.position.x,camera.position.z)), up=Math.max(1,camera.position.y-g); if (mode==='fly'){ const n=Math.min(30,Math.max(1,up*.04)); if (Math.abs(n/camera.near-1)>.3){ camera.near=n; camera.updateProjectionMatrix(); day.touch(); } }
     aerial?.update({x:M(camera.position.x,0)[0],y:M(0,camera.position.z)[1]},up,now); land?.update(); day.update(mode==='fly'?Math.max(up*1.6,camera.position.distanceTo(fly.target)):90, now); }
   else renderer.shadowMap.needsUpdate=true;
-  conceptLOD(); modelLOD(now); syncFar(); declutter(now); portalStep(); if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); if (!opened){ opened=true; requestAnimationFrame(()=>{ $('loading').style.display='none'; }); } requestAnimationFrame(frame);
+  conceptLOD(); modelLOD(now); syncFar(); declutter(now); portalStep(); if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); if (!opened){ opened=true; void drained(renderer.getContext()).then(()=>{ $('loading').style.display='none'; }); } requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
