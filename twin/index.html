@@ -1155,7 +1155,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { keys[e.code]=false; });
 renderer.domElement.addEventListener('click', e => {
   if (mode!=='fly') sound.start();
-  if (mode!=='fly' && !mobile && !document.pointerLockElement && !noteMode){ renderer.domElement.requestPointerLock?.()?.catch?.(()=>{}); return; }
+  if (play.plainClick && mode!=='fly' && !mobile && !document.pointerLockElement && !noteMode){ renderer.domElement.requestPointerLock?.()?.catch?.(()=>{}); return; }
 });
 play.attach({surface: renderer.domElement, stick: $('joy')});
 play.onTouch=()=>{ touchy=true; };
@@ -1171,7 +1171,6 @@ function interruptWalk(){
 addEventListener('pointercancel', resetInput);
 addEventListener('blur', interruptWalk);
 document.addEventListener('visibilitychange', ()=>{ if (document.hidden) interruptWalk(); });
-document.addEventListener('pointerlockchange', ()=>{ if (!document.pointerLockElement) resetInput(); });
 
 // ------------------------------------------------------------------ picking
 const ray = new THREE.Raycaster(); ray.layers.enable(HIT_LAYER); let down=null, noteMode=false;

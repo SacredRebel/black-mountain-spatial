@@ -31,7 +31,8 @@ export function doubleTap(state, y, now, gap = TUNE.doubleTap) {
 export function createInput({ target = globalThis, accept = () => true, bind = KEYS } = {}) {
   const keys = {}, edges = new Set(), held = {}, stick = { x: 0, y: 0, id: null }, look = { dx: 0, dy: 0 }, tap = { t: -9, up: true, latch: false };
   let zoom = 0, padPrev = [], surface = null, drag = null, pinch = null, stickEl = null;
-  const api = { keys, stick, enabled: true, touched: false, onTouch: null };
+  let lockedAt = -1e9;
+  const api = { keys, stick, enabled: true, touched: false, onTouch: null, plainClick: false };   // plainClick: the last press on the surface was short and still, so it was a click and no look
   const actionsOf = code => Object.keys(bind).filter(a => bind[a].includes(code));
   target.addEventListener?.('keydown', e => { if (!accept(e)) return; if (!e.repeat) for (const a of actionsOf(e.code)) edges.add(a); keys[e.code] = true; });
   target.addEventListener?.('keyup', e => { keys[e.code] = false; });
@@ -64,16 +65,20 @@ export function createInput({ target = globalThis, accept = () => true, bind = K
         if (stick.id === null && e.clientX < innerWidth * zone) { const half = el.offsetWidth / 2 || 60; el.style.display = 'block'; el.style.left = e.clientX - half + 'px'; el.style.top = e.clientY - half + 'px'; el.style.bottom = 'auto';
           el.setPointerCapture(e.pointerId); stick.id = e.pointerId; stickMove(e); return; }
         if (drag && drag.id !== e.pointerId) { pinch = { a: drag, b: { id: e.pointerId, x: e.clientX, y: e.clientY }, d: Math.hypot(e.clientX - drag.x, e.clientY - drag.y) }; return; } }
-      if (document.pointerLockElement !== s) drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      if (document.pointerLockElement !== s) drag = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, far: 0, t: e.timeStamp };
     });
     target.addEventListener('pointermove', e => {
       if (pinch && (e.pointerId === pinch.a.id || e.pointerId === pinch.b.id)) { const p = e.pointerId === pinch.a.id ? pinch.a : pinch.b; p.x = e.clientX; p.y = e.clientY;
         const d = Math.hypot(pinch.a.x - pinch.b.x, pinch.a.y - pinch.b.y); zoom += Math.log(pinch.d / Math.max(1, d)) * 10; pinch.d = d; return; }
-      if (drag && e.pointerId === drag.id && api.enabled) { look.dx += (e.clientX - drag.x) * TUNE.lookDrag; look.dy += (e.clientY - drag.y) * TUNE.lookDrag; drag.x = e.clientX; drag.y = e.clientY; }
+      if (drag && e.buttons === 0) drag = null;   // its release was never seen
+      if (drag && e.pointerId === drag.id && api.enabled) { drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0)); look.dx += (e.clientX - drag.x) * TUNE.lookDrag; look.dy += (e.clientY - drag.y) * TUNE.lookDrag; drag.x = e.clientX; drag.y = e.clientY; }
     });
-    const up = e => { if (drag && e.pointerId === drag.id) drag = null; if (pinch && (e.pointerId === pinch.a.id || e.pointerId === pinch.b.id)) pinch = null; };
+    const up = e => { if (drag && e.pointerId === drag.id) { api.plainClick = drag.far < 6 && e.timeStamp - drag.t < 500; drag = null; } if (pinch && (e.pointerId === pinch.a.id || e.pointerId === pinch.b.id)) pinch = null; };
     target.addEventListener('pointerup', up); target.addEventListener('pointercancel', up);
-    target.addEventListener('mousemove', e => { if (api.enabled && document.pointerLockElement === s) { look.dx += e.movementX * TUNE.lookMouse; look.dy += e.movementY * TUNE.lookMouse; } });
+    // capture starts or ends: only the look starts afresh, held keys keep walking
+    document.addEventListener('pointerlockchange', e => { look.dx = look.dy = 0; drag = pinch = null; if (document.pointerLockElement === s) lockedAt = e.timeStamp; });
+    target.addEventListener('mousemove', e => { if (api.enabled && document.pointerLockElement === s && !(e.timeStamp - lockedAt < 200 && Math.hypot(e.movementX, e.movementY) > 80)) {   // some browsers send one huge jump right after capture
+      look.dx += e.movementX * TUNE.lookMouse; look.dy += e.movementY * TUNE.lookMouse; } });
     s.addEventListener('wheel', e => { if (api.enabled) zoom += Math.sign(e.deltaY); }, { passive: true });
   };
 
