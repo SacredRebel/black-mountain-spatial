@@ -2708,3 +2708,60 @@ a.btn {
     max-height: none;
   }
 }
+
+/* a phone has no foot line: the way back to the land stands in the bar, the proposal line just above it */
+.home {
+  display: none;
+}
+.arc > button {
+  touch-action: pan-y;
+}
+@media (max-width: 760px) {
+  .home {
+    display: flex;
+  }
+  .t {
+    min-width: 46px;
+    align-items: center;
+  }
+  #chip {
+    display: block;
+    left: 0;
+    right: 0;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    max-width: none;
+    padding: 5px 12px;
+    text-align: center;
+    line-height: 1.3;
+    background: rgba(6, 24, 22, 0.88);
+    z-index: 3;
+  }
+  [data-s='circle'] #chip {
+    bottom: 0;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+    background: none;
+  }
+  .s:not(.full) {
+    bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .inside {
+    bottom: 112px;
+  }
+  /* between the walking thumb on the left and the buttons on the right */
+  .prompt,
+  .extra {
+    max-width: calc(100vw - 204px);
+  }
+  .prompt {
+    white-space: normal;
+    line-height: 1.25;
+    padding: 7px 14px;
+    font-size: 15px;
+  }
+  .extra {
+    bottom: 290px;
+  }
+  .thumbs {
+    bottom: calc(190px + var(--thumbs-lift, 0px)) !important;
+  }
+}
