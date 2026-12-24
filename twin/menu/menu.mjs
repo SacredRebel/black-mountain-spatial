@@ -13,7 +13,7 @@
 //   at(id), names()                 screen points for the card's golden line and for the names on the land (part map only)
 //   drag(part,dx,dy), wheel(part,d), tap(part,x,y)   the land under the menu
 //   views, view(), setView(i)       the camera views while walking
-//   hud()                           {goal, heading, marks, act, extra} read a few times a second while walking; without heading no compass,
+//   hud()                           {goal, heading, marks, act, extra, sheet} read a few times a second while walking; without heading no compass,
 //                                   without views no View button, mini:false leaves the round map out; refit() after these change
 //   dialog()                        true while a window of the game itself is open over the world: the menu then leaves the keys alone
 //   opened(on)                      the game pauses its own input while the menu is open
@@ -128,6 +128,7 @@ ${!game.views?.length ? '' : `<div class="views" role="group" aria-label="Camera
   function compass(h, marks){ const half = 75, at = d => { const k = ((d-h+540)%360)-180; return Math.abs(k) <= half ? 50+k/half*50 : null; }, out = []; POINTS.forEach((p, i) => { const x = at(i*45); if (x !== null) out.push(`<span style="left:${x.toFixed(1)}%">${p}</span>`); }); for (const m of marks || []){ const x = at(m.at); if (x !== null) out.push(`<span class="mk${m.goal ? ' goal-mk' : ''}" style="left:${x.toFixed(1)}%">${ic(m.icon)}</span>`); } $('.compass div').innerHTML = out.join(''); $('.compass').style.setProperty('--h', (-h/half*50).toFixed(1)+'%'); }
   function hudTick(all){ if (S !== 'hud') return; if (all) shown = {}; const h = game.hud?.() || {}, g = h.goal;
     set('goal', g ? g.icon+g.name+g.line : '', () => { const b = $('.goal'); b.hidden = !g; if (g){ $('.gic').innerHTML = ic(g.icon); $('h3', b).textContent = g.name; $('p', b).textContent = g.line || ''; b.setAttribute('aria-label', `${g.name}. ${g.line || ''}. Open your journey`); } });
+    set('sheet', !!h.sheet, () => root.classList.toggle('sheet', !!h.sheet));   // a page to read lies underneath, not a land: no shade over it, and nothing to rest from
     set('band', h.heading == null, () => { $('.compass').hidden = h.heading == null; }); const hd = Math.round((h.heading || 0)*.5)*2; set('compass', hd+(h.marks || []).map(m => m.icon+Math.round(m.at/2)).join(), () => compass(hd, h.marks));
     const a = h.act; set('act', a ? a.name+by+label('use') : '', () => { const b = $('.prompt'); b.hidden = !a; if (a) b.innerHTML = `${key('use')}${ic(a.icon || 'worlds')}${esc(a.name)}`; });
     set('extra', JSON.stringify((h.extra || []).map(x => [x.name, x.on, x.live])), () => { const box = $('.extra'); box.innerHTML = (h.extra || []).map((x, i) => x.live ? `<p class="live" role="status">${esc(x.name)}</p>` : `<button type="button" class="btn" data-extra="${i}"${x.on != null ? ` aria-pressed="${!!x.on}"` : ''}>${x.icon ? ic(x.icon) : ''}${esc(x.name)}</button>`).join(''); });
