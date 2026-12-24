@@ -45,7 +45,7 @@ try{
     await step('Character, moves',async()=>{ await pick(page,'character','moves'); await look(page,'22-moves',2500); const rows=await rowsOf(); await tap(rows[2][0]); await look(page,'22-moves-sit',14000); });
     await step('Character, companion',async()=>{ await pick(page,'character','pet'); await look(page,'23-pet',2500); });
     const worlds=await (async()=>{ await pick(page,'worlds'); await settle(page,1500); return rowsOf(); })(); console.log('WORLDS '+JSON.stringify(worlds));
-    for (const [i,[id]] of worlds.entries()) await step('World '+id,async()=>{ await pick(page,'worlds',null,id); await look(page,'24-w'+i,2500); });
+    for (const [i,[id]] of worlds.entries()) await step('World '+id,async()=>{ await pick(page,'worlds',null,id); await look(page,i<5?24+i+'-w'+i:'28-w5',2500); });
     await step('the portal opens',async()=>{ await T(()=>{ void window.__twin.menu.menu.portal({name:'Sanctuary',picture:'data/menu/sanctuary.webp',wait:9000}); }); await settle(page,650); await shot(page,'29-gate'); await look(page,'29-gate-long',3200); await settle(page,7500); });
     for (const [t,n] of [['graphics','34-graphics'],['controls','35-controls'],['comfort','36-comfort'],['sound','36-sound']]) await step('Settings, '+t,async()=>{ await pick(page,'settings',t); await look(page,n,3000); });
   } else {
