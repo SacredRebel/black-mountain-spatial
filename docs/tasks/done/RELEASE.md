@@ -11,7 +11,7 @@ Everything you listed is merged, tested as a whole and works as one visit: map, 
 
 | Repository | Branch | Last commit before this report | Base (`main`) |
 |---|---|---|---|
-| lemuria-worlds | `duet/release` | 6aaebda | `5c1a3e4` |
+| lemuria-worlds | `duet/release` | 80b6ba2 | `5c1a3e4` |
 | black-mountain-spatial | `duet/release` | 6c641f2 | `dcadb6e` |
 | playground-app | `duet/release` | `main` itself, this report is the only commit, not on `main` | `11661ba` |
 | lemuria-life | none | FINISH.md lists nothing for it and nothing here needs a change there | |
