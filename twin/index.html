@@ -362,6 +362,8 @@ import {livingLayers,slopeKeyHTML,landFacts,factsHTML,registryHTML,shellMesh} fr
 import {createDaylight,HOURS} from './daylight.mjs';
 import {createNature as createLand,groundMaterial,surroundings} from './nature.mjs';
 import {createAerial,photoGrid,CREDIT} from './aerial.mjs';
+import {loadDrawings,ownerOf} from './drawings.mjs';
+import {pickNear} from './screen-size.mjs';
 import {landPlaces,searchPlaces,placeFromQuery,loadCommunities} from './destinations.mjs';
 import {buildCollection,filterCollection,districts,lineOf,thumbOf,KINDS,findByWorlds,switchFromQuery} from './collection.mjs';
 import {handOff} from './handoff.mjs';
@@ -1452,7 +1454,7 @@ function pick(){
   for (const h of hits){ let q=h.object; while (q && !q.userData.portal) q=q.parent; if (q){ if (!noteMode) showPortalCard(PORTALS.find(p=>p.id===q.userData.portal.id)); return; } if (h.object===terrain) break; }
   for (const h of hits){ if (h.object.userData.batch!==undefined && h.face){ const b=T.buildings[h.object.geometry.attributes.bidx.getX(h.face.a)]; if (!b || !inScen(b) || hideData[b.i*4]) continue;
       if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,b.id); return; } surveying()?inspectBuilding(b):showPlaceCard(b); return; }
-    if (h.object.userData.sites){ const b=h.object.userData.sites[h.instanceId]; if (!b || !inScen(b) || !h.object.visible) continue;
+    if (h.object.userData.sites||h.object.userData.of){ const u=h.object.userData, b=u.of?u.of[ownerOf(u.ranges,h.faceIndex)]:u.sites[h.instanceId]; if (!b || !inScen(b) || !h.object.visible) continue;
       if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,b.id); return; } surveying()?inspectSite(b):showPlaceCard(b); return; }
     let o=h.object; while(o && !o.userData.b && !o.userData.site && !o.userData.note && !o.userData.v && o!==terrain) o=o.parent; if (!o) continue; { let q=h.object, ok=true; while(q){ if(!q.visible){ok=false;break;} q=q.parent; } if(!ok) continue; }
     if (noteMode){ const [x,y]=M(h.point.x,h.point.z); noteMode=false; renderer.domElement.style.cursor=''; openNote(x,y,o.userData.b?.id); return; }
@@ -1772,7 +1774,7 @@ function frame(now){
   if (!studySession){ const g=hAt(...M(camera.position.x,camera.position.z)), up=Math.max(1,camera.position.y-g); if (mode==='fly'){ const n=Math.min(30,Math.max(1,up*.04)); if (Math.abs(n/camera.near-1)>.3){ camera.near=n; camera.updateProjectionMatrix(); day.touch(); } }
     aerial?.update({x:M(camera.position.x,0)[0],y:M(0,camera.position.z)[1]},up,now); land?.update(); day.update(mode==='fly'?Math.max(up*1.6,camera.position.distanceTo(fly.target)):90, now); }
   else renderer.shadowMap.needsUpdate=true;
-  modelLOD(); conceptLOD(); declutter(now); portalStep(); if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); requestAnimationFrame(frame);
+  conceptLOD(); modelLOD(now); declutter(now); portalStep(); if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
@@ -1892,8 +1894,8 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
     b.model={w,d,row,g,n,f,tag}; hide(b,true); placed.push(b); }
 }).catch(e=>console.warn('placement model missing, the block stays:',row.model,e.message))))).catch(e=>console.warn('placement list:',e.message));
 // L63-06: the rest of Mark's sacred collection on candidate sites (data/concept-sites.json, docs/master-plan/l63/site_collection_l63.mjs,
-// the SG-01 method). No 3D model yet, so each is a clean massing block of its footprint and height on a deep plinth: one instanced mesh
-// for the blocks and one for the plinths (two draws for all of them), a name tag near; its drawings and spec open from the card.
+// the SG-01 method). No finished 3D model yet, so each stands as Mark's drawing gives it (drawings.mjs) on a deep plinth: one mesh
+// for the buildings and one for the plinths (two draws for all of them), a name tag near; its drawings and spec open from the card.
 const CAT_COL={sacred_residence:'#e8d6a8', luxury_estate:'#dcc6a2', eco_village:'#cdbd92', sanctuary:'#ece6d4', wellness:'#d2e2d6', community:'#dbcab2', agriculture:'#c8d6a6', landscape_pavilion:'#bccbb3'};
 const CAT_NAME={sacred_residence:'Sacred residence', luxury_estate:'Estate', eco_village:'Village home', sanctuary:'Sanctuary', wellness:'Wellness', community:'Community', agriculture:'Agriculture', landscape_pavilion:'Landscape pavilion'};
 const STATUS='Concept · candidate site · not surveyed, not permitted';
@@ -1929,23 +1931,26 @@ function tag2(name, sub){ const size=26, c=document.createElement('canvas'), x=c
   x.font=f1; x.fillText(name,14,size*.72); x.font=f2; x.fillText(sub,14,size*1.62);
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t, depthTest:true, fog:false}));
   sp.scale.set(w/c.height*2.4,2.4,1); return sp; }   // 2.4 m tall over the roof, like the SG-01 tag
-const concepts={list:[], blocks:null, plinths:null, tags:new THREE.Group()}; scene.add(concepts.tags);
-const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json()), placing]).then(([doc])=>{
+const concepts={list:[], blocks:null, plinths:null, drawn:null, tags:new THREE.Group()}; scene.add(concepts.tags);
+// Q1: a drawing without a finished model stands here with its own walls, openings and roof (drawings.mjs); a plain block only when those files did not come.
+const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json()), loadDrawings('data/').catch(e=>{ console.warn('drawings:',e.message); return null; }), placing]).then(([doc,drawings])=>{
   const sites=doc.sites.filter(s=>!s.model_site || !placed.some(b=>b.id===s.model_site));   // SG-01: its block only when its model did not load
-  const n=sites.length, geo=new THREE.BoxGeometry(1,1,1).translate(0,.5,0), M4=new THREE.Matrix4(), Q=new THREE.Quaternion(), U=new THREE.Vector3(0,1,0), col=new THREE.Color();
-  const blocks=new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({roughness:.8, metalness:0}), n), plinths=new THREE.InstancedMesh(geo, plinthMat, n);
+  const isDrawn=s=>!!drawings?.has(s.asset_id), plain=sites.filter(s=>!isDrawn(s)), drawn=[], n=sites.length, geo=new THREE.BoxGeometry(1,1,1).translate(0,.5,0), M4=new THREE.Matrix4(), Q=new THREE.Quaternion(), U=new THREE.Vector3(0,1,0), col=new THREE.Color();
+  const blocks=new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({roughness:.8, metalness:0}), plain.length), plinths=new THREE.InstancedMesh(geo, plinthMat, n);
   blocks.castShadow=blocks.receiveShadow=plinths.receiveShadow=true;
   sites.forEach((s,i)=>{ const c=Math.cos(s.rot), sn=Math.sin(s.rot), zs=[], nu=Math.ceil(s.w/4), nv=Math.ceil(s.d/4);   // the ground every 4 m under it: the block stands on the highest, the plinth reaches below the lowest
     for (let a=0;a<=nu;a++) for (let q=0;q<=nv;q++){ const u=(a/nu-.5)*s.w, v=(q/nv-.5)*s.d; zs.push(meshAt(s.x+u*c-v*sn, s.y+u*sn+v*c)); }
     const pad=Math.max(...zs)+.05, base=Math.min(...zs), [sx,sz]=S(s.x,s.y); Q.setFromAxisAngle(U, s.rot);
     const b={id:s.id, type:'concept', label:s.name, territory:s.territory, territory_name:s.territory_name, scenario:'phase1', x:s.x, y:s.y, rot:s.rot, w:s.w, d:s.d, pad_z:pad, base_z:base, site:true, concept:s,
       model:{w:s.w, d:s.d, row:{site:{why:s.why}, model:s.asset_id+' '+s.name, footprint:[s.w,s.d], height:s.h, type:'concept', source:'the L63-06 sacred architecture collection (docs/master-plan/l63)'}}};
-    M4.compose(new THREE.Vector3(sx,pad,sz), Q, new THREE.Vector3(s.w,s.h,s.d)); blocks.setMatrixAt(i,M4); blocks.setColorAt(i, col.set(CAT_COL[s.category]||'#ddd'));
+    const pi=plain.indexOf(s); if (pi>=0){ M4.compose(new THREE.Vector3(sx,pad,sz), Q, new THREE.Vector3(s.w,s.h,s.d)); blocks.setMatrixAt(pi,M4); blocks.setColorAt(pi, col.set(CAT_COL[s.category]||'#ddd')); b.block=true; }
+    else { b.drawn={at:drawn.length, x:sx, y:pad+.06, z:sz, rot:s.rot, asset_id:s.asset_id, tris:drawings.head.buildings[s.asset_id].near[2]/3, mesh:null}; drawn.push(b); }
     M4.compose(new THREE.Vector3(sx,base-2.4,sz), Q, new THREE.Vector3(s.w+1.2,pad-base+2.4,s.d+1.2)); plinths.setMatrixAt(i,M4);   // 2.4 m into the ground: no gap on any ground
-    const t=tag2(s.name, (s.early?'Early concept · ':'')+STATUS); t.position.set(sx,pad+s.h+2+s.h*Math.max(s.w,s.d)/60,sz); /* higher over big, tall blocks, so the front edge never hides it from a walker 25 m off */ t.visible=false; concepts.tags.add(t); b.tag=t;
+    const t=tag2(s.name, 'Early concept · '+STATUS); t.position.set(sx,pad+s.h+2+s.h*Math.max(s.w,s.d)/60,sz); /* higher over big, tall blocks, so the front edge never hides it from a walker 25 m off */ t.visible=false; concepts.tags.add(t); b.tag=t;
     concepts.list.push(b); keepClear(b); });
-  blocks.userData.sites=plinths.userData.sites=concepts.list; blocks.computeBoundingSphere(); plinths.computeBoundingSphere();
-  concepts.blocks=blocks; concepts.plinths=plinths; bRoot.add(blocks, plinths); day.adoptAll(blocks); day.adoptAll(plinths,{cast:false}); day.touch(); placeTrees(); nature.refresh(); regions?.refresh();
+  blocks.userData.sites=concepts.list.filter(b=>b.block); plinths.userData.sites=concepts.list; if (plain.length) blocks.computeBoundingSphere(); plinths.computeBoundingSphere();
+  if (drawn.length){ const m=concepts.drawn=drawings.far(drawn.map(b=>b.drawn)); m.userData.of=drawn; concepts.near=b=>drawings.near(b.drawn); bRoot.add(m); day.adoptAll(m); }
+  concepts.blocks=blocks; concepts.plinths=plinths; if (plain.length) bRoot.add(blocks); bRoot.add(plinths); day.adoptAll(blocks); day.adoptAll(plinths,{cast:false}); day.touch(); placeTrees(); nature.refresh(); regions?.refresh();
 }).catch(e=>console.warn('concept sites:',e.message));
 // M2: the Places collection once every model and concept site stands
 void conceptsReady.then(()=>{ COL=buildCollection([...T.buildings,...placed.filter(b=>b.site),...concepts.list], SCN); if (!$('pcard').hidden && $('pcard').dataset.id) showPlaceCard(recordOf($('pcard').dataset.id));   // a link opened the card before the models were known
@@ -1960,7 +1965,7 @@ function openFromQuery(){ const p=new URLSearchParams(location.search), o=p.get(
   else if (o==='layers'||o==='about') openSheet(o); }
 /** Trees, grass and the drawn ground keep off a structure on a candidate site. */
 function keepClear(b){ SITED.push(b); const r=Math.max(b.w,b.d)*.71+2; for (let i=Math.floor((b.x-r)/50);i<=Math.floor((b.x+r)/50);i++) for (let j=Math.floor((b.y-r)/50);j<=Math.floor((b.y+r)/50);j++){ const k=i*1000+j; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } }
-function conceptLOD(){ if (!concepts.blocks) return; const on=inScen(concepts.list[0]); concepts.blocks.visible=concepts.plinths.visible=concepts.tags.visible=on; if (!on) return;
+function conceptLOD(){ if (!concepts.blocks) return; const on=inScen(concepts.list[0]); concepts.blocks.visible=concepts.plinths.visible=concepts.tags.visible=on; if (concepts.drawn) concepts.drawn.visible=on; if (!on) return;
   for (const b of concepts.list){ const dx=camera.position.x-b.tag.position.x, dz=camera.position.z-b.tag.position.z; b.tag.visible=dx*dx+dz*dz<260*260; } }
 // Discovery: the first time the walker reaches the lodge or a building with a placement, a burst of light, a chime and a card.
 // What was found is kept in this browser. shortcut: the list is fixed here, a placement row could carry it once there are more.
@@ -1979,11 +1984,21 @@ function discover(){ if (inside) return;
 function burstTick(dt){ burst.t+=dt; const pos=burst.geometry.attributes.position, a=pos.array, k=Math.exp(-1.1*dt);
   for (let i=0;i<BN*3;i+=3){ burstV[i]*=k; burstV[i+2]*=k; burstV[i+1]=burstV[i+1]*k-.6*dt; a[i]+=burstV[i]*dt; a[i+1]+=burstV[i+1]*dt; a[i+2]+=burstV[i+2]*dt; }
   pos.needsUpdate=true; burst.material.opacity=Math.min(1,burst.t*5)*Math.max(0,1-burst.t/4); if (burst.t>4) burst.visible=false; }
-function modelLOD(){ for (const b of placed){ const m=b.model, on=inScen(b); m.g.visible=on; if (!on) continue;
-  const d=camera.position.distanceTo(b.g.position); m.n.visible=d<160&&(m.ready||!m.row.near_on_approach); m.f.visible=!m.n.visible; m.tag.visible=d<260;
-  if (m.row.near_on_approach && !m.asked && d<320) nearModel(m); } }
+// Q1: the detailed copy goes to what is big on the screen (screen-size.mjs), for Mark's models and for the drawings alike. A weak device
+// (keepSmooth already draws fewer pixels) and data saver get it only close by. Decided ten times a second, applied at once.
+let nearAt=0; const nearList=[];
+function modelLOD(now=performance.now()){ const save=navigator.connection?.saveData, weak=light||res<.8;
+  for (const b of placed){ const m=b.model, on=inScen(b); m.g.visible=on; if (on) m.tag.visible=camera.position.distanceTo(b.g.position)<260; }
+  if (now-nearAt<100) return; nearAt=now; nearList.length=0;
+  for (const b of placed) if (inScen(b)){ const m=b.model; nearList.push({b, size:m.size??=Math.max(m.w,m.d,m.row.height||0), dist:camera.position.distanceTo(b.g.position), tris:m.tris??=trisOf(m.n), near:m.n.visible}); }
+  if (concepts.drawn?.visible) for (const b of concepts.drawn.userData.of){ const q=b.drawn; nearList.push({b, size:Math.max(b.w,b.d), dist:Math.hypot(camera.position.x-q.x,camera.position.y-q.y,camera.position.z-q.z), tris:q.tris, near:!!q.mesh?.visible}); }
+  const h=renderer.domElement.clientHeight||innerHeight, show=pickNear(nearList,{height:h, fov:camera.fov, limit:save?1e9:weak?h*.34:h*.19, budget:weak?3e5:1e6, reach:save||weak?60:90});
+  nearList.forEach((q,i)=>{ const b=q.b, on=show.has(i); if (b.drawn){ drawnNear(b,on); return; } const m=b.model, late=m.row.near_on_approach; if (late && !m.asked && (on || q.dist<(save||weak?120:320))) nearModel(m); m.n.visible=on&&(m.ready||!late); m.f.visible=!m.n.visible; }); }
+function trisOf(g){ let n=0; g.traverse(o=>{ if (o.isMesh) n+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.count??1); }); return n||6e4; }   // not here yet: about what one of them weighs
+function drawnNear(b,on){ const q=b.drawn; if (on && !q.mesh && !q.asked){ q.asked=true; concepts.near(b).then(m=>{ m.userData.site=b; m.visible=false; q.mesh=m; bRoot.add(m); day.adoptAll(m); day.touch(); }).catch(e=>{ console.warn('drawing up close:',e.message); setTimeout(()=>{ q.asked=false; },2e4); }); }
+  if (!q.mesh) return; if (q.mesh.visible!==on){ q.mesh.visible=on; concepts.drawn.userData.hide(q.at,on); day.touch(); } }
 // A large model (row.near_on_approach) sends for its detailed copy only when someone comes near; until it is here, and if it never comes, the light copy stays.
-function nearModel(m){ m.asked=true; model(m.row.file).then(g=>{ if (m.row.creation) g.traverse(o=>{ if (o.isMesh && GARDEN.has(o.material.name)) o.visible=false; }); const c=m.row.offset?offsetModel(g,m.row.offset):g.clone(); c.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; }); m.n.add(c); day.adoptAll(c); day.touch(); m.ready=true; })
+function nearModel(m){ m.asked=true; model(m.row.file).then(g=>{ if (m.row.creation) g.traverse(o=>{ if (o.isMesh && GARDEN.has(o.material.name)) o.visible=false; }); const c=m.row.offset?offsetModel(g,m.row.offset):g.clone(); c.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; }); m.n.add(c); m.tris=trisOf(m.n); day.adoptAll(c); day.touch(); m.ready=true; })
   .catch(e=>console.warn('detailed model missing, the light copy stays:',m.row.model,e.message)); }
 function modelCard(b){ const m=b.model, c=document.createElement('div'); c.className='card';
   const rows=screen(T,b,m.row,meshAt).map(([n,v,why])=>`<dt>${esc(n)}</dt><dd><span class="chip${v==='fail'?' warn':''}">${v}</span> ${esc(why)}</dd>`).join('');
@@ -1991,7 +2006,7 @@ function modelCard(b){ const m=b.model, c=document.createElement('div'); c.class
   return c; }
 // A candidate site's card: the screen, why the spot was suggested, and the walk-in in Lemuria Worlds.
 function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
-  $('b-ins').innerHTML=`<h2 data-guide-object="${esc(b.id)}">${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} · ${b.concept?esc(CAT_NAME[b.concept.category]||'')+' · ':''}${b.concept?.early?'<span class="chip">early concept</span> ':''}${STATUS}</div><div class="card"><p class="small">${esc(row.site.why)}</p>${b.concept?`<p class="small">${b.concept.w} × ${b.concept.d} m, ${b.concept.h} m high, ${b.concept.levels} level${b.concept.levels>1?'s':''}, ${b.concept.rooms} room${b.concept.rooms===1?'':'s'}. Shown as a massing block: no 3D model yet.</p>${b.concept.near&&b.concept.near!=='none'&&!/^none/.test(b.concept.near)?`<p class="small">Relates to: ${esc(b.concept.near)}.</p>`:''}`:''}<p class="small">Conceptual design study: not surveyed, engineered, georeferenced, acquired or entitled; not permit-ready.</p></div>`;
+  $('b-ins').innerHTML=`<h2 data-guide-object="${esc(b.id)}">${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} · ${b.concept?esc(CAT_NAME[b.concept.category]||'')+' · ':''}${b.concept?'<span class="chip">early concept</span> ':''}${STATUS}</div><div class="card"><p class="small">${esc(row.site.why)}</p>${b.concept?`<p class="small">${b.concept.w} × ${b.concept.d} m, ${b.concept.h} m high, ${b.concept.levels} level${b.concept.levels>1?'s':''}, ${b.concept.rooms} room${b.concept.rooms===1?'':'s'}. ${b.drawn?'Shown from Mark\'s drawing: its walls, openings and roof. No finished 3D model yet.':'Shown as a massing block: no 3D model yet.'}</p>${b.concept.near&&b.concept.near!=='none'&&!/^none/.test(b.concept.near)?`<p class="small">Relates to: ${esc(b.concept.near)}.</p>`:''}`:''}<p class="small">Conceptual design study: not surveyed, engineered, georeferenced, acquired or entitled; not permit-ready.</p></div>`;
   $('b-ins').append(modelCard(b));
   if (b.concept){ const d=document.createElement('div'), f='../docs/master-plan/l63/'+b.concept.folder+'/'; d.className='card';
     d.innerHTML=`<h3>Mark's drawings and spec</h3><p class="small">${[['A-100.svg','Plans, section, elevation'],['A-500.svg','Materials, structure, reviews'],['spec-l63.json','Spec'],['plan-l63.dxf','Plan DXF']].map(([n,t])=>`<a class="btn" target="_blank" rel="noopener" href="${esc(f+n)}">${t}</a>`).join(' ')}</p>`; $('b-ins').append(d); }
