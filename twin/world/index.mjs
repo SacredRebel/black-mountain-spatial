@@ -91,12 +91,14 @@ export async function openWorld(c){
 
   // ---- gallery ---------------------------------------------------------------------------------------------------------------------------------------------
   async function openGallery(id){ try { if (!gallery){ const [m, d] = await Promise.all([import('./gallery.mjs'), read('open-world-gallery.json')]); gallery = m.createGallery({...pick(c, ['THREE', 'camera', 'renderer', 'day', 'input', 'resetInput', 'mode', 'play']), exhibit(){}}, d); gallery.data = d; } travelSafe(); gallery.enter(id); setLevel('gallery', null); } catch (e){ c.say('The gallery could not open.'); console.warn('gallery:', e.message); } }
+  /** The map opens over the land, so the gallery is left first; you stand where you stood. */
+  function quitGallery(){ if (!gallery?.open) return; gallery.leave(); setLevel('ranch', null); }
   function closeGallery(){ gallery?.leave(); goLevel({level:'ranch', id:null}); }
   function galleryList(){ const d = gallery.data.designs, i = (d.findIndex(x => x.id === gallery.near?.id)+1)%d.length; gallery.enter(d[i].id); }
 
   setInterval(() => { if (!document.hidden && !c.studying()) tick(); }, 250);
   syncView(); const idle = globalThis.requestIdleCallback || (f => setTimeout(f, 1200)); idle(() => { if (!c.compact) void loadLand(); }, {timeout:6000});
   if (new URLSearchParams(location.search).get('from') === 'globe') descend();
-  return {clear, placeName:id => byId.get(id)?.name, nextDesign:galleryList, ride:dt => travel.step(dt), gallery:now => { drawRocks(now); return gallery?.frame(now) || false; }, travel, net, grid, places:data.places, choose, plan, takeMe, guide, arrive, above, goInside, setView, openGallery, closeGallery, goLevel, loadLand, get view(){ return view; }, get route(){ return route; }, get level(){ return level; }, get progress(){ return progress; }, get exhibits(){ return gallery; }, set profile(v){ if (PROFILES[v]) profile = v; }, set pace(v){ pace = v; }};
+  return {clear, placeName:id => byId.get(id)?.name, nextDesign:galleryList, ride:dt => travel.step(dt), gallery:(now, rest) => { drawRocks(now); return !rest && gallery?.frame(now) || false; }, travel, net, grid, places:data.places, choose, plan, takeMe, guide, arrive, above, goInside, setView, openGallery, closeGallery, quitGallery, goLevel, loadLand, get view(){ return view; }, get route(){ return route; }, get level(){ return level; }, get progress(){ return progress; }, get exhibits(){ return gallery; }, set profile(v){ if (PROFILES[v]) profile = v; }, set pace(v){ pace = v; }};
 }
 const pick = (o, keys) => Object.fromEntries(keys.map(k => [k, o[k]]));

@@ -1481,7 +1481,7 @@ function frame(now){
     return;
   }
   const dt=Math.min(.1,(now-last)/1000); if (!atRest) pace+=(Math.min(2000,now-last)-pace)*.12; last=now;   // a frame that drew nothing says nothing about how long a picture takes
-  if (world?.gallery(now)){ sharp?.stop(); return void requestAnimationFrame(frame); }
+  if (world?.gallery(now, !!menu?.menu.open)){ menu?.gallery(now); sharp?.stop(); return void requestAnimationFrame(frame); }
   if (menu && welcome.playing && menu.part!=='none') menu.menu.show('none'); else if (menu?.part==='none' && !welcome.playing) menu.walk();
   if (menu?.covers(now,dt)){ sound.update(dt, duskV, false); return void requestAnimationFrame(frame); }   // the start picture or the person is on the screen: the land rests
   const sky=!!menu?.sky, air=mode==='fly'||sky;   // from above: the first view, or the new menu's map while the walk waits
