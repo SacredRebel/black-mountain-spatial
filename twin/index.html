@@ -46,7 +46,7 @@ h2{font-size:15px;margin:0 0 6px;font-weight:700}
 .reading table.m,.reading .kv{font-size:14px}.reading a{color:var(--gold)}.reading ol{margin:4px 0;padding-left:20px}.reading ol li{margin:5px 0}.reading .explore,.reading .back,.reading .links{margin:8px 0}
 </style>
 <script>if(new URLSearchParams(location.search).get('menu')==='new')document.documentElement.classList.add('menu-new')</script>
-<script type="module">if(document.documentElement.classList.contains('menu-new'))(window.__menuUp=import('./menu-map.mjs').then(m=>m.openMenu())).catch(e=>{ console.warn('new menu:',e.message); document.documentElement.classList.remove('menu-new'); });</script>
+<script type="module">if(document.documentElement.classList.contains('menu-new'))(window.__menuUp=import('./menu-map.mjs').then(m=>m.openMenu())).catch(e=>{ console.warn('new menu:',e.message); const u=new URL(location.href); u.searchParams.delete('menu'); location.replace(u); });   // the menu could not come: the map as it was</script>
 <canvas id="gl" aria-label="3D view of Black Mountain Ranch"></canvas>
 
 <style>
@@ -2157,7 +2157,7 @@ if (NEW) void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions}
       try{ const person=me&&await import('./visitor-person.mjs').then(m=>m.loadPerson(THREE,me.id,me.colors)).then(readyPerson); personAsked=true; myCard=card; try{ localStorage.setItem('bmr-character-v1',JSON.stringify(card)); }catch(e){} wearPerson(person||null); return true; }catch(e){ console.warn('look:',e.message); return false; } },
     moves:async()=>{ const p=visitor.userData.other; if (!p) return null; if (!movers.has(p)) movers.set(p, import('./moves.mjs').then(m=>m.createMoves(THREE, p, /ananya|feminine/.test(p.userData.body)?'lemurian-linen-feminine':'lemurian-linen-masculine'))); return movers.get(p); }});
   menu=up; window.__twin.menu=up; if (shownFirst) up.ready(); const last=askedEarly.pop(); last?.(up);
-}).catch(e=>{ console.warn('new menu:',e.message); document.documentElement.classList.remove('menu-new'); });
+}).catch(e=>{ console.warn('new menu:',e.message); const u=new URL(location.href); u.searchParams.delete('menu'); location.replace(u); });   // the menu could not come: the map as it was
 }
 </script>
 </body>
