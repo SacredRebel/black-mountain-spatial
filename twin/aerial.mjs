@@ -45,7 +45,7 @@ export function createAerial({renderer, uniforms, frame, width, height, phone, r
     get state(){ return state; }, get canvas(){ return on&&state==='on'?canvas:null; }, get stats(){ return {state, held:held.size, loading:busy.size, slots, around:ringReady}; },
     pixel(x,y,o){ if (!on||state!=='on') return false; const {pixels:d,w,h}=small, k=(Math.max(0,Math.min(h-1,((height-y)/height*h)|0))*w+Math.max(0,Math.min(w-1,(x/width*w)|0)))*4, l=v=>(v/255)**2.2; o.r=l(d[k])*.55; o.g=l(d[k+1])*.53; o.b=l(d[k+2])*.46; return true; },
     /** Room for more squares of the closest photograph, for a device that has the speed for them. What is there stays. */
-    grow(n){ if (n<=slots) return; let more; try{ more=new Uint8Array(px*px*4*n); }catch(e){ return; } more.set(data); const old=near; data=more; slots=n; near=make(data,n,renderer.capabilities.getMaxAnisotropy()); uniforms.photoNear.value=near; old.dispose(); },
+    grow(n){ if (n<=slots) return; let more; try{ more=new Uint8Array(px*px*4*n); }catch(e){ return; } more.set(data); const old=near; data=more; slots=n; near=make(data,n,renderer.capabilities.getMaxAnisotropy()); renderer.initTexture(near); /* whole, before a single new square is added to it */ uniforms.photoNear.value=near; old.dispose(); },
     set(v){ on=v; if (v && (state==='off'||state==='unavailable')) void start(); else say(state); },
     update(eye, up, now){ if (!on || state!=='on' || now-last<400 || fails>6 || up>(phone?500:1500)) return; last=now;
       const want=planPhotos(eye,width,height,slots,new Set(held.keys())), keep=new Set(want.map(p=>p.k)), used=new Set([...held.values(),...busy.values()]);
