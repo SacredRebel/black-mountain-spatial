@@ -32,7 +32,7 @@ export async function warmUp({renderer, scene, camera, things, own, go, slice=60
   while (i<queue.length){ if (!go()) return false; const some=queue.slice(i,i+n); i+=some.length;
     // compiled off to the side first, where the driver can, however long that takes; the draw below then only has to pick the result up.
     // Drawing sooner would make the page wait for the driver, which is the freeze this is here to avoid.
-    if (i<=first.length+n) { await Promise.race([Promise.all(some.map(o=>renderer.compileAsync(o,camera,scene).catch(()=>{}))), new Promise(r=>setTimeout(r,patience))]); if (!go()) return false; }
+    if (i<=first.length+n) { const made=some.map(o=>renderer.compileAsync(o,camera,scene).catch(()=>{})); renderer.getContext?.()?.flush?.(); await Promise.race([Promise.all(made), new Promise(r=>setTimeout(r,patience))]); if (!go()) return false; }
     const undo=[], t0=now();
     for (const o of some){ const mask=o.layers.mask, culled=o.frustumCulled, count=o.count, visible=o.visible; o.layers.set(LAYER); o.frustumCulled=false; o.visible=true; if (o.isInstancedMesh&&!count) o.count=1;
       undo.push(()=>{ o.layers.mask=mask; o.frustumCulled=culled; o.visible=visible; if (o.isInstancedMesh) o.count=count; });

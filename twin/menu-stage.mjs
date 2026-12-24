@@ -3,7 +3,7 @@
 // and four thin planes are drawn, so this costs a small part of an ordinary picture, on every device.
 import {ring} from './menu/geometry.mjs';
 
-const LAYER = 11, FOV = 30, TAN = Math.tan(FOV*Math.PI/360), GOLD = '#ecd08f';
+const LAYER = 11, FOV = 30, TAN = Math.tan(FOV*Math.PI/360), GOLD = '#ecd08f', FACE = 2;   // the sun on the person is twice as strong as on the land, as a lamp beside a portrait
 /** Where the person stands on the screen: middle and feet as parts of the screen, height as part of its height. Same places as the approved pictures. */
 export const PLACES = {circle:[[.225, .945, .7], [.5, .6, .5]], character:[[.675, .915, .745], [.5, .49, .44]], settings:[[.79, .88, .62], [.5, .49, .41]]};
 /** How far the camera stands, how high above the feet, and how far to the side, so that someone `tall` metres high stands on [x, y, h]. */
@@ -51,9 +51,9 @@ export function createStage(host){ const {THREE, renderer, scene, camera:cam, da
       const y = at[1]+(visitor.userData.tall || 1.78)*.56, bx = -Math.sin(face)*.75, bz = -Math.cos(face)*.75; halo.position.set(at[0]+bx, y, at[2]+bz); rim.position.copy(halo.position); for (const [o, k] of [[halo, 1], [rim, -.7]]){ o.rotation.set(0, face, 0); o.rotateZ(host.still ? 0 : now/1000*k*.02); o.material.opacity = gold && part !== 'settings' ? .85*faded : 0; o.visible = o.material.opacity > 0; }
       const lean = -Math.PI/2+Math.max(0, .2-s.up/s.d); for (const o of [base, shade]) o.rotation.set(lean, face, 0, 'YXZ');   // on a tall screen the eye is low: the ring leans up a little, so it still reads as a ring
       base.position.set(at[0], at[1]+.012, at[2]); base.material.opacity = gold ? .9*faded : 0; base.visible = gold; shade.position.set(at[0], at[1]+.01, at[2]);
-      const auto = renderer.autoClear, fog = scene.fog, bg = scene.background; only.projectionMatrix.copy(cam.projectionMatrix); only.projectionMatrixInverse.copy(cam.projectionMatrixInverse); only.matrixWorld.copy(cam.matrixWorld); only.matrix.copy(cam.matrixWorld); only.matrixWorldAutoUpdate = false; only.matrixWorldInverse.copy(cam.matrixWorldInverse);
-      try{ renderer.autoClear = false; renderer.setRenderTarget(null); renderer.clear(); quad.mesh.material = quad.show; quad.show.uniforms.t.value = wide.texture; renderer.render(quad.scene, quad.cam); renderer.render(own, only); scene.background = null; renderer.render(scene, only); }
-      finally{ renderer.autoClear = auto; scene.background = bg; scene.fog = fog; for (const o of parts) o.receiveShadow = true; for (const o of lit) o.layers.disable(LAYER); visitor.visible = was.visible; visitor.position.copy(was.p); visitor.rotation.set(was.x, was.y, was.z); }
+      const suns = day.csm?.lights || [], bright = suns.map(l => l.intensity), auto = renderer.autoClear, fog = scene.fog, bg = scene.background; only.projectionMatrix.copy(cam.projectionMatrix); only.projectionMatrixInverse.copy(cam.projectionMatrixInverse); only.matrixWorld.copy(cam.matrixWorld); only.matrix.copy(cam.matrixWorld); only.matrixWorldAutoUpdate = false; only.matrixWorldInverse.copy(cam.matrixWorldInverse);
+      try{ renderer.autoClear = false; renderer.setRenderTarget(null); renderer.clear(); quad.mesh.material = quad.show; quad.show.uniforms.t.value = wide.texture; renderer.render(quad.scene, quad.cam); renderer.render(own, only); scene.background = null; for (const l of suns) l.intensity *= FACE; renderer.render(scene, only); }
+      finally{ suns.forEach((l, i) => { l.intensity = bright[i]; }); renderer.autoClear = auto; scene.background = bg; scene.fog = fog; for (const o of parts) o.receiveShadow = true; for (const o of lit) o.layers.disable(LAYER); visitor.visible = was.visible; visitor.position.copy(was.p); visitor.rotation.set(was.x, was.y, was.z); }
       return true; },
     leave(){ faded = 0; mark = ''; turning = null; } };
 }
