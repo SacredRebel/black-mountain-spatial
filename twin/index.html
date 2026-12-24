@@ -362,6 +362,7 @@ import {livingLayers,slopeKeyHTML,landFacts,factsHTML,registryHTML,shellMesh} fr
 import {createDaylight,HOURS} from './daylight.mjs';
 import {createNature as createLand,groundMaterial,surroundings} from './nature.mjs';
 import {createAerial,photoGrid,CREDIT} from './aerial.mjs';
+import {dressFor} from './dress.mjs';
 import {loadDrawings,ownerOf} from './drawings.mjs';
 import {pickNear} from './screen-size.mjs';
 import {warmUp, hiddenPicture} from './warm.mjs';
@@ -1922,7 +1923,7 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+2.6;
-    g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); { const st=steps(w+1.2,d+1.2,b.pad_z-b.base_z); if (st) g.add(st); } b.g.add(g); day.adoptAll(g); day.touch();   // near, far and plinth: lit by the day once, not once per cascade
+    g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); { const st=steps(w+1.2,d+1.2,b.pad_z-b.base_z); if (st) g.add(st); } const skin=dressFor(THREE,row,near,far); if (skin){ skin.rotation.y=n.rotation.y; g.add(skin); }   // the stages behind the gate (dress.mjs) b.g.add(g); day.adoptAll(g); day.touch();   // near, far and plinth: lit by the day once, not once per cascade
     b.model={w,d,row,g,n,f,tag}; hide(b,true); placed.push(b); }
 }).catch(e=>console.warn('placement model missing, the block stays:',row.model,e.message))))).catch(e=>console.warn('placement list:',e.message));
 // L63-06: the rest of Mark's sacred collection on candidate sites (data/concept-sites.json, docs/master-plan/l63/site_collection_l63.mjs,
