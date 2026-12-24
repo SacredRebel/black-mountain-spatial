@@ -957,7 +957,7 @@ function applyScenario(i){
   if (i!==scenIdx){
     resetInput(); clearDoor();
     if (inside && SCN.indexOf(inside.scenario)>i) exitBuilding();
-    $('b-ins').innerHTML = '<p class="small">Scenario changed. Select a visible building or the ground to inspect it.</p>';
+    $('b-ins').innerHTML = NEW ? '<p class="small">Everything on this land can be asked: what it is, how large, and where that was read.</p>' : '<p class="small">Scenario changed. Select a visible building or the ground to inspect it.</p>';
   }
   scenIdx = i;
   if (inside && !inScen(inside)) exitBuilding();
@@ -1562,7 +1562,7 @@ function enterBuilding(b){
   const [x,y]=beside(b, door, b.round?-2:-1.2);
   inside=b; floorN=0; walkPos={x, y, z:b.pad_z+.2};
   if (mode==='fly') setMode('walk'); else mode==='guide' && setMode('walk');
-  renderFloor(); inspectBuilding(b); $('right').classList.add('collapsed');
+  renderFloor(); if (NEW) return; inspectBuilding(b); $('right').classList.add('collapsed');
 }
 function exitBuilding(silent){
   if (!inside) return; const b=inside; inside=null; floorN=0; $('floor').style.display='none';
@@ -2052,8 +2052,9 @@ function openFromQuery(){ const p=new URLSearchParams(location.search), o=p.get(
   else if (o==='layers'||o==='about') openSheet(o); }
 /** Trees, grass and the drawn ground keep off a structure on a candidate site. */
 function keepClear(b){ SITED.push(b); const r=Math.max(b.w,b.d)*.71+2; for (let i=Math.floor((b.x-r)/50);i<=Math.floor((b.x+r)/50);i++) for (let j=Math.floor((b.y-r)/50);j<=Math.floor((b.y+r)/50);j++){ const k=i*1000+j; (gradeCells.get(k)||gradeCells.set(k,[]).get(k)).push(b); } }
+const signFrom=NEW ? 45*45 : 0;   // close by, the arrival title names the place and says that it is a concept
 function conceptLOD(){ if (!concepts.blocks) return; const on=inScen(concepts.list[0]); concepts.blocks.visible=concepts.plinths.visible=concepts.tags.visible=on; if (concepts.drawn) concepts.drawn.visible=on; if (!on){ for (const b of concepts.drawn?.userData.of||[]) drawnNear(b,false); return; }   // a detailed drawing goes with the rest
-  for (const b of concepts.list){ const dx=camera.position.x-b.tag.position.x, dz=camera.position.z-b.tag.position.z; b.tag.visible=!menu?.sky && dx*dx+dz*dz<260*260; } }
+  for (const b of concepts.list){ const dx=camera.position.x-b.tag.position.x, dz=camera.position.z-b.tag.position.z; b.tag.visible=!menu?.sky && dx*dx+dz*dz<260*260 && dx*dx+dz*dz>signFrom; } }
 // Discovery: the first time the walker reaches the lodge or a building with a placement, a burst of light, a chime and a card.
 // What was found is kept in this browser. shortcut: the list is fixed here, a placement row could carry it once there are more.
 const found=(()=>{try{return new Set([].concat(JSON.parse(localStorage.getItem('twin.found')||'[]')));}catch(e){return new Set();}})(), BN=90, burstV=new Float32Array(BN*3);
@@ -2080,7 +2081,7 @@ function syncFar(){ if (!farBatch) return; let any=false; placed.forEach((b,i)=>
 // (keepSmooth already draws fewer pixels) and data saver get it only close by. Decided ten times a second, applied at once.
 let nearAt=0; const nearList=[];
 function modelLOD(now=performance.now()){ const save=navigator.connection?.saveData, weak=light||res<.8;
-  for (const b of placed){ const m=b.model, on=inScen(b); m.g.visible=on; if (on) m.tag.visible=!menu?.sky && camera.position.distanceTo(b.g.position)<260; }
+  for (const b of placed){ const m=b.model, on=inScen(b); m.g.visible=on; if (on){ const far=camera.position.distanceToSquared(b.g.position); m.tag.visible=!menu?.sky && far<260*260 && far>signFrom; } }
   if (now-nearAt<100) return; nearAt=now; nearList.length=0;
   for (const b of placed) if (inScen(b)){ const m=b.model; nearList.push({b, size:m.size??=Math.max(m.w,m.d,m.row.height||0), dist:camera.position.distanceTo(b.g.position), tris:m.tris??=trisOf(m.n), near:m.n.visible}); }
   if (concepts.drawn?.visible) for (const b of concepts.drawn.userData.of){ const q=b.drawn; nearList.push({b, size:Math.max(b.w,b.d), dist:Math.hypot(camera.position.x-q.x,camera.position.y-q.y,camera.position.z-q.z), tris:q.tris, near:!!q.mesh?.visible}); }

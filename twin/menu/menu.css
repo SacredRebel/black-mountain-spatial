@@ -2625,3 +2625,45 @@ a.btn {
     min-height: 44px;
   }
 }
+@media (max-width: 760px) {
+  .s.map {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .s.map > * {
+    flex: none;
+  }
+  .s.map .list {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: auto;
+    scroll-padding: 4px 0 24px;
+    padding-bottom: 24px;
+    mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+  }
+  .s.map .sub {
+    gap: 11px;
+    justify-content: space-between;
+  }
+  .s.map .two {
+    gap: 11px;
+    margin-left: 0;
+  }
+  .card .nums {
+    gap: 14px;
+    margin: 8px 0 6px;
+  }
+  .card .nums b {
+    font-size: 19px;
+    white-space: nowrap;
+  }
+  .card .nums span {
+    font-size: 12px;
+  }
+  .card .hd:has(.nums) img,
+  .card .hd:has(.nums) .nopic {
+    width: 64px;
+    height: 56px;
+  }
+}
