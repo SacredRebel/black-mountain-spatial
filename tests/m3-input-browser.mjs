@@ -1,0 +1,44 @@
+// M3 in real Edge: node tests/m3-input-browser.mjs   (environment: see m3-walk-kit.mjs). A drag looks, a click captures, and letting go stands still.
+import { open, meadow } from './m3-walk-kit.mjs';
+const only = process.argv[2]?.split(','), rows = []; let bad = 0;
+const say = (name, ok, text) => { rows.push([name, ok, text]); if (!ok) bad++; console.log(ok ? 'ok  ' : 'FAIL', name, '|', text); };
+const LIMIT = 300;   // ms from letting go to standing still
+
+async function run(options, checks) {
+  const { page, map, errors, close } = await open(options), k = page.keyboard, wait = ms => page.waitForTimeout(ms);
+  try {
+    const spot = await meadow(map); await map.evaluate(() => { addEventListener('keyup', e => { if (e.code === 'KeyW') window.__up = performance.now(); }, true);
+      const track = () => { const p = __twin.walkPos, now = performance.now(), q = window.__was; if (q && Math.hypot(p.x - q[0], p.y - q[1]) > .0015) window.__moved = now; window.__was = [p.x, p.y]; (window.__trail ||= []).push([now, p.x, p.y]); if (window.__trail.length > 900) window.__trail.shift(); requestAnimationFrame(track); }; track(); });
+    const stand = async () => { for (const key of ['KeyW', 'ShiftLeft']) await k.up(key); await map.evaluate(([x, y]) => { window.__pad = null; const t = __twin; t.setStroll(false); if (t.menu.menu.open) t.menu.menu.show('hud'); t.startWalk(x, y, 0); window.__up = null; }, spot); await wait(450); };
+    /** Time and way from letting go to standing still, watched for 1.2 s. */
+    const stops = async (since) => { await wait(1200); return map.evaluate(since => { const up = since ?? window.__up, t = window.__trail, a = t.find(r => r[0] >= up) || t.at(-1), b = t.at(-1); return { ms: Math.max(0, Math.round((window.__moved || 0) - up)), m: +Math.hypot(b[1] - a[1], b[2] - a[2]).toFixed(3) }; }, since); };
+    const now = () => map.evaluate(() => performance.now()), held = s => say(s.name, s.r.ms <= LIMIT, `still after ${s.r.ms} ms, ${s.r.m} m`);
+    for (const [name, f] of Object.entries(checks)) { if (only && !only.includes(name)) continue; await stand(); try { const r = await f({ page, map, k, wait, now, stops, spot }); if (r) held({ name, r }); } catch (e) { say(name, false, e.message.split('\n')[0]); } }
+    if (errors.length) say('page errors', false, errors.slice(0, 3).join(' / '));
+  } finally { await close(); }
+}
+const facing = map => map.evaluate(() => { const v = __twin.camera.getWorldDirection(new (__twin.camera.position.constructor)()); return Math.atan2(-v.x, -v.z) * 180 / Math.PI; }), locked = map => map.evaluate(() => !!document.pointerLockElement);
+
+await run({}, {
+  async drag({ page, map, wait }) { const a = await facing(map); await page.mouse.move(700, 300); await page.mouse.down(); await page.mouse.move(500, 300, { steps: 8 }); await page.mouse.up(); await wait(400); const b = await facing(map); say('drag', Math.abs(b - a) > 20 && !await locked(map), `turned ${(b - a).toFixed(0)}°, captured: ${await locked(map)}`); },
+  async click({ page, map, k, wait }) { await page.mouse.click(700, 300); await wait(400); const on = await locked(map); await k.down('KeyW'); await wait(500); await map.evaluate(() => document.exitPointerLock()); await wait(120); const a = await map.evaluate(() => ({ ...__twin.walkPos })); await wait(400); const b = await map.evaluate(() => ({ ...__twin.walkPos })), m = Math.hypot(a.x - b.x, a.y - b.y); say('click', on && m > .4, `captured: ${on}; W held while capture ends: ${m.toFixed(2)} m further in 0.4 s`); },
+  async plain({ k, wait, stops }) { await k.down('KeyW'); await wait(900); await k.up('KeyW'); return stops(); },
+  async sprint({ k, wait, stops }) { await k.down('ShiftLeft'); await k.down('KeyW'); await wait(1200); await k.up('KeyW'); return stops(); },
+  async doubletap({ k, wait, stops }) { await k.down('KeyW'); await wait(80); await k.up('KeyW'); await wait(80); await k.down('KeyW'); await wait(1200); await k.up('KeyW'); return stops(); },
+  async tapsAfterSprint({ map, k, wait, stops }) { await k.down('ShiftLeft'); await k.down('KeyW'); await wait(60); await k.up('KeyW'); await wait(60); await k.down('KeyW'); await k.up('ShiftLeft'); await wait(700); const v = await map.evaluate(() => { const t = window.__trail, a = t.at(-20), b = t.at(-1); return Math.hypot(b[1] - a[1], b[2] - a[2]) / (b[0] - a[0]) * 1000; }); await k.up('KeyW'); say('shift let go', v < 2.2, `${v.toFixed(1)} m/s after Shift was let go`); return stops(); },
+  async card({ map, k, wait, stops }) { await k.down('KeyW'); await wait(500); await map.evaluate(() => __twin.menu.menu.show('map')); await wait(300); await k.up('KeyW'); await wait(200); await map.evaluate(() => { __twin.menu.menu.show('hud'); window.__up = performance.now(); }); return stops(); },
+  async cardWhileHeld({ map, k, wait, stops }) { await k.down('KeyW'); await wait(400); await map.evaluate(() => __twin.menu.menu.show('settings')); await wait(300); await k.down('KeyW'); await map.evaluate(() => __twin.menu.menu.show('hud')); await wait(200); await k.down('KeyW'); await wait(300); await k.up('KeyW'); return stops(); },
+  async talk({ map, k, wait, now, stops }) { await k.down('KeyW'); await wait(400); await map.evaluate(() => __twin.menu.menu.talk({ name: 'Guide', text: 'Hello', answers: [{ name: 'Bye', run() {} }] })); const t = await now(); await wait(100); await k.up('KeyW'); const r = await stops(t); await map.evaluate(() => __twin.menu.menu.show('hud')); await k.press('Escape'); return r; },
+  async veil({ map, k, wait, stops }) { await k.down('KeyW'); await wait(400); await map.evaluate(() => __twin.menu.veil('A door', () => setTimeout(() => __twin.menu.unveil(), 0))); await wait(120); await k.up('KeyW'); return stops(); },
+  async field({ map, k, wait, now, stops }) { await k.down('KeyW'); await wait(400); await map.evaluate(() => { const i = document.createElement('input'); i.id = 'typing'; i.style.cssText = 'position:fixed;top:0;left:0'; document.body.append(i); i.focus(); }); const t = await now(); const r = await stops(t); await k.up('KeyW'); await map.evaluate(() => document.getElementById('typing').remove()); return r; },
+  async stroll({ map, k, wait, stops }) { await map.evaluate(() => { const p = __twin.T.walk_route.p[3]; __twin.startWalk(p[0], p[1], 0); __twin.setStroll(true); }); await wait(700); await k.down('KeyW'); await wait(300); await k.up('KeyW'); return stops(); },
+  async strollCard({ map, k, wait, now, stops }) { await map.evaluate(() => { const p = __twin.T.walk_route.p[3]; __twin.startWalk(p[0], p[1], 0); __twin.setStroll(true); }); await wait(500); await map.evaluate(() => __twin.menu.menu.talk({ name: 'Guide', text: 'Hello', answers: [{ name: 'Bye', run() {} }] })); const t = await now(); const r = await stops(t); await k.press('Escape'); return r; },
+  async padAtRest({ map, now, stops }) { await map.evaluate(() => { window.__pad = { connected: true, mapping: 'standard', axes: [.12, -.2, .1, .15], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) }; }); return stops(await now()); },
+  async oddDevice({ map, now, stops }) { await map.evaluate(() => { window.__pad = { connected: true, mapping: '', axes: [-1, -1, 0, 0, 0, 0, 0, 0, 0, 3.28], buttons: [] }; }); return stops(await now()); },
+  async padWithCard({ map, now, stops }) { await map.evaluate(() => { window.__pad = { connected: true, mapping: 'standard', axes: [0, -.5, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) }; __twin.menu.menu.talk({ name: 'Guide', text: 'Hello', answers: [{ name: 'Bye', run() {} }] }); }); const r = await stops(await now()); await map.evaluate(() => { window.__pad = null; }); return r; },
+});
+await run({ framed: true }, {
+  async frameFocus({ page, map, k, wait, now, stops }) { await page.mouse.click(700, 300); await map.evaluate(() => document.exitPointerLock()); await k.down('KeyW'); await wait(500); await map.evaluate(() => addEventListener('blur', () => { window.__left = performance.now(); }, { once: true })); await page.evaluate(() => { document.getElementById('map').blur(); document.getElementById('own').focus(); }); const t = await map.evaluate(() => window.__left); await k.up('KeyW'); return stops(t); },
+  async frameHidden({ page, map, k, wait, now, stops }) { await page.mouse.click(700, 300); await map.evaluate(() => document.exitPointerLock()); await k.down('KeyW'); await wait(500); await page.evaluate(() => { document.getElementById('map').style.display = 'none'; }); await wait(200); await page.evaluate(() => document.getElementById('own').focus()); await k.up('KeyW'); await wait(100); await page.evaluate(() => { document.getElementById('map').style.display = ''; }); await wait(60); return stops(await now()); },
+});
+console.log(`${rows.length - bad} of ${rows.length} pass`); process.exitCode = bad ? 1 : 0;

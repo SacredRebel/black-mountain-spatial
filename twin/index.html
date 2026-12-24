@@ -1170,6 +1170,7 @@ function interruptWalk(){
 }
 addEventListener('pointercancel', resetInput);
 addEventListener('blur', interruptWalk);
+addEventListener('focusin', e=>{ if (e.target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) resetInput(); });   // typing begins, walking ends
 document.addEventListener('visibilitychange', ()=>{ if (document.hidden) interruptWalk(); });
 
 // ------------------------------------------------------------------ picking
@@ -1288,7 +1289,7 @@ function stepWalk(dt){
   const res=stepMover(body, {amount:flying?0:a.amount, run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, dt);
   feel(rig, res.events, still);
   if (mode==='guide' && guide && !flying && a.amount>.2) setStroll(false);
-  if (mode==='guide' && guide){ const p=T.walk_route.p, sp=(guide.pace||1.6)*(a.sprint?3.4:1);
+  if (mode==='guide' && guide && play.enabled){ const p=T.walk_route.p, sp=(guide.pace||1.6)*(a.sprint?3.4:1);
     let rem=sp*dt; while (rem>0 && guide.i<p.length-1){ const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1], L_=Math.hypot(x1-x0,y1-y0), left=(1-guide.t)*L_;
       if (rem<left){ guide.t+=rem/L_; rem=0; } else { rem-=left; guide.i++; guide.t=0; } }
     if (guide.i>=p.length-1){ setStroll(false); say('You have arrived at the ceremonial bench.'); }

@@ -9,8 +9,8 @@ export const KEYS = {
 };
 // standard gamepad: A jump, B dash, X crouch, Y camera, LB sprint, RB use, L3 sprint
 const PAD = { jump: 0, dash: 1, crouch: 2, camera: 3, sprint: 4, use: 5, sprint2: 10 };
-/** A radial deadzone on the stick's length, rescaled from its edge, so diagonals are never clipped into the axes (input-systems). */
-export const radial = (x, y, d = .15) => { const l = Math.hypot(x, y); if (l < d) return { x: 0, y: 0 }; const k = Math.min(1, (l - d) / (1 - d)) / l; return { x: x * k, y: y * k }; };
+/** A radial deadzone on the stick's length (a worn stick rests up to .24 off its middle), rescaled from its edge, so diagonals are never clipped into the axes (input-systems). */
+export const radial = (x, y, d = .25) => { const l = Math.hypot(x, y); if (l < d) return { x: 0, y: 0 }; const k = Math.min(1, (l - d) / (1 - d)) / l; return { x: x * k, y: y * k }; };
 
 /** Pure: the move vector from held keys, a touch stick and a pad stick, clamped to length 1. `analog` is the strongest analogue push. */
 export function moveFrom(keys, stick, pad, bind = KEYS) {
@@ -29,8 +29,8 @@ export function doubleTap(state, y, now, gap = TUNE.doubleTap) {
 }
 
 export function createInput({ target = globalThis, accept = () => true, bind = KEYS } = {}) {
-  const keys = {}, edges = new Set(), held = {}, stick = { x: 0, y: 0, id: null }, look = { dx: 0, dy: 0 }, tap = { t: -9, up: true, latch: false };
-  let zoom = 0, padPrev = [], surface = null, drag = null, pinch = null, stickEl = null;
+  const keys = {}, edges = new Set(), held = {}, stick = { x: 0, y: 0, id: null }, look = { dx: 0, dy: 0 }, tap = { t: -9, up: true, latch: false }, none = { x: 0, y: 0 };
+  let zoom = 0, padPrev = null, surface = null, drag = null, pinch = null, stickEl = null;
   let lockedAt = -1e9;
   const api = { keys, stick, enabled: true, touched: false, onTouch: null, plainClick: false };   // plainClick: the last press on the surface was short and still, so it was a click and no look
   const actionsOf = code => Object.keys(bind).filter(a => bind[a].includes(code));
@@ -82,21 +82,21 @@ export function createInput({ target = globalThis, accept = () => true, bind = K
     s.addEventListener('wheel', e => { if (api.enabled) zoom += Math.sign(e.deltaY); }, { passive: true });
   };
 
-  /** Everything since the last frame. Presses are counted once. */
+  /** Everything since the last frame. Presses are counted once. While disabled nothing moves, looks or acts, whatever is held or pushed. */
   api.frame = (now = performance.now(), dt = 0) => {
-    const pads = globalThis.navigator?.getGamepads?.() || [], pad = [...pads].find(p => p?.connected), pv = { x: 0, y: 0 }, pb = [];
+    const pads = globalThis.navigator?.getGamepads?.() || [], pad = [...pads].find(p => p?.connected && p.mapping === 'standard'), pv = { x: 0, y: 0 }, pb = [];
     if (pad) { Object.assign(pv, radial(pad.axes[0] || 0, pad.axes[1] || 0)); const r = radial(pad.axes[2] || 0, pad.axes[3] || 0); look.dx += r.x * TUNE.lookPad * dt; look.dy += r.y * TUNE.lookPad * dt;
-      pad.buttons.forEach((b, i) => { pb[i] = b.pressed; if (b.pressed && !padPrev[i]) for (const [a, n] of Object.entries(PAD)) if (n === i) edges.add(a.replace('2', '')); }); }
-    padPrev = pb;
-    const on = a => bind[a].some(c => keys[c]) || !!held[a] || (pad && pb[PAD[a]]);
-    const m = moveFrom(api.enabled ? keys : {}, stick, pv, bind);
+      pad.buttons.forEach((b, i) => { pb[i] = b.pressed; if (b.pressed && padPrev && !padPrev[i]) for (const [a, n] of Object.entries(PAD)) if (n === i) edges.add(a.replace('2', '')); }); }
+    padPrev = pb; if (!api.enabled) { edges.clear(); look.dx = look.dy = 0; zoom = 0; }
+    const on = a => api.enabled && (bind[a].some(c => keys[c]) || !!held[a] || !!(pad && pb[PAD[a]]));
+    const m = api.enabled ? moveFrom(keys, stick, pv, bind) : moveFrom({}, none, none, bind);
     const out = { move: { x: m.x, y: m.y }, amount: m.amount, look: { dx: look.dx, dy: look.dy * TUNE.lookUp }, zoom,
-      sprint: on('sprint') || !!(pad && pb[PAD.sprint2]) || doubleTap(tap, m.y, now / 1000), run: m.analog > .95,
+      sprint: on('sprint') || !!(api.enabled && pad && pb[PAD.sprint2]) || doubleTap(tap, m.y, now / 1000), run: m.analog > .95,
       crouch: on('crouch'), jump: edges.has('jump'), dash: edges.has('dash'), camera: edges.has('camera'), use: edges.has('use'),
       up: on('up'), down: on('down') };
     edges.clear(); look.dx = look.dy = 0; zoom = 0;
     return out;
   };
-  api.reset = () => { for (const k of Object.keys(keys)) keys[k] = false; for (const k of Object.keys(held)) held[k] = false; for (const el of toggles.values()) el.setAttribute?.('aria-pressed', 'false'); edges.clear(); look.dx = look.dy = 0; zoom = 0; drag = pinch = null; tap.latch = false; restStick(); };
+  api.reset = () => { for (const k of Object.keys(keys)) keys[k] = false; for (const k of Object.keys(held)) held[k] = false; for (const el of toggles.values()) el.setAttribute?.('aria-pressed', 'false'); edges.clear(); look.dx = look.dy = 0; zoom = 0; drag = pinch = null; tap.latch = false; padPrev = null; restStick(); };   // a button still down from the menu is no fresh press
   return api;
 }

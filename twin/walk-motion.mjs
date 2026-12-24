@@ -4,11 +4,12 @@
 export const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 /** Moves velocity v (m/s) towards the wanted one by the same share each second whatever the frame rate: quick to get going (9/s),
- *  quicker to stop (12/s), and barely steerable in the air (1.5/s). Walking and running both reach speed in about a third of a second. */
+ *  quicker to stop (12/s, more from a sprint, and the last slow creep is cut), and barely steerable in the air (1.5/s).
+ *  Walking and running both reach speed in about a third of a second and stand still again within a quarter. */
 export function ease(v, wantX, wantY, dt, air = false) {
-  const k = 1 - Math.exp(-(air ? 1.5 : wantX || wantY ? 9 : 12) * dt);
+  const stop = !air && !wantX && !wantY, k = 1 - Math.exp(-(air ? 1.5 : stop ? Math.max(12, 4 * Math.hypot(v.x, v.y)) : 9) * dt);
   v.x += (wantX - v.x) * k; v.y += (wantY - v.y) * k;
-  if (Math.hypot(wantX - v.x, wantY - v.y) < .01) { v.x = wantX; v.y = wantY; }
+  if (Math.hypot(wantX - v.x, wantY - v.y) < (stop ? .25 : .01)) { v.x = wantX; v.y = wantY; }
   return v;
 }
 

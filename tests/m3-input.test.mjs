@@ -43,3 +43,28 @@ test('a drag whose release was never seen ends with the first move that has no b
   assert.equal(r.look().dx, 0);
 });
 
+// ---- standing still
+const controller = (axes, pressed = [], mapping = 'standard') => ({ connected: true, mapping, axes, buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: pressed.includes(i) })) });
+const withPad = (pad, f) => { const was = Object.getOwnPropertyDescriptor(globalThis, 'navigator'); Object.defineProperty(globalThis, 'navigator', { value: { getGamepads: () => [pad.now] }, configurable: true }); try { f(); } finally { Object.defineProperty(globalThis, 'navigator', was); } };
+
+test('a controller lying on the desk does not walk: worn sticks rest up to .24 off their middle', () => withPad({ now: controller([.12, -.2, .1, .2]) }, () => {
+  const f = createInput({ target: emitter() }).frame(0, 1 / 60); assert.equal(f.amount, 0); assert.deepEqual(f.look, { dx: 0, dy: 0 });
+}));
+
+test('a device that is no standard controller moves nothing; a pushed standard stick walks', () => {
+  withPad({ now: controller([-1, -1, 0, 0], [], '') }, () => assert.equal(createInput({ target: emitter() }).frame(0, 1 / 60).amount, 0));
+  withPad({ now: controller([0, -1, 0, 0]) }, () => assert.equal(createInput({ target: emitter() }).frame(0, 1 / 60).move.y, 1));
+});
+
+test('while the menu holds the walk no stick, key or button reaches the body, and a button that closed the menu is no jump', () => {
+  const pad = { now: controller([0, -1, 0, 0], [0]) };
+  withPad(pad, () => { const play = createInput({ target: emitter() }); play.enabled = false; play.stick.y = -1; play.keys.KeyW = true;
+    const f = play.frame(0, 1 / 60); assert.equal(f.amount, 0); assert.equal(f.jump, false); assert.equal(f.sprint, false);
+    play.reset(); play.enabled = true; pad.now = controller([0, 0, 0, 0], [1]); assert.equal(play.frame(16, 1 / 60).dash, false, 'B closed the menu');
+    pad.now = controller([0, 0, 0, 0]); play.frame(32, 1 / 60); pad.now = controller([0, 0, 0, 0], [1]); assert.equal(play.frame(48, 1 / 60).dash, true); });
+});
+
+test('from a stroll, a run or a sprint the body stands within a quarter of a second, at 60 and at 25 frames a second', async () => {
+  const { ease } = await import('../twin/walk-motion.mjs');
+  for (const from of [1.6, 3.6, 7]) for (const dt of [1 / 60, 1 / 25]) { const v = { x: 0, y: from }; let t = 0; while (v.y && t < 2) { ease(v, 0, 0, dt); t += dt; } assert.ok(t <= .285, `${from} m/s at ${Math.round(1 / dt)} fps: ${t.toFixed(2)} s`); }
+});
