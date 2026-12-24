@@ -1880,7 +1880,9 @@ function bank(b,m){ m.updateMatrixWorld(true); const P=[], v=new THREE.Vector3()
   const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals(); const o=new THREE.Mesh(geo,bankMat); o.receiveShadow=o.castShadow=true; return o; }
 // L67: buildings from the architectural creation pipeline join the list once a person has approved them, or alone under review with ?review=<id>.
 const creations=fetch('data/creations.json').then(r=>r.ok?r.json():{creations:[]}).then(d=>creationRows(d,location.search)).catch(()=>[]);
-const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creations]).then(([{placements},made])=>Promise.all([...placements,...made].map(row=>Promise.all([row.near_on_approach?new THREE.Group():model(row.file),model(row.far)]).then(([near,far])=>{
+const prepared=o=>Promise.race([renderer.compileAsync(o,camera,scene).catch(()=>{}), new Promise(r=>setTimeout(r,8000))]);
+const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creations]).then(([{placements},made])=>Promise.all([...placements,...made].map(row=>Promise.all([row.near_on_approach?new THREE.Group():model(row.file),model(row.far)]).then(async([near,far])=>{
+  day.adoptAll(far); await prepared(far);   // Q2: its shaders are finished before it stands there, so no picture waits for them
   // `offset`: metres from the model's own origin to the centre of its footprint, for a model whose garden is not centred on its walls.
   if (row.offset) [near,far]=[near,far].map(m=>offsetModel(m,row.offset));
   // A candidate-site row (no twin building is its size) gets a stand-in record and its own group on the ground; it is
@@ -1960,7 +1962,7 @@ const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json
     const t=tag2(s.name, 'Early concept · '+STATUS); t.position.set(sx,pad+s.h+2+s.h*Math.max(s.w,s.d)/60,sz); /* higher over big, tall blocks, so the front edge never hides it from a walker 25 m off */ t.visible=false; concepts.tags.add(t); b.tag=t;
     concepts.list.push(b); keepClear(b); });
   blocks.userData.sites=concepts.list.filter(b=>b.block); plinths.userData.sites=concepts.list; if (plain.length) blocks.computeBoundingSphere(); plinths.computeBoundingSphere();
-  if (drawn.length){ const m=concepts.drawn=drawings.far(drawn.map(b=>b.drawn)); m.userData.of=drawn; concepts.near=b=>drawings.near(b.drawn); bRoot.add(m); day.adoptAll(m); }
+  if (drawn.length){ const m=concepts.drawn=drawings.far(drawn.map(b=>b.drawn)); m.userData.of=drawn; concepts.near=b=>drawings.near(b.drawn); day.adoptAll(m); void prepared(m).then(()=>{ bRoot.add(m); day.touch(); }); }
   concepts.blocks=blocks; concepts.plinths=plinths; if (plain.length) bRoot.add(blocks); bRoot.add(plinths); day.adoptAll(blocks); day.adoptAll(plinths,{cast:false}); day.touch(); placeTrees(); nature.refresh(); regions?.refresh();
 }).catch(e=>console.warn('concept sites:',e.message));
 // M2: the Places collection once every model and concept site stands
