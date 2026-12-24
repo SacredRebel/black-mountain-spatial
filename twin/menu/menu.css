@@ -2060,9 +2060,13 @@ a {
   opacity: 0;
   transition: opacity 0.35s;
 }
+/* the page around the menu can ask for the walking signs to step aside (--beside), and for the way into the menu too (--open) */
 [data-s='hud'] #hud {
-  visibility: visible;
+  visibility: var(--beside, visible);
   opacity: 1;
+}
+[data-s='hud'] #hud .open:not(.two) {
+  visibility: var(--open, visible);
 }
 #hud :is(button, a) {
   pointer-events: auto;
