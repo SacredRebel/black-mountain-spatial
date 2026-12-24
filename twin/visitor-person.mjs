@@ -50,9 +50,14 @@ export async function loadPerson(THREE, id, look) {
   const mats = new Set(); model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; mats.add(o.material); } });
   for (const m of mats) { m.metalness = 0; m.roughness = Math.max(.7, m.roughness); if (m.transparent) { m.transparent = false; m.alphaTest = .45; m.depthWrite = true; } }
   await Promise.all([...mats].map(m => dye(THREE, m, id, look)));
+  const g = rigPerson(THREE, model); g.userData.body = id; return g;
+}
+
+/** Any model on this skeleton as a walking group, `height` metres tall (null keeps the size it has). */
+export function rigPerson(THREE, model, height = 1.78) {
   const g = new THREE.Group(), body = new THREE.Group(); body.rotation.y = Math.PI; g.add(body); body.add(model);
   model.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(model, true), k = 1.78 / (box.max.y - box.min.y); model.scale.multiplyScalar(k); model.position.y = -box.min.y * k;
+  const box = new THREE.Box3().setFromObject(model, true), k = height ? height / (box.max.y - box.min.y) : 1; model.scale.multiplyScalar(k); model.position.y = -box.min.y * k;
   const base = model.position.y;
   // Every posed bone keeps the direction it had at rest; the pose turns that by R, whatever the skeleton's own axes are.
   const inv = new THREE.Quaternion(), bones = {}; body.updateMatrixWorld(true); body.getWorldQuaternion(inv).invert();
@@ -72,6 +77,5 @@ export async function loadPerson(THREE, id, look) {
     }
     model.position.y = base - p.drop;
   };
-  g.userData.body = id;
   return g;
 }

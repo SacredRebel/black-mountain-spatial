@@ -366,6 +366,8 @@ import {landPlaces,searchPlaces,placeFromQuery,loadCommunities} from './destinat
 import {buildCollection,filterCollection,districts,lineOf,thumbOf,KINDS,findByWorlds,switchFromQuery} from './collection.mjs';
 import {handOff} from './handoff.mjs';
 import {buildPortals,checkPortals,before,crossed} from './portals.mjs';
+import {createRanchGate,clearOfTrees} from './ranch-gate.mjs';
+import {createWelcome} from './welcome.mjs';
 const T0 = performance.now();
 {
 const $ = id => document.getElementById(id);
@@ -605,7 +607,7 @@ let aerialPixel = null, land = null, ring = null; const GP = coverImg && (() => 
   return (x,y)=>{ const k=(Math.min(a.height-1,((TR.height-y)/TR.height*a.height)|0)*a.width+Math.min(a.width-1,(x/TR.width*a.width)|0))*4; o.r=lin(a.data[k]); o.g=lin(a.data[k+1]); o.b=lin(a.data[k+2]); o.cover=b.data[k]/255; o.bare=b.data[k+1]/255; o.road=b.data[k+2]/255; aerialPixel?.(x,y,o); return o; }; })();
 function underBuilding(pad){ const cell=60, grid=new Map(); for (const b of T.buildings.concat(SITED)) if (inScen(b)){ const r=Math.max(b.w,b.d)*.71+pad+9; for (let i=Math.floor((b.x-r)/cell); i<=Math.floor((b.x+r)/cell); i++) for (let j=Math.floor((b.y-r)/cell); j<=Math.floor((b.y+r)/cell); j++){ const k=i*1000+j; (grid.get(k)||grid.set(k,[]).get(k)).push([b,Math.cos(b.rot),Math.sin(b.rot)]); } }
   return (x,y,r=0)=>{ for (const [b,c,s] of grid.get(Math.floor(x/cell)*1000+Math.floor(y/cell))||[]){ const dx=x-b.x, dy=y-b.y, u=dx*c+dy*s, v=-dx*s+dy*c; if (Math.abs(u)<b.w/2+pad+r*.7 && Math.abs(v)<b.d/2+pad+r*.7 || b.pad && inRing(b.pad,u*.95,v*.95)) return true; } return false; }; }
-function placeTrees(only){ if (!land) return; if (only) land.relift(only); else { const drive=T.drives.filter(d=>SCN.indexOf(d.scenario)<=scenIdx), onDrive=(x,y)=>drive.some(d=>d.p.some((p,i)=>{ if(!i) return false; const q=d.p[i-1], vx=p[0]-q[0], vy=p[1]-q[1], k=Math.max(0,Math.min(1,((x-q[0])*vx+(y-q[1])*vy)/(vx*vx+vy*vy||1))); return Math.hypot(x-q[0]-k*vx,y-q[1]-k*vy)<3.4; })), hit=underBuilding(2.5), near=underBuilding(.5), path=(x,y)=>scenIdx>=2&&bench.bare(x,y); land.setBlocked((x,y)=>near(x,y)||onDrive(x,y), (x,y,r)=>hit(x,y,r)||onDrive(x,y)||path(x,y)); } }
+function placeTrees(only){ if (!land) return; if (only) land.relift(only); else { const drive=T.drives.filter(d=>SCN.indexOf(d.scenario)<=scenIdx), onDrive=(x,y)=>drive.some(d=>d.p.some((p,i)=>{ if(!i) return false; const q=d.p[i-1], vx=p[0]-q[0], vy=p[1]-q[1], k=Math.max(0,Math.min(1,((x-q[0])*vx+(y-q[1])*vy)/(vx*vx+vy*vy||1))); return Math.hypot(x-q[0]-k*vx,y-q[1]-k*vy)<3.4; })), hit=underBuilding(2.5), near=underBuilding(.5), path=(x,y)=>scenIdx>=2&&bench.bare(x,y); const gated=scenIdx===SCN.length-1?clearOfTrees:()=>false; land.setBlocked((x,y)=>near(x,y)||onDrive(x,y)||gated(x,y), (x,y,r)=>hit(x,y,r)||onDrive(x,y)||path(x,y)||gated(x,y)); } }
 if (NATURE){ prog(.88, 'Planting the measured trees…');
   try { const far = await heights(await fetchBuf('data/'+NATURE.far.file,.88,.9,'Reading the mountains…'));
     ring = surroundings({scene, day, detail:GU.detailMap, H:far, meta:NATURE.far, width:TR.width, height:TR.height, edge:hBase, phone:light, colours:NATURE.ground.palette});
@@ -907,6 +909,8 @@ function startPreview(b){
     const n=document.createElement('div'); n.id='preview-note'; n.innerHTML=`<p class="small" style="margin:8px 0 4px">Drawn concept <b>${esc(shell.model_id)}</b>, ${shell.W} × ${shell.D} m, ${shell.levels} level${shell.levels>1?'s':''}, ${esc(shell.materials.join(', '))}. Shown at true size on this record's pad to compare. It is not assigned to this record and not approved.</p>${shell.sheet?`<a target="_blank" rel="noopener" href="../${esc(shell.sheet)}"><img alt="Floor plan sheet A-100 for ${esc(shell.model_id)}" src="../${esc(shell.sheet)}" style="width:100%;background:#fff;border-radius:8px;display:block" onerror="this.parentNode.remove()"></a>`:''}`; btn.after(n); }
   return true;
 }
+// the ranch gate stands in Vision, open; a partner's private link (#welcome=) starts there with his own character (welcome.mjs)
+const gate=createRanchGate(THREE,{scene,S,heightAt:meshAt,mergeGeometries}); day.adoptAll(gate.root); let welcome={playing:false,mine:location.hash.startsWith('#welcome=')};
 function applyScenario(i){
   endPreview();
   if (!Number.isInteger(i) || i<0 || i>=SCN.length) return;
@@ -926,6 +930,7 @@ function applyScenario(i){
   document.querySelectorAll('#scen button').forEach(el=>el.setAttribute('aria-pressed', (+el.dataset.i>0)===(i>0)));
   const s = T.scenarios[i]; $('scenDesc').innerHTML = i===0?`<b>Today.</b> What stands on the land now. ${TODAY_NOTE}`:`<b>${i===SCN.length-1?'Vision':esc(s.name)}.</b> ${i===SCN.length-1?'Everything planned, together on one map.':esc(scenarioTitle(s))+'.'} All of it is concept: siting and approvals are unconfirmed.`;
   regions?.refresh(); placeTrees(); nature.refresh(); showBench(); redrawOverlay(); renderMetrics(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
+ gate.show(i===SCN.length-1);
   if (typeof onScenarioChange==='function') onScenarioChange();
 }
 // One map, two views: what is here today, and the whole vision. The phases in between are under Numbers.
@@ -1138,12 +1143,13 @@ const look=visitorLook(characterFromHash(location.hash)),
   // without a card the visitor is still a person, not a mannequin
   visitor=buildVisitor(THREE, look.body==='neutral'?{...look, skin:'#b97a57', hair:'#33251d', outfit:'#3f6f62', legs:'#5a4c3c', eyes:'#493525'}:look); visitor.visible=false; scene.add(visitor);
 let pose=p=>poseVisitor(visitor,p), personAsked=false;
+const readyPerson=person=>renderer.compileAsync(person,camera,scene).then(async()=>{ const maps=new Set(); person.traverse(o=>{ for (const m of [].concat(o.material||[])) for (const k in m) if (m[k]?.isTexture) maps.add(m[k]); });
+  for (const t of maps){ renderer.initTexture(t); await new Promise(r=>requestAnimationFrame(r)); } return person; });
 // a real person on laptops (4.7 MB from Lemuria Worlds); phones, data savers and any failure keep the figure above
 function callPerson(){
-  if (personAsked || mobile || navigator.connection?.saveData || !globalThis.crypto?.subtle || look.body==='figure') return; personAsked=true;
+  if (personAsked || welcome.mine || mobile || navigator.connection?.saveData || !globalThis.crypto?.subtle || look.body==='figure') return; personAsked=true;
   import('./visitor-person.mjs').then(m=>m.loadPerson(THREE, look.body==='neutral'?'aarav':look.body, look.body==='neutral'?{}:look))
-    .then(person=>renderer.compileAsync(person,camera,scene).then(async()=>{ const maps=new Set(); person.traverse(o=>{ for (const m of [].concat(o.material||[])) for (const k in m) if (m[k]?.isTexture) maps.add(m[k]); });
-      for (const t of maps){ renderer.initTexture(t); await new Promise(r=>requestAnimationFrame(r)); } return person; }))   // shaders ready and one picture uploaded per frame before the swap, so it never stalls a step
+    .then(readyPerson)   // shaders ready and one picture uploaded per frame before the swap, so it never stalls a step
     .then(person=>{ for (const part of [...visitor.children]) part.visible=false; visitor.add(person); visitor.userData.person=person.userData.body; pose=person.userData.pose; warmWalk(); })
     .catch(()=>{});
 }
@@ -1468,7 +1474,7 @@ let nearDoor=null;
 function clearDoor(){ nearDoor=null; $('prompt').style.display='none'; $('prompt').onclick=null; }
 function local(b, x, y){ const dx=x-b.x, dy=y-b.y, c=Math.cos(b.rot), s=Math.sin(b.rot); return [dx*c+dy*s, -dx*s+dy*c]; }
 function blocked(x, y){
-  if (bench.solid(x,y) || trunk(x,y)) return true;
+  if (bench.solid(x,y) || trunk(x,y) || gate.solid(x,y)) return true;
   for (const b of T.buildings){ if (!inScen(b)) continue; const R=Math.max(b.w,b.d); if (Math.abs(x-b.x)>R || Math.abs(y-b.y)>R) continue;
     const [u,v]=local(b,x,y), r=.32;
     if (b.round){ const d=Math.hypot(u,v), R2=b.w/2; if (!b.enterable){ if (d<R2+r) return true; continue; }
@@ -1766,7 +1772,7 @@ function frame(now){
     const [mx,my]=M(camera.position.x,camera.position.z); const g=hAt(mx,my)+8; if (camera.position.y<g) camera.position.y=g;
     const d=camera.position.distanceTo(fly.target); markers.visible = d>350; markersFar.visible = false;   // M2: district names from far away; declutter() keeps them apart
     if (now-lastHere>500){ lastHere=now; drawMini(); }
-  } else { markers.visible=markersFar.visible=false; stepWalk(dt); nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
+  } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); stepWalk(dt); } nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   sound.update(dt, duskV, mode!=='fly'); if (burst.visible) burstTick(dt);
   if (regions && !studySession){ const [ex,ey]=M(camera.position.x,camera.position.z); regions.update({x:ex,y:ey,z:camera.position.y}); }
   if (!studySession){ const g=hAt(...M(camera.position.x,camera.position.z)), up=Math.max(1,camera.position.y-g); if (mode==='fly'){ const n=Math.min(30,Math.max(1,up*.04)); if (Math.abs(n/camera.near-1)>.3){ camera.near=n; camera.updateProjectionMatrix(); day.touch(); } }
@@ -1833,6 +1839,8 @@ const mapDestination=!hasWorldsReturn&&mapKeys.every(k=>mapParams.getAll(k).leng
 if(arrival||mapDestination)si=SCN.indexOf((arrival||mapDestination).scenario);
 { const w=switchFromQuery(mapParams.get('scenario'),SCN.length); if (w>=0 && !arrival && !mapDestination) si=w; }   // M5: ?scenario=today|vision opens on that side of the switch
 applyScenario(si); renderPins();
+welcome=createWelcome({THREE,gate,camera,visitor,S,still,gait,ground:meshAt,startWalk,stock:()=>setTimeout(callPerson,1200),vision:()=>{ if (scenIdx!==SCN.length-1) applyScenario(SCN.length-1); },
+  face:h=>{ face=h!=null?-h*Math.PI/180:yaw+Math.PI; }, prepare:readyPerson, wear:(person,f)=>{ for (const part of [...visitor.children]) part.visible=false; visitor.add(person); visitor.userData.person=person.userData.body; pose=f; }});
 if(arrival||mapDestination){
  const b=T.buildings.find(b=>b.id===(arrival?arrival.building:mapDestination.id));
  setMode('fly');flyTo(b.x,b.y);inspectBuilding(b);
