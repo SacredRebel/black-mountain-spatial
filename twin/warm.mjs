@@ -1,5 +1,5 @@
 // Getting the walk ready while the map is still being looked at, a little at a time. A graphics driver finishes a shader on its first
-// draw, so everything a walk needs is drawn once beforehand, onto one pixel that the next picture paints over. That used to be one
+// draw, so everything a walk needs is drawn once beforehand, into a picture nobody sees. That used to be one
 // hidden frame with all of it, a freeze of seconds on a weak PC. Here it is many small ones, each about as long as `slice` allows.
 const LAYER = 9;   // only what is being prepared stands on it, so everything else is skipped while the lights stay
 
@@ -11,12 +11,15 @@ export function queueOf(things, own=()=>false){ const seen=new Set(), first=[], 
 /** How many to take next, from how long the last ones took. */
 export const nextCount=(n,ms,slice)=>Math.max(1,Math.min(24,ms>slice*1.5?Math.floor(n*slice/ms):ms<slice*.5?n*2:n));
 
+/** A tiny picture with the same edges and colours as the screen, so what is finished for it is finished for the screen as well. The screen keeps the picture it has. */
+export function hiddenPicture(THREE, renderer){ const t=new THREE.WebGLRenderTarget(4,4,{samples:renderer.getContext().getContextAttributes()?.antialias?4:0}); t.isXRRenderTarget=true; t.texture.colorSpace=renderer.outputColorSpace; return t; }
+
 /** `things`: meshes, sprites and points, wherever they hang and whether shown or not. `go()` false stops it (someone started to walk). Resolves to true when all of it ran. */
-export async function warmUp({renderer, scene, camera, things, own, go, slice=60, patience=20000, before=()=>{}, after=()=>{}, now=()=>performance.now(), rest=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)))}){
+export async function warmUp({renderer, scene, camera, things, own, go, slice=60, patience=20000, target=null, before=()=>{}, after=()=>{}, now=()=>performance.now(), rest=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)))}){
   // The real shadow pictures stay as they are: while something is prepared, its shadow goes into a tiny picture of the same kind. Otherwise
   // the map would have to draw all its shadows again after every one of these small steps.
   const small=[]; scene.traverse(o=>{ if (!o.isLight) return; o.layers.enable(LAYER); if (o.castShadow&&o.shadow?.map){ const map=o.shadow.map.clone(); map.setSize(8,8); small.push({shadow:o.shadow,map}); } });
-  try{ return await steps(); }finally{ for (const s of small) s.map.dispose(); }
+  try{ return await steps(); }finally{ for (const s of small) s.map.dispose(); target?.dispose(); }
   async function steps(){
   const {first,rest:others}=queueOf(things,own), queue=[...first,...others]; let n=1, i=0;
   while (i<queue.length){ if (!go()) return false; const some=queue.slice(i,i+n); i+=some.length;
@@ -28,11 +31,11 @@ export async function warmUp({renderer, scene, camera, things, own, go, slice=60
       undo.push(()=>{ o.layers.mask=mask; o.frustumCulled=culled; o.visible=visible; if (o.isInstancedMesh) o.count=count; });
       for (let p=o.parent;p;p=p.parent) if (!p.visible){ const q=p; q.visible=true; undo.push(()=>{ q.visible=false; }); } }
     const mask=camera.layers.mask; camera.layers.set(LAYER); before();
-    renderer.setScissorTest(true); renderer.setScissor(0,0,1,1);
+    if (target) renderer.setRenderTarget(target); else { renderer.setScissorTest(true); renderer.setScissor(0,0,1,1); }
     const due=renderer.shadowMap.needsUpdate, real=small.map(s=>{ const m=s.shadow.map; s.shadow.map=s.map; return m; });
     try{ renderer.shadowMap.needsUpdate=true; renderer.render(scene,camera); }catch(e){ console.warn('preparing the walk:',e.message); }
     small.forEach((s,k)=>{ s.shadow.map=real[k]; }); renderer.shadowMap.needsUpdate=due||!small.length;
-    renderer.setScissorTest(false); renderer.setScissor(0,0,renderer.domElement.clientWidth||innerWidth,renderer.domElement.clientHeight||innerHeight);   // three keeps the pixel's scissor after a shadow pass, so the rectangle goes back to the whole screen
+    if (target) renderer.setRenderTarget(null); else { renderer.setScissorTest(false); renderer.setScissor(0,0,renderer.domElement.clientWidth||innerWidth,renderer.domElement.clientHeight||innerHeight); }   // three keeps the pixel's scissor after a shadow pass, so the rectangle goes back to the whole screen
     camera.layers.mask=mask; for (const f of undo.reverse()) f(); after(); n=nextCount(some.length,now()-t0,slice); await rest(); }
   return true; }
 }

@@ -364,10 +364,10 @@ import {createNature as createLand,groundMaterial,surroundings} from './nature.m
 import {createAerial,photoGrid,CREDIT} from './aerial.mjs';
 import {loadDrawings,ownerOf} from './drawings.mjs';
 import {pickNear} from './screen-size.mjs';
-import {warmUp} from './warm.mjs';
+import {warmUp, hiddenPicture} from './warm.mjs';
 import {createTerrainLOD,slopePicture,readSlopes} from './terrain-lod.mjs';
 import {batchFar,HIT_LAYER} from './far-batch.mjs';
-import {createSharp} from './sharp.mjs';
+import {createSharp, createRest} from './sharp.mjs';
 import {landPlaces,searchPlaces,placeFromQuery,loadCommunities} from './destinations.mjs';
 import {buildCollection,filterCollection,districts,lineOf,thumbOf,KINDS,findByWorlds,switchFromQuery} from './collection.mjs';
 import {handOff} from './handoff.mjs';
@@ -1778,7 +1778,8 @@ $('shot').onclick=()=>{ const old=renderer.getPixelRatio(), r=Math.min(Math.max(
   c.toBlob(blob=>{ const l=document.createElement('a'), q=URL.createObjectURL(blob); l.href=q; l.download='black-mountain-'+SCN[scenIdx]+'.jpg'; l.click(); setTimeout(()=>URL.revokeObjectURL(q),2000); },'image/jpeg',.93); };
 // Q3: half a second after the camera comes to rest, one picture at the screen's own resolution (sharp.mjs). ?sharp=0 leaves it out.
 let pressed=false, touches=0; { const g=renderer.domElement; g.addEventListener('pointerdown',()=>{ pressed=true; }); for (const e of ['pointerup','pointercancel','blur']) addEventListener(e,()=>{ pressed=false; }); const t=day.touch; day.touch=()=>{ touches++; t(); }; }
-const forced=new URLSearchParams(location.search).get('sharp')==='1'; let pace=0, arrived=false;   // milliseconds from one picture to the next; whether every building stands
+const forced=new URLSearchParams(location.search).get('sharp')==='1'; let pace=0, arrived=false, atRest=false;   // milliseconds from one picture to the next; whether every building stands
+const resting=createRest({camera, host:renderer.domElement});
 const sharp=new URLSearchParams(location.search).get('sharp')==='0'?null:createSharp({renderer, scene, camera, force:forced, slice:mobile?80:100, most:mobile?6e6:34e6,
   before:h=>groundLOD.update(camera.position, h/(2*Math.tan(camera.fov*Math.PI/360)), groundCovered), after:()=>{}});
 // Q3: a device that draws a whole picture in a few milliseconds (measured while the view rested, never guessed from its name) gets more:
@@ -1794,7 +1795,7 @@ function frame(now){
     requestAnimationFrame(frame);
     return;
   }
-  const dt=Math.min(.1,(now-last)/1000); pace+=(Math.min(2000,now-last)-pace)*.12; last=now;
+  const dt=Math.min(.1,(now-last)/1000); if (!atRest) pace+=(Math.min(2000,now-last)-pace)*.12; last=now;   // a frame that drew nothing says nothing about how long a picture takes
   if (world?.gallery(now)){ sharp?.stop(); return void requestAnimationFrame(frame); }
   if (mode==='fly'){
     if (flyAnim){ const t=Math.min(1,(now-flyAnim.t0)/1400), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; fly.target.lerpVectors(flyAnim.fromT,flyAnim.toT,e); camera.position.lerpVectors(flyAnim.fromC,flyAnim.toC,e); if(t>=1) flyAnim=null; }
@@ -1811,8 +1812,9 @@ function frame(now){
   else renderer.shadowMap.needsUpdate=true;
   conceptLOD(); modelLOD(now); syncFar(); declutter(now); portalStep();
   if (!strong && sharp?.cost) goFiner();
-  if (sharp?.tick(now, mode==='fly' && !flyAnim && !studySession && !pressed && !burst.visible && !warming && arrived && (forced || pace<200), sceneMark())){ requestAnimationFrame(frame); return; }   // the still picture is up: nothing else to draw
-  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); if (!opened){ opened=true; requestAnimationFrame(()=>{ $('loading').style.display='none'; }); } requestAnimationFrame(frame);
+  if (sharp?.tick(now, mode==='fly' && !flyAnim && !studySession && !pressed && !burst.visible && arrived && (forced || pace<200), sceneMark())){ requestAnimationFrame(frame); return; }   // the still picture is up: nothing else to draw
+  atRest=resting.keeps(now, opened && mode==='fly' && !flyAnim && !studySession && !pressed && !burst.visible && !nextPR && !document.hidden && pace>=200, sceneMark()); if (atRest){ requestAnimationFrame(frame); return; }   // every picture takes long here: the one on the screen stays while nothing changes
+  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); resting.drawn(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (mode==='fly') keepSmooth(dt); if (!opened){ opened=true; requestAnimationFrame(()=>{ $('loading').style.display='none'; }); } requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
@@ -2073,7 +2075,7 @@ async function warmParts(){ const go=()=>mode==='fly'&&!studySession; if (!go())
   const known=new Set(), more=o=>{ if ((o.isMesh||o.isSprite||o.isPoints) && o.layers.mask&1) known.add(o); };
   for (const r of [visitor, nature.root, bench.root, burst, ...[...kinds.values()].map(b=>b.det)]) r?.traverse(more); const own=new Set(known);
   for (const b of placed) b.model.g.traverse(more); scene.traverse(o=>{ if (o.castShadow) more(o); }); const things=[...known];   // every placed model, near and far copy, and whatever else throws a shadow
-  const at=new THREE.Vector3(); await warmUp({renderer,scene,camera,things,own:o=>own.has(o),go,slice:mobile?40:60, before:()=>{ at.copy(visitor.position); visitor.position.set(sx,z,sz); }, after:()=>{ visitor.position.copy(at); }}); warmed++; }
+  const at=new THREE.Vector3(); await warmUp({renderer,scene,camera,things,own:o=>own.has(o),go,slice:mobile?40:60, target:hiddenPicture(THREE,renderer), before:()=>{ at.copy(visitor.position); visitor.position.set(sx,z,sz); }, after:()=>{ visitor.position.copy(at); }}); warmed++; }
 // the insides are built a kind at a time while the map is idle (each takes a few ms), then compiled and drawn once
 function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=left.pop(); if (!b) return warmWalk();
   if (!b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); day.adoptAll(b.det); } setTimeout(()=>buildInsides(left), 40); }

@@ -14,6 +14,15 @@ export function hopeless([w,h], [W,H], ms, slice){ return w*h<=W*H/8 && ms>slice
 /** Has the camera moved by more than a small part of a pixel? The controls glide out over seconds, long after anything can be seen of it. */
 export function stirred(a, b){ const far=2e-5*Math.max(20,Math.abs(b[13])); for (let i=0;i<16;i++) if (Math.abs(a[i]-b[i])>(i>11?far:2e-5)) return true; return false; }
 
+/** On a device that needs long for every picture, a view at rest keeps the picture it has, so the buttons and lists answer at once. Something that moved or arrived, or a
+ *  new screen size, starts the wait again: names and near copies settle within `wait`, and one picture drawn after that is the one that stays. */
+export function createRest({camera, host, wait=700}){ const seen=new Float64Array(16); let stamp=null, fov=0, size='', since=0, last=-1;
+  return { /** Call once a frame before drawing. True: the picture on the screen is still right. */
+    keeps(now, may, mark){ camera.updateMatrixWorld(); const s=host.width+'x'+host.height;
+      if (!may||mark!==stamp||fov!==camera.fov||size!==s||stirred(seen,camera.matrixWorld.elements)){ seen.set(camera.matrixWorld.elements); stamp=mark; fov=camera.fov; size=s; since=now; return false; }
+      return last>since+wait; },
+    drawn(now){ last=now; } }; }
+
 export function createSharp({renderer, scene, camera, before=()=>{}, after=()=>{}, slice=100, wait=500, most, fineBelow=22, force=false}){
   const gl=renderer.getContext(), host=renderer.domElement, over=document.createElement('canvas'), px=new Uint8Array(4), seen=new Float64Array(16); let x2=null, state='off', since=0, stamp='', fov=0, size='', job=null, tile=[1e5,1e5], fine=false, last=0, cost=null, tooSlow=false;
   over.id='gl-sharp'; over.setAttribute('aria-hidden','true'); Object.assign(over.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none',display:'none'}); host.after(over);
