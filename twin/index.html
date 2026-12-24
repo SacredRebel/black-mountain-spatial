@@ -954,7 +954,7 @@ function applyScenario(i){
 }
 // One map, two views: what is here today, and the whole vision. The phases in between are under Numbers.
 $('scen').innerHTML = [[0,'Today'],[SCN.length-1,'Vision']].map(([i,name])=>`<button aria-pressed="false" data-i="${i}" title="${esc(scenarioTitle(T.scenarios[i]))}"><i style="background:${SC_COL[SCN[i]]}"></i>${name}</button>`).join('');
-$('scen').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) applyScenario(+b.dataset.i); });
+$('scen').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b){ sitesOff=false; applyScenario(+b.dataset.i); } });   // Vision at the top always means all of it, whatever Explore was set to
 $('b-met').addEventListener('click', e=>{ const b=e.target.closest('#phases button'); if(b) applyScenario(+b.dataset.i); });
 
 // ------------------------------------------------------------------ metrics
