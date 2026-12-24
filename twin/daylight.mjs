@@ -1,6 +1,7 @@
 // Sun, sky, haze and shadows for the whole land. The sun stands where it does at this latitude on a late-August day.
 import * as THREE from 'three';
 import {CSM} from 'three/addons/csm/CSM.js';
+import {LAST} from './screen-size.mjs';
 
 const RAD = Math.PI/180;
 export const HOURS = {morning:8, midday:12.5, afternoon:16.2, golden:18.1};
@@ -36,7 +37,7 @@ export function createDaylight({renderer, scene, camera, phone}){
   scene.fog = new THREE.FogExp2('#c9d6de', 6e-5); scene.background = null;
   const mat = new THREE.ShaderMaterial({side:THREE.BackSide, depthWrite:false, depthTest:true, fog:false, uniforms:{sunDir:shared.sunDir, zenith:{value:new THREE.Color()}, horizon:{value:new THREE.Color()}, glow:{value:new THREE.Color()}, clouds:{value:1}},
     vertexShader:'varying vec3 vDir; void main(){ vDir=position; vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=p.xyww; }', fragmentShader:SKY_FRAG});
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(1,48,24), mat); dome.frustumCulled=false; dome.renderOrder=-10; dome.name='sky'; scene.add(dome);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1,48,24), mat); dome.frustumCulled=false; dome.renderOrder=LAST.sky; dome.name='sky'; scene.add(dome);
   const pmrem = new THREE.PMREMGenerator(renderer); let env = null;
   let far = 0, dirty = true, hour = 0; const last = new THREE.Matrix4();
 
