@@ -902,9 +902,10 @@ const groundCovered = t => { const [a,b,c,d]=t.span; return !!regions?.covers(PA
 (function thinner(){ setTimeout(()=>{ if (groundLOD.step()) thinner(); }, 30); })();
 
 // Existing buildings seen from the air: the recorded outline at the height the lidar measured. Plain on purpose; nobody has inspected them.
-function existingShapes(){ const wall=day.adopt(new THREE.MeshStandardMaterial({color:'#b9b2a4', roughness:.9})), roof=day.adopt(new THREE.MeshStandardMaterial({color:'#8d8b86', roughness:.7}));
-  for (const f of LIVING.layers.existing_buildings){ const h=NATURE.existing?.[f.p.id]; if (!h) continue; const ring=f.c[0][0], zs=ring.map(([x,y])=>hBase(x,y)), lo=Math.min(...zs), sh=new THREE.Shape(ring.map(([x,y])=>{ const [a,b]=S(x,y); return new THREE.Vector2(a,-b); })), g=new THREE.ExtrudeGeometry(sh,{depth:h+(Math.max(...zs)-lo)+1,bevelEnabled:false}); g.rotateX(-Math.PI/2);
-    const m=new THREE.Mesh(g,[roof,wall]); m.position.y=lo-1; m.castShadow=m.receiveShadow=true; m.name=f.p.id; m.raycast=()=>{}; scene.add(m); } }
+function existingShapes(){ const wall=day.adopt(new THREE.MeshStandardMaterial({color:'#b9b2a4', roughness:.9})), roof=day.adopt(new THREE.MeshStandardMaterial({color:'#8d8b86', roughness:.7})), sides=[[],[]];
+  for (const f of LIVING.layers.existing_buildings){ const h=NATURE.existing?.[f.p.id]; if (!h) continue; const ring=f.c[0][0], zs=ring.map(([x,y])=>hBase(x,y)), lo=Math.min(...zs), sh=new THREE.Shape(ring.map(([x,y])=>{ const [a,b]=S(x,y); return new THREE.Vector2(a,-b); })), g=new THREE.ExtrudeGeometry(sh,{depth:h+(Math.max(...zs)-lo)+1,bevelEnabled:false}); g.rotateX(-Math.PI/2); g.translate(0,lo-1,0);
+    for (const q of g.groups){ const part=new THREE.BufferGeometry(); for (const k of ['position','normal']) part.setAttribute(k,new THREE.BufferAttribute(g.attributes[k].array.slice(q.start*3,(q.start+q.count)*3),3)); sides[q.materialIndex].push(part); } }
+  [roof,wall].forEach((mat,i)=>{ if (!sides[i].length) return; const m=new THREE.Mesh(mergeGeometries(sides[i],false),mat); m.castShadow=m.receiveShadow=true; m.name='existing buildings'; m.raycast=()=>{}; scene.add(m); }); }
 
 // ------------------------------------------------------------------ architectural preview: the outside of a drawn design, on its record's pad
 let preview = null;
