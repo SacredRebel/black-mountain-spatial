@@ -75,7 +75,9 @@ export function createTravel(c, net, grid){
   function start(k){
     if (!RIDES[k]) return false; stop(true); if (c.mode() === 'fly'){ const [x, y] = c.under(); const at = grid.safe(x, y, c.onRanch); if (!at) return false; c.startWalk(...at); } else c.leaveInside();
     let {x, y} = pos(), h = c.yaw(); R = RIDES[k];
-    if (R.kinds){ const n = net.nearest(x, y, onKind, R.reach); if (!n){ c.say(`No road or track within ${R.reach} m.`); R = null; return false; } if (n.d > 12) c.say(`The ${R.name.toLowerCase()} is on the nearest track, ${Math.round(n.d)} m from where you were.`); x = n.x; y = n.y; const a = Math.atan2(-n.dx, n.dy); h = Math.abs(wrap(a-h)) < Math.PI/2 ? a : a+Math.PI; c.startWalk(x, y, 0); }
+    if (R.kinds){ const n = net.nearest(x, y, onKind, R.reach); if (!n){ c.say(`No road or track within ${R.reach} m.`); R = null; return false; } if (n.d > 12) c.say(`The ${R.name.toLowerCase()} is on the nearest track, ${Math.round(n.d)} m from where you were.`); x = n.x; y = n.y; const a = Math.atan2(-n.dx, n.dy); h = Math.abs(wrap(a-h)) < Math.PI/2 ? a : a+Math.PI;
+      // Never set off with a wall right in front: the way leads on the other side too.
+      const shut = q => [1, 2, 3, 4].some(d => { const u = x-Math.sin(q)*d, w = y+Math.cos(q)*d; return c.blocked(u, w) && !c.trunk(u, w); }); if (shut(h) && !shut(h+Math.PI)) h += Math.PI; c.startWalk(x, y, 0); }
     else if (k === 'ride' && !grid.at(x, y)){ const at = grid.safe(x, y, c.onRanch); if (!at) return false; [x, y] = at; c.startWalk(x, y, 0); }
     begin(k, x, y, h); c.changed(); return true;
   }
