@@ -27,7 +27,7 @@ jobs:
           - {name: load phone, parts: load, size: 375x812}
           - {name: draw and pictures, parts: 'draw,pictures', size: 1366x768}
           - {name: draw and pictures phone, parts: 'draw,pictures', size: 375x812}
-          - {name: minute, parts: move, size: 1366x768}
+          - {name: minute, parts: move, size: 640x360}
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [m1-game-screen, m2-thumbs, m2-places, m3-walk-in, m4-up-close, m5-links, spatial-browser-smoke]
+        test: [m1-game-screen, m2-thumbs, m2-places, m3-walk-in, m4-up-close, m5-links, x2-nine, spatial-browser-smoke]
     name: ${{ matrix.test }}
     steps:
       - uses: actions/checkout@v4
