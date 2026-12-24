@@ -1,4 +1,4 @@
-// M2: one Places collection. Every one of the 107 real buildings found, reached and entered in at most three taps;
+// M2: one Places collection. Every one of the 116 real buildings found, reached and entered in at most three taps;
 // Today shows nothing planned; the small card over the land; pictures at 375 and 1366 px.
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -15,7 +15,8 @@ const server=createServer((req,res)=>{ try{ let path=decodeURIComponent(new URL(
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const shot=async(page,file)=>{ await page.screenshot({path:join(out,file),timeout:90000}).catch(()=>{}); if (process.env.LOG_PICTURES){ const buf=await page.screenshot({type:'jpeg',quality:55,timeout:90000}).catch(()=>null); if (buf) console.log(`PICTURE ${file} ${buf.toString('base64')}`); } };
-const problems=[];
+const problems=[], REAL=116;   // 107 kept here, and nine of Mark's homes that the map asks the live Lemuria Worlds for: without them this check would be about the drawings in their place
+
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 try{
  for (const [w,h,touch] of [[375,812,true],[1366,768,false]]){
@@ -29,7 +30,7 @@ try{
    // tap 1: Places. Every place is listed under its district.
    await page.locator('#d-places').click(); await page.waitForFunction(()=>document.querySelectorAll('#col .item').length>0);
    const listed=await page.evaluate(()=>{ const col=window.__twin.collection, ids=new Set([...document.querySelectorAll('#col .item')].map(e=>e.dataset.id)); return {all:col.length, shown:ids.size, real:col.filter(i=>i.modelled).length, realShown:col.filter(i=>i.modelled&&ids.has(i.id)).length, districts:document.querySelectorAll('#col .dist').length}; });
-   assert.equal(listed.real,107,JSON.stringify(listed)); assert.equal(listed.realShown,107,JSON.stringify(listed)); assert.equal(listed.shown,listed.all,JSON.stringify(listed)); assert.ok(listed.districts>=15);
+   assert.equal(listed.real,REAL,JSON.stringify(listed)); assert.equal(listed.realShown,REAL,JSON.stringify(listed)); assert.equal(listed.shown,listed.all,JSON.stringify(listed)); assert.ok(listed.districts>=15);
    await shot(page,`m2-${name}-places.png`);
    // every real building: its card offers Walk in (tap 3)
    const noWalk=await page.evaluate(()=>{ const t=window.__twin, bad=[]; for (const it of t.collection.filter(i=>i.modelled)){ const b=t.placed.find(q=>q.id===it.ids[0])||t.T.buildings.find(q=>q.id===it.ids[0]); t.showPlaceCard(b); if (document.querySelector('#pcard').hidden||document.querySelector('#pcard-walk').hidden) bad.push(it.id+' '+it.name); } document.querySelector('#pcard-x').click(); return bad; });
