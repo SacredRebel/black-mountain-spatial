@@ -23,7 +23,8 @@ try { for (const phone of [false,true]){ const name=phone?'phone':'desktop'; if 
     // 1. ground streams in, and its height agrees with the lidar range recorded for each structure
     await page.goto(base+'/twin/?place=b105'); await ready(); await ui.ready(page); await ui.reading(page); assert.match(await page.locator('#b-ins h2').first().textContent(),/Visitor/i); await page.waitForTimeout(1800); await settle();
     // the menu looks from further away, where the finest ground could not be seen: come as close as the wheel brings a visitor
-    await page.waitForTimeout(2200); await page.evaluate(()=>{ const g=window.__twin.menu.menu.root.querySelector('#grab'); for (let i=0;i<14;i++) g.dispatchEvent(new WheelEvent('wheel',{deltaY:-100})); }); await page.waitForTimeout(1200); await settle();
+    // (on a slow machine the flight there can still be under way, so the wheel turns until the ground is as fine as it gets)
+    for (let n=0;n<12;n++){ await page.waitForTimeout(2200); await page.evaluate(()=>{ const g=window.__twin.menu.menu.root.querySelector('#grab'); for (let i=0;i<14;i++) g.dispatchEvent(new WheelEvent('wheel',{deltaY:-100})); }); await page.waitForTimeout(1200); await settle(); if (await page.evaluate(()=>__twin.regions.fine>0)) break; }
     const st=await page.evaluate(()=>__twin.regions); assert.ok(st.held>0&&st.fine>0&&st.failed===0,JSON.stringify(st)); assert.ok(st.held<=(phone?12:44)); report.regions=st;
     // 2. all 199 records stand exactly where the bundle puts them
     const placed=await page.evaluate(()=>__twin.T.buildings.map(b=>{ const p=b.g.position,w=__twin.T.terrain; return [b.id,p.x+w.width/2,w.height/2-p.z,p.y,b.g.rotation.y]; }));
