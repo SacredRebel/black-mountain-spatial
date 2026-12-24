@@ -13,7 +13,7 @@ function lines(THREE, size, draw){ const c = document.createElement('canvas'); c
 const flowerOn = (circle, r) => { for (const [a, b] of [[0, 0], ...ring(6, 0, r), ...ring(6, 0, 2*r), ...ring(6, 0, r*Math.sqrt(3), Math.PI/6)]) circle(a, b, r); circle(0, 0, 3*r); circle(0, 0, 3.14*r); };
 
 /** camera is the page's own: while the menu shows the person it stands in front of them, so shadows, ground and light follow it as always. */
-export function createStage({THREE, renderer, scene, camera:cam, day, visitor, still}){
+export function createStage(host){ const {THREE, renderer, scene, camera:cam, day, visitor} = host;
   const only = new THREE.PerspectiveCamera(), own = new THREE.Scene(), fit = {magFilter:THREE.LinearFilter, minFilter:THREE.LinearFilter, type:THREE.HalfFloatType};
   only.matrixAutoUpdate = false; only.layers.set(LAYER); own.background = null;
   const plane = (map, w, h, o = {}) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map, transparent:true, depthWrite:false, fog:false, toneMapped:false, ...o})); m.layers.set(LAYER); m.userData.nolight = true; return m; };
@@ -44,8 +44,8 @@ export function createStage({THREE, renderer, scene, camera:cam, day, visitor, s
       if (!made) make(); const s = aim(part, at, face), m = [part, innerWidth, innerHeight, at.map(v => v.toFixed(2)), face.toFixed(3)].join(); if (m !== mark){ mark = m; dirty = true; drawnAt = -1e9; }
       if (stamp !== since){ since = stamp; dirty = true; }
       const fresh = dirty && now-drawnAt > Math.max(700, cost*8); if (fresh){ day.update(90, now); land(hide); dirty = false; drawnAt = now; }
-      const step = Math.min(dt, .1), left = 1-faded; faded = still ? 1 : Math.min(1, faded+step/1.1); if (!fresh && !moving && left <= 0) return false;
-      if (turning === null) turning = turn; turning += (turn-turning)*(still ? 1 : 1-Math.exp(-7*step));
+      const step = Math.min(dt, .1), left = 1-faded; faded = host.still ? 1 : Math.min(1, faded+step/1.1); if (!fresh && !moving && left <= 0) return false;
+      if (turning === null) turning = turn; turning += (turn-turning)*(host.still ? 1 : 1-Math.exp(-7*step));
       const was = {visible:visitor.visible, y:visitor.rotation.y, x:visitor.rotation.x, z:visitor.rotation.z, p:visitor.position.clone()}; visitor.visible = true; visitor.position.set(...at); visitor.rotation.set(0, face+Math.PI+turning, 0); pose?.(dt);
       const lit = []; scene.traverseVisible(o => { if (o.isLight && !o.layers.isEnabled(LAYER)) lit.push(o); }); for (const o of lit) o.layers.enable(LAYER); const parts = []; visitor.traverse(o => { if (!o.layers.isEnabled(LAYER)) o.layers.enable(LAYER); if (o.isMesh && o.receiveShadow){ o.receiveShadow = false; parts.push(o); } });
       const y = at[1]+(visitor.userData.tall || 1.78)*.56, bx = -Math.sin(face)*.75, bz = -Math.cos(face)*.75; halo.position.set(at[0]+bx, y, at[2]+bz); rim.position.copy(halo.position); for (const [o, k] of [[halo, 1], [rim, -.7]]){ o.rotation.set(0, face, 0); o.rotateZ(still ? 0 : now/1000*k*.02); o.material.opacity = gold && part !== 'settings' ? .85*faded : 0; o.visible = o.material.opacity > 0; }

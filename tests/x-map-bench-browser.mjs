@@ -7,7 +7,7 @@ import {readFileSync,statSync,mkdirSync,existsSync,writeFileSync} from 'node:fs'
 import {join,resolve,extname} from 'node:path';
 const deps=process.env.PW_ROOT, out=process.env.SPATIAL_EVIDENCE||'evidence', {chromium}=createRequire(join(deps,'package.json'))('playwright'); mkdirSync(out,{recursive:true});
 const parts=(process.env.PARTS||'load,draw,move,pictures').split(','), [W,H]=(process.env.SIZE||'1366x768').split('x').map(Number), names=(process.env.SIDES||'before,here').split(',');
-const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.geojson':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
+const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.json':'application/json','.geojson':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
 const serve=async root=>{ root=resolve(root); const s=createServer((q,r)=>{ try{ let p=decodeURIComponent(new URL(q.url,'http://x').pathname); if(p.endsWith('/'))p+='index.html'; const f=resolve(root,'.'+p); if(!f.startsWith(root+'/')||!statSync(f).isFile())throw 0; r.writeHead(200,{'Content-Type':types[extname(f)]||'application/octet-stream'}); r.end(readFileSync(f)); }catch{ r.writeHead(404); r.end(); } }); await new Promise(r=>s.listen(0,'127.0.0.1',r)); return {s,base:'http://127.0.0.1:'+s.address().port}; };
 const sides={}; for (const n of names) sides[n]=await serve(n==='before'?process.env.BEFORE_ROOT:process.cwd());
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-precise-memory-info']});
