@@ -166,6 +166,7 @@ import {ARRIVAL,PLANTING} from './retreat-plan.mjs';
 import {L59,architectureContext,captureReturn,resolveReturn} from './l59-map-context.mjs';
 import {captureView,restoreView,resolveDestination} from './geographic-context.mjs';
 import {screen,onRanch as ranchHas,outline,inRing} from './placements.mjs';
+import * as WALK from './walk-models.mjs';
 import {creationRows,GARDEN} from './creations.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {WORLDS_ORIGIN,isWorldsLink,worldsEntry,worldsReturn} from './worlds-transition.mjs';
@@ -1122,6 +1123,8 @@ function showPlaceCard(b){
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function veil(name, then, ms=calm?0:280, portal){ if (menu) menu.veil(name, then, portal); else setTimeout(then, ms); }
 function unveil(after=0){ menu?.unveil(); }
+/** A model with its own floors here (row.walk): you are set down at its south door, facing in. */
+function enterHere(b){ veil(shortName(b.label), ()=>Promise.resolve(b.floors).then(()=>{ if (b.solids) startWalk(b.x, b.y-b.d/2+.6, 0); unveil(200); })); }
 addEventListener('pageshow', ()=>unveil());   // coming back with the browser's Back button
 const asMe={follow:u=>window.open(u+(u.includes('#')?'':characterHash(myCard)),'_top')};   // a followed link takes the visitor's character along; inside the game it is already there
 function walkIn(b){ if (!b || !inScen(b)) return; const name=shortName(b.model?.row?.name||b.label), own=ownInside(b);
@@ -1200,8 +1203,10 @@ function pick(){
 let nearDoor=null;
 function clearDoor(){ nearDoor=null; }
 function local(b, x, y){ const dx=x-b.x, dy=y-b.y, c=Math.cos(b.rot), s=Math.sin(b.rot); return [dx*c+dy*s, -dx*s+dy*c]; }
+const WALKED=[];   // L72-06: models with a walk file (row.walk): their floors and walls are real on this map
 function blocked(x, y){
   if (bench.solid(x,y) || trunk(x,y) || gate.solid(x,y)) return true;
+  for (const b of WALKED){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.d || !inScen(b)) continue; const [u,v]=local(b,x,y); if (WALK.meets(b.solids,u,v)) return true; }
   for (const b of T.buildings){ if (!inScen(b)) continue; const R=Math.max(b.w,b.d); if (Math.abs(x-b.x)>R || Math.abs(y-b.y)>R) continue;
     const [u,v]=local(b,x,y), r=.32;
     if (b.round){ const d=Math.hypot(u,v), R2=b.w/2; if (!b.enterable){ if (d<R2+r) return true; continue; }
@@ -1214,6 +1219,7 @@ function blocked(x, y){
   return false;
 }
 function groundAt(x,y){
+  for (const b of WALKED){ if (Math.abs(x-b.x)>b.w/2+16 || Math.abs(y-b.y)>b.d/2+16 || !inScen(b)) continue; const [u,v]=local(b,x,y), z=WALK.surface(b.w,b.d,b.pad_z,meshAt(x,y),u,v); if (z!=null) return {z, b:null}; }
   for (const b of T.buildings){ if (!inScen(b) || !b.enterable) continue; if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w) continue;
     const [u,v]=local(b,x,y), e = bench.root.visible&&bench.has(b)?.1:.6, on = b.round ? Math.hypot(u,v)<b.w/2+e : (Math.abs(u)<b.w/2+e && Math.abs(v)<b.d/2+e);
     const ins = b.round ? Math.hypot(u,v)<b.w/2-.3 : (Math.abs(u)<b.w/2-.2 && Math.abs(v)<b.d/2-.2);
@@ -1267,6 +1273,7 @@ const fwd = new THREE.Vector3();
 /** Where the camera behind the walker may not be: under the ground, in a wall, a roof, a post or a trunk. */
 function camSolid(sx, z, sz){
   const [x,y]=M(sx,sz); if (z < meshAt(x,y)+.3 || z < walkPos.z+3 && (bench.solid(x,y,.2,true) || trunk(x,y)) || bench.roofed(x,y,z)) return true;
+  for (const b of WALKED){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.d || !inScen(b)) continue; const [u,v]=local(b,x,y); if (Math.abs(u)<b.w/2 && Math.abs(v)<b.d/2 && z<b.pad_z+.15 || WALK.inside(b.solids,u,v,z-b.pad_z)) return true; }
   for (const b of T.buildings){ if (b.ground || b.open_sides || b.roof==='panel' || Math.abs(x-b.x)>b.w+1 || Math.abs(y-b.y)>b.w+1 || !inScen(b)) continue; const [u,v]=local(b,x,y), top=b.pad_z+b.storeys*b.storey_h+1.2;
     if (z<top && (b.round? Math.hypot(u,v)<b.w/2+.35 : Math.abs(u)<b.w/2+.35 && Math.abs(v)<b.d/2+.35)) return true; }
   return false;
@@ -1580,6 +1587,7 @@ const READY = performance.now(); prog(.97,'Drawing the first picture…');   // 
 // A model that does not load leaves the block as it was. The far copy is the light one, the near copy has the detail.
 const placed=[], loaded=new Map(), readerFor=far=>new GLTFLoader().register(picturesFor(()=>pictureLimit({far, phone:mobile, weak:light||pace>=200||!!navigator.connection?.saveData, memory:navigator.deviceMemory||8, chip:renderer.capabilities.maxTextureSize, ask:+new URLSearchParams(location.search).get('pictures')||0})));   // arrivals.mjs: a picture is read at the size this device can show
 const gltf=readerFor(false), gltfFar=readerFor(true);
+const walkFiles=new Map(), walkFile=u=>walkFiles.get(u)||walkFiles.set(u,fetch(u).then(r=>{ if (!r.ok) throw Error(r.status); return r.json(); })).get(u);
 /** A masterwork's garden reaches past its walls: its pad follows the ground-level outline of the light copy, [u,v] with v to the north. */
 function groundOutline(m){ const at=[], v=new THREE.Vector3(); m.updateMatrixWorld(true);
   m.traverse(o=>{ if (!o.isMesh || o.name==='collider') return; const p=o.geometry.attributes.position; for (let i=0;i<p.count;i++){ v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld); if (v.y<.1) at.push([v.x,-v.z]); } });
@@ -1617,7 +1625,8 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
     const ph=b.pad_z-b.base_z+.6, tag=tag2(shortName(row.name), STATUS);
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+2.6;
-    g.add(row.type==='masterwork'?bank(b,f):plinthWithSteps(w+1.2,ph,d+1.2,b.pad_z-b.base_z), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b); }
+    g.add(row.type==='masterwork'?bank(b,f):plinthWithSteps(w+1.2,ph,d+1.2,b.pad_z-b.base_z), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b);
+    if (row.walk) b.floors=walkFile(row.walk[0]).then(j=>{ b.solids=WALK.solids(j.models[row.walk[1]]); WALKED.push(b); }).catch(e=>{ b.floors=null; console.warn('walk file missing, the model is only to look at:',row.model,e.message); }); }
   for (const id of row.ids){ const b=T.buildings.find(x=>x.id===id); if (!b || b.ground) continue;
     const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=tag2(shortName(row.name||b.label),'Concept · not permitted');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
@@ -1749,6 +1758,7 @@ function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
   $('b-ins').append(modelCard(b));
   if (b.concept){ const d=document.createElement('div'), f='../docs/master-plan/l63/'+b.concept.folder+'/'; d.className='card';
     d.innerHTML=`<h3>Mark's drawings and spec</h3><p class="small">${[['A-100.svg','Plans, section, elevation'],['A-500.svg','Materials, structure, reviews'],['spec-l63.json','Spec'],['plan-l63.dxf','Plan DXF']].map(([n,t])=>`<a class="btn" target="_blank" rel="noopener" href="${esc(f+n)}">${t}</a>`).join(' ')}</p>`; $('b-ins').append(d); }
+  if (b.floors){ const a=document.createElement('button'); a.type='button'; a.className='btn'; a.id='b-inside'; a.textContent='Walk inside here'; a.onclick=()=>enterHere(b); $('b-ins').append(a); }
   if (row.walkable && isWorldsLink(row.worlds)){ const a=document.createElement('a'); a.className='btn'; a.id='b-worlds'; a.href=row.worlds; a.target='_top'; a.textContent='Walk inside in Lemuria Worlds'; a.onclick=e=>{ e.preventDefault(); walkIn(b); }; $('b-ins').append(a); }
   if (row.creation){ const a=document.createElement('a'); a.className='btn'; a.id='b-studio'; a.href='architect/?creation='+encodeURIComponent(row.creation); a.textContent='Walk inside here'; $('b-ins').append(a); if (row.review) $('b-ins').insertAdjacentHTML('afterbegin','<p class="small" id="b-review"><span class="chip warn">in review</span> Only people with the review link see this building.</p>'); }
   showTab('ins'); }
@@ -1776,7 +1786,7 @@ let touched=0; for (const e of ['pointerdown','pointermove','wheel','keydown']) 
   const now=performance.now(), quiet=now>15000 && !warming && now-touched>2500 && lag<.5 && !document.hidden && (!regions||regions.stats.settled) && aerial?.state!=='loading'; if (quiet) callPerson(); else setTimeout(whenIdle,1000); })();
 // Q2: the shaders of the first picture are made ready behind the opening picture, off to the side where the driver can, instead of in one long first frame.
 let opened=false; void Promise.race([renderer.compileAsync(scene,camera).catch(()=>{}), new Promise(r=>setTimeout(r,9000))]).then(()=>requestAnimationFrame(frame));
-window.__twin = {get within(){return inside}, exitBuilding, toFloor, get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, groundLOD, get warming(){return !!warming}, get warmed(){return warmed}, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, sharp, get strong(){return strong}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
+window.__twin = {blocked, groundAt, WALKED, get within(){return inside}, exitBuilding, toFloor, get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, groundLOD, get warming(){return !!warming}, get warmed(){return warmed}, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, sharp, get strong(){return strong}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
 // L70: the open world (twin/world) loads after the map is up; without it everything above works as before.
 void import('./world/index.mjs').then(m=>m.openWorld({THREE, scene, camera, renderer, S, M, T, day, visitor, still, compact:light, phone:mobile, size:[TR.width,TR.height], arrival:ARRIVAL, meshAt, groundAt, blocked, trunk, onRanch:(x,y)=>ranchHas(L,x,y), LAYERS, LMAP, L, poly, line, dot, redrawOverlay, say, esc, play, fly, resetInput, startWalk, setMode:m=>menu&&m==='fly'?menu.toMap():setMode(m), applyScenario, flyTo, enterBuilding, exitBuilding, ownInside, fromAbove:()=>mode==='fly'||!!menu?.sky, fromAbove:()=>mode==='fly'||!!menu?.sky, inspectBuilding, inspectSite, placed, concepts, conceptsReady, drape:drapeImg,
   mode:()=>mode, scenario:()=>scenIdx, inside:()=>inside, yaw:()=>yaw, setYaw:v=>{yaw=syaw=v;}, walkPos:()=>walkPos, setPos:(x,y,z)=>{walkPos.x=x;walkPos.y=y;walkPos.z=z;}, pose:p=>pose(p), input:dt=>play.frame(performance.now(),dt), leaveInside:()=>exitBuilding(true), under:()=>M(fly.target.x,fly.target.z), studying:()=>!!studySession,
@@ -1786,7 +1796,7 @@ void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_K
   const cam=id=>{ if (world?.travel.kind || inside) return; const {drop}=cycleCamera(rig,id); if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } };
   const at=(x,y)=>{ const q=renderer.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x-q.left)/q.width*2-1, -(y-q.top)/q.height*2+1), camera); };
   const eyeBack=()=>{ camera.near=mode==='fly'?1:.1; camera.fov=fovNow; camera.updateProjectionMatrix(); snapRig(rig); day.touch(); };
-  up.attach({THREE, renderer, scene, camera, day, visitor, T, S, M, hAt, meshAt, start:ARRIVAL, size:[TR.width,TR.height], LAYERS, LMAP, VEG, SLOPE_KEY, routeSteps, routeCautions, found, say, recordOf, thumbOf, shortName, ownInside, callPerson, places:PLACES,
+  up.attach({THREE, renderer, scene, camera, day, visitor, T, S, M, hAt, meshAt, start:ARRIVAL, size:[TR.width,TR.height], LAYERS, LMAP, VEG, SLOPE_KEY, routeSteps, routeCautions, found, say, recordOf, thumbOf, shortName, ownInside, enterHere, callPerson, places:PLACES,
     inspectSite, inspectPoint, inspectBuilding, openNote, walkIn, goPortal, startWalk, setStroll, setLook, wantPhoto, redrawOverlay, exitBuilding,
     get opened(){return shownFirst}, get arrived(){return arrived}, get pace(){return pace}, get mode(){return mode}, get scen(){return scenIdx}, get sitesOff(){return sitesOff}, get COL(){return COL}, get THUMBS(){return THUMBS}, get PORTALS(){return PORTALS}, get world(){return world}, get inside(){return inside}, get floorN(){return floorN}, get nearDoor(){return nearDoor}, get yaw(){return yaw}, get shown(){return shown}, get lastLight(){return lastLight}, get photo(){return !!aerial&&photoWanted}, get view(){return rig.mode}, get guided(){return mode==='guide'}, get card(){return myCard}, set noteMode(v){noteMode=v},
     walkPos:()=>walkPos, setYaw:v=>{yaw=syaw=v;}, notes:()=>notes, peers:()=>Object.values(peers).filter(p=>!p.self&&p.x!=null).map(p=>({name:p.name||'Someone',x:p.x,y:p.y})), onLand:(x,y)=>ranchHas(L,x,y),

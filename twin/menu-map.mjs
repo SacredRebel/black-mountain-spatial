@@ -64,10 +64,10 @@ export async function openMenu(){
       pick:{name:'District', value:find.district, options:[{id:'', name:'Every district'}, ...districts().map(([l, n]) => ({id:l, name:`${l} · ${n}`}))], set:v => { find.district = v; find.most = 12; place = null; }},
       more:all.length > find.most ? {name:`Show more (${all.length-find.most})`, run:() => { find.most += 24; }} : null, empty:c.COL.length ? today() ? 'Nothing planned shows in Today. Vision has it.' : 'No place matches.' : 'The buildings are being placed.',
       choose:id => { place = byId.get(id) || null; }, fromLand:id => { place = byId.get(id) || null; if (place && !found().slice(0, find.most).some(r => r[1] === place)) find = {q:'', kind:'', district:'', most:12}; menu.pick(place.id); }, detail:() => place && card(), main:() => place && {name:'Go there', run:goThere}}; }
-  function card(){ const it = place, b = c.recordOf(spot(it).id || it.id), inside = b && (c.ownInside(b) || c.T.buildings.includes(b) && b.enterable); return {type:'pin', picture:it.picture, icon:KIND_ICON[it.kind], name:it.name, line:lineOf(it), tag:tagOf(it),
+  function card(){ const it = place, b = c.recordOf(spot(it).id || it.id), inside = b && (c.ownInside(b) || b.floors || c.T.buildings.includes(b) && b.enterable); return {type:'pin', picture:it.picture, icon:KIND_ICON[it.kind], name:it.name, line:lineOf(it), tag:tagOf(it),
     ways:[{icon:'foot', name:'Go there', run:goThere}, {icon:'horse', name:'Ride', run:() => { if (way === 'walk' || way === 'gentle') way = 'ride'; menu.show('map', 'travel', way); }}, inside && {icon:'worlds', name:'Go inside', run:() => goInside(b)}, {icon:'study', name:'Details', run:() => details(b, it)}].filter(Boolean)}; }
   function goThere(){ const id = goal(); if (c.world?.arrive(id)){ menu.show('hud'); return; } const s = spot(place); c.startWalk(s.x, s.y); menu.show('hud'); }
-  function goInside(b){ if (!c.ownInside(b)) menu.show('hud'); c.walkIn(b); }
+  function goInside(b){ if (!c.ownInside(b)) menu.show('hud'); b.floors ? c.enterHere(b) : c.walkIn(b); }
   function details(b, it){ if (b) b.site ? c.inspectSite(b) : c.inspectBuilding(b); else c.inspectPoint(it.x, it.y); }
 
   // ---- travel: how you move, the way, how long ---------------------------------------------------------------------------------------------
