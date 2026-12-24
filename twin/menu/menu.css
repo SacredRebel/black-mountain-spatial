@@ -91,6 +91,10 @@ svg {
   animation-direction: reverse;
   animation-duration: 110s;
 }
+/* while something loads the rings stand still: turning them would redraw the whole screen, and the device has better things to do */
+.waiting :is(.spin, .veil) {
+  animation-play-state: paused !important;
+}
 @keyframes sp {
   to {
     transform: rotate(1turn);
