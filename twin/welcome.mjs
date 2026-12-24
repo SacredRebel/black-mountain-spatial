@@ -42,14 +42,12 @@ async function dress(THREE, bytes){
   wear(false); return api;
 }
 
-const CSS = `#wl,#wl-menu,#wl-list{font:inherit}#wl{position:fixed;inset:0;z-index:8;pointer-events:none;color:#f4efe2}
+const CSS = `#wl{font:inherit}#wl{position:fixed;inset:0;z-index:8;pointer-events:none;color:#f4efe2}
 #wl-veil{position:absolute;inset:0;background:#0a1413;transition:opacity .9s}#wl-skip{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));pointer-events:auto;background:rgba(10,20,19,.55);border:1px solid rgba(239,232,214,.4);border-radius:20px;min-height:44px;padding:8px 18px;color:inherit}
 #wl-card{position:absolute;left:50%;bottom:calc(5vh + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);opacity:0;visibility:hidden;transition:opacity .7s,transform .7s,visibility .7s;text-align:center;width:min(440px,calc(100vw - 32px));padding:18px 20px;border-radius:16px;background:rgba(10,20,19,.72);border:1px solid rgba(239,232,214,.28);pointer-events:auto}
 #wl-card.on{opacity:1;visibility:visible;transform:translate(-50%,0)}@media(max-width:760px){#wl-skip{top:calc(66px + env(safe-area-inset-top,0px))}}@media(min-aspect-ratio:1/1){#wl-card{left:auto;right:6vw;bottom:16vh;width:min(360px,40vw);transform:translate(0,12px)}#wl-card.on{transform:none}}#wl-card h2{font:600 24px/1.2 "Palatino Linotype",Palatino,Georgia,serif;margin:0 0 6px}#wl-card p{margin:0 0 14px;text-wrap:balance;font-size:14.5px;line-height:1.45}#wl-card button{min-height:46px;padding:10px 24px;font-weight:700}
-body.welcoming :is(#backBtn,#scen,#bottom,#mini,#right,#here,#hud,#joy,.pad,#jumpb,#prompt,#pcard,#credit,#notice,#study-ui,#found,#floor){visibility:hidden!important}
-#wl-menu{position:fixed;left:14px;top:calc(50% - 26px);width:52px;height:52px;border-radius:50%;z-index:5;display:none;place-items:center;padding:0;color:#f4efe2;background:rgba(10,20,19,.62);border:1px solid rgba(239,232,214,.45)}#wl-menu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#wl-list{position:fixed;left:76px;top:50%;transform:translateY(-50%);z-index:7;display:none;flex-direction:column;gap:6px;padding:10px;width:min(230px,calc(100vw - 92px));border-radius:14px;background:rgba(10,20,19,.95);border:1px solid rgba(239,232,214,.28);color:#f4efe2}#wl-list.on{display:flex}#wl-list button{min-height:44px;text-align:left;background:none;border:0;border-radius:9px;padding:8px 12px}#wl-list button:hover,#wl-list button:focus-visible{background:rgba(239,232,214,.14)}#wl-list p{margin:2px 12px 6px;font-size:13px;line-height:1.4;color:#d8d2c2}
-body.walking:not(.welcoming) #wl-menu.on{display:grid}body:not(.walking) #wl-list{display:none}@media(prefers-reduced-motion:reduce){#wl-veil{transition:none}}`;
+body.welcoming :is(#joy,#study-ui){visibility:hidden!important}
+@media(prefers-reduced-motion:reduce){#wl-veil{transition:none}}`;
 
 /** host: what the page lends (camera, gate, visitor, startWalk …; see index.html). Always returns an object; it does nothing without a good link. */
 export function createWelcome(host){
@@ -66,7 +64,6 @@ export function createWelcome(host){
     try { localStorage.setItem(KEPT, link.id + '.' + link.key); } catch { /* private window */ }
     document.head.append(el('style', {textContent: CSS})); menu(); if (fresh || new URLSearchParams(location.search).has('welcome')) entrance(meta);
     me = await dress(THREE, model); await host.prepare(me.group); host.wear(me.group, me.group.userData.pose); ready = true; me.ended = was => { if (was === 'lean' && !W.playing) gate.set(1); };
-    document.getElementById('wl-menu').classList.add('on');
   }).catch(() => { W.mine = false; if (W.playing) finish(); host.stock(); });
 
   // ---- the entrance: the sign first, then down to him, a bow, the greeting; the leaves open and he walks in
@@ -99,18 +96,15 @@ export function createWelcome(host){
     if (phase === 'enter' && !still){ const k = smooth((phaseT - .3) / 3.4), e2 = at(-.42, base + 1.62, w + 4.3), l2 = at(-.42, base + 1.35, w - 4); eye.lerp(e2, k); look.lerp(l2, k); }
     aim(eye, look); if (camera.fov !== 50 + down * 5){ camera.fov = 50 + down * 5; camera.updateProjectionMatrix(); } };
 
-  // ---- his small menu in Walk
+  // ---- his own movements: the menu shows them under Character, Movements
   function menu(){
-    const b = el('button', {id: 'wl-menu', type: 'button', title: 'Your poses', innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.1"/><path d="M3 8.5l6.2 1.6h5.6L21 8.5M9.2 10.1V15l-1.4 6M14.8 10.1V15l1.4 6M9.4 15h5.2"/></svg>'}), list = el('div', {id: 'wl-list'}); b.setAttribute('aria-label', 'Your poses'); b.setAttribute('aria-expanded', 'false');
-    const open = v => { list.classList.toggle('on', v); b.setAttribute('aria-expanded', v); }, note = el('p', {hidden: true}); note.setAttribute('role', 'status'); b.onclick = () => open(!list.classList.contains('on'));
-    W.moves = []; const ICONS = ['wave', 'heart', 'sit', 'map', 'journey', 'character'], add = (text, f) => W.moves.push({name: text, icon: ICONS[W.moves.length], run: f}) && list.append(el('button', {type: 'button', textContent: text, onclick: e => { e.currentTarget.blur(); f(); }})), pose = n => () => { open(false); if (gate.open < 1) gate.set(1); host.face(); me.play(n); };
+    W.moves = []; const ICONS = ['wave', 'heart', 'sit', 'map', 'journey', 'character'], add = (text, f) => W.moves.push({name: text, icon: ICONS[W.moves.length], run: f}), pose = n => () => { if (gate.open < 1) gate.set(1); host.face(); me.play(n); };
     add('Action pose', pose('main')); add('Arms open', pose('sky')); add('Head bowed', pose('bow'));
     // leaning needs something to lean on, so this one happens at the closed gate
-    add('Lean at the gate', () => { open(false); host.vision(); gate.set(0); host.startWalk(...fromGate(-.67, .235), GATE.out + 180); host.face(GATE.out); me.play('lean'); });
-    add('See the entrance again', () => { open(false); if (W.meta) W.replay(); else opening.then(({meta}) => entrance(meta)); });
-    add('Claim my character', () => { note.hidden = false; host.say?.(note.textContent = 'Claiming opens when your account is ready. Until then your character stays on this device.'); }); list.append(note);
-    addEventListener('keydown', e => { if (e.code === 'Escape') open(false); if (!W.playing && me?.playing && /^(Key[WASD]|Arrow|Space)/.test(e.code) && !e.target?.closest?.('input,textarea,select')) me.play(null); });
-    document.body.append(b, list);
+    add('Lean at the gate', () => { host.vision(); gate.set(0); host.startWalk(...fromGate(-.67, .235), GATE.out + 180); host.face(GATE.out); me.play('lean'); });
+    add('See the entrance again', () => { if (W.meta) W.replay(); else opening.then(({meta}) => entrance(meta)); });
+    add('Claim my character', () => host.say?.('Claiming opens when your account is ready. Until then your character stays on this device.'));
+    addEventListener('keydown', e => { if (!W.playing && me?.playing && /^(Key[WASD]|Arrow|Space)/.test(e.code) && !e.target?.closest?.('input,textarea,select')) me.play(null); });
   }
   return W;
 }
