@@ -10,6 +10,8 @@ export function kindOf(o){ const m=[].concat(o.material).map(x=>x?.uuid).join(),
 export function queueOf(things, own=()=>false){ const seen=new Set(), first=[], rest=[]; for (const o of things){ const k=kindOf(o); if (!seen.has(k)){ seen.add(k); first.push(o); } else if (own(o)) rest.push(o); } return {first,rest}; }
 /** How many to take next, from how long the last ones took. */
 export const nextCount=(n,ms,slice)=>Math.max(1,Math.min(24,ms>slice*1.5?Math.floor(n*slice/ms):ms<slice*.5?n*2:n));
+/** Where even the smallest step takes longer than `slice`, one thing at a time would never come to an end: the step itself is what costs, so more goes into each. */
+export const roomFor=(slice,least)=>Math.max(slice,Math.min(250,least*3));
 
 /** A tiny picture with the same edges and colours as the screen, so what is finished for it is finished for the screen as well. The screen keeps the picture it has. */
 export function hiddenPicture(THREE, renderer){ const t=new THREE.WebGLRenderTarget(4,4,{samples:renderer.getContext().getContextAttributes()?.antialias?4:0}); t.isXRRenderTarget=true; t.texture.colorSpace=renderer.outputColorSpace; return t; }
@@ -26,7 +28,7 @@ export async function warmUp({renderer, scene, camera, things, own, go, slice=60
   const small=[]; scene.traverse(o=>{ if (!o.isLight) return; o.layers.enable(LAYER); if (o.castShadow&&o.shadow?.map){ const map=o.shadow.map.clone(); map.setSize(8,8); small.push({shadow:o.shadow,map}); } });
   try{ return await steps(); }finally{ for (const s of small) s.map.dispose(); target?.dispose(); }
   async function steps(){
-  const {first,rest:others}=queueOf(things,own), queue=[...first,...others], idle=()=>drained(renderer.getContext?.(),{patience,now}); let n=1, i=0; await idle();
+  const {first,rest:others}=queueOf(things,own), queue=[...first,...others], idle=()=>drained(renderer.getContext?.(),{patience,now}); let n=1, i=0, least=Infinity; await idle();
   while (i<queue.length){ if (!go()) return false; const some=queue.slice(i,i+n); i+=some.length;
     // compiled off to the side first, where the driver can, however long that takes; the draw below then only has to pick the result up.
     // Drawing sooner would make the page wait for the driver, which is the freeze this is here to avoid.
@@ -41,6 +43,6 @@ export async function warmUp({renderer, scene, camera, things, own, go, slice=60
     try{ renderer.shadowMap.needsUpdate=true; renderer.render(scene,camera); }catch(e){ console.warn('preparing the walk:',e.message); }
     small.forEach((s,k)=>{ s.shadow.map=real[k]; }); renderer.shadowMap.needsUpdate=due||!small.length;
     if (target) renderer.setRenderTarget(null); else { renderer.setScissorTest(false); renderer.setScissor(0,0,renderer.domElement.clientWidth||innerWidth,renderer.domElement.clientHeight||innerHeight); }   // three keeps the pixel's scissor after a shadow pass, so the rectangle goes back to the whole screen
-    camera.layers.mask=mask; for (const f of undo.reverse()) f(); after(); await idle(); n=nextCount(some.length,now()-t0,slice); await rest(); }
+    camera.layers.mask=mask; for (const f of undo.reverse()) f(); after(); await idle(); const ms=now()-t0; least=Math.min(least,ms); n=nextCount(some.length,ms,roomFor(slice,least)); await rest(); }
   return true; }
 }
