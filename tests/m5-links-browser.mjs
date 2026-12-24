@@ -1,4 +1,5 @@
 // M5: all maps lead here. Each kind of link the other lanes are given opens the right place, at 375 and 1366 px.
+import * as ui from './ui.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
@@ -24,31 +25,30 @@ try{
  await page.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',route=>{ const rel=new URL(route.request().url()).pathname.split('/three@0.170.0/')[1], folder=resolve(deps,'node_modules/three'), file=resolve(folder,rel||''); if(!file.startsWith(folder+'/'))return route.abort(); return route.fulfill({path:file,contentType:'text/javascript'}); });
  try{
   const open=async q=>{ await page.goto(base+'/twin/'+q); await page.waitForFunction(()=>!!window.__twin,{timeout:120000}); await page.evaluate(()=>window.__twin.conceptsReady);
-    await page.waitForFunction(()=>window.__twin.collection.length>0,{timeout:120000}); await page.waitForTimeout(1500); };
-  const pressed=()=>page.evaluate(()=>[...document.querySelectorAll('#scen button')].find(b=>b.getAttribute('aria-pressed')==='true'||b.classList.contains('on'))?.textContent.trim());
+    await ui.ready(page); await page.waitForTimeout(1500); };
+  const pressed=async()=>{ await ui.show(page,'map','places'); return ui.which(page); };
   await page.evaluate(()=>localStorage.setItem('bmr-notice','1')).catch(()=>{});
   // a Worlds residence page -> the same house, card open
   await open('?worlds='+encodeURIComponent('/worlds/residences?residence=oak-court'));
-  await page.locator('#pcard').waitFor({state:'visible',timeout:30000}); assert.match(await page.locator('#pcard-t').textContent(),/Oak Court/);
+  await ui.card(page,/Oak Court/);
   await shot(page,`m5-${W}-worlds-residence.png`);
   // a Worlds village page (no worlds field in the data, read from the model's file name)
   await open('?worlds='+encodeURIComponent('https://worlds.lemuria.life/worlds/village?building=shop-row'));
-  await page.locator('#pcard').waitFor({state:'visible',timeout:30000}); console.log('village card',await page.locator('#pcard-t').textContent());
+  await ui.card(page,/./); console.log('village card',await ui.text(page,'#detail h2'));
   // a masterwork
   await open('?worlds='+encodeURIComponent('/worlds/masterworks?space=temple-of-sound'));
-  await page.locator('#pcard').waitFor({state:'visible',timeout:30000}); assert.match(await page.locator('#pcard-t').textContent(),/Temple of Sound/i);
+  await ui.card(page,/Temple of Sound/i);
   // the switch by link
   await open('?scenario=today'); const t=await pressed(); assert.match(t||'',/today/i,'today: '+t);
   await open('?scenario=vision'); const v=await pressed(); assert.doesNotMatch(v||'today',/today/i,'vision: '+v);
   // the Places collection, filtered to homes
-  await open('?open=places&kind=homes'); assert.equal(await page.locator('#right').getAttribute('data-sheet'),'places');
-  assert.equal(await page.locator('#kinds button[data-k="homes"]').getAttribute('aria-pressed'),'true');
+  await open('?open=places&kind=homes'); await page.waitForFunction(()=>window.__twin.menu.menu.tab==='places',null,{timeout:30000}); assert.equal(await page.locator('#menu [data-chip="homes"]').getAttribute('aria-pressed'),'true');
   await shot(page,`m5-${W}-places-homes.png`);
   // the old ways in still work: a site id, a twin building with Today/Vision, a portal return
-  await open('?place=s-l65-oak'); await page.locator('#pcard').waitFor({state:'visible',timeout:30000});
+  await open('?place=s-l65-oak'); await ui.card(page,/Oak Sanctuary/);
   await open('?building=b003&scenario=phase1'); assert.equal(await page.evaluate(()=>window.__twinArrival?.building),'b003');
   await open('?portal=sanctuary'); await page.waitForFunction(()=>window.__twinArrival?.portal==='sanctuary',{timeout:30000});
-  await open('?worlds=nonsense'); assert.equal(await page.locator('#pcard').isVisible(),false);
+  await open('?worlds=nonsense'); assert.equal(await ui.at(page),'circle');
   assert.deepEqual(errors,[]);
  }catch(e){ problems.push(W+': '+e.message.slice(0,700)); await shot(page,`m5-${W}-failed.png`); }
  await context.close();

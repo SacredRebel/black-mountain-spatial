@@ -1,6 +1,7 @@
 // M6: the whole visit. Load, first picture, frame time from the air and on foot, memory and data, before (BEFORE_ROOT, main)
 // and here, at 1366 and 375 px, on software graphics. Then a full visit here: open, Today, Vision, find a place, walk in,
 // walk out, take a world door, come back. Numbers on software graphics are slower than any real machine: compare the two sides.
+import * as ui from './ui.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
@@ -20,6 +21,7 @@ const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-u
 const newPage=async(W,H)=>{ const context=await browser.newContext({viewport:{width:W,height:H},isMobile:W<500,hasTouch:W<500}), page=await context.newPage(), errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>{ try{ localStorage.setItem('bmr-notice','1'); }catch(e){}
+    new PerformanceObserver(l=>{ for (const e of l.getEntries()) if (e.name==='first-picture') window.__firstPicture=e.startTime; }).observe({type:'mark',buffered:true});
     document.addEventListener('DOMContentLoaded',()=>{ const l=document.getElementById('loading'); if (!l) return; new MutationObserver(()=>{ if (l.style.display==='none' && !window.__firstPicture) window.__firstPicture=performance.now(); }).observe(l,{attributes:true,attributeFilter:['style']}); }); });
   await page.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',route=>{ const rel=new URL(route.request().url()).pathname.split('/three@0.170.0/')[1], folder=resolve(deps,'node_modules/three'), file=resolve(folder,rel||''); if(!file.startsWith(folder+'/'))return route.abort(); return route.fulfill({path:file,contentType:'text/javascript'}); });
   return {context,page,errors}; };
@@ -60,16 +62,13 @@ for (const [W,H] of [[1366,768],[375,812]]){ const {context,page,errors}=await n
     await page.route('https://worlds.lemuria.life/**',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Lemuria Worlds stand-in</title><p>Lemuria Worlds</p>'}));
     await page.goto(sides.here.base+'/twin/'); await page.waitForFunction(()=>!!window.__twin,{timeout:180000}); await page.evaluate(()=>window.__twin.conceptsReady);
     await page.waitForFunction(()=>window.__twin.collection.length>0,{timeout:120000}); step.push('open'); await shot(page,`m6-visit-${W}-1-open.png`);
-    await page.locator('#scen button[data-i="0"]').click(); await page.waitForTimeout(800); assert.equal(await page.locator('#scen button[data-i="0"]').getAttribute('aria-pressed'),'true'); step.push('today'); await shot(page,`m6-visit-${W}-2-today.png`);
-    await page.locator('#scen button:not([data-i="0"])').click(); await page.waitForTimeout(800); assert.equal(await page.locator('#scen button:not([data-i="0"])').getAttribute('aria-pressed'),'true'); step.push('vision');
-    await page.locator('#d-places').click(); await page.locator('#plc-q').fill('Oak Court'); await page.waitForTimeout(500);
-    await page.locator('#col .item').first().click(); await page.locator('#pcard').waitFor({state:'visible',timeout:30000});
-    assert.match(await page.locator('#pcard-t').textContent(),/Oak Court/); step.push('find a place'); await shot(page,`m6-visit-${W}-3-place.png`);
-    await page.locator('#pcard-x').click();
+    await ui.ready(page); await ui.land(page,'today'); assert.equal(await ui.which(page),'today'); assert.equal(await page.evaluate(()=>window.__twin.placed.filter(b=>b.g?.visible&&b.site).length),0); step.push('today'); await shot(page,`m6-visit-${W}-2-today.png`);
+    await ui.land(page,'vision'); assert.equal(await ui.which(page),'vision'); step.push('vision');
+    await ui.find(page,'Oak Court'); await ui.pick(page,(await ui.rows(page))[0].id); await ui.card(page,/Oak Court/); step.push('find a place'); await shot(page,`m6-visit-${W}-3-place.png`);
     // walk in and out of a building whose rooms are on this map
-    const id=await page.evaluate(()=>{ const t=window.__twin, b=t.T.buildings.find(b=>b.enterable&&!t.ownInside(b)&&b.scenario==='phase1'); t.walkIn(b); return b.id; });
-    await page.locator('#f-exit').waitFor({state:'visible',timeout:30000}); step.push('walk in '+id); await shot(page,`m6-visit-${W}-4-inside.png`);
-    await page.locator('#f-exit').click(); await page.waitForFunction(()=>getComputedStyle(document.getElementById('floor')).display==='none',{timeout:10000}); step.push('walk out'); await shot(page,`m6-visit-${W}-5-outside.png`);
+    const id=await page.evaluate(()=>{ const t=window.__twin, b=t.T.buildings.find(b=>b.enterable&&!t.ownInside(b)&&b.scenario==='phase1'); t.menu.menu.show('hud'); t.walkIn(b); return b.id; });
+    await page.waitForFunction(id=>window.__twin.within?.id===id,id,{timeout:30000}); await page.waitForTimeout(1500); step.push('walk in '+id); await shot(page,`m6-visit-${W}-4-inside.png`);
+    const out1=page.locator('#menu #hud button').filter({hasText:'Step outside'}).first(); await out1.waitFor({state:'visible',timeout:30000}); await out1.evaluate(e=>e.click()); await page.waitForFunction(()=>!window.__twin.within,null,{timeout:10000}); step.push('walk out'); await shot(page,`m6-visit-${W}-5-outside.png`);
     // a world door: the map hands over to Lemuria Worlds (stand-in page), then Worlds sends the walker back through the same door
     await page.evaluate(()=>window.__twin.goPortal(window.__twin.portals.find(p=>p.id==='sanctuary')));
     await page.waitForURL(/worlds\.lemuria\.life/,{timeout:30000}); step.push('portal -> '+new URL(page.url()).pathname);

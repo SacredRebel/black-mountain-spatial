@@ -39,7 +39,7 @@ test('the menu is its own and shared: no page code, no library, one fingerprint 
   const files = ['icons.mjs', 'geometry.mjs', 'keys.mjs', 'menu.mjs', 'menu.css'], all = files.map(f => read('twin/menu/' + f)).join('\n'); assert.doesNotMatch(all, /from '(?!\.\/)/, 'imports only its own files'); assert.doesNotMatch(all, /https?:\/\/(?!www\.w3\.org)/, 'loads nothing from elsewhere');
   assert.equal(createHash('sha256').update(all).digest('hex'), JSON.parse(read('twin/menu/fingerprint.json')).sha256, 'after a change run: node scripts/menu/fingerprint.mjs, and copy the folder to Lemuria Worlds');
 });
-test('old and new never show together: without ?menu=new nothing of the new menu is fetched', () => {
-  assert.match(page, /get\('menu'\)==='new'\)document\.documentElement\.classList\.add\('menu-new'\)/); assert.doesNotMatch(page, /<link[^>]+menu\//); assert.equal([...page.matchAll(/import\('\.\/menu-map\.mjs'\)/g)].length, 1); assert.doesNotMatch(page, /^import .*menu-(map|stage|layers)/m);
+test('one interface: the menu is all there is, no old panel, bar, drawer or button is left', () => {
+  assert.doesNotMatch(page, /menu-new|get\('menu'\)/); for (const id of ['top', 'scen', 'pcard', 'notice', 'right', 'bottom', 'mini', 'hud', 'here', 'prompt', 'floor', 'found', 'loading', 'jumpb', 'm-walk', 'm-fly', 'shot', 'layers', 'credit', 'fade']) assert.doesNotMatch(page, new RegExp(`id="${id}"|\\$\\('${id}'\\)`), id); assert.equal([...page.matchAll(/import\('\.\/menu-map\.mjs'\)/g)].length, 1); assert.doesNotMatch(page, /^import .*menu-(map|stage|layers)/m);
   assert.doesNotMatch(adapter, /TODO|lorem|example\.com/i); assert.ok(twin.buildings.length > 100);
 });

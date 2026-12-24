@@ -1,6 +1,7 @@
 // Native Chromium browser smoke for the existing twin and accessible explorer.
 // Local pinned Three.js mirrors the production import map; no hosted account or writes.
 // This is desktop software rendering plus a mobile viewport, not physical device evidence.
+import * as ui from './ui.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
@@ -64,10 +65,9 @@ try{
    if(!mobile){
     await page.goto(base+'/twin/');
     await page.waitForFunction(()=>!!window.__twin,{timeout:90000});
-    assert.deepEqual(await page.locator('#scen button').allTextContents(),['Today','Vision']);
+    await ui.ready(page); await ui.show(page,'map','places'); assert.deepEqual((await page.locator('#menu [data-side]').allTextContents()).map(t=>t.trim()),['Today','Vision']);
     await page.evaluate(()=>window.__twin.applyScenario(1));
-    await page.locator('#d-tools').click();   // M1: the guide lives behind Tools
-    await page.locator('#t-ask').click();
+    await ui.show(page,'map','study','ask');   // the guide lives under Map, Study
     await page.locator('#guide-question').fill('Find b020');
     await page.locator('#guide-form button').click();
     await page.locator('#guide-inspect').click();
@@ -79,17 +79,16 @@ try{
     assert.equal(worldsURL.searchParams.get('from'),'inspect');
     await page.locator('#b-enter').click();
     await page.waitForFunction(()=>window.__twin.mode==='walk');
-    assert.equal(await page.locator('#floor').isVisible(),true);
+    assert.equal(await page.evaluate(()=>window.__twin.within?.id),'b020');
     const outbound=new URL(await page.locator('#b-worlds').getAttribute('href'));
     assert.equal(outbound.origin,'https://worlds.lemuria.life');
     assert.equal(outbound.searchParams.get('twin'),'b020');
     assert.equal(outbound.searchParams.get('phase'),'phase1');
     assert.equal(outbound.searchParams.get('from'),'inside');
     await page.screenshot({path:join(out,'estate-concept-desktop.png')});
-    await page.locator('#scen button[data-i="0"]').click();
-    assert.equal(await page.locator('#floor').isVisible(),false);
-    await page.locator('#d-tools').click();
-    await page.locator('#t-ask').click();
+    await ui.land(page,'today');
+    assert.equal(await page.evaluate(()=>window.__twin.within??null),null);
+    await ui.show(page,'map','study','ask');
     await page.locator('#guide-question').fill('Take me to the water sanctuary.');
     await page.locator('#guide-form button').click();
     assert.match(await page.locator('#guide-answer').textContent(),/No matching/);

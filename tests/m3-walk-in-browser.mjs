@@ -1,5 +1,6 @@
 // M3: walk in without leaving. The moment (fade with the name), the hand-over to Lemuria Worlds when the map is in its frame,
 // the same-tab link when the map is alone, the portals, and coming back out of the same arch facing out.
+import * as ui from './ui.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFileSync,statSync,mkdirSync} from 'node:fs';
@@ -25,12 +26,9 @@ try{
  const ready=async(f)=>{ await f.waitForFunction(()=>!!window.__twin,{timeout:120000}); await f.evaluate(()=>window.__twin.conceptsReady); await f.waitForFunction(()=>window.__twin.portals.length===5&&window.__twin.collection.length>0,{timeout:120000}); };
  try{
   // 1. alone: the portals, the card, the fade and the same-tab link
-  await page.goto(MAP+'/twin/'); await ready(page); if (await page.locator('#notice').isVisible()) await page.locator('#noticeOk').click();
-  await page.locator('#d-places').click(); assert.equal(await page.locator('#portal-cards .place').count(),5);
-  await page.locator('#portal-cards [data-portal="skysea"]').click(); await page.waitForFunction(()=>!document.querySelector('#pcard').hidden);
-  assert.equal(await page.locator('#pcard-walk').textContent(),'Step through'); await page.waitForTimeout(2200); await shot(page,'m3-portal-card.png');
-  await page.locator('#pcard-walk').click(); await page.waitForFunction(()=>window.__opened.length>0,{timeout:10000});
-  assert.equal(await page.locator('#fade-t').textContent(),'Skysea');
+  await page.goto(MAP+'/twin/'); await ready(page); await ui.ready(page);
+  await ui.show(page,'worlds'); const doors=await ui.rows(page); for (const id of await page.evaluate(()=>window.__twin.portals.map(p=>p.id))) assert.ok(doors.some(r=>r.id===id),id); await ui.show(page,'worlds',null,'skysea'); await ui.card(page,/Skysea/i); await page.waitForTimeout(2200); await shot(page,'m3-portal-card.png');
+  await page.evaluate(()=>{ const m=window.__twin.menu.menu; [...m.root.querySelectorAll('#detail .btn, #foot [data-enter]')][0].click(); }); await page.waitForFunction(()=>window.__twin.menu.menu.root.querySelector('.gate p'),null,{timeout:10000,polling:50}); assert.match(await ui.text(page,'.gate p'),/Skysea/); await page.waitForFunction(()=>window.__opened.length>0,{timeout:20000});
   let [url,target]=await page.evaluate(()=>window.__opened.at(-1)); assert.equal(url,WORLDS_SKYSEA()); assert.equal(target,'_top');
   function WORLDS_SKYSEA(){ return 'https://worlds.lemuria.life/worlds/skysea?from=black-mountain&portal=skysea'; }
   // 2. walking through an arch takes you in
@@ -46,7 +44,7 @@ try{
   await page.waitForTimeout(1500); await shot(page,'m3-portal-back.png');
   // 4. a box building: the fade, then its rooms in the map
   await page.evaluate(()=>{ const t=window.__twin; t.setMode('fly'); t.walkIn(t.T.buildings.find(b=>b.id==='b029')); });
-  await page.waitForFunction(()=>window.__twin.mode==='walk'&&document.querySelector('#floor').style.display==='flex',{timeout:15000});
+  await page.waitForFunction(()=>window.__twin.mode==='walk'&&window.__twin.within?.id==='b029',{timeout:15000});
   // 5. a building with real rooms in Lemuria Worlds, the map alone: the same tab
   await page.evaluate(()=>{ const t=window.__twin; t.setMode('fly'); t.walkIn(t.placed.find(b=>b.id==='s-l66-mw-02')); });
   await page.waitForFunction(()=>window.__opened.some(([u,t])=>/^https:\/\/worlds\.lemuria\.life\//.test(u)&&t==='_top'),{timeout:15000});
@@ -58,7 +56,7 @@ try{
   const got=await page.evaluate(()=>window.got[0]);
   assert.deepEqual(got,{type:'lemuria:open',v:1,path:'/worlds/future-earth?from=black-mountain&portal=future-earth',from:{map:'black-mountain',portal:'future-earth',x:got.from.x,y:got.from.y,heading:got.from.heading}});
   await page.waitForTimeout(1200); assert.deepEqual(await frame.evaluate(()=>window.__opened),[],'the game opened it; the map did not follow a link');
-  assert.equal(await frame.evaluate(()=>document.querySelector('#fade').classList.contains('on')),false,'the fade lifts once the game has it');
+  await frame.waitForFunction(()=>!window.__twin.menu.menu.root.querySelector('.gate'),null,{timeout:10000});   // the portal closes once the game has it
   console.log('framed passed', JSON.stringify(got));
   assert.deepEqual(errors,[]);
  }catch(e){ problems.push(e.message.slice(0,700)); await shot(page,'m3-failed.png'); }

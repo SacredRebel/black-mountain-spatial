@@ -1,4 +1,5 @@
 // M4: up close. Steps where a plinth stands above the ground, the found and left count, and pictures at eye level.
+import * as ui from './ui.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
@@ -23,7 +24,7 @@ try{
  try{
   await page.goto(base+'/twin/'); await page.waitForFunction(()=>!!window.__twin,{timeout:120000}); await page.evaluate(()=>window.__twin.conceptsReady);
   await page.waitForFunction(()=>window.__twin.collection.length>0,{timeout:120000});
-  if (await page.locator('#notice').isVisible()) await page.locator('#noticeOk').click();
+  await ui.ready(page);
   // steps: every raised plinth has them, none where the ground is level
   const st=await page.evaluate(()=>{ const t=window.__twin, out={raised:0, with:0, list:[]}; for (const b of t.placed){ if (b.model.row.type==='masterwork') continue; const h=b.pad_z-b.base_z, has=!!b.model.g.children.find(o=>o.userData.steps); if (h>=.35){ out.raised++; if (has) out.with++; else out.list.push(b.id); } } return out; });
   assert.equal(st.with,st.raised,JSON.stringify(st)); console.log('steps',JSON.stringify(st));
@@ -32,12 +33,11 @@ try{
   for (const id of ids){ await page.evaluate(id=>{ const t=window.__twin, b=t.placed.find(q=>q.id===id), r=Math.max(b.w,b.d)/2+9, a=b.rot; const x=b.x-Math.sin(a)*r, y=b.y-Math.cos(a)*r; t.startWalk(x, y, (Math.atan2(b.x-x,b.y-y)*180/Math.PI+360)%360); },id);
     await page.waitForTimeout(3500); await shot(page,`m4-eye-${id}.png`); }
   // found and left: walking up to a building finds it, once, and the count in Places says so
-  await page.locator('#d-places').click(); const before=await page.locator('#quest-n').textContent();
-  await page.locator('#sheet-x').click();
+  const tally=async()=>{ await ui.show(page,'journey','found'); return (/(\d+ of \d+ found)/.exec(await ui.text(page,'main .hint'))||[])[1]||''; }, before=await tally(); await ui.show(page,'hud');
   await page.evaluate(()=>{ const t=window.__twin, b=t.placed.find(q=>q.id==='s-l66-mw-02'); t.startWalk(b.x+2,b.y-Math.max(b.w,b.d)/2-4,0); });
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('twin.found')||'[]').length>0,{timeout:20000});
-  await page.locator('#d-places').click(); const after=await page.locator('#quest-n').textContent();
-  assert.notEqual(after,before); assert.match(after,/^\d+ of \d+ found$/); const n=t=>+(/^(\d+) of/.exec(t)||[0,0])[1]; assert.ok(n(after)>n(before),before+' -> '+after);   // the walk can pass a second building on the way assert.equal(await page.locator('#col .got').count()>=1,true);
+  const after=await tally();
+  assert.notEqual(after,before); assert.match(after,/^\d+ of \d+ found$/); const n=t=>+(/^(\d+) of/.exec(t)||[0,0])[1]; assert.ok(n(after)>n(before),before+' -> '+after);   // the walk can pass a second building on the way
   await shot(page,'m4-found.png'); console.log('found',before,'->',after);
   assert.deepEqual(errors,[]);
  }catch(e){ problems.push(e.message.slice(0,700)); await shot(page,'m4-failed.png'); }

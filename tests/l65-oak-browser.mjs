@@ -2,6 +2,7 @@
 // Software rendering: it proves behaviour, not device speed.
 // PW_ROOT holds node_modules with playwright and three@0.170.0; OAK_MODELS holds estate-oak-sanctuary.glb and -lod1.glb;
 // SPATIAL_EVIDENCE is where pictures go. LOG_PICTURES=1 also prints them to the log as base64.
+import * as ui from './ui.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
@@ -46,8 +47,8 @@ try { for (const phone of [false, true]){
     await look(40, 78, 30); await picture('entrance');
     // 4. Its card says what it is and leads inside.
     const [cx, cy] = await page.evaluate(() => { const t = __twin, b = t.placed.find(q => q.id === 's-l65-oak'), v = b.g.position.clone(); v.y += 6; v.project(t.camera); const r = t.renderer.domElement.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; });
-    await (phone ? page.touchscreen.tap(cx, cy) : page.mouse.click(cx, cy)); await page.waitForFunction(() => !document.querySelector('#pcard').hidden && /Oak Sanctuary/.test(document.querySelector('#pcard').textContent), null, {timeout: 15000});
-    assert.equal(await page.locator('#pcard-walk').isVisible(), true); await page.locator('#pcard-more').click();   // M2: a visitor's tap opens the small card; More opens the full card
+    await (phone ? page.touchscreen.tap(cx, cy) : page.mouse.click(cx, cy)); await ui.card(page, 'Oak Sanctuary');
+    assert.equal(await ui.button(page, 'Go inside').count(), 1); await ui.press(page, 'Details');   // a visitor's tap opens the small card; Details opens the full reading
     await page.waitForFunction(() => /Oak Sanctuary/.test(document.querySelector('#b-ins').textContent), null, {timeout: 15000});
     const card = await page.locator('#b-ins').textContent(); assert.match(card, /Oak Sanctuary/); assert.match(card, /Concept · candidate site · not surveyed, not permitted/); assert.match(card, /not the R10 Blender file/); assert.equal(await page.locator('#b-worlds').getAttribute('href'), row.worlds);
     // 5. When the large file never comes, the light copy stays.

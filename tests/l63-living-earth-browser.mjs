@@ -1,5 +1,6 @@
 // The living earth twin in real Chromium, desktop and phone viewport. Software rendering: it proves behaviour, not device speed.
 // PW_ROOT holds node_modules with playwright and three@0.170.0; SPATIAL_EVIDENCE is where pictures go; ONLY=desktop|phone runs one.
+import * as ui from './ui.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
@@ -20,7 +21,7 @@ try { for (const phone of [false,true]){ const name=phone?'phone':'desktop'; if 
   const report={viewport:name};
   try {
     // 1. ground streams in, and its height agrees with the lidar range recorded for each structure
-    await page.goto(base+'/twin/?place=b105'); await ready(); assert.match(await page.locator('#b-ins h2').first().textContent(),/Visitor/i); await page.waitForTimeout(1800); await settle();
+    await page.goto(base+'/twin/?place=b105'); await ready(); await ui.ready(page); await ui.reading(page); assert.match(await page.locator('#b-ins h2').first().textContent(),/Visitor/i); await page.waitForTimeout(1800); await settle();
     const st=await page.evaluate(()=>__twin.regions); assert.ok(st.held>0&&st.fine>0&&st.failed===0,JSON.stringify(st)); assert.ok(st.held<=(phone?12:44)); report.regions=st;
     // 2. all 199 records stand exactly where the bundle puts them
     const placed=await page.evaluate(()=>__twin.T.buildings.map(b=>{ const p=b.g.position,w=__twin.T.terrain; return [b.id,p.x+w.width/2,w.height/2-p.z,p.y,b.g.rotation.y]; }));
@@ -45,9 +46,9 @@ try { for (const phone of [false,true]){ const name=phone?'phone':'desktop'; if 
     assert.ok(lit.bench&&lit.all>20,JSON.stringify(lit)); assert.deepEqual(lit.out,[]);
     // 7. return from Worlds, and layers with their wording
     await page.goto(base+'/twin/?building=b105&scenario=phase2'); await ready(); assert.deepEqual(await page.evaluate(()=>__twinArrival),{building:'b105',scenario:'phase2',inside:false});
-    assert.match(await page.locator('#layers').textContent(),/Land-use zones: proposal, not approved/); assert.match(await page.locator('#layers').textContent(),/OpenStreetMap contributors/);
-    await page.locator('#d-places').click(); await page.locator('#plc-q').fill('aqua'); assert.match(await page.locator('#plc-list').textContent(),/no assigned place/); assert.equal(await page.locator('#plc-list [data-place]').count(),0);
-    await page.waitForFunction(()=>/You are here/.test(document.querySelector('#plc-communities').textContent)); await page.locator('#plc-q').fill('mapped pond'); await page.locator('#plc-list [data-place]').first().click(); assert.match(page.url(),/place=water-pond/); assert.match(await page.locator('#b-ins').textContent(),/existing: wetland inventory/);
+    await ui.ready(page); await ui.show(page,'map','layers'); let words=''; for (const r of await ui.rows(page)){ await ui.pick(page,r.id); words+=await ui.text(page)+'\n'; } assert.match(words,/Land-use zones/); assert.match(words,/proposal/i); assert.match(words,/OpenStreetMap/);
+    await ui.find(page,'aqua'); assert.equal((await ui.rows(page)).length,0); assert.match(await page.evaluate(()=>document.querySelector('[slot=gallery]').textContent),/Aqua Sanctuary.*no assigned place/); await ui.show(page,'map','study','gallery'); assert.ok(await page.locator('[slot=gallery]').isVisible());
+    await page.waitForFunction(()=>/You are here/.test(document.querySelector('#plc-communities').textContent)); await ui.find(page,'pond'); const pond=(await ui.rows(page))[0]; assert.match(pond.name,/pond/i); await ui.pick(page,pond.id); await ui.press(page,'Details'); assert.match(await page.locator('#b-ins').textContent(),/existing: wetland inventory/); await ui.find(page,'lion canyon'); assert.ok((await ui.rows(page)).some(r=>/Lion Canyon/.test(r.name)));
     // 8. losing the finer ground does not lose the ground
     block=true; await page.goto(base+'/twin/?place=area-g'); await ready(); await page.waitForTimeout(2500); const off=await page.evaluate(()=>({r:__twin.regions,h:__twin.hAt(4322,2252),b:__twin.hBase(4322,2252)})); assert.equal(off.r.held,0); assert.equal(off.h,off.b); block=false;
     report.render=await page.evaluate(()=>({calls:__twin.renderer.info.render.calls,triangles:__twin.renderer.info.render.triangles})); assert.deepEqual(errors,[]);

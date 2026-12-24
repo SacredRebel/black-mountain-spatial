@@ -1,5 +1,6 @@
 // M2: one Places collection. Every one of the 107 real buildings found, reached and entered in at most three taps;
 // Today shows nothing planned; the small card over the land; pictures at 375 and 1366 px.
+import * as ui from './ui.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
@@ -25,33 +26,25 @@ try{
   try{
    await page.goto(base+'/twin/'); await page.waitForFunction(()=>!!window.__twin,{timeout:120000});
    await page.evaluate(()=>window.__twin.conceptsReady); await page.waitForFunction(()=>window.__twin.collection.length>0,{timeout:120000});
-   if (await page.locator('#notice').isVisible()) await page.locator('#noticeOk').click();
-   // tap 1: Places. Every place is listed under its district.
-   await page.locator('#d-places').click(); await page.waitForFunction(()=>document.querySelectorAll('#col .item').length>0);
-   const listed=await page.evaluate(()=>{ const col=window.__twin.collection, ids=new Set([...document.querySelectorAll('#col .item')].map(e=>e.dataset.id)); return {all:col.length, shown:ids.size, real:col.filter(i=>i.modelled).length, realShown:col.filter(i=>i.modelled&&ids.has(i.id)).length, districts:document.querySelectorAll('#col .dist').length}; });
-   assert.equal(listed.real,107,JSON.stringify(listed)); assert.equal(listed.realShown,107,JSON.stringify(listed)); assert.equal(listed.shown,listed.all,JSON.stringify(listed)); assert.ok(listed.districts>=15);
+   await ui.ready(page);
+   // Map, Places: every place is in the list, and each district can be chosen.
+   await ui.show(page,'map','places'); const list=new Set((await ui.allRows(page)).map(r=>r.id));
+   const listed=await page.evaluate(ids=>{ const col=window.__twin.collection, has=new Set(ids); return {all:col.length, shown:col.filter(i=>has.has(i.id)).length, real:col.filter(i=>i.modelled).length, realShown:col.filter(i=>i.modelled&&has.has(i.id)).length, districts:window.__twin.menu.menu.root.querySelectorAll('main select option').length-1}; },[...list]);
+   assert.equal(listed.real,107,JSON.stringify(listed)); assert.equal(listed.realShown,107,JSON.stringify(listed)); assert.equal(listed.shown,listed.all,JSON.stringify(listed)); assert.ok(listed.districts>=15,JSON.stringify(listed));
    await shot(page,`m2-${name}-places.png`);
-   // every real building: its card offers Walk in (tap 3)
-   const noWalk=await page.evaluate(()=>{ const t=window.__twin, bad=[]; for (const it of t.collection.filter(i=>i.modelled)){ const b=t.placed.find(q=>q.id===it.ids[0])||t.T.buildings.find(q=>q.id===it.ids[0]); t.showPlaceCard(b); if (document.querySelector('#pcard').hidden||document.querySelector('#pcard-walk').hidden) bad.push(it.id+' '+it.name); } document.querySelector('#pcard-x').click(); return bad; });
+   // every real building: its card leads inside
+   const noWalk=await page.evaluate(()=>{ const t=window.__twin, bad=[]; for (const it of t.collection.filter(i=>i.modelled)){ t.menu.place(it.ids[0]); if (![...t.menu.menu.root.querySelectorAll('#detail .btn')].some(b=>/Go inside/.test(b.textContent))) bad.push(it.id+' '+it.name); } return bad; });
    assert.deepEqual(noWalk,[],'every real building can be walked into');
-   // tap 2 on one place: the map flies there and its card opens
-   await page.locator('#d-places').click(); await page.locator('#plc-q').fill('temple of sound');
-   await page.locator('#col .item').first().click();
-   await page.waitForFunction(()=>!document.querySelector('#pcard').hidden);
-   assert.match(await page.locator('#pcard-t').textContent(),/Temple of Sound/); assert.equal(await page.locator('#right').isVisible(),false);
-   assert.equal(await page.locator('#pcard-tag').textContent(),'Concept · not permitted');
+   // one place: its card, and what is known about it
+   await ui.find(page,'temple of sound'); await ui.pick(page,(await ui.rows(page))[0].id); await ui.card(page,/Temple of Sound/); assert.match(await ui.text(page,'#detail .tag'),/Concept/);
    await page.waitForTimeout(2500); await shot(page,`m2-${name}-card.png`);
-   await page.locator('#pcard-more').click(); await page.waitForFunction(()=>/Temple of Sound/.test(document.querySelector('#b-ins').textContent));
-   assert.equal(await page.locator('#b-ins').isVisible(),true);
-   // kinds and districts
-   await page.locator('#d-places').click(); await page.locator('#plc-q').fill('');
-   await page.locator('#kinds [data-k="farm"]').click();
-   assert.ok(await page.evaluate(()=>{ const c=window.__twin.collection; return [...document.querySelectorAll('#col .item')].every(e=>c.find(i=>i.id===e.dataset.id).kind==='farm'); }));
-   await page.locator('#kinds [data-k=""]').click();
+   await ui.press(page,'Details'); await page.waitForFunction(()=>/Temple of Sound/.test(document.querySelector('#b-ins').textContent)); assert.equal(await page.locator('#b-ins').isVisible(),true);
+   // kinds
+   await ui.find(page,''); await page.locator('#menu [data-chip="farm"]').evaluate(e=>e.click()); await page.waitForTimeout(300); const farm=(await ui.allRows(page)).map(r=>r.id); assert.ok(farm.length>0); assert.ok(await page.evaluate(ids=>ids.every(id=>window.__twin.collection.find(i=>i.id===id)?.kind==='farm'),farm));
+   await page.locator('#menu [data-chip=""]').evaluate(e=>e.click());
    // Today: nothing planned in the list or the search
-   await page.locator('#scen button[data-i="0"]').click();
-   const today=await page.evaluate(()=>{ const c=window.__twin.collection; return [...document.querySelectorAll('#col .item')].filter(e=>c.find(i=>i.id===e.dataset.id).phase>0).length; });
-   assert.equal(today,0); await page.locator('#plc-q').fill('temple'); assert.equal(await page.locator('#col .item').count(),0);
+   await ui.land(page,'today'); const now=(await ui.allRows(page)).map(r=>r.id), today=await page.evaluate(ids=>window.__twin.collection.filter(i=>i.phase>0&&ids.includes(i.id)).length,now);
+   assert.equal(today,0); await ui.find(page,'temple'); assert.equal((await ui.rows(page)).length,0);
    await shot(page,`m2-${name}-today.png`);
    assert.deepEqual(errors,[]);
    console.log(name,'passed',JSON.stringify(listed));

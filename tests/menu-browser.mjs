@@ -1,4 +1,4 @@
-// The new menu on the map (?menu=new), page by page, with pictures named like the approved ones in playground-app docs/tasks/game-menu/screens.
+// The menu on the map, page by page, with pictures named like the approved ones in playground-app docs/tasks/game-menu/screens.
 //   PW_ROOT=… SPATIAL_EVIDENCE=<out> SIZE=1366x768 PART=land|pages|hands node tests/menu-browser.mjs
 // land: the start, walking, the map and its four parts. pages: Journey, Character, Worlds, Settings. hands: mouse, keyboard only, touch.
 import assert from 'node:assert/strict';
@@ -20,7 +20,7 @@ const problems={}; const look=async(page,name,ms)=>{ await settle(page,ms); awai
 let times={};
 try{
   const early=page=>{ if (part==='land') void (async()=>{ const t=Date.now(); await page.waitForFunction(()=>document.getElementById('menu')?.shadowRoot?.querySelector('main button'),null,{timeout:120000,polling:50}).catch(()=>{}); times.start=Date.now()-t; await shot(page,'00-waking').catch(()=>{}); })(); };
-  const {page,errors,context}=await open('here','?menu=new',early); page.on('console',m=>{ if (['warning','error'].includes(m.type())&&!/GPU stall|GL Driver|preload/.test(m.text())) console.log('CONSOLE '+m.text().slice(0,300)); });
+  const {page,errors,context}=await open('here','',early); page.on('console',m=>{ if (['warning','error'].includes(m.type())&&!/GPU stall|GL Driver|preload/.test(m.text())) console.log('CONSOLE '+m.text().slice(0,300)); });
   await page.waitForFunction(()=>window.__twin.menu,null,{timeout:120000}); const T=f=>page.evaluate(f);
   if (part==='land'){
     await step('the start stands',async()=>{ await look(page,'01-start',2500); return {ms:times.start}; });

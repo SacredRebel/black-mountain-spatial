@@ -9,12 +9,12 @@ const source=readFileSync(new URL('../twin/index.html',import.meta.url),'utf8');
 function extract(name){
   const start=source.indexOf('function '+name+'(');
   assert.ok(start>=0,name);
-  if(name==='clearDoor'||name==='pads') return source.slice(start,source.indexOf('\n',start));
+  if(name==='clearDoor') return source.slice(start,source.indexOf('\n',start));
   const end=source.indexOf('\n}',start);
   assert.ok(end>start,name);
   return source.slice(start,end+2);
 }
-const functions=['local','doorAt','beside','applyScenario','enterBuilding','resetInput','interruptWalk','clearDoor','startWalk','pads','setStroll'].map(extract).join('\n');
+const functions=['local','doorAt','beside','applyScenario','enterBuilding','resetInput','interruptWalk','clearDoor','startWalk','setStroll'].map(extract).join('\n');
 const stubs=`
 const play=createInput({target:{addEventListener(){}}}),keys=play.keys,joy=play.stick; keys.KeyW=true; Object.assign(joy,{id:9,x:1,y:1});
 let touchy=true, gate={show(){}}, scenIdx=1, inside=null, floorN=0, nearDoor=null, down={},mode='walk',guide=null,walkPos={},yaw=0,pitch=0;
@@ -41,7 +41,6 @@ verify('visible building entry allowed','enterBuilding(b);return entered===1&&in
 verify('scenario rollback clears active interior','inside=b;floorN=1;nearDoor=b;applyScenario(0);return exited===1&&inside===null&&floorN===0&&nearDoor===null&&b.g.visible===false;');
 verify('invalid scenario ignored','applyScenario(99);return scenIdx===1&&b.g.visible===true;');
 verify('interruption clears held movement','play.press("jump");resetInput();const a=play.frame(0,1/60);return keys.KeyW===false&&joy.id===null&&joy.x===0&&joy.y===0&&down===null&&a.move.y===0&&!a.jump;');
-verify('a guided walk that ends shows the Jump button again on a phone',`T.walk_route={p:[[0,0],[10,0]]};walkPos={x:1,y:0};setStroll(true);const hid=$('jumpb').style.display==='none';setStroll(false);return hid&&$('jumpb').style.display==='block'&&$('camb').style.display==='block';`);
 verify('guided movement stops on interruption','mode="guide";guide={i:1};interruptWalk();return mode==="walk"&&guide===null&&keys.KeyW===false;');
 verify('stroll starts on the nearest point of the path and not far from it',`T.walk_route={p:[[0,0],[10,0],[20,0]]};walkPos={x:11,y:3};setStroll(true);const near=mode==="guide"&&guide.i===1;setStroll(false);walkPos={x:11,y:90};setStroll(true);return near&&mode==="walk"&&guide===null;`);
 verify('startWalk clears previous interior','inside=b;floorN=1;startWalk(2,3);return inside===null&&floorN===0&&walkPos.x===2&&walkPos.y===3;');
