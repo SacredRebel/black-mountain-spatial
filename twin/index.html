@@ -910,7 +910,7 @@ function existingShapes(){ const wall=day.adopt(new THREE.MeshStandardMaterial({
 
 // ------------------------------------------------------------------ architectural preview: the outside of a drawn design, on its record's pad
 let preview = null;
-function endPreview(){ if (!preview) return; const {b,mesh}=preview; preview=null; b.g.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); hide(b, !!b.det?.visible); if ($('b-preview')){ $('b-preview').setAttribute('aria-pressed','false'); $('b-preview').textContent='Preview the drawn design here'; } $('preview-note')?.remove(); }
+function endPreview(){ if (!preview) return; const {b,mesh}=preview; preview=null; b.g.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); hide(b, !!b.det?.visible); if ($('b-preview')){ $('b-preview').setAttribute('aria-pressed','false'); $('b-preview').textContent='Preview the drawn design here'; } $('preview-note')?.remove(); day.touch(); }
 function startPreview(b){
   endPreview(); const rec=REGISTRY?.records[b.id], shell=rec?.asset.preview && SHELLS?.shells[rec.asset.shell]; if (!shell || !inScen(b)) return false;
   if (mode!=='fly') setMode('fly');
