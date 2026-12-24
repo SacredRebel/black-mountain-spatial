@@ -5,6 +5,10 @@ on:
   push:
     branches: ['duet/X2-*', 'duet/X3-*', 'duet/Q*', 'duet/release']
     paths-ignore: ['docs/tasks/**']
+# A newer push of the same branch takes the place of the older run.
+concurrency:
+  group: lane-xq-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
