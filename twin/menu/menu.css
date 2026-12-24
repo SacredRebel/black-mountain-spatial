@@ -9,7 +9,7 @@
   --glass: rgba(8, 29, 27, 0.84);
   --line: rgba(236, 208, 143, 0.34);
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
-  --sans: Manrope, 'Segoe UI', system-ui, sans-serif;
+  --sans: Manrope, 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.25, 1);
 }
 * {
@@ -2284,6 +2284,12 @@ a.btn {
 }
 .pick.one {
   justify-content: flex-end;
+}
+.pick.one .btn {
+  display: inline-flex;
+  width: auto;
+  min-width: 96px;
+  justify-content: center;
 }
 .btn.small {
   min-height: 44px;
