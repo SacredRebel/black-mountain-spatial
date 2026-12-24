@@ -1813,8 +1813,10 @@ button.key {
     left: 18px;
     top: 26px;
   }
+  /* one line, however long the name is: a second one would stand across the face of the person */
   .brand h1 {
-    font-size: 54px;
+    font-size: min(54px, calc(150vw / var(--c, 9)));
+    white-space: nowrap;
   }
   .sign {
     width: 220px;
