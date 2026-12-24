@@ -17,7 +17,7 @@ const world = new Function('kit', 'b', `const {${Object.keys(names).join(',')}} 
   let mode = 'walk', inside = null, floorN = 0, nearDoor = null, guide = null, studies = null, walkPos = { x: 0, y: 0, z: 0 }, door = [0, 0, 0, -1], seen = 0, scenIdx = 2;
   const input = createInput({ target: {} }), play = input, body = createMover(), rig = createRig(), vel = { x: 0, y: 0 }, still = false, mobile = false, EYE = 1.62, SITED = [], L = {}, TR = { width: 1e5, height: 1e5 };
   const placed = [], ownInside = () => null;
-  const T = { buildings: [b] }, inScen = () => true, bench = { solid: off, roofed: off, has: off, surface: () => undefined, root: { visible: false } }, trunk = off, onDrive = off, meshAt = () => 0, ranchHas = () => true;
+  const T = { buildings: [b] }, inScen = () => true, bench = { solid: off, roofed: off, has: off, surface: () => undefined, root: { visible: false } }, trunk = off, gate = { solid: off }, onDrive = off, meshAt = () => 0, ranchHas = () => true;
   const S = (x, y) => [x, -y], M = (x, z) => [x, -z], sceneFloor = () => 0, lookAt3 = { set: (...p) => p }, fwd = {}, sound = { step: none }, say = none, pose = none, visitor = { position: { set: none }, rotation: {} };
   const camera = { aspect: 1.6, position: { set: (...p) => { camera.at = p; } }, updateProjectionMatrix: none, lookAt: p => { seen = Math.atan2(camera.at[0] - p[0], camera.at[2] - p[2]); } };
   const endPreview = none, resetInput = () => input.reset(), clearDoor = () => { nearDoor = null; }, hide = none, renderFloor = none, inspectBuilding = none, setMode = m => { mode = m; }, setStroll = none, drawAll = none;

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (ranch gate and partner welcome)
+- In Vision a ranch gate stands where the mapped driveway enters from the highway. It is open and never blocks the walk; Today is unchanged.
+- A private link (`#welcome=`) opens an encrypted character and a short entrance at the gate. Without the right key the map is the same as before. See `docs/welcome/CLAIM.md`.
+
 ## Unreleased (L68 integration)
 - Ten sacred-architecture masterworks (L66-04) and thirteen civic, farm and lake concepts (L66-05) on candidate sites, all labelled Concept. Two places held for consultation are not placed. The Signature Estate (L66) is in the repository but has no site, so it is not on the map.
 - A masterwork stands on graded earth banks, level with the highest ground under its whole garden. "Walk inside" shows only for a place marked `walkable` in `twin/data/placements.json`; the masterworks and civic concepts are not marked yet.

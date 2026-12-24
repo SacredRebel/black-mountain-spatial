@@ -17,7 +17,7 @@ function extract(name){
 const functions=['local','doorAt','beside','applyScenario','enterBuilding','resetInput','interruptWalk','clearDoor','startWalk','pads','setStroll'].map(extract).join('\n');
 const stubs=`
 const play=createInput({target:{addEventListener(){}}}),keys=play.keys,joy=play.stick; keys.KeyW=true; Object.assign(joy,{id:9,x:1,y:1});
-let touchy=true, scenIdx=1, inside=null, floorN=0, nearDoor=null, down={},mode='walk',guide=null,walkPos={},yaw=0,pitch=0;
+let touchy=true, gate={show(){}}, scenIdx=1, inside=null, floorN=0, nearDoor=null, down={},mode='walk',guide=null,walkPos={},yaw=0,pitch=0;
 let studySession=null; const leaveStudy=()=>{studySession=null;};
 const SCN=['existing','phase1','phase2'];
 const b={scenario:'phase1',enterable:true,g:{visible:true,add(){}},det:{},rot:0,d:10,pad_z:0,x:0,y:0};
