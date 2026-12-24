@@ -4,6 +4,7 @@ name: Lane X and Q check
 on:
   push:
     branches: ['duet/X2-*', 'duet/X3-*', 'duet/Q*']
+    paths-ignore: ['docs/tasks/**']
 permissions:
   contents: read
 jobs:
