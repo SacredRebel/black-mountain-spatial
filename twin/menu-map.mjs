@@ -41,7 +41,7 @@ export async function openMenu(){
   // ---- places: one list of everything on the land, nearest first --------------------------------------------------------------------------
   let items = [], built = '', byId = new Map(), place = null, find = {q:'', kind:'', district:'', most:12}, way = kept('bmr-way') || 'walk', steps = false;
   const today = () => c.scen === 0, here = () => c.mode === 'fly' ? {x:c.start[0], y:c.start[1]} : c.walkPos();
-  const visible = it => it.land ? it.phase <= c.scen : it.phase <= c.scen && !(c.sitesOff && it.site);
+  const visible = it => it.land ? it.phase <= c.scen && (c.scen > 0 || it.status !== 'proposed') : it.phase <= c.scen && !(c.sitesOff && it.site);
   /** The page's collection (homes that repeat are one entry) and, after it, the land itself: areas, viewpoints, water, what stands there today. */
   function places(){ const key = [c.COL.length, c.world?.places.length, c.THUMBS.size].join(); if (key === built) return items; built = key; const w = c.world?.places || [], taken = new Set();
     items = c.COL.map(it => { it.ids.forEach(i => taken.add(i)); const b = c.recordOf(it.ids[0]), t = c.thumbOf(it.model); return {id:it.id, ids:it.ids, name:it.name, kind:it.kind, district:it.district, area:it.districtName, x:it.x, y:it.y, phase:it.phase, count:it.count, picture:t && c.THUMBS.has(t) ? t : null, site:!!b?.site, walk:it.walk, early:!!b?.concept}; });
