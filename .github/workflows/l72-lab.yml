@@ -1,0 +1,24 @@
+# Looks at Mark's temple district in the real map, with pictures, and at the horses beside it. Prints only.
+name: l72-lab
+on: {push: {branches: ['duet/L72-lab']}}
+concurrency: {group: l72-lab, cancel-in-progress: true}
+permissions: {contents: read}
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {test: [l72-resonance, m3-horse]}}
+    name: ${{ matrix.test }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/spatial-browser" --no-save --package-lock=false playwright@1.51.1 three@0.170.0
+          "$RUNNER_TEMP/spatial-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/evidence" LOG_PICTURES=1 node tests/${{ matrix.test }}-browser.mjs
+      - if: always()
+        run: |
+          python3 -m pip install -q --break-system-packages pillow
+          for f in $(find "$RUNNER_TEMP/evidence" -name '*.png' | head -24); do python3 -c "import sys,io,base64;from PIL import Image;i=Image.open(sys.argv[1]).convert('RGB');i.thumbnail((900,900));b=io.BytesIO();i.save(b,'JPEG',quality=70);print('PICTURE',sys.argv[2],base64.b64encode(b.getvalue()).decode())" "$f" "$(basename $f)"; done
