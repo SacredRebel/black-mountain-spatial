@@ -49,3 +49,10 @@ test('a missing square leaves the page mesh in place and is not asked for again 
   let calls=0; const R=createRegions({THREE,manifest:tiny,baseURL:'',scene:new Group(),material:material(),toScene:(x,y)=>[x,-y],width:200,height:100,baseEdge:()=>7,grade:(x,y,z)=>z,onChange(){},phone:false,fetchFn:async()=>{calls++;return {ok:false,status:404}},decode:async()=>null});
   R.update({x:50,y:50,z:0},performance.now()); await tick(); R.update({x:50,y:50,z:0},performance.now()+300); await tick(); assert.equal(R.stats.held,0); assert.equal(R.stats.failed,2); assert.equal(calls,2);
 });
+test('feet stand on the square as it is drawn, cut down to a pad, not on the survey under it', async () => {
+  const pad=(x,y,z)=>x>=20&&x<=60&&y>=20&&y<=60?z-4:z;
+  const R=createRegions({THREE,manifest:tiny,baseURL:'',scene:new Group(),material:material(),toScene:(x,y)=>[x,-y],width:200,height:100,baseEdge:()=>7,grade:pad,onChange(){},phone:false,
+    fetchFn:async u=>({ok:true,arrayBuffer:async()=>u}), decode:async u=>new Uint16Array(u[0]==='2'?49:25).fill(3)});
+  assert.equal(R.drawn(50,50),null); for (const at of [1000,2000,3000]){ R.update({x:50,y:50,z:0},at); await tick(); }
+  assert.equal(R.at(50,50),13); assert.equal(R.drawn(50,50),9); assert.equal(R.drawn(60,50),9+4*.4); assert.equal(R.drawn(75,75),13);
+});

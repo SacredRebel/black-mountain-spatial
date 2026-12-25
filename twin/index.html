@@ -6,6 +6,7 @@
 <script>/* inside a frame (the Playground's Lemuria page) its own bar is the way back: hide links that would load the Playground inside itself */try{if(top!==self)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Mountain living twin</title>
+<script>/* the opening wave (wave.mjs): the start waits behind it, from the first moment */if(!/[?&](building|enter|place|portal|walk|welcome|destination|community|open|kind|worlds|map-[a-z]+)=/.test(location.search)&&!location.hash.startsWith('#welcome=')){document.documentElement.classList.add('waving');window.__wave=null;window.__waveUp=import('./wave.mjs').then(m=>document.body?m:new Promise(r=>addEventListener('DOMContentLoaded',()=>r(m)))).then(m=>window.__wave=m.openWave()).catch(e=>{console.warn('wave:',e.message);document.documentElement.classList.remove('waving')})}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -26,6 +27,9 @@ h1{font-size:18px;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01e
 h2{font-size:15px;margin:0 0 6px;font-weight:700}
 .small{font-size:12.5px;color:var(--dim)}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#wave{position:fixed;inset:0;z-index:40;transition:opacity .2s ease-out}#wave.go{opacity:0;pointer-events:none}#wave.calm{background:#061513}#wave.calm.slow{opacity:0;transition:opacity .5s ease-out!important}#wave canvas{width:100%;height:100%;display:block}
+#wave svg{position:absolute;left:50%;top:50%;width:min(60vmin,420px);transform:translate(-50%,-50%);fill:none;stroke:var(--gold);stroke-width:.35;opacity:.8}#wave p{position:absolute;left:16px;right:16px;bottom:max(28px,env(safe-area-inset-bottom));margin:0;text-align:center;font:600 18px/1.35 var(--lm-serif);color:var(--gold);transition:opacity .25s}#wave p.go{opacity:0}#wave small{display:block;margin-top:4px;font:500 14px/1.4 Manrope,system-ui,sans-serif;color:var(--dim)}
+html.waving #menu{visibility:hidden;opacity:0}#menu{transition:opacity .28s ease-out}html.waved #menu{transition-delay:.35s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -182,6 +186,7 @@ import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 import {chosenCharacter,characterHash,visitorLook,visitorModel,buildVisitor,poseVisitor} from './visitor.mjs';
 import {ease,gait,stride,walk,wrap} from './walk-motion.mjs';
 import {shaping} from './solid.mjs';
+import {flights, floorEdges, riser} from './flights.mjs';
 import {KEYS as PLAY_KEYS,MODES,createInput,createMover,stepMover,createRig,cycleCamera,snapRig,stepRig,feel,MODE_NAMES,TUNE} from './play/index.mjs';
 import {createSound} from './walk-sound.mjs';
 import {createNature} from './walk-nature.mjs';
@@ -249,7 +254,7 @@ try {
   T = validateBundle(JSON.parse(new TextDecoder().decode(await fetchBuf('data/twin.json', 0, .45, 'Reading the record…'))));
   H10 = await heights(await fetchBuf('data/'+T.terrain.file10, .45, .75, 'Reading the ground…'));
   if (mobile) H20 = await heights(await fetchBuf('data/'+T.terrain.file20, .75, .8, 'Reading the ground…'));
-} catch(e){ void window.__menuUp?.then(m=>m.failed()); throw e; }
+} catch(e){ window.__wave?.leave(); void window.__menuUp?.then(m=>m.failed()); throw e; }
 const [LIVING, REGISTRY, SHELLS, REGIONS, NATURE] = await extras$, slopeImg = await slopeImg$;
 const TODAY_NOTE = LIVING ? '14 existing footprints are drawn from public maps; their use and condition are unverified.' : 'Existing buildings are not yet in the verified inventory.';
 const TR = T.terrain, ZR = TR.zmax - TR.zmin;
@@ -273,6 +278,8 @@ function meshAt(x, y){
   const i=Math.floor(fi), j=Math.floor(fj), t=fi-i, s=fj-j, k=i*G.nx+j, h=n=>TR.zmin + G.H[n]/65535*ZR, b=h(k+1), c=h(k+G.nx);
   if (s+t<=1){ const a=h(k); return a+(b-a)*s+(c-a)*t; } const d=h(k+G.nx+1); return d+(c-d)*(1-s)+(b-d)*(1-t);
 }
+/** The land under the feet: the square as it is drawn, cut to the pads beside a building. */
+const underfoot=(x,y)=>regions?.drawn(x,y)??meshAt(x,y);
 function slopeAt(x,y){ const d=5; return Math.hypot(hAt(x+d,y)-hAt(x-d,y), hAt(x,y+d)-hAt(x,y-d))/(2*d)*100; }
 
 // ------------------------------------------------------------------ scene
@@ -732,7 +739,7 @@ function reseat(list){ // things that lie on the ground follow it; buildings kee
   for (const b of T.buildings) if (b.gm && list.some(r=>inRegion({x:r.x-60,y:r.y-60,w:r.w+120,h:r.h+120},b.x,b.y))){ groundRoot.remove(b.gm); later(b.gm); b.gm=groundPiece(b); b.gm.visible=inScen(b); groundRoot.add(b.gm); }
   for (const g of pinRoot.children) g.position.y=hAt(g.userData.note.x,g.userData.note.y);
   nature.refresh();   // plants and the walk's own paths follow the new ground too
-  for (const b of [...placed,...concepts.list]){ const R=Math.max(b.model.w,b.model.d)+16; if (list.some(r=>inRegion({x:r.x-R,y:r.y-R,w:r.w+2*R,h:r.h+2*R},b.x,b.y))) b.reseated=(b.reseated||0)+1; }   // what feet stand on there is read again
+  for (const b of [...placed,...concepts.list]){ const R=Math.max(b.model.w,b.model.d)+16; if (list.some(r=>inRegion({x:r.x-R,y:r.y-R,w:r.w+2*R,h:r.h+2*R},b.x,b.y))) { b.reseated=(b.reseated||0)+1; b.model.base?.userData.again?.(); } }   // what feet stand on there is read again
   if (bench.root.visible && bench.list.some(b=>list.some(r=>inRegion({x:r.x-90,y:r.y-90,w:r.w+180,h:r.h+180},b.x,b.y)))) { bench.reground(); day.sweep(); day.touch(); }
 }
 const bankGround=Object.assign(tmat.clone(),{onBeforeCompile:tmat.onBeforeCompile, customProgramCacheKey:tmat.customProgramCacheKey, defines:{...tmat.defines}}); day.adopt(bankGround);   // the land's own look for the banks under the masterworks; taken here, before the land learns to step aside for finer ground
@@ -1250,13 +1257,13 @@ function blocked(x, y, dropping){
 /** Inside the plan of a model with its own floors (b.floors); the bank round it is the drawn one. */
 function onFloor(b,x,y){ const [u,v]=local(b,x,y); return Math.abs(u)<=b.w/2 && Math.abs(v)<=b.d/2; }
 function groundAt(x,y,land){   // land: without the bases, steps and gardens, which hooves and wheels keep off; a led way does go up the banks of models with their own floors
-  for (const b of WALKED){ if (!inScen(b) || !onFloor(b,x,y)) continue; const [u,v]=local(b,x,y), z=WALK.surface(b.w,b.d,b.pad_z,meshAt(x,y),u,v); if (z!=null) return {z, b:null}; }
+  for (const b of WALKED){ if (!inScen(b) || !onFloor(b,x,y)) continue; const [u,v]=local(b,x,y), z=WALK.surface(b.w,b.d,b.pad_z,underfoot(x,y),u,v); if (z!=null) return {z, b:null}; }
   const over=sitedAt(x,y,land); if (over) return {z:over.z, b:null, on:over.step}; if (over===null && !land){ const d=dropAt(x,y); if (d && !d.land) return {z:d.to, b:null, on:.35}; }
   for (const b of T.buildings){ if (!inScen(b) || !b.enterable || b.model && b!==inside) continue; if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w) continue;
     const [u,v]=local(b,x,y), e = bench.root.visible&&bench.has(b)?.1:.6, on = b.round ? Math.hypot(u,v)<b.w/2+e : (Math.abs(u)<b.w/2+e && Math.abs(v)<b.d/2+e);
     const ins = b.round ? Math.hypot(u,v)<b.w/2-.3 : (Math.abs(u)<b.w/2-.2 && Math.abs(v)<b.d/2-.2);
     if (on) return {z:b.pad_z+.2+(inside===b?floorN*b.storey_h:0), b: ins?b:null}; }
-  return {z:bench.surface(x,y)??meshAt(x,y)+(onDrive(x,y)?.05:0), b:null};
+  return {z:bench.surface(x,y)??underfoot(x,y)+(onDrive(x,y)?.05:0), b:null};
 }
 // Placed models and concept drawings: walls, bases, steps and open gardens as they are drawn (solid.mjs). Read once, when the walker comes near. Of a model that brings its own floors (b.floors) only the bank is read.
 const WATER=Object.keys(LOOK).indexOf('water'), wetName=o=>/water|pool/i.test([].concat(o.material)[0].name+' '+o.name);
@@ -1269,7 +1276,7 @@ let shapeJob=null, shapesAt=0, shapeMs=3, stood=null;   // stood: where the last
 function readShapes(){ const now=performance.now(); if (!shapeJob && now-shapesAt>250){ shapesAt=now; for (const b of sited(walkPos.x,walkPos.y,12)) if (shapeKey(b)!==b.shape?.key){ shapesAt=0; shapeJob=shapeOfSite(b); const [u,v]=local(b,walkPos.x,walkPos.y); shapeMs=Math.abs(u)<b.model.w/2+8 && Math.abs(v)<b.model.d/2+8 ? 12 : 3; break; } }
   while (shapeJob && performance.now()<now+shapeMs) if (shapeJob.next().done) shapeJob=stood=null; }
 function shapeKey(b){ const m=b.model; return [b.drawn?!!b.drawn.mesh:!m.row.near_on_approach||!!m.ready, !!b.floors, bench.root.visible&&bench.root.children[0]?.id, b.reseated, scenIdx].join(); }   // read again when its detailed copy has come, the ground around it changed (reseat) or the terraces were built anew
-function shapeLand(b,u,v){ const c=Math.cos(b.rot), s=Math.sin(b.rot), x=b.x+u*c-v*s, y=b.y+u*s+v*c; return bench.surface(x,y)??grade(x,y,meshAt(x,y))+(onDrive(x,y)?.05:0); }
+function shapeLand(b,u,v){ const c=Math.cos(b.rot), s=Math.sin(b.rot), x=b.x+u*c-v*s, y=b.y+u*s+v*c; return bench.surface(x,y)??underfoot(x,y)+(onDrive(x,y)?.05:0); }
 function* shapeOfSite(b){
   const q=b.drawn, m=b.model, key=shapeKey(b), whole=key.startsWith('true');
   const parts=[], [sx,sz]=S(b.x,b.y), to=new THREE.Matrix4().makeRotationY(b.rot).setPosition(sx,0,sz).invert(), box=(w,d,a,h)=>{ const g=new THREE.BoxGeometry(w,h-a,d).translate(0,(a+h)/2,0); parts.push({pos:g.attributes.position.array, idx:g.index.array}); };
@@ -1280,11 +1287,11 @@ function* shapeOfSite(b){
   if (b.concept){ box(m.w+1.2,m.d+1.2,b.base_z-2.4,b.pad_z); if (q?.mesh) add(q.mesh); else if (q) add(concepts.drawn,concepts.drawn.userData.ranges[q.at]); else box(m.w,m.d,b.pad_z,b.pad_z+m.row.height); }
   else for (const k of m.g.children) if (k!==(whole?m.f:m.n)){ let walked=false; k.traverse(o=>{ if (o.name==='collider') walked=true; });   // a masterwork brings its own mesh to walk on, without the flowers
     k.traverse(o=>{ if (o.isMesh && (b.floors ? [].concat(o.material).includes(bankMat) : walked ? o.name==='collider'||wetName(o) : k!==m.n||o.visible)) add(o); }); }
-  yield; const shape={key, ...yield* shaping({parts, ground:(u,v)=>shapeLand(b,u,v), step:b.concept||b.pad?undefined:Math.max(.35,riser(b.pad_z-b.base_z)+.02)})}; const now=shapeKey(b); if (key===now || b.shape?.key!==now) b.shape=shape;   // a slow reading never replaces a newer one
+  yield; const shape={key, ...yield* shaping({parts, ground:(u,v)=>shapeLand(b,u,v), step:b.concept||b.pad?undefined:Math.max(.35,(b.rise||0)+.02)})}; const now=shapeKey(b); if (key===now || b.shape?.key!==now) b.shape=shape;   // a slow reading never replaces a newer one
 }
 /** What stands at x,y: {z, step} to stand on and the highest step there, undefined for the land, null where the body stops. Far from the walker only the outline is asked. */
 function sitedAt(x, y, banks){ const here=Math.hypot(x-walkPos.x,y-walkPos.y)<40; let z, step;
-  for (const b of sited(x,y,0)){ if (banks && !b.floors) continue; const [u,v]=local(b,x,y), h=b.shape || here && Math.abs(u)<b.model.w/2+15 && Math.abs(v)<b.model.d/2+15 && ([...shapeOfSite(b)],b.shape) ? b.shape.at(u,v) : !b.floors && Math.abs(u)<b.model.w/2+.92 && Math.abs(v)<b.model.d/2+.92 ? null : undefined; if (h===null) return null; if (h!==undefined && !(z>h) && !(b.pad && h<meshAt(x,y) && !inRing(b.pad,u,v))) z=h, step=b.shape.step; }   // a bank's foot goes under the land, also when finer ground comes later
+  for (const b of sited(x,y,0)){ if (banks && !b.floors) continue; const [u,v]=local(b,x,y), h=b.shape || here && Math.abs(u)<b.model.w/2+15 && Math.abs(v)<b.model.d/2+15 && ([...shapeOfSite(b)],b.shape) ? b.shape.at(u,v) : !b.floors && Math.abs(u)<b.model.w/2+.92 && Math.abs(v)<b.model.d/2+.92 ? null : undefined; if (h===null) return null; if (h!==undefined && !(z>h) && !(b.pad && h<underfoot(x,y) && !inRing(b.pad,u,v))) z=h, step=b.shape.step; }   // a bank's foot goes under the land, also when finer ground comes later
   return z===undefined ? z : {z, step}; }
 /** How far beside the path the guided walk goes here: nothing, or the nearest way round what stands on it now and in the next metres. */
 function aside(x, y, head, now){
@@ -1534,7 +1541,7 @@ const TOP=Math.min(devicePixelRatio, mobile?1.5:2); let lag=0, res=1, nextPR=0; 
 function keepSmooth(dt){ if (QUALITY==='max' || document.hidden) return; lag=lag*.96+(dt>.034?1:dt<.02?-1:0)*.04; const want=lag>.6?Math.max(.55,res*.85):lag<-.8?Math.min(1,res*1.1):res; if (want!==res){ res=want; lag=0; nextPR=TOP*res; } else if (lag>.9 && land?.grass.visible){ land.setGrass(false); lag=0; } }
 // Aerial photo: streamed by the viewer's own browser from the publisher
 let credit='';   // whose picture of the ground this is: printed into a saved picture
-const aerial = NATURE ? createAerial({renderer, uniforms:GU, frame:T.frame, width:TR.width, height:TR.height, phone:light, ring, onState:s=>{ land?.regrass(); credit=s==='on'&&photoWanted?CREDIT:(NATURE?.attribution||''); if (aerial) syncLook(); }}) : null; let photoWanted=true; try{ photoWanted=localStorage.getItem('bmr-photo')!=='0'; }catch(e){}
+const aerial = NATURE ? createAerial({renderer, uniforms:GU, frame:T.frame, width:TR.width, height:TR.height, phone:light, ring, before:softly, onState:s=>{ land?.regrass(); credit=s==='on'&&photoWanted?CREDIT:(NATURE?.attribution||''); if (aerial) syncLook(); }}) : null; let photoWanted=true; try{ photoWanted=localStorage.getItem('bmr-photo')!=='0'; }catch(e){}
 if (aerial) aerialPixel=aerial.pixel;
 // Layers: photo, model or study map. Time: the light. Both drive the one look the page always had.
 let lastLight='afternoon';
@@ -1561,6 +1568,9 @@ let strong=false; function goFiner(){ if (strong||light||mobile||navigator.conne
 /** Anything that arrived or was switched since the last picture. */
 function sceneMark(){ const a=aerial?.stats, r=regions?.stats; return [touches, scenIdx, shown, photoWanted, drawnLayers, notes.length, avatars.children.length, a&&a.state+a.held+a.around, r&&r.fetched+'/'+r.held, groundLOD.ready, markers.visible].join(); }
 let shownFirst=false;
+/** The aerial photograph arrives while the start stands over the land: it fades in instead of jumping. While the wave runs, it waits. */
+async function softly(){ while (window.__wave?.sweeping) await new Promise(r=>setTimeout(r,80)); if (!shownFirst || !menu?.overTheLand || menu.part!=='circle') return;
+  const gl=$('gl'), old=Object.assign(document.createElement('canvas'),{width:gl.width,height:gl.height}); renderer.render(scene,camera); old.getContext('2d').drawImage(gl,0,0); old.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none'; gl.after(old); const f=old.animate([{opacity:1},{opacity:0}],{duration:800,delay:120,fill:'both',easing:'ease-in-out'}); f.onfinish=()=>old.remove(); }
 /** After a step on foot with the new menu: the turning keys, the chosen field of view, and a movement that ends as soon as you walk on. */
 function afterStep(dt){ if (keys.Comma) yaw+=dt*1.6; if (keys.Period) yaw-=dt*1.6; const want=fovNow+menu.fov(); if (!world?.travel.kind && Math.abs(camera.fov-want)>.02){ camera.fov=want; camera.updateProjectionMatrix(); }
   const p=menu.playing(); if (p){ if (p.playing && (speed>.25 || body.air || world?.travel.kind)) menu.endMove(); p.step(dt); } }
@@ -1573,14 +1583,15 @@ function frame(now){
   const dt=Math.min(.1,(now-last)/1000); if (!atRest) pace+=(Math.min(2000,now-last)-pace)*.12; last=now;   // a frame that drew nothing says nothing about how long a picture takes
   if (world?.gallery(now, !!menu?.menu.open)){ menu?.gallery(now); sharp?.stop(); return void requestAnimationFrame(frame); }
   if (menu && welcome.playing && menu.part!=='none') menu.menu.show('none'); else if (menu?.part==='none' && !welcome.playing) menu.walk();
-  if (menu?.covers(now,dt)){ sharp?.stop(); sound.update(dt, duskV, false); renderer.getContext().flush(); return void requestAnimationFrame(frame); }   // the start picture or the person is on the screen: the land rests. What is being prepared meanwhile is still handed on: a shader is only finished once the driver was given it, and without a picture nothing else does that
+  if (window.__wave && !window.__wave.over && menu && menu.part!=='circle') window.__wave.leave();
+  if (window.__wave?.sweeping || menu?.covers(now,dt)){ sharp?.stop(); sound.update(dt, duskV, false); renderer.getContext().flush(); return void requestAnimationFrame(frame); }   // the start picture or the person is on the screen: the land rests. What is being prepared meanwhile is still handed on: a shader is only finished once the driver was given it, and without a picture nothing else does that
   const sky=!!menu?.sky, air=mode==='fly'||sky;   // from above: the first view, or the new menu's map while the walk waits
   if (sky){ markers.visible=markersFar.visible=false; menu.flySky(dt); }
   else if (mode==='fly'){
     if (flyAnim){ const t=Math.min(1,(now-flyAnim.t0)/1400), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; fly.target.lerpVectors(flyAnim.fromT,flyAnim.toT,e); camera.position.lerpVectors(flyAnim.fromC,flyAnim.toC,e); if(t>=1) flyAnim=null; }
     fly.update();
     const [mx,my]=M(camera.position.x,camera.position.z); const g=hAt(mx,my)+8; if (camera.position.y<g) camera.position.y=g;
-    const d=camera.position.distanceTo(fly.target); markers.visible = d>350; markersFar.visible = false;   // M2: district names from far away; declutter() keeps them apart
+    const d=camera.position.distanceTo(fly.target); markers.visible = d>350 && menu?.part!=='circle'; markersFar.visible = false;   // M2: district names from far away; declutter() keeps them apart
   } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); world?.ride(dt) || stepWalk(dt); horses?.step(dt, walkPos.x, walkPos.y, scenIdx===SCN.length-1 && !inside && !studySession); if (menu) afterStep(dt); } nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   sound.update(dt, duskV, !air); if (burst.visible) burstTick(dt);
   if (regions && !studySession){ const [ex,ey]=M(camera.position.x,camera.position.z); regions.update({x:ex,y:ey,z:camera.position.y}); }
@@ -1592,7 +1603,7 @@ function frame(now){
   if (!strong && sharp?.cost) goFiner();
   if (sharp?.tick(now, air && !(sky?menu.moving:flyAnim) && !studySession && !pressed && !burst.visible && arrived && (forced || pace<200), sceneMark())){ requestAnimationFrame(frame); return; }   // the still picture is up: nothing else to draw
   atRest=resting.keeps(now, opened && air && !(sky?menu.moving:flyAnim) && !studySession && !pressed && !burst.visible && !nextPR && !document.hidden && pace>=200, sceneMark()); if (atRest){ requestAnimationFrame(frame); return; }   // every picture takes long here: the one on the screen stays while nothing changes
-  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); resting.drawn(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (air) keepSmooth(dt); if (!opened){ opened=true; void drained(renderer.getContext()).then(()=>{ shownFirst=true; performance.mark('first-picture'); menu?.ready(); }); } requestAnimationFrame(frame);
+  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); resting.drawn(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (air) keepSmooth(dt); if (!opened){ opened=true; void drained(renderer.getContext()).then(()=>{ shownFirst=true; performance.mark('first-picture'); menu?.ready(); window.__wave?.open(); }); } requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
@@ -1709,16 +1720,16 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
     const ph=b.pad_z-b.base_z+.6, tag=tag2(shortName(row.name), STATUS);
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+2.6;
-    g.add(row.type==='masterwork'?bank(b,f):plinthWithSteps(w+1.2,ph,d+1.2,b.pad_z-b.base_z), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b);
+    const base=row.type==='masterwork'?bank(b,f):baseOf(w+1.2,ph,d+1.2,b,row.near_on_approach?f:n); g.add(base, n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag,base}; placed.push(b); keepClear(b);
     if (row.walk) b.floors=walkFile(row.walk[0]).then(j=>{ b.solids=WALK.solids(j.models[row.walk[1]]); WALKED.push(b); }).catch(e=>{ b.floors=null; console.warn('walk file missing, the model is only to look at:',row.model,e.message); }); }
   for (const id of row.ids){ const b=T.buildings.find(x=>x.id===id); if (!b || b.ground) continue;
     const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=tag2(shortName(row.name||b.label),'Concept · no building permit');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+2.6;
-    g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); { const st=steps(w+1.2,d+1.2,b.pad_z-b.base_z); if (st) g.add(st); } const skin=dressFor(THREE,row,near,far); if (skin){ skin.rotation.y=n.rotation.y; g.add(skin); }   // the stages behind the gate (dress.mjs)
+    const base=baseOf(w+1.2,ph,d+1.2,b,row.near_on_approach?f:n); g.add(base, n, f, tag); const skin=dressFor(THREE,row,near,far); if (skin){ skin.rotation.y=n.rotation.y; g.add(skin); }   // the stages behind the gate (dress.mjs)
     b.g.add(g); day.adoptAll(g); day.touch();   // near, far and plinth: lit by the day once, not once per cascade
-    b.model={w,d,row,g,n,f,tag}; hide(b,true); placed.push(b); }
+    b.model={w,d,row,g,n,f,tag,base}; hide(b,true); placed.push(b); }
 }).catch(e=>console.warn('placement model missing, the block stays:',row.model,e.message))))).catch(e=>console.warn('placement list:',e.message));
 // L63-06: the rest of Mark's sacred collection on candidate sites (data/concept-sites.json, docs/master-plan/l63/site_collection_l63.mjs,
 // the SG-01 method). No finished 3D model yet, so each stands as Mark's drawing gives it (drawings.mjs) on a deep plinth: one mesh
@@ -1727,16 +1738,17 @@ const CAT_COL={sacred_residence:'#e8d6a8', luxury_estate:'#dcc6a2', eco_village:
 const CAT_NAME={sacred_residence:'Sacred residence', luxury_estate:'Estate', eco_village:'Village home', sanctuary:'Sanctuary', wellness:'Wellness', community:'Community', agriculture:'Agriculture', landscape_pavilion:'Landscape pavilion'};
 const STATUS='Concept · candidate site · not surveyed, not permitted';
 // M4: a plinth that stands above the ground gets steps in the middle of each side, so no door faces a blank wall of stone.
-// The model's own door may face any side, so all four sides get them. Steps of about 17 cm, treads of 32 cm, stone like the plinth.
-const riser=h=>h/Math.max(1,Math.min(14,Math.ceil(h/.17)));   // the height of one step on a base h high
-function steps(W, D, h){ if (!(h>=.35)) return null; const rise=riser(h), n=Math.round(h/rise), tread=.32, geos=[];
-  for (const [side,len] of [[0,W],[1,W],[2,D],[3,D]]){ const wide=Math.min(3.2,len*.4); for (let k=0;k<n;k++){ const tall=rise*(k+1), out=tread*(n-k-.5), g=new THREE.BoxGeometry(side<2?wide:tread, tall, side<2?tread:wide);
-      g.translate(side===2?-(W/2+out):side===3?W/2+out:0, -h+tall/2+.05, side===0?-(D/2+out):side===1?D/2+out:0); geos.push(g); } }
-  const m=new THREE.Mesh(mergeGeometries(geos,false), plinthMat); m.userData.steps=true; return m; }
-/** M6: the plinth and its steps as one mesh, so the steps cost no extra draw call. */
-function plinthWithSteps(W, h, D, rise){ const p=box(W,h,D,plinthMat,0,-h/2+.05,0), st=steps(W,D,rise); if (!st) return p;
-  const g=p.geometry.clone().translate(0,-h/2+.05,0), m=new THREE.Mesh(mergeGeometries([g, st.geometry],false), plinthMat);
-  p.geometry.dispose(); g.dispose(); st.geometry.dispose(); m.userData.steps=true; return m; }
+// They start where the model's own floor or terrace ends and go down to the land under their own foot (flights.mjs), stone like the plinth. of: the model, or a copy of it.
+function edgesOf(W, D, b, of){ const tris=[], p=new THREE.Vector3(), into=new THREE.Matrix4(); if (!(b.pad_z-b.base_z>=.35)) return null;
+  of.updateWorldMatrix(true,true); if (of.parent) into.copy(of.parent.matrixWorld).invert(); of.traverse(o=>{ if (!o.isMesh || o.name==='collider') return; const q=o.geometry.attributes.position, i=o.geometry.index, m=into.clone().multiply(o.matrixWorld); for (let k=0;k<(i||q).count;k++){ p.fromBufferAttribute(q,i?i.getX(k):k).applyMatrix4(m); tris.push(p.x,p.y,p.z); } });
+  return floorEdges(tris,W,D); }
+function steps(W, D, b, edges){ if (!edges) return null; const h=b.pad_z-b.base_z, c=Math.cos(b.rot), s=Math.sin(b.rot), land=(u,v)=>{ const x=b.x+u*c-v*s, y=b.y+u*s+v*c; return grade(x,y,meshAt(x,y))-b.base_z; }; b.rise=Math.max(...edges.map(e=>riser(h+e.top-.05)));
+  const geos=flights(W,D,h,land,edges).map(([side,wide,top,foot,out,deep])=>new THREE.BoxGeometry(side<2?wide:deep, top-foot, side<2?deep:wide).translate(side===2?-out:side===3?out:0, (top+foot)/2-h+.05, side===0?-out:side===1?out:0));
+  const all=mergeGeometries(geos,false); for (const g of geos) g.dispose(); return all; }
+/** M6: the plinth and its steps as one mesh, so the steps cost no extra draw call. of: the copy of the model whose floor they lead to. */
+function baseShape(W, h, D, b, edges){ const box=new THREE.BoxGeometry(W,h,D).translate(0,-h/2+.05,0), st=steps(W,D,b,edges); if (!st) return box; const all=mergeGeometries([box,st],false); box.dispose(); st.dispose(); return all; }
+function baseOf(W, h, D, b, of){ let edges=edgesOf(W,D,b,of); const m=new THREE.Mesh(baseShape(W,h,D,b,edges), plinthMat); m.userData.steps=!!edges;
+  m.userData.again=of=>{ if (!edges) return; if (of) edges=edgesOf(W,D,b,of); m.geometry.dispose(); m.geometry=baseShape(W,h,D,b,edges); }; return m; }   // again: finer ground has come, or (of) the detailed copy, which may have a terrace or a porch the light one lacks
 /** A model's name without its catalogue code, for the tag over it. */
 function shortName(s){ return String(s||'').replace(/\s*\((L6\d-[A-Z]+-\d+|R\d+ look)\)\s*$/,'').trim(); }
 /** The one name of a building, on its sign, in the title, in a message and in its record. */
@@ -1835,7 +1847,7 @@ function trisOf(g){ let n=0; g.traverse(o=>{ if (o.isMesh) n+=(o.geometry.index?
 function drawnNear(b,on){ const q=b.drawn; if (on && !q.mesh && !q.asked){ q.asked=true; concepts.near(b).then(m=>{ m.userData.site=b; m.visible=false; q.mesh=m; bRoot.add(m); day.adoptAll(m); day.touch(); }).catch(e=>{ console.warn('drawing up close:',e.message); setTimeout(()=>{ q.asked=false; },2e4); }); }
   if (!q.mesh) return; if (q.mesh.visible!==on){ q.mesh.visible=on; concepts.drawn.userData.hide(q.at,on); day.touch(); } }
 // A large model (row.near_on_approach) sends for its detailed copy only when someone comes near; until it is here, and if it never comes, the light copy stays.
-function nearModel(m){ m.asked=true; model(m.row.file).then(g=>{ if (m.row.creation) g.traverse(o=>{ if (o.isMesh && GARDEN.has(o.material.name)) o.visible=false; }); const c=m.row.offset?offsetModel(g,m.row.offset):g.clone(); c.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; }); m.n.add(c); m.tris=trisOf(m.n); day.adoptAll(c); day.touch(); m.ready=true; })
+function nearModel(m){ m.asked=true; model(m.row.file).then(g=>{ if (m.row.creation) g.traverse(o=>{ if (o.isMesh && GARDEN.has(o.material.name)) o.visible=false; }); const c=m.row.offset?offsetModel(g,m.row.offset):g.clone(); c.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; }); m.n.add(c); m.base?.userData.again?.(m.n); m.tris=trisOf(m.n); day.adoptAll(c); day.touch(); m.ready=true; })
   .catch(e=>console.warn('detailed model missing, the light copy stays:',m.row.model,e.message)); }
 function modelCard(b){ const m=b.model, c=document.createElement('div'); c.className='card';
   const rows=screen(T,b,m.row,meshAt).map(([n,v,why])=>`<dt>${esc(n)}</dt><dd><span class="chip${v==='fail'?' warn':''}">${v}</span> ${esc(why)}</dd>`).join('');
@@ -1874,7 +1886,8 @@ let touched=0; for (const e of ['pointerdown','pointermove','wheel','keydown']) 
 (function whenIdle(){ if (personAsked || mobile) return;   // on phones: once they walk or ride
   const now=performance.now(), quiet=now>15000 && !warming && now-touched>2500 && lag<.5 && !document.hidden && (!regions||regions.stats.settled) && aerial?.state!=='loading'; if (quiet) callPerson(); else setTimeout(whenIdle,1000); })();
 // Q2: the shaders of the first picture are made ready behind the opening picture, off to the side where the driver can, instead of in one long first frame.
-let opened=false; { const made=renderer.compileAsync(scene,camera).catch(()=>{}); renderer.getContext().flush(); void Promise.race([made, new Promise(r=>setTimeout(r,9000))]).then(()=>requestAnimationFrame(frame)); }   // flush: the driver starts on them now, not with the first picture
+let opened=false; void window.__waveUp?.then(w=>{ if (!w) return; if (shownFirst) return w.open(); const t=fly.target, p=camera.position; w.land({H:G.H.slice(), nx:G.nx, ny:G.ny, x0:G.x0, ytop:G.ytop, step:G.step, zmin:TR.zmin, range:ZR, cx:CX, cy:CY, heart:t.toArray()}, {eye:[p.x-t.x,p.y-t.y,p.z-t.z], tan:Math.tan(camera.fov*Math.PI/360)}); });   // the wave runs over the measured ground, seen as the first picture sees it
+{ const made=renderer.compileAsync(scene,camera).catch(()=>{}); renderer.getContext().flush(); void Promise.race([made, new Promise(r=>setTimeout(r,9000))]).then(()=>{ window.__wave?.near(); requestAnimationFrame(frame); }); }   // flush: the driver starts on them now, not with the first picture
 window.__twin = {blocked, groundAt, WALKED, get within(){return inside}, exitBuilding, toFloor, get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, groundLOD, get warming(){return !!warming}, get warmed(){return warmed}, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, sharp, get strong(){return strong}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
 // L70: the open world (twin/world) loads after the map is up; without it everything above works as before.
 const worldUp=import('./world/index.mjs').then(m=>m.openWorld({THREE, scene, camera, renderer, S, M, T, day, visitor, still, compact:light, phone:mobile, size:[TR.width,TR.height], arrival:ARRIVAL, meshAt, groundAt:(x,y)=>groundAt(x,y,rides()), blocked:(x,y)=>blocked(x,y) || rides() && !!groundAt(x,y).on, trunk, onRanch:(x,y)=>ranchHas(L,x,y), LAYERS, LMAP, L, poly, line, dot, redrawOverlay, say, esc, play, fly, resetInput, startWalk, setMode:m=>menu&&m==='fly'?menu.toMap():setMode(m), applyScenario, flyTo, enterBuilding, exitBuilding, ownInside, fromAbove:()=>mode==='fly'||!!menu?.sky, fromAbove:()=>mode==='fly'||!!menu?.sky, inspectBuilding, inspectSite, placed, concepts, conceptsReady, drape:drapeImg,

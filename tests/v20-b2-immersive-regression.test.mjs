@@ -26,7 +26,7 @@ const elements={};const $=id=>elements[id]??=({style:{display:''},classList:{add
 const vel={x:0,y:0},nature={refresh(){}},showBench=()=>{},meshAt=()=>0,groundAt=()=>({z:0});let face=0,phase=0,speed=0,arm=0,walked=0,lookedAt=0,flown=false;
 const document={querySelectorAll(){return []}},batchMeshes=[];
 const fmt=x=>x,say=()=>{};
-const L={},ARRIVAL=[50,60,0],ranchHas=(L,x,y)=>x<100;   // the stub ranch is everything west of x=100
+const LIVING=null,L={},ARRIVAL=[50,60,0],ranchHas=(L,x,y)=>x<100;   // the stub ranch is everything west of x=100
 const esc=x=>x,scenarioTitle=x=>x.name,inScen=b=>SCN.indexOf(b.scenario)<=scenIdx;
 let exited=0,entered=0,opened=null;
 const isWorldsLink=()=>true,open=url=>{opened=url;};
