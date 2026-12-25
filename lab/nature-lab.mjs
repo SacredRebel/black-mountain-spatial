@@ -7,7 +7,7 @@ const serve=side=>new Promise(done=>{ const s=createServer((q,r)=>{ try{ let p=d
 const base={}; for (const n of new Set(sides)) base[n]=await serve(n);
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 /** On foot: [x, y, heading east of north the camera looks to, pitch]. From the air: [eye x, y, m above ground, look x, y, above ground]. */
-const FOOT={bench:[4851,3052,null,4858,3000,-.03], oak:[4846,3088,null,4834,3110,.02], meadow:[5269,3300,3.14,0,0,-.06], woods:[5579,2745,0,0,0,-.02], hamlet:[3804,3105,0,0,0,-.02], arrival:[4858,3077.4,null,4885,3031,-.04]};
+const FOOT={oaks:[4856,3076,null,4830,3084,.02], oaks2:[4872,3006,null,4850,3022,.02], meadow:[5269,3300,3.14,0,0,-.06], grass:[5269,3300,3.14,0,0,-.4], woods:[5579,2745,0,0,0,-.02], hamlet:[3804,3105,0,0,0,-.02], arrival:[4858,3077.4,null,4885,3031,-.04]};
 const AIR={longhouse:[1120,1905,20,1167,1995,3], courts:[5660,2690,34,5579,2785,1], hills:[3905,3010,64,3804,3130,0], benchair:[4800,2920,60,4860,3050,0], land:[4300,1500,900,4900,3000,0], estates:[5560,2560,170,5555,2945,0]};
 const views=(process.env.VIEWS||[...Object.keys(FOOT),...Object.keys(AIR)].join(',')).split(',').filter(Boolean);
 const say=(k,v)=>console.log('LAB '+k+' '+JSON.stringify(v));
@@ -32,14 +32,28 @@ const tone=(page,reach)=>page.evaluate(async reach=>{ const t=window.__twin, {re
     near.forEach(m=>{ m.count=0; }); eye.z=z; const N=draw(); const a=[0,0,0], b=[0,0,0]; let n=0; const df=(p,q,i)=>Math.abs(p[i]-q[i])+Math.abs(p[i+1]-q[i+1])+Math.abs(p[i+2]-q[i+2]); for (let i=0;i<A.length;i+=4) if (df(A,A0,i)>.01&&df(B,B0,i)>.01&&df(A,N,i)>.004&&df(B,N,i)>.004){ n++; for (let c=0;c<3;c++){ a[c]+=A[i+c]; b[c]+=B[i+c]; } }
     out['kind'+kind]={px:n,near:a.map(v=>+(v/n).toFixed(4)),far:b.map(v=>+(v/n).toFixed(4)),ratio:a.map((v,c)=>+(b[c]/v).toFixed(2))}; }
   far.forEach((m,i)=>{ m.geometry.attributes.iB.array.set(size[i]); m.geometry.attributes.iB.needsUpdate=true; }); near.forEach((m,i)=>{ m.count=counts[i]; }); eye.z=z; r.shadowMap.needsUpdate=true; rt.dispose(); return out; },reach);
+const shot=page=>page.evaluate(()=>{ const t=window.__twin, r=t.renderer, was=r.getPixelRatio(); r.setPixelRatio(1); r.shadowMap.needsUpdate=true; r.render(t.scene,t.camera); const u=r.domElement.toDataURL('image/jpeg',.86).split(',')[1]; r.setPixelRatio(was); return u; });
+/** The same trees near and far, looked at from four sides. FAR: name=>[from,to] changes of the far shader, tried one after the other. */
+const FAR=process.env.FAR?JSON.parse(process.env.FAR):{now:[]};
+const around=(page,[x,y],dist,up,hour,pics)=>page.evaluate(async([x,y,dist,up,hour,FAR,pics])=>{ const t=window.__twin, {renderer:r,scene,camera}=t, T3=await import('three'), trees=scene.getObjectByName('trees'), near=trees.children.filter(m=>m.isInstancedMesh), far=trees.children.filter(m=>!m.isInstancedMesh), bill=far[0].material, out=[], P=[];
+  t.setLook(hour); await new Promise(q=>setTimeout(q,1500)); window.__b0??=bill.onBeforeCompile; const w=683,h=384, rt=new T3.WebGLRenderTarget(w,h,{type:T3.FloatType}), draw=shadow=>{ if (shadow) r.shadowMap.needsUpdate=true; r.setRenderTarget(rt); r.render(scene,camera); const d=new Float32Array(w*h*4); r.readRenderTargetPixels(rt,0,0,w,h,d); r.setRenderTarget(null); return d; }, pic=()=>{ const was=r.getPixelRatio(); r.setPixelRatio(1); r.shadowMap.needsUpdate=true; r.render(scene,camera); const u=r.domElement.toDataURL('image/jpeg',.86).split(',')[1]; r.setPixelRatio(was); return u; };
+  const df=(p,q,i)=>Math.abs(p[i]-q[i])+Math.abs(p[i+1]-q[i+1])+Math.abs(p[i+2]-q[i+2]);
+  for (const side of [0,90,180,270]){ const a=side*Math.PI/180, [sx,sz]=t.S(x,y), g=t.hAt(x,y); camera.position.set(sx+Math.sin(a)*dist,g+up,sz+Math.cos(a)*dist); t.fly.target.set(sx,g+4,sz); t.fly.update(); await new Promise(q=>setTimeout(q,1800)); let A,A0,un;
+    for (const [name,ch] of Object.entries(FAR)){ bill.onBeforeCompile=(s,q)=>{ window.__b0(s,q); for (const [f,to] of ch){ if (!s.fragmentShader.includes(f)&&!s.vertexShader.includes(f)) throw Error('not there: '+f); s.fragmentShader=s.fragmentShader.replace(f,to); s.vertexShader=s.vertexShader.replace(f,to); } window.__un=s.uniforms; }; bill.customProgramCacheKey=()=>'lab-'+name; bill.needsUpdate=true; draw(1); un=window.__un; const eye=un.nearEye.value, z=eye.z, counts=near.map(m=>m.count);
+      if (!A){ A=draw(1); trees.visible=false; A0=draw(); trees.visible=true; if (pics) P.push([`near-${side}`,pic()]); }
+      near.forEach(m=>{ m.count=0; }); const N=draw(1); eye.z=0; const B=draw(1); if (pics) P.push([`far-${name}-${side}`,pic()]); trees.visible=false; const B0=draw(); trees.visible=true; const pa=[0,0,0], pb=[0,0,0]; let n=0;
+      for (let i=0;i<A.length;i+=4) if (df(A,A0,i)>.01&&df(B,B0,i)>.01&&df(A,N,i)>.004&&df(B,N,i)>.004){ n++; for (let c=0;c<3;c++){ pa[c]+=A[i+c]; pb[c]+=B[i+c]; } }
+      out.push({name,side,hour,reach:Math.round(z),px:n,near:pa.map(v=>+(v/n).toFixed(4)),ratio:pa.map((v,c)=>+(pb[c]/v).toFixed(2))}); eye.z=z; near.forEach((m,i)=>{ m.count=counts[i]; }); } }
+  rt.dispose(); return {out,P,sun:t.day.shared.sunDir.value.toArray().map(v=>+v.toFixed(2))}; },[x,y,dist,up,hour,FAR,pics]);
 /** What walking itself costs: planting grass and trees while forty metres are walked, a metre at a time. */
 const step=page=>page.evaluate(()=>{ const t=window.__twin, {x,y,z}=t.walkPos, v=[]; for (let i=1;i<=40;i++){ const a=performance.now(); t.nature.update(x,y+i,z,.016); v.push(performance.now()-a); } t.nature.update(x,y,z,.016); v.sort((a,b)=>a-b); return {mean:+(v.reduce((a,b)=>a+b)/40).toFixed(2),p90:+v[36].toFixed(2),worst:+v[39].toFixed(2)}; });
 const order=parts.includes('time')?[...sides,...[...sides].reverse()]:sides, all={};
 for (const side of order){ const {context,page,errors}=await open(side); try{ for (const v of views){ const s=await go(page,v); say('at',{side,v,Q,W,...s});
   if (parts.includes('time')) for (const [k,c] of Object.entries(await cost(page,Q==='max'?5:7))) ((all[v]??={})[side]??={})[k]=[...(all[v][side][k]||[]),c];
   if (parts.includes('step')&&FOOT[v]) say('step',{side,v,...await step(page)});
-  if (parts.includes('pictures')){ const b=await page.screenshot({type:'jpeg',quality:80,timeout:120000}); console.log(`PICTURE ${v}-${side}-${Q}-${W}.jpg ${b.toString('base64')}`); }
+  if (parts.includes('pictures')){ console.log(`PICTURE ${v}-${side}-${Q}-${W}.jpg ${await shot(page)}`); }
   if (parts.includes('tone')&&AIR[v]) say('tone',{side,v,Q,...await tone(page)}); }
+  if (parts.includes('around')) for (const [n,at,dist,up] of JSON.parse(process.env.SPOTS)) for (const hour of (process.env.HOURS||'afternoon').split(',')){ await page.evaluate(()=>window.__twin.mode!=='fly'&&window.__twin.setMode('fly')); const {out,P,sun}=await around(page,at,dist,up,hour,parts.includes('aroundpics')); for (const o of out) say('around',{side,n,Q,sun,...o}); for (const [k,b] of P) console.log(`PICTURE ${n}-${hour}-${k}-${side}-${Q}.jpg ${b}`); }
   } finally { say('errors',{side,errors:[...new Set(errors)].slice(0,6)}); await context.close(); } }
 for (const [v,s] of Object.entries(all)) say('time',{v,Q,W,...s});
 await browser.close(); process.exit(0);
