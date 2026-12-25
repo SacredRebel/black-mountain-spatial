@@ -30,7 +30,7 @@ export async function openWorld(c){
 
   // ---- going ------------------------------------------------------------------------------------------------------------------------------
   function travelSafe(){ if (travel.kind) travel.stop(true); }
-  function arrive(id){ const p = byId.get(id); if (!p) return false; travelSafe(); need(p); c.cutFlight(); c.leaveInside(); let [x, y] = p.at; if (c.blocked(x, y)){ const at = clearSpot(x, y); if (at) [x, y] = at; } c.startWalk(x, y, p.heading ?? 0); setLevel('place', p.id); return true; }
+  function arrive(id){ const p = byId.get(id); if (!p) return false; travelSafe(); need(p); c.cutFlight(); c.leaveInside(); let [x, y] = c.atDoor?.(id) ?? p.at; if (c.blocked(x, y)){ const at = clearSpot(x, y); if (at) [x, y] = at; } c.startWalk(x, y, p.heading ?? 0); setLevel('place', p.id); return true; }
   function clearSpot(x, y){ for (let r = .8; r < 14; r += .8) for (let a = 0; a < 16; a++){ const X = x+Math.cos(a*Math.PI/8)*r, Y = y+Math.sin(a*Math.PI/8)*r; if (c.onRanch(X, Y) && grid.open(X, Y) && !c.blocked(X, Y)) return [X, Y]; } return null; }
   function above(id){ const p = byId.get(id); if (!p) return; travelSafe(); need(p); if (c.mode() !== 'fly') c.setMode('fly'); c.flyTo(p.x, p.y); const b = building(p); if (b) b.site ? c.inspectSite(b) : c.inspectBuilding(b); setLevel('place', p.id); }
   function goInside(id){ const p = byId.get(id), b = p && building(p); if (!b || !p.enter) return false; need(p); travelSafe(); setLevel('place', p.id); c.cutFlight(); c.enterBuilding(b); return c.inside() === b; }

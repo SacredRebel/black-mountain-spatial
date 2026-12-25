@@ -53,6 +53,8 @@ function stone(THREE, seed) {
   return geometry(THREE, t);
 }
 
+/** Leaves between the camera and the walker thin out, so a low crown never fills the screen; at the sides and further off they stay. */
+export const CLEAR_VIEW = '{ float cd = length(vViewPosition), side = length(vViewPosition.xy)/max(.01,vViewPosition.z); if (smoothstep(3.,7.5,cd)+smoothstep(.35,1.,side)*smoothstep(.8,2.5,cd) < .02+.96*fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))) discard; }';
 /** A California live oak: short trunk, spreading limbs, a wide crown of clumps with a clear underside. Unit: metres, crown radius about 4.6. */
 function oakParts(THREE, seed, cards) {
   const wood = [], r = (i, k) => rand(i, seed, k), clumps = [];
@@ -111,6 +113,7 @@ export function createNature(host) {
 { vec3 c=instanceMatrix[3].xyz; ${radius ? `transformed*=1.-smoothstep(${(radius * .72).toFixed(1)},${radius.toFixed(1)},distance(c.xz,uEye.xz));` : ''}
   float w=sin(uTime*1.5+c.x*.21+c.z*.17)+.5*sin(uTime*3.3+c.x*.9${bend < .05 ? '+position.x*1.7+position.z*1.3' : ''}); float b=${bend.toFixed(3)}*max(0.,position.y)*position.y*w*${breeze.toFixed(1)}; transformed.x+=b; transformed.z+=b*.45;${push ? `
   vec2 dp=c.xz-uEye.xz; float dd=length(dp)+1e-4, pk=(1.-smoothstep(.15,1.1,dd))*${push.toFixed(2)}*max(0.,position.y); vec3 ld=vec3(dp.x/dd,0.,dp.y/dd)*mat3(instanceMatrix); transformed.xz+=ld.xz*pk; transformed.y-=pk*.4;` : ''} }`);   // the walker's legs part the grass
+      if (tag === 'leaf' || tag === 'in') sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + CLEAR_VIEW);
       if (!solid) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);'); };   // both sides of a blade take the light of its upper side
     m.customProgramCacheKey = () => 'plant' + tag; return m; };
 
@@ -153,7 +156,7 @@ export function createNature(host) {
     for (const [d, t, i] of list) { const s = treeSize(t), [sx, sz] = S(t.x, t.y), a = rand(Math.round(t.x), Math.round(t.y)) * 6.283; P.set(sx, heightAt(t.x, t.y) - .05, sz); Q.setFromAxisAngle(Y, a);
       if (t.v === 'chaparral') { if (d > 200 || chap >= chapMesh.instanceMatrix.count) continue; M4.compose(P, Q, K.set(3.1 * t.s, 2.6 * t.s, 3.1 * t.s)); chapMesh.setMatrixAt(chap, M4); chapMesh.setColorAt(chap++, C.setRGB(.27, .28, .15)); }
       else { const tall = t.v === 'riparian' ? 1.25 : 1, wide = t.v === 'riparian' ? .82 : 1; M4.compose(P, Q, K.set(s * wide, s * tall, s * wide));
-        if (d < R1 && near < nearMax) { const k = near++ % tiers.length; for (const m of tiers[k]) { m.setMatrixAt(used[k], M4); m.setColorAt(used[k], m === tiers[k][0] ? C.setRGB(.33, .27, .2) : tint(t, C)); } used[k]++; trunks.push([t.x, t.y, .42 * s + .3]); }
+        if (d < R1 && near < nearMax) { const k = near++ % tiers.length; for (const m of tiers[k]) { m.setMatrixAt(used[k], M4); m.setColorAt(used[k], m === tiers[k][0] ? C.setRGB(.14, .11, .08) : tint(t, C)); } used[k]++; trunks.push([t.x, t.y, .42 * s + .3]); }
         else if (mid < midMax) { midMesh.setMatrixAt(mid, M4); midMesh.setColorAt(mid++, tint(t, C)); } else continue; }
       if (i >= 0) { host.hideFar(i, true); swapped.push(i); } }
     tiers.forEach((ms, k) => { for (const m of ms) { m.count = used[k]; m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true; } });
@@ -168,7 +171,8 @@ export function createNature(host) {
     refresh() { swapped = []; tx = null; for (const f of fields) f.reset(); },
     trunk(x, y, wide = 0) { for (const [a, b, r] of trunks) if (Math.abs(x - a) < r + wide && Math.hypot(x - a, y - b) < r + wide) return true; return false; },
     update(x, y, z, dt) {
-      if (!active) return; if (!host.still) U.uTime.value += dt; const [sx, sz] = S(x, y); U.uEye.value.set(sx, z, sz); let work = 2500; for (const f of fields) if (work > 0) work -= f.update(x, y, work);   // a fresh field is planted over a few frames, not in one long one if (tx === null || Math.hypot(x - tx, y - ty) > 9) placeTrees(x, y);
+      if (!active) return; if (!host.still) U.uTime.value += dt; const [sx, sz] = S(x, y); U.uEye.value.set(sx, z, sz); let work = 2500; for (const f of fields) if (work > 0) work -= f.update(x, y, work);   // a fresh field is planted over a few frames, not in one long one
+      if (tx === null || Math.hypot(x - tx, y - ty) > 9) placeTrees(x, y);
     },
     /** Grain and dry colours on the ground near the walker; the recorded picture stays what it is further out and from the air. */
     terrainPatch(sh) {

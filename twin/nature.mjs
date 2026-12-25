@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {thinGrid,inSquares} from './thin-grid.mjs';
+import {CLEAR_VIEW} from './walk-nature.mjs';
 import {LAST} from './screen-size.mjs';
 
 const KINDS = 3, VARIANTS = 2, ELEV = 5;                    // atlas: one row per kind and variant, one column per viewing height
@@ -150,7 +151,7 @@ export async function createNature({renderer, scene, camera, day, toScene, width
   models.forEach((g,k)=>{ const K=FOLIAGE[Math.floor(k/VARIANTS)], m=new THREE.MeshLambertMaterial({map:leaf, vertexColors:true, side:THREE.DoubleSide, alphaToCoverage:!phone});
     const col={leafCol:{value:new THREE.Color(K.col)}, barkCol:{value:new THREE.Color(K.trunk)}};
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, col, {time:U.time, sunDir:U.sunDir, sunCol:U.sunCol}); sh.vertexShader='uniform float time;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+wind);
-      sh.fragmentShader='uniform vec3 leafCol, barkCol, sunDir, sunCol;\n'+sh.fragmentShader.replace('#include <map_fragment>', LEAF_CUT+' diffuseColor.a = clamp((diffuseColor.a-.42)/max(fwidth(diffuseColor.a),.0001)+.5,0.,1.); if (diffuseColor.a<.5) discard;')
+      sh.fragmentShader='uniform vec3 leafCol, barkCol, sunDir, sunCol;\n'+sh.fragmentShader.replace('#include <map_fragment>', LEAF_CUT+' diffuseColor.a = clamp((diffuseColor.a-.42)/max(fwidth(diffuseColor.a),.0001)+.5,0.,1.); if (diffuseColor.a<.5) discard; if (bark<.5) '+CLEAR_VIEW)
         .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal *= faceDirection;')
         .replace('#include <emissivemap_fragment>', '{ vec3 sv = (viewMatrix*vec4(sunDir,0.)).xyz; float back = pow(max(dot(normalize(vViewPosition), -sv),0.),3.); totalEmissiveRadiance += diffuseColor.rgb*sunCol*back*.3*(1.-bark); }'); };
     m.customProgramCacheKey=()=>'near-trees'; day.adopt(m);
