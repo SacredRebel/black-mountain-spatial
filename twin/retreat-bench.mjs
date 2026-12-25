@@ -212,6 +212,8 @@ export function createBench(host) {
     /** Height of a porch, step, terrace or path at a map point, or null on open ground. */
     surface(x, y) { let top = null; near(walks, x, y, ({ b, flat }, u, v) => { for (const f of flat) if (u >= f.x0 && u <= f.x1 && v >= f.z0 && v <= f.z1) top = Math.max(top ?? -1e9, b.pad_z + f.y); });
       return top ?? (root.visible && Math.hypot(x - FORECOURT[0], y - FORECOURT[1]) < FORECOURT[2] ? heightAt(x, y) + .05 : root.visible && onPath(x, y, 0) ? heightAt(x, y) + .035 : null); },
+    /** On a porch, a terrace or its steps: not for horses. */
+    deck: (x, y) => near(walks, x, y, ({ flat }, u, v) => flat.some(f => u >= f.x0 && u <= f.x1 && v >= f.z0 && v <= f.z1)),
     solid: (x, y, r = .28, tall = false) => near(solids, x, y, ({ stop }, u, v) => stop.some(([x0, x1, z0, z1, t]) => (t || !tall) && u > x0 - r && u < x1 + r && v > z0 - r && v < z1 + r)),
     /** Is this point inside a porch roof? For the camera. */
     roofed: (x, y, z) => near(walks, x, y, ({ b, flat: [f] }, u, v) => b.id !== POOL && u > f.x0 - .3 && u < f.x1 + .3 && v > f.z0 && v < f.z1 + .5 && z > b.pad_z + 2.5 && z < b.pad_z + b.storeys * b.storey_h + 1),
