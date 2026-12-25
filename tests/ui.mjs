@@ -7,7 +7,7 @@ export const show = (p, part, tab, id) => p.evaluate(([a, b, c]) => window.__twi
 /** The rows of the list: id and name. */
 export const rows = p => p.evaluate(() => [...window.__twin.menu.menu.root.querySelectorAll('main [data-pick]')].map(b => ({id:b.dataset.pick, name:(b.querySelector('b') || b).textContent.trim()})));
 export const allRows = async p => { for (let i = 0; i < 40; i++){ const more = p.locator('#menu [data-more]'); if (!await more.count()) break; await more.evaluate(b => b.click()); } return rows(p); };
-export const pick = (p, id) => p.evaluate(id => { const m = window.__twin.menu.menu; m.pick(id); }, id);
+export const pick = (p, id) => p.evaluate(id => { const m = window.__twin.menu.menu; m.pick(id); if (innerWidth < 700) m.root.querySelector('.sheet')?.closest('#m')?.parentElement.classList.add('up'); }, id);   // on a phone the card of a row comes up over the list
 export const text = (p, q = '#detail') => p.evaluate(q => [...window.__twin.menu.menu.root.querySelectorAll(q)].map(e => e.textContent).join(' ').replace(/\s+/g, ' ').trim(), q);
 export const find = async (p, words) => { if (await at(p) !== 'map/places') await show(p, 'map', 'places'); await p.locator('#menu [data-find]').fill(words); await p.waitForTimeout(400); };
 /** Waits until the card of a place (or world) says this. */
