@@ -6,6 +6,7 @@
 <script>/* inside a frame (the Playground's Lemuria page) its own bar is the way back: hide links that would load the Playground inside itself */try{if(top!==self)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Mountain living twin</title>
+<script>/* the opening wave (wave.mjs): the start waits behind it, from the first moment */if(!/[?&](building|enter|place|portal|walk|welcome|destination|community|open|kind|worlds|map-[a-z]+)=/.test(location.search)&&!location.hash.startsWith('#welcome=')){document.documentElement.classList.add('waving');window.__wave=null;window.__waveUp=import('./wave.mjs').then(m=>document.body?m:new Promise(r=>addEventListener('DOMContentLoaded',()=>r(m)))).then(m=>window.__wave=m.openWave()).catch(e=>{console.warn('wave:',e.message);document.documentElement.classList.remove('waving')})}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -26,6 +27,9 @@ h1{font-size:18px;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01e
 h2{font-size:15px;margin:0 0 6px;font-weight:700}
 .small{font-size:12.5px;color:var(--dim)}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#wave{position:fixed;inset:0;z-index:40;transition:opacity .2s ease-out}#wave.go{opacity:0;pointer-events:none}#wave.calm{background:#061513}#wave.calm.slow{opacity:0;transition:opacity .5s ease-out!important}#wave canvas{width:100%;height:100%;display:block}
+#wave svg{position:absolute;left:50%;top:50%;width:min(60vmin,420px);transform:translate(-50%,-50%);fill:none;stroke:var(--gold);stroke-width:.35;opacity:.8}#wave p{position:absolute;left:16px;right:16px;bottom:max(28px,env(safe-area-inset-bottom));margin:0;text-align:center;font:600 18px/1.35 var(--lm-serif);color:var(--gold);transition:opacity .25s}#wave p.go{opacity:0}#wave small{display:block;margin-top:4px;font:500 14px/1.4 Manrope,system-ui,sans-serif;color:var(--dim)}
+html.waving #menu{visibility:hidden;opacity:0}#menu{transition:opacity .28s ease-out}html.waved #menu{transition-delay:.35s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -231,7 +235,7 @@ try {
   T = validateBundle(JSON.parse(new TextDecoder().decode(await fetchBuf('data/twin.json', 0, .45, 'Reading the record…'))));
   H10 = await heights(await fetchBuf('data/'+T.terrain.file10, .45, .75, 'Reading the ground…'));
   if (mobile) H20 = await heights(await fetchBuf('data/'+T.terrain.file20, .75, .8, 'Reading the ground…'));
-} catch(e){ void window.__menuUp?.then(m=>m.failed()); throw e; }
+} catch(e){ window.__wave?.leave(); void window.__menuUp?.then(m=>m.failed()); throw e; }
 const [LIVING, REGISTRY, SHELLS, REGIONS, NATURE] = await extras$, slopeImg = await slopeImg$;
 const TODAY_NOTE = LIVING ? '14 existing footprints are drawn from public maps; their use and condition are unverified.' : 'Existing buildings are not yet in the verified inventory.';
 const TR = T.terrain, ZR = TR.zmax - TR.zmin;
@@ -1509,7 +1513,7 @@ const TOP=Math.min(devicePixelRatio, mobile?1.5:2); let lag=0, res=1, nextPR=0; 
 function keepSmooth(dt){ if (QUALITY==='max' || document.hidden) return; lag=lag*.96+(dt>.034?1:dt<.02?-1:0)*.04; const want=lag>.6?Math.max(.55,res*.85):lag<-.8?Math.min(1,res*1.1):res; if (want!==res){ res=want; lag=0; nextPR=TOP*res; } else if (lag>.9 && land?.grass.visible){ land.setGrass(false); lag=0; } }
 // Aerial photo: streamed by the viewer's own browser from the publisher
 let credit='';   // whose picture of the ground this is: printed into a saved picture
-const aerial = NATURE ? createAerial({renderer, uniforms:GU, frame:T.frame, width:TR.width, height:TR.height, phone:light, ring, onState:s=>{ land?.regrass(); credit=s==='on'&&photoWanted?CREDIT:(NATURE?.attribution||''); if (aerial) syncLook(); }}) : null; let photoWanted=true; try{ photoWanted=localStorage.getItem('bmr-photo')!=='0'; }catch(e){}
+const aerial = NATURE ? createAerial({renderer, uniforms:GU, frame:T.frame, width:TR.width, height:TR.height, phone:light, ring, before:softly, onState:s=>{ land?.regrass(); credit=s==='on'&&photoWanted?CREDIT:(NATURE?.attribution||''); if (aerial) syncLook(); }}) : null; let photoWanted=true; try{ photoWanted=localStorage.getItem('bmr-photo')!=='0'; }catch(e){}
 if (aerial) aerialPixel=aerial.pixel;
 // Layers: photo, model or study map. Time: the light. Both drive the one look the page always had.
 let lastLight='afternoon';
@@ -1536,6 +1540,9 @@ let strong=false; function goFiner(){ if (strong||light||mobile||navigator.conne
 /** Anything that arrived or was switched since the last picture. */
 function sceneMark(){ const a=aerial?.stats, r=regions?.stats; return [touches, scenIdx, shown, photoWanted, drawnLayers, notes.length, avatars.children.length, a&&a.state+a.held+a.around, r&&r.fetched+'/'+r.held, groundLOD.ready, markers.visible].join(); }
 let shownFirst=false;
+/** The aerial photograph arrives while the start stands over the land: it fades in instead of jumping. While the wave runs, it waits. */
+async function softly(){ while (window.__wave?.sweeping) await new Promise(r=>setTimeout(r,80)); if (!shownFirst || !menu?.overTheLand || menu.part!=='circle') return;
+  const gl=$('gl'), old=Object.assign(document.createElement('canvas'),{width:gl.width,height:gl.height}); renderer.render(scene,camera); old.getContext('2d').drawImage(gl,0,0); old.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none'; gl.after(old); const f=old.animate([{opacity:1},{opacity:0}],{duration:800,delay:120,fill:'both',easing:'ease-in-out'}); f.onfinish=()=>old.remove(); }
 /** After a step on foot with the new menu: the turning keys, the chosen field of view, and a movement that ends as soon as you walk on. */
 function afterStep(dt){ if (keys.Comma) yaw+=dt*1.6; if (keys.Period) yaw-=dt*1.6; const want=fovNow+menu.fov(); if (!world?.travel.kind && Math.abs(camera.fov-want)>.02){ camera.fov=want; camera.updateProjectionMatrix(); }
   const p=menu.playing(); if (p){ if (p.playing && (speed>.25 || body.air || world?.travel.kind)) menu.endMove(); p.step(dt); } }
@@ -1548,14 +1555,15 @@ function frame(now){
   const dt=Math.min(.1,(now-last)/1000); if (!atRest) pace+=(Math.min(2000,now-last)-pace)*.12; last=now;   // a frame that drew nothing says nothing about how long a picture takes
   if (world?.gallery(now, !!menu?.menu.open)){ menu?.gallery(now); sharp?.stop(); return void requestAnimationFrame(frame); }
   if (menu && welcome.playing && menu.part!=='none') menu.menu.show('none'); else if (menu?.part==='none' && !welcome.playing) menu.walk();
-  if (menu?.covers(now,dt)){ sharp?.stop(); sound.update(dt, duskV, false); renderer.getContext().flush(); return void requestAnimationFrame(frame); }   // the start picture or the person is on the screen: the land rests. What is being prepared meanwhile is still handed on: a shader is only finished once the driver was given it, and without a picture nothing else does that
+  if (window.__wave && !window.__wave.over && menu && menu.part!=='circle') window.__wave.leave();
+  if (window.__wave?.sweeping || menu?.covers(now,dt)){ sharp?.stop(); sound.update(dt, duskV, false); renderer.getContext().flush(); return void requestAnimationFrame(frame); }   // the start picture or the person is on the screen: the land rests. What is being prepared meanwhile is still handed on: a shader is only finished once the driver was given it, and without a picture nothing else does that
   const sky=!!menu?.sky, air=mode==='fly'||sky;   // from above: the first view, or the new menu's map while the walk waits
   if (sky){ markers.visible=markersFar.visible=false; menu.flySky(dt); }
   else if (mode==='fly'){
     if (flyAnim){ const t=Math.min(1,(now-flyAnim.t0)/1400), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; fly.target.lerpVectors(flyAnim.fromT,flyAnim.toT,e); camera.position.lerpVectors(flyAnim.fromC,flyAnim.toC,e); if(t>=1) flyAnim=null; }
     fly.update();
     const [mx,my]=M(camera.position.x,camera.position.z); const g=hAt(mx,my)+8; if (camera.position.y<g) camera.position.y=g;
-    const d=camera.position.distanceTo(fly.target); markers.visible = d>350; markersFar.visible = false;   // M2: district names from far away; declutter() keeps them apart
+    const d=camera.position.distanceTo(fly.target); markers.visible = d>350 && menu?.part!=='circle'; markersFar.visible = false;   // M2: district names from far away; declutter() keeps them apart
   } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); world?.ride(dt) || stepWalk(dt); horses?.step(dt, walkPos.x, walkPos.y, scenIdx===SCN.length-1 && !inside && !studySession); if (menu) afterStep(dt); } nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   sound.update(dt, duskV, !air); if (burst.visible) burstTick(dt);
   if (regions && !studySession){ const [ex,ey]=M(camera.position.x,camera.position.z); regions.update({x:ex,y:ey,z:camera.position.y}); }
@@ -1567,7 +1575,7 @@ function frame(now){
   if (!strong && sharp?.cost) goFiner();
   if (sharp?.tick(now, air && !(sky?menu.moving:flyAnim) && !studySession && !pressed && !burst.visible && arrived && (forced || pace<200), sceneMark())){ requestAnimationFrame(frame); return; }   // the still picture is up: nothing else to draw
   atRest=resting.keeps(now, opened && air && !(sky?menu.moving:flyAnim) && !studySession && !pressed && !burst.visible && !nextPR && !document.hidden && pace>=200, sceneMark()); if (atRest){ requestAnimationFrame(frame); return; }   // every picture takes long here: the one on the screen stays while nothing changes
-  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); resting.drawn(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (air) keepSmooth(dt); if (!opened){ opened=true; void drained(renderer.getContext()).then(()=>{ shownFirst=true; performance.mark('first-picture'); menu?.ready(); }); } requestAnimationFrame(frame);
+  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); resting.drawn(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (air) keepSmooth(dt); if (!opened){ opened=true; void drained(renderer.getContext()).then(()=>{ shownFirst=true; performance.mark('first-picture'); menu?.ready(); window.__wave?.open(); }); } requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
@@ -1846,7 +1854,8 @@ let touched=0; for (const e of ['pointerdown','pointermove','wheel','keydown']) 
 (function whenIdle(){ if (personAsked || mobile) return;   // on phones: once they walk or ride
   const now=performance.now(), quiet=now>15000 && !warming && now-touched>2500 && lag<.5 && !document.hidden && (!regions||regions.stats.settled) && aerial?.state!=='loading'; if (quiet) callPerson(); else setTimeout(whenIdle,1000); })();
 // Q2: the shaders of the first picture are made ready behind the opening picture, off to the side where the driver can, instead of in one long first frame.
-let opened=false; { const made=renderer.compileAsync(scene,camera).catch(()=>{}); renderer.getContext().flush(); void Promise.race([made, new Promise(r=>setTimeout(r,9000))]).then(()=>requestAnimationFrame(frame)); }   // flush: the driver starts on them now, not with the first picture
+let opened=false; void window.__waveUp?.then(w=>{ if (!w) return; if (shownFirst) return w.open(); const t=fly.target, p=camera.position; w.land({H:G.H.slice(), nx:G.nx, ny:G.ny, x0:G.x0, ytop:G.ytop, step:G.step, zmin:TR.zmin, range:ZR, cx:CX, cy:CY, heart:t.toArray()}, {eye:[p.x-t.x,p.y-t.y,p.z-t.z], tan:Math.tan(camera.fov*Math.PI/360)}); });   // the wave runs over the measured ground, seen as the first picture sees it
+{ const made=renderer.compileAsync(scene,camera).catch(()=>{}); renderer.getContext().flush(); void Promise.race([made, new Promise(r=>setTimeout(r,9000))]).then(()=>{ window.__wave?.near(); requestAnimationFrame(frame); }); }   // flush: the driver starts on them now, not with the first picture
 window.__twin = {blocked, groundAt, WALKED, get within(){return inside}, exitBuilding, toFloor, get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, groundLOD, get warming(){return !!warming}, get warmed(){return warmed}, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, sharp, get strong(){return strong}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
 // L70: the open world (twin/world) loads after the map is up; without it everything above works as before.
 void import('./world/index.mjs').then(m=>m.openWorld({THREE, scene, camera, renderer, S, M, T, day, visitor, still, compact:light, phone:mobile, size:[TR.width,TR.height], arrival:ARRIVAL, meshAt, groundAt:(x,y)=>groundAt(x,y,rides()), blocked:(x,y)=>blocked(x,y) || rides() && !!groundAt(x,y).on, trunk, onRanch:(x,y)=>ranchHas(L,x,y), LAYERS, LMAP, L, poly, line, dot, redrawOverlay, say, esc, play, fly, resetInput, startWalk, setMode:m=>menu&&m==='fly'?menu.toMap():setMode(m), applyScenario, flyTo, enterBuilding, exitBuilding, ownInside, fromAbove:()=>mode==='fly'||!!menu?.sky, fromAbove:()=>mode==='fly'||!!menu?.sky, inspectBuilding, inspectSite, placed, concepts, conceptsReady, drape:drapeImg,
