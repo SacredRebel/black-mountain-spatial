@@ -168,7 +168,8 @@ export function createNature(host) {
     refresh() { swapped = []; tx = null; for (const f of fields) f.reset(); },
     trunk(x, y) { for (const [a, b, r] of trunks) if (Math.abs(x - a) < r && Math.hypot(x - a, y - b) < r) return true; return false; },
     update(x, y, z, dt) {
-      if (!active) return; if (!host.still) U.uTime.value += dt; const [sx, sz] = S(x, y); U.uEye.value.set(sx, z, sz); let work = 2500; for (const f of fields) if (work > 0) work -= f.update(x, y, work);   // a fresh field is planted over a few frames, not in one long one if (tx === null || Math.hypot(x - tx, y - ty) > 9) placeTrees(x, y);
+      if (!active) return; if (!host.still) U.uTime.value += dt; const [sx, sz] = S(x, y); U.uEye.value.set(sx, z, sz); let work = 2500; for (const f of fields) if (work > 0) work -= f.update(x, y, work);   // a fresh field is planted over a few frames, not in one long one
+      if (tx === null || Math.hypot(x - tx, y - ty) > 9) placeTrees(x, y);
     },
     /** Grain and dry colours on the ground near the walker; the recorded picture stays what it is further out and from the air. */
     terrainPatch(sh) {
