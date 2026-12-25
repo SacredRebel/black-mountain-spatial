@@ -88,7 +88,7 @@ export function createWelcome(host){
     const down = phase === 'wait' ? 0 : phase === 'reveal' ? smooth(phaseT / 2.3) : 1, near = smooth(phase === 'greet' ? phaseT / 3 : phase === 'enter' ? 1 : 0), w = HOME - walked, floor = host.ground(...fromGate(0, w));
     if (phase === 'wait' && ready && t > 1.4){ me.play(still ? 'idle' : 'sky'); go(still ? 'bow' : 'reveal'); if (still) phaseT = 99; }
     if (phase === 'reveal' && phaseT > 3.8){ me.play('bow'); go('bow'); }
-    if (phase === 'bow' && phaseT > 2.1){ me.play('idle'); go('greet'); card.classList.add('on'); setTimeout(() => start.enter.focus({preventScroll: true}), 60); }
+    if (phase === 'bow' && phaseT > 2.1){ me.play('idle'); go('greet'); card.classList.add('on'); setTimeout(() => start.enter.focus({preventScroll: true}), 320); }
     let turn = 0, speed = 0;
     if (phase === 'enter'){ if (still){ if (phaseT > .3) return finish(); } else { gate.set(smooth(phaseT / 2.4)); turn = smooth((phaseT - .7) / 1.1); speed = 1.5 * smooth((phaseT - 1.7) / .8); walked += speed * dt; if (walked > 6) return finish(); } }
     const [x, y] = fromGate(0, w), [sx, sz] = host.S(x, y); v.visible = ready; v.position.set(sx, floor, sz); v.rotation.y = Math.PI - GATE.out * Math.PI / 180 + Math.PI + turn * Math.PI;
