@@ -172,10 +172,12 @@ export function createNature(host) {
   const chapMesh = new THREE.InstancedMesh(shrub(THREE, compact ? 120 : 220, 9), plant({}, 0, .008, 'chap'), compact ? 60 : 160); chapMesh.count = 0; chapMesh.frustumCulled = false; chapMesh.castShadow = chapMesh.receiveShadow = true; chapMesh.setColorAt(0, C.set('#fff')); root.add(chapMesh);
   let planted = [], swapped = [], trunks = [], tx = null, ty = null;
   const treeSize = t => Math.max(.82, t.s), tint = (t, c) => { const k = rand(Math.round(t.x), Math.round(t.y), 3); return t.v === 'riparian' ? c.setRGB(.27 + k * .07, .33 + k * .07, .16) : t.v === 'olive' ? c.setRGB(.42, .45, .33) : c.setRGB(.18 + k * .05, .205 + k * .05, .085 + k * .03); };
+  /** A planted oak whose stem would stand on a drive or a path steps aside, to the nearest free ground within four metres. */
+  const aside = t => { if (!host.bare(t.x, t.y)) return t; for (let r = .5; r <= 4; r += .5) for (let a = 0; a < 16; a++) { const x = t.x + Math.cos(a * .3927) * r, y = t.y + Math.sin(a * .3927) * r; if (!host.bare(x, y)) return { ...t, x, y }; } return t; };
   function placeTrees(x, y) {
     tx = x; ty = y; for (const i of swapped) host.hideFar(i, false); swapped = []; trunks = [];
     const list = []; host.trees.forEach((t, i) => { const d = Math.hypot(t.x - x, t.y - y); if (d < R2 && !host.treeHidden(i)) list.push([d, t, i]); });
-    for (const t of planted) { const d = Math.hypot(t.x - x, t.y - y); if (d < R2 && host.plantingOn()) list.push([d, t, -1]); }
+    if (host.plantingOn()) for (const p of planted) { if (Math.hypot(p.x - x, p.y - y) >= R2) continue; const t = aside(p); list.push([Math.hypot(t.x - x, t.y - y), t, -1]); }
     list.sort((a, b) => a[0] - b[0]); const used = tiers.map(() => 0); let near = 0, mid = 0, chap = 0;
     for (const [d, t, i] of list) { const s = treeSize(t), [sx, sz] = S(t.x, t.y), a = rand(Math.round(t.x), Math.round(t.y)) * 6.283; P.set(sx, heightAt(t.x, t.y) - .05, sz); Q.setFromAxisAngle(Y, a);
       if (t.v === 'chaparral') { if (d > 200 || chap >= chapMesh.instanceMatrix.count) continue; M4.compose(P, Q, K.set(3.1 * t.s, 2.6 * t.s, 3.1 * t.s)); chapMesh.setMatrixAt(chap, M4); chapMesh.setColorAt(chap++, C.setRGB(.27, .28, .15)); }
