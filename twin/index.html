@@ -709,6 +709,7 @@ function reseat(list){ // things that lie on the ground follow it; buildings kee
   for (const b of T.buildings) if (b.gm && list.some(r=>inRegion({x:r.x-60,y:r.y-60,w:r.w+120,h:r.h+120},b.x,b.y))){ groundRoot.remove(b.gm); later(b.gm); b.gm=groundPiece(b); b.gm.visible=inScen(b); groundRoot.add(b.gm); }
   for (const g of pinRoot.children) g.position.y=hAt(g.userData.note.x,g.userData.note.y);
   nature.refresh();   // plants and the walk's own paths follow the new ground too
+  for (const b of [...placed,...concepts.list]){ const R=Math.max(b.model.w,b.model.d)+16; if (list.some(r=>inRegion({x:r.x-R,y:r.y-R,w:r.w+2*R,h:r.h+2*R},b.x,b.y))) b.reseated=(b.reseated||0)+1; }   // what feet stand on there is read again
   if (bench.root.visible && bench.list.some(b=>list.some(r=>inRegion({x:r.x-90,y:r.y-90,w:r.w+180,h:r.h+180},b.x,b.y)))) { bench.reground(); day.sweep(); day.touch(); }
 }
 if (REGIONS?.schema==='bm-ground-regions/1' && REGIONS.property===T.id) regions = createRegions({THREE, manifest:REGIONS, baseURL:'data/', decode:heights, scene, material:tmat, toScene:S, width:TR.width, height:TR.height, baseEdge, grade, onChange:reseat, phone:light});
@@ -1233,7 +1234,7 @@ let shapeJob=null, shapesAt=0, shapeMs=3, stood=null;   // stood: where the last
 /** Reads the structures around the walker, a few milliseconds per picture, more for the one underfoot. */
 function readShapes(){ const now=performance.now(); if (!shapeJob && now-shapesAt>250){ shapesAt=now; for (const b of sited(walkPos.x,walkPos.y,12)) if (shapeKey(b)!==b.shape?.key){ shapesAt=0; shapeJob=shapeOfSite(b); const [u,v]=local(b,walkPos.x,walkPos.y); shapeMs=Math.abs(u)<b.model.w/2+8 && Math.abs(v)<b.model.d/2+8 ? 12 : 3; break; } }
   while (shapeJob && performance.now()<now+shapeMs) if (shapeJob.next().done) shapeJob=stood=null; }
-function shapeKey(b){ const m=b.model; return [b.drawn?!!b.drawn.mesh:!m.row.near_on_approach||!!m.ready, bench.root.visible&&bench.root.children[0]?.id, ...[[0,1],[1,0],[0,-1],[-1,0]].map(([i,j])=>Math.round(shapeLand(b,i*(m.w/2+2),j*(m.d/2+2))*4))].join(); }   // read again when its detailed copy or finer ground has come, or the terraces were built anew
+function shapeKey(b){ const m=b.model; return [b.drawn?!!b.drawn.mesh:!m.row.near_on_approach||!!m.ready, bench.root.visible&&bench.root.children[0]?.id, b.reseated, scenIdx].join(); }   // read again when its detailed copy has come, the ground around it changed (reseat) or the terraces were built anew
 function shapeLand(b,u,v){ const c=Math.cos(b.rot), s=Math.sin(b.rot), x=b.x+u*c-v*s, y=b.y+u*s+v*c; return bench.surface(x,y)??grade(x,y,meshAt(x,y))+(onDrive(x,y)?.05:0); }
 function* shapeOfSite(b){
   const q=b.drawn, m=b.model, key=shapeKey(b), whole=key.startsWith('true');
@@ -1245,7 +1246,7 @@ function* shapeOfSite(b){
   if (b.concept){ box(m.w+1.2,m.d+1.2,b.base_z-2.4,b.pad_z); if (q?.mesh) add(q.mesh); else if (q) add(concepts.drawn,concepts.drawn.userData.ranges[q.at]); else box(m.w,m.d,b.pad_z,b.pad_z+m.row.height); }
   else for (const k of m.g.children) if (k!==(whole?m.f:m.n)){ let walked=false; k.traverse(o=>{ if (o.name==='collider') walked=true; });   // a masterwork brings its own mesh to walk on, without the flowers
     k.traverse(o=>{ if (o.isMesh && (walked ? o.name==='collider'||wetName(o) : k!==m.n||o.visible)) add(o); }); }
-  yield; const shape={key, ...yield* shaping({parts, ground:(u,v)=>shapeLand(b,u,v), step:b.concept||b.pad?undefined:Math.max(.35,riser(b.pad_z-b.base_z)+.02)})}; if (b.shape?.key!==shapeKey(b)) b.shape=shape;   // a slow reading never replaces a newer one
+  yield; const shape={key, ...yield* shaping({parts, ground:(u,v)=>shapeLand(b,u,v), step:b.concept||b.pad?undefined:Math.max(.35,riser(b.pad_z-b.base_z)+.02)})}; const now=shapeKey(b); if (key===now || b.shape?.key!==now) b.shape=shape;   // a slow reading never replaces a newer one
 }
 /** What stands at x,y: {z, step} to stand on and the highest step there, undefined for the land, null where the body stops. Far from the walker only the outline is asked. */
 function sitedAt(x, y){ const here=Math.hypot(x-walkPos.x,y-walkPos.y)<40; let z, step;
