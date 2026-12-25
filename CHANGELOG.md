@@ -4,9 +4,10 @@
 - **Every building on the map is solid, as it is drawn.** Candidate sites, concept drawings and placed houses stop you at their walls. Feet stand on the drawn base, climb its steps, and walk up a garden's bank and over its terraces. A ledge higher than a step stops you from below; from above you may always step off, and whoever starts inside something can walk out. Tree crowns and shrubs stop nobody. Whoever is set down at a place whose own spot lies in a base stands at the nearest free spot.
 - Round the twelve temple rooms the feet follow the slope as it is drawn (they walked up to 3.5 m above it at the corners). Their own floors and walls are unchanged.
 - Beside a building the feet stand on the ground as it is drawn there, cut down to the pad (`regions.drawn`); they stood on the survey height above it, up to 0.6 m in the air.
+- Every flight of steps goes down to the ground at its own foot, with the same steps, and starts where the model's own terrace or stone path ends; stone stands under what reaches over the base (`twin/flights.mjs`). At about 20 of 106 buildings the front steps ended in the air or under a terrace. When finer ground or the detailed copy arrives they are made again. Checks: `node --test tests/flights.test.mjs`, `node tests/solid-in-browser.mjs doors` (every base reached on foot from its arrival place, then the forward key alone).
 - Being set down somewhere on the map no longer counts as walking through a portal that lies in between.
 - Horses and vehicles keep off bases and gardens. The guided walk goes round what stands on its path.
-- The shape comes from the drawn triangles (`twin/solid.mjs`), read once per building, a few milliseconds per picture, when you come near. Checks: `node --test tests/solid-shape.test.mjs`, `node tests/solid-in-browser.mjs [phone] [sites|play|rooms]`.
+- The shape comes from the drawn triangles (`twin/solid.mjs`), read once per building, a few milliseconds per picture, when you come near. Checks: `node --test tests/solid-shape.test.mjs`, `node tests/solid-in-browser.mjs [phone] [sites|play|rooms|doors]`.
 
 ## Unreleased (M3 walk and ride)
 - Mouse: a drag only looks around; a plain click captures the mouse; Esc frees it and a held key keeps walking.

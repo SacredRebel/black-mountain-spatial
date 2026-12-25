@@ -160,6 +160,7 @@ import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 import {chosenCharacter,characterHash,visitorLook,visitorModel,buildVisitor,poseVisitor} from './visitor.mjs';
 import {ease,gait,stride,walk,wrap} from './walk-motion.mjs';
 import {shaping} from './solid.mjs';
+import {flights, floorEdges, riser} from './flights.mjs';
 import {KEYS as PLAY_KEYS,MODES,createInput,createMover,stepMover,createRig,cycleCamera,snapRig,stepRig,feel,MODE_NAMES,TUNE} from './play/index.mjs';
 import {createSound} from './walk-sound.mjs';
 import {createNature} from './walk-nature.mjs';
@@ -712,7 +713,7 @@ function reseat(list){ // things that lie on the ground follow it; buildings kee
   for (const b of T.buildings) if (b.gm && list.some(r=>inRegion({x:r.x-60,y:r.y-60,w:r.w+120,h:r.h+120},b.x,b.y))){ groundRoot.remove(b.gm); later(b.gm); b.gm=groundPiece(b); b.gm.visible=inScen(b); groundRoot.add(b.gm); }
   for (const g of pinRoot.children) g.position.y=hAt(g.userData.note.x,g.userData.note.y);
   nature.refresh();   // plants and the walk's own paths follow the new ground too
-  for (const b of [...placed,...concepts.list]){ const R=Math.max(b.model.w,b.model.d)+16; if (list.some(r=>inRegion({x:r.x-R,y:r.y-R,w:r.w+2*R,h:r.h+2*R},b.x,b.y))) b.reseated=(b.reseated||0)+1; }   // what feet stand on there is read again
+  for (const b of [...placed,...concepts.list]){ const R=Math.max(b.model.w,b.model.d)+16; if (list.some(r=>inRegion({x:r.x-R,y:r.y-R,w:r.w+2*R,h:r.h+2*R},b.x,b.y))) { b.reseated=(b.reseated||0)+1; b.model.base?.userData.again?.(); } }   // what feet stand on there is read again
   if (bench.root.visible && bench.list.some(b=>list.some(r=>inRegion({x:r.x-90,y:r.y-90,w:r.w+180,h:r.h+180},b.x,b.y)))) { bench.reground(); day.sweep(); day.touch(); }
 }
 const bankGround=Object.assign(tmat.clone(),{onBeforeCompile:tmat.onBeforeCompile, customProgramCacheKey:tmat.customProgramCacheKey, defines:{...tmat.defines}}); day.adopt(bankGround);   // the land's own look for the banks under the masterworks; taken here, before the land learns to step aside for finer ground
@@ -1257,7 +1258,7 @@ function* shapeOfSite(b){
   if (b.concept){ box(m.w+1.2,m.d+1.2,b.base_z-2.4,b.pad_z); if (q?.mesh) add(q.mesh); else if (q) add(concepts.drawn,concepts.drawn.userData.ranges[q.at]); else box(m.w,m.d,b.pad_z,b.pad_z+m.row.height); }
   else for (const k of m.g.children) if (k!==(whole?m.f:m.n)){ let walked=false; k.traverse(o=>{ if (o.name==='collider') walked=true; });   // a masterwork brings its own mesh to walk on, without the flowers
     k.traverse(o=>{ if (o.isMesh && (b.floors ? [].concat(o.material).includes(bankMat) : walked ? o.name==='collider'||wetName(o) : k!==m.n||o.visible)) add(o); }); }
-  yield; const shape={key, ...yield* shaping({parts, ground:(u,v)=>shapeLand(b,u,v), step:b.concept||b.pad?undefined:Math.max(.35,riser(b.pad_z-b.base_z)+.02)})}; const now=shapeKey(b); if (key===now || b.shape?.key!==now) b.shape=shape;   // a slow reading never replaces a newer one
+  yield; const shape={key, ...yield* shaping({parts, ground:(u,v)=>shapeLand(b,u,v), step:b.concept||b.pad?undefined:Math.max(.35,(b.rise||0)+.02)})}; const now=shapeKey(b); if (key===now || b.shape?.key!==now) b.shape=shape;   // a slow reading never replaces a newer one
 }
 /** What stands at x,y: {z, step} to stand on and the highest step there, undefined for the land, null where the body stops. Far from the walker only the outline is asked. */
 function sitedAt(x, y, banks){ const here=Math.hypot(x-walkPos.x,y-walkPos.y)<40; let z, step;
@@ -1680,16 +1681,16 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
     const ph=b.pad_z-b.base_z+.6, tag=tag2(shortName(row.name), STATUS);
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+2.6;
-    g.add(row.type==='masterwork'?bank(b,f):plinthWithSteps(w+1.2,ph,d+1.2,b.pad_z-b.base_z), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b);
+    const base=row.type==='masterwork'?bank(b,f):baseOf(w+1.2,ph,d+1.2,b,row.near_on_approach?f:n); g.add(base, n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag,base}; placed.push(b); keepClear(b);
     if (row.walk) b.floors=walkFile(row.walk[0]).then(j=>{ b.solids=WALK.solids(j.models[row.walk[1]]); WALKED.push(b); }).catch(e=>{ b.floors=null; console.warn('walk file missing, the model is only to look at:',row.model,e.message); }); }
   for (const id of row.ids){ const b=T.buildings.find(x=>x.id===id); if (!b || b.ground) continue;
     const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=tag2(shortName(row.name||b.label),'Concept · not permitted');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+2.6;
-    g.add(box(w+1.2,ph,d+1.2,plinthMat,0,-ph/2+.05,0), n, f, tag); { const st=steps(w+1.2,d+1.2,b.pad_z-b.base_z); if (st) g.add(st); } const skin=dressFor(THREE,row,near,far); if (skin){ skin.rotation.y=n.rotation.y; g.add(skin); }   // the stages behind the gate (dress.mjs)
+    const base=baseOf(w+1.2,ph,d+1.2,b,row.near_on_approach?f:n); g.add(base, n, f, tag); const skin=dressFor(THREE,row,near,far); if (skin){ skin.rotation.y=n.rotation.y; g.add(skin); }   // the stages behind the gate (dress.mjs)
     b.g.add(g); day.adoptAll(g); day.touch();   // near, far and plinth: lit by the day once, not once per cascade
-    b.model={w,d,row,g,n,f,tag}; hide(b,true); placed.push(b); }
+    b.model={w,d,row,g,n,f,tag,base}; hide(b,true); placed.push(b); }
 }).catch(e=>console.warn('placement model missing, the block stays:',row.model,e.message))))).catch(e=>console.warn('placement list:',e.message));
 // L63-06: the rest of Mark's sacred collection on candidate sites (data/concept-sites.json, docs/master-plan/l63/site_collection_l63.mjs,
 // the SG-01 method). No finished 3D model yet, so each stands as Mark's drawing gives it (drawings.mjs) on a deep plinth: one mesh
@@ -1698,16 +1699,17 @@ const CAT_COL={sacred_residence:'#e8d6a8', luxury_estate:'#dcc6a2', eco_village:
 const CAT_NAME={sacred_residence:'Sacred residence', luxury_estate:'Estate', eco_village:'Village home', sanctuary:'Sanctuary', wellness:'Wellness', community:'Community', agriculture:'Agriculture', landscape_pavilion:'Landscape pavilion'};
 const STATUS='Concept · candidate site · not surveyed, not permitted';
 // M4: a plinth that stands above the ground gets steps in the middle of each side, so no door faces a blank wall of stone.
-// The model's own door may face any side, so all four sides get them. Steps of about 17 cm, treads of 32 cm, stone like the plinth.
-const riser=h=>h/Math.max(1,Math.min(14,Math.ceil(h/.17)));   // the height of one step on a base h high
-function steps(W, D, h){ if (!(h>=.35)) return null; const rise=riser(h), n=Math.round(h/rise), tread=.32, geos=[];
-  for (const [side,len] of [[0,W],[1,W],[2,D],[3,D]]){ const wide=Math.min(3.2,len*.4); for (let k=0;k<n;k++){ const tall=rise*(k+1), out=tread*(n-k-.5), g=new THREE.BoxGeometry(side<2?wide:tread, tall, side<2?tread:wide);
-      g.translate(side===2?-(W/2+out):side===3?W/2+out:0, -h+tall/2+.05, side===0?-(D/2+out):side===1?D/2+out:0); geos.push(g); } }
-  const m=new THREE.Mesh(mergeGeometries(geos,false), plinthMat); m.userData.steps=true; return m; }
-/** M6: the plinth and its steps as one mesh, so the steps cost no extra draw call. */
-function plinthWithSteps(W, h, D, rise){ const p=box(W,h,D,plinthMat,0,-h/2+.05,0), st=steps(W,D,rise); if (!st) return p;
-  const g=p.geometry.clone().translate(0,-h/2+.05,0), m=new THREE.Mesh(mergeGeometries([g, st.geometry],false), plinthMat);
-  p.geometry.dispose(); g.dispose(); st.geometry.dispose(); m.userData.steps=true; return m; }
+// They start where the model's own floor or terrace ends and go down to the land under their own foot (flights.mjs), stone like the plinth. of: the model, or a copy of it.
+function edgesOf(W, D, b, of){ const tris=[], p=new THREE.Vector3(), into=new THREE.Matrix4(); if (!(b.pad_z-b.base_z>=.35)) return null;
+  of.updateWorldMatrix(true,true); if (of.parent) into.copy(of.parent.matrixWorld).invert(); of.traverse(o=>{ if (!o.isMesh || o.name==='collider') return; const q=o.geometry.attributes.position, i=o.geometry.index, m=into.clone().multiply(o.matrixWorld); for (let k=0;k<(i||q).count;k++){ p.fromBufferAttribute(q,i?i.getX(k):k).applyMatrix4(m); tris.push(p.x,p.y,p.z); } });
+  return floorEdges(tris,W,D); }
+function steps(W, D, b, edges){ if (!edges) return null; const h=b.pad_z-b.base_z, c=Math.cos(b.rot), s=Math.sin(b.rot), land=(u,v)=>{ const x=b.x+u*c-v*s, y=b.y+u*s+v*c; return grade(x,y,meshAt(x,y))-b.base_z; }; b.rise=Math.max(...edges.map(e=>riser(h+e.top-.05)));
+  const geos=flights(W,D,h,land,edges).map(([side,wide,top,foot,out,deep])=>new THREE.BoxGeometry(side<2?wide:deep, top-foot, side<2?deep:wide).translate(side===2?-out:side===3?out:0, (top+foot)/2-h+.05, side===0?-out:side===1?out:0));
+  const all=mergeGeometries(geos,false); for (const g of geos) g.dispose(); return all; }
+/** M6: the plinth and its steps as one mesh, so the steps cost no extra draw call. of: the copy of the model whose floor they lead to. */
+function baseShape(W, h, D, b, edges){ const box=new THREE.BoxGeometry(W,h,D).translate(0,-h/2+.05,0), st=steps(W,D,b,edges); if (!st) return box; const all=mergeGeometries([box,st],false); box.dispose(); st.dispose(); return all; }
+function baseOf(W, h, D, b, of){ let edges=edgesOf(W,D,b,of); const m=new THREE.Mesh(baseShape(W,h,D,b,edges), plinthMat); m.userData.steps=!!edges;
+  m.userData.again=of=>{ if (!edges) return; if (of) edges=edgesOf(W,D,b,of); m.geometry.dispose(); m.geometry=baseShape(W,h,D,b,edges); }; return m; }   // again: finer ground has come, or (of) the detailed copy, which may have a terrace or a porch the light one lacks
 /** A model's name without its catalogue code, for the tag over it. */
 function shortName(s){ return String(s||'').replace(/\s*\((L6\d-[A-Z]+-\d+|R\d+ look)\)\s*$/,'').trim(); }
 // M2: no name covers another. District names first, then building names nearest first; a name that would overlap one already
@@ -1802,7 +1804,7 @@ function trisOf(g){ let n=0; g.traverse(o=>{ if (o.isMesh) n+=(o.geometry.index?
 function drawnNear(b,on){ const q=b.drawn; if (on && !q.mesh && !q.asked){ q.asked=true; concepts.near(b).then(m=>{ m.userData.site=b; m.visible=false; q.mesh=m; bRoot.add(m); day.adoptAll(m); day.touch(); }).catch(e=>{ console.warn('drawing up close:',e.message); setTimeout(()=>{ q.asked=false; },2e4); }); }
   if (!q.mesh) return; if (q.mesh.visible!==on){ q.mesh.visible=on; concepts.drawn.userData.hide(q.at,on); day.touch(); } }
 // A large model (row.near_on_approach) sends for its detailed copy only when someone comes near; until it is here, and if it never comes, the light copy stays.
-function nearModel(m){ m.asked=true; model(m.row.file).then(g=>{ if (m.row.creation) g.traverse(o=>{ if (o.isMesh && GARDEN.has(o.material.name)) o.visible=false; }); const c=m.row.offset?offsetModel(g,m.row.offset):g.clone(); c.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; }); m.n.add(c); m.tris=trisOf(m.n); day.adoptAll(c); day.touch(); m.ready=true; })
+function nearModel(m){ m.asked=true; model(m.row.file).then(g=>{ if (m.row.creation) g.traverse(o=>{ if (o.isMesh && GARDEN.has(o.material.name)) o.visible=false; }); const c=m.row.offset?offsetModel(g,m.row.offset):g.clone(); c.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; }); m.n.add(c); m.base?.userData.again?.(m.n); m.tris=trisOf(m.n); day.adoptAll(c); day.touch(); m.ready=true; })
   .catch(e=>console.warn('detailed model missing, the light copy stays:',m.row.model,e.message)); }
 function modelCard(b){ const m=b.model, c=document.createElement('div'); c.className='card';
   const rows=screen(T,b,m.row,meshAt).map(([n,v,why])=>`<dt>${esc(n)}</dt><dd><span class="chip${v==='fail'?' warn':''}">${v}</span> ${esc(why)}</dd>`).join('');
