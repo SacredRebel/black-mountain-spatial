@@ -17,25 +17,28 @@ export function createStage(host){ const {THREE, renderer, scene, camera:cam, da
   const only = new THREE.PerspectiveCamera(), own = new THREE.Scene(), fit = {magFilter:THREE.LinearFilter, minFilter:THREE.LinearFilter, type:THREE.HalfFloatType};
   only.matrixAutoUpdate = false; only.layers.set(LAYER); own.background = null;
   const plane = (map, w, h, o = {}) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map, transparent:true, depthWrite:false, fog:false, toneMapped:false, ...o})); m.layers.set(LAYER); m.userData.nolight = true; return m; };
-  let halo, rim, base, shade, soft, wide, quad, made = false, dirty = true, drawnAt = -1e9, cost = 0, mark = '', faded = 0, turn = .28, turning = null, since = 0;
+  let halo, rim, base, shade, soft, wide, quad, grab = null, made = false, dirty = true, drawnAt = -1e9, cost = 0, mark = '', faded = 0, turn = .28, turning = null, since = 0;
   function make(){ made = true;
     halo = plane(lines(THREE, 1024, (x, c) => flowerOn(c, 16)), 2.62, 2.62, {opacity:0}); rim = plane(lines(THREE, 1024, (x, c) => { c(0, 0, 57); for (const [a, b] of ring(12, 0, 57)) c(a, b, 1.7); }), 2.62, 2.62, {opacity:0});
     base = plane(lines(THREE, 512, (x, c) => { c(0, 0, 58, .7); c(0, 0, 52, .7); for (const [a, b] of [[0, 0], ...ring(6, 0, 26)]) c(a, b, 26, .7); }), 1.5, 1.5, {opacity:0, depthTest:false});
     const g = document.createElement('canvas'); g.width = g.height = 128; const x = g.getContext('2d'), r = x.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, 'rgba(0,0,0,.62)'); r.addColorStop(.5, 'rgba(0,0,0,.24)'); r.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = r; x.fillRect(0, 0, 128, 128); shade = plane(new THREE.CanvasTexture(g), 1.25, .8, {depthTest:false});
     base.rotation.x = shade.rotation.x = -Math.PI/2; shade.renderOrder = 1; base.renderOrder = 2; halo.renderOrder = rim.renderOrder = 0; own.add(halo, rim, base, shade);
     soft = new THREE.WebGLRenderTarget(2, 2, fit); wide = new THREE.WebGLRenderTarget(2, 2, {...fit, depthBuffer:true});
-    // a wide, even blur in two passes over the small picture, then drawn over the whole screen with the page's own light and colour handling
+    // a wide, even blur in two passes over the small picture, then drawn over the whole screen; its colours are already the screen's
     const blur = new THREE.ShaderMaterial({depthTest:false, depthWrite:false, uniforms:{t:{value:null}, s:{value:new THREE.Vector2()}}, vertexShader:'varying vec2 u; void main(){ u=uv; gl_Position=vec4(position.xy,0.,1.); }',
       fragmentShader:'varying vec2 u; uniform sampler2D t; uniform vec2 s; void main(){ vec3 c=vec3(0.); float w=0.; for(int i=-7;i<=7;i++){ float k=exp(-float(i*i)/22.); c+=min(texture2D(t,u+s*float(i)).rgb,vec3(6.))*k; w+=k; } gl_FragColor=vec4(c/w,1.); }'});
-    const show = new THREE.ShaderMaterial({depthTest:false, depthWrite:false, uniforms:{t:{value:null}}, vertexShader:blur.vertexShader, fragmentShader:'varying vec2 u; uniform sampler2D t; void main(){ vec3 c=texture2D(t,u).rgb; gl_FragColor=vec4(c*vec3(.9,.86,.78),1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'});
+    const show = new THREE.ShaderMaterial({depthTest:false, depthWrite:false, uniforms:{t:{value:null}}, vertexShader:blur.vertexShader, fragmentShader:'varying vec2 u; uniform sampler2D t; void main(){ gl_FragColor=vec4(texture2D(t,u).rgb*vec3(.953,.934,.893),1.); }'});
     quad = {mesh:new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blur), blur, show, scene:new THREE.Scene(), cam:new THREE.Camera()}; quad.mesh.frustumCulled = false; quad.scene.add(quad.mesh); }
-  const tones = f => { const was = [renderer.getRenderTarget(), renderer.toneMapping]; try{ f(); }finally{ renderer.setRenderTarget(was[0]); renderer.toneMapping = was[1]; } };
   function aim(part, at, face){ const w = innerWidth, h = innerHeight, tall = visitor.userData.tall || 1.78, s = shot((PLACES[part] || PLACES.character)[w <= 760 ? 1 : 0], tall, w/h), a = face, back = [Math.sin(a), Math.cos(a)];   // the camera looks along -back
     cam.fov = FOV; cam.near = .3; cam.aspect = w/h; cam.position.set(at[0]+back[0]*s.d+back[1]*s.side, at[1]+s.up, at[2]+back[1]*s.d-back[0]*s.side); cam.rotation.set(0, a, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); return s; }
-  /** The land behind, small and soft. Once, and again only when something about it changed. */
+  /** The land behind, small and soft. Once, and again only when something about it changed. It is drawn into a corner of the screen, just as the page draws it,
+   *  and taken from there: with other colour handling every material of the land was built a second time, which held a phone still for seconds. */
   function land(hide){ const t0 = performance.now(), w = Math.min(640, innerWidth), h = Math.round(w/cam.aspect); wide.setSize(w, h); soft.setSize(w>>1, h>>1); const seen = visitor.visible; visitor.visible = false; const back = hide();
-    tones(() => { renderer.toneMapping = THREE.NoToneMapping; renderer.setRenderTarget(wide); renderer.clear(); renderer.render(scene, cam); quad.mesh.material = quad.blur; const u = quad.blur.uniforms;
-      for (const [from, to, sx, sy] of [[wide, soft, 1.6, 0], [soft, wide, 0, 1.6], [wide, soft, 2.6, 0], [soft, wide, 0, 2.6]]){ u.t.value = from.texture; u.s.value.set(sx/from.width, sy/from.height); renderer.setRenderTarget(to); renderer.render(quad.scene, quad.cam); } });
+    const pr = renderer.getPixelRatio(), W = Math.floor(w*pr), H = Math.floor(h*pr), was = renderer.getRenderTarget(), full = renderer.getViewport(new THREE.Vector4());
+    if (grab?.image.width !== W || grab.image.height !== H){ grab?.dispose(); grab = new THREE.FramebufferTexture(W, H); grab.minFilter = grab.magFilter = THREE.LinearFilter; }
+    try{ renderer.setRenderTarget(null); renderer.setViewport(0, 0, w, h); renderer.clear(); renderer.render(scene, cam); renderer.copyFramebufferToTexture(grab); renderer.setViewport(full); quad.mesh.material = quad.blur; const u = quad.blur.uniforms;
+      for (const [from, to, tw, th, sx, sy] of [[grab, soft, w, h, 1.6, 0], [soft.texture, wide, soft.width, soft.height, 0, 1.6], [wide.texture, soft, w, h, 2.6, 0], [soft.texture, wide, soft.width, soft.height, 0, 2.6]]){ u.t.value = from; u.s.value.set(sx/tw, sy/th); renderer.setRenderTarget(to); renderer.render(quad.scene, quad.cam); } }
+    finally{ renderer.setViewport(full); renderer.setRenderTarget(was); }
     visitor.visible = seen; back(); cost = performance.now()-t0; }
   return {
     touch(){ dirty = true; }, spin(d){ turn += d; }, face(){ turn = .28; }, get turn(){ return turn; },

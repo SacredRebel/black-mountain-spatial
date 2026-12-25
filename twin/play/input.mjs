@@ -47,12 +47,12 @@ export function createInput({ target = globalThis, accept = () => true, bind = K
     el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); edges.add(action); held[action] = toggle ? !held[action] : true; if (toggle) el.setAttribute('aria-pressed', String(held[action])); else el.setPointerCapture?.(e.pointerId); });
     if (!toggle) for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, () => { held[action] = false; });
   };
-  const restStick = () => { stick.id = null; stick.x = stick.y = 0; if (stickEl) { stickEl.style.left = stickEl.style.top = stickEl.style.bottom = ''; stickEl.firstElementChild && (stickEl.firstElementChild.style.transform = ''); } };
+  const restStick = () => { stick.id = null; stick.x = stick.y = 0; if (stickEl) { stickEl.style.left = stickEl.style.top = stickEl.style.bottom = ''; stickEl.toggleAttribute?.('data-on', false); stickEl.toggleAttribute?.('data-run', false); stickEl.firstElementChild && (stickEl.firstElementChild.style.transform = ''); } };
   api.restStick = restStick;
   const stickMove = e => { const r = stickEl.getBoundingClientRect(), half = r.width / 2, reach = half - 10; let x = (e.clientX - r.left - half) / reach, y = (e.clientY - r.top - half) / reach;
-    const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } stick.x = x; stick.y = y; stickEl.firstElementChild && (stickEl.firstElementChild.style.transform = `translate(${x * (reach - 10)}px,${y * (reach - 10)}px)`); };
+    const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } stick.x = x; stick.y = y; stickEl.toggleAttribute?.('data-on', true); stickEl.toggleAttribute?.('data-run', l > .95); stickEl.firstElementChild && (stickEl.firstElementChild.style.transform = `translate(${x * (reach - 10)}px,${y * (reach - 10)}px)`); };
 
-  /** The floating stick: a thumb landing on the left `zone` of the surface brings the stick to it. The rest of the surface drags to look,
+  /** The floating stick: a thumb landing on the lower left `zone` of the surface brings the stick to it. The rest of the surface drags to look,
    *  the wheel and two fingers zoom, and with pointer lock the mouse looks. */
   api.attach = ({ surface: s, stick: el, zone = .45 }) => {
     surface = s; stickEl = el;
@@ -62,7 +62,7 @@ export function createInput({ target = globalThis, accept = () => true, bind = K
     s.addEventListener('pointerdown', e => {
       if (!api.enabled) return;
       if (e.pointerType === 'touch') { if (!api.touched) { api.touched = true; api.onTouch?.(); }
-        if (stick.id === null && e.clientX < innerWidth * zone) { const half = el.offsetWidth / 2 || 60; el.style.display = 'block'; el.style.left = e.clientX - half + 'px'; el.style.top = e.clientY - half + 'px'; el.style.bottom = 'auto';
+        if (stick.id === null && e.clientX < innerWidth * zone && e.clientY > innerHeight * .5) { const half = el.offsetWidth / 2 || 60; el.style.display = 'block'; el.style.left = e.clientX - half + 'px'; el.style.top = e.clientY - half + 'px'; el.style.bottom = 'auto';
           el.setPointerCapture(e.pointerId); stick.id = e.pointerId; stickMove(e); return; }
         if (drag && drag.id !== e.pointerId) { pinch = { a: drag, b: { id: e.pointerId, x: e.clientX, y: e.clientY }, d: Math.hypot(e.clientX - drag.x, e.clientY - drag.y) }; return; } }
       if (document.pointerLockElement !== s) drag = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, far: 0, t: e.timeStamp };
