@@ -1165,10 +1165,14 @@ function unveil(after=0){ menu?.unveil(); }
 function enterHere(b){ veil(nameOf(b), ()=>Promise.resolve(b.floors).then(()=>{ if (b.solids) startWalk(b.x, b.y-b.d/2+.6, 0); unveil(200); })); }
 addEventListener('pageshow', ()=>unveil());   // coming back with the browser's Back button
 const asMe={follow:u=>{ u=menu?.toWorld?.(u)??u; window.open(u+(u.includes('#')?'':characterHash(myCard)),'_top'); }};   // a followed link takes the visitor's character along; inside the game it is already there
+/** M6: a placed model with rooms and an open door of its own (the shops, the visitor centre): the first free spot behind its front door, or null. Its rooms are walked as they are drawn. */
+function roomOf(b){ const m=b.model; if (!m || b.site || b.floors || ownInside(b) || benched(b)) return null; if (!b.shape) for (const _ of shapeOfSite(b)); const at=(u,v)=>b.shape?.at(u,v)>b.pad_z+.15, u0=b.front?.at||0; let best=null, least=1e9;
+  for (let u=-m.w/2+.75;u<m.w/2-.5;u+=.25) for (let v=-m.d/2+.9;v<m.d/2-.5;v+=.25){ const d=Math.hypot(u-u0,v+m.d/2); if (d<least && at(u,v) && at(u+.5,v) && at(u-.5,v) && at(u,v+.5) && at(u,v-.5)){ least=d; best=[u,v]; } }
+  return best && beside(b,[...best,0,0],0); }
 function walkIn(b){ if (!b || !inScen(b)) return; const name=nameOf(b), own=ownInside(b);
   if (own){ const go=()=>veil(name, ()=>handOff(window, own, {building:b.id, x:b.x, y:b.y, heading:((b.rot||0)*180/Math.PI+180)%360}, asMe).then(r=>{ if (r==='game') unveil(500); }), undefined, 'world');
     go(); return; }
-  veil(name, ()=>{ enterBuilding(b); unveil(200); }, calm?0:220);
+  const room=roomOf(b); veil(name, ()=>{ if (room) startWalk(...room, mode==='fly'?-b.rot*180/Math.PI:undefined); else enterBuilding(b); unveil(200); }, calm?0:220);
 }
 // Portals: one arch per world, in its own colour, on the land by the arrival lot (data/portals.v1.json).
 let PORTALS=[], portalRoot=null, lastStep=null;
@@ -1334,7 +1338,7 @@ function enterBuilding(b){
   resetInput(); clearDoor();
   if (!b.det){ b.det=interior(b); b.g.add(b.det); } hide(b,true); b.det.visible=true;
   if (mode==='fly'){ door=[0,-(b.round?b.w:b.d)/2,0,-1]; yaw=b.rot; pitch=-.05; } else door=doorAt(b, walkPos.x, walkPos.y);   // from the air there is no heading to keep
-  const [x,y]=beside(b, door, b.round?-2:-1.2);
+  const first=b.plan?.[0].rooms.find(q=>Math.abs(q.u1)<.1), [x,y]=beside(b, first && !door[0] ? [first.v0>-b.d/2+1?(first.u0+first.u1)/2:-.45,...door.slice(1)] : door, b.round?-2:-1.2);   // two rooms meet right behind the door: into the first one, or before its open doorway, not up against the wall between them
   inside=b; floorN=0; walkPos={x, y, z:b.pad_z+.2};
   if (mode==='fly') setMode('walk'); else mode==='guide' && setMode('walk');
   inspectBuilding(b, true);   // Study tells about the building you stand in
@@ -1458,7 +1462,7 @@ function stepWalk(dt){
   const sv=still?0:rig.streak; if (Math.abs(sv-(stepWalk.sv||0))>.02 || sv===0 && stepWalk.sv){ stepWalk.sv=sv>.02?sv:0; $('streak').style.opacity=(stepWalk.sv*.8).toFixed(2); }
   camera.lookAt(lookAt3.set(cam.look[0], cam.look[1]+lift, cam.look[2]));
   nearDoor=null;
-  if (!inside) for (const b of T.buildings){ if (!b.enterable || !inScen(b)) continue; const [u,v]=local(b,walkPos.x,walkPos.y);
+  if (!inside) for (const b of T.buildings){ if (!b.enterable || !inScen(b)) continue; const [u,v]=local(b,walkPos.x,walkPos.y); if (b.model && !benched(b) && Math.abs(u)<b.model.w/2 && Math.abs(v)<b.model.d/2) continue;   // already in its rooms
     const dd = b.round ? Math.abs(Math.hypot(u,v)-b.w/2) : (Math.abs(u-(b.front?.at||0))<2.5 ? Math.abs(v+b.d/2) : 99); if (dd<4){ nearDoor=b; break; } }
   // a place with a site of its own is entered from any side: its front door may face anywhere
   if (!inside && !nearDoor) for (const b of placed){ if (!b.site || !ownInside(b) || !inScen(b)) continue; const [u,v]=local(b,walkPos.x,walkPos.y); if (Math.abs(u)<b.w/2+4 && Math.abs(v)<b.d/2+4){ nearDoor=b; break; } }
