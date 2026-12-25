@@ -1229,10 +1229,10 @@ const siteCells=new Map(); let siteCount=0;   // by 16 m squares, each with what
 function* sited(x, y, more){ const all=placed.length+concepts.list.length, i=Math.floor(x/16), j=Math.floor(y/16), k=i*1e4+j; if (all!==siteCount){ siteCells.clear(); siteCount=all; }
   let l=siteCells.get(k); if (!l) siteCells.set(k, l=[...placed,...concepts.list].filter(b=>{ const r=(b.reach??=Math.hypot(b.model.w,b.model.d)/2+16)+20; return Math.abs(i*16+8-b.x)<r && Math.abs(j*16+8-b.y)<r; }));
   for (const b of l) if (b!==inside && !b.floors && inScen(b) && Math.abs(x-b.x)<b.reach+more && Math.abs(y-b.y)<b.reach+more) yield b; }
-let shapeJob=null, shapesAt=0, stood=null;   // stood: where the last frame left the walker, forgotten when a shape is new
-/** Reads the structures around the walker, a few milliseconds per picture. */
-function readShapes(){ const now=performance.now(); if (!shapeJob && now-shapesAt>250){ shapesAt=now; for (const b of sited(walkPos.x,walkPos.y,12)) if (shapeKey(b)!==b.shape?.key){ shapesAt=0; shapeJob=shapeOfSite(b); break; } }
-  while (shapeJob && performance.now()<now+3) if (shapeJob.next().done) shapeJob=stood=null; }
+let shapeJob=null, shapesAt=0, shapeMs=3, stood=null;   // stood: where the last frame left the walker, forgotten when a shape is new
+/** Reads the structures around the walker, a few milliseconds per picture, more for the one underfoot. */
+function readShapes(){ const now=performance.now(); if (!shapeJob && now-shapesAt>250){ shapesAt=now; for (const b of sited(walkPos.x,walkPos.y,12)) if (shapeKey(b)!==b.shape?.key){ shapesAt=0; shapeJob=shapeOfSite(b); const [u,v]=local(b,walkPos.x,walkPos.y); shapeMs=Math.abs(u)<b.model.w/2+8 && Math.abs(v)<b.model.d/2+8 ? 12 : 3; break; } }
+  while (shapeJob && performance.now()<now+shapeMs) if (shapeJob.next().done) shapeJob=stood=null; }
 function shapeKey(b){ const m=b.model; return [b.drawn?!!b.drawn.mesh:!m.row.near_on_approach||!!m.ready, bench.root.visible, ...[[0,1],[1,0],[0,-1],[-1,0]].map(([i,j])=>Math.round(shapeLand(b,i*(m.w/2+2),j*(m.d/2+2))*4))].join(); }   // read again when its detailed copy or finer ground has come
 function shapeLand(b,u,v){ const c=Math.cos(b.rot), s=Math.sin(b.rot), x=b.x+u*c-v*s, y=b.y+u*s+v*c; return bench.surface(x,y)??grade(x,y,meshAt(x,y))+(onDrive(x,y)?.05:0); }
 function* shapeOfSite(b){
@@ -1245,7 +1245,7 @@ function* shapeOfSite(b){
   if (b.concept){ box(m.w+1.2,m.d+1.2,b.base_z-2.4,b.pad_z); if (q?.mesh) add(q.mesh); else if (q) add(concepts.drawn,concepts.drawn.userData.ranges[q.at]); else box(m.w,m.d,b.pad_z,b.pad_z+m.row.height); }
   else for (const k of m.g.children) if (k!==(whole?m.f:m.n)){ let walked=false; k.traverse(o=>{ if (o.name==='collider') walked=true; });   // a masterwork brings its own mesh to walk on, without the flowers
     k.traverse(o=>{ if (o.isMesh && (walked ? o.name==='collider'||wetName(o) : k!==m.n||o.visible)) add(o); }); }
-  yield; b.shape={key, ...yield* shaping({parts, ground:(u,v)=>shapeLand(b,u,v), step:b.concept||b.pad?undefined:Math.max(.35,riser(b.pad_z-b.base_z)+.02)})};
+  yield; const shape={key, ...yield* shaping({parts, ground:(u,v)=>shapeLand(b,u,v), step:b.concept||b.pad?undefined:Math.max(.35,riser(b.pad_z-b.base_z)+.02)})}; if (b.shape?.key!==shapeKey(b)) b.shape=shape;   // a slow reading never replaces a newer one
 }
 /** What stands at x,y: {z, step} to stand on and the highest step there, undefined for the land, null where the body stops. Far from the walker only the outline is asked. */
 function sitedAt(x, y){ const here=Math.hypot(x-walkPos.x,y-walkPos.y)<40; let z, step;
