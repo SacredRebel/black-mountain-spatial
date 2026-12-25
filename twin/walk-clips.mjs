@@ -1,9 +1,9 @@
-// The walking body's real motion: Lemuria Worlds' motion kit (idle, walk, jog, sprint, jump, land), captured from people on this very skeleton.
+// The walking body's real motion: Lemuria Worlds' motion kit (idle, walk, jog, sprint, jump, land, crouch), captured from people on this very skeleton.
 // Each clip is turned once onto the body that is worn, and its own pace is measured there. Then the ground the body really covers turns the
 // clips, so a planted foot stays where it is. Until they have arrived, and whenever they cannot, walk-motion's gait() moves the body.
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const FROM = 'https://lemuria-worlds.vercel.app/assets/motion/', FPS = 30, TAU = Math.PI * 2, GAITS = ['walk', 'jog', 'run'];
+const FROM = 'https://lemuria-worlds.vercel.app/assets/motion/', FPS = 30, TAU = Math.PI * 2, GAITS = ['walk', 'jog', 'run'], STEPS = [...GAITS, 'crouchWalk'];
 const ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 const files = new Map(), once = (key, f) => { if (!files.has(key)) files.set(key, f().catch(e => { files.delete(key); throw e; })); return files.get(key); };
 
@@ -12,6 +12,9 @@ export function mix(speed) {
   const go = ease((speed - .1) / .4), jog = ease((speed - 2.2) / .5), run = ease((speed - 4.6) / .7);
   return { idle: 1 - go, walk: go * (1 - jog), jog: go * jog * (1 - run), run: go * run };
 }
+
+/** Pure: the same with bent knees. */
+export function low(speed) { const go = ease((speed - .05) / .3); return { idle: 0, walk: 0, jog: 0, run: 0, crouchIdle: 1 - go, crouchWalk: go }; }
 
 /** Pure: a clip's own rhythm from the toes' path. toes: [left, right], each a list of [forward, height, side] in metres, `dt` seconds apart; the last is the first again.
  *  stride: the ground two steps cover. pace: that per second. time(share of the stride) gives the share of the clip: whoever was captured sped up and
@@ -63,24 +66,24 @@ export async function createWalk(THREE, person, rest, sex) {
     }
     // the lowest toe touches the ground where it does at rest; travelling clips get their sway back
     const m = measure(toes, dt), up = name === 'jumpAir' ? 0 : ['Left', 'Right'].reduce((h, side, t) => h + rest[by[side + 'ToeBase']].at.y - Math.min(...toes[t].map(p => p[1])), 0) / 2;
-    for (let s = 0; s < count; s++) { v.fromArray(places, s * 3); v.y += up; if (GAITS.includes(name)) v.x += m.sway[s]; v.applyMatrix4(rest[hips].into).toArray(places, s * 3); }
+    for (let s = 0; s < count; s++) { v.fromArray(places, s * 3); v.y += up; if (STEPS.includes(name)) v.x += m.sway[s]; v.applyMatrix4(rest[hips].into).toArray(places, s * 3); }
     mixer.stopAllAction(); await new Promise(r => setTimeout(r));   // one clip at a time, so no frame waits for all of them
     return { count, length: clip.duration, quats, places, weight: 0, ...m };
   }
 
   const clips = {}; for (const name of ['idle', 'walk', 'jog', 'run']) clips[name] = await read(name, rests[sex]);
   if (!(clips.walk.pace > .5 && clips.jog.pace > 1 && clips.run.pace > 2)) throw Error('pace');
-  for (const name of ['jumpAir', 'jumpLand']) clips[name] = await read(name, rests.quaternius).catch(() => null);   // a missing jump keeps the stride
+  for (const name of ['jumpAir', 'jumpLand', 'crouchIdle', 'crouchWalk']) clips[name] = await read(name, rests.quaternius).catch(() => null);   // a missing jump keeps the stride, a missing crouch stays upright
   clips.idle.weight = 1;
-  const a = Q(), b = Q(), sum = rest.map(() => Q()), place = V(), out = V(), list = Object.entries(clips).filter(([, c]) => c), gaits = GAITS.map(m => clips[m]);
+  const a = Q(), b = Q(), sum = rest.map(() => Q()), place = V(), out = V(), list = Object.entries(clips).filter(([, c]) => c), gaits = STEPS.map(m => clips[m]).filter(Boolean);
   let phase = 0, time = 0, last = 0, x = null, z = 0, land = 9, air = false;
   const api = { ready: true, get phase() { return phase; }, paces: Object.fromEntries(GAITS.map(m => [m, clips[m].pace])),
-    /** p: what gait() returned, with the speed and, in a jump, air. How far to turn the clips is read off the ground: where the body stands now and stood before. */
+    /** p: what gait() returned, with the speed and, in a jump, air, or crouch. How far to turn the clips is read off the ground: where the body stands now and stood before. */
     pose(p) {
       const now = performance.now(), dt = Math.min(.1, (now - last) / 1000); last = now; time += dt; land += dt;
       const g = person.parent?.position, far = x === null || !g ? 0 : Math.hypot(g.x - x, g.z - z); if (g) { x = g.x; z = g.z; }
       if (air && !p.air) land = 0; air = !!p.air;
-      const want = { ...mix(p.speed), jumpAir: 0, jumpLand: 0 }, only = (m, share) => { if (clips[m]) { for (const c in want) want[c] *= 1 - share; want[m] = share; } };
+      const want = { crouchIdle: 0, crouchWalk: 0, ...(p.crouch && clips.crouchIdle && clips.crouchWalk ? low : mix)(p.speed), jumpAir: 0, jumpLand: 0 }, only = (m, share) => { if (clips[m]) { for (const c in want) want[c] *= 1 - share; want[m] = share; } };
       if (air) only('jumpAir', .65); else if (land < .45 && p.speed < 1) only('jumpLand', .7 * (1 - ease(land / .45)));
       const quick = 1 - Math.exp(-(air ? 9 : 14) * dt); for (const [m, c] of list) { c.weight += (want[m] - c.weight) * quick; if (c.weight < .004) c.weight = 0; else if (c.weight > .996) c.weight = 1; }
       let w = 0, step = 0; for (const c of gaits) { w += c.weight; step += c.weight * c.stride; }

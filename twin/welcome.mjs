@@ -2,6 +2,7 @@
 // sealed with AES-GCM; the key is only in the part of the link after #, which browsers never send. Without the key: the normal map.
 // docs/welcome/CLAIM.md says how the character is claimed later. Nothing about the visitor is sent anywhere.
 import {GATE, fromGate} from './ranch-gate.mjs';
+import {corners} from './menu/geometry.mjs';
 
 const KEPT = 'bmr-welcome', LINK = /^([a-z0-9]{16})\.([A-Za-z0-9_-]{43})$/;
 const b64 = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -43,11 +44,14 @@ async function dress(THREE, bytes){
 }
 
 const CSS = `#wl{font:inherit}#wl{position:fixed;inset:0;z-index:8;pointer-events:none;color:#f4efe2}
-#wl-veil{position:absolute;inset:0;background:#0a1413;transition:opacity .9s}#wl-skip{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));pointer-events:auto;background:rgba(10,20,19,.55);border:1px solid rgba(239,232,214,.4);border-radius:20px;min-height:44px;padding:8px 18px;color:inherit}
-#wl-card{position:absolute;left:50%;bottom:calc(5vh + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);opacity:0;visibility:hidden;transition:opacity .7s,transform .7s,visibility .7s;text-align:center;width:min(440px,calc(100vw - 32px));padding:18px 20px;border-radius:16px;background:rgba(10,20,19,.72);border:1px solid rgba(239,232,214,.28);pointer-events:auto}
-#wl-card.on{opacity:1;visibility:visible;transform:translate(-50%,0)}@media(max-width:760px){#wl-skip{top:calc(66px + env(safe-area-inset-top,0px))}}@media(min-aspect-ratio:1/1){#wl-card{left:auto;right:6vw;bottom:16vh;width:min(360px,40vw);transform:translate(0,12px)}#wl-card.on{transform:none}}#wl-card h2{font:600 24px/1.2 "Palatino Linotype",Palatino,Georgia,serif;margin:0 0 6px}#wl-card p{margin:0 0 14px;text-wrap:balance;font-size:14.5px;line-height:1.45}#wl-card button{min-height:46px;padding:10px 24px;font-weight:700}
+#wl-veil{position:absolute;inset:0;background:#0a1413;transition:opacity .9s}#wl button{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;font:700 16px/1.2 Manrope,system-ui,sans-serif;cursor:pointer;transition:transform .15s,border-color .2s}#wl button:active{transform:scale(.97)}#wl button:focus-visible{outline:2px solid #ecd08f;outline-offset:3px}
+#wl-skip{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));pointer-events:auto;background:rgba(8,29,27,.84);border:1px solid rgba(236,208,143,.34);color:#f8f2e2}
+#wl-card{position:absolute;left:50%;bottom:calc(5vh + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);opacity:0;visibility:hidden;transition:opacity .28s ease-out,transform .28s cubic-bezier(.2,.8,.25,1),visibility .28s;text-align:center;width:min(440px,calc(100vw - 32px));padding:24px 26px;border-radius:4px;background:linear-gradient(rgba(23,60,54,.9),rgba(6,24,22,.93));border:1px solid rgba(236,208,143,.34);pointer-events:auto}
+#wl-card.on{opacity:1;visibility:visible;transform:translate(-50%,0)}@media(max-width:760px){#wl-skip{top:calc(66px + env(safe-area-inset-top,0px))}}@media(min-aspect-ratio:1/1){#wl-card{left:auto;right:6vw;bottom:16vh;width:min(380px,40vw);transform:translate(0,12px)}#wl-card.on{transform:none}}
+#wl-card h2{font:600 29px/1.1 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",serif;color:#ecd08f;margin:0 0 8px;text-wrap:balance}#wl-card p{margin:0 0 18px;text-wrap:balance;font:500 16px/1.45 Manrope,system-ui,sans-serif;color:#f8f2e2}#wl-card button{background:#ecd08f;border:1px solid #ecd08f;color:#112b27}
+@media(max-height:500px){#wl-card{bottom:8vh;padding:16px 20px}#wl-card h2{font-size:23px}#wl-card p{font-size:15px;margin-bottom:12px}}
 body.welcoming :is(#joy,#study-ui){visibility:hidden!important}
-@media(prefers-reduced-motion:reduce){#wl-veil{transition:none}}`;
+@media(prefers-reduced-motion:reduce){#wl :is(div,button){transition:none}}`;
 
 /** host: what the page lends (camera, gate, visitor, startWalk …; see index.html). Always returns an object; it does nothing without a good link. */
 export function createWelcome(host){
@@ -72,7 +76,7 @@ export function createWelcome(host){
     host.vision(); host.startWalk(...fromGate(0, HOME), GATE.out); W.playing = true; me?.play(null); t = 0; go('wait'); gate.set(0); document.body.classList.add('welcoming');
     ui = el('div', {id: 'wl'}); veil = el('div', {id: 'wl-veil'}); const skip = el('button', {id: 'wl-skip', type: 'button', textContent: 'Skip', onclick: () => finish()});
     card = el('div', {id: 'wl-card'}); card.setAttribute('role', 'dialog'); card.setAttribute('aria-labelledby', 'wl-h'); const enter = el('button', {className: 'btn gold', type: 'button', textContent: 'Enter Black Mountain', onclick: () => { if (phase !== 'greet') return; card.classList.remove('on'); if (still) veil.style.opacity = 1; else me.play(null); go('enter'); }});
-    card.append(el('h2', {id: 'wl-h', textContent: `Welcome, ${meta.name}`}), el('p', {textContent: meta.greeting}), enter); ui.append(veil, card, skip); document.body.append(ui);
+    card.append(el('h2', {id: 'wl-h', textContent: `Welcome, ${meta.name}`}), el('p', {textContent: meta.greeting}), enter); card.insertAdjacentHTML('beforeend', corners); ui.append(veil, card, skip); document.body.append(ui);
     start = {enter}; W.meta = meta;
   }
   W.replay = () => { if (W.meta && !W.playing) entrance(W.meta); };

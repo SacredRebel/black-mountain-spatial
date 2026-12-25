@@ -36,14 +36,32 @@ html{--glass:rgba(8,29,27,.84);--glass2:rgba(8,29,27,.94);--ink:#f8f2e2;--dim:#c
 html body{background:#081c1a;font-size:16px}
 :root.menu-open #joy{display:none!important}
 @media (max-width:760px){html #joy{bottom:142px}}@media (max-height:500px) and (min-width:761px){html #joy{left:44px;bottom:16px}}
-#joy{border:1px solid var(--line);background:rgba(8,29,27,.4)}html #joy i{background:var(--gold);opacity:.75;border-radius:4px;transform-origin:50% 50%}
-html #study-ui{z-index:24}html #dlg{z-index:26;background:rgba(4,14,13,.6)}html #dlg form,html #study-ui{position:static;border-radius:4px;border:1px solid var(--line);background:var(--glass2);padding:20px 22px}html #study-ui{position:fixed;left:16px;bottom:60px}
-html #dlg h2{font:600 25px/1.2 var(--lm-serif);color:var(--gold)}html #dlg :is(select,textarea,input),html .reading :is(input,select){border-radius:3px!important;border:1px solid var(--line)!important;background:rgba(4,16,15,.5)!important;color:var(--ink)}
-html .btn[hidden]{display:none}html .btn{border-radius:3px;background:var(--glass);min-height:44px;font-weight:600;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}html .btn.gold{background:var(--gold);color:#112b27;border-color:var(--gold)}html .btn[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#joy{border:1px solid var(--line);background:rgba(8,29,27,.4)}html #joy i{background:var(--gold);opacity:.75;border-radius:50%;transform-origin:50% 50%}
+/* the page's own windows, in the menu's look: its glass, gold line, headings and corners. No blur over the land: it would be drawn again with every picture */
+html .panel{backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:4px;border:1px solid var(--line);background:linear-gradient(rgba(23,60,54,.94),rgba(6,24,22,.95));box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.co{position:absolute;width:26px;height:26px;color:var(--gold);fill:none;stroke:currentColor;stroke-width:1.2;pointer-events:none}.co:nth-of-type(1){left:-5px;top:-5px}.co:nth-of-type(2){right:-5px;top:-5px;transform:scaleX(-1)}.co:nth-of-type(3){right:-5px;bottom:-5px;transform:scale(-1)}.co:nth-of-type(4){left:-5px;bottom:-5px;transform:scaleY(-1)}
+html #dlg{z-index:26;background:linear-gradient(rgba(4,16,15,.35),rgba(4,16,15,.72))}html #dlg form{position:relative;padding:22px 24px;max-height:calc(100dvh - 24px);overflow:auto;animation:win .2s cubic-bezier(.2,.8,.25,1)}html #study-ui{z-index:24;position:fixed;left:16px;bottom:60px;padding:14px 18px;overflow:visible}
+@keyframes win{from{opacity:0;transform:translateY(10px)}}
+html #dlg h2{font:600 27px/1.12 var(--lm-serif);color:var(--gold)}html #study-ui summary{font:600 19px/1.3 var(--lm-serif);color:var(--gold);min-height:32px}
+html .small{font-size:14px}html #dlg label,html #study-ui label,html .reading label{display:block;margin:12px 0 5px;font-size:14px;font-weight:600;color:var(--gold)}
+html :is(#dlg,#study-ui,.reading) :is(select,textarea,input){width:100%;min-height:46px;padding:10px 12px;font:500 16px/1.4 Manrope,system-ui,sans-serif;border-radius:4px!important;border:1px solid var(--line)!important;background:rgba(4,16,15,.6)!important;color:var(--ink)}html :is(#dlg,#study-ui,.reading) option{background:#0d2f2b;color:var(--ink)}
+html :is(#dlg,#study-ui,.reading) :is(select,textarea,input):focus-visible{outline:2px solid var(--gold);outline-offset:1px}html [aria-invalid]{border-color:#f0a58c!important}.wrong{margin:8px 0 0;font-size:14px;font-weight:600;color:#ffc4b0}.wrong::before{content:"! ";color:#f0a58c}
+html .btn[hidden]{display:none}html .btn{border-radius:4px;background:var(--glass);min-height:46px;padding:0 16px;gap:9px;font:700 15px/1.2 Manrope,system-ui,sans-serif;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;transition:transform .15s,border-color .2s}html .btn .ic{color:var(--gold)}
+html .btn.gold{background:var(--gold);color:#112b27;border-color:var(--gold)}html .btn.gold .ic{color:inherit}html .btn[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}html .btn:disabled{opacity:.55;cursor:default}
+@media (hover:hover){html .btn:hover{border-color:var(--gold)}}html .btn:active{transform:scale(.97)}html #dlg .row{justify-content:space-between;margin-top:18px}
+/* the viewer: a drawing, a spec or the map as text, over the whole game */
+#sheet{position:fixed;inset:14px;z-index:27;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:var(--ink);border:1px solid var(--line);border-radius:4px;background:linear-gradient(#143a34,#061816);outline:0;animation:win .2s cubic-bezier(.2,.8,.25,1)}
+#sheet header{display:flex;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line)}#sheet .name{flex:1;min-width:0}#sheet h2{font:600 24px/1.15 var(--lm-serif);color:var(--gold);margin:0;overflow-wrap:anywhere}#sheet .name p{margin:2px 0 0;font-size:14px;color:var(--dim)}#sheet .tools{display:flex;gap:8px}#sheet .tools [aria-label]{min-width:46px;justify-content:center;font-size:20px}
+#sheet kbd{padding:4px 8px;border:1px solid rgba(248,242,226,.6);border-radius:7px;font:700 13px/1 Manrope,system-ui,sans-serif}#sheet .stage{position:relative;overflow:hidden;min-height:0}#sheet .stage.picture{touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 45%,rgba(72,105,90,.5),transparent 75%)}#sheet .stage.picture:active{cursor:grabbing}#sheet .stage:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+#sheet .paper{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;user-select:none;-webkit-user-drag:none;max-width:none}#sheet .stage.spec{overflow:auto;padding:18px 24px}#sheet iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#081c1a}#sheet .state{position:absolute;inset:0;margin:0;display:grid;place-content:center;justify-items:center;gap:14px;font-weight:600}
+#sheet .note{margin:0;padding:8px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--gold)}#sheet .reading{max-width:860px;margin:auto}#sheet .reading p{margin:8px 0}#sheet .reading b{color:var(--gold)}#sheet details{border-top:1px solid var(--line)}#sheet summary{min-height:44px;padding:11px 0;cursor:pointer;font:600 18px/1.25 var(--lm-serif);color:var(--gold)}#sheet dl{display:grid;grid-template-columns:minmax(110px,30%) minmax(0,1fr);gap:5px 16px;margin:4px 0 14px;font-size:15px}#sheet dt{color:var(--dim)}#sheet dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:760px){#sheet{inset:0;border:0}#sheet>.co,#sheet kbd{display:none}#sheet header{flex-wrap:wrap;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}#sheet .name{order:-1;flex:1 1 100%}#sheet h2{font-size:21px}#sheet .btn{padding:0 12px}#sheet .stage.spec{padding:12px 16px}#sheet .note{padding-bottom:calc(8px + env(safe-area-inset-bottom))}}
+@media (max-height:500px){#sheet{inset:0;border:0}#sheet>.co{display:none}#sheet header{padding:6px 44px}#sheet h2{font-size:19px}#sheet .note{padding:4px 44px}html #dlg form{padding:12px 20px}html #dlg textarea{min-height:64px}}
 /* what the map has always known about a spot, in the menu's reading panel */
 .reading{font:500 15px/1.45 Manrope,system-ui,sans-serif;color:var(--ink);padding:0!important;overflow-wrap:anywhere}.reading[hidden]{display:block}.reading h2{font:600 22px/1.2 var(--lm-serif);margin:2px 0 6px}.reading h3{font:600 17px/1.25 var(--lm-serif);color:var(--gold);margin:0 0 4px}
 .reading .small{font-size:14px;color:var(--dim)}.reading .card{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 0;margin:0}.reading .chip{border-radius:3px;font-size:13px;background:rgba(236,208,143,.12)}.reading .chip.warn{background:none;border:1px solid var(--line);color:var(--gold)}.reading .tag{border-radius:3px;font-size:13px;background:none;color:var(--gold);padding:0}
-.reading table.m,.reading .kv{font-size:14px}.reading a{color:var(--gold)}.reading ol{margin:4px 0;padding-left:20px}.reading ol li{margin:5px 0}.reading .explore,.reading .back,.reading .links{margin:8px 0}
+.reading table.m,.reading .kv{font-size:14px}.reading .kv{gap:0 12px}.reading .kv>*{padding:5px 0;border-bottom:1px solid rgba(236,208,143,.13)}.reading table.m .cur{background:rgba(236,208,143,.16);color:var(--gold)}.reading table.m th{color:var(--dim)}.reading table.m .cur:is(th){color:var(--gold)}.reading .btn{margin:4px 4px 4px 0}.reading #phases{display:flex;flex-wrap:wrap;gap:6px}.reading #phases .btn{margin:0}.reading summary{min-height:44px;padding:10px 0;cursor:pointer;color:var(--gold)}.reading [role=status]:not(:empty){padding:10px 14px;border-left:2px solid var(--gold);background:rgba(236,208,143,.08)}.reading a:not(.btn){display:inline-block;padding:5px 0;text-underline-offset:3px}.reading a{color:var(--gold)}.reading ol{margin:4px 0;padding-left:20px}.reading ol li{margin:5px 0}.reading .explore,.reading .back,.reading .links{margin:8px 0}
 </style>
 <script type="module">(window.__menuUp=import('./menu-map.mjs').then(m=>m.openMenu())).catch(e=>{ console.warn('menu:',e.message); document.body.insertAdjacentHTML('beforeend','<p class="panel" id="no-menu">The map could not start on this device. <a href="explore.html">Read the map as text</a></p>'); });</script>
 <h1 class="sr-only">Black Mountain Ranch, a proposal</h1>
@@ -139,13 +157,14 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 #no-menu{left:50%;top:40%;transform:translateX(-50%);padding:16px 20px}
 </style>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt">
-  <form class="panel" id="noteForm">
+  <form class="panel" id="noteForm" novalidate>
     <h2 id="dlgt">Add a note here</h2>
     <div class="small" id="noteWhere"></div><p class="small"><span id="noteScopeText"></span> Do not enter confidential details here. For an unsubmitted local proposal use the <a style="color:var(--gold)" href="explore.html">text-based explorer</a>.</p>
     <label for="nkind">Kind</label>
     <select id="nkind"><option value="idea">Idea</option><option value="concern">Concern</option><option value="question">Question</option><option value="proposal">Proposed change</option><option value="ecology">Ecology observation</option></select>
     <label for="ntext">Note</label>
     <textarea id="ntext" maxlength="1200" required placeholder="What should the community know or decide about this spot?"></textarea>
+    <p id="noteErr" class="wrong" role="alert" hidden></p>
     <div class="row"><button type="button" class="btn" id="ncancel">Cancel</button><button class="btn gold" type="submit">Save note</button></div>
   </form>
 </div>
@@ -156,6 +175,9 @@ import * as THREE from 'three';
 import {MapControls} from 'three/addons/controls/MapControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {readStudyPack, studyPackURL} from './study-pack.mjs';
+import {openWindow, closeWindow} from './window.mjs';
+import {ic} from './menu/icons.mjs';
+import {corners} from './menu/geometry.mjs';
 import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 import {chosenCharacter,characterHash,visitorLook,visitorModel,buildVisitor,poseVisitor} from './visitor.mjs';
 import {ease,gait,stride,walk,wrap} from './walk-motion.mjs';
@@ -678,8 +700,8 @@ const nature = createNature({THREE, scene, S, heightAt:meshAt, trees:[], compact
   bare:(x,y)=>onBuilding(x,y)||onDrive(x,y)||onRoute(x,y)||bench.bare(x,y)||(GP?.(x,y).road||0)>.35, plantingOn:()=>bench.root.visible, tone:GP});
 nature.planting(PLANTING);
 const near3=[]; let trunkAt=null; // stems of the measured trees within reach of the walker
-function trunk(x,y){ const T0=land?.trees; if (T0 && (!trunkAt || Math.hypot(x-trunkAt[0],y-trunkAt[1])>12)){ trunkAt=[x,y]; near3.length=0; for (let i=0;i<T0.n;i++) if (T0.k[i]!==2 && Math.abs(T0.x[i]-x)<30 && Math.abs(T0.y[i]-y)<30 && !land.isHidden(i)) near3.push([T0.x[i],T0.y[i],.25+T0.h[i]*.022,T0.r[i]+.5,T0.h[i]]); }
-  for (const [a,b,r] of near3) if (Math.hypot(x-a,y-b)<r) return true; return nature.trunk(x,y); }
+function trunk(x,y,wide=0){ const T0=land?.trees; if (T0 && (!trunkAt || Math.hypot(x-trunkAt[0],y-trunkAt[1])>12)){ trunkAt=[x,y]; near3.length=0; for (let i=0;i<T0.n;i++) if (T0.k[i]!==2 && Math.abs(T0.x[i]-x)<30 && Math.abs(T0.y[i]-y)<30 && !land.isHidden(i)) near3.push([T0.x[i],T0.y[i],.25+T0.h[i]*.022,T0.r[i]+.5,T0.h[i]]); }
+  for (const [a,b,r] of near3) if (Math.hypot(x-a,y-b)<r+wide) return true; return nature.trunk(x,y,wide); }
 day.adoptAll(nature.root,{cast:false});
 // territory markers
 const markers = new THREE.Group(); scene.add(markers);
@@ -846,7 +868,7 @@ function inspectBuilding(b, quiet=false){
   endPreview();
   const gfa = b.w*b.d*b.storeys*10.7639, H=b.storeys*b.storey_h;
   const s = T.scenarios.find(x=>x.id===b.scenario);
-  $('b-ins').innerHTML = `<h2 data-guide-object="${esc(b.id)}">${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} — first appears in <b style="color:${SC_COL[b.scenario]}">${esc(s.name)}</b></div>
+  $('b-ins').innerHTML = `<h2 data-guide-object="${esc(b.id)}">${esc(nameOf(b))}</h2>${recordedAs(b)}<div class="small">${esc(b.territory)} · ${esc(b.territory_name)} — first appears in <b style="color:${SC_COL[b.scenario]}">${esc(s.name)}</b></div>
    <div class="card"><dl class="kv"><dt>Footprint</dt><dd>${b.w} × ${b.d} m (${fmt(b.w*b.d*10.7639)} sf)</dd><dt>Height</dt><dd>${b.storeys} storey${b.storeys>1?'s':''}, ${fmt(H,1)} m${b.roof!=='flat'?' + roof':''}</dd>
    ${b.enterable?`<dt>Floor area</dt><dd>${fmt(gfa)} sf</dd>`:''}${b.units?`<dt>Dwellings</dt><dd>${b.units}</dd>`:''}${b.keys?`<dt>Lodging keys</dt><dd>${b.keys}</dd>`:''}
    <dt>Pad</dt><dd>${fmt(b.pad_z*3.28084)} ft; ${fmt(b.pad_z-b.base_z,1)} m of grade change under it</dd><dt>Permit tier</dt><dd>Tier ${b.tier} — ${b.tier===1?'Tier 1 assumptions (legal lots and approvals unresolved)':b.tier===2?'Conditional Use Permit':'General Plan amendment + SOAR vote'}</dd>
@@ -887,7 +909,7 @@ function currentGuideContext(){
 function resetGuidePanel(){
   guideContext=null;
   const ctx=currentGuideContext(),b=T.buildings.find(o=>o.id===ctx.objectId);
-  $('guide-context').textContent=T.scenarios[scenIdx].name+' · '+(b?b.label:'No building selected');
+  $('guide-context').textContent=T.scenarios[scenIdx].name+' · '+(b?nameOf(b):'No building selected');
   $('guide-answer').textContent='';
   for(const id of ['guide-choice','guide-choice-label','guide-inspect','guide-view']) $(''+id).hidden=true;
   $('guide-choice').replaceChildren();
@@ -901,7 +923,7 @@ $('guide-form').addEventListener('submit',e=>{
   const matches=answer.inspectId?visibleObjects(T,ctx.scenario).filter(o=>o.id===answer.inspectId):answer.filter?visibleObjects(T,ctx.scenario,answer.filter):[];
   if(!matches.length)return;
   guideContext=ctx;
-  for(const b of matches){const opt=document.createElement('option');opt.value=b.id;opt.textContent=b.label+' · '+b.id;$('guide-choice').append(opt);}
+  for(const b of matches){const opt=document.createElement('option');opt.value=b.id;opt.textContent=nameOf(b)+' · '+b.id;$('guide-choice').append(opt);}
   for(const id of ['guide-choice','guide-choice-label','guide-inspect','guide-view']) $(id).hidden=false;
 });
 function guideDestination(){
@@ -933,7 +955,7 @@ const EYE=1.7;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches, body=createMover(), sound=createSound();
 let dip=0, fovNow=55, syaw=0, spitch=0, routeYaw=null, duskV=0, touchy=matchMedia('(pointer:coarse)').matches;
 function jump(){ play.press('jump'); }   // the body decides on the next frame: on foot, outdoors, once more in the air
-function say(text, ms=4000){ menu?.menu.say(text, ms); }
+function say(text, ms=4000){ menu?.tell(text, ms); }
 // Stroll (F): walks the arrival path from the nearest point at a walking pace while the view stays free; any move key takes over again
 function setStroll(on){
   if (on){ const p=T.walk_route.p; let i0=0, bd=1e9; for (let i=0;i<p.length-1;i++){ const d=Math.hypot(p[i][0]-walkPos.x,p[i][1]-walkPos.y); if (d<bd){ bd=d; i0=i; } }
@@ -968,7 +990,7 @@ function clearStudyInteraction() {
   resetInput();
   clearDoor();
   pending=null;
-  $('dlg').style.display='none';
+  closeNote();
   noteMode=false;
   renderer.domElement.style.cursor='';
   if (document.pointerLockElement) document.exitPointerLock();
@@ -1128,10 +1150,10 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function veil(name, then, ms=calm?0:280, portal){ if (menu) menu.veil(name, then, portal); else setTimeout(then, ms); }
 function unveil(after=0){ menu?.unveil(); }
 /** A model with its own floors here (row.walk): you are set down at its south door, facing in. */
-function enterHere(b){ veil(shortName(b.label), ()=>Promise.resolve(b.floors).then(()=>{ if (b.solids) startWalk(b.x, b.y-b.d/2+.6, 0); unveil(200); })); }
+function enterHere(b){ veil(nameOf(b), ()=>Promise.resolve(b.floors).then(()=>{ if (b.solids) startWalk(b.x, b.y-b.d/2+.6, 0); unveil(200); })); }
 addEventListener('pageshow', ()=>unveil());   // coming back with the browser's Back button
-const asMe={follow:u=>window.open(u+(u.includes('#')?'':characterHash(myCard)),'_top')};   // a followed link takes the visitor's character along; inside the game it is already there
-function walkIn(b){ if (!b || !inScen(b)) return; const name=shortName(b.model?.row?.name||b.label), own=ownInside(b);
+const asMe={follow:u=>{ u=menu?.toWorld?.(u)??u; window.open(u+(u.includes('#')?'':characterHash(myCard)),'_top'); }};   // a followed link takes the visitor's character along; inside the game it is already there
+function walkIn(b){ if (!b || !inScen(b)) return; const name=nameOf(b), own=ownInside(b);
   if (own){ const go=()=>veil(name, ()=>handOff(window, own, {building:b.id, x:b.x, y:b.y, heading:((b.rot||0)*180/Math.PI+180)%360}, asMe).then(r=>{ if (r==='game') unveil(500); }), undefined, 'world');
     go(); return; }
   veil(name, ()=>{ enterBuilding(b); unveil(200); }, calm?0:220);
@@ -1208,9 +1230,12 @@ let nearDoor=null, horses=null;
 function clearDoor(){ nearDoor=null; }
 function local(b, x, y){ const dx=x-b.x, dy=y-b.y, c=Math.cos(b.rot), s=Math.sin(b.rot); return [dx*c+dy*s, -dx*s+dy*c]; }
 const WALKED=[];   // L72-06: models with a walk file (row.walk): their floors and walls are real on this map
+const PONDS=(LIVING?.layers.water_status||[]).filter(f=>f.p.kind==='pond').map(f=>f.c[0][0]);
+/** Nobody walks or rides on the water: the pond's recorded outline is its edge. */
+const inPond=(x,y)=>PONDS.some(r=>inRing(r,x,y));
 function blocked(x, y, dropping){
   if (!dropping && sitedAt(x,y)===null) return true;
-  if (bench.solid(x,y) || trunk(x,y) || gate.solid(x,y) || horses?.solid(x,y)) return true;
+  if (bench.solid(x,y) || trunk(x,y) || gate.solid(x,y) || inPond(x,y) || horses?.solid(x,y)) return true;
   for (const b of WALKED){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.d || !inScen(b)) continue; const [u,v]=local(b,x,y); if (WALK.meets(b.solids,u,v)) return true; }
   for (const b of T.buildings){ if (!inScen(b)) continue; const R=Math.max(b.w,b.d); if (Math.abs(x-b.x)>R || Math.abs(y-b.y)>R) continue;
     const [u,v]=local(b,x,y), r=.32;
@@ -1321,9 +1346,9 @@ function updateLOD(){
     if (b.det && b.det.visible!==want){ b.det.visible=want; hide(b, want || bench.root.visible&&bench.has(b)); day.touch(); } }
 }
 const fwd = new THREE.Vector3();
-/** Where the camera behind the walker may not be: under the ground, in a wall, a roof, a post or a trunk. */
+/** Where the camera behind the walker may not be: under the ground, in a wall, a roof, a post or a trunk; nor right beside a trunk, which would fill a third of a phone's screen. */
 function camSolid(sx, z, sz){
-  const [x,y]=M(sx,sz); if (z < meshAt(x,y)+.3 || z < walkPos.z+3 && (bench.solid(x,y,.2,true) || trunk(x,y)) || bench.roofed(x,y,z)) return true;
+  const [x,y]=M(sx,sz); if (z < meshAt(x,y)+.3 || z < walkPos.z+3 && (bench.solid(x,y,.2,true) || trunk(x,y,Math.min(.6,Math.hypot(x-walkPos.x,y-walkPos.y)*.3))) || bench.roofed(x,y,z)) return true;
   for (const b of WALKED){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.d || !inScen(b)) continue; const [u,v]=local(b,x,y); if (Math.abs(u)<b.w/2 && Math.abs(v)<b.d/2 && z<b.pad_z+.15 || WALK.inside(b.solids,u,v,z-b.pad_z)) return true; }
   for (const b of T.buildings){ if (b.ground || b.open_sides || b.roof==='panel' || Math.abs(x-b.x)>b.w+1 || Math.abs(y-b.y)>b.w+1 || !inScen(b)) continue; const [u,v]=local(b,x,y), top=b.pad_z+b.storeys*b.storey_h+1.2;
     if (z<top && (b.round? Math.hypot(u,v)<b.w/2+.35 : Math.abs(u)<b.w/2+.35 && Math.abs(v)<b.d/2+.35)) return true; }
@@ -1388,7 +1413,7 @@ function stepWalk(dt){
   // the view is the kit's camera: behind the shoulder by default (it comes closer where a wall, post, trunk or slope is in the way; the left shoulder
   // on tall screens, clear of the stick), first person, bird's-eye, fly-around or free fly with C or the Camera button; indoors always first person
   const tilt = inside || rig.mode!=='third' ? spitch : Math.max(-1.1, Math.min(.5, spitch-.07));
-  if (!inside){ visitor.position.set(sx, hz, sz); visitor.rotation.y=face; const p=gait(phase, speed); p.air=body.air; pose(p); phase=visitor.userData.other?.userData.walk?.phase??phase; }
+  if (!inside){ visitor.position.set(sx, hz, sz); visitor.rotation.y=face; const p=gait(phase, speed); p.air=body.air; p.crouch=body.state==='crouch'; pose(p); phase=visitor.userData.other?.userData.walk?.phase??phase; }
   const cam=stepRig(rig, {feet:[sx,hz,sz], eye:body.state==='crouch'?TUNE.crouchEye:TUNE.eye, yaw:syaw, pitch:tilt, tall:camera.aspect<1, solid:camSolid, leafy:rig.mode==='orbit'&&leafy, floor:sceneFloor,
     force:inside?'first':null, still, zoom:a.zoom, move:{f:a.move.y, s:a.move.x, u:(a.up?1:0)-(a.down?1:0), fast:a.sprint}}, dt);
   visitor.visible = !inside && cam.body;
@@ -1421,9 +1446,13 @@ void loadCommunities(new URL('data/destination-index.json',location.href).href).
 // ------------------------------------------------------------------ notes (shared when the page runs as a Claude artifact; local otherwise)
 const NOTE_COL = {idea:'#e6c04a', concern:'#ff6b4a', question:'#8fc6ff', proposal:'#c49bff', ecology:'#5fd39a'};
 let notes=[], db=null, me=null, userNS=null, myDoc=null, myItems=[];
+for (const [id,icon] of [['study-enter','foot'],['study-return','prev'],['study-turn','compass'],['study-eye','sit'],['study-jump','map'],['guide-inspect','study'],['guide-view','map']]) $(id).insertAdjacentHTML('afterbegin', ic(icon));
+for (const [q,icon] of [['#ncancel','prev'],['#noteForm [type=submit]','note'],['#guide-form [type=submit]','talk']]) document.querySelector(q).insertAdjacentHTML('afterbegin', ic(icon));
+for (const id of ['noteForm','study-ui']) $(id).insertAdjacentHTML('beforeend', corners);
 let noteScope=window.claude?.use?'connecting':'local', noteEpoch=0;
 function noteWriteAllowed(scope,epoch){ return (noteScope==='local'||noteScope==='shared') && scope===noteScope && epoch===noteEpoch; }
-function changeNoteScope(scope){ if(noteScope===scope)return; noteScope=scope; noteEpoch++; pending=null; $('dlg').style.display='none'; }
+function changeNoteScope(scope){ if(noteScope===scope)return; noteScope=scope; noteEpoch++; pending=null; closeNote(); }
+function closeNote(){ if ($('dlg').style.display==='grid') closeWindow(true); }
 function noteUnavailable(){ changeNoteScope('unavailable'); myItems=[]; notes=[]; renderPins(); }
 const pinRoot = new THREE.Group(); scene.add(pinRoot);
 function renderPins(){
@@ -1454,14 +1483,16 @@ async function renderNoteList(){
 }
 function showNote(n){ showTab('not'); }
 let pending=null;
-function openNote(x,y,b){ if (studySession) return; if (!noteWriteAllowed(noteScope,noteEpoch)){ showTab('not'); return; } if (b && !T.buildings.some(q=>q.id===b && inScen(q))) return; resetInput(); pending={x,y,b,scen:SCN[scenIdx],scope:noteScope,epoch:noteEpoch}; $('noteWhere').textContent=`${fmt(hAt(x,y)*3.28084)} ft${b?' · on '+(T.buildings.find(q=>q.id===b)||{}).label:''} · while viewing ${T.scenarios[scenIdx].name}`; $('noteScopeText').textContent=noteScope==='shared'?'Submitting shares this community note with collaborators.':'Submitting stores this community note in this browser; it is not an authenticated private project.'; $('dlg').style.display='grid'; $('ntext').value=''; $('ntext').focus(); if (document.pointerLockElement) document.exitPointerLock(); }
-$('ncancel').onclick = () => { pending=null; $('dlg').style.display='none'; };
-$('noteForm').addEventListener('submit', async e => { e.preventDefault(); const text=$('ntext').value.trim(); if(!text || !pending || pending.scen!==SCN[scenIdx] || !noteWriteAllowed(pending.scope,pending.epoch)) return;
+function openNote(x,y,b){ if (studySession) return; if (!noteWriteAllowed(noteScope,noteEpoch)){ showTab('not'); return; } if (b && !T.buildings.some(q=>q.id===b && inScen(q))) return; resetInput(); pending={x,y,b,scen:SCN[scenIdx],scope:noteScope,epoch:noteEpoch}; $('noteWhere').textContent=`${fmt(hAt(x,y)*3.28084)} ft${b?' · on '+(T.buildings.find(q=>q.id===b)||{}).label:''} · while viewing ${T.scenarios[scenIdx].name}`; $('noteScopeText').textContent=noteScope==='shared'?'Submitting shares this community note with collaborators.':'Submitting stores this community note in this browser; it is not an authenticated private project.'; $('ntext').value=''; noteWrong(''); $('dlg').style.display='grid'; openWindow({el:$('dlg'), first:$('ntext'), close:()=>{ $('dlg').style.display='none'; pending=null; }}); }
+function noteWrong(text){ $('noteErr').textContent=text; $('noteErr').hidden=!text; $('ntext').toggleAttribute('aria-invalid',!!text); }
+$('ntext').addEventListener('input',()=>noteWrong(''));
+$('ncancel').onclick = closeNote;
+$('noteForm').addEventListener('submit', async e => { e.preventDefault(); const text=$('ntext').value.trim(); if(!text){ noteWrong('Write a few words first.'); $('ntext').focus(); return; } if(!pending || pending.scen!==SCN[scenIdx] || !noteWriteAllowed(pending.scope,pending.epoch)) return noteWrong('The land shows something else now. Close this and mark the spot again.');
   const n={id:Math.random().toString(36).slice(2,10), x:Math.round(pending.x*10)/10, y:Math.round(pending.y*10)/10, b:pending.b||null, kind:$('nkind').value, text, scen:SCN[scenIdx], at:Date.now()};
-  $('dlg').style.display='none'; pending=null; myItems=[...myItems, n]; await saveMine(); });
+  closeNote(); myItems=[...myItems, n]; await saveMine(); });
 async function saveMine(){
   if (noteScope==='shared' && db && myDoc){ try{ await myDoc.set({items:myItems}); }catch(e){ $('b-not').insertAdjacentHTML('afterbegin','<div class="card small">Could not save to the shared notes: you may only have view access.</div>'); } }
-  else if (noteScope==='local') { try{ localStorage.setItem('bmr-notes', JSON.stringify(myItems)); }catch(e){} notes=myItems.map(n=>({...n, mine:true})); renderPins(); }
+  else if (noteScope==='local') { try{ localStorage.setItem('bmr-notes', JSON.stringify(myItems)); say('Kept in this browser.', 2600); }catch(e){ say('This browser could not keep the note. It stays until you close the page.', 6000); } notes=myItems.map(n=>({...n, mine:true})); renderPins(); }
   showTab('not');
 }
 async function deleteNote(n){ if(!noteWriteAllowed(noteScope,noteEpoch)||!notes.includes(n)||!n.mine||!myItems.some(q=>q.id===n.id))return; myItems = myItems.filter(q=>q.id!==n.id); await saveMine(); }
@@ -1614,7 +1645,7 @@ if(location.hash==='#perf'){
 }
 
 let si=SCN.length-1; try{ if (localStorage.getItem('bmr-scen')==='0') si=0; }catch(e){}   // opens on the vision, or on today for someone who left it there
-const mapParams=new URLSearchParams(location.search);
+const mapParams=new URLSearchParams(location.search), WALKING=mapParams.get('walk')==='1';   // ?walk=1: no start, you arrive walking (with place=<id>: at that place)
 const mapKeys=['map-property','map-generated','map-phase','map-object'];
 const hasWorldsReturn=['building','enter'].some(k=>mapParams.has(k))||(mapParams.has('scenario')&&switchFromQuery(mapParams.get('scenario'),SCN.length)<0);
 const arrival=hasWorldsReturn?worldsReturn(T,[...mapParams]):null;
@@ -1630,7 +1661,7 @@ if(arrival||mapDestination){
  if(arrival?.enter){flyAnim=null;enterBuilding(b);}
  if(arrival)window.__twinArrival={building:b.id,scenario:SCN[scenIdx],inside:inside===b};
 }
-else if(!hasWorldsReturn&&!mapKeys.some(k=>mapParams.has(k))){ const p=placeFromQuery(PLACES,location.search); if(p) openPlace(p); }
+else if(!WALKING&&!hasWorldsReturn&&!mapKeys.some(k=>mapParams.has(k))){ const p=placeFromQuery(PLACES,location.search); if(p) openPlace(p); }
 { let v=mapParams.get('look'); try{ v=v||localStorage.getItem('bmr-look'); }catch(e){} setLook(NATURE?(v in HOURS||v==='map'?v:'afternoon'):'map'); }
 if (LIVING && NATURE) existingShapes();
 void configureStudies();
@@ -1681,7 +1712,7 @@ const placing=Promise.all([fetch('data/placements.json').then(r=>r.json()),creat
     g.add(row.type==='masterwork'?bank(b,f):plinthWithSteps(w+1.2,ph,d+1.2,b.pad_z-b.base_z), n, f, tag); day.adoptAll(g); day.touch(); b.model={w,d,row,g,n,f,tag}; placed.push(b); keepClear(b);
     if (row.walk) b.floors=walkFile(row.walk[0]).then(j=>{ b.solids=WALK.solids(j.models[row.walk[1]]); WALKED.push(b); }).catch(e=>{ b.floors=null; console.warn('walk file missing, the model is only to look at:',row.model,e.message); }); }
   for (const id of row.ids){ const b=T.buildings.find(x=>x.id===id); if (!b || b.ground) continue;
-    const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=tag2(shortName(row.name||b.label),'Concept · not permitted');
+    const [w,d]=row.footprint, ph=Math.max(.4,b.pad_z-b.base_z+.6), g=new THREE.Group(), n=near.clone(), f=far.clone(), tag=tag2(shortName(row.name||b.label),'Concept · no building permit');
     for (const m of [n,f]) m.rotation.y=(row.turn||0)*Math.PI/180;
     n.traverse(o=>{ if (o.isMesh) o.castShadow=o.receiveShadow=true; });
     tag.position.y=row.height+2.6;
@@ -1708,6 +1739,10 @@ function plinthWithSteps(W, h, D, rise){ const p=box(W,h,D,plinthMat,0,-h/2+.05,
   p.geometry.dispose(); g.dispose(); st.geometry.dispose(); m.userData.steps=true; return m; }
 /** A model's name without its catalogue code, for the tag over it. */
 function shortName(s){ return String(s||'').replace(/\s*\((L6\d-[A-Z]+-\d+|R\d+ look)\)\s*$/,'').trim(); }
+/** The one name of a building, on its sign, in the title, in a message and in its record. */
+function nameOf(b){ return shortName(b.model?.row?.name||b.label); }
+/** What the plan's record calls it, where that is another name. */
+function recordedAs(b){ const l=shortName(b.label), same=s=>s.toLowerCase().replace(/&/g,'and'); return same(l)===same(nameOf(b))?'':`<div class="small">In the plan: ${esc(l)}</div>`; }
 // M2: no name covers another. District names first, then building names nearest first; a name that would overlap one already
 // placed is not drawn this time (its sprite stays where it is, only its material rests). Four times a second, a few hundred sprites.
 let clutterAt=0; const clutterV=new THREE.Vector3();
@@ -1752,7 +1787,7 @@ const conceptsReady=Promise.all([fetch('data/concept-sites.json').then(r=>r.json
 // M2: the Places collection once every model and concept site stands
 void conceptsReady.then(()=>{ setTimeout(()=>{ arrived=true; },1500); COL=buildCollection([...T.buildings,...placed.filter(b=>b.site),...concepts.list], SCN);
   // ?place=<id> for a site building (a way back from Lemuria Worlds): fly there and open its card
-  const q=new URLSearchParams(location.search).getAll('place'); if (q.length===1 && !PLACES.some(p=>p.id===q[0])){ const it=COL.find(i=>i.ids.includes(q[0])); if (it){ if (it.phase>scenIdx) applyScenario(SCN.length-1); goPlace(it); } }
+  const q=new URLSearchParams(location.search).getAll('place'); if (q.length===1 && !WALKING && !PLACES.some(p=>p.id===q[0])){ const it=COL.find(i=>i.ids.includes(q[0])); if (it){ if (it.phase>scenIdx) applyScenario(SCN.length-1); goPlace(it); } }
   // M5: ?worlds=<a Lemuria Worlds page> opens the same building here; ?open=places[&kind=homes] opens the collection
   const wp=findByWorlds(COL, new URLSearchParams(location.search).get('worlds')); if (wp){ if (wp.phase>scenIdx) applyScenario(SCN.length-1); goPlace(wp); }
   else openFromQuery(); });
@@ -1772,7 +1807,7 @@ burst.frustumCulled=false; burst.visible=false; burst.t=0; scene.add(burst);
 function discover(){ if (inside) return;
   for (const b of [T.buildings.find(b=>b.id==='b057'), ...placed]){ if (!b || !inScen(b) || found.has(b.label)) continue;
     const [u,v]=local(b,walkPos.x,walkPos.y), w=b.model?.w ?? b.w, d=b.model?.d ?? b.d; if (Math.abs(u)>w/2+8 || Math.abs(v)>d/2+8) continue;
-    found.add(b.label); try{ localStorage.setItem('twin.found', JSON.stringify([...found])); }catch(e){} sound.chime(); say(`Found: ${b.label}, Concept · not permitted`, 5000);
+    found.add(b.label); try{ localStorage.setItem('twin.found', JSON.stringify([...found])); }catch(e){} sound.chime(); say(`Found: ${nameOf(b)}. Concept, no building permit`, 5000);
     const [bx,bz]=S(b.x,b.y), y0=meshAt(b.x,b.y)+(b.model?.row.height ?? 6)*.6, pos=burst.geometry.attributes.position;
     for (let i=0;i<BN;i++){ const th=Math.random()*6.28, ph=Math.acos(Math.random()*2-1), r=.5+Math.random()*2, sp=1.5+Math.random()*3.5;
       pos.setXYZ(i, bx+Math.sin(ph)*Math.cos(th)*r, y0+Math.cos(ph)*r*.6, bz+Math.sin(ph)*Math.sin(th)*r);
@@ -1808,7 +1843,7 @@ function modelCard(b){ const m=b.model, c=document.createElement('div'); c.class
   return c; }
 // A candidate site's card: the screen, why the spot was suggested, and the walk-in in Lemuria Worlds.
 function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
-  $('b-ins').innerHTML=`<h2 data-guide-object="${esc(b.id)}">${esc(b.label)}</h2><div class="small">${esc(b.territory)} · ${esc(b.territory_name)} · ${b.concept?esc(CAT_NAME[b.concept.category]||'')+' · ':''}${b.concept?'<span class="chip">early concept</span> ':''}${STATUS}</div><div class="card"><p class="small">${esc(row.site.why)}</p>${b.concept?`<p class="small">${b.concept.w} × ${b.concept.d} m, ${b.concept.h} m high, ${b.concept.levels} level${b.concept.levels>1?'s':''}, ${b.concept.rooms} room${b.concept.rooms===1?'':'s'}. ${b.drawn?'Shown from Mark\'s drawing: its walls, openings and roof. No finished 3D model yet.':'Shown as a massing block: no 3D model yet.'}</p>${b.concept.near&&b.concept.near!=='none'&&!/^none/.test(b.concept.near)?`<p class="small">Relates to: ${esc(b.concept.near)}.</p>`:''}`:''}<p class="small">Conceptual design study: not surveyed, engineered, georeferenced, acquired or entitled; not permit-ready.</p></div>`;
+  $('b-ins').innerHTML=`<h2 data-guide-object="${esc(b.id)}">${esc(nameOf(b))}</h2>${recordedAs(b)}<div class="small">${esc(b.territory)} · ${esc(b.territory_name)} · ${b.concept?esc(CAT_NAME[b.concept.category]||'')+' · ':''}${b.concept?'<span class="chip">early concept</span> ':''}${STATUS}</div><div class="card"><p class="small">${esc(row.site.why)}</p>${b.concept?`<p class="small">${b.concept.w} × ${b.concept.d} m, ${b.concept.h} m high, ${b.concept.levels} level${b.concept.levels>1?'s':''}, ${b.concept.rooms} room${b.concept.rooms===1?'':'s'}. ${b.drawn?'Shown from Mark\'s drawing: its walls, openings and roof. No finished 3D model yet.':'Shown as a massing block: no 3D model yet.'}</p>${b.concept.near&&b.concept.near!=='none'&&!/^none/.test(b.concept.near)?`<p class="small">Relates to: ${esc(b.concept.near)}.</p>`:''}`:''}<p class="small">Conceptual design study: not surveyed, engineered, georeferenced, acquired or entitled; not permit-ready.</p></div>`;
   $('b-ins').append(modelCard(b));
   if (b.concept){ const d=document.createElement('div'), f='../docs/master-plan/l63/'+b.concept.folder+'/'; d.className='card';
     d.innerHTML=`<h3>Mark's drawings and spec</h3><p class="small">${[['A-100.svg','Plans, section, elevation'],['A-500.svg','Materials, structure, reviews'],['spec-l63.json','Spec'],['plan-l63.dxf','Plan DXF']].map(([n,t])=>`<a class="btn" target="_blank" rel="noopener" href="${esc(f+n)}">${t}</a>`).join(' ')}</p>`; $('b-ins').append(d); }
@@ -1842,7 +1877,7 @@ let touched=0; for (const e of ['pointerdown','pointermove','wheel','keydown']) 
 let opened=false; { const made=renderer.compileAsync(scene,camera).catch(()=>{}); renderer.getContext().flush(); void Promise.race([made, new Promise(r=>setTimeout(r,9000))]).then(()=>requestAnimationFrame(frame)); }   // flush: the driver starts on them now, not with the first picture
 window.__twin = {blocked, groundAt, WALKED, get within(){return inside}, exitBuilding, toFloor, get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, groundLOD, get warming(){return !!warming}, get warmed(){return warmed}, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, sharp, get strong(){return strong}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
 // L70: the open world (twin/world) loads after the map is up; without it everything above works as before.
-void import('./world/index.mjs').then(m=>m.openWorld({THREE, scene, camera, renderer, S, M, T, day, visitor, still, compact:light, phone:mobile, size:[TR.width,TR.height], arrival:ARRIVAL, meshAt, groundAt:(x,y)=>groundAt(x,y,rides()), blocked:(x,y)=>blocked(x,y) || rides() && !!groundAt(x,y).on, trunk, onRanch:(x,y)=>ranchHas(L,x,y), LAYERS, LMAP, L, poly, line, dot, redrawOverlay, say, esc, play, fly, resetInput, startWalk, setMode:m=>menu&&m==='fly'?menu.toMap():setMode(m), applyScenario, flyTo, enterBuilding, exitBuilding, ownInside, fromAbove:()=>mode==='fly'||!!menu?.sky, fromAbove:()=>mode==='fly'||!!menu?.sky, inspectBuilding, inspectSite, placed, concepts, conceptsReady, drape:drapeImg,
+const worldUp=import('./world/index.mjs').then(m=>m.openWorld({THREE, scene, camera, renderer, S, M, T, day, visitor, still, compact:light, phone:mobile, size:[TR.width,TR.height], arrival:ARRIVAL, meshAt, groundAt:(x,y)=>groundAt(x,y,rides()), blocked:(x,y)=>blocked(x,y) || rides() && !!groundAt(x,y).on, trunk, onRanch:(x,y)=>ranchHas(L,x,y), LAYERS, LMAP, L, poly, line, dot, redrawOverlay, say, esc, play, fly, resetInput, startWalk, setMode:m=>menu&&m==='fly'?menu.toMap():setMode(m), applyScenario, flyTo, enterBuilding, exitBuilding, ownInside, fromAbove:()=>mode==='fly'||!!menu?.sky, fromAbove:()=>mode==='fly'||!!menu?.sky, inspectBuilding, inspectSite, placed, concepts, conceptsReady, drape:drapeImg,
   mode:()=>mode, scenario:()=>scenIdx, inside:()=>inside, yaw:()=>yaw, setYaw:v=>{yaw=syaw=v;}, walkPos:()=>walkPos, setPos:(x,y,z)=>{walkPos.x=x;walkPos.y=y;walkPos.z=z;}, pose:p=>pose(p), input:dt=>play.frame(performance.now(),dt), leaveInside:()=>exitBuilding(true), under:()=>M(fly.target.x,fly.target.z), studying:()=>!!studySession,
   get sitesOff(){return sitesOff;}, set sitesOff(v){sitesOff=v;}, cutFlight:()=>{flyAnim=null;}})).then(w=>{ world=w; window.__twin.world=w; return import('./world/horses.mjs'); }).then(m=>{   // horses that wait on the land of the Vision
   horses=window.__twin.horses=m.createHorses({S, groundAt:(x,y)=>groundAt(x,y,true).z, travel:()=>world.travel, touch:()=>day.touch(), make:()=>{ const o=world.travel.horse(); o.name='horse'; scene.add(o); return o; }, prepare:o=>{ day.adoptAll(o); return readyPerson(o); }}); }).catch(e=>console.warn('open world:',e.message));
@@ -1851,11 +1886,11 @@ void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_K
   const cam=id=>{ if (world?.travel.kind || inside) return; const {drop}=cycleCamera(rig,id); if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } };
   const at=(x,y)=>{ const q=renderer.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x-q.left)/q.width*2-1, -(y-q.top)/q.height*2+1), camera); };
   const eyeBack=()=>{ camera.near=mode==='fly'?1:.1; camera.fov=fovNow; camera.updateProjectionMatrix(); snapRig(rig); day.touch(); };
-  up.attach({THREE, renderer, scene, camera, day, visitor, T, S, M, hAt, meshAt, start:ARRIVAL, size:[TR.width,TR.height], LAYERS, LMAP, VEG, SLOPE_KEY, routeSteps, routeCautions, found, say, recordOf, thumbOf, shortName, ownInside, enterHere, callPerson, places:PLACES,
+  up.attach({THREE, renderer, scene, camera, day, visitor, T, S, M, hAt, meshAt, start:ARRIVAL, size:[TR.width,TR.height], LAYERS, LMAP, VEG, SLOPE_KEY, routeSteps, routeCautions, found, say, recordOf, thumbOf, shortName, nameOf, ownInside, enterHere, callPerson, places:PLACES,
     inspectSite, inspectPoint, inspectBuilding, openNote, walkIn, goPortal, startWalk, setStroll, setLook, wantPhoto, redrawOverlay, exitBuilding,
-    get opened(){return shownFirst}, get arrived(){return arrived}, get pace(){return pace}, get mode(){return mode}, get scen(){return scenIdx}, get sitesOff(){return sitesOff}, get COL(){return COL}, get THUMBS(){return THUMBS}, get PORTALS(){return PORTALS}, get world(){return world}, get inside(){return inside}, get floorN(){return floorN}, get nearDoor(){return nearDoor}, get yaw(){return yaw}, get shown(){return shown}, get lastLight(){return lastLight}, get photo(){return !!aerial&&photoWanted}, get view(){return rig.mode}, get guided(){return mode==='guide'}, get card(){return myCard}, set noteMode(v){noteMode=v},
+    get opened(){return shownFirst}, get arrived(){return arrived}, get pace(){return pace}, get mode(){return mode}, get scen(){return scenIdx}, get sitesOff(){return sitesOff}, get COL(){return COL}, get THUMBS(){return THUMBS}, get PORTALS(){return PORTALS}, get world(){return world}, get inside(){return inside}, get floorN(){return floorN}, get nearDoor(){return nearDoor}, get yaw(){return yaw}, get shown(){return shown}, get lastLight(){return lastLight}, get photo(){return !!aerial&&photoWanted}, get view(){return rig.mode}, get guided(){return mode==='guide'}, get walkLeft(){ const p=T.walk_route.p; let d=0; for (let i=guide?.i??p.length;i<p.length-1;i++) d+=Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]); return d; }, get card(){return myCard}, set noteMode(v){noteMode=v},
     walkPos:()=>walkPos, setYaw:v=>{yaw=syaw=v;}, notes:()=>notes, peers:()=>Object.values(peers).filter(p=>!p.self&&p.x!=null).map(p=>({name:p.name||'Someone',x:p.x,y:p.y})), onLand:(x,y)=>ranchHas(L,x,y),
-    setView:v=>world?world.setView(v):(sitesOff=v==='proposed', applyScenario(v==='existing'?0:SCN.length-1)), savePicture, guidedWalk, follow:(name,url)=>veil(name,()=>asMe.follow(url),undefined,'world'),
+    setView:v=>world?world.setView(v):(sitesOff=v==='proposed', applyScenario(v==='existing'?0:SCN.length-1)), savePicture, guidedWalk, follow:(name,url)=>veil(name,()=>handOff(window,url,{},asMe).then(r=>{ if (r==='game') unveil(500); }),undefined,'world'),
     findable:()=>[T.buildings.find(b=>b.id==='b057'),...placed].filter(b=>b&&inScen(b)), ground:()=>shown==='map'?drapeImg:(aerial?.state==='on'&&aerial.canvas)||groundImg||drapeImg,
     setFloor:toFloor, roomAt:b=>{ if (!b.plan||b.round) return null; const [u,v]=local(b,walkPos.x,walkPos.y); return b.plan[floorN]?.rooms.find(q=>u>q.u0&&u<q.u1&&v>q.v0&&v<q.v1)?.name; },
     pickAt:(x,y)=>{ at(x,y); studying=true; try{ pick(); }finally{ studying=false; } }, whatAt:(x,y)=>{ at(x,y); const got=catching={}; try{ pick(); }finally{ catching=null; } return got; },
@@ -1869,7 +1904,7 @@ void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_K
       try{ const person=me&&await import('./visitor-person.mjs').then(m=>m.loadPerson(THREE,me.id,me.colors)).then(readyPerson); personAsked=true; myCard=card; try{ localStorage.setItem('bmr-character-v1',JSON.stringify(card)); }catch(e){} wearPerson(person||null); return true; }catch(e){ console.warn('look:',e.message); return false; } },
     moves:async()=>{ const p=visitor.userData.other; if (!p) return null; if (!movers.has(p)) movers.set(p, import('./moves.mjs').then(m=>m.createMoves(THREE, p, /ananya|feminine/.test(p.userData.body)?'lemurian-linen-feminine':'lemurian-linen-masculine'))); return movers.get(p); }});
   { const hud=up.game.hud; up.game.hud=()=>{ const h=hud(); if (!h.act && horses?.near && mode!=='fly') h.act={icon:'horse', name:'Ride', run:()=>horses.ride()}; return h; }; }
-  menu=up; window.__twin.menu=up; if (shownFirst) up.ready(); const last=askedEarly.pop(); if (last) last(up); else if (mode!=='fly') up.walk();   // back out of a portal, or straight into a building: you stand there, without the start
+  menu=up; window.__twin.menu=up; if (WALKING && mode==='fly'){ up.land(); const id=mapParams.get('place'); if (id && !up.again) up.there=Promise.race([worldUp.then(()=>world.arrive(id)), new Promise(r=>setTimeout(r,20000))]).catch(()=>{}); } if (shownFirst) up.ready(); const last=askedEarly.pop(); if (last) last(up); else if (mode!=='fly') up.walk();   // back out of a portal, or straight into a building: you stand there, without the start
 }).catch(e=>console.warn('menu:',e.message));
 }
 </script>

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { register } from 'node:module';
 register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s, c, next) { return s.startsWith('three') ? { url: 'data:text/javascript,export class GLTFLoader {}', shortCircuit: true } : next(s, c); }`));
-const { measure, mix } = await import('../twin/walk-clips.mjs');
+const { low, measure, mix } = await import('../twin/walk-clips.mjs');
 
 test('one gait alone at a stroll, a run and a sprint, and always a whole body', () => {
   assert.equal(mix(0).idle, 1); assert.equal(mix(1.6).walk, 1); assert.equal(mix(3.6).jog, 1); assert.equal(mix(5.95).run, 1);
@@ -22,4 +22,9 @@ test('the hips get back the sway the capture lost, so a planted toe does not dri
   const n = 41, side = i => .02 * Math.sin(i / (n - 1) * 2 * Math.PI);   // both toes drift with the missing sway
   const toe = o => Array.from({ length: n }, (_, i) => { const u = (i / (n - 1) + o) % 1; return u < .5 ? [.35 - 1.4 * u, 0, -side(i)] : [-.35 + 1.4 * (u - .5), .1 * Math.sin((u - .5) * 2 * Math.PI) + .03, -side(i)]; });
   const m = measure([toe(0), toe(.5)], 1 / (n - 1)), off = m.sway.map((s, i) => s - side(i)); assert.ok(Math.max(...off) - Math.min(...off) < .004); assert.ok(Math.abs(m.sway[0] - m.sway.at(-1)) < 1e-9);
+});
+
+test('crouched, only the two low clips play, and they add up to one body', () => {
+  for (const v of [0, .1, .2, .4, .8]) { const w = low(v), sum = Object.values(w).reduce((a, b) => a + b, 0); assert.ok(Math.abs(sum - 1) < 1e-9); assert.equal(w.idle + w.walk + w.jog + w.run, 0); }
+  assert.equal(low(0).crouchIdle, 1); assert.equal(low(.8).crouchWalk, 1);
 });

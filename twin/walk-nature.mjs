@@ -166,7 +166,7 @@ export function createNature(host) {
     setActive(on) { if (on === active) return; active = on; root.visible = on; U.uWalk.value = on ? 1 : 0; if (!on) { for (const i of swapped) host.hideFar(i, false); swapped = []; trunks = []; host.farChanged(); } tx = null; },
     /** After a phase change: other buildings, other hidden trees. */
     refresh() { swapped = []; tx = null; for (const f of fields) f.reset(); },
-    trunk(x, y) { for (const [a, b, r] of trunks) if (Math.abs(x - a) < r && Math.hypot(x - a, y - b) < r) return true; return false; },
+    trunk(x, y, wide = 0) { for (const [a, b, r] of trunks) if (Math.abs(x - a) < r + wide && Math.hypot(x - a, y - b) < r + wide) return true; return false; },
     update(x, y, z, dt) {
       if (!active) return; if (!host.still) U.uTime.value += dt; const [sx, sz] = S(x, y); U.uEye.value.set(sx, z, sz); let work = 2500; for (const f of fields) if (work > 0) work -= f.update(x, y, work);   // a fresh field is planted over a few frames, not in one long one if (tx === null || Math.hypot(x - tx, y - ty) > 9) placeTrees(x, y);
     },

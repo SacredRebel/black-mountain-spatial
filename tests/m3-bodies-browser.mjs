@@ -1,16 +1,11 @@
 // M3 in real Edge: every body walks on the clips, and goes on doing so after a ride, a menu movement and a jump.   node tests/m3-bodies-browser.mjs
 // The private visitor is stood in for by a public linen look sealed with a throwaway key; the real sealed file is never opened.
-import { readFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { open, meadow, out } from './m3-walk-kit.mjs';
 import { seal } from '../twin/welcome.mjs';
+import { invented } from './welcome-invented.mjs';
 let bad = 0; const say = (name, ok, text = '') => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'FAIL', name, text); };
-/** The linen look with the parts and the clip names the welcome expects. */
-function standIn() { const b = readFileSync(`${process.env.WORLDS_ROOT}/lemurian-linen-masculine.glb`), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n)), hand = j.nodes.find(x => x.name === 'RightHand');
-  for (const name of ['Toy', 'Tee', 'Coat', 'Shoes1', 'Shoes2']) { j.nodes.push({ name }); (name === 'Toy' ? hand.children ||= [] : j.scenes[0].nodes).push(j.nodes.length - 1); }
-  const names = { Idle: 'idle', Wave: 'sky', Listen: 'bow', Gesture: 'main', Speak: 'lean' }; for (const a of j.animations) a.name = names[a.name] || a.name;
-  let t = Buffer.from(JSON.stringify(j)); t = Buffer.concat([t, Buffer.alloc((4 - t.length % 4) % 4, 32)]); const head = Buffer.from(b.subarray(0, 20)); head.writeUInt32LE(20 + t.length + b.length - 20 - n, 8); head.writeUInt32LE(t.length, 12); return Buffer.concat([head, t, b.subarray(20 + n)]); }
-const id = randomBytes(8).toString('hex'), { file, key } = await seal(id, { name: 'Guest', greeting: 'Hello' }, new Uint8Array(standIn()));
+const id = randomBytes(8).toString('hex'), { file, key } = await seal(id, { name: 'Guest', greeting: 'Hello' }, new Uint8Array(invented(process.env.WORLDS_ROOT)));
 const card = c => '#character=' + Buffer.from(JSON.stringify({ v: 1, body: null, colors: { skin: '#b97a57', hair: '#33251d', outfit: '#176b5b', eyes: '#493525' }, outfit: null, items: [], ...c })).toString('base64url');
 for (const [who, query] of [['aarav', card({ body: 'aarav' })], ['ananya', card({ body: 'ananya' })], ['linen', card({ outfit: 'lemurian-linen-feminine' })], ['private visitor', `#welcome=${id}.${key}`]]) {
   const { page, map, errors, close } = await open({ query, before: p => p.route('**/data/welcome/*.bin', r => r.fulfill({ body: Buffer.from(file), contentType: 'application/octet-stream' })) }), wait = ms => page.waitForTimeout(ms);
