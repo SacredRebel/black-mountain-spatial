@@ -22,13 +22,15 @@ export function drained(gl, {patience=20000, now=()=>performance.now()}={}){ ret
   (function look(){ if (gl.getSyncParameter(sync,gl.SYNC_STATUS)===gl.SIGNALED||gl.isContextLost?.()||now()-t0>patience){ gl.deleteSync(sync); done(); } else setTimeout(look,6); })(); }); }
 
 /** `things`: meshes, sprites and points, wherever they hang and whether shown or not. `go()` false stops it (someone started to walk). Resolves to true when all of it ran. */
-export async function warmUp({renderer, scene, camera, things, own, go, slice=60, patience=20000, target=null, before=()=>{}, after=()=>{}, now=()=>performance.now(), rest=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)))}){
+export async function warmUp({renderer, scene, camera, things, own, go, ahead=false, slice=60, patience=20000, target=null, before=()=>{}, after=()=>{}, now=()=>performance.now(), rest=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)))}){
   // The real shadow pictures stay as they are: while something is prepared, its shadow goes into a tiny picture of the same kind. Otherwise
   // the map would have to draw all its shadows again after every one of these small steps.
   const small=[]; scene.traverse(o=>{ if (!o.isLight) return; o.layers.enable(LAYER); if (o.castShadow&&o.shadow?.map){ const map=o.shadow.map.clone(); map.setSize(8,8); small.push({shadow:o.shadow,map}); } });
   try{ return await steps(); }finally{ for (const s of small) s.map.dispose(); target?.dispose(); }
   async function steps(){
-  const {first,rest:others}=queueOf(things,own), queue=[...first,...others], idle=()=>drained(renderer.getContext?.(),{patience,now}); let n=1, i=0, least=Infinity; await idle();
+  const {first,rest:others}=queueOf(things,own), queue=[...first,...others], idle=()=>drained(renderer.getContext?.(),{patience,now}); let n=1, i=0, least=Infinity;
+  if (ahead){ n=now(); for (const o of first){ renderer.compileAsync(o,camera,scene).catch(()=>{}); if (now()-n>12){ renderer.getContext?.()?.flush?.(); await rest(); n=now(); } } n=3; }   // someone is waiting: all shaders are ordered together, the driver works on them side by side
+  await idle();
   while (i<queue.length){ if (!go()) return false; const some=queue.slice(i,i+n); i+=some.length;
     // compiled off to the side first, where the driver can, however long that takes; the draw below then only has to pick the result up.
     // Drawing sooner would make the page wait for the driver, which is the freeze this is here to avoid.

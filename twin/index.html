@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Mountain living twin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="modulepreload" href="menu/menu.mjs"><link rel="modulepreload" href="menu/keys.mjs"><link rel="modulepreload" href="menu/icons.mjs"><link rel="modulepreload" href="menu/geometry.mjs"><link rel="preload" as="style" href="menu/menu.css">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  calm field-station instrument: the land first, the proposal second, every number sourced
@@ -45,7 +46,8 @@ html .btn[hidden]{display:none}html .btn{border-radius:3px;background:var(--glas
 .reading .small{font-size:14px;color:var(--dim)}.reading .card{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 0;margin:0}.reading .chip{border-radius:3px;font-size:13px;background:rgba(236,208,143,.12)}.reading .chip.warn{background:none;border:1px solid var(--line);color:var(--gold)}.reading .tag{border-radius:3px;font-size:13px;background:none;color:var(--gold);padding:0}
 .reading table.m,.reading .kv{font-size:14px}.reading a{color:var(--gold)}.reading ol{margin:4px 0;padding-left:20px}.reading ol li{margin:5px 0}.reading .explore,.reading .back,.reading .links{margin:8px 0}
 </style>
-<script type="module">(window.__menuUp=import('./menu-map.mjs').then(m=>m.openMenu())).catch(e=>{ console.warn('menu:',e.message); document.body.insertAdjacentHTML('beforeend','<p class="panel" id="no-menu">The map could not start on this device. <a href="explore.html">Read the map as text</a></p>'); });</script>
+<script type="module">(window.__menuUp=import('./menu-map.mjs').then(m=>m.openMenu()).then(m=>{ /* The start stands: now the land's big files are asked for together instead of one after another. */
+  for (const [as,...files] of [['fetch','twin.json','terrain10.png','nature.json','trees.bin','far.png'],['image','ground.jpg','cover.jpg','drape.jpg']]) for (const f of files){ const l=document.createElement('link'); l.rel='preload'; l.as=as; if (as==='fetch') l.crossOrigin=''; l.href='data/'+f; document.head.append(l); } return m; })).catch(e=>{ console.warn('menu:',e.message); document.body.insertAdjacentHTML('beforeend','<p class="panel" id="no-menu">The map could not start on this device. <a href="explore.html">Read the map as text</a></p>'); });</script>
 <h1 class="sr-only">Black Mountain Ranch, a proposal</h1>
 <canvas id="gl" aria-label="3D view of Black Mountain Ranch"></canvas>
 
@@ -1503,7 +1505,7 @@ function frame(now){
   if (!strong && sharp?.cost) goFiner();
   if (sharp?.tick(now, air && !(sky?menu.moving:flyAnim) && !studySession && !pressed && !burst.visible && arrived && (forced || pace<200), sceneMark())){ requestAnimationFrame(frame); return; }   // the still picture is up: nothing else to draw
   atRest=resting.keeps(now, opened && air && !(sky?menu.moving:flyAnim) && !studySession && !pressed && !burst.visible && !nextPR && !document.hidden && pace>=200, sceneMark()); if (atRest){ requestAnimationFrame(frame); return; }   // every picture takes long here: the one on the screen stays while nothing changes
-  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); resting.drawn(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (air) keepSmooth(dt); if (!opened){ opened=true; void drained(renderer.getContext()).then(()=>{ shownFirst=true; performance.mark('first-picture'); menu?.ready(); }); } requestAnimationFrame(frame);
+  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); resting.drawn(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (air) keepSmooth(dt); if (!opened){ opened=true; void drained(renderer.getContext()).then(()=>{ shownFirst=true; performance.mark('first-picture'); menu?.ready(); if (mode==='fly' && menu?.menu.part==='circle') void atDoor(); }); } requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
@@ -1758,15 +1760,18 @@ function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;
 let warming=null, warmAgain=false, warmed=0;
 function warmWalk(){ if (warming){ warmAgain=true; return warming; } return warming=warmParts().catch(e=>console.warn('preparing the walk:',e.message)).then(()=>{ warming=null; if (warmAgain){ warmAgain=false; return warmWalk(); } }); }
 const breath=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
-async function warmParts(){ const go=()=>mode==='fly'&&!studySession; if (!go()) return; const [ax,ay]=ARRIVAL, [sx,sz]=S(ax,ay), z=meshAt(ax,ay);
+async function warmParts(door=false){ const go=()=>mode==='fly'&&!studySession; if (!go()) return; const [ax,ay]=ARRIVAL, [sx,sz]=S(ax,ay), z=meshAt(ax,ay);
   lieDown(true); lieDown(false); await breath(); if (!go()) return;   // the drives' walking surfaces are built once, here
   // plants, stones and grass where most walks begin (the sun moves on every other update, hence two)
   for (let i=0;i<2;i++){ nature.setActive(true); nature.update(ax,ay,z,0); nature.setActive(false); await breath(); if (!go()) return; }
   const kinds=new Map(); for (const b of T.buildings) if (b.det && inScen(b) && !kinds.has(b.type)) kinds.set(b.type,b);   // one inside of each kind, for its materials and name plates
   const known=new Set(), more=o=>{ if ((o.isMesh||o.isSprite||o.isPoints) && o.layers.mask&1) known.add(o); };
   for (const r of [visitor, nature.root, bench.root, burst, ...[...kinds.values()].map(b=>b.det)]) r?.traverse(more); const own=new Set(known);
-  for (const b of placed) b.model.g.traverse(more); scene.traverse(o=>{ if (o.castShadow) more(o); }); const things=[...known];   // every placed model, near and far copy, and whatever else throws a shadow
-  const at=new THREE.Vector3(); await warmUp({renderer,scene,camera,things,own:o=>own.has(o),go,slice:pace>=200?400:mobile?40:60, target:hiddenPicture(THREE,renderer), before:()=>{ at.copy(visitor.position); visitor.position.set(sx,z,sz); }, after:()=>{ visitor.position.copy(at); }}); warmed++; }
+  if (door) for (const b of [...T.buildings,...placed]){ if (Math.hypot(b.x-ax,b.y-ay)<120) b.g?.traverseVisible(more); }
+  else { for (const b of placed) b.model.g.traverse(more); scene.traverse(o=>{ if (o.castShadow) more(o); }); } const things=[...known];   // every placed model, near and far copy, and whatever else throws a shadow
+  const at=new THREE.Vector3(); await warmUp({renderer,scene,camera,things,own:o=>own.has(o)&&!door,go,ahead:door,slice:pace>=200?400:mobile?40:60, target:hiddenPicture(THREE,renderer), before:()=>{ at.copy(visitor.position); visitor.position.set(sx,z,sz); }, after:()=>{ visitor.position.copy(at); }}); warmed++; }
+/** What the first steps need is got ready behind the start picture, so nobody freezes on the land. Who presses Begin at once waits for it no longer than `most`. */
+let doorstep=null; const atDoor=(most=mobile?2500:1500)=>Promise.race([doorstep??=(async()=>{ if (warmed) return; await breath(); if (scenIdx>=2){ bench.build(); day.adoptAll(bench.root,{cast:false}); await breath(); } await warmParts(true); })().catch(e=>console.warn('the doorstep:',e.message)), new Promise(r=>setTimeout(r,most))]);
 // the insides are built a kind at a time while the map is idle (each takes a few ms), then compiled and drawn once
 function buildInsides(left){ if (mode!=='fly'||studySession) return; const b=left.pop(); if (!b) return warmWalk();
   if (!b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); day.adoptAll(b.det); } setTimeout(()=>buildInsides(left), 40); }
@@ -1790,7 +1795,7 @@ void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_K
   const eyeBack=()=>{ camera.near=mode==='fly'?1:.1; camera.fov=fovNow; camera.updateProjectionMatrix(); snapRig(rig); day.touch(); };
   up.attach({THREE, renderer, scene, camera, day, visitor, T, S, M, hAt, meshAt, start:ARRIVAL, size:[TR.width,TR.height], LAYERS, LMAP, VEG, SLOPE_KEY, routeSteps, routeCautions, found, say, recordOf, thumbOf, shortName, ownInside, callPerson, places:PLACES,
     inspectSite, inspectPoint, inspectBuilding, openNote, walkIn, goPortal, startWalk, setStroll, setLook, wantPhoto, redrawOverlay, exitBuilding,
-    get opened(){return shownFirst}, get arrived(){return arrived}, get pace(){return pace}, get mode(){return mode}, get scen(){return scenIdx}, get sitesOff(){return sitesOff}, get COL(){return COL}, get THUMBS(){return THUMBS}, get PORTALS(){return PORTALS}, get world(){return world}, get inside(){return inside}, get floorN(){return floorN}, get nearDoor(){return nearDoor}, get yaw(){return yaw}, get shown(){return shown}, get lastLight(){return lastLight}, get photo(){return !!aerial&&photoWanted}, get view(){return rig.mode}, get guided(){return mode==='guide'}, get card(){return myCard}, set noteMode(v){noteMode=v},
+    atDoor, get opened(){return shownFirst}, get arrived(){return arrived}, get pace(){return pace}, get mode(){return mode}, get scen(){return scenIdx}, get sitesOff(){return sitesOff}, get COL(){return COL}, get THUMBS(){return THUMBS}, get PORTALS(){return PORTALS}, get world(){return world}, get inside(){return inside}, get floorN(){return floorN}, get nearDoor(){return nearDoor}, get yaw(){return yaw}, get shown(){return shown}, get lastLight(){return lastLight}, get photo(){return !!aerial&&photoWanted}, get view(){return rig.mode}, get guided(){return mode==='guide'}, get card(){return myCard}, set noteMode(v){noteMode=v},
     walkPos:()=>walkPos, setYaw:v=>{yaw=syaw=v;}, notes:()=>notes, peers:()=>Object.values(peers).filter(p=>!p.self&&p.x!=null).map(p=>({name:p.name||'Someone',x:p.x,y:p.y})), onLand:(x,y)=>ranchHas(L,x,y),
     setView:v=>world?world.setView(v):(sitesOff=v==='proposed', applyScenario(v==='existing'?0:SCN.length-1)), savePicture, guidedWalk, follow:(name,url)=>veil(name,()=>asMe.follow(url),undefined,'world'),
     findable:()=>[T.buildings.find(b=>b.id==='b057'),...placed].filter(b=>b&&inScen(b)), ground:()=>shown==='map'?drapeImg:(aerial?.state==='on'&&aerial.canvas)||groundImg||drapeImg,
