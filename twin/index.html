@@ -251,6 +251,8 @@ function meshAt(x, y){
   const i=Math.floor(fi), j=Math.floor(fj), t=fi-i, s=fj-j, k=i*G.nx+j, h=n=>TR.zmin + G.H[n]/65535*ZR, b=h(k+1), c=h(k+G.nx);
   if (s+t<=1){ const a=h(k); return a+(b-a)*s+(c-a)*t; } const d=h(k+G.nx+1); return d+(c-d)*(1-s)+(b-d)*(1-t);
 }
+/** The land under the feet: the square as it is drawn, cut to the pads beside a building. */
+const underfoot=(x,y)=>regions?.drawn(x,y)??meshAt(x,y);
 function slopeAt(x,y){ const d=5; return Math.hypot(hAt(x+d,y)-hAt(x-d,y), hAt(x,y+d)-hAt(x,y-d))/(2*d)*100; }
 
 // ------------------------------------------------------------------ scene
@@ -1225,13 +1227,13 @@ function blocked(x, y, dropping){
 /** Inside the plan of a model with its own floors (b.floors); the bank round it is the drawn one. */
 function onFloor(b,x,y){ const [u,v]=local(b,x,y); return Math.abs(u)<=b.w/2 && Math.abs(v)<=b.d/2; }
 function groundAt(x,y,land){   // land: without the bases, steps and gardens, which hooves and wheels keep off; a led way does go up the banks of models with their own floors
-  for (const b of WALKED){ if (!inScen(b) || !onFloor(b,x,y)) continue; const [u,v]=local(b,x,y), z=WALK.surface(b.w,b.d,b.pad_z,meshAt(x,y),u,v); if (z!=null) return {z, b:null}; }
+  for (const b of WALKED){ if (!inScen(b) || !onFloor(b,x,y)) continue; const [u,v]=local(b,x,y), z=WALK.surface(b.w,b.d,b.pad_z,underfoot(x,y),u,v); if (z!=null) return {z, b:null}; }
   const over=sitedAt(x,y,land); if (over) return {z:over.z, b:null, on:over.step}; if (over===null && !land){ const d=dropAt(x,y); if (d && !d.land) return {z:d.to, b:null, on:.35}; }
   for (const b of T.buildings){ if (!inScen(b) || !b.enterable || b.model && b!==inside) continue; if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w) continue;
     const [u,v]=local(b,x,y), e = bench.root.visible&&bench.has(b)?.1:.6, on = b.round ? Math.hypot(u,v)<b.w/2+e : (Math.abs(u)<b.w/2+e && Math.abs(v)<b.d/2+e);
     const ins = b.round ? Math.hypot(u,v)<b.w/2-.3 : (Math.abs(u)<b.w/2-.2 && Math.abs(v)<b.d/2-.2);
     if (on) return {z:b.pad_z+.2+(inside===b?floorN*b.storey_h:0), b: ins?b:null}; }
-  return {z:bench.surface(x,y)??meshAt(x,y)+(onDrive(x,y)?.05:0), b:null};
+  return {z:bench.surface(x,y)??underfoot(x,y)+(onDrive(x,y)?.05:0), b:null};
 }
 // Placed models and concept drawings: walls, bases, steps and open gardens as they are drawn (solid.mjs). Read once, when the walker comes near. Of a model that brings its own floors (b.floors) only the bank is read.
 const WATER=Object.keys(LOOK).indexOf('water'), wetName=o=>/water|pool/i.test([].concat(o.material)[0].name+' '+o.name);
@@ -1244,7 +1246,7 @@ let shapeJob=null, shapesAt=0, shapeMs=3, stood=null;   // stood: where the last
 function readShapes(){ const now=performance.now(); if (!shapeJob && now-shapesAt>250){ shapesAt=now; for (const b of sited(walkPos.x,walkPos.y,12)) if (shapeKey(b)!==b.shape?.key){ shapesAt=0; shapeJob=shapeOfSite(b); const [u,v]=local(b,walkPos.x,walkPos.y); shapeMs=Math.abs(u)<b.model.w/2+8 && Math.abs(v)<b.model.d/2+8 ? 12 : 3; break; } }
   while (shapeJob && performance.now()<now+shapeMs) if (shapeJob.next().done) shapeJob=stood=null; }
 function shapeKey(b){ const m=b.model; return [b.drawn?!!b.drawn.mesh:!m.row.near_on_approach||!!m.ready, !!b.floors, bench.root.visible&&bench.root.children[0]?.id, b.reseated, scenIdx].join(); }   // read again when its detailed copy has come, the ground around it changed (reseat) or the terraces were built anew
-function shapeLand(b,u,v){ const c=Math.cos(b.rot), s=Math.sin(b.rot), x=b.x+u*c-v*s, y=b.y+u*s+v*c; return bench.surface(x,y)??grade(x,y,meshAt(x,y))+(onDrive(x,y)?.05:0); }
+function shapeLand(b,u,v){ const c=Math.cos(b.rot), s=Math.sin(b.rot), x=b.x+u*c-v*s, y=b.y+u*s+v*c; return bench.surface(x,y)??underfoot(x,y)+(onDrive(x,y)?.05:0); }
 function* shapeOfSite(b){
   const q=b.drawn, m=b.model, key=shapeKey(b), whole=key.startsWith('true');
   const parts=[], [sx,sz]=S(b.x,b.y), to=new THREE.Matrix4().makeRotationY(b.rot).setPosition(sx,0,sz).invert(), box=(w,d,a,h)=>{ const g=new THREE.BoxGeometry(w,h-a,d).translate(0,(a+h)/2,0); parts.push({pos:g.attributes.position.array, idx:g.index.array}); };
@@ -1259,7 +1261,7 @@ function* shapeOfSite(b){
 }
 /** What stands at x,y: {z, step} to stand on and the highest step there, undefined for the land, null where the body stops. Far from the walker only the outline is asked. */
 function sitedAt(x, y, banks){ const here=Math.hypot(x-walkPos.x,y-walkPos.y)<40; let z, step;
-  for (const b of sited(x,y,0)){ if (banks && !b.floors) continue; const [u,v]=local(b,x,y), h=b.shape || here && Math.abs(u)<b.model.w/2+15 && Math.abs(v)<b.model.d/2+15 && ([...shapeOfSite(b)],b.shape) ? b.shape.at(u,v) : !b.floors && Math.abs(u)<b.model.w/2+.92 && Math.abs(v)<b.model.d/2+.92 ? null : undefined; if (h===null) return null; if (h!==undefined && !(z>h) && !(b.pad && h<meshAt(x,y) && !inRing(b.pad,u,v))) z=h, step=b.shape.step; }   // a bank's foot goes under the land, also when finer ground comes later
+  for (const b of sited(x,y,0)){ if (banks && !b.floors) continue; const [u,v]=local(b,x,y), h=b.shape || here && Math.abs(u)<b.model.w/2+15 && Math.abs(v)<b.model.d/2+15 && ([...shapeOfSite(b)],b.shape) ? b.shape.at(u,v) : !b.floors && Math.abs(u)<b.model.w/2+.92 && Math.abs(v)<b.model.d/2+.92 ? null : undefined; if (h===null) return null; if (h!==undefined && !(z>h) && !(b.pad && h<underfoot(x,y) && !inRing(b.pad,u,v))) z=h, step=b.shape.step; }   // a bank's foot goes under the land, also when finer ground comes later
   return z===undefined ? z : {z, step}; }
 /** How far beside the path the guided walk goes here: nothing, or the nearest way round what stands on it now and in the next metres. */
 function aside(x, y, head, now){
