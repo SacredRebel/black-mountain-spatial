@@ -1,7 +1,7 @@
 # Lab for M8 only. Nothing here merges, deploys or publishes. Delete the branch when done.
 name: Nature lab
 on: {push: {branches: ['duet/L-nature-lab']}}
-concurrency: {group: "nature-lab-${{ github.sha }}", cancel-in-progress: false}
+concurrency: {group: nature-lab-45dbc9ec7d2a8c6484065b0e92f0c8b3b64d439d, cancel-in-progress: true}
 permissions: {contents: read}
 jobs:
   plan:
