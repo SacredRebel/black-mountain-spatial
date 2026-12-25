@@ -126,6 +126,7 @@ export function createNature(host) {
   float w=sin(uTime*1.5+c.x*.21+c.z*.17)+.5*sin(uTime*3.3+c.x*.9${bend < .05 ? '+position.x*1.7+position.z*1.3' : ''}); float b=${bend.toFixed(3)}*max(0.,position.y)*position.y*w*${breeze.toFixed(1)}; transformed.x+=b; transformed.z+=b*.45;${push ? `
   vec2 dp=c.xz-uEye.xz; float dd=length(dp)+1e-4, pk=(1.-smoothstep(.15,1.1,dd))*${push.toFixed(2)}*max(0.,position.y); vec3 ld=vec3(dp.x/dd,0.,dp.y/dd)*mat3(instanceMatrix); transformed.xz+=ld.xz*pk; transformed.y-=pk*.4;` : ''} }`);   // the walker's legs part the grass
       if (!solid) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);');   // both sides of a blade take the light of its upper side
+      if (tag !== 'st' && tag !== 'wood') sh.fragmentShader = '#ifdef SHADOWMAP_TYPE_PCF_SOFT\n#undef SHADOWMAP_TYPE_PCF_SOFT\n#define SHADOWMAP_TYPE_BASIC\n#endif\n' + sh.fragmentShader;   // blades and leaves are too fine to show how soft a shadow's edge is: one look instead of sixteen
       if (glow) sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 #if NUM_DIR_LIGHTS > 0
 { float to=max(dot(-normalize(vViewPosition),directionalLights[0].direction),0.); totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.1,1.08,.62)*directionalLights[0].color*(.012+${glow.toFixed(2)}*to*to*to); }
