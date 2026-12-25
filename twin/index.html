@@ -1241,7 +1241,7 @@ function* shapeOfSite(b){
   const parts=[], [sx,sz]=S(b.x,b.y), to=new THREE.Matrix4().makeRotationY(b.rot).setPosition(sx,0,sz).invert(), box=(w,d,a,h)=>{ const g=new THREE.BoxGeometry(w,h-a,d).translate(0,(a+h)/2,0); parts.push({pos:g.attributes.position.array, idx:g.index.array}); };
   const add=(o,range)=>{ if (/leaf/.test([].concat(o.material)[0].name)) return; o.updateWorldMatrix(true,false); const p=o.geometry.attributes.position, pos=p.isInterleavedBufferAttribute||p.normalized?Float32Array.from({length:p.count*3},(_,i)=>p.getComponent(i/3|0,i%3)):p.array;
     const m=to.clone().multiply(o.matrixWorld).elements, {finish,color}=o.geometry.attributes; let idx=o.geometry.index?.array; if (range) idx=idx.subarray(range[0],range[0]+range[1]);
-    if (!finish) return void parts.push({pos, idx, m, water:wetName(o), earth:o.material===bankMat, colour:color&&(i=>[color.getX(i),color.getY(i),color.getZ(i)])});
+    if (!finish) return void parts.push({pos, idx, m, water:wetName(o), earth:[].concat(o.material).includes(bankMat), colour:color&&(i=>[color.getX(i),color.getY(i),color.getZ(i)])});
     const wet=[], dry=[]; for (let i=0;i<idx.length;i+=3) (finish.getX(idx[i])===WATER?wet:dry).push(idx[i],idx[i+1],idx[i+2]); parts.push({pos,idx:dry,m},{pos,idx:wet,m,water:true}); };
   if (b.concept){ box(m.w+1.2,m.d+1.2,b.base_z-2.4,b.pad_z); if (q?.mesh) add(q.mesh); else if (q) add(concepts.drawn,concepts.drawn.userData.ranges[q.at]); else box(m.w,m.d,b.pad_z,b.pad_z+m.row.height); }
   else for (const k of m.g.children) if (k!==(whole?m.f:m.n)){ let walked=false; k.traverse(o=>{ if (o.name==='collider') walked=true; });   // a masterwork brings its own mesh to walk on, without the flowers
