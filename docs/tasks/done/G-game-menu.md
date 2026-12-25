@@ -21,3 +21,22 @@ What stood where, and where it is now. The menu is `twin/menu` (Lemuria Worlds h
 Old addresses (`?worlds=`, `?scenario=`, `?open=places&kind=`, `?building=`) open the right part. `?menu=new` is gone after the change-over.
 
 Keys can be changed under Settings, Controls and are kept on the device. The welcome for invited guests works as before and stands over the menu until it is closed.
+
+## Pictures
+
+Every page of the design beside what is built, from the browser check: `G-map-computer.jpg`, `G-map-phone.jpg`, `G-worlds-computer.jpg`, `G-worlds-phone.jpg`.
+
+## How fast it is
+
+Measured in the browser check on the test machine, which draws without a graphics card. `Before` is the `main` that was there before the release (`dcadb6e`), in the same run on the same machine, middle of three visits. These numbers compare two versions; they say nothing about the speed on a real computer.
+
+| | Before | Now |
+|---|---|---|
+| Menu opens | | 5 to 22 ms (allowed: 200 ms) |
+| Start screen can be pressed | | 0.4 to 0.5 s |
+| Computer: the land in its photo is on the screen | 19.8 s | 13.1 s |
+| Computer: longest standstill while loading | 9.7 s | 5.9 s |
+| Phone: the land in its photo is on the screen | 10.9 s | 10.8 s |
+| Phone: longest standstill while loading | 7.4 s | 4.7 s |
+
+Not reached: before, a first bare picture of the land stood after about 3 s; now the start screen stands there instead and the land follows, finished. On the test machine the quiet preparation of the walk behind the start screen took one to three minutes on the computer size (27 s on the phone size); starting earlier works, the rest is then prepared on the way.

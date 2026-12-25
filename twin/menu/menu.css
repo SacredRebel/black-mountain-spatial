@@ -155,7 +155,7 @@ svg {
   opacity: 0;
 }
 #turn.go {
-  animation: tu 0.85s var(--ease);
+  animation: tu 0.5s var(--ease);
 }
 @keyframes tu {
   0% {
@@ -201,8 +201,8 @@ svg {
 }
 .t .ic {
   transition:
-    transform 0.5s var(--ease),
-    color 0.25s;
+    transform 0.22s var(--ease),
+    color 0.2s;
 }
 @media (hover: hover) {
   .t:hover {
@@ -223,7 +223,7 @@ svg {
   margin-left: -60px;
   height: 18px;
   z-index: 1;
-  transition: transform 0.55s var(--ease);
+  transition: transform 0.28s var(--ease);
   color: var(--gold);
 }
 .key {
@@ -279,12 +279,12 @@ svg {
   padding: 0;
 }
 .in > * {
-  animation: in 0.55s var(--ease) both;
+  animation: in 0.26s var(--ease) both;
 }
 @keyframes in {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -318,7 +318,7 @@ svg {
   height: 1.5px;
   background: var(--gold);
   transform: scaleX(0);
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.22s var(--ease);
 }
 .sub button[aria-pressed='true'] {
   color: var(--ink);
@@ -344,9 +344,9 @@ svg {
   width: 100%;
   min-height: 66px;
   padding: 9px 18px 9px 10px;
-  animation: in 0.5s calc(var(--n) * 45ms) var(--ease) both;
+  animation: in 0.24s calc(min(var(--n), 8) * 20ms) var(--ease) both;
   transition:
-    padding 0.35s var(--ease),
+    padding 0.16s var(--ease),
     color 0.2s;
 }
 .row b {
@@ -420,7 +420,7 @@ svg {
   transform: scaleX(0.5);
   transform-origin: 0 50%;
   transition:
-    transform 0.45s var(--ease),
+    transform 0.24s var(--ease),
     opacity 0.2s;
 }
 @media (hover: hover) {
@@ -532,8 +532,8 @@ svg {
     scale(var(--sc));
   opacity: var(--o);
   transition:
-    transform 0.8s var(--ease),
-    opacity 0.5s;
+    transform 0.5s var(--ease),
+    opacity 0.3s;
 }
 .sign {
   width: 300px;
@@ -554,7 +554,7 @@ svg {
     var(--p) 50% 0 / auto 72% no-repeat,
     #0a2724;
   overflow: hidden;
-  transition: filter 0.5s;
+  transition: filter 0.3s;
 }
 .sign[aria-selected='false'] .pic {
   filter: brightness(0.74);
@@ -1101,7 +1101,7 @@ svg {
   bottom: 92px;
   width: min(410px, 34vw);
   padding: 22px 24px;
-  animation: in 0.45s var(--ease) both;
+  animation: in 0.24s var(--ease) both;
 }
 .info h2 {
   display: flex;
@@ -1368,7 +1368,7 @@ button.key {
   grid-template-columns: 44px 1fr 250px;
   align-items: center;
   min-height: 56px;
-  animation: in 0.5s calc(var(--n) * 45ms) var(--ease) both;
+  animation: in 0.24s calc(min(var(--n), 8) * 20ms) var(--ease) both;
   border-bottom: 1px solid rgba(236, 208, 143, 0.14);
   transition: background 0.25s;
 }
@@ -1433,11 +1433,18 @@ button.key {
 .hud {
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
 }
-.goal {
+.lead {
   position: absolute;
   left: 44px;
   top: 32px;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: calc(28vw - 56px);
+}
+.goal {
   display: flex;
+  text-align: left;
   gap: 14px;
 }
 .goal .ic {
@@ -1484,7 +1491,7 @@ button.key {
 }
 .arrive {
   position: absolute;
-  top: 11.5%;
+  top: max(15%, 96px);
   left: 50%;
   width: min(720px, 92vw);
   transform: translateX(-50%);
@@ -1496,9 +1503,9 @@ button.key {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 250px;
-  margin: -125px;
-  opacity: 0.5;
+  width: 190px;
+  margin: -95px;
+  opacity: 0.4;
   z-index: -1;
 }
 .arrive h2 {
@@ -1615,7 +1622,7 @@ button.key {
 }
 .views.on button {
   display: flex;
-  animation: in 0.35s var(--ease) both;
+  animation: in 0.2s var(--ease) both;
 }
 .views button[aria-pressed='true'] {
   border-color: var(--gold);
@@ -1899,9 +1906,10 @@ button.key {
   .opt .ic {
     margin-left: 2px;
   }
-  .goal {
+  .lead {
     left: 16px;
     top: 78px;
+    max-width: calc(100vw - 32px);
   }
   .compass {
     width: 86vw;
@@ -2067,7 +2075,7 @@ a {
 #hud {
   visibility: hidden;
   opacity: 0;
-  transition: opacity 0.35s;
+  transition: opacity 0.2s;
 }
 /* the page around the menu can ask for the walking signs to step aside (--beside), and for the way into the menu too (--open) */
 [data-s='hud'] #hud {
@@ -2251,7 +2259,7 @@ a {
   pointer-events: auto;
 }
 .info.long {
-  top: 150px;
+  max-height: calc(100% - 242px);
   width: min(470px, 40vw);
   display: flex;
   flex-direction: column;
@@ -2370,6 +2378,7 @@ a.btn {
 }
 .goal p {
   max-width: 300px;
+  text-wrap: pretty;
 }
 .gic {
   display: contents;
@@ -2384,20 +2393,13 @@ a.btn {
   display: block;
 }
 .extra {
-  position: absolute;
-  left: 50%;
-  bottom: 146px;
-  transform: translateX(-50%);
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 8px;
-  max-width: 92vw;
   text-shadow: none;
 }
 .extra .live {
   flex: 1 1 100%;
-  text-align: center;
   font-weight: 600;
   text-shadow: 0 1px 6px #000;
 }
@@ -2453,26 +2455,30 @@ a.btn {
   stroke-dasharray: 1;
   transition: stroke-dashoffset 0.5s;
 }
-/* somebody talks: near the bottom, one or two sentences at a time */
+/* somebody talks: a strip along the bottom, the words left and the answers right; the person and the land stay in view */
 .talk {
   position: fixed;
-  left: 50%;
-  bottom: 40px;
-  transform: translateX(-50%);
-  width: min(620px, calc(100vw - 24px));
-  max-height: 62vh;
+  inset: auto 0 0;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1.1fr) minmax(0, 1fr);
+  column-gap: 5vw;
+  max-height: 72vh;
   overflow: auto;
-  padding: 18px 22px;
+  padding: 96px 8vw 44px;
   z-index: 8;
+  background: linear-gradient(transparent, rgba(6, 24, 22, 0.78) 34%, rgba(4, 16, 15, 0.96));
+}
+.talk.first {
+  animation: tk 0.24s var(--ease) both;
 }
 .talk .hd {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   align-items: center;
 }
 .talk h2 {
   color: var(--gold);
-  font-size: 25px;
+  font-size: 30px;
 }
 .talk h2 small {
   display: block;
@@ -2480,15 +2486,73 @@ a.btn {
   color: var(--dim);
 }
 .talk > p {
-  margin: 10px 0;
-  font-size: 17px;
+  max-width: 34em;
+  margin: 14px 0 0;
+  font-size: 19px;
+  line-height: 1.5;
 }
 .talk .list {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: end;
   width: 100%;
   max-height: none;
 }
+.talk > p,
+.talk .list {
+  animation: tk 0.2s var(--ease) both;
+}
 .talk .row {
   min-height: 48px;
+}
+@keyframes tk {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+/* while somebody talks or a quest ends, everything else on the walking screen steps back */
+.hud {
+  transition: opacity 0.18s var(--ease);
+}
+:has(> #over > .talk, > #over > .won) .hud {
+  opacity: 0;
+}
+/* a place's name first, the message under it */
+:has(.arrive) > .say {
+  top: 37%;
+}
+@media (max-width: 760px) {
+  :has(.arrive) > .say {
+    top: 31%;
+  }
+  .talk {
+    display: block;
+    padding: 72px 18px 20px;
+  }
+  .talk > p {
+    margin: 10px 0 12px;
+    font-size: 17px;
+  }
+  .talk h2 {
+    font-size: 25px;
+  }
+}
+@media (max-height: 500px) and (min-width: 761px) {
+  :has(.arrive) > .say {
+    top: 56%;
+  }
+  .talk {
+    max-height: 88vh;
+    padding: 56px 44px 16px;
+    column-gap: 28px;
+  }
+  .talk h2 {
+    font-size: 22px;
+  }
+  .talk > p {
+    margin-top: 8px;
+    font-size: 16px;
+  }
 }
 /* nothing stands behind the first picture until the land itself is drawn */
 [data-start] {
@@ -2522,9 +2586,6 @@ a.btn {
     width: 96px;
     height: 74px;
   }
-  .extra {
-    bottom: 262px;
-  }
   .goal p {
     max-width: 62vw;
   }
@@ -2554,9 +2615,6 @@ a.btn {
   }
   .say {
     top: 30%;
-  }
-  .talk {
-    bottom: 12px;
   }
 }
 @media (pointer: coarse) and (min-width: 761px) {
@@ -2590,7 +2648,7 @@ a.btn {
   bottom: -34px;
   height: calc(100% + 60px);
   aspect-ratio: 0.8;
-  animation: gf 0.5s ease both;
+  animation: gf 0.28s ease both;
 }
 .figure .geo:first-child {
   --sw: 0.24;
@@ -2801,8 +2859,7 @@ a.btn {
     margin: 0 0 0 4px;
   }
   /* between the walking thumb on the left and the buttons on the right */
-  .prompt,
-  .extra {
+  .prompt {
     max-width: calc(100vw - 204px);
   }
   .prompt {
@@ -2811,10 +2868,215 @@ a.btn {
     padding: 7px 14px;
     font-size: 15px;
   }
-  .extra {
-    bottom: 290px;
-  }
   .thumbs {
     bottom: calc(190px + var(--thumbs-lift, 0px)) !important;
   }
+}
+@media (max-width: 760px) {
+  .tip {
+    left: calc(50% - 34px);
+  }
+  .card .nums {
+    gap: 10px;
+    white-space: nowrap;
+  }
+}
+/* fingers need no key names */
+@media (pointer: coarse) {
+  :is(#top, #foot, #hud .open, #hud .prompt, #hud .views) .key {
+    display: none;
+  }
+}
+/* a phone held sideways: everything the big screen has, in half the height */
+@media (max-height: 500px) and (min-width: 761px) {
+  #top {
+    height: 52px;
+  }
+  .t {
+    padding: 14px 2px;
+    font-size: 15px;
+  }
+  .s:not(.full) {
+    inset: 52px 0 34px;
+    padding: 8px 44px 0;
+  }
+  #chip {
+    left: 44px;
+    bottom: 9px;
+    max-width: 48vw;
+    font-size: 13px;
+  }
+  #foot {
+    bottom: 0;
+  }
+  .sub {
+    gap: 18px;
+    margin-bottom: 4px;
+  }
+  .sub button {
+    font-size: 14px;
+  }
+  .finder,
+  .list,
+  .set {
+    width: min(310px, 100%);
+  }
+  .set {
+    width: min(480px, 58vw);
+  }
+  .list,
+  .set {
+    max-height: calc(100% - 50px);
+  }
+  .finder {
+    margin: 0;
+    gap: 0 10px;
+  }
+  .find,
+  .which {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .kinds {
+    order: 3;
+  }
+  .finder ~ .list {
+    max-height: calc(100% - 146px);
+  }
+  .row {
+    min-height: 54px;
+    padding-block: 4px;
+  }
+  .card {
+    padding: 12px;
+  }
+  .card h2 {
+    font-size: 19px;
+  }
+  .card p {
+    font-size: 13px;
+  }
+  .card img,
+  .card .hd:has(.nums) img {
+    width: 84px;
+    height: 64px;
+  }
+  .card .nums {
+    gap: 12px;
+    margin: 4px 0;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .card .nums b {
+    font-size: 17px;
+  }
+  .card .acts {
+    margin-top: 6px;
+  }
+  .card .ways {
+    margin-top: 6px;
+    padding-top: 2px;
+  }
+  .card .ways button {
+    padding: 4px 2px;
+  }
+  .lift {
+    bottom: 34px;
+    left: -130px;
+    width: 360px;
+  }
+  .pin .stalk {
+    height: 34px;
+  }
+  .info,
+  .info.long {
+    top: 104px;
+    right: 44px;
+    bottom: auto;
+    max-height: calc(100% - 144px);
+    padding: 12px 18px;
+    overflow: auto;
+  }
+  .info h2 {
+    font-size: 21px;
+  }
+  .tale {
+    left: 376px;
+    top: 58px;
+    bottom: 26px;
+    width: calc(100vw - 600px);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+  }
+  .tale h2 {
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+  .wheel {
+    right: 20px;
+    top: 60px;
+    width: 190px;
+    transform: none;
+  }
+  .brand h1 {
+    font-size: 46px;
+  }
+  .brand p {
+    font-size: 15px;
+  }
+  .inside {
+    bottom: 58px;
+    gap: 22px;
+  }
+  .lead {
+    top: 14px;
+    gap: 8px;
+  }
+  .goal .ic {
+    width: 26px;
+    height: 26px;
+  }
+  .goal h3 {
+    font-size: 16px;
+  }
+  .goal p {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .compass {
+    top: 12px;
+  }
+  .mini {
+    left: 190px;
+    bottom: 16px;
+    width: 100px;
+    height: 100px;
+  }
+  .mini .p {
+    inset: 10px;
+  }
+  .open {
+    bottom: 16px;
+  }
+  .open.two {
+    bottom: 70px;
+  }
+  .views {
+    bottom: 124px;
+  }
+  .thumbs {
+    bottom: 186px !important;
+  }
+  .prompt {
+    bottom: 66px;
+  }
+  .tip {
+    left: calc(50% + 12px);
+    bottom: 16px;
+  }
+}
+/* every press answers at once */
+:is(.row, .t, .sub button, .open, .prompt, .mini, .opt button, .views button, .thumbs button):active {
+  scale: 0.97;
 }
