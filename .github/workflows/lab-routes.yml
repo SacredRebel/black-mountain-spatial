@@ -1,0 +1,26 @@
+# Makes twin/data/open-world.json again from the public ground data, on this branch only. Publishes nothing: the result is a file to look at.
+name: Lab routes
+on: {push: {branches: ['lab/routes*']}}
+permissions: {contents: read}
+jobs:
+  routes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {include: [{name: before, places: 11944be}, {name: now, places: ''}]}}
+    name: routes ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - run: '[ -z "${{ matrix.places }}" ] || git checkout -q ${{ matrix.places }}'
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q rasterio pyproj numpy scipy shapely pillow pyarrow
+      - name: ground
+        run: |
+          mkdir -p /tmp/bmr; sed '/^px = /,$d' scripts/l63/fetch_sources.py > scripts/l63/ground_only.py
+          BMR_TMP=/tmp/bmr python scripts/l63/ground_only.py; rm scripts/l63/ground_only.py
+      - run: BMR_TMP=/tmp/bmr python scripts/l70/build_open_world.py
+      - run: git diff --stat; node --test tests/l70-*.test.mjs | tail -40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'routes-${{ matrix.name }}', path: 'twin/data/open-world*'}
