@@ -160,7 +160,7 @@ export async function openMenu(){
   };
   /** On a touch screen: what each thumb and each round button does. */
   const thumbed = () => menu.by() === 'touch' || matchMedia('(hover:none) and (pointer:coarse)').matches;
-  const THUMBED = [['foot', 'Walk forward, Walk back', 'Left thumb: the round stick'], ['compass', 'Look around', 'Right thumb: drag'], ['hill', 'Jump', 'Round button'], ['run', 'Run', 'Round button: tap on, tap off'], ['wing', 'Dash', 'Round button'], ['wave', 'Use, enter, talk', 'Tap the sign that appears']].map(([icon, name, value]) => ({type:'text', icon, name, value}));
+  const THUMBED = [['foot', 'Walk forward, Walk back', 'Left thumb'], ['compass', 'Look around', 'Right thumb'], ['hill', 'Jump', 'Round button'], ['run', 'Run', 'Round button'], ['wing', 'Dash', 'Round button'], ['wave', 'Use, enter, talk', 'Tap the sign']].map(([icon, name, value]) => ({type:'text', icon, name, value}));
   const SETTING_TABS = [['graphics', 'gem', 'Graphics'], ['camera', 'eye', 'Camera'], ['controls', 'keys', 'Controls'], ['sound', 'sound', 'Sound'], ['comfort', 'heart', 'Comfort'], ['account', 'character', 'Account']];
   game.setKey = (id, code) => { if (!allowed(code)) return c.say('This key keeps its own meaning.'); keys = change(keys, id, code); keep('bmr-keys', keys); c.bind(keys); };
 
@@ -200,11 +200,15 @@ export async function openMenu(){
   // one message at a time: a place's name has its moment, then it makes room for what there is to say; a new message takes the place of the last
   let saidTill = 0, titleAt = -1e9, held = 0, prompted = '';
   const appear = (el, y = 6) => { if (el && !game.still) el.animate([{opacity:0, translate:`0 ${y}px`}, {opacity:1, translate:'0 0'}], {duration:160, easing:'ease-out'}); };
-  function title(...a){ titleAt = performance.now(); menu.arrive(...a); }
-  function tell(text, ms = 4000){ clearTimeout(held); const wait = titleAt+2600-performance.now(); if (wait > 0) return void (held = setTimeout(tell, wait, text, ms));
-    menu.root.querySelector('.arrive')?.remove(); titleAt = -1e9; const old = performance.now() < saidTill; saidTill = performance.now()+ms; menu.say(text, ms); if (!old) appear(menu.root.querySelector('.say'), -6); }
+  /** On a small screen nothing on the walking screen lies on something else: a name or message goes under the goal and beside the round buttons, the thing to press goes over the stick and the hint. */
+  const sign = q => { const el = menu.root.querySelector(q); return el && !el.hidden && el.getClientRects().length ? el : null; };
+  const clear = (el, other, up, own = 'top') => { if (!el || !other) return; const a = el.getBoundingClientRect(), b = other.getBoundingClientRect(); if (!a.width || !b.width || a.left >= b.right || a.right <= b.left || a.top >= b.bottom+6 || a.bottom <= b.top-6) return; const by = up ? a.bottom-b.top+10 : a.top-b.bottom-10; el.style[own] = `${parseFloat(getComputedStyle(el)[own])+(own === 'bottom' ? by : -by)}px`; };
+  let tidyAt = 0; function tidy(now){ if (now-tidyAt < 250 || !matchMedia('(pointer:coarse), (max-width:760px)').matches) return; tidyAt = now; const goal = sign('.lead'), thumb = sign('.thumbs button'); for (const el of [sign('.arrive'), sign('.say')]){ const room = thumb ? thumb.getBoundingClientRect().left*2-innerWidth-20 : 0; if (el && room > 240) el.style.maxWidth = room+'px'; clear(el, goal); } const p = sign('.prompt'); clear(p, document.getElementById('joy'), true, 'bottom'); clear(p, sign('.tip'), true, 'bottom'); }
+  function title(...a){ titleAt = performance.now(); menu.arrive(...a); tidyAt = 0; }
+  function tell(text, ms = 4000){ clearTimeout(held); const wait = sign('.talk') ? 300 : titleAt+2600-performance.now(); if (wait > 0) return void (held = setTimeout(tell, wait, text, ms));
+    menu.root.querySelector('.arrive')?.remove(); titleAt = -1e9; const old = performance.now() < saidTill; saidTill = performance.now()+ms; menu.say(text, ms); sign('.say')?.style.removeProperty('top'); tidyAt = 0; if (!old) appear(menu.root.querySelector('.say'), -6); }
   /** A new thing to press comes in softly. */
-  function prompting(){ const el = menu.root.querySelector('.prompt'), n = el && !el.hidden ? el.textContent : ''; if (n === prompted) return; prompted = n; if (n) appear(el); }
+  function prompting(){ const el = menu.root.querySelector('.prompt'), n = el && !el.hidden ? el.textContent : ''; if (n === prompted) return; prompted = n; if (n){ el.style.bottom = ''; tidyAt = 0; appear(el); } }
   // the place's name, once, when you arrive; a room's name inside
   let stood = null, room = null, named = new Map(), arriveAt = 0;
   function arriving(now){ if (now-arriveAt < 400 || now < saidTill || menu.part !== 'hud' || c.mode === 'fly') return; arriveAt = now; const at = here(), b = c.inside;
@@ -283,7 +287,7 @@ export async function openMenu(){
     /** Straight onto the land, without the start; read again (F5), you are where you were. */
     walking, land(){ if (menu.part === 'circle') begin(!api.again); }, again:performance.getEntriesByType('navigation')[0]?.type === 'reload', there:null, toWorld:href => withComfort(href, set),
     /** Once a frame. true: what is on the screen needs no picture of the land. */
-    covers(now, dt){ const p = menu.part, open = menu.open; if (!open){ if (p === 'hud'){ arriving(now); drawMini(now); } menu.tick(now); if (p === 'hud') prompting(); return false; } menu.tick(now); if (p === 'map') return false; if (!c.opened) return false;
+    covers(now, dt){ const p = menu.part, open = menu.open; if (!open){ if (p === 'hud'){ arriving(now); drawMini(now); } menu.tick(now); if (p === 'hud'){ prompting(); tidy(now); } return false; } menu.tick(now); if (p === 'map') return false; if (!c.opened) return false;
       if (p === 'journey' || p === 'worlds') return true; if (p === 'circle' && !menu.begun) return !bare && !!c.arrived;
       const feet = c.mode === 'fly' ? [...c.start.slice(0, 2)] : [c.walkPos().x, c.walkPos().y], z = c.mode === 'fly' ? c.meshAt(...feet) : c.walkPos().z, [sx, sz] = c.S(...feet), stamp = c.stamp(), busyPerson = player?.playing || moving;
       const drew = stage.draw(p, now, dt, {at:[sx, z, sz], face:c.lightSide(), lines:set.lines, stamp, hide:c.hideTags, pose:d => { c.idle(); player?.step(d); }, moving:!game.slow || dirty || !!busyPerson && !game.still}); if (drew) dirty = false; void slowMark; return true; },
