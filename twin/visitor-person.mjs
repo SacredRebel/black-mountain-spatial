@@ -51,11 +51,11 @@ export async function loadPerson(THREE, id, look) {
   const mats = new Set(); model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; mats.add(o.material); } });
   for (const m of mats) { m.metalness = 0; m.roughness = Math.max(.7, m.roughness); if (m.transparent) { m.transparent = false; m.alphaTest = .45; m.depthWrite = true; } }
   await Promise.all([...mats].map(m => dye(THREE, m, id, look).catch(() => {})));
-  const g = rigPerson(THREE, model); g.userData.body = id; return g;
+  const g = rigPerson(THREE, model, 1.78, /ananya|feminine/.test(id) ? 'feminine' : 'masculine'); g.userData.body = id; return g;
 }
 
-/** Any model on this skeleton as a walking group, `height` metres tall (null keeps the size it has). */
-export function rigPerson(THREE, model, height = 1.78) {
+/** Any model on this skeleton as a walking group, `height` metres tall (null keeps the size it has). It walks by gait() until the real clips are there. */
+export function rigPerson(THREE, model, height = 1.78, sex = 'masculine') {
   const g = new THREE.Group(), body = new THREE.Group(); body.rotation.y = Math.PI; g.add(body); body.add(model);
   model.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(model, true), k = height ? height / (box.max.y - box.min.y) : 1; model.scale.multiplyScalar(k); model.position.y = -box.min.y * k;
@@ -75,7 +75,15 @@ export function rigPerson(THREE, model, height = 1.78) {
     if (a && b) fingers.push({ o, open: o.quaternion.clone(), axis: b.sub(a).normalize().multiplyScalar(s === 'Left' ? 1 : -1).applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion()).invert()) });
   } });
   let held = 0; const grip = a => { if (a === held) return; held = a; for (const f of fingers) f.o.quaternion.copy(f.open).multiply(R.setFromAxisAngle(f.axis, a)); };
-  g.userData.pose = p => { grip(p.grip || 0);
+  // the untouched body, parents first, seen from `body`, where it faces +z: the clips are turned onto it, and gait() starts from it again after them
+  const rest = []; model.traverse(o => { if (o.isBone) { const parent = rest.findIndex(r => r.bone === o.parent), over = restOf(o.parent);
+    rest.push({ bone: o, parent, over, turn: restOf(o), quaternion: o.quaternion.clone(), position: o.position.clone(), at: body.worldToLocal(o.getWorldPosition(new THREE.Vector3())), into: o.parent.matrixWorld.clone().invert().multiply(body.matrixWorld) }); } });
+  g.userData.rest = rest; let clipped = false;
+  import('./walk-clips.mjs').then(m => m.createWalk(THREE, g, rest, sex)).then(w => { g.userData.walk = w; }, () => { /* gait() keeps walking */ });
+  g.userData.pose = p => {
+    const walk = g.userData.walk; if (walk && p.speed !== undefined) { walk.pose(p); model.position.y = base; clipped = true; return; }
+    if (clipped) { for (const r of rest) { r.bone.quaternion.copy(r.quaternion); r.bone.position.copy(r.position); } clipped = false; held = 0; }
+    grip(p.grip || 0);
     turn('Spine', p.lean, 0, 0, 0); turn('Neck', p.lean * .3, 0, p.lean, 0);
     for (const [side, leg, arm, s] of [['Left', p.left, p.armL, -1], ['Right', p.right, p.armR, 1]]) {
       const shin = -(leg.hip - leg.knee), drop = s * .1, reach = -arm + p.lean;   // at rest the arms hang a little out, elbows softly bent

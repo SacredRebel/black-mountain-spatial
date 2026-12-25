@@ -5,6 +5,11 @@ import {gait, stride, wrap} from '../walk-motion.mjs';
 
 const HORSE = new URL('../assets/horse.glb', import.meta.url).href, TALL = 1.06, BIT = [.066, 1.6, 1.27];
 
+/** The horse's file, once for everyone who draws one. */
+let herd = null; const horse = () => herd ||= Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/utils/SkeletonUtils.js')]).then(async ([{GLTFLoader}, {clone}]) => ({...await new GLTFLoader().loadAsync(HORSE), clone})).catch(e => { herd = null; throw e; });
+/** How something 2.4 m long and 1.6 m wide lies on the ground when it heads that way, in radians. */
+export const lie = (ground, x, y, head) => { const fx = -Math.sin(head)*1.2, fy = Math.cos(head)*1.2, rx = Math.cos(head)*.8, ry = Math.sin(head)*.8; return {tip:Math.atan2(ground(x+fx, y+fy)-ground(x-fx, y-fy), 2.4), side:Math.atan2(ground(x+rx, y+ry)-ground(x-rx, y-ry), 1.6)}; };
+
 /** Speeds in m/s. half: how far from the middle of a way the wheels may be. */
 export const RIDES = {
   drive: {name:'Car',      max:12,  back:3,  gain:3.2, brake:8, turn:1.5, half:2.6, seat:[-.4,.26,.06], cam:[8.5,3.1], eye:1.35, kinds:['road','track','drive','highway'], reach:900, follow:9},
@@ -48,7 +53,7 @@ export function shapes(THREE){
       o.userData.move = d => { for (const w of wheels) w.rotation.x -= d/.35; }; return o; },
     /** Empty until the model is here: userData.ready resolves to true, or false when it could not be had. */
     ride(){ const o = g(), u = o.userData, strap = mat('#3b2315', .7); let far = 0, clock = 0, parts = null; const hand = new THREE.Vector3(); u.loaded = false;
-      u.ready = import('three/addons/loaders/GLTFLoader.js').then(({GLTFLoader}) => new GLTFLoader().loadAsync(HORSE)).then(({scene:m, animations, asset}) => {
+      u.ready = horse().then(({scene, animations, asset, clone}) => { const m = clone(scene);
         m.scale.setScalar(TALL); m.rotation.y = Math.PI; m.traverse(q => { if (q.isMesh){ q.castShadow = true; q.frustumCulled = false; } }); o.add(m);
         const mixer = new THREE.AnimationMixer(m), act = Object.fromEntries(animations.map(a => [a.name, mixer.clipAction(a).play()])), long = asset.extras.stride, bone = n => m.getObjectByName(n), back = bone('Spine1'), head = bone('Head');
         o.updateWorldMatrix(true, true); const into = new THREE.Matrix4().copy(m.matrixWorld), rest = back.getWorldPosition(new THREE.Vector3()).applyMatrix4(o.matrixWorld.clone().invert()).y, bits = [-1, 1].map(s => head.worldToLocal(new THREE.Vector3(s*BIT[0], BIT[1], BIT[2]).applyMatrix4(into)));
@@ -72,22 +77,22 @@ export function shapes(THREE){
 /** c: the page's hooks (see twin/index.html). net, grid: router.mjs. */
 export function createTravel(c, net, grid){
   const {THREE, S, camera, visitor} = c, make = shapes(THREE), made = {}, eye = new THREE.Vector3(), look = new THREE.Vector3();
-  let turn = 0, kind = null, R = null, body = null, v = 0, head = 0, off = 0, pitch = 0, z = 0, first = false, phase = 0, follow = null, warned = 0, travelled = 0, bank = 0, roll = 0;
+  let turn = 0, kind = null, R = null, body = null, v = 0, head = 0, off = 0, pitch = 0, z = 0, first = false, phase = 0, follow = null, warned = 0, travelled = 0, bank = 0, roll = 0, swing = 0;
   const pos = c.walkPos, onKind = e => e.ranch && R.kinds.includes(net.data.kinds[e.kind]) && e.s <= c.scenario(), nameOf = k => k === 'walk' || k === 'gentle' ? 'On foot' : RIDES[k].name;
   const warn = text => { if (performance.now()-warned > 3500){ warned = performance.now(); c.say(text, 3500); } };
   const compassYaw = h => -h*Math.PI/180;
   function show(k){ if (body) body.visible = false; body = null; kind = k; R = RIDES[k] || null; if (!R) return; if (!made[k]){ made[k] = make[k](); made[k].name = 'ride-'+k; c.scene.add(made[k]); c.day.adoptAll(made[k]); const m = made[k]; m.userData.ready?.then(ok => { if (ok){ c.day.adoptAll(m); c.day.touch(); } else if (kind === k) c.say('The horse could not be loaded, so you go on foot.', 5000); }); } body = made[k]; body.visible = true; c.day.touch(); }
-  /** Get on, where the person stands or on the nearest way this ride may use. */
-  function start(k){
+  /** Get on, where the person stands or on the nearest way this ride may use. from: a horse that stands there, {x, y, h}: it turns under you to where you look. */
+  function start(k, from){
     if (!RIDES[k]) return false; stop(true); if (c.mode() === 'fly'){ const [x, y] = c.under(); const at = grid.safe(x, y, c.onRanch); if (!at) return false; c.startWalk(...at); } else c.leaveInside();
-    let {x, y} = pos(), h = c.yaw(); R = RIDES[k];
+    let {x, y} = from || pos(), h = c.yaw(); R = RIDES[k]; const was = from?.h;
     if (R.kinds){ const n = net.nearest(x, y, onKind, R.reach); if (!n){ c.say(`No road or track within ${R.reach} m.`); R = null; return false; } if (n.d > 12) c.say(`The ${R.name.toLowerCase()} is on the nearest track, ${Math.round(n.d)} m from where you were.`); x = n.x; y = n.y; const a = Math.atan2(-n.dx, n.dy); h = Math.abs(wrap(a-h)) < Math.PI/2 ? a : a+Math.PI;
       // Never set off with a wall right in front: the way leads on the other side too.
       const shut = q => [1, 2, 3, 4].some(d => { const u = x-Math.sin(q)*d, w = y+Math.cos(q)*d; return c.blocked(u, w) && !c.trunk(u, w); }); if (shut(h) && !shut(h+Math.PI)) h += Math.PI; c.startWalk(x, y, 0); }
     else if (k === 'ride' && !grid.at(x, y)){ const at = grid.safe(x, y, c.onRanch); if (!at) return false; [x, y] = at; c.startWalk(x, y, 0); }
-    begin(k, x, y, h); c.changed(); return true;
+    begin(k, x, y, h); if (was !== undefined) swing = wrap(was-h); c.changed(); return true;
   }
-  function begin(k, x, y, h){ show(k); head = h; v = k === 'fly' ? 14 : 0; off = 0; pitch = k === 'fly' ? .12 : 0; z = c.groundAt(x, y)+(k === 'fly' ? 45 : 0); travelled = 0; roll = 0; c.setPos(x, y, z); c.setYaw(h); eye.set(0, -1e6, 0); }
+  function begin(k, x, y, h){ show(k); head = h; v = k === 'fly' ? 14 : 0; off = 0; pitch = k === 'fly' ? .12 : 0; z = c.groundAt(x, y)+(k === 'fly' ? 45 : 0); travelled = 0; roll = 0; swing = 0; c.setPos(x, y, z); c.setYaw(h); eye.set(0, -1e6, 0); }
   /** Travel a route by itself. pace: how many times faster than life. */
   function along(route, {speed = 1} = {}){
     stop(true); const p = route.points, d = [0]; for (let i = 1; i < p.length; i++) d.push(d[i-1]+Math.hypot(p[i][0]-p[i-1][0], p[i][1]-p[i-1][1])); if (d.at(-1) < 1) return false;
@@ -96,7 +101,7 @@ export function createTravel(c, net, grid){
   }
   const legAt = (route, i) => { let l = route.legs[0]; for (const q of route.legs) if (q.from <= i) l = q; return l; }, rideAt = (route, i) => legAt(route, i)?.foot || !RIDES[route.profile] ? 'walk' : route.profile;
   function stop(quiet){ if (!kind) return; const was = kind, {x, y} = pos(); show(null); kind = null; follow = null; v = 0; if (body) body.visible = false; body = null; visitor.rotation.x = 0; visitor.rotation.z = 0;
-    if (c.mode() !== 'fly'){ let at = [x, y]; if (was === 'fly' || c.blocked(x, y) || !c.onRanch(x, y)) at = grid.safe(x, y, (a, b) => c.onRanch(a, b) && !c.blocked(a, b)) || c.arrival; else for (const s of [1.6, -1.6, 2.6, -2.6]){ const a = x+Math.cos(head)*s, b = y+Math.sin(head)*s; if (was !== 'walk' && !c.blocked(a, b) && c.onRanch(a, b)){ at = [a, b]; break; } } c.startWalk(at[0], at[1], -head*180/Math.PI); }
+    if (c.mode() !== 'fly'){ let at = [x, y]; if (was === 'fly' || c.blocked(x, y) || !c.onRanch(x, y)) at = grid.safe(x, y, (a, b) => c.onRanch(a, b) && !c.blocked(a, b)) || c.arrival; else for (const s of [1.6, -1.6, 2.6, -2.6]){ const a = x+Math.cos(head)*s, b = y+Math.sin(head)*s; if (was !== 'walk' && !c.blocked(a, b) && c.onRanch(a, b) && Math.abs(c.groundAt(a, b)-c.groundAt(x, y)) < .6){ at = [a, b]; break; } } c.startWalk(at[0], at[1], -head*180/Math.PI); }
     if (!quiet) c.changed(); }
   /** One frame. true when this moved the person, so the page does not. */
   function step(dt){
@@ -120,8 +125,8 @@ export function createTravel(c, net, grid){
     if (!R?.air){ const g = c.groundAt(x, y); z += (g-z)*Math.min(1, dt*12); z = Math.max(g-.08, Math.min(g+.4, z)); } c.setPos(x, y, z); c.setYaw(head+off);
     const [sx, sz] = S(x, y), fx = -Math.sin(head), fy = Math.cos(head);
     if (body){ const l = kind === 'fly' ? .01 : 1.2, up = c.groundAt(x+fx*l, y+fy*l), dn = c.groundAt(x-fx*l, y-fy*l), tip = kind === 'fly' ? pitch*.7 : Math.atan2(up-dn, 2*l), side = kind === 'fly' ? -bank : kind === 'cycle' ? -(a.move.x||0)*.12 : Math.atan2(c.groundAt(x+Math.cos(head)*.8, y+Math.sin(head)*.8)-c.groundAt(x-Math.cos(head)*.8, y-Math.sin(head)*.8), 1.6); roll += (Math.max(-.5, Math.min(.5, side))-roll)*Math.min(1, dt*6);
-      body.position.set(sx, z, sz); body.rotation.set(Math.max(-.6, Math.min(.6, tip)), head, roll, 'YXZ'); body.userData.move(moved*Math.sign(v || 1), v, dt); const wait = body.userData.loaded === false;   // the horse is still on its way: on foot until then
-      if (kind === 'fly'){ visitor.position.set(sx, z+R.seat[1], sz); visitor.rotation.set(0, head, 0); } else { const q = R.seat; eye.set(q[0], wait ? 0 : q[1], q[2]).applyEuler(body.rotation); visitor.position.set(sx+eye.x, z+eye.y+(body.userData.bob||0), sz+eye.z); visitor.rotation.set(0, head, 0); } turn += kind === 'cycle' ? moved/.35*Math.sign(v)*.45 : moved*1.6; if (wait){ phase += moved/stride(Math.min(5, v))*Math.PI*2; c.pose(gait(phase, Math.min(5, v))); } else c.pose(poseFor(kind, turn)); body.userData.hold?.(visitor); }
+      body.position.set(sx, z, sz); body.rotation.set(Math.max(-.6, Math.min(.6, tip)), head+swing, roll, 'YXZ'); swing *= Math.exp(-dt*5); body.userData.move(moved*Math.sign(v || 1), v, dt); const wait = body.userData.loaded === false;   // the horse is still on its way: on foot until then
+      if (kind === 'fly'){ visitor.position.set(sx, z+R.seat[1], sz); visitor.rotation.set(0, head, 0); } else { const q = R.seat; eye.set(q[0], wait ? 0 : q[1], q[2]).applyEuler(body.rotation); visitor.position.set(sx+eye.x, z+eye.y+(body.userData.bob||0), sz+eye.z); visitor.rotation.set(0, head+swing, 0); } turn += kind === 'cycle' ? moved/.35*Math.sign(v)*.45 : moved*1.6; if (wait){ phase += moved/stride(Math.min(5, v))*Math.PI*2; c.pose(gait(phase, Math.min(5, v))); } else c.pose(poseFor(kind, turn)); body.userData.hold?.(visitor); }
     else { phase += moved/stride(Math.min(5, v))*Math.PI*2; visitor.position.set(sx, z, sz); visitor.rotation.set(0, head, 0); c.pose(gait(phase, Math.min(5, v))); }
     // the view: over the shoulder of the ride, never under the ground; C goes to the rider's own eyes
     const yaw = head+off, [back, high] = R ? R.cam : [4.4, 2.5], tilt = R?.air ? pitch*.5 : pitch, h = z+(R ? R.eye : 1.6); visitor.visible = !first;
@@ -129,5 +134,5 @@ export function createTravel(c, net, grid){
     else { const bx = x+Math.sin(yaw)*back*Math.cos(tilt), by = y-Math.cos(yaw)*back*Math.cos(tilt), [ax, az] = S(bx, by), want = Math.max(z+high-Math.sin(tilt)*back, c.meshAt(Math.max(5, Math.min(c.size[0]-5, bx)), Math.max(5, Math.min(c.size[1]-5, by)))+1); const e = camera.userData.ride ||= new THREE.Vector3(1e9, 0, 0); if (Math.hypot(e.x-ax, e.z-az) > 40) e.set(ax, want, az); else { const k = c.still ? 1 : 1-Math.exp(-dt*7); e.x += (ax-e.x)*k; e.y += (want-e.y)*k; e.z += (az-e.z)*k; } camera.position.copy(e); look.set(sx-Math.sin(yaw)*4, z+1.3, sz-Math.cos(yaw)*4); }
     camera.lookAt(look); return true;
   }
-  return {start, along, stop, step, nameOf, ready:() => body?.userData.ready ?? Promise.resolve(true), setPace(k){ if (follow) follow.speed = k; }, get kind(){ return kind; }, get following(){ return follow && {route:follow.route, at:follow.at, of:follow.d.at(-1), speed:follow.speed}; }, get speed(){ return v; }, get heading(){ return head; }, get height(){ return z; }, get travelled(){ return travelled; }};
+  return {start, along, stop, step, nameOf, horse:make.ride, ready:() => body?.userData.ready ?? Promise.resolve(true), setPace(k){ if (follow) follow.speed = k; }, get kind(){ return kind; }, get following(){ return follow && {route:follow.route, at:follow.at, of:follow.d.at(-1), speed:follow.speed}; }, get speed(){ return v; }, get heading(){ return head; }, get height(){ return z; }, get travelled(){ return travelled; }};
 }

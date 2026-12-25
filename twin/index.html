@@ -759,7 +759,7 @@ function applyScenario(i){
   for (const d of T.drives) d.mesh.visible = SCN.indexOf(d.scenario) <= scenIdx;
   const s = T.scenarios[i]; $('scenDesc').innerHTML = i===0?`<b>Today.</b> What stands on the land now. ${TODAY_NOTE}`:`<b>${i===SCN.length-1?'Vision':esc(s.name)}.</b> ${i===SCN.length-1?'Everything planned, together on one map.':esc(scenarioTitle(s))+'.'} All of it is concept: siting and approvals are unconfirmed.`;
   regions?.refresh(); placeTrees(); nature.refresh(); showBench(); redrawOverlay(); renderMetrics(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
- gate.show(i===SCN.length-1);
+ gate.show(i===SCN.length-1); horses?.step(0,0,0,false);   // hidden at once; the next step on foot shows them again in the Vision
 }
 $('b-met').addEventListener('click', e=>{ const b=e.target.closest('#phases button'); if(b) applyScenario(+b.dataset.i); });
 
@@ -1158,7 +1158,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { keys[e.code]=false; });
 renderer.domElement.addEventListener('click', e => {
   if (mode!=='fly') sound.start();
-  if (mode!=='fly' && !mobile && !document.pointerLockElement && !noteMode){ renderer.domElement.requestPointerLock?.()?.catch?.(()=>{}); return; }
+  if (play.plainClick && mode!=='fly' && !mobile && !document.pointerLockElement && !noteMode){ renderer.domElement.requestPointerLock?.()?.catch?.(()=>{}); return; }
 });
 play.attach({surface: renderer.domElement, stick: $('joy')});
 play.onTouch=()=>{ touchy=true; };
@@ -1173,8 +1173,8 @@ function interruptWalk(){
 }
 addEventListener('pointercancel', resetInput);
 addEventListener('blur', interruptWalk);
+addEventListener('focusin', e=>{ if (e.target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) resetInput(); });   // typing begins, walking ends
 document.addEventListener('visibilitychange', ()=>{ if (document.hidden) interruptWalk(); });
-document.addEventListener('pointerlockchange', ()=>{ if (!document.pointerLockElement) resetInput(); });
 
 // ------------------------------------------------------------------ picking
 const ray = new THREE.Raycaster(); ray.layers.enable(HIT_LAYER); let down=null, noteMode=false;
@@ -1201,12 +1201,12 @@ function pick(){
 }
 
 // ------------------------------------------------------------------ walking physics, doors, interiors
-let nearDoor=null;
+let nearDoor=null, horses=null;
 function clearDoor(){ nearDoor=null; }
 function local(b, x, y){ const dx=x-b.x, dy=y-b.y, c=Math.cos(b.rot), s=Math.sin(b.rot); return [dx*c+dy*s, -dx*s+dy*c]; }
 const WALKED=[];   // L72-06: models with a walk file (row.walk): their floors and walls are real on this map
 function blocked(x, y){
-  if (bench.solid(x,y) || trunk(x,y) || gate.solid(x,y)) return true;
+  if (bench.solid(x,y) || trunk(x,y) || gate.solid(x,y) || horses?.solid(x,y)) return true;
   for (const b of WALKED){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.d || !inScen(b)) continue; const [u,v]=local(b,x,y); if (WALK.meets(b.solids,u,v)) return true; }
   for (const b of T.buildings){ if (!inScen(b)) continue; const R=Math.max(b.w,b.d); if (Math.abs(x-b.x)>R || Math.abs(y-b.y)>R) continue;
     const [u,v]=local(b,x,y), r=.32;
@@ -1292,11 +1292,11 @@ function stepWalk(dt){
   if (a.camera && !study && !inside){ const {drop}=cycleCamera(rig); say('Camera: '+MODE_NAMES[rig.mode], 1500);
     if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } }   // leaving free fly sets you down under it
   const flying=rig.mode==='fly' && !inside && !study, f=flying?0:a.move.y, s_=flying?0:a.move.x, outdoors=mode==='walk' && !inside && !study;
-  if (a.use && !flying){ if (nearDoor) (typeof walkIn==='function'?walkIn:enterBuilding)(nearDoor); else if (inside) exitBuilding(); }
+  if (a.use && !flying){ if (nearDoor) (typeof walkIn==='function'?walkIn:enterBuilding)(nearDoor); else if (inside) exitBuilding(); else if (horses?.near) horses.ride(); }
   const res=stepMover(body, {amount:flying?0:a.amount, run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, dt);
   feel(rig, res.events, still);
   if (mode==='guide' && guide && !flying && a.amount>.2) setStroll(false);
-  if (mode==='guide' && guide){ const p=T.walk_route.p, sp=(guide.pace||1.6)*(a.sprint?3.4:1);
+  if (mode==='guide' && guide && play.enabled){ const p=T.walk_route.p, sp=(guide.pace||1.6)*(a.sprint?3.4:1);
     let rem=sp*dt; while (rem>0 && guide.i<p.length-1){ const [x0,y0]=p[guide.i],[x1,y1]=p[guide.i+1], L_=Math.hypot(x1-x0,y1-y0), left=(1-guide.t)*L_;
       if (rem<left){ guide.t+=rem/L_; rem=0; } else { rem-=left; guide.i++; guide.t=0; } }
     if (guide.i>=p.length-1){ setStroll(false); say('You have arrived at the ceremonial bench.'); }
@@ -1332,12 +1332,12 @@ function stepWalk(dt){
   if (g.b && !inside && g.b.det){ inside=g.b; door=doorAt(inside, walkPos.x, walkPos.y); floorN=0; } else if (!g.b && inside) inside=null;
   const [sx,sz]=S(walkPos.x,walkPos.y);
   const ph0=phase; if (dt>0) speed += (Math.min(6,moved/dt)-speed)*Math.min(1,dt*10); if (!body.air) phase += moved/stride(speed)*Math.PI*2;
-  if (Math.floor(phase/Math.PI)!==Math.floor(ph0/Math.PI) && speed>.4) sound.step(onDrive(walkPos.x,walkPos.y), Math.min(1,speed/3));
+  if (Math.floor(phase/Math.PI+.5)!==Math.floor(ph0/Math.PI+.5) && speed>.4) sound.step(onDrive(walkPos.x,walkPos.y), Math.min(1,speed/3));
   const e=1-Math.exp(-(still?60:22)*dt); if (Math.abs(wrap(yaw-syaw))>1.2){ syaw=yaw; spitch=pitch; } syaw+=wrap(yaw-syaw)*e; spitch+=(pitch-spitch)*e;
   // the view is the kit's camera: behind the shoulder by default (it comes closer where a wall, post, trunk or slope is in the way; the left shoulder
   // on tall screens, clear of the stick), first person, bird's-eye, fly-around or free fly with C or the Camera button; indoors always first person
   const tilt = inside || rig.mode!=='third' ? spitch : Math.max(-1.1, Math.min(.5, spitch-.07));
-  if (!inside){ visitor.position.set(sx, hz, sz); visitor.rotation.y=face; pose(gait(phase, speed)); }
+  if (!inside){ visitor.position.set(sx, hz, sz); visitor.rotation.y=face; const p=gait(phase, speed); p.air=body.air; pose(p); phase=visitor.userData.other?.userData.walk?.phase??phase; }
   const cam=stepRig(rig, {feet:[sx,hz,sz], eye:body.state==='crouch'?TUNE.crouchEye:TUNE.eye, yaw:syaw, pitch:tilt, tall:camera.aspect<1, solid:camSolid, leafy:rig.mode==='orbit'&&leafy, floor:sceneFloor,
     force:inside?'first':null, still, zoom:a.zoom, move:{f:a.move.y, s:a.move.x, u:(a.up?1:0)-(a.down?1:0), fast:a.sprint}}, dt);
   visitor.visible = !inside && cam.body;
@@ -1499,7 +1499,7 @@ function frame(now){
     fly.update();
     const [mx,my]=M(camera.position.x,camera.position.z); const g=hAt(mx,my)+8; if (camera.position.y<g) camera.position.y=g;
     const d=camera.position.distanceTo(fly.target); markers.visible = d>350; markersFar.visible = false;   // M2: district names from far away; declutter() keeps them apart
-  } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); world?.ride(dt) || stepWalk(dt); if (menu) afterStep(dt); } nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
+  } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); world?.ride(dt) || stepWalk(dt); horses?.step(dt, walkPos.x, walkPos.y, scenIdx===SCN.length-1 && !inside && !studySession); if (menu) afterStep(dt); } nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   sound.update(dt, duskV, !air); if (burst.visible) burstTick(dt);
   if (regions && !studySession){ const [ex,ey]=M(camera.position.x,camera.position.z); regions.update({x:ex,y:ey,z:camera.position.y}); }
   if (!studySession) groundLOD.update(camera.position, renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360)), groundCovered);
@@ -1791,7 +1791,8 @@ window.__twin = {blocked, groundAt, WALKED, get within(){return inside}, exitBui
 // L70: the open world (twin/world) loads after the map is up; without it everything above works as before.
 void import('./world/index.mjs').then(m=>m.openWorld({THREE, scene, camera, renderer, S, M, T, day, visitor, still, compact:light, phone:mobile, size:[TR.width,TR.height], arrival:ARRIVAL, meshAt, groundAt, blocked, trunk, onRanch:(x,y)=>ranchHas(L,x,y), LAYERS, LMAP, L, poly, line, dot, redrawOverlay, say, esc, play, fly, resetInput, startWalk, setMode:m=>menu&&m==='fly'?menu.toMap():setMode(m), applyScenario, flyTo, enterBuilding, exitBuilding, ownInside, fromAbove:()=>mode==='fly'||!!menu?.sky, fromAbove:()=>mode==='fly'||!!menu?.sky, inspectBuilding, inspectSite, placed, concepts, conceptsReady, drape:drapeImg,
   mode:()=>mode, scenario:()=>scenIdx, inside:()=>inside, yaw:()=>yaw, setYaw:v=>{yaw=syaw=v;}, walkPos:()=>walkPos, setPos:(x,y,z)=>{walkPos.x=x;walkPos.y=y;walkPos.z=z;}, pose:p=>pose(p), input:dt=>play.frame(performance.now(),dt), leaveInside:()=>exitBuilding(true), under:()=>M(fly.target.x,fly.target.z), studying:()=>!!studySession,
-  get sitesOff(){return sitesOff;}, set sitesOff(v){sitesOff=v;}, cutFlight:()=>{flyAnim=null;}})).then(w=>{ world=w; window.__twin.world=w; }).catch(e=>console.warn('open world:',e.message));
+  get sitesOff(){return sitesOff;}, set sitesOff(v){sitesOff=v;}, cutFlight:()=>{flyAnim=null;}})).then(w=>{ world=w; window.__twin.world=w; return import('./world/horses.mjs'); }).then(m=>{   // horses that wait on the land of the Vision
+  horses=window.__twin.horses=m.createHorses({S, groundAt:(x,y)=>groundAt(x,y).z, travel:()=>world.travel, touch:()=>day.touch(), make:()=>{ const o=world.travel.horse(); o.name='horse'; scene.add(o); return o; }, prepare:o=>{ day.adoptAll(o); return readyPerson(o); }}); }).catch(e=>console.warn('open world:',e.message));
 // ------------------------------------------------------------------ the new menu: everything it may read and do (menu-map.mjs says what it makes of it)
 void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_KEY}]=await Promise.all([import('./world/router.mjs'),import('./living-earth.mjs')]); let movers=new Map();
   const cam=id=>{ if (world?.travel.kind || inside) return; const {drop}=cycleCamera(rig,id); if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } };
@@ -1814,6 +1815,7 @@ void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_K
     setCharacter:async({body,outfit})=>{ const card={v:1, body, colors:myCard?.colors??{skin:'#b97a57',hair:'#33251d',outfit:'#176b5b',eyes:'#493525'}, outfit, items:myCard?.items??[]}, me=visitorModel(card);
       try{ const person=me&&await import('./visitor-person.mjs').then(m=>m.loadPerson(THREE,me.id,me.colors)).then(readyPerson); personAsked=true; myCard=card; try{ localStorage.setItem('bmr-character-v1',JSON.stringify(card)); }catch(e){} wearPerson(person||null); return true; }catch(e){ console.warn('look:',e.message); return false; } },
     moves:async()=>{ const p=visitor.userData.other; if (!p) return null; if (!movers.has(p)) movers.set(p, import('./moves.mjs').then(m=>m.createMoves(THREE, p, /ananya|feminine/.test(p.userData.body)?'lemurian-linen-feminine':'lemurian-linen-masculine'))); return movers.get(p); }});
+  { const hud=up.game.hud; up.game.hud=()=>{ const h=hud(); if (!h.act && horses?.near && mode!=='fly') h.act={icon:'horse', name:'Ride', run:()=>horses.ride()}; return h; }; }
   menu=up; window.__twin.menu=up; if (shownFirst) up.ready(); const last=askedEarly.pop(); if (last) last(up); else if (mode!=='fly') up.walk();   // back out of a portal, or straight into a building: you stand there, without the start
 }).catch(e=>console.warn('menu:',e.message));
 }
