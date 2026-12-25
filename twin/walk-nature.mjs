@@ -151,10 +151,10 @@ export function createNature(host) {
   function placeTrees(x, y) {
     tx = x; ty = y; for (const i of swapped) host.hideFar(i, false); swapped = []; trunks = [];
     const list = []; host.trees.forEach((t, i) => { const d = Math.hypot(t.x - x, t.y - y); if (d < R2 && !host.treeHidden(i)) list.push([d, t, i]); });
-    for (const t of planted) { const d = Math.hypot(t.x - x, t.y - y); if (d < R2 && host.plantingOn()) list.push([d, t, -1]); }
+    for (const t of planted) { const d = Math.hypot(t.x - x, t.y - y); if (d < R2 && (t.door || host.plantingOn())) list.push([d, t, -1]); }
     list.sort((a, b) => a[0] - b[0]); const used = tiers.map(() => 0); let near = 0, mid = 0, chap = 0;
-    for (const [d, t, i] of list) { const s = treeSize(t), [sx, sz] = S(t.x, t.y), a = rand(Math.round(t.x), Math.round(t.y)) * 6.283; P.set(sx, heightAt(t.x, t.y) - .05, sz); Q.setFromAxisAngle(Y, a);
-      if (t.v === 'chaparral') { if (d > 200 || chap >= chapMesh.instanceMatrix.count) continue; M4.compose(P, Q, K.set(3.1 * t.s, 2.6 * t.s, 3.1 * t.s)); chapMesh.setMatrixAt(chap, M4); chapMesh.setColorAt(chap++, C.setRGB(.27, .28, .15)); }
+    for (const [d, t, i] of list) { const s = treeSize(t), [sx, sz] = S(t.x, t.y), a = rand(Math.round(t.x), Math.round(t.y)) * 6.283; P.set(sx, (t.z ?? heightAt(t.x, t.y)) - .05, sz); Q.setFromAxisAngle(Y, a);
+      if (t.v === 'chaparral') { if (d > 200 || chap >= chapMesh.instanceMatrix.count) continue; M4.compose(P, Q, K.set(3.1 * t.s, 2.6 * t.s, 3.1 * t.s)); chapMesh.setMatrixAt(chap, M4); chapMesh.setColorAt(chap++, t.door ? C.setRGB(.13, .165, .075) : C.setRGB(.27, .28, .15)); }
       else { const tall = t.v === 'riparian' ? 1.25 : 1, wide = t.v === 'riparian' ? .82 : 1; M4.compose(P, Q, K.set(s * wide, s * tall, s * wide));
         if (d < R1 && near < nearMax) { const k = near++ % tiers.length; for (const m of tiers[k]) { m.setMatrixAt(used[k], M4); m.setColorAt(used[k], m === tiers[k][0] ? C.setRGB(.14, .11, .08) : tint(t, C)); } used[k]++; trunks.push([t.x, t.y, .42 * s + .3]); }
         else if (mid < midMax) { midMesh.setMatrixAt(mid, M4); midMesh.setColorAt(mid++, tint(t, C)); } else continue; }

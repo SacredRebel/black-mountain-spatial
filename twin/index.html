@@ -187,6 +187,7 @@ import {chosenCharacter,characterHash,visitorLook,visitorModel,buildVisitor,pose
 import {ease,gait,stride,walk,wrap} from './walk-motion.mjs';
 import {shaping} from './solid.mjs';
 import {flights, floorEdges, doorways, riser} from './flights.mjs';
+import {pathLine, shrubsBeside, HALF} from './door-paths.mjs';
 import {KEYS as PLAY_KEYS,MODES,createInput,createMover,stepMover,createRig,cycleCamera,snapRig,stepRig,feel,MODE_NAMES,TUNE} from './play/index.mjs';
 import {createSound} from './walk-sound.mjs';
 import {createNature} from './walk-nature.mjs';
@@ -697,11 +698,15 @@ function lieDown(on){
 }
 // the walker's surroundings and the retreat bench seen up close: pictures over the same record, only in Walk
 const bench = createBench({THREE, scene, S, heightAt:meshAt, buildings:T.buildings, compact:mobile});
+/** M6: on foot the Retreat's houses are the detailed ones of retreat-bench.mjs with the map's own rooms, so inside and outside are one house; from the air and from afar their models stand there. */
+const benched=b=>bench.root.visible && bench.has(b);
 const near=(p,x,y,far)=>{ for (let i=0;i<p.length-1;i++){ const [x0,y0]=p[i], dx=p[i+1][0]-x0, dy=p[i+1][1]-y0, t=Math.max(0,Math.min(1,((x-x0)*dx+(y-y0)*dy)/(dx*dx+dy*dy||1))); if (Math.hypot(x-x0-dx*t,y-y0-dy*t)<far) return true; } return false; };
 const onRoute=(x,y)=>near(T.walk_route.p,x,y,1.1);
+let doorways0=[];   // the paths to doors that show now (doorPaths)
 for (const d of T.drives){ const xs=d.p.map(p=>p[0]), ys=d.p.map(p=>p[1]); d.bb=[Math.min(...xs)-4,Math.min(...ys)-4,Math.max(...xs)+4,Math.max(...ys)+4]; }
-function onDrive(x,y){ for (const d of T.drives){ if (!d.mesh.visible || x<d.bb[0] || y<d.bb[1] || x>d.bb[2] || y>d.bb[3]) continue; if (near(d.p,x,y,3.2)) return true; } return false; }
-function onBuilding(x,y){ for (const b of T.buildings.concat(SITED)){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w || !inScen(b)) continue; const [u,v]=local(b,x,y); if (b.pad? inRing(b.pad,u,v) : b.round? Math.hypot(u,v)<b.w/2+.9 : Math.abs(u)<b.w/2+.9 && Math.abs(v)<b.d/2+.9) return true; } return false; }
+function onDrive(x,y){ for (const d of T.drives){ if (!d.mesh.visible || x<d.bb[0] || y<d.bb[1] || x>d.bb[2] || y>d.bb[3]) continue; if (near(d.p,x,y,3.2)) return true; }
+  for (const {bb,line} of doorways0) if (x>bb[0] && y>bb[1] && x<bb[2] && y<bb[3] && near(line,x,y,HALF)) return true; return false; }
+function onBuilding(x,y,but){ for (const b of T.buildings.concat(SITED)){ if (b===but || Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w || !inScen(b)) continue; const [u,v]=local(b,x,y); if (b.pad? inRing(b.pad,u,v) : b.round? Math.hypot(u,v)<b.w/2+.9 : Math.abs(u)<b.w/2+.9 && Math.abs(v)<b.d/2+.9) return true; } return false; }
 // Grass, stones and the bench's planted oaks close to the walker. The land, the measured trees and the sunlight are nature.mjs and daylight.mjs.
 const nature = createNature({THREE, scene, S, heightAt:meshAt, trees:[], compact:light, still:matchMedia('(prefers-reduced-motion:reduce)').matches, treeHidden:()=>false, hideFar(){}, farChanged(){ day.touch(); },
   bare:(x,y)=>onBuilding(x,y)||onDrive(x,y)||onRoute(x,y)||bench.bare(x,y)||(GP?.(x,y).road||0)>.35, plantingOn:()=>bench.root.visible, tone:GP});
@@ -887,7 +892,7 @@ function inspectBuilding(b, quiet=false){
     if ($('b-preview')) $('b-preview').onclick=()=>{ preview?.b===b ? endPreview() : startPreview(b); }; }
   const arch=architectureContext(b,L59);
    const panel=document.createElement('div'); panel.className='card'; panel.id='l59-architecture';
-   const heading=document.createElement('h3'); heading.textContent='L59 architecture · territory reference'; panel.append(heading);
+   const heading=document.createElement('h3'); heading.textContent='Architecture · territory reference'; panel.append(heading);
    const note=document.createElement('p'); note.className='small'; note.textContent=arch.representation+' · no verified instance or detailed model assignment. Territory references are not siting approvals.'; panel.append(note);
    const refs=document.createElement('p'); refs.className='small'; refs.textContent='Concepts: '+(arch.concepts.join(', ')||'None registered for territory')+'. Drawing types: '+(arch.types.map(t=>t.id+(t.alternative?' (alternative)':'')).join(', ')||'None registered'); panel.append(refs);
    if(arch.unplaced.length){const p=document.createElement('p');p.className='small';p.textContent='Unplaced studies: '+arch.unplaced.map(t=>t.id).join(', ');panel.append(p);}
@@ -1123,7 +1128,7 @@ function setMode(m){
     lieDown(onFoot);
   }
   nature.setActive(onFoot); land?.setGrass(!onFoot); if (onFoot) callPerson(); day.touch();
-  showBench(); updateLOD(); fly.enabled=false; if (m!=='fly') menu?.walk();
+  showBench(); doorPaths(); updateLOD(); fly.enabled=false; if (m!=='fly') menu?.walk();
   if (m==='fly'){ if (document.pointerLockElement) document.exitPointerLock(); exitBuilding(true);
     const [sx,sz]=S(walkPos.x,walkPos.y); fly.target.set(sx, walkPos.z, sz); camera.position.set(sx+260, walkPos.z+320, sz+380); fly.update(); }
 }
@@ -1248,7 +1253,7 @@ function blocked(x, y, dropping){
     const [u,v]=local(b,x,y), r=.32;
     if (b.round){ const d=Math.hypot(u,v), R2=b.w/2; if (!b.enterable){ if (d<R2+r) return true; continue; }
       const door=isDoor(Math.atan2(-v,u)); if (Math.abs(d-R2)<r+.2 && !door) return true; continue; }
-    if (b.ground || b.model && b!==inside) continue;
+    if (b.ground || b.model && b!==inside && !benched(b)) continue;
     if (!b.enterable || !b.plan){ if (b.roof==='panel') continue; if (Math.abs(u)<b.w/2+r && Math.abs(v)<b.d/2+r){ if (!b.enterable || !b.det) return true; } continue; }
     const st = b.plan[inside===b ? floorN : 0]; if (b.open_sides) continue;
     for (const [u0,u1,v0,v1] of st.walls) if (u>u0-r && u<u1+r && v>v0-r && v<v1+r) return true; }
@@ -1259,7 +1264,7 @@ function onFloor(b,x,y){ const [u,v]=local(b,x,y); return Math.abs(u)<=b.w/2 && 
 function groundAt(x,y,land){   // land: without the bases, steps and gardens, which hooves and wheels keep off; a led way does go up the banks of models with their own floors
   for (const b of WALKED){ if (!inScen(b) || !onFloor(b,x,y)) continue; const [u,v]=local(b,x,y), z=WALK.surface(b.w,b.d,b.pad_z,underfoot(x,y),u,v); if (z!=null) return {z, b:null}; }
   const over=sitedAt(x,y,land); if (over) return {z:over.z, b:null, on:over.step}; if (over===null && !land){ const d=dropAt(x,y); if (d && !d.land) return {z:d.to, b:null, on:.35}; }
-  for (const b of T.buildings){ if (!inScen(b) || !b.enterable || b.model && b!==inside) continue; if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w) continue;
+  for (const b of T.buildings){ if (!inScen(b) || !b.enterable || b.model && b!==inside && !benched(b)) continue; if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w) continue;
     const [u,v]=local(b,x,y), e = bench.root.visible&&bench.has(b)?.1:.6, on = b.round ? Math.hypot(u,v)<b.w/2+e : (Math.abs(u)<b.w/2+e && Math.abs(v)<b.d/2+e);
     const ins = b.round ? Math.hypot(u,v)<b.w/2-.3 : (Math.abs(u)<b.w/2-.2 && Math.abs(v)<b.d/2-.2);
     if (on) return {z:b.pad_z+.2+(inside===b?floorN*b.storey_h:0), b: ins?b:null}; }
@@ -1270,7 +1275,7 @@ const WATER=Object.keys(LOOK).indexOf('water'), wetName=o=>/water|pool/i.test([]
 const siteCells=new Map(); let siteCount=0;   // by 16 m squares, each with what stands in it or within reach of it
 function* sited(x, y, more){ const all=placed.length+concepts.list.length, i=Math.floor(x/16), j=Math.floor(y/16), k=i*1e4+j; if (all!==siteCount){ siteCells.clear(); siteCount=all; }
   let l=siteCells.get(k); if (!l) siteCells.set(k, l=[...placed,...concepts.list].filter(b=>{ const r=(b.reach??=Math.hypot(b.model.w,b.model.d)/2+16)+20; return Math.abs(i*16+8-b.x)<r && Math.abs(j*16+8-b.y)<r; }));
-  for (const b of l) if (b!==inside && !(b.floors && onFloor(b,x,y)) && inScen(b) && Math.abs(x-b.x)<b.reach+more && Math.abs(y-b.y)<b.reach+more) yield b; }
+  for (const b of l) if (b!==inside && !benched(b) && !(b.floors && onFloor(b,x,y)) && inScen(b) && Math.abs(x-b.x)<b.reach+more && Math.abs(y-b.y)<b.reach+more) yield b; }
 let shapeJob=null, shapesAt=0, shapeMs=3, stood=null;   // stood: where the last frame left the walker, forgotten when a shape is new
 /** Reads the structures around the walker, a few milliseconds per picture, more for the one underfoot. */
 function readShapes(){ const now=performance.now(); if (!shapeJob && now-shapesAt>250){ shapesAt=now; for (const b of sited(walkPos.x,walkPos.y,12)) if (shapeKey(b)!==b.shape?.key){ shapesAt=0; shapeJob=shapeOfSite(b); const [u,v]=local(b,walkPos.x,walkPos.y); shapeMs=Math.abs(u)<b.model.w/2+8 && Math.abs(v)<b.model.d/2+8 ? 12 : 3; break; } }
@@ -1321,7 +1326,7 @@ function doorAt(b, x, y){
 /** The map point m metres out from that door (in, when m is negative). */
 function beside(b, [u,v,nu,nv], m){ const c=Math.cos(b.rot), s=Math.sin(b.rot), p=u+nu*m, q=v+nv*m; return [b.x+p*c-q*s, b.y+p*s+q*c]; }
 /** The page where a placed building's real rooms are walked, if it has one. */
-const ownInside=b=>b.model?.row.walkable&&isWorldsLink(b.model.row.worlds)?b.model.row.worlds:null;
+const ownInside=b=>!bench.has(b)&&b.model?.row.walkable&&isWorldsLink(b.model.row.worlds)?b.model.row.worlds:null;
 function enterBuilding(b){
   if (ownInside(b)) return void open(ownInside(b),'_top');   // its real rooms, not the plain box interior; _top: also right when the map is shown inside Lemuria Worlds
   if (!T.buildings.includes(b) || !b.enterable || !inScen(b)) return;
@@ -1341,16 +1346,37 @@ function exitBuilding(silent){
 }
 /** Another floor of the same building: you stand in its first room. */
 function toFloor(n){ const b=inside, r=b?.plan[n]?.rooms[0]; if (!r) return; floorN=n; const [u,v]=[(r.u0+r.u1)/2,(r.v0+r.v1)/2], c=Math.cos(b.rot), s=Math.sin(b.rot); walkPos.x=b.x+u*c-v*s; walkPos.y=b.y+u*s+v*c; }
+// M6: a short gravel path from the foot of the steps, or up the bank of a masterwork, out to the drive or into the open, with shrubs beside it. Only on foot, near the walker.
+let oaks=PLANTING, shrubs=[], pathsAt=0; const downRay=new THREE.Raycaster();
+function pathTo(b){ const m=b.model, c=Math.cos(b.rot), s=Math.sin(b.rot), out=[s,-c], u=b.front?.at||0, spot=v=>[b.x+u*c+v*s, b.y+u*s-v*c], work=m.row.type==='masterwork';   // spot(v): v metres out of the middle, in front of the door
+  if (work) m.base.updateWorldMatrix(true,false);
+  const bankAt=(x,y)=>{ if (!work) return null; const [X,Z]=S(x,y); downRay.set(new THREE.Vector3(X,b.pad_z+3,Z), new THREE.Vector3(0,-1,0)); const h=downRay.intersectObject(m.base,false)[0]; return h && h.point.y>meshAt(x,y) ? h.point.y : null; };
+  let from=m.d/2+.7, to=from; if (work){ from=m.d/2+3; while (from>m.d/2-9 && Math.max(bankAt(...spot(from))??-1e9,meshAt(...spot(from)))<b.pad_z-.35) from-=.5; to=from; while (to<from+24 && bankAt(...spot(to))!==null) to+=.5; } else to=Math.max(to,b.foot||0);
+  const trees=[], t=land?.trees; if (t) for (let i=0;i<t.n;i++) if (Math.abs(t.x[i]-b.x)<90 && Math.abs(t.y[i]-b.y)<90 && t.k[i]!==2 && !land.isHidden(i)) trees.push([t.x[i],t.y[i]]);
+  const free=wide=>(x,y)=>ranchHas(L,x,y) && !onBuilding(x,y,b) && !inPond(x,y) && !trees.some(q=>Math.hypot(q[0]-x,q[1]-y)<wide);
+  const land0=pathLine(spot(to),out,free(HALF+.7),[...T.drives.filter(d=>SCN.indexOf(d.scenario)<=scenIdx).map(d=>d.p),T.walk_route.p]), up=[]; for (let v=from;v<to;v+=.5) up.push(spot(v)); const line=[...up,...land0]; if (line.length<4) return null;
+  const pos=[], uv=[], idx=[]; line.forEach(([x,y],k)=>{ const p=line[Math.max(0,k-1)], q=line[Math.min(line.length-1,k+1)], l=Math.hypot(q[0]-p[0],q[1]-p[1])||1, w=HALF*Math.min(1,.45+(line.length-1-k)*.12);
+    for (let j=-2;j<=2;j++){ const X=x-(q[1]-p[1])/l*w*j/2, Y=y+(q[0]-p[0])/l*w*j/2, [a,z]=S(X,Y); pos.push(a,Math.max(bankAt(X,Y)??-1e9,underfoot(X,Y))+.05,z); uv.push(.36+.32*Math.abs(j),k*.6); if (k && j<2){ const i=k*5+j+2; idx.push(i-5,i,i-4, i-4,i,i+1); } } });
+  const foot=[]; if (!work && b.pad_z-b.base_z>.8) for (let q=-m.w/2+.6;q<m.w/2;q+=2.3) if (Math.abs(q-u)>2.8) foot.push({x:b.x+q*c+(m.d/2+1.5)*s, y:b.y+q*s-(m.d/2+1.5)*c, s:.24+Math.abs(Math.sin(q*3.7))*.14, v:'chaparral', door:true});   // along a tall wall
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals(); const mesh=new THREE.Mesh(g,driveMat); mesh.receiveShadow=true;
+  const xs=line.map(p=>p[0]), ys=line.map(p=>p[1]), n=Math.round(b.x*7+b.y*13), rand=i=>{ const q=Math.sin(n+i*12.9898)*43758.5453; return q-Math.floor(q); };
+  return {mesh, line:land0, bb:[Math.min(...xs)-HALF,Math.min(...ys)-HALF,Math.max(...xs)+HALF,Math.max(...ys)+HALF], 
+    shrubs:[...shrubsBeside(land0,free(1),rand), ...shrubsBeside(up,()=>true,i=>rand(i+50)).map(p=>({...p, z:Math.max(bankAt(p.x,p.y)??-1e9,meshAt(p.x,p.y))})), ...foot.filter((p,i)=>rand(i+90)>.3 && free(1)(p.x,p.y))]}; }
+function doorPaths(){ const now=performance.now(), on=mode!=='fly' && !studySession; if (now-pathsAt<300) return; pathsAt=now; const show=[]; let fresh=false, built=false;
+  for (const b of placed){ const d=on && inScen(b) && b.model.base && !bench.has(b) ? Math.hypot(b.x-walkPos.x,b.y-walkPos.y) : 1e9, key=[b.reseated,b.made,scenIdx].join(); if (d>190){ if (b.path?.mesh) b.path.mesh.visible=false; continue; }
+    if (b.path?.key!==key && !built){ built=true; if (b.path?.mesh){ scene.remove(b.path.mesh); b.path.mesh.geometry.dispose(); } const again=!!b.path; b.path={...pathTo(b), key}; if (b.path.mesh) scene.add(b.path.mesh); fresh||=!again || d<80; }   // one a turn, so no picture waits
+    if (b.path?.mesh){ if (!b.path.mesh.visible){ b.path.mesh.visible=true; fresh=true; } show.push(b.path); } }
+  if (!fresh && show.length===doorways0.length) return; doorways0=show; shrubs=show.flatMap(p=>p.shrubs); nature.planting(oaks.concat(shrubs)); if (fresh) nature.refresh(); day.touch(); }
 function showBench(){
   const on = mode!=='fly' && !studySession && scenIdx>=2 && bench.list.some(b=>Math.hypot(b.x-walkPos.x,b.y-walkPos.y)<150);
-  if (on===bench.root.visible) return; if (on){ bench.build(); day.adoptAll(bench.root,{cast:false}); } bench.root.visible=on; { const t=land?.trees; nature.planting(PLANTING.filter(p=>{ if (t) for (let i=0;i<t.n;i++) if (t.k[i]!==2 && Math.hypot(t.x[i]-p.x,t.y[i]-p.y)<5 && !land.isHidden(i)) return false; return true; })); } day.touch(); nature.refresh();   // a measured tree keeps its place
-  for (const b of bench.list) hide(b, on || !!b.det?.visible);
+  if (on===bench.root.visible) return; if (on){ bench.build(); day.adoptAll(bench.root,{cast:false}); } bench.root.visible=on; { const t=land?.trees; oaks=PLANTING.filter(p=>{ if (t) for (let i=0;i<t.n;i++) if (t.k[i]!==2 && Math.hypot(t.x[i]-p.x,t.y[i]-p.y)<5 && !land.isHidden(i)) return false; return true; }); nature.planting(oaks.concat(shrubs)); } day.touch(); nature.refresh();   // a measured tree keeps its place
+  for (const b of bench.list) hide(b, on || !!b.model || !!b.det?.visible);
 }
 function updateLOD(){
-  for (const b of T.buildings){ if (!b.enterable || b.model || !inScen(b)) continue;
-    const d = Math.hypot(walkPos.x-b.x, walkPos.y-b.y), want = mode!=='fly' && d < 70;
+  for (const b of T.buildings){ if (!b.enterable || b.model && !benched(b) && !b.det?.visible || !inScen(b)) continue;
+    const d = Math.hypot(walkPos.x-b.x, walkPos.y-b.y), want = mode!=='fly' && d < 70 && (!b.model || benched(b));
     if (want && !b.det){ b.det=interior(b); b.det.visible=false; b.g.add(b.det); day.adoptAll(b.det); day.touch(); }
-    if (b.det && b.det.visible!==want){ b.det.visible=want; hide(b, want || bench.root.visible&&bench.has(b)); day.touch(); } }
+    if (b.det && b.det.visible!==want){ b.det.visible=want; hide(b, want || !!b.model || benched(b)); day.touch(); } }
 }
 const fwd = new THREE.Vector3();
 /** Where the camera behind the walker may not be: under the ground, in a wall, a roof, a post or a trunk; nor right beside a trunk, which would fill a third of a phone's screen. */
@@ -1437,7 +1463,7 @@ function stepWalk(dt){
   // a place with a site of its own is entered from any side: its front door may face anywhere
   if (!inside && !nearDoor) for (const b of placed){ if (!b.site || !ownInside(b) || !inScen(b)) continue; const [u,v]=local(b,walkPos.x,walkPos.y); if (Math.abs(u)<b.w/2+4 && Math.abs(v)<b.d/2+4){ nearDoor=b; break; } }
   if (now-lastHere>400){ lastHere=now;
-    showBench(); updateLOD(); sendPresence(); discover();
+    showBench(); doorPaths(); updateLOD(); sendPresence(); discover();
     const hr=new Date().getHours()+new Date().getMinutes()/60; duskV=hr>=18.5||hr<5.5?1:hr>=17.5?hr-17.5:hr<6.5?6.5-hr:0; }
 }
 
@@ -1746,7 +1772,8 @@ function cornersOf(of){ const tris=[], p=new THREE.Vector3(), into=new THREE.Mat
   of.updateWorldMatrix(true,true); if (of.parent) into.copy(of.parent.matrixWorld).invert(); of.traverse(o=>{ if (!o.isMesh || o.name==='collider') return; const q=o.geometry.attributes.position, i=o.geometry.index, m=into.clone().multiply(o.matrixWorld); for (let k=0;k<(i||q).count;k++){ p.fromBufferAttribute(q,i?i.getX(k):k).applyMatrix4(m); tris.push(p.x,p.y,p.z); } }); return tris; }
 function edgesOf(W, D, b, of){ if (!(b.pad_z-b.base_z>=.35)) return null; const e=floorEdges(cornersOf(of),W,D,b.doors); b.front=e[1]; return e; }
 function steps(W, D, b, edges){ if (!edges) return null; const h=b.pad_z-b.base_z, c=Math.cos(b.rot), s=Math.sin(b.rot), land=(u,v)=>{ const x=b.x+u*c-v*s, y=b.y+u*s+v*c; return grade(x,y,meshAt(x,y))-b.base_z; }; b.rise=Math.max(...edges.map(e=>e?riser(h+e.top-.05):0));
-  const geos=flights(W,D,h,land,edges).map(([side,wide,top,foot,out,deep,along])=>new THREE.BoxGeometry(side<2?wide:deep, top-foot, side<2?deep:wide).translate(side===2?-out:side===3?out:along, (top+foot)/2-h+.05, side===0?-out:side===1?out:along));
+  const boxes=flights(W,D,h,land,edges); b.foot=Math.max(0,...boxes.filter(f=>f[0]===1).map(f=>f[4]+f[5]/2)); b.made=(b.made||0)+1;
+  const geos=boxes.map(([side,wide,top,foot,out,deep,along])=>new THREE.BoxGeometry(side<2?wide:deep, top-foot, side<2?deep:wide).translate(side===2?-out:side===3?out:along, (top+foot)/2-h+.05, side===0?-out:side===1?out:along));
   const all=mergeGeometries(geos,false); for (const g of geos) g.dispose(); return all; }
 /** M6: the plinth and its steps as one mesh, so the steps cost no extra draw call. of: the copy of the model whose floor they lead to; light: the one whose doors stand open. */
 function baseShape(W, h, D, b, edges){ const box=new THREE.BoxGeometry(W,h,D).translate(0,-h/2+.05,0), st=steps(W,D,b,edges); if (!st) return box; const all=mergeGeometries([box,st],false); box.dispose(); st.dispose(); return all; }
@@ -1754,6 +1781,8 @@ function baseOf(W, h, D, b, of, light){ if (b.pad_z-b.base_z>=.35 && !bench.has(
   m.userData.again=of=>{ if (!edges) return; if (of) edges=edgesOf(W,D,b,of); m.geometry.dispose(); m.geometry=baseShape(W,h,D,b,edges); }; return m; }   // again: finer ground has come, or (of) the detailed copy, which may have a terrace or a porch the light one lacks
 /** A model's name without its catalogue code, for the tag over it. */
 function shortName(s){ return String(s||'').replace(/\s*\((L6\d-[A-Z]+-\d+|R\d+ look)\)\s*$/,'').trim(); }
+/** Where a model comes from, without file paths and sheet codes. */
+function plainSource(s){ return String(s||'').replace(/\s*\([^)]*\)/g,'').replace(/: the [LR]\d.*$/,'').replace(/\bL\d+(-\d+)?\s+/g,''); }
 /** The one name of a building, on its sign, in the title, in a message and in its record. */
 function nameOf(b){ return shortName(b.model?.row?.name||b.label); }
 /** What the plan's record calls it, where that is another name. */
@@ -1835,14 +1864,14 @@ function burstTick(dt){ burst.t+=dt; const pos=burst.geometry.attributes.positio
 // kilometre or so, instead of some three hundred.
 let farBatch=null; void placing.then(()=>setTimeout(()=>{ const pieces=[]; placed.forEach((b,i)=>{ const m=b.model; m.g.updateWorldMatrix(true,true); if (m.f.parent!==m.g) return; for (const part of m.g.children) if (part!==m.n && part!==m.tag) part.traverse(o=>{ if (o.isMesh && !Array.isArray(o.material) && !o.isInstancedMesh && !o.isSkinnedMesh) pieces.push({mesh:o, owner:part===m.f?i*2:i*2+1}); }); });
   if (pieces.length){ farBatch=batchFar({THREE,pieces}); bRoot.add(farBatch.root); syncFar(); day.adoptAll(farBatch.root); day.touch(); } },0)).catch(e=>console.warn('far copies together:',e.message));
-function syncFar(){ if (!farBatch) return; let any=false; placed.forEach((b,i)=>{ const m=b.model, on=m.g.visible&&b.g.visible; any=farBatch.show(i*2,on&&m.f.visible)||any; any=farBatch.show(i*2+1,on)||any; }); if (any) day.touch(); }
+function syncFar(){ if (!farBatch) return; let any=false; placed.forEach((b,i)=>{ const m=b.model, on=m.g.visible&&b.g.visible; any=farBatch.show(i*2,on&&m.f.visible)||any; any=farBatch.show(i*2+1,on&&m.base.visible)||any; }); if (any) day.touch(); }
 // Q1: the detailed copy goes to what is big on the screen (screen-size.mjs), for Mark's models and for the drawings alike. A weak device
 // (keepSmooth already draws fewer pixels) and data saver get it only close by. Decided ten times a second, applied at once.
 let nearAt=0; const nearList=[];
 function modelLOD(now=performance.now()){ const save=navigator.connection?.saveData, weak=light||res<.8;
   for (const b of placed){ const m=b.model, on=inScen(b); m.g.visible=on; if (on){ const far=camera.position.distanceToSquared(b.g.position); m.tag.visible=!menu?.sky && far<260*260 && far>signFrom; } }
   if (now-nearAt<100) return; nearAt=now; nearList.length=0;
-  for (const b of placed) if (inScen(b)){ const m=b.model; nearList.push({b, size:m.size??=Math.max(m.w,m.d,m.row.height||0), dist:camera.position.distanceTo(b.g.position), tris:m.tris??=trisOf(m.n), near:m.n.visible}); }
+  for (const b of placed) if (inScen(b)){ const m=b.model, own=benched(b); if (bench.has(b)) m.base.visible=!own; if (own){ m.n.visible=m.f.visible=false; continue; } nearList.push({b, size:m.size??=Math.max(m.w,m.d,m.row.height||0), dist:camera.position.distanceTo(b.g.position), tris:m.tris??=trisOf(m.n), near:m.n.visible}); }
   if (concepts.drawn?.visible) for (const b of concepts.drawn.userData.of){ const q=b.drawn; nearList.push({b, size:Math.max(b.w,b.d), dist:Math.hypot(camera.position.x-q.x,camera.position.y-q.y,camera.position.z-q.z), tris:q.tris, near:!!q.mesh?.visible}); }
   const h=renderer.domElement.clientHeight||innerHeight, show=pickNear(nearList,{height:h, fov:camera.fov, limit:save?1e9:weak?h*.34:strong?h*.11:h*.19, budget:weak?3e5:strong?3e6:1e6, reach:save||weak?60:90});
   nearList.forEach((q,i)=>{ const b=q.b, on=show.has(i); if (b.drawn){ drawnNear(b,on); return; } const m=b.model, late=m.row.near_on_approach; if (late && !m.asked && (on || q.dist<(save||weak?120:320))) nearModel(m); m.n.visible=on&&(m.ready||!late); m.f.visible=!m.n.visible; }); }
@@ -1854,7 +1883,7 @@ function nearModel(m){ m.asked=true; model(m.row.file).then(g=>{ if (m.row.creat
   .catch(e=>console.warn('detailed model missing, the light copy stays:',m.row.model,e.message)); }
 function modelCard(b){ const m=b.model, c=document.createElement('div'); c.className='card';
   const rows=screen(T,b,m.row,meshAt).map(([n,v,why])=>`<dt>${esc(n)}</dt><dd><span class="chip${v==='fail'?' warn':''}">${v}</span> ${esc(why)}</dd>`).join('');
-  c.innerHTML=`<h3>Concept · not permitted</h3><p class="small">${esc(m.row.name||m.row.model)} (${m.row.footprint.join(' × ')} m, ${fmt(m.row.height,1)} m high) from ${esc(m.row.source)}, ${b.site?'shown on a candidate site found by script, not a placement':'placed on this building\'s spot'}. Checked against mapped rules, not permitted.</p><dl class="kv">${rows}</dl>`;
+  c.innerHTML=`<h3>Concept · not permitted</h3><p class="small">${esc(nameOf(b))} (${m.row.footprint.join(' × ')} m, ${fmt(m.row.height,1)} m high) from ${esc(plainSource(m.row.source))}, ${b.site?'shown on a candidate site found by script, not a placement':'placed on this building\'s spot'}. Checked against mapped rules, not permitted.</p><dl class="kv">${rows}</dl>`;
   return c; }
 // A candidate site's card: the screen, why the spot was suggested, and the walk-in in Lemuria Worlds.
 function inspectSite(b){ if (!inScen(b)) return; const row=b.model.row;

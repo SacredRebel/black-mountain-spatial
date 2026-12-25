@@ -29,6 +29,7 @@ const fmt=x=>x,say=()=>{};
 const LIVING=null,L={},ARRIVAL=[50,60,0],ranchHas=(L,x,y)=>x<100;   // the stub ranch is everything west of x=100
 const esc=x=>x,scenarioTitle=x=>x.name,inScen=b=>SCN.indexOf(b.scenario)<=scenIdx;
 let exited=0,entered=0,opened=null;
+const retreat=[],bench={has:b=>retreat.includes(b)};
 const isWorldsLink=()=>true,open=url=>{opened=url;};
 const endPreview=()=>{},regions=null,TODAY_NOTE='';
 const exitBuilding=()=>{exited++;inside=null;floorN=0};
@@ -37,6 +38,7 @@ const hide=()=>{entered++},renderFloor=()=>{},inspectBuilding=()=>{},setMode=m=>
 function verify(name,body){test(name,()=>assert.equal(new Function('createInput',stubs+functions+'\n'+body)(createInput),true));}
 verify('hidden building entry blocked','scenIdx=0;enterBuilding(b);return entered===0&&inside===null;');
 verify('a place with real rooms of its own opens those, not the box interior','b.model={row:{walkable:true,worlds:"its page"}};enterBuilding(b);return opened==="its page"&&entered===0&&inside===null;');
+verify('a Retreat house opens the rooms behind its own walls, not another house','b.model={row:{walkable:true,worlds:"its page"}};retreat.push(b);enterBuilding(b);return opened===null&&inside===b;');
 verify('visible building entry allowed','enterBuilding(b);return entered===1&&inside===b;');
 verify('scenario rollback clears active interior','inside=b;floorN=1;nearDoor=b;applyScenario(0);return exited===1&&inside===null&&floorN===0&&nearDoor===null&&b.g.visible===false;');
 verify('invalid scenario ignored','applyScenario(99);return scenIdx===1&&b.g.visible===true;');
