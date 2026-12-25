@@ -1233,7 +1233,7 @@ let shapeJob=null, shapesAt=0, shapeMs=3, stood=null;   // stood: where the last
 /** Reads the structures around the walker, a few milliseconds per picture, more for the one underfoot. */
 function readShapes(){ const now=performance.now(); if (!shapeJob && now-shapesAt>250){ shapesAt=now; for (const b of sited(walkPos.x,walkPos.y,12)) if (shapeKey(b)!==b.shape?.key){ shapesAt=0; shapeJob=shapeOfSite(b); const [u,v]=local(b,walkPos.x,walkPos.y); shapeMs=Math.abs(u)<b.model.w/2+8 && Math.abs(v)<b.model.d/2+8 ? 12 : 3; break; } }
   while (shapeJob && performance.now()<now+shapeMs) if (shapeJob.next().done) shapeJob=stood=null; }
-function shapeKey(b){ const m=b.model; return [b.drawn?!!b.drawn.mesh:!m.row.near_on_approach||!!m.ready, bench.root.visible, ...[[0,1],[1,0],[0,-1],[-1,0]].map(([i,j])=>Math.round(shapeLand(b,i*(m.w/2+2),j*(m.d/2+2))*4))].join(); }   // read again when its detailed copy or finer ground has come
+function shapeKey(b){ const m=b.model; return [b.drawn?!!b.drawn.mesh:!m.row.near_on_approach||!!m.ready, bench.root.visible&&bench.root.children[0]?.id, ...[[0,1],[1,0],[0,-1],[-1,0]].map(([i,j])=>Math.round(shapeLand(b,i*(m.w/2+2),j*(m.d/2+2))*4))].join(); }   // read again when its detailed copy or finer ground has come, or the terraces were built anew
 function shapeLand(b,u,v){ const c=Math.cos(b.rot), s=Math.sin(b.rot), x=b.x+u*c-v*s, y=b.y+u*s+v*c; return bench.surface(x,y)??grade(x,y,meshAt(x,y))+(onDrive(x,y)?.05:0); }
 function* shapeOfSite(b){
   const q=b.drawn, m=b.model, key=shapeKey(b), whole=key.startsWith('true');
