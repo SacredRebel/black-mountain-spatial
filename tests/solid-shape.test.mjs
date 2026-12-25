@@ -49,3 +49,7 @@ test('a steep drawn flight is climbed when the building says how high its steps 
   const steep = Array.from({ length: 5 }, (_, k) => [-1.6, 1.6, -4 - .32 * (5 - k), -4 - .32 * (4 - k), -1, .5 * (k + 1)]), part = boxes([-4, 4, -4, 4, -1, 2.55], ...steep);
   assert.equal(shapeOf({ parts: [part], ground: () => 0 }).at(0, -3), null); const s = shapeOf({ parts: [part], ground: () => 0, step: .52 }); assert.ok(Math.abs(s.at(0, -3) - 2.55) < .01); assert.equal(s.step, .52);
 });
+test('a tree\u2019s crown at head height and a shrub stop nobody, the same block in stone does', () => {
+  const crown = green => { const p = boxes([-1, 1, -1, 1, .3, 2]); p.colour = i => green ? [.09, .17, .06] : [.5, .45, .4]; return p; };
+  assert.equal(shapeOf({ parts: [crown(true)], ground: () => 0 }).at(0, 0), undefined); assert.equal(shapeOf({ parts: [crown(false)], ground: () => 0 }).at(0, 0), null);
+});

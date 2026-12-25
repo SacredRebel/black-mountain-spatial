@@ -3,7 +3,7 @@
 // The rest (walls, pools, closed rooms, roofs, a base without steps) is solid, so nobody can be shut in.
 const CELL = .25, BIN = .2, OUT = 1, STEP = .35, CLIMB = .75, LOW = .6, HEAD = 1.65;   // metres; CLIMB: a step's rise on an earth bank, walked up to about 65 degrees
 
-/** parts: [{pos, idx, m (a 4x4 matrix's elements, into the building's frame: x along its width, y up, z against its depth), water, earth}]; ground(u, v): the land's height, which under `earth` (a bank) is no longer ground;
+/** parts: [{pos, idx, m (a 4x4 matrix's elements, into the building's frame: x along its width, y up, z against its depth), water, earth, colour(i): a corner's [r, g, b]}]; what is leaf green (crowns, shrubs) stops nobody; ground(u, v): the land's height, which under `earth` (a bank) is no longer ground;
     step: the highest ledge a person steps onto here.
     at(u, v): a height to stand on, undefined where that is the land itself, null where the body stops.
     drop(u, v): beside a ledge there is no room for a body from below, but who comes from above may pass: {from, to} in metres of height, land: down on the natural ground, else undefined. */
@@ -13,10 +13,12 @@ export function* shaping({parts, ground, step = STEP}){
   let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9, high = -1e9; const A = [0,0,0], B = [0,0,0], C = [0,0,0], put = (o, q, pos, m) => { const a = pos[q*3], b = pos[q*3+1], c = pos[q*3+2]; if (m){ o[0] = m[0]*a+m[4]*b+m[8]*c+m[12]; o[1] = m[1]*a+m[5]*b+m[9]*c+m[13]; o[2] = m[2]*a+m[6]*b+m[10]*c+m[14]; } else { o[0] = a; o[1] = b; o[2] = c; } };
   for (const {pos, idx, m, from = 0, to = idx?.length ?? pos.length/3} of parts) for (let t = from; t < to; t++){ put(A, idx ? idx[t] : t, pos, m); x0 = Math.min(x0, A[0]); x1 = Math.max(x1, A[0]); z0 = Math.min(z0, A[2]); z1 = Math.max(z1, A[2]); high = Math.max(high, A[1]); if (!(t%6000)) yield; } if (x1 < x0) return {at:() => undefined, drop:() => undefined};
   x0 -= OUT; z0 -= OUT; const nx = Math.ceil((x1+OUT-x0)/CELL), nz = Math.ceil((z1+OUT-z0)/CELL), n = nx*nz, land = new Float32Array(n), planes = [];
+  const leafy = ([r, g, b]) => g > r*1.4 && g > b*1.5;   // no wall, lawn, sedum roof or pool in the models is that green
   let low = 1e9, done = 0; for (let j = 0; j < nz; j++){ if (!(j%5)) yield; for (let i = 0; i < nx; i++){ const g = land[j*nx+i] = ground(x0+(i+.5)*CELL, -(z0+(j+.5)*CELL)); if (g < low) low = g; } } low -= BIN;
   const BINS = Math.ceil((high+HEAD-low)/BIN)+1, buried = new Uint8Array(n), owner = new Int32Array(n*BINS), full = new Uint8Array(n*BINS), top = low+BINS*BIN;   // owner: which flat triangle lies there, counted from 1
   const level = (o, id = owner[o]) => { const k = o%BINS, c = (o-k)/BINS, i = c%nx, j = (c-i)/nx, [y, a, b] = planes[id-1]; return Math.max(low+k*BIN, Math.min(low+(k+1)*BIN, y+a*(x0+(i+.5)*CELL)+b*(z0+(j+.5)*CELL))); };
-  for (const {pos, idx, m, water, earth, from = 0, to = idx?.length ?? pos.length/3} of parts) for (let t = from; t+2 < to; t += 3){ if (!(t%600) || done > 6000){ done = 0; yield; }
+  for (const {pos, idx, m, water, earth, colour, from = 0, to = idx?.length ?? pos.length/3} of parts) for (let t = from; t+2 < to; t += 3){ if (!(t%600) || done > 6000){ done = 0; yield; }
+    if (colour && leafy(colour(idx ? idx[t] : t))) continue;
     put(A, idx ? idx[t] : t, pos, m); put(B, idx ? idx[t+1] : t+1, pos, m); put(C, idx ? idx[t+2] : t+2, pos, m);
     if (Math.min(A[1], B[1], C[1]) > top || Math.max(A[1], B[1], C[1]) < low) continue;
     let p = A, q = B, r = C; const len = (a, b) => (a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2; { const ab = len(A, B), bc = len(B, C), ca = len(C, A); if (bc > ab && bc >= ca){ p = B; q = C; r = A; } else if (ca > ab){ p = C; q = A; r = B; } }   // p-q the longest side

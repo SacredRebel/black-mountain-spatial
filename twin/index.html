@@ -1223,12 +1223,12 @@ function groundAt(x,y,land){   // land: without the bases, steps and gardens, wh
     if (on) return {z:b.pad_z+.2+(inside===b?floorN*b.storey_h:0), b: ins?b:null}; }
   return {z:bench.surface(x,y)??meshAt(x,y)+(onDrive(x,y)?.05:0), b:null};
 }
-// Placed models and concept drawings: walls, bases, steps and open gardens as they are drawn (solid.mjs). Read once, when the walker comes near.
+// Placed models and concept drawings: walls, bases, steps and open gardens as they are drawn (solid.mjs). Read once, when the walker comes near. A model that brings its own floors (b.floors) is left to them.
 const WATER=Object.keys(LOOK).indexOf('water'), wetName=o=>/water|pool/i.test([].concat(o.material)[0].name+' '+o.name);
 const siteCells=new Map(); let siteCount=0;   // by 16 m squares, each with what stands in it or within reach of it
 function* sited(x, y, more){ const all=placed.length+concepts.list.length, i=Math.floor(x/16), j=Math.floor(y/16), k=i*1e4+j; if (all!==siteCount){ siteCells.clear(); siteCount=all; }
   let l=siteCells.get(k); if (!l) siteCells.set(k, l=[...placed,...concepts.list].filter(b=>{ const r=(b.reach??=Math.hypot(b.model.w,b.model.d)/2+16)+20; return Math.abs(i*16+8-b.x)<r && Math.abs(j*16+8-b.y)<r; }));
-  for (const b of l) if (b!==inside && inScen(b) && Math.abs(x-b.x)<b.reach+more && Math.abs(y-b.y)<b.reach+more) yield b; }
+  for (const b of l) if (b!==inside && !b.floors && inScen(b) && Math.abs(x-b.x)<b.reach+more && Math.abs(y-b.y)<b.reach+more) yield b; }
 let shapeJob=null, shapesAt=0;
 /** Reads the structures around the walker, a few milliseconds per picture. */
 function readShapes(){ const now=performance.now(); if (!shapeJob && now-shapesAt>250){ shapesAt=now; for (const b of sited(walkPos.x,walkPos.y,12)) if (shapeKey(b)!==b.shape?.key){ shapesAt=0; shapeJob=shapeOfSite(b); break; } }
@@ -1238,9 +1238,9 @@ function shapeLand(b,u,v){ const c=Math.cos(b.rot), s=Math.sin(b.rot), x=b.x+u*c
 function* shapeOfSite(b){
   const q=b.drawn, m=b.model, key=shapeKey(b), whole=key.startsWith('true');
   const parts=[], [sx,sz]=S(b.x,b.y), to=new THREE.Matrix4().makeRotationY(b.rot).setPosition(sx,0,sz).invert(), box=(w,d,a,h)=>{ const g=new THREE.BoxGeometry(w,h-a,d).translate(0,(a+h)/2,0); parts.push({pos:g.attributes.position.array, idx:g.index.array}); };
-  const add=(o,range)=>{ o.updateWorldMatrix(true,false); const p=o.geometry.attributes.position, pos=p.isInterleavedBufferAttribute||p.normalized?Float32Array.from({length:p.count*3},(_,i)=>p.getComponent(i/3|0,i%3)):p.array;
-    const m=to.clone().multiply(o.matrixWorld).elements, finish=o.geometry.attributes.finish; let idx=o.geometry.index?.array; if (range) idx=idx.subarray(range[0],range[0]+range[1]);
-    if (!finish) return void parts.push({pos, idx, m, water:wetName(o), earth:o.material===bankMat});
+  const add=(o,range)=>{ if (/leaf/.test([].concat(o.material)[0].name)) return; o.updateWorldMatrix(true,false); const p=o.geometry.attributes.position, pos=p.isInterleavedBufferAttribute||p.normalized?Float32Array.from({length:p.count*3},(_,i)=>p.getComponent(i/3|0,i%3)):p.array;
+    const m=to.clone().multiply(o.matrixWorld).elements, {finish,color}=o.geometry.attributes; let idx=o.geometry.index?.array; if (range) idx=idx.subarray(range[0],range[0]+range[1]);
+    if (!finish) return void parts.push({pos, idx, m, water:wetName(o), earth:o.material===bankMat, colour:color&&(i=>[color.getX(i),color.getY(i),color.getZ(i)])});
     const wet=[], dry=[]; for (let i=0;i<idx.length;i+=3) (finish.getX(idx[i])===WATER?wet:dry).push(idx[i],idx[i+1],idx[i+2]); parts.push({pos,idx:dry,m},{pos,idx:wet,m,water:true}); };
   if (b.concept){ box(m.w+1.2,m.d+1.2,b.base_z-2.4,b.pad_z); if (q?.mesh) add(q.mesh); else if (q) add(concepts.drawn,concepts.drawn.userData.ranges[q.at]); else box(m.w,m.d,b.pad_z,b.pad_z+m.row.height); }
   else for (const k of m.g.children) if (k!==(whole?m.f:m.n)){ let walked=false; k.traverse(o=>{ if (o.name==='collider') walked=true; });   // a masterwork brings its own mesh to walk on, without the flowers
@@ -1259,6 +1259,10 @@ function aside(x, y, head, now){
 /** On a horse or a vehicle, and not starting from a base or a garden; led along a route it is always the road's own ground. */
 const rides=()=>!!world?.travel.kind && (!!world.travel.following || !groundAt(walkPos.x,walkPos.y).on);
 function dropAt(x, y){ for (const b of sited(x,y,0)){ const d=b.shape && b.shape.at(...local(b,x,y))===null && b.shape.drop(...local(b,x,y)); if (d) return d; } }
+/** Someone set down in a base or a wall, by a place's own spot or a ride's end, stands at the nearest free spot instead. */
+function settle(){ if (sitedAt(walkPos.x,walkPos.y)!==null) return;
+  for (let r=.3;r<5;r+=.3) for (let a=0;a<16;a++){ const x=walkPos.x+Math.cos(a*Math.PI/8)*r, y=walkPos.y+Math.sin(a*Math.PI/8)*r; if (!blocked(x,y) && ranchHas(L,x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; return snapRig(rig); } } }
+let stood=null;   // where the last frame left the walker
 /** For the walker's next step: a wall, or a ledge higher than a step. Down always goes. */
 function stopped(x, y){
   const g=groundAt(x,y), feet=groundAt(walkPos.x,walkPos.y).z+body.z; if (!blocked(x,y)) return !!g.on && g.z>feet+g.on;
@@ -1359,7 +1363,7 @@ function stepWalk(dt){
     const push=Math.max(1,Math.hypot(f,s_)), k=dt>0?1/(push*dt):0, l=Math.hypot(mvx,mvy);
     if (body.state==='dash'){ vel.x = l>1e-9 ? mvx/l*sp : -Math.sin(face)*sp; vel.y = l>1e-9 ? mvy/l*sp : Math.cos(face)*sp; }   // a burst where you push, else where you face
     else ease(vel, mvx*k, mvy*k, dt, body.air);
-    readShapes(); moved = walk(walkPos, vel, dt, blocked(walkPos.x,walkPos.y) && !dropAt(walkPos.x,walkPos.y) ? ()=>false : stopped);   // whoever starts inside something may walk out of it
+    if (!inside && (!stood || Math.hypot(walkPos.x-stood.x,walkPos.y-stood.y)>1)) settle(); readShapes(); moved = walk(walkPos, vel, dt, blocked(walkPos.x,walkPos.y) && !dropAt(walkPos.x,walkPos.y) ? ()=>false : stopped); stood={x:walkPos.x,y:walkPos.y};   // whoever starts inside something may walk out of it
     if (moved>.1*dt) face += wrap(Math.atan2(-vel.x,vel.y)-face)*Math.min(1,dt*9);
   }
   walkPos.x=Math.max(5,Math.min(TR.width-5,walkPos.x)); walkPos.y=Math.max(5,Math.min(TR.height-5,walkPos.y));
