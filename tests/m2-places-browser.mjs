@@ -1,4 +1,4 @@
-// M2: one Places collection. Every one of the 116 real buildings found, reached and entered in at most three taps;
+// M2: one Places collection. Every one of the 128 real buildings found, reached and entered in at most three taps;
 // Today shows nothing planned; the small card over the land; pictures at 375 and 1366 px.
 import * as ui from './ui.mjs';
 import assert from 'node:assert/strict';
@@ -16,7 +16,7 @@ const server=createServer((req,res)=>{ try{ let path=decodeURIComponent(new URL(
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const shot=async(page,file)=>{ await page.screenshot({path:join(out,file),timeout:90000}).catch(()=>{}); if (process.env.LOG_PICTURES){ const buf=await page.screenshot({type:'jpeg',quality:55,timeout:90000}).catch(()=>null); if (buf) console.log(`PICTURE ${file} ${buf.toString('base64')}`); } };
-const problems=[], REAL=116;   // 107 kept here, and nine of Mark's homes that the map asks the live Lemuria Worlds for: without them this check would be about the drawings in their place
+const problems=[], REAL=128;   // 119 kept here, and nine of Mark's homes that the map asks the live Lemuria Worlds for: without them this check would be about the drawings in their place
 
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 try{

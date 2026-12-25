@@ -15,12 +15,12 @@ const modelSites = new Set(placements.filter(r=>r.site).map(r=>r.site.id));
 for (const s of sites) if (!s.model_site || !modelSites.has(s.model_site)) recs.push({id:s.id, type:'concept', label:s.name, territory:s.territory, territory_name:s.territory_name, scenario:'phase1', x:s.x, y:s.y, concept:s, model:{row:{}}});
 const items = buildCollection(recs, SCN);
 
-test('every one of the 116 real buildings is in the collection, once', () => {
+test('every one of the 128 real buildings is in the collection, once', () => {
   const real = recs.filter(b => b.model?.row?.model && !b.concept && !b.ground);
-  assert.equal(real.length, 116);
+  assert.equal(real.length, 128);
   const ids = items.flatMap(i => i.ids);
   for (const b of real) assert.equal(ids.filter(id => id===b.id).length, 1, b.id);
-  assert.equal(items.filter(i => i.modelled).length, 116);
+  assert.equal(items.filter(i => i.modelled).length, 128);
 });
 test('nothing on the land is lost: every record is an entry or inside a counted group', () => {
   const ids = new Set(items.flatMap(i => i.ids));
