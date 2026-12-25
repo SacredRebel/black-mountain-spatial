@@ -1,6 +1,5 @@
 // The opening of the map: a flower of light, a spiral that keeps turning while the land is read, and a wave that uncovers the real land once its first picture is drawn.
 // It costs the start nothing: the light has a thread of its own (wave-light.mjs), the land waits for nobody. Once per visit; any key or tap ends it; less motion gets a calm fade.
-import {comfortFrom} from './ways-out.mjs';
 import {flower} from './menu/geometry.mjs';
 
 const LATER = 350;   // ms: the signs fade in this long after the land is there (index.html, html.waved #menu). The browser is told at once and does it by itself: the page is busy just then
@@ -12,7 +11,7 @@ export function howToOpen({search = '', seen = false, still = false}){
 
 export function openWave(){
   const page = document.documentElement, box = document.createElement('div'); let session = null, kept = null; try { session = sessionStorage; kept = JSON.parse(localStorage.getItem('bmr-settings')); } catch {}
-  const way = howToOpen({search:location.search, seen:session?.getItem('bmr-wave') === '1', still:!!(comfortFrom(location.search).calm ?? kept?.calm) || matchMedia('(prefers-reduced-motion:reduce)').matches}); if (!way) return void page.classList.remove('waving');
+  const way = howToOpen({search:location.search, seen:session?.getItem('bmr-wave') === '1', still:!!kept?.calm || matchMedia('(prefers-reduced-motion:reduce)').matches}); if (!way) return void page.classList.remove('waving');
   const phone = matchMedia('(max-width:760px), (pointer:coarse)').matches, size = () => [innerWidth, innerHeight, devicePixelRatio || 1]; let light = null, opened = false, over = false, shown = false, limit = 0;
   box.id = 'wave'; box.className = way; box.innerHTML = `${way === 'calm' ? `<svg viewBox="-50 -50 100 100" aria-hidden="true">${flower(15)}</svg>` : '<canvas aria-hidden="true"></canvas>'}<p role="status">The land is waking up<small>${phone ? 'Tap to skip' : 'Any key or click skips'}</small></p>`; document.body.append(box);
   const resize = () => light?.postMessage({size:size()}), skip = e => { if (e.type === 'keydown' && (e.ctrlKey || e.metaKey || e.altKey)) return; if (!shown){ e.preventDefault(); e.stopImmediatePropagation(); } end(true); };   // once the signs are to be seen, a key or tap is meant for them
