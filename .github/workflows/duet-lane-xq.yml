@@ -76,6 +76,7 @@ jobs:
       matrix:
         size: [1366x768, 375x812]
         part: [land, pages, hands]
+        include: [{size: 844x390, part: pages}, {size: 844x390, part: land}]   # a phone held sideways
     name: menu ${{ matrix.part }} ${{ matrix.size }}
     steps:
       - uses: actions/checkout@v4
