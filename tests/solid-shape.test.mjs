@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { setFlagsFromString } from 'node:v8';
+import { runInNewContext } from 'node:vm';
 import { shapeOf } from '../twin/solid.mjs';
 
 /** Boxes [u0, u1, v0, v1, bottom, top] as triangles in the building's own frame: u to the right, y up, z = -v. */
@@ -52,4 +54,8 @@ test('a steep drawn flight is climbed when the building says how high its steps 
 test('a tree\u2019s crown at head height and a shrub stop nobody, the same block in stone does', () => {
   const crown = green => { const p = boxes([-1, 1, -1, 1, .3, 2]); p.colour = i => green ? [.09, .17, .06] : [.5, .45, .4]; return p; };
   assert.equal(shapeOf({ parts: [crown(true)], ground: () => 0 }).at(0, 0), undefined); assert.equal(shapeOf({ parts: [crown(false)], ground: () => 0 }).at(0, 0), null);
+});
+test('a shape that was read keeps its result, not the grids it was read with', () => {
+  setFlagsFromString('--expose_gc'); const gc = runInNewContext('gc'), used = () => { gc(); gc(); const m = process.memoryUsage(); return (m.heapUsed + m.arrayBuffers) / 1e6; }, before = used(), kept = Array.from({ length: 10 }, () => shape([[-15, 15, -10, 10, -1, 8]]));
+  const each = (used() - before) / kept.length; assert.ok(each < .6, each.toFixed(2) + ' MB for one house');
 });

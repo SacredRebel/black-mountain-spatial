@@ -46,6 +46,10 @@ export function* shaping({parts, ground, step = STEP}){
     if (from-to > step && airy(i, j, from)) drops.set(c, {from, to, land}); } }
   { const next = [...drops.keys()].filter(c => [c-1, c+1, c-nx, c+nx].some(k => H[k] < drops.get(c).from-step)), good = new Set(next); for (const c of next) for (const k of [c-1, c+1, c-nx, c+nx]) if (drops.has(k) && !good.has(k)){ good.add(k); next.push(k); } for (const c of drops.keys()) if (!good.has(c)) drops.delete(c); }   // only where the way down goes on
   const used = new Map(), kept = []; for (let c = 0; c < n; c++) if (who[c]){ let k = used.get(who[c]); if (k === undefined){ used.set(who[c], k = kept.push(planes[who[c]-1])); } who[c] = k; }
+  return lookup({x0, z0, nx, nz, step, H, who, kept, drops});
+}
+/** The finished shape, made apart from shaping(): made inside, it would hold on to that function's working grids, 3 MB a building. */
+function lookup({x0, z0, nx, nz, step, H, who, kept, drops}){
   const cell = (u, v) => { const i = Math.floor((u-x0)/CELL), j = Math.floor((-v-z0)/CELL); return i < 0 || j < 0 || i >= nx || j >= nz ? -1 : j*nx+i; };
   return {step, drop:(u, v) => drops.get(cell(u, v)), at(u, v){ const c = cell(u, v); if (c < 0) return undefined; const h = H[c]; if (h !== h) return null; if (!who[c]) return undefined; const [y, a, b] = kept[who[c]-1]; return Math.max(h-BIN, Math.min(h+BIN, y+a*u-b*v)); }};
 }
