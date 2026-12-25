@@ -2,16 +2,20 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import {r
 import {openNetwork, findRoute, measure, steepness, routeSteps, routeCautions, KINDS, PROFILES} from '../twin/world/router.mjs';
 const read = f => JSON.parse(readFileSync(new URL('../'+f, import.meta.url)));
 const data = read('twin/data/open-world.json'), T = read('twin/data/twin.json'), R = read('structure-registry.json'), net = openNetwork(data);
+const PLACED = read('twin/data/placements.json').placements.filter(r => r.site);
 
 test('every registered structure is a destination under its own stable identity', () => {
   const by = new Map(data.places.map(p => [p.uid, p])); assert.equal(by.size, data.places.length); assert.equal(T.buildings.length, 199);
   for (const r of R.records){ const p = by.get(r.uid); assert.ok(p, r.uid); assert.equal(p.x, Math.round(r.x*10)/10); assert.equal(p.y, Math.round(r.y*10)/10); assert.equal(p.status, 'proposed'); }
-  assert.equal(T.buildings.filter(b => b.enterable).length, 163); assert.equal(data.places.filter(p => p.kind === 'masterwork').length, 10);
+  assert.equal(T.buildings.filter(b => b.enterable).length, 163); assert.equal(data.places.filter(p => p.kind === 'masterwork').length, PLACED.filter(r => r.type === 'masterwork').length);
 });
 test('no destination is called approved, and designs without a place are not destinations', () => {
   assert.deepEqual([...new Set(data.places.map(p => p.status))].sort(), ['concept', 'existing', 'proposed']);
   const g = read('twin/data/open-world-gallery.json'), ids = new Set(data.places.map(p => p.uid)); for (const d of g.designs){ assert.ok(!ids.has(d.uid)); for (const k of ['x','y','lat','lng','at']) assert.ok(!(k in d), d.id+' '+k); }
   assert.doesNotMatch(JSON.stringify(g), /buffalo|indigenous/i);
+});
+test('every model that stands on the land can be walked to; if not, run scripts/l70/build_open_world.py again', () => {
+  const from = data.places.find(p => p.id === 'stop-1').at; for (const r of PLACED) assert.ok(findRoute(net, {x:from[0], y:from[1]}, r.site.id, {scenario:3}), r.site.id+' has no way to it');
 });
 test('every destination has an arrival point and a node of the network', () => { for (const p of data.places){ assert.ok(p.at && p.node >= 0, p.id); } });
 test('the network is whole: ends meet, heights are ground heights, nothing jumps', () => {
