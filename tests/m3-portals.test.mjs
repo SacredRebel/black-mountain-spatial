@@ -22,6 +22,7 @@ test('walking through: once, going in, inside the arch only', () => {
   assert.equal(crossed(p, [0,-1], [0,.1]), true);
   assert.equal(crossed(p, [0,.1], [0,-1]), false, 'coming back out is not going in');
   assert.equal(crossed(p, [5,-1], [5,.1]), false, 'beside the arch');
+  assert.equal(crossed(p, [0,-900], [0,400]), false, 'set down somewhere beyond it, not walked');
   const [x,y] = before({x:10, y:10, heading:90}, 4); assert.ok(Math.abs(x-6)<1e-9 && Math.abs(y-10)<1e-9);
 });
 test('the hand-over message carries only a Lemuria Worlds path and where the visitor stood', () => {

@@ -21,7 +21,7 @@ export function before(p, m){ const a=p.heading*Math.PI/180; return [p.x-Math.si
 /** Has a walker crossed the arch's plane going in? `prev` and `now` are [x,y]; true once, on the step that crosses inside the arch. */
 export function crossed(p, prev, now){
   const a=p.heading*Math.PI/180, fx=Math.sin(a), fy=Math.cos(a), along=([x,y])=>(x-p.x)*fx+(y-p.y)*fy, side=([x,y])=>Math.abs((x-p.x)*fy-(y-p.y)*fx);
-  return along(prev)<0 && along(now)>=0 && side(now)<PORTAL_W/2-.3;
+  return along(prev)<0 && along(now)>=0 && side(now)<PORTAL_W/2-.3 && Math.hypot(now[0]-prev[0],now[1]-prev[1])<5;   // longer than any step: set down somewhere, not walked
 }
 export function buildPortals(THREE, doc, {S, ground, tag, merge}){
   const root=new THREE.Group(), list=[];
