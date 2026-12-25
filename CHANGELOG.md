@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased (M6 everything in the game)
+- **Nothing throws you out of the map any more.** Every link is sorted in one place (`twin/ways-out.mjs`): drawings and plans open in a viewer inside the game with zoom, drag and "Save the file" (`twin/viewer.mjs`); the map as text opens inside too; another Lemuria world goes through the portal; an outside address asks once, inside the game. Place, view and route are kept when you come back.
+- Windows, forms, the guided walk, the architecture study and the building record wear the menu's look (`twin/window.mjs`), with focus, pressed, chosen, error and sent states. The partner welcome card and Skip too; words, entrance and lock are unchanged.
+- **Arriving from another Lemuria world:** `?walk=1` (with `place=<id>`) puts you on your feet without the start screen. `text=1.15|1.3`, `calm=1`, `contrast=1` carry the player's comfort in and out; anything else is ignored. The portal picture stays until the land is drawn.
+- Z crouches. The view chosen in Settings is kept. Nobody walks or rides onto a pond. A horse stops short of a wall and keeps off porches and steps. The camera stays out of tree trunks and stone.
+- **A way to every door.** Steps stand at the real door and no longer lead up to a wall without one (`twin/flights.mjs`); a gravel path and shrubs lead to it from the nearest drive (`twin/door-paths.mjs`). The shrubs, trees and path slabs that the village's and residences' models bring along come down to the land and leave the steps free (`twin/garden.mjs`). Mark's models are not changed.
+- The fifteen Retreat houses are the same house outside and inside. "Go inside" opens the real rooms of the visitor centre and the shops.
+- One name for each building on the sign, in the title, in messages and in its record, without catalogue codes. A first find names its planning state ("Concept, no building permit").
+- Trees planted beside buildings show again; they had been missing since 21 December.
+- Checks: `node --test tests/door-paths.test.mjs tests/garden.test.mjs`, `SIZE=390x844 node tests/m6-in-game-browser.mjs`, `node tests/m6-land-browser.mjs`, `node tests/m6-welcome-browser.mjs`, `node tests/solid-in-browser.mjs`.
+
 ## Unreleased (M7 wave opening)
 - **The map opens with a wave of light.** A flower of life in crystal light, a spiral that keeps turning outward, and a wave that uncovers the real land as it passes (`twin/wave.mjs`, `twin/wave-light.mjs`). It plays while the land loads, on its own thread, and ends in the start view. No video, no second map, no new package; 22 KB of code.
 - Once per visit. Any key, click or tap ends it at once; with "Less motion" the land fades in calmly. An address that leads to a place opens without it. Without a graphics chip the start is as it was. `?wave=1` always plays it, `?wave=0` never.
