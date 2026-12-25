@@ -1,6 +1,6 @@
 // The opening wave: when it plays, that it ends whatever the loading takes, and that it lies exactly on the first picture of the map.
 import test from 'node:test'; import assert from 'node:assert/strict'; import {readFileSync} from 'node:fs';
-import {howToOpen} from '../twin/wave.mjs'; import {DRAW, RUN, course, groundUnder, stand} from '../twin/wave-light.mjs';
+import {howToOpen, openWave} from '../twin/wave.mjs'; import {DRAW, RUN, course, groundUnder, stand} from '../twin/wave-light.mjs';
 const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a-b) <= e, `${a} is not ${b}`);
 
 test('it plays once per visit, at the start only, and calmly for who asked for less motion', () => {
@@ -24,4 +24,14 @@ test('the ground under the screen is the measured one: the middle is the heart, 
   const nx = 200, ny = 200, H = new Uint16Array(nx*ny), land = {H, nx, ny, x0:0, ytop:1990, step:10, zmin:0, range:1000, cx:1000, cy:1000}, cam = stand({eye:[0, 500, 800]}, 1, 1), look = () => groundUnder(land, [0, 0, 0], cam, .5, 1, 41, 41), mid = 20*41+20, flat = look();
   near(flat[mid*4], 0, 8); near(flat[mid*4+1], 0, 8); assert.ok(flat[(30*41+20)*4+1] < -100, 'further up the screen is further north');
   for (let i = 0; i < ny; i++) for (let j = 0; j < nx; j++) if (i > 80 && i < 95) H[i*nx+j] = 13107; const hill = look(); assert.ok(Math.max(...hill.filter((_, i) => i%4 === 2)) > 150); assert.ok([...hill].every(Number.isFinite));
+});
+
+test('ended before the menu has begun to load, it still lets the menu appear', async () => {
+  const names = new Set(['waving']), later = [], node = () => ({style:{}, classList:{add(){}, remove(){}, contains:() => false}, querySelector:() => ({}), remove(){}, append(){}, opacity:1});   // no transferControlToOffscreen: the light cannot start
+  const put = {document:{documentElement:{classList:{add:n => names.add(n), remove:n => names.delete(n), contains:n => names.has(n)}}, createElement:node, body:node(), getElementById:node}, window:{}, location:{search:''}, matchMedia:() => ({matches:false}), getComputedStyle:() => ({}), innerWidth:390, innerHeight:664, addEventListener:(k, f) => k === 'DOMContentLoaded' && later.push(f), removeEventListener(){}};
+  const had = Object.fromEntries(Object.keys(put).map(k => [k, Object.getOwnPropertyDescriptor(globalThis, k)])); for (const k in put) Object.defineProperty(globalThis, k, {value:put[k], configurable:true, writable:true});
+  try {
+    openWave(); await new Promise(r => setTimeout(r)); assert.ok(names.has('waving'));
+    put.window.__menuUp = Promise.resolve({overLand(){}, menu:{root:{focus(){}}}}); later.forEach(f => f()); await new Promise(r => setTimeout(r, 20)); assert.ok(!names.has('waving'), 'the start would never be seen');
+  } finally { for (const k in put) had[k] ? Object.defineProperty(globalThis, k, had[k]) : delete globalThis[k]; }
 });
