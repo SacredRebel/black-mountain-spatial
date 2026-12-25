@@ -265,7 +265,8 @@ export async function openMenu(){
   addEventListener('click', e => { const a = e.composedPath().find(n => n.tagName === 'A' && n.href); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.hasAttribute('download')) return; if (followed(a)) e.preventDefault(); });
 
   host.style.visibility = 'hidden';   // until its style sheet is there, its line drawings would stand on the page as one huge black disc
-  menu = await createMenu({host, game}); host.style.visibility = ''; useMenu(menu); apply(); menu.show('circle'); if (Object.keys(comfortFrom(location.search)).length) keep('bmr-settings', set);
+  // the added rule: behind a question the open page steps back, as the walking screen does
+  menu = await createMenu({host, game}); host.style.visibility = ''; menu.root.insertAdjacentHTML('beforeend', '<style>#m, #top, #foot, #chip { transition: opacity .18s ease-out } :has(> #over > .talk) > :is(#m, #top, #foot, #chip) { opacity: .06 }</style>'); useMenu(menu); apply(); menu.show('circle'); if (Object.keys(comfortFrom(location.search)).length) keep('bmr-settings', set);
   // out of another world (?walk=1, or back out of a portal): its picture stays until the first real picture of the land is drawn, no start in between
   const from = new URLSearchParams(location.search), walking = from.get('walk') === '1', back = from.get('portal'); let landed = null;
   if (walking || back) void menu.portal({name:game.line, picture:`${PIC}start.webp`, line:'You step onto the land', wait:0, until:() => new Promise(r => { landed = r; })});
