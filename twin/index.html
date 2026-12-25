@@ -35,7 +35,7 @@ h2{font-size:15px;margin:0 0 6px;font-weight:700}
 html{--glass:rgba(8,29,27,.84);--glass2:rgba(8,29,27,.94);--ink:#f8f2e2;--dim:#c9d4c9;--line:rgba(236,208,143,.34);--gold:#ecd08f}
 html body{background:#081c1a;font-size:16px}
 :root.menu-open #joy{display:none!important}
-@media (max-width:760px){html #joy{bottom:142px}}
+@media (max-width:760px){html #joy{bottom:142px}}@media (max-height:500px) and (min-width:761px){html #joy{left:44px;bottom:16px}}
 #joy{border:1px solid var(--line);background:rgba(8,29,27,.4)}html #joy i{background:var(--gold);opacity:.75;border-radius:4px;transform-origin:50% 50%}
 html #study-ui{z-index:24}html #dlg{z-index:26;background:rgba(4,14,13,.6)}html #dlg form,html #study-ui{position:static;border-radius:4px;border:1px solid var(--line);background:var(--glass2);padding:20px 22px}html #study-ui{position:fixed;left:16px;bottom:60px}
 html #dlg h2{font:600 25px/1.2 var(--lm-serif);color:var(--gold)}html #dlg :is(select,textarea,input),html .reading :is(input,select){border-radius:3px!important;border:1px solid var(--line)!important;background:rgba(4,16,15,.5)!important;color:var(--ink)}
@@ -1491,7 +1491,7 @@ function frame(now){
   const dt=Math.min(.1,(now-last)/1000); if (!atRest) pace+=(Math.min(2000,now-last)-pace)*.12; last=now;   // a frame that drew nothing says nothing about how long a picture takes
   if (world?.gallery(now, !!menu?.menu.open)){ menu?.gallery(now); sharp?.stop(); return void requestAnimationFrame(frame); }
   if (menu && welcome.playing && menu.part!=='none') menu.menu.show('none'); else if (menu?.part==='none' && !welcome.playing) menu.walk();
-  if (menu?.covers(now,dt)){ sound.update(dt, duskV, false); renderer.getContext().flush(); return void requestAnimationFrame(frame); }   // the start picture or the person is on the screen: the land rests. What is being prepared meanwhile is still handed on: a shader is only finished once the driver was given it, and without a picture nothing else does that
+  if (menu?.covers(now,dt)){ sharp?.stop(); sound.update(dt, duskV, false); renderer.getContext().flush(); return void requestAnimationFrame(frame); }   // the start picture or the person is on the screen: the land rests. What is being prepared meanwhile is still handed on: a shader is only finished once the driver was given it, and without a picture nothing else does that
   const sky=!!menu?.sky, air=mode==='fly'||sky;   // from above: the first view, or the new menu's map while the walk waits
   if (sky){ markers.visible=markersFar.visible=false; menu.flySky(dt); }
   else if (mode==='fly'){
