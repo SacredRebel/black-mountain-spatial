@@ -1,0 +1,28 @@
+# Lab for M8 only. Nothing here merges, deploys or publishes. Delete the branch when done.
+name: Nature lab
+on: {push: {branches: ['duet/L-nature-lab']}}
+concurrency: {group: nature-lab, cancel-in-progress: true}
+permissions: {contents: read}
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {jobs: '${{ steps.p.outputs.jobs }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - {id: p, run: 'echo "jobs=$(tr -d "\n" < lab/jobs.json)" >> "$GITHUB_OUTPUT"'}
+  lab:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy: {fail-fast: false, matrix: {include: '${{ fromJSON(needs.plan.outputs.jobs) }}'}}
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/b" --no-save --package-lock=false playwright@1.51.1 three@0.170.0
+          "$RUNNER_TEMP/b/node_modules/.bin/playwright" install --with-deps chromium
+      - run: ${{ matrix.env }} PW_ROOT="$RUNNER_TEMP/b" node lab/nature-lab.mjs
