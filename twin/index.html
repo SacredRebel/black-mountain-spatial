@@ -711,6 +711,7 @@ function reseat(list){ // things that lie on the ground follow it; buildings kee
   nature.refresh();   // plants and the walk's own paths follow the new ground too
   if (bench.root.visible && bench.list.some(b=>list.some(r=>inRegion({x:r.x-90,y:r.y-90,w:r.w+180,h:r.h+180},b.x,b.y)))) { bench.reground(); day.sweep(); day.touch(); }
 }
+const bankGround=Object.assign(tmat.clone(),{onBeforeCompile:tmat.onBeforeCompile, customProgramCacheKey:tmat.customProgramCacheKey, defines:{...tmat.defines}}); day.adopt(bankGround);   // the land's own look for the banks under the masterworks; taken here, before the land learns to step aside for finer ground
 if (REGIONS?.schema==='bm-ground-regions/1' && REGIONS.property===T.id) regions = createRegions({THREE, manifest:REGIONS, baseURL:'data/', decode:heights, scene, material:tmat, toScene:S, width:TR.width, height:TR.height, baseEdge, grade, onChange:reseat, phone:light});
 // Q2: the page's ground is drawn no finer than it can be seen, and not at all where the finer squares lie over it (terrain-lod.mjs)
 const PAGE = mobile?{nx:TR.nx20,ny:TR.ny20,x0:TR.x020,ytop:TR.ytop20,step:TR.step20}:{nx:TR.nx,ny:TR.ny,x0:TR.x0,ytop:TR.ytop,step:TR.step};
@@ -1458,7 +1459,7 @@ if (aerial) aerialPixel=aerial.pixel;
 let lastLight='afternoon';
 function wantPhoto(on){ photoWanted=on; try{ localStorage.setItem('bmr-photo',on?'1':'0'); }catch(e){} if (shown==='map') setLook(lastLight); else { aerial?.set(on); syncLook(); } }
 function syncLook(){ if (shown!=='map') lastLight=shown; }
-function setLook(v){ shown=v; const map=v==='map'; buildMarkers(map); day.setHour(HOURS[v]??HOURS.midday); GU.natural.value=map?0:1; const t=map?drapeTex:groundTex; tmat.map=t; regions?.setMap(t); for (const l of LAYERS){ l.on=map&&MAP_ON.includes(l.id); }
+function setLook(v){ shown=v; const map=v==='map'; buildMarkers(map); day.setHour(HOURS[v]??HOURS.midday); GU.natural.value=map?0:1; const t=map?drapeTex:groundTex; tmat.map=bankGround.map=t; regions?.setMap(t); for (const l of LAYERS){ l.on=map&&MAP_ON.includes(l.id); }
   redrawOverlay(); aerial?.set(photoWanted&&!map); syncLook(); try{ localStorage.setItem('bmr-look',v); }catch(e){} }
 // A saved picture leaves the page, so its status and sources are printed into it
 function savePicture(){ const old=renderer.getPixelRatio(), r=Math.min(Math.max(3840,innerWidth*2)/innerWidth, renderer.capabilities.maxTextureSize/Math.max(innerWidth,innerHeight)); renderer.setPixelRatio(r); renderer.render(scene,camera);
@@ -1604,9 +1605,10 @@ function bank(b,m){ m.updateMatrixWorld(true); const P=[], v=new THREE.Vector3()
   const H=[...side(P),...side([...P].reverse())], R=[]; H.forEach((p,i)=>{ const q=H[(i+1)%H.length], l=Math.hypot(q[0]-p[0],q[1]-p[1]), n=Math.max(1,Math.ceil(l/2.5)); for (let k=0;k<n;k++) R.push([p[0]+(q[0]-p[0])*k/n, p[1]+(q[1]-p[1])*k/n]); });
   const c=Math.cos(b.rot), sn=Math.sin(b.rot), land=(x,z)=>meshAt(b.x+x*c+z*sn, b.y+x*sn-z*c)-b.pad_z, pos=[], idx=[], N=R.length;
   R.forEach((p,i)=>{ const a=R[(i+N-1)%N], q=R[(i+1)%N], tx=q[0]-a[0], tz=q[1]-a[1], l=Math.hypot(tx,tz)||1, nx=tz/l, nz=-tx/l; let out=0; for (let k=0;k<4;k++) out=Math.min(14,Math.max(.6,-land(p[0]+nx*out,p[1]+nz*out)*1.5));   // about 1 up in 1.5 out; the foot goes 1.8 m under, since the finer ground streamed near the walker can lie lower than this one
-    pos.push(p[0],.02,p[1], p[0]+nx*out, land(p[0]+nx*out,p[1]+nz*out)-1.8, p[1]+nz*out); const j=(i+1)%N; idx.push(i*2,i*2+1,j*2+1,i*2,j*2+1,j*2); });
+    pos.push(p[0],.02,p[1], p[0]+nx*out, land(p[0]+nx*out,p[1]+nz*out)-1.8, p[1]+nz*out); const j=(i+1)%N; idx.push(i*2,j*2+1,i*2+1,i*2,j*2,j*2+1); }); const slope=idx.length;
   R.forEach(p=>pos.push(p[0],-.86,p[1])); for (let i=1;i<N-1;i++) idx.push(N*2,N*2+i+1,N*2+i);   // soil under it, below the deepest floor, where its ground leaves a corner open
-  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals(); const o=new THREE.Mesh(geo,bankMat); o.receiveShadow=o.castShadow=true; return o; }
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals(); geo.addGroup(0,slope,0); geo.addGroup(slope,Infinity,1);
+  const uv=[]; for (let i=0;i<pos.length;i+=3) uv.push((b.x+pos[i]*c+pos[i+2]*sn)/TR.width, (b.y+pos[i]*sn-pos[i+2]*c)/TR.height); geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); const o=new THREE.Mesh(geo,[bankGround,bankMat]); o.receiveShadow=o.castShadow=true; return o; }
 // L67: buildings from the architectural creation pipeline join the list once a person has approved them, or alone under review with ?review=<id>.
 const creations=fetch('data/creations.json').then(r=>r.ok?r.json():{creations:[]}).then(d=>creationRows(d,location.search)).catch(()=>[]);
 const prepared=o=>{ const made=renderer.compileAsync(o,camera,scene).catch(()=>{}); renderer.getContext().flush(); return Promise.race([made, new Promise(r=>setTimeout(r,8000))]); };
