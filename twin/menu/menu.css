@@ -1491,7 +1491,7 @@ button.key {
 }
 .arrive {
   position: absolute;
-  top: 11.5%;
+  top: max(15%, 96px);
   left: 50%;
   width: min(720px, 92vw);
   transform: translateX(-50%);
@@ -1503,9 +1503,9 @@ button.key {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 250px;
-  margin: -125px;
-  opacity: 0.5;
+  width: 190px;
+  margin: -95px;
+  opacity: 0.4;
   z-index: -1;
 }
 .arrive h2 {
@@ -2455,26 +2455,30 @@ a.btn {
   stroke-dasharray: 1;
   transition: stroke-dashoffset 0.5s;
 }
-/* somebody talks: near the bottom, one or two sentences at a time */
+/* somebody talks: a strip along the bottom, the words left and the answers right; the person and the land stay in view */
 .talk {
   position: fixed;
-  left: 50%;
-  bottom: 40px;
-  transform: translateX(-50%);
-  width: min(620px, calc(100vw - 24px));
-  max-height: 62vh;
+  inset: auto 0 0;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1.1fr) minmax(0, 1fr);
+  column-gap: 5vw;
+  max-height: 72vh;
   overflow: auto;
-  padding: 18px 22px;
+  padding: 96px 8vw 44px;
   z-index: 8;
+  background: linear-gradient(transparent, rgba(6, 24, 22, 0.78) 34%, rgba(4, 16, 15, 0.96));
+}
+.talk.first {
+  animation: tk 0.24s var(--ease) both;
 }
 .talk .hd {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   align-items: center;
 }
 .talk h2 {
   color: var(--gold);
-  font-size: 25px;
+  font-size: 30px;
 }
 .talk h2 small {
   display: block;
@@ -2482,15 +2486,73 @@ a.btn {
   color: var(--dim);
 }
 .talk > p {
-  margin: 10px 0;
-  font-size: 17px;
+  max-width: 34em;
+  margin: 14px 0 0;
+  font-size: 19px;
+  line-height: 1.5;
 }
 .talk .list {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: end;
   width: 100%;
   max-height: none;
 }
+.talk > p,
+.talk .list {
+  animation: tk 0.2s var(--ease) both;
+}
 .talk .row {
   min-height: 48px;
+}
+@keyframes tk {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+/* while somebody talks or a quest ends, everything else on the walking screen steps back */
+.hud {
+  transition: opacity 0.18s var(--ease);
+}
+:has(> #over > .talk, > #over > .won) .hud {
+  opacity: 0;
+}
+/* a place's name first, the message under it */
+:has(.arrive) > .say {
+  top: 37%;
+}
+@media (max-width: 760px) {
+  :has(.arrive) > .say {
+    top: 31%;
+  }
+  .talk {
+    display: block;
+    padding: 72px 18px 20px;
+  }
+  .talk > p {
+    margin: 10px 0 12px;
+    font-size: 17px;
+  }
+  .talk h2 {
+    font-size: 25px;
+  }
+}
+@media (max-height: 500px) and (min-width: 761px) {
+  :has(.arrive) > .say {
+    top: 56%;
+  }
+  .talk {
+    max-height: 88vh;
+    padding: 56px 44px 16px;
+    column-gap: 28px;
+  }
+  .talk h2 {
+    font-size: 22px;
+  }
+  .talk > p {
+    margin-top: 8px;
+    font-size: 16px;
+  }
 }
 /* nothing stands behind the first picture until the land itself is drawn */
 [data-start] {
@@ -2553,9 +2615,6 @@ a.btn {
   }
   .say {
     top: 30%;
-  }
-  .talk {
-    bottom: 12px;
   }
 }
 @media (pointer: coarse) and (min-width: 761px) {
