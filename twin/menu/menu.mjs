@@ -241,7 +241,7 @@ ${!game.views?.length ? '' : `<div class="views" role="group" aria-label="Camera
       if (page?.kind === 'settings'){ const rows = $$('.opt'), i = Math.max(0, rows.findIndex(r => r.contains(shadow.activeElement))), to = up ? i-1 : dn ? i+1 : i; if (up || dn) rows[Math.max(0, Math.min(rows.length-1, to))]?.querySelector('input,[data-o$=":1"],.key,.btn')?.focus(); if (lf || rt){ const r = rows[i]?.querySelector('input'); if (r){ r.value = +r.value+(rt ? 5 : -5); r.dispatchEvent(new Event('input', {bubbles:true})); } else rows[i]?.querySelector(rt ? '[data-o$=":1"]' : '[data-o$=":-1"]')?.click(); } }
       else { if (up || !turn && page?.kind === 'arc' && lf) step(-1); if (dn || !turn && page?.kind === 'arc' && rt) step(1); if (!turn && page?.kind === 'list' && lf) tabStep(-1); if (!turn && page?.kind === 'list' && rt) tabStep(1); } }
     was = b; }, 60);
-  addEventListener('resize', () => { if (S !== 'none' && S !== 'hud') draw(); });
+  let wide = !phone(); addEventListener('resize', () => { if (S !== 'none' && S !== 'hud'){ draw(); if (wide && phone() && $('#detail .read')) rise(); } wide = !phone(); });   // a phone turned upright keeps the page one was reading
   /** Text size, contrast and motion change the menu at once. */
   function comfort({calm = false, strong = false, text = 1} = {}){ root.classList.toggle('calm', calm); root.classList.toggle('strong', strong); root.style.setProperty('--tz', text); }
 
