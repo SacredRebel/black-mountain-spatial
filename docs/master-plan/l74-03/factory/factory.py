@@ -49,7 +49,7 @@ def nav(q, out):
             if c["level"] == r["level"]: x = c["poly"].intersection(p).area; t += x; a += x if start is not None and find(i) == find(start) else 0
         (reach if a > .15 and a > .3 * t else miss).append(r["id"])
     keep = [c for i, c in enumerate(comp) if start is not None and find(i) == find(start)]
-    return keep, reach, miss, links
+    return keep or comp, reach, miss, links
 
 def lod1(q, g, out):
     """Massing: outer walls, openings as dark panes, roof tops and base; colour per vertex, two materials."""

@@ -162,6 +162,8 @@ def build(q, detail=0):
                     if s.length > .5: e = s.coords; g.beam((*e[0], r["ceil"] - .07), (*e[-1], r["ceil"] - .07), .11, .14, "timber", skip=("ends",))
     # ---------------------------------------------------------------- roofs
     roof(q, g, F, sky, shell, foot, k, out)
+    for r in q["raw"]:      # a floor inlay drawn level with the floor is laid 6 mm proud of it, or the two surfaces fight
+        if r["cat"] == "detail" and len(r["P"]) and any(abs(float(np.max(r["P"][:, 2])) - v["z"]) < .004 for v in rooms): r["P"] = r["P"] + np.array([0, 0, .006], r["P"].dtype)
     for r in q["raw"]:
         if k and r["cat"] == "planting": continue
         g.at({"roof": "roof", "structure": "structure", "site": "site", "planting": "planting", "stair": "stairs"}.get(r["cat"], "detail"))
@@ -551,8 +553,9 @@ def lights(q, g, out, RP, F, k, R):
         inn = RP[r["id"]].buffer(-.4)
         for ring in polys(inn):
             L_ = ring.exterior.length; m_ = min(12, max(2, round(L_ / 6)))
-            for i in range(m_):
-                b = ring.exterior.interpolate((i + .5) / m_ * L_)
+            for i in range(m_ * 2 if len(ring.exterior.coords) > 9 else m_):
+                b = ring.exterior.interpolate((i + .5) / m_ * L_ if i < m_ else (i - m_ + .22) / m_ * L_)
+                if i >= m_ and sum(l["room"] == r["id"] for l in out["lights"]) >= m_: break
                 if any(f["poly"].distance(b) < .25 for f in out["furniture"]) or any(math.dist((b.x, b.y), c[:2]) < c[2] + .25 for c in q["columns"]) or any(math.dist((b.x, b.y), d["position"][:2]) < d["width"] / 2 + .5 for d in out["doors"]) or any(st["poly"].distance(b) < .3 for st in q["stairs"]) or (not out["pools"].is_empty and out["pools"].distance(b) < .2): continue
                 z = r["z"]; g.lathe((b.x, b.y, 0), [(.075, z), (.075, z + .03), (.03, z + .04), (.03, z + .5)], "bronze", 5 if k else 10); g.lathe((b.x, b.y, 0), [(.05, z + .5), (.06, z + .54), (.06, z + .66), (.03, z + .7)], "lamp", 5 if k else 10); add((b.x, b.y, z + .85), "lantern", 380, r["id"])
     for d in out["doors"]:

@@ -70,7 +70,8 @@ def check(folder):
                     if c["min"][0] < px + w and c["max"][0] > px - w and c["min"][2] < pz + w and c["max"][2] > pz - w and c["min"][1] < py + 1.6 and c["max"][1] > py + .3 and not (abs(D["normal"][0]) > .05 and abs(D["normal"][1]) > .05): F.append(f"door {D['drawing']} is blocked by a collider"); break
             if r["doors"]["built"] and not any(D["interaction"] == "enter" for D in x["doors"]): F.append("no front door marked")
         lo, hi = info["runtime"]["lo"], info["runtime"]["hi"]; W, H, D_ = hi - lo; dw, dd = r["dimensions"]["width_m"], r["dimensions"]["depth_m"]
-        if not (dw - 2.5 < W < dw + 16 and dd - 2.5 < D_ < dd + 16): F.append(f"size {W:.1f} x {D_:.1f} m against {dw} x {dd} m drawn")
+        lw, ld = (dw - 2.5, dd - 2.5) if r["windows"]["drawn"] else (dw * .5, dd * .5)      # open-air places are drawn with their planting ring
+        if not (lw < W < dw + 16 and ld < D_ < dd + 16): F.append(f"size {W:.1f} x {D_:.1f} m against {dw} x {dd} m drawn")
         if abs(lo[1]) > .02 and lo[1] > -3.5 and lo[1] > .02: F.append(f"floats {lo[1]:.2f} m above grade")
         if "hero" in info and (np.abs(info["hero"]["hi"] - hi)[1] > .4): F.append("hero and runtime differ in height")
     dup = sum("merged with" in c["action"] for c in r["corrections"]); om = sum("omitted" in c["action"] for c in r["corrections"])

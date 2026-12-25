@@ -13,7 +13,7 @@ TINT = {"rammed_earth": (181, 137, 98), "limestone": (205, 188, 158), "fieldston
 lin = lambda c: tuple(round((x / 255) ** 2.2, 4) for x in c)
 
 def reset():
-    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.unit_settings.system = "METRIC"; return s
+    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.unit_settings.system = "METRIC"; s.render.engine = "CYCLES"; return s
 
 def material(name, size="1k", textured=True):
     key = f"{name}"; m = bpy.data.materials.get(key)

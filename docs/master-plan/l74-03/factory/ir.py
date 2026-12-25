@@ -323,7 +323,45 @@ def catalogue():
     out = [("l60", str(p)) for p in sorted((MP / "l60/production").glob("*/*/production-l60.json"))] + [("l60", str(p)) for p in sorted((MP / "l60/drawings/estates").glob("*/house/production-l60.json"))] + [("l63", a) for a in l63_all()]
     l63_all(); import designs; out += [("l63", a) for a in designs.REG]
     return out
-def load(kind, ref): return repair_doors({"l60": l60, "l63": l63}[kind](ref))
+def trim_roofs(q):
+    """An eave that dips into a neighbouring room, below that room's own roof, stops at the wall between them."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    FR = [r for r in q["roofs"] if r.get("faces") and not r.get("vault")]; n = 0
+    if len(FR) < 2: return q
+    pl = lambda f: Polygon([p[:2] for p in f]).buffer(0); U = [unary_union([pl(f) for f in r["faces"]]) for r in FR]
+    def plane(f): P = np.array(f, float); c = P.mean(0); v = np.linalg.svd(P - c)[2][2]; return c, v
+    def zat(r, x, y):
+        from shapely.geometry import Point
+        return min((c[2] - (v[0] * (x - c[0]) + v[1] * (y - c[1])) / v[2] for f in r["faces"] if pl(f).buffer(.02).contains(Point(x, y)) for c, v in [plane(f)] if abs(v[2]) > .05), default=None)
+    out = []
+    for i, r in enumerate(FR):
+        cut = []
+        for m in q["rooms"]:
+            if not m["enclosed"] or m["area"] < 1: continue
+            R = Polygon(m["poly"]).buffer(0); x = R.intersection(U[i])
+            if x.area < .05 or x.area > .5 * R.area: continue
+            for j, w in enumerate(FR):
+                if j == i or R.intersection(U[j]).area < .8 * R.area: continue
+                p = x.representative_point(); a, b = zat(r, p.x, p.y), zat(w, p.x, p.y)
+                if a is not None and b is not None and a < b - .02 and a > m["z"]: cut.append(R); break
+        if not cut: out.append(r["faces"]); continue
+        C = unary_union(cut); new = []
+        for f in r["faces"]:
+            g = pl(f)
+            if g.intersection(C).area < 1e-3: new.append(f); continue
+            c, v = plane(f); d = g.difference(C); n += 1
+            for p in getattr(d, "geoms", [d]):
+                if p.geom_type == "Polygon" and p.area > .01:
+                    if p.interiors: new = None; break
+                    new.append([(x, y, float(c[2] - (v[0] * (x - c[0]) + v[1] * (y - c[1])) / v[2])) for x, y in list(p.exterior.coords)[:-1]])
+            if new is None: break
+        out.append(new or r["faces"])
+    for r, f in zip(FR, out): r["faces"] = f
+    if n: q["overlaps"] = q.get("overlaps", []) + [dict(roof="eaves", action=f"{n} roof facets trimmed at the wall: as drawn, a lower eave ran into the room next door")]
+    return q
+
+def load(kind, ref): return trim_roofs(repair_doors({"l60": l60, "l63": l63}[kind](ref)))
 
 if __name__ == "__main__":
     for k, r in catalogue():
