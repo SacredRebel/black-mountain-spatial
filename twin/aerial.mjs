@@ -24,7 +24,7 @@ export function planPhotos(eye, w, h, slots, held=new Set()){
   return out.sort((a,b)=>a.d-b.d).slice(0,slots);
 }
 
-export function createAerial({renderer, uniforms, frame, width, height, phone, ring=null, onState=()=>{}}){
+export function createAerial({renderer, uniforms, frame, width, height, phone, ring=null, onState=()=>{}, before=async()=>{}}){
   const px=phone?512:1024, C=Math.ceil(width/SQUARE), RW=Math.ceil(height/SQUARE), make=(data,n,sharp)=>{ const near=new THREE.DataArrayTexture(data,px,px,n); near.colorSpace=THREE.SRGBColorSpace; near.format=THREE.RGBAFormat; near.minFilter=THREE.LinearMipmapLinearFilter; near.magFilter=THREE.LinearFilter; near.generateMipmaps=true; near.anisotropy=sharp; near.needsUpdate=true; return near; };
   let slots=phone?4:16, data=new Uint8Array(px*px*4*slots), near=make(data,slots,phone?2:8);
   const table=new Uint8Array(C*RW*4), slot=new THREE.DataTexture(table,C,RW,THREE.RGBAFormat); slot.needsUpdate=true;
@@ -37,9 +37,9 @@ export function createAerial({renderer, uniforms, frame, width, height, phone, r
   const mosaic=(box,z,W,small=0)=>ask({tiles:tilesFor(frame,...box,z), W, H:Math.round(W*box[3]/box[2]), lanes:phone?6:12, small});
   const texture=im=>{ const t=new THREE.Texture(im); t.flipY=false; t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); t.needsUpdate=true; return t; }; // the worker already turned it over
   async function start(){ say('loading');
-    try { const m=await mosaic([0,0,width,height],phone?15:16,phone?1600:3200,phone?800:1600); uniforms.photoFar.value=texture(m.picture); small=m; canvas=document.createElement('canvas'); canvas.width=m.w; canvas.height=m.h; canvas.getContext('2d').putImageData(new ImageData(m.pixels,m.w,m.h),0,0); say('on'); }
+    try { const m=await mosaic([0,0,width,height],phone?15:16,phone?1600:3200,phone?800:1600); uniforms.photoFar.value=texture(m.picture); small=m; canvas=document.createElement('canvas'); canvas.width=m.w; canvas.height=m.h; canvas.getContext('2d').putImageData(new ImageData(m.pixels,m.w,m.h),0,0); await before(); say('on'); }
     catch(e){ return say('unavailable'); }
-    if (ring && !ringReady) try { const r=await mosaic(ring.box,phone?12:13,phone?1400:2800); ring.uniforms.ringMap.value=texture(r.picture); ringReady=true; say(state); } catch(e){} }
+    if (ring && !ringReady) try { const r=await mosaic(ring.box,phone?12:13,phone?1400:2800); ring.uniforms.ringMap.value=texture(r.picture); await before(); ringReady=true; say(state); } catch(e){} }
   async function load(p, s){ busy.set(p.k,s); try { const {pixels}=await ask({url:photoURL(frame,p.c*SQUARE,p.r*SQUARE,SQUARE,SQUARE,px,px), px}); data.set(pixels,s*px*px*4); near.addLayerUpdate(s); near.needsUpdate=true; const i=(p.r*C+p.c)*4; table[i]=s; table[i+1]=255; slot.needsUpdate=true; held.set(p.k,s); fails=0; } catch(e){ fails++; } finally { busy.delete(p.k); } }
   return {
     get state(){ return state; }, get canvas(){ return on&&state==='on'?canvas:null; }, get stats(){ return {state, held:held.size, loading:busy.size, slots, around:ringReady}; },
