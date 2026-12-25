@@ -1229,10 +1229,10 @@ const siteCells=new Map(); let siteCount=0;   // by 16 m squares, each with what
 function* sited(x, y, more){ const all=placed.length+concepts.list.length, i=Math.floor(x/16), j=Math.floor(y/16), k=i*1e4+j; if (all!==siteCount){ siteCells.clear(); siteCount=all; }
   let l=siteCells.get(k); if (!l) siteCells.set(k, l=[...placed,...concepts.list].filter(b=>{ const r=(b.reach??=Math.hypot(b.model.w,b.model.d)/2+16)+20; return Math.abs(i*16+8-b.x)<r && Math.abs(j*16+8-b.y)<r; }));
   for (const b of l) if (b!==inside && !b.floors && inScen(b) && Math.abs(x-b.x)<b.reach+more && Math.abs(y-b.y)<b.reach+more) yield b; }
-let shapeJob=null, shapesAt=0;
+let shapeJob=null, shapesAt=0, stood=null;   // stood: where the last frame left the walker, forgotten when a shape is new
 /** Reads the structures around the walker, a few milliseconds per picture. */
 function readShapes(){ const now=performance.now(); if (!shapeJob && now-shapesAt>250){ shapesAt=now; for (const b of sited(walkPos.x,walkPos.y,12)) if (shapeKey(b)!==b.shape?.key){ shapesAt=0; shapeJob=shapeOfSite(b); break; } }
-  while (shapeJob && performance.now()<now+3) if (shapeJob.next().done) shapeJob=null; }
+  while (shapeJob && performance.now()<now+3) if (shapeJob.next().done) shapeJob=stood=null; }
 function shapeKey(b){ const m=b.model; return [b.drawn?!!b.drawn.mesh:!m.row.near_on_approach||!!m.ready, bench.root.visible, ...[[0,1],[1,0],[0,-1],[-1,0]].map(([i,j])=>Math.round(shapeLand(b,i*(m.w/2+2),j*(m.d/2+2))*4))].join(); }   // read again when its detailed copy or finer ground has come
 function shapeLand(b,u,v){ const c=Math.cos(b.rot), s=Math.sin(b.rot), x=b.x+u*c-v*s, y=b.y+u*s+v*c; return bench.surface(x,y)??grade(x,y,meshAt(x,y))+(onDrive(x,y)?.05:0); }
 function* shapeOfSite(b){
@@ -1262,7 +1262,6 @@ function dropAt(x, y){ for (const b of sited(x,y,0)){ const d=b.shape && b.shape
 /** Someone set down in a base or a wall, by a place's own spot or a ride's end, stands at the nearest free spot instead. */
 function settle(){ if (sitedAt(walkPos.x,walkPos.y)!==null) return;
   for (let r=.3;r<5;r+=.3) for (let a=0;a<16;a++){ const x=walkPos.x+Math.cos(a*Math.PI/8)*r, y=walkPos.y+Math.sin(a*Math.PI/8)*r; if (!blocked(x,y) && ranchHas(L,x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; return snapRig(rig); } } }
-let stood=null;   // where the last frame left the walker
 /** For the walker's next step: a wall, or a ledge higher than a step. Down always goes. */
 function stopped(x, y){
   const g=groundAt(x,y), feet=groundAt(walkPos.x,walkPos.y).z+body.z; if (!blocked(x,y)) return !!g.on && g.z>feet+g.on;
@@ -1363,7 +1362,7 @@ function stepWalk(dt){
     const push=Math.max(1,Math.hypot(f,s_)), k=dt>0?1/(push*dt):0, l=Math.hypot(mvx,mvy);
     if (body.state==='dash'){ vel.x = l>1e-9 ? mvx/l*sp : -Math.sin(face)*sp; vel.y = l>1e-9 ? mvy/l*sp : Math.cos(face)*sp; }   // a burst where you push, else where you face
     else ease(vel, mvx*k, mvy*k, dt, body.air);
-    if (!inside && (!stood || Math.hypot(walkPos.x-stood.x,walkPos.y-stood.y)>1)) settle(); readShapes(); moved = walk(walkPos, vel, dt, blocked(walkPos.x,walkPos.y) && !dropAt(walkPos.x,walkPos.y) ? ()=>false : stopped); stood={x:walkPos.x,y:walkPos.y};   // whoever starts inside something may walk out of it
+    readShapes(); if (!inside && (!stood || Math.hypot(walkPos.x-stood.x,walkPos.y-stood.y)>1)) settle(); moved = walk(walkPos, vel, dt, blocked(walkPos.x,walkPos.y) && !dropAt(walkPos.x,walkPos.y) ? ()=>false : stopped); stood={x:walkPos.x,y:walkPos.y};   // whoever starts inside something may walk out of it
     if (moved>.1*dt) face += wrap(Math.atan2(-vel.x,vel.y)-face)*Math.min(1,dt*9);
   }
   walkPos.x=Math.max(5,Math.min(TR.width-5,walkPos.x)); walkPos.y=Math.max(5,Math.min(TR.height-5,walkPos.y));
