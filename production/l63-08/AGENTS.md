@@ -1,0 +1,1 @@
+For Codex work in this directory, push completed source and review evidence to a GitHub branch and report its URL and commit. Keep generated binaries and private recovery materials out of this public repository. Follow the owner's current delivery instructions for private assets.
