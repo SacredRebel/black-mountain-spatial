@@ -155,7 +155,8 @@ export function createWelcome(host){
   let walked = 0;
   const eye = new THREE.Vector3(), look = new THREE.Vector3(), aim = (e, l) => { camera.position.copy(e); camera.lookAt(l); };
   W.step = (dt, now) => { W.drawn(); if (phase === 'open' && early?.opened && W.playing){ begin(W.meta); const g = document.getElementById('gifting'); document.documentElement.classList.remove('gifting'); g?.remove(); }
-    dt = Math.min(dt, .05); t += dt; phaseT += dt; gate.settle(); const tall = camera.aspect < 1, far = tall ? 7.6 : 5.0, v = host.visitor;
+    // the film keeps its length on a slow phone; his steps stay small
+    const real = phase === 'enter' ? Math.min(dt, .05) : Math.min(.5, (now - (W.at ?? now)) / 1000); W.at = now; dt = Math.min(dt, .05); t += real; phaseT += real; gate.settle(); const tall = camera.aspect < 1, far = tall ? 7.6 : 5.0, v = host.visitor;
     if (t > .35 && phase !== 'enter' && phase !== 'open') veil.style.opacity = 0; ui.classList.toggle('film', phase === 'film' || phase === 'wait' || phase === 'reveal');
     snow?.step(now / 1000, camera.position, phase === 'open' ? 0 : 1 - (phase === 'ready' || phase === 'leave' ? smooth(phaseT / 2) : 0));
     if (phase === 'film'){ lines.forEach((l, i) => l.classList.toggle('on', phaseT > 1.2 + i * 4.6 && phaseT < 5 + i * 4.6)); if (phaseT > FILM){ lines.forEach(l => l.classList.remove('on')); go('wait'); t = 1; } }
