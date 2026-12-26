@@ -44,6 +44,7 @@ def check(folder):
         f = r["files"].get(k)
         if not f: F.append(f"{k} missing"); continue
         p = d / f["file"]
+        if k == "hero" and "--no-hero" in sys.argv and not p.exists(): continue
         if not p.exists(): F.append(f"{f['file']} not on disk"); continue
         if hashlib.sha256(p.read_bytes()).hexdigest() != f["sha256"]: F.append(f"{f['file']} does not match its hash")
         if p.suffix == ".glb":

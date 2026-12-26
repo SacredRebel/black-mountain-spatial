@@ -6,6 +6,7 @@ Nothing here is applied. Take it in the order below, or in parts.
 
 ```
 git clone --depth 1 --single-branch -b l74-03/asset-files https://github.com/SacredRebel/black-mountain-spatial l74-files
+python docs/master-plan/l74-03/factory/validate.py l74-files/assets --no-hero     # from l74-03/architectural-factory; needs numpy, shapely, pillow
 ```
 
 ## 1. New versions of buildings Lemuria Worlds already serves
