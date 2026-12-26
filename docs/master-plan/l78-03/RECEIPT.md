@@ -39,6 +39,8 @@ The percentage is stages passed divided by stages that apply. C3 applies only to
 | L74-03 models | 112 of 112 sound; unchanged since that receipt except Majestic Stage B, whose lamps were too weak |
 | WebP-free copies | 19 written, none needs an extension. **Never opened in Unreal**: there is no Unreal here |
 
+| L79-01 detail standard on the textured buildings ([report](registry/physical-detail-audit.json)) | 34 of 71 pass at all three scales. All 71 pass macro, 62 meso, 35 micro. Most micro gaps are surface names the standard has no entry for, or pictures under 256 pixels a metre |
+
 ## Missing or held
 | What | State |
 |---|---|
