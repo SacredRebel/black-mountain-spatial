@@ -2,6 +2,12 @@
 
 Nothing here is applied. Take it in the order below, or in parts.
 
+## 0. Get the files
+
+```
+git clone --depth 1 --single-branch -b l74-03/asset-files https://github.com/SacredRebel/black-mountain-spatial l74-files
+```
+
 ## 1. New versions of buildings Lemuria Worlds already serves
 
 `asset-registry.csv` has a `worlds_id` column: where it is filled, the candidate is a new version of that served building and should keep its id, page and place. Lemuria Worlds has its own way in (`docs/design/new-version-of-an-asset.md`):

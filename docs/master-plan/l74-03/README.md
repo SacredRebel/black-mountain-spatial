@@ -13,7 +13,7 @@ Every building is a concept design: not surveyed, engineered, approved, permitte
 - `INTEGRATION.md` — steps for Paul, and the decisions that belong to Mark.
 - `RECEIPT.md` — sources, counts, test results and what is still open.
 
-The models are not in Git: together they are over 1 GB. They ship as zip files listed with their SHA-256 in `registry/SHA256SUMS`, and the factory can make them again.
+The built files are on the branch `l74-03/asset-files`: masters, runtime, far, collision and navigation models, pictures, and the material library up to 2K. It has no shared history with `main`, so that hundreds of megabytes never land there by a merge. The textured `-hero.glb` files and the 4K and 8K maps ship as zip files, or the factory makes them again.
 
 ## What each asset folder holds
 

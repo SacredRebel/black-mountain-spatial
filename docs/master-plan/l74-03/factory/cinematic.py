@@ -30,7 +30,7 @@ def main():
         for d, m in src: o = bpy.data.objects.new("p", d); o.matrix_world = M @ m; col.objects.link(o)
     def clear(x_, y_, pad): return not (lo[0] - pad < x_ < hi[0] + pad and lo[1] - pad < y_ < hi[1] + pad)
     def sight(x_, y_, w): r = np.array([x_, y_]) - e[:2]; al = r @ v; return -2 < al < L + R and abs(r @ np.array([-v[1], v[0]])) < w + al * .56
-    T = [(load(ctx, n), h) for n, (_, h) in TREES.items()]; Sh = [(load(ctx, n), h) for n, h in LOW.items()]; Gr = load(ctx, "grass_medium_01"); n = 0
+    T = [(load(ctx, n), h) for n, (_, h) in TREES.items()]; Sh = [(load(ctx, n), h) for n, h in LOW.items()]; n = 0
     for _ in range(900):      # trees behind and to the sides, never across the view
         if n >= 26: break
         an = rnd.uniform(0, 6.28); r = R + rnd.uniform(4, 55); X, Y = ce[0] + math.cos(an) * r, ce[1] + math.sin(an) * r
@@ -38,9 +38,6 @@ def main():
     for _ in range(140):
         X, Y = rnd.uniform(lo[0] - 5, hi[0] + 5), rnd.uniform(lo[1] - 5, hi[1] + 5); fr = (np.array([X, Y]) - ce[:2]) @ v
         if clear(X, Y, 1.6) and fr > -R * .2: (src, h0), h = rnd.choice(Sh); put(src, X, Y, h * rnd.uniform(.5, .95) / max(h0, .05))
-    for _ in range(420):
-        al = L * rnd.uniform(.12, 1.25) ** .8; w = rnd.uniform(-1, 1) * al * .62; X, Y = e[:2] + v * al + np.array([-v[1], v[0]]) * w
-        if clear(X, Y, 2.4): put(Gr[0], X, Y, rnd.uniform(.55, .95))
     coll = lambda n_, h: [setattr(o, "hide_render", h) for o in bpy.data.collections[n_].objects]
     def sky(f, k, rot):
         w = bpy.data.worlds.new("cine"); w.use_nodes = True; nt = w.node_tree; bg = next(q for q in nt.nodes if q.type == "BACKGROUND"); en = nt.nodes.new("ShaderNodeTexEnvironment"); en.image = bpy.data.images.load(str(ctx / "hdri" / f)); mp = nt.nodes.new("ShaderNodeMapping"); tc = nt.nodes.new("ShaderNodeTexCoord"); mp.inputs["Rotation"].default_value = (0, 0, rot); nt.links.new(tc.outputs["Generated"], mp.inputs[0]); nt.links.new(mp.outputs[0], en.inputs[0]); nt.links.new(en.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = k; s.world = w
