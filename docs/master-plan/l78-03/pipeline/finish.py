@@ -55,11 +55,12 @@ def furniture(kind, level, dst, textured):
     import furniture as FU; from geom import G
     if dst.exists(): return dst
     dst.parent.mkdir(parents=True, exist_ok=True); bl.reset(); g = G().at("f"); w, d = FURN[kind]; FU.KIND[kind](g, w, d, FU.HEIGHT[kind], level); o = bl.mesh("furniture-" + kind, g.groups["f"], "1k", textured, lift=0.); bl.export([o], dst); return dst
+SPOTS = {"ribs", "spire", "pool", "shell", "gate", "anchor", "stag", "tide-door"}
 def items():
     X = json.loads; seen = {}
     for w in ("skysea", "earth", "plants"):
         for f in X((W / f"worlds/{w}.json").read_text())["files"]:
-            p = W / "worlds" / f["family"] / f["id"] / f["file"]; k = (f["family"], f["id"]); it = seen.setdefault(k, dict(id=f["id"] if k != ("sky-sea", "skysea-stag") else "skysea-waiting-stag", family=f["family"], world={"skysea": "Sky Sea"}.get(w, "Living Earth"), name=f.get("name"), note=f.get("note"), rig=bool(f.get("clips")), lods={}, source=f"lemuria-worlds/app/src/worlds/{ {'skysea': 'skysea'}.get(w, 'living-earth')} (called by worlds-export.ts)", licence="original to Lemuria", kind="landscape" if f["id"].endswith("-land") else "")); it["lods"][f["lod"]] = p
+            p = W / "worlds" / f["family"] / f["id"] / f["file"]; k = (f["family"], f["id"]); it = seen.setdefault(k, dict(id=f["id"] if k != ("sky-sea", "skysea-stag") else "skysea-waiting-stag", family=f["family"], world={"skysea": "Sky Sea"}.get(w, "Living Earth"), name=f.get("name"), note=f.get("note"), rig=bool(f.get("clips")), lods={}, source=f"lemuria-worlds/app/src/worlds/{ {'skysea': 'skysea'}.get(w, 'living-earth')} (called by worlds-export.ts)", licence="original to Lemuria", kind="landscape" if f["id"].endswith("-land") else "place" if f["family"] == "sky-sea" and f["id"].split("-", 1)[1] in SPOTS else "")); it["lods"][f["lod"]] = p
     yield from seen.values()
     beasts = {"unicorn", "dawn", "night", "deer", "fox", "jaguar", "otter"}
     for p in sorted((W / "dream/models/game").glob("*.glb")): yield dict(id="dream-" + p.stem, family="characters" if p.stem in beasts else "infinite-dream", world="Infinite Dream", rig=p.stem in beasts, lods={0: W / "dream/models/cinematic" / p.name, 1: p}, source="lemuria-worlds/app/src/worlds/infinite-dream (scripts/dream-export.mjs)", licence="original to Lemuria")
@@ -75,6 +76,12 @@ def items():
     M = R / "lw/assets/export/worlds/masterworks"; T = "lemuria-worlds temple generator; cut out of the finished temple, not remade"
     yield dict(id="instrument-resonance-gong", family="instruments", world="Temple of Resonance", lods={0: ("cut", M / "temple-of-resonance.glb", (-1.4, -.05, -4.6), (1.4, 3.4, -3.1))}, source=T, licence="original to Lemuria", note="the seven L71-02 gongs and bowls are still missing; this is the one inside the L71-01 temple")
     yield dict(id="instrument-resonance-bowls", family="instruments", world="Temple of Resonance", lods={0: ("cut", M / "temple-of-resonance.glb", (-2.4, .025, -2.6), (1.5, 1.2, -1.6))}, source=T, licence="original to Lemuria")
+    LW = R / "lw/assets/export"; AV = {"aarav": "Microsoft Rocketbox, MIT", "ananya": "Microsoft Rocketbox, MIT", "lemurian-linen-feminine": "see ROCKETBOX-LICENSE.txt and assets/LICENSES.md in lemuria-worlds", "lemurian-linen-masculine": "see ROCKETBOX-LICENSE.txt and assets/LICENSES.md in lemuria-worlds"}
+    for n, l in AV.items(): yield dict(id="avatar-" + n, family="characters", world="Black Mountain", rig=True, lods={0: LW / f"assets/avatars/{n}.glb"}, source="lemuria-worlds npm run assets", licence=l)
+    for n in ("cow", "dog", "donkey", "goat", "horse", "horse-ridden"): yield dict(id="animal-" + n, family="characters", world="Living Earth", rig=True, lods={0: LW / f"assets/life/{n}.glb"}, source="lemuria-worlds npm run assets", licence="third party; see LICENSE.txt and HORSE-LICENSE.txt in lemuria-worlds assets/life")
+    for p in sorted((LW / "worlds/seven-worlds").glob("*.glb")): yield dict(id="seven-" + p.stem, family="seven-worlds", world="Seven Worlds", lods={0: LW / "worlds/detail" / p.name, 1: p}, kind="place", source="lemuria-worlds npm run assets", licence="original to Lemuria")
+    yield dict(id="lyra-aurelia-city", family="lyra", world="Lyra", lods={0: LYRA / "runtime/city.glb"}, kind="place", source="black-mountain-spatial@l75-10/lyra-assets runtime", licence="original to Lemuria", note="Blender master: masters/lyra-aurelia.blend on the same branch")
+    yield dict(id="lyra-ground", family="lyra", world="Lyra", lods={0: LYRA / "runtime/ground.glb"}, kind="landscape", source="black-mountain-spatial@l75-10/lyra-assets runtime", licence="original to Lemuria")
     for k in FURN: yield dict(id="furniture-" + k, family="furniture", world="Lemuria", lods={0: ("furniture", k, 0), 1: ("furniture", k, 1)}, source="l74-03/factory/furniture.py", licence="original to Lemuria; surfaces CC0 (Poly Haven)", new=True)
 def one(it, out, px=480, spp=14):
     t0 = time.time(); aid = it["id"]; D = out / it["family"] / aid; D.mkdir(parents=True, exist_ok=True); files, err = {}, {}; rec = lambda p, **k: dict(file=p.name, bytes=p.stat().st_size, sha256=sha(p), **k); L = {}
