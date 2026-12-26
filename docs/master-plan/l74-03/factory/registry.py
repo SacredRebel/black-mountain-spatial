@@ -29,9 +29,15 @@ def main(fo, io, lw, dest):
         elif m: a, b = m.replace("bm-program/", "").split("/"); cand = [f"drawn-{ALIAS.get(a, a)}-{b}"]
         cand = [c for c in cand if c in ids]; have = on.get(s["id"]); held = HELD.get(t); st = "held" if held else ("shown on the map today" if have and "massing" not in str(have) else ("had no model; L74-03 candidate ready" if cand else "no model"))
         REC.append(dict(record=s["id"], label=s["label"], type=t, territory=s["territory"], width_m=s["size_m"][0], depth_m=s["size_m"][1], on_map_today=have or "", l74_candidate=", ".join(cand), state=st, approval=s["approval"] or "", site_conflict="; ".join(s.get("on_existing_building", [])), note=held or s["asset"].get("note", "")))
+    by = {r["id"]: r for r in rows}; G_ = {}
+    for r in REC:
+        if r["l74_candidate"] and not r["on_map_today"]: G_.setdefault((r["type"], r["l74_candidate"]), []).append(r["record"])
+    H = {d.name: json.loads((d / (d.name + ".json")).read_text())["dimensions"] for d in FD}; J = {d.name: d for d in FD}
+    (dest / "placements-candidate.json").write_text(json.dumps(dict(about="Proposed rows in the format of twin/data/placements.json, for records that show no model today. Not applied. File addresses are relative to the runtime package; the map needs the served address.", placements=[dict(ids=i, type=t, model=m, file=f"assets/{by[m]['family']}/{m}/{m}.glb", far=f"assets/{by[m]['family']}/{m}/{m}-lod1.glb", footprint=[H[m]["width_m"], H[m]["depth_m"]], height=round(H[m]["bounds_max"][1], 1), turn=0, label="Concept", source="L74-03 factory candidate") for (t, m), i in sorted(G_.items())]), indent=1))
     C = collections.Counter(r["state"] for r in REC); inst = collections.Counter(r["l74_candidate"] for r in REC if r["l74_candidate"])
     for r in rows: r["instances_as_candidate"] = inst.get(r["id"], 0); r["instances_on_map"] = sum(v == r["id"] for v in on.values())
-    tot = dict(unique_models=len(rows), from_factory=len(FD), existing=len(rows) - len(FD), new_designs=sum(r["provenance"].startswith("new design") for r in rows), building_records=len(REC), records=dict(C), l74_unique_models_used_by_records=len(inst), l74_instances_proposed=sum(inst.values()))
+    des = {WORLDS_ID.get(r["id"], r["id"]) if not r["id"].startswith("signature-estate") else "estate-lemuria-signature-estate" for r in rows}
+    tot = dict(model_files=len(rows), unique_designs=len(des), from_factory=len(FD), existing=len(rows) - len(FD), new_designs=sum(r["provenance"].startswith("new design") for r in rows), building_records=len(REC), records=dict(C), l74_unique_models_used_by_records=len(inst), l74_instances_proposed=sum(inst.values()))
     (dest / "asset-registry.json").write_text(json.dumps(dict(schema="lemuria-l74-registry/1", rule="A row is one unique model with files on disk. Buildings on the site are records; see reconciliation-163.csv.", totals=tot, missing_archives=[dict(file=a, sha256=b, expected_source=c) for a, b, c in MISSING], assets=rows), indent=1))
     for n, L in (("asset-registry.csv", rows), ("reconciliation-163.csv", REC)):
         with open(dest / n, "w", newline="") as h: w = csv.DictWriter(h, L[0].keys()); w.writeheader(); w.writerows(L)

@@ -208,6 +208,20 @@ def _heads(q):
             if z - o["z0"] < 1.9: done.append(dict(door=o["id"], action=f"only {z - o['z0']:.2f} m high under the roof slope as drawn: needs a plan decision", open=True))
     return done
 
+def _infill(roof, walls):
+    """Bands between roof tiers, monitor ends and sawtooth glazing, from the L60 generator's own roof code; the saved drawing keeps only the roof planes.
+    Faces that stand on a drawn outer wall are left out: that wall already rises to the roof."""
+    if roof.get("type") != "assembly": return [], []
+    from shapely.geometry import LineString, Point
+    sys.path.insert(0, str(MP / "l60")); import roofs_l60 as RL; W = [LineString([w["a"], w["b"]]) for w in walls if w["ext"]]; ends, glass = [], []
+    for it in roof["items"]:
+        for f in RL.roof_faces({"roof": {"type": "assembly", "items": [it]}}):
+            if f["kind"] == "roof" or it["type"] == "oculus": continue
+            p = [tuple(map(float, v)) for v in f["pts3"]]; xy = np.array([v[:2] for v in p]); m = Point((xy.min(0) + xy.max(0)) / 2)
+            if f["kind"] == "wall" and it.get("fascia_from") is None and any(w.distance(m) < .3 for w in W): continue
+            (glass if f["kind"] == "glass" else ends).append(p)
+    return ends, glass
+
 def l60(path, aid=None, name=None):
     path = Path(path); d = json.loads(path.read_text()); rid = d["id"]; estate = "/estates/" in str(path)
     pk = path.parts[-3]; ty = path.parts[-2]
@@ -255,6 +269,7 @@ def l60(path, aid=None, name=None):
     pitched = [f for f in d["roof_faces"]]
     roofs = [dict(kind="facets", faces=[[tuple(p) for p in f["pts3"]] for f in pitched], t=.24 if roofm != "polycarbonate" else .03, m=roofm, soffit="cedar" if roofm != "polycarbonate" else "polycarbonate", vault=d["envelope"]["roof"]["type"] in ("vault", "dome"))] if pitched else []
     env = d["envelope"]
+    if roofs: e_, g_ = _infill(env["roof"], walls); m_ = next((w["m_out"] for w in walls if w["ext"]), "plaster"); roofs[0].update(ends=e_, end_m=m_, glazing=g_)
     return dict(id=aid, name=name or _title(d, ty), family=fam, drawing_id=rid, type_id=d.get("identity", {}).get("type_id"), lineage="L59/L60 drawings", status="concept design; not surveyed, engineered, approved, permitted or placed",
                 source=dict(file=str(path.relative_to(MP.parents[1])), sha256=sha(path)), rooms=rooms, walls=walls, roofs=roofs, skylights=sky, stairs=d["stairs"], furniture=furniture, columns=[], raw=[],
                 landscape=d["landscape_features"], agri=agri, lost_openings=lost, overlaps=over, drawn=dict(W=env["W_m"], D=env["D_m"], levels=env["levels"], top=env["top_m"], doors=sum(o["type"] == "door" for o in d["openings"]), windows=sum(o["type"] == "window" for o in d["openings"])))

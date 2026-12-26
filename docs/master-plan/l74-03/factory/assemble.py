@@ -344,7 +344,9 @@ def roof(q, g, F, sky, shell, foot, k, out):
             for v in shared:        # ridge and hip caps
                 (i, a, b), (j, *_ ) = v; a, b = np.array(a), np.array(b); m_ = (a + b) / 2
                 if np.array(faces[i])[:, 2].mean() < m_[2] - .04 and np.array(faces[j])[:, 2].mean() < m_[2] - .04: g.at("roof").beam(a + [0, 0, t + .02], b + [0, 0, t + .02], .22, .05, fascia if m != "roof_slate" else "roof_metal")
-        for e in r.get("ends", []): g.at("walls_ext").face(e, r["end_m"]); g.face(e[::-1], "plaster")
+        for e in r.get("ends", []):
+            n_ = np.cross(np.subtract(e[1], e[0]), np.subtract(e[2], e[0])); e = e if q["lineage"].startswith("L63") or n_[:2] @ (np.mean(e, 0)[:2] - min((np.mean(f, 0)[:2] for f in r["faces"]), key=lambda c: math.dist(c, np.mean(e, 0)[:2]))) >= 0 else e[::-1]; g.at("walls_ext").face(e, r["end_m"]); g.face(e[::-1], "plaster")
+        for e in r.get("glazing", []): g.at("glass").face(e, "glass"); g.face(e[::-1], "glass")
 def MULTI(pl): return [c for p in polys(pl) for c in p.exterior.coords]
 
 def stair(g, st, k, out):

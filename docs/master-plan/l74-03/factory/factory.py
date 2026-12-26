@@ -65,7 +65,8 @@ def lod1(q, g, out):
         for f in r["faces"]:
             P = np.array(f, float); up = np.cross(P[1] - P[0], P[2] - P[0]); P = P if up[2] >= 0 else P[::-1]; add(P + [0, 0, r["t"]], cc); add(P[::-1], col("timber"))
         for i, a, b in bnd: P = np.array(r["faces"][i]); cw = Polygon(P[:, :2]).exterior.is_ccw; a, b = np.array(a), np.array(b); f = [a, b, b + [0, 0, r["t"]], a + [0, 0, r["t"]]]; add(f if cw else f[::-1], cc)
-        for e in r.get("ends", []): add(e, col(r["end_m"]))
+        for e in r.get("ends", []): add(e, col(r["end_m"])); add(e[::-1], col(r["end_m"]))
+        for e in r.get("glazing", []): add(e, col("glass"), True)
     base = unary_union([out["foot"].buffer(.03, join_style=2), *out.get("porch", [])]).simplify(.05); b = G(); b.prism(base, -.3, -.006, "limestone", caps=("top",))
     for f in b.groups["shell"]["limestone"]: L.append((f[0], col("limestone")))
     for p in q["columns"]: h = G(); h.box(p[0] - p[2], p[1] - p[2], p[3], p[0] + p[2], p[1] + p[2], p[4], "x", skip=("top", "bottom")); L += [(f[0], col("timber")) for f in h.groups["shell"]["x"]]

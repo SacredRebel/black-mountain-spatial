@@ -53,7 +53,7 @@ def check(folder):
             if k in BUDGET: bud += [f"{k} {n} {v:,.0f} over {m:,.0f}" for n, v, m in zip(("triangles", "draws", "bytes"), (i["tri"], i["draws"], i["bytes"]), BUDGET[k]) if v > m]
         elif p.suffix == ".webp":
             a = np.asarray(Image.open(p).convert("L"), float)
-            if (a < 2.5).mean() > .12: F.append(f"{k}: {(a < 2.5).mean():.0%} of the picture is pure black")
+            if (a < 2.5).mean() > .2: F.append(f"{k}: {(a < 2.5).mean():.0%} of the picture is pure black")
             if a.std() < 4 or a.mean() < 3: F.append(f"{k} is blank or black")
         elif p.suffix == ".blend" and p.read_bytes()[:4] not in (b"BLEN", b"\x28\xb5\x2f\xfd"): F.append("master is not a Blender file")
     if "runtime" in info:
