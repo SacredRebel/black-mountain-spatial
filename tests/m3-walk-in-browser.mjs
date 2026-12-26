@@ -42,9 +42,11 @@ try{
   const back=await page.evaluate(()=>{ const t=window.__twin, p=t.portals.find(q=>q.id==='sanctuary'); return {mode:t.mode, d:Math.hypot(t.walkPos.x-p.x,t.walkPos.y-p.y), along:(t.walkPos.x-p.x)*Math.sin(p.heading*Math.PI/180)+(t.walkPos.y-p.y)*Math.cos(p.heading*Math.PI/180)}; });
   assert.equal(back.mode,'walk'); assert.ok(back.d>2.5&&back.d<5&&back.along<0,JSON.stringify(back));
   await page.waitForTimeout(1500); await shot(page,'m3-portal-back.png');
-  // 4. a box building: the fade, then its rooms in the map
+  // 4. a building drawn with its own rooms: you stand on its floor, between its walls; a plain box: the fade, then its rooms in the map
   await page.evaluate(()=>{ const t=window.__twin; t.setMode('fly'); t.walkIn(t.T.buildings.find(b=>b.id==='b029')); });
-  await page.waitForFunction(()=>window.__twin.mode==='walk'&&window.__twin.within?.id==='b029',null,{timeout:60000});
+  await page.waitForFunction(()=>{ const t=window.__twin, b=t.T.buildings.find(q=>q.id==='b029'), dx=t.walkPos.x-b.x, dy=t.walkPos.y-b.y, r=b.rot||0, u=dx*Math.cos(r)+dy*Math.sin(r), v=dy*Math.cos(r)-dx*Math.sin(r); return t.mode==='walk'&&Math.abs(u)<b.model.w/2&&Math.abs(v)<b.model.d/2&&t.walkPos.z>b.pad_z; },null,{timeout:60000});
+  const box=await page.evaluate(()=>{ const t=window.__twin, b=t.T.buildings.find(q=>!q.model&&!q.floors&&!t.ownInside(q)); if(b){ t.setMode('fly'); t.walkIn(b); } return b?.id; });
+  if (box) await page.waitForFunction(id=>window.__twin.mode==='walk'&&window.__twin.within?.id===id,box,{timeout:60000}); else console.log('no box building left to enter');
   // 5. a building with real rooms in Lemuria Worlds, the map alone: the same tab
   await page.evaluate(()=>{ const t=window.__twin; t.setMode('fly'); t.walkIn(t.placed.find(b=>b.id==='s-l66-mw-02')); });
   await page.waitForFunction(()=>window.__opened.some(([u,t])=>/^https:\/\/worlds\.lemuria\.life\//.test(u)&&t==='_top'),null,{timeout:60000});
