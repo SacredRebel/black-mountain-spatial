@@ -1,0 +1,14 @@
+name: iPhone simulator
+on: { push: { branches: ['lab/iphone'] } }
+concurrency: { group: iphone, cancel-in-progress: true }
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir avatars && curl -fsSL -o avatars/lemurian-linen-masculine.glb https://lemuria-worlds.vercel.app/assets/avatars/lemurian-linen-masculine.glb
+      - run: node tests/iphone/run.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shots, path: shots }
