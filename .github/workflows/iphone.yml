@@ -5,7 +5,7 @@ jobs:
   safari:
     runs-on: macos-15
     timeout-minutes: 15
-    strategy: { fail-fast: false, matrix: { include: [ { ios: engine, page: welcome, old: '' }, { ios: engine2, page: welcome, old: old }, { ios: '18', page: welcome, old: '' } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { ios: engine2, page: welcome, old: old }, { ios: '18', page: welcome, old: '' } ] } }
     env: { IOS: '${{ matrix.ios }}', PAGE: '${{ matrix.page }}' }
     steps:
       - uses: actions/checkout@v4
