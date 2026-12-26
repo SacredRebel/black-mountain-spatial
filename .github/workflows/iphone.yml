@@ -4,11 +4,15 @@ concurrency: { group: iphone, cancel-in-progress: true }
 jobs:
   safari:
     runs-on: macos-15
-    timeout-minutes: 20
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { include: [ { ios: engine, page: welcome }, { ios: '18', page: welcome }, { ios: '26', page: welcome }, { ios: '18', page: map } ] } }
+    env: { IOS: '${{ matrix.ios }}', PAGE: '${{ matrix.page }}' }
     steps:
       - uses: actions/checkout@v4
       - run: mkdir avatars && curl -fsSL -o avatars/lemurian-linen-masculine.glb https://lemuria-worlds.vercel.app/assets/avatars/lemurian-linen-masculine.glb
+      - if: matrix.ios == 'engine'
+        run: npm install --no-save playwright@1.56 && npx playwright install webkit
       - run: node tests/iphone/run.mjs
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: shots, path: shots }
+        with: { name: 'shots-${{ matrix.ios }}-${{ matrix.page }}', path: shots }
