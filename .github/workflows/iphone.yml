@@ -5,14 +5,16 @@ jobs:
   safari:
     runs-on: macos-15
     timeout-minutes: 15
-    strategy: { fail-fast: false, matrix: { include: [ { ios: engine, page: welcome }, { ios: '18', page: welcome }, { ios: '26', page: welcome }, { ios: '18', page: map } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { ios: '18', page: welcome, old: '' }, { ios: '18', page: welcome, old: old }, { ios: '18', page: map, old: '' }, { ios: engine, page: welcome, old: '' } ] } }
     env: { IOS: '${{ matrix.ios }}', PAGE: '${{ matrix.page }}' }
     steps:
       - uses: actions/checkout@v4
       - run: mkdir avatars && curl -fsSL -o avatars/lemurian-linen-masculine.glb https://lemuria-worlds.vercel.app/assets/avatars/lemurian-linen-masculine.glb
-      - if: matrix.ios == 'engine'
+      - if: startsWith(matrix.ios, 'engine')
         run: npm install --no-save playwright@1.56 && npx playwright install webkit
+      - if: matrix.old == 'old'
+        run: git fetch -q --depth 1 origin 96655b798a5e0945c9497ca9040a89bcc489cd71 && git checkout FETCH_HEAD -- twin
       - run: node tests/iphone/run.mjs
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: 'shots-${{ matrix.ios }}-${{ matrix.page }}', path: shots }
+        with: { name: 'shots-${{ matrix.ios }}-${{ matrix.page }}${{ matrix.old }}', path: shots }
