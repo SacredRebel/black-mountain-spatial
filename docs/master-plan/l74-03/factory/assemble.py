@@ -162,13 +162,14 @@ def build(q, detail=0):
                     if s.length > .5: e = s.coords; g.beam((*e[0], r["ceil"] - .07), (*e[-1], r["ceil"] - .07), .11, .14, "timber", skip=("ends",))
     # ---------------------------------------------------------------- roofs
     roof(q, g, F, sky, shell, foot, k, out)
-    for r in q["raw"]:      # a floor inlay drawn level with the floor is laid 6 mm proud of it, or the two surfaces fight
-        if r["cat"] == "detail" and len(r["P"]) and any(abs(float(np.max(r["P"][:, 2])) - v["z"]) < .004 for v in rooms): r["P"] = r["P"] + np.array([0, 0, .006], r["P"].dtype)
     for r in q["raw"]:
         if k and r["cat"] == "planting": continue
         g.at({"roof": "roof", "structure": "structure", "site": "site", "planting": "planting", "stair": "stairs"}.get(r["cat"], "detail"))
         P, N, U = r["P"], r["N"], r["UV"]
         T = r["T"]
+        if r["cat"] != "roof" and len(T):      # an inlay or deck drawn level with the floor is laid 6 mm proud of it, or the two surfaces fight and render black
+            A = P[T]; nz = np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]); up = nz[:, 2] > .95 * np.linalg.norm(nz, axis=1); lv = np.array(sorted({v["z"] for v in rooms} | {-.006})); hit = up & (np.abs(A[:, :, 2, None] - lv).min(2).max(1) < .004)
+            if hit.any(): P = P.copy(); P[np.unique(T[hit]), 2] += .006; out["lifted"] = out.get("lifted", 0) + int(hit.sum())
         if k and len(T) > 700: T = T[np.argsort(-np.linalg.norm(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1))][:max(700, len(T) // 1)]
         for t in T:
             nn = N[t]; ln = np.linalg.norm(nn, axis=1)
@@ -533,6 +534,7 @@ def auto(q, r, g, out, P, k):
 
 def lights(q, g, out, RP, F, k, R):
     g.at("lighting"); add = lambda p, kind, cd, room: out["lights"].append(dict(position=[float(x) for x in p], kind=kind, lm=cd, room=room))
+    sunny = {x for w in q["walls"] for o in w["ops"] if o["type"] == "window" or o.get("leaf") in ("glass", "sliding", "pair", "none") for x in w["rooms"]}
     for r in q["rooms"]:
         if not r["enclosed"] or not r["solid"] or r["kind"] in ("void", "walled", "court", "open"): continue
         P = RP[r["id"]]; inn = P.buffer(-.5); n = min(9, max(1, round(r["area"] / 18))); x0, y0, x1, y1 = P.bounds; c = P.centroid if P.contains(P.centroid) else P.representative_point(); pts = [(c.x, c.y)]
@@ -546,7 +548,7 @@ def lights(q, g, out, RP, F, k, R):
                 if zc is None: zc = min(r["ceil"], r["z"] + 3.4) if not q.get("over") else None
                 if zc is None: continue
             pend = zc - r["z"] > 2.75 and r["kind"] == "room"
-            add(FU.pendant(g, x, y, zc, min(max(.55, zc - r["z"] - 2.35), 6), .22 if zc - r["z"] < 4 else .34, k) if pend else FU.ceiling(g, x, y, zc, k), "pendant" if pend else "ceiling", 900 if pend else 700, r["id"])
+            add(FU.pendant(g, x, y, zc, min(max(.55, zc - r["z"] - 2.35), 6), .22 if zc - r["z"] < 4 else .34, k) if pend else FU.ceiling(g, x, y, zc, k), "pendant" if pend else "ceiling", (900 if pend else 700) * min(9., max(1., (zc - r["z"]) / 4.5) ** 2) * (1 if r["id"] in sunny else 2.2), r["id"])
     lit = {l["room"] for l in out["lights"]}      # open terraces, courts and halls with nothing to hang from: low lanterns along the edge
     for r in q["rooms"]:
         if not r["solid"] or r["id"] in lit or r["kind"] in ("void", "walled", "pool", "lift") or r["area"] < 6 or r["level"] > 0 and not r["enclosed"]: continue
@@ -557,7 +559,7 @@ def lights(q, g, out, RP, F, k, R):
                 b = ring.exterior.interpolate((i + .5) / m_ * L_ if i < m_ else (i - m_ + .22) / m_ * L_)
                 if i >= m_ and sum(l["room"] == r["id"] for l in out["lights"]) >= m_: break
                 if any(f["poly"].distance(b) < .25 for f in out["furniture"]) or any(math.dist((b.x, b.y), c[:2]) < c[2] + .25 for c in q["columns"]) or any(math.dist((b.x, b.y), d["position"][:2]) < d["width"] / 2 + .5 for d in out["doors"]) or any(st["poly"].distance(b) < .3 for st in q["stairs"]) or (not out["pools"].is_empty and out["pools"].distance(b) < .2): continue
-                z = r["z"]; g.lathe((b.x, b.y, 0), [(.075, z), (.075, z + .03), (.03, z + .04), (.03, z + .5)], "bronze", 5 if k else 10); g.lathe((b.x, b.y, 0), [(.05, z + .5), (.06, z + .54), (.06, z + .66), (.03, z + .7)], "lamp", 5 if k else 10); add((b.x, b.y, z + .85), "lantern", 380, r["id"])
+                z = r["z"]; g.lathe((b.x, b.y, 0), [(.075, z), (.075, z + .03), (.03, z + .04), (.03, z + .5)], "bronze", 5 if k else 10); g.lathe((b.x, b.y, 0), [(.05, z + .5), (.06, z + .54), (.06, z + .66), (.03, z + .7)], "lamp", 5 if k else 10); add((b.x, b.y, z + .85), "lantern", 380 * (6 if r["area"] > 60 and F.z(b.x, b.y, zmin=r["z"] + 2) is not None else 1), r["id"])
     for d in out["doors"]:
         if d["exterior"] and d["level"] == 0:
             n = np.array(d["normal"]); s = np.array([-n[1], n[0]]); done = 0

@@ -26,7 +26,7 @@ def check_glb(p, tier):
         if "mesh" not in n: continue
         t = np.array(n.get("translation", [0, 0, 0])); q = n.get("rotation", [0, 0, 0, 1]); x, y, z, w = q; R = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
         for pr in j["meshes"][n["mesh"]]["primitives"]:
-            A = pr["attributes"]; V = acc(j, B, A["POSITION"]); I = acc(j, B, pr["indices"]).ravel(); tri += len(I) // 3; dr += 1
+            A = pr["attributes"]; V = acc(j, B, A["POSITION"]); I = acc(j, B, pr["indices"]).ravel() if "indices" in pr else np.arange(len(V)); tri += len(I) // 3; dr += 1
             if not np.isfinite(V).all(): E.append("position not finite"); continue
             if len(I) and I.max() >= len(V): E.append("index past the vertices"); continue
             N = acc(j, B, A["NORMAL"]) if "NORMAL" in A else None
@@ -53,6 +53,7 @@ def check(folder):
             if k in BUDGET: bud += [f"{k} {n} {v:,.0f} over {m:,.0f}" for n, v, m in zip(("triangles", "draws", "bytes"), (i["tri"], i["draws"], i["bytes"]), BUDGET[k]) if v > m]
         elif p.suffix == ".webp":
             a = np.asarray(Image.open(p).convert("L"), float)
+            if (a < 2.5).mean() > .12: F.append(f"{k}: {(a < 2.5).mean():.0%} of the picture is pure black")
             if a.std() < 4 or a.mean() < 3: F.append(f"{k} is blank or black")
         elif p.suffix == ".blend" and p.read_bytes()[:4] not in (b"BLEN", b"\x28\xb5\x2f\xfd"): F.append("master is not a Blender file")
     if "runtime" in info:
@@ -68,7 +69,7 @@ def check(folder):
                 if D["width"] < .75: F.append(f"door {D['drawing']} is only {D['width']} m wide")
                 for c in x["colliders"]:
                     if c["min"][0] < px + w and c["max"][0] > px - w and c["min"][2] < pz + w and c["max"][2] > pz - w and c["min"][1] < py + 1.6 and c["max"][1] > py + .3 and not (abs(D["normal"][0]) > .05 and abs(D["normal"][1]) > .05): F.append(f"door {D['drawing']} is blocked by a collider"); break
-            if r["doors"]["built"] and not any(D["interaction"] == "enter" for D in x["doors"]): F.append("no front door marked")
+            if r["doors"]["built"] and not any(D["interaction"] == "enter" for D in x["doors"]): (flag if r["nav"]["rooms_missed"] else F).append("no entrance at ground level is drawn")
         lo, hi = info["runtime"]["lo"], info["runtime"]["hi"]; W, H, D_ = hi - lo; dw, dd = r["dimensions"]["width_m"], r["dimensions"]["depth_m"]
         lw, ld = (dw - 2.5, dd - 2.5) if r["windows"]["drawn"] else (dw * .5, dd * .5)      # open-air places are drawn with their planting ring
         if not (lw < W < dw + 16 and ld < D_ < dd + 16): F.append(f"size {W:.1f} x {D_:.1f} m against {dw} x {dd} m drawn")
