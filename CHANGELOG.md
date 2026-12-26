@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (M10 arriving on foot)
+
+- "Black Mountain is a proposal" is one small line under the goal instead of a card in the way. A press opens the whole card, word for word. It shows for 20 seconds on each visit until it has been opened once.
+- On touch screens the hint for two thumbs stands above the walking stick, beside the body.
+
 ## Unreleased (M6 everything in the game)
 - **Nothing throws you out of the map any more.** Every link is sorted in one place (`twin/ways-out.mjs`): drawings and plans open in a viewer inside the game with zoom, drag and "Save the file" (`twin/viewer.mjs`); the map as text opens inside too; another Lemuria world goes through the portal; an outside address asks once, inside the game. Place, view and route are kept when you come back.
 - Windows, forms, the guided walk, the architecture study and the building record wear the menu's look (`twin/window.mjs`), with focus, pressed, chosen, error and sent states. The partner welcome card and Skip too; words, entrance and lock are unchanged.

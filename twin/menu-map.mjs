@@ -5,6 +5,7 @@ import {createMenu} from './menu/menu.mjs';
 import {KEYS, PAD, allowed, change, nameOf, readKeys, standard} from './menu/keys.mjs';
 import {LOOKS, GROUP_ICON, GROUP_SOURCE, WORDS, legendOf} from './menu-layers.mjs';
 import {createStage} from './menu-stage.mjs';
+import {ic} from './menu/icons.mjs';
 import {closeWindow, useMenu} from './window.mjs';
 import {openSheet} from './viewer.mjs';
 import {comfortFrom, question, wayOf, withComfort} from './ways-out.mjs';
@@ -172,11 +173,13 @@ export async function openMenu(){
     return [{id:'go', icon:'play', name:begun || last ? 'Continue' : 'Begin', line:to, picture:PIC+'sign-walk.webp', run:() => begun ? menu.show('hud') : wait(begin)}, {id:'map', icon:'map', name:'Map', line:'See the whole land from above', picture:PIC+'sign-map.webp', run:go('map')}, {id:'journey', icon:'journey', name:'Journey', line:'Follow the seven notes', picture:PIC+'sign-journey.webp', run:go('journey')}, {id:'character', icon:'character', name:'Character', line:'Choose how you look and move', picture:PIC+'sign-character.webp', run:go('character')}, {id:'worlds', icon:'worlds', name:'Worlds', line:'Step through a portal', picture:PIC+'sign-worlds.webp', run:go('worlds')}, {id:'settings', icon:'settings', name:'Settings', line:'Light, camera, keys and sound', picture:PIC+'sign-settings.webp', run:go('settings')}]; };
   const wait = f => { if (c?.opened) return f(); wanted = f; busy(); };
   let busyLine = 'The land is waking up', busyPart = 0; const busy = () => { if (menu && !(c?.opened)) menu.busy(wanted ? 'One moment, then you are there' : busyLine, busyPart); };
-  function begin(anew){ const at = !anew && last && c.onLand(last.x, last.y) ? [last.x, last.y, last.h] : c.start; c.startWalk(...at); menu.show('hud'); const v = kept('bmr-view') || last?.view; if (KEPT.includes(v)) c.setCamera(v); viewed = c.view; if (at !== c.start) resume(); if (!kept('bmr-notice')) notice(); }
+  function begin(anew){ const at = !anew && last && c.onLand(last.x, last.y) ? [last.x, last.y, last.h] : c.start; c.startWalk(...at); menu.show('hud'); const v = kept('bmr-view') || last?.view; if (KEPT.includes(v)) c.setCamera(v); viewed = c.view; if (at !== c.start) resume(); if (!kept('bmr-notice')) noticeLine(); }
   const KEPT = ['third', 'first', 'bird', 'orbit']; let viewed = null;   // the view you chose, by the menu, a key or a button, is there again next time
   /** Back where you were: on the way you were on. */
   function resume(){ if (!last.to) return;
     const again = () => { if (!c.world || !c.COL.length) return void setTimeout(again, 400); if (c.world.route || c.mode === 'fly') return; const it = (places(), byId.get(last.to)); if (!it || !visible(it)) return; place = it; if (WAYS.some(w => w[0] === last.way) && last.way !== 'fly') way = last.way; c.world.profile = way; if (c.world.choose(last.to)) route = c.world.route; else c.world.clear(); }; again(); }
+  /** The proposal, as one small line under the goal: a press opens the whole card. It stands for 20 s of a visit, and comes again on the next until it has been opened. */
+  function noticeLine(){ const b = document.createElement('button'), off = () => { b.remove(); menu.hud(); }; menu.root.querySelector('.note')?.remove(); b.type = 'button'; b.className = 'btn small note'; b.innerHTML = `Black Mountain is a proposal${ic('next')}`; b.onclick = () => { off(); notice(); }; menu.root.querySelector('.lead').append(b); menu.hud(); setTimeout(() => { if (b.isConnected) off(); }, 20000); }
   function notice(){ menu.talk({name:'Black Mountain is a proposal', role:'Not surveyed, not entitled', text:'3,380 acres in Upper Ojai, Ventura County. The ground is measured. The buildings are ideas, and none is approved.', answers:[{icon:'foot', name:'Walk on', run:() => menu.closeOver()}, {icon:'map', name:'About this map', run:() => { menu.closeOver(); menu.show('map', 'study', 'about'); }}], close:() => {}}); keep('bmr-notice', 1); }
 
   // ---- while you walk ---------------------------------------------------------------------------------------------------------------------------
@@ -264,8 +267,8 @@ export async function openMenu(){
   addEventListener('click', e => { const a = e.composedPath().find(n => n.tagName === 'A' && n.href); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.hasAttribute('download')) return; if (followed(a)) e.preventDefault(); });
 
   host.style.visibility = 'hidden';   // until its style sheet is there, its line drawings would stand on the page as one huge black disc
-  // the added rule: behind a question the open page steps back, as the walking screen does
-  menu = await createMenu({host, game}); host.style.visibility = ''; menu.root.insertAdjacentHTML('beforeend', '<style>#m, #top, #foot, #chip { transition: opacity .18s ease-out } :has(> #over > .talk) > :is(#m, #top, #foot, #chip) { opacity: .06 }</style>'); useMenu(menu); apply(); menu.show('circle'); if (Object.keys(comfortFrom(location.search)).length) keep('bmr-settings', set);
+  // the added rules: behind a question the open page steps back, as the walking screen does; the proposal's line; the hint for two thumbs stands over the stick (its size and place: index.html, #joy), beside the body
+  menu = await createMenu({host, game}); host.style.visibility = ''; menu.root.insertAdjacentHTML('beforeend', '<style>#m, #top, #foot, #chip { transition: opacity .18s ease-out } :has(> #over > .talk) > :is(#m, #top, #foot, #chip) { opacity: .06 } .note { white-space: nowrap; padding: 0 10px 0 14px; gap: 6px } .note .ic { width: 16px; height: 16px } @media (pointer: coarse) { .tip { left: calc(14px + env(safe-area-inset-left)); bottom: calc(162px + env(safe-area-inset-bottom)); max-width: 154px; white-space: normal; transform: none } }</style>'); useMenu(menu); apply(); menu.show('circle'); if (Object.keys(comfortFrom(location.search)).length) keep('bmr-settings', set);
   // out of another world (?walk=1, or back out of a portal): its picture stays until the first real picture of the land is drawn, no start in between
   const from = new URLSearchParams(location.search), walking = from.get('walk') === '1', back = from.get('portal'); let landed = null;
   if (walking || back) void menu.portal({name:game.line, picture:`${PIC}start.webp`, line:'You step onto the land', wait:0, until:() => new Promise(r => { landed = r; })});
