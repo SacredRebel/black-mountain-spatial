@@ -4,11 +4,11 @@ import { TUNE } from './tuning.mjs';
 
 export const KEYS = {
   forward: ['KeyW', 'ArrowUp'], back: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'],
-  jump: ['Space'], sprint: ['ShiftLeft', 'ShiftRight'], dash: ['KeyX'], crouch: ['KeyZ'], camera: ['KeyC'], use: ['KeyE'],
+  jump: ['Space'], sprint: ['ShiftLeft', 'ShiftRight'], dash: ['KeyX'], crouch: ['KeyZ'], camera: ['KeyC'], use: ['KeyE'], fire: ['KeyF'],
   up: ['KeyE'], down: ['KeyQ'],
 };
-// standard gamepad: A jump, B dash, X crouch, Y camera, LB sprint, RB use, L3 sprint
-const PAD = { jump: 0, dash: 1, crouch: 2, camera: 3, sprint: 4, use: 5, sprint2: 10 };
+// standard gamepad: A jump, B dash, X crouch, Y camera, LB sprint, RB use, L3 sprint, right trigger fire (the partner's money blaster)
+const PAD = { jump: 0, dash: 1, crouch: 2, camera: 3, sprint: 4, use: 5, sprint2: 10, fire: 7 };
 /** A radial deadzone on the stick's length (a worn stick rests up to .24 off its middle), rescaled from its edge, so diagonals are never clipped into the axes (input-systems). */
 export const radial = (x, y, d = .25) => { const l = Math.hypot(x, y); if (l < d) return { x: 0, y: 0 }; const k = Math.min(1, (l - d) / (1 - d)) / l; return { x: x * k, y: y * k }; };
 
@@ -65,7 +65,7 @@ export function createInput({ target = globalThis, accept = () => true, bind = K
         if (stick.id === null && e.clientX < innerWidth * zone && e.clientY > innerHeight * .5) { const half = el.offsetWidth / 2 || 60; el.style.display = 'block'; el.style.left = e.clientX - half + 'px'; el.style.top = e.clientY - half + 'px'; el.style.bottom = 'auto';
           el.setPointerCapture(e.pointerId); stick.id = e.pointerId; stickMove(e); return; }
         if (drag && drag.id !== e.pointerId) { pinch = { a: drag, b: { id: e.pointerId, x: e.clientX, y: e.clientY }, d: Math.hypot(e.clientX - drag.x, e.clientY - drag.y) }; return; } }
-      if (document.pointerLockElement !== s) drag = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, far: 0, t: e.timeStamp };
+      if (document.pointerLockElement === s) held.fire = e.button === 0; else drag = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, far: 0, t: e.timeStamp };
     });
     target.addEventListener('pointermove', e => {
       if (pinch && (e.pointerId === pinch.a.id || e.pointerId === pinch.b.id)) { const p = e.pointerId === pinch.a.id ? pinch.a : pinch.b; p.x = e.clientX; p.y = e.clientY;
@@ -73,7 +73,7 @@ export function createInput({ target = globalThis, accept = () => true, bind = K
       if (drag && e.buttons === 0) drag = null;   // its release was never seen
       if (drag && e.pointerId === drag.id && api.enabled) { drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0)); look.dx += (e.clientX - drag.x) * TUNE.lookDrag; look.dy += (e.clientY - drag.y) * TUNE.lookDrag; drag.x = e.clientX; drag.y = e.clientY; }
     });
-    const up = e => { if (drag && e.pointerId === drag.id) { api.plainClick = drag.far < 6 && e.timeStamp - drag.t < 500; drag = null; } if (pinch && (e.pointerId === pinch.a.id || e.pointerId === pinch.b.id)) pinch = null; };
+    const up = e => { if (e.pointerType === 'mouse') held.fire = false; if (drag && e.pointerId === drag.id) { api.plainClick = drag.far < 6 && e.timeStamp - drag.t < 500; drag = null; } if (pinch && (e.pointerId === pinch.a.id || e.pointerId === pinch.b.id)) pinch = null; };
     target.addEventListener('pointerup', up); target.addEventListener('pointercancel', up);
     // capture starts or ends: only the look starts afresh, held keys keep walking
     document.addEventListener('pointerlockchange', e => { look.dx = look.dy = 0; drag = pinch = null; if (document.pointerLockElement === s) lockedAt = e.timeStamp; });
@@ -93,7 +93,7 @@ export function createInput({ target = globalThis, accept = () => true, bind = K
     const out = { move: { x: m.x, y: m.y }, amount: m.amount, look: { dx: look.dx, dy: look.dy * TUNE.lookUp }, zoom,
       sprint: on('sprint') || !!(api.enabled && pad && pb[PAD.sprint2]) || doubleTap(tap, m.y, now / 1000), run: m.analog > .95,
       crouch: on('crouch'), jump: edges.has('jump'), dash: edges.has('dash'), camera: edges.has('camera'), use: edges.has('use'),
-      up: on('up'), down: on('down') };
+      up: on('up'), down: on('down'), fire: on('fire') };
     edges.clear(); look.dx = look.dy = 0; zoom = 0;
     return out;
   };

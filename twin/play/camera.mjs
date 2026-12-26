@@ -3,10 +3,13 @@
 import { TUNE } from './tuning.mjs';
 
 export const MODES = ['third', 'first', 'bird', 'orbit', 'fly'];
-export const MODE_NAMES = { third: 'Behind', first: 'First person', bird: "Bird's-eye", orbit: 'Fly-around', fly: 'Free fly' };
+export const MODE_NAMES = { third: 'Behind', first: 'Your eyes', bird: 'From above', orbit: 'Around you', fly: 'Free fly' };
 
 export const createRig = (mode = 'third') => ({ mode, shown: mode, blend: 1, from: null, pos: [0, 0, 0], look: [0, 0, -1], arm: 9, ring: 1,
-  birdH: TUNE.birdHeight, orbitR: TUNE.orbitRadius, spin: 0, fly: null, trauma: 0, shakeT: 0, streak: 0 });
+  birdH: TUNE.birdHeight, orbitR: TUNE.orbitRadius, fly: null, flyV: [0, 0, 0], trauma: 0, shakeT: 0, streak: 0 });
+
+/** How far a view may look up and down, in radians: the views round the walker stop between nearly straight above and nearly level. */
+export const pitchSpan = mode => mode === 'bird' ? [TUNE.birdTilt - 1.5, TUNE.birdTilt - .3] : mode === 'orbit' ? [TUNE.orbitTilt - 1.45, TUNE.orbitTilt - .02] : [-1.3, 1.3];
 
 export const forward = (yaw, pitch) => [-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
 
@@ -20,9 +23,8 @@ export function springArm(from, to, solid) {
 /** The next view (or `to`). Leaving free fly hands back where the camera is, so the caller can set the walker down there. */
 export function cycleCamera(rig, to) {
   const was = rig.mode; rig.mode = to ?? MODES[(MODES.indexOf(rig.mode) + 1) % MODES.length];
-  if (rig.mode === 'fly') rig.fly = [...rig.pos];
-  if (rig.mode === 'orbit') rig.spin = 0;
-  return { was, drop: was === 'fly' && rig.fly ? [...rig.fly] : null };
+  if (rig.mode === 'fly') { rig.fly = [...rig.pos]; rig.flyFrom = [...rig.pos]; rig.flyV = [0, 0, 0]; }
+  return { was, drop: was === 'fly' && rig.fly && Math.hypot(...rig.fly.map((v, i) => v - (rig.flyFrom?.[i] ?? 1e9))) > 1 ? [...rig.fly] : null };   // only stepping through the views moves nobody
 }
 
 /** Snaps the rig to its view on the next step (a new walk, a teleport). */
@@ -41,6 +43,7 @@ const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
 
 /** ctx: feet [x,y,z], eye (m above the feet), yaw, pitch, tall (a portrait screen), solid(x,y,z), floor(x,z) the ground height there,
  *  move {f,s,u,fast} for free fly, zoom (+ out, - in), force (a view the place needs, e.g. first person indoors), still (reduced motion).
+ *  own {pos, look, body}: a ride's own seat behind or in the saddle, shown and eased like any other view.
  *  Returns pos, look, the view shown, whether the walker's body should show, and extra field of view from the feel. */
 export function stepRig(rig, ctx, dt, t = TUNE) {
   const { feet, yaw, pitch, still } = ctx, fwd = forward(yaw, pitch), floor = ctx.floor || (() => -Infinity);
@@ -49,7 +52,10 @@ export function stepRig(rig, ctx, dt, t = TUNE) {
   if (fresh) { rig.from = { pos: [...rig.pos], look: [...rig.look] }; rig.blend = still ? 1 : 0; rig.shown = view; if (view === 'third') rig.arm = .6; }
   if (ctx.zoom) { const k = Math.exp(ctx.zoom * .1); rig.birdH = Math.min(t.birdMax, Math.max(t.birdMin, rig.birdH * k)); rig.orbitR = Math.min(40, Math.max(4, rig.orbitR * k)); }
   let pos, look, body = true;
-  if (view === 'first') { pos = [feet[0], feet[1] + ctx.eye, feet[2]]; look = add(pos, fwd); body = false; }
+  // round the walker: the look turns it, up and down tilts it, forward stays away from the camera
+  const round = (r, el, up) => [feet[0] + Math.sin(yaw) * Math.cos(el) * r, feet[1] + up + Math.sin(el) * r, feet[2] + Math.cos(yaw) * Math.cos(el) * r], span = pitchSpan(view), p = Math.max(span[0], Math.min(span[1], pitch));
+  if (ctx.own) ({ pos, look, body = true } = ctx.own);
+  else if (view === 'first') { pos = [feet[0], feet[1] + ctx.eye, feet[2]]; look = add(pos, fwd); body = false; }
   else if (view === 'third') {
     const side = ctx.tall ? -.32 : t.thirdSide, back = ctx.tall ? t.thirdBackTall : t.thirdBack;
     const from = [feet[0] + Math.cos(yaw) * side, feet[1] + t.shoulder - (t.eye - ctx.eye), feet[2] - Math.sin(yaw) * side], to = add(from, fwd, -back);
@@ -57,18 +63,18 @@ export function stepRig(rig, ctx, dt, t = TUNE) {
     rig.arm = rig.arm > free ? free : rig.arm + (free - rig.arm) * (1 - Math.exp(-3 * dt));   // in at once, out slowly, the same at any frame rate
     pos = add(from, fwd, -rig.arm); look = add(pos, fwd); body = rig.arm > .8;
   } else if (view === 'bird') {
-    const h = rig.birdH; pos = [feet[0] + Math.sin(yaw) * h * .18, feet[1] + h, feet[2] + Math.cos(yaw) * h * .18]; look = [feet[0], feet[1], feet[2]];
+    pos = round(rig.birdH, t.birdTilt - p, 1); pos[1] = Math.max(pos[1], floor(pos[0], pos[2]) + 1.5); look = [feet[0], feet[1] + 1, feet[2]];
   } else if (view === 'orbit') {
-    if (!still) rig.spin += dt * t.orbitSpin;
-    const a = yaw + rig.spin, r = rig.orbitR; pos = [feet[0] + Math.sin(a) * r, feet[1] + t.orbitHeight * r / t.orbitRadius, feet[2] + Math.cos(a) * r];
+    pos = round(rig.orbitR, t.orbitTilt - p, 1);
     pos[1] = Math.max(pos[1], floor(pos[0], pos[2]) + 1); look = [feet[0], feet[1] + 1, feet[2]];
     // never inside leaves, a stem or a wall: the circle draws in towards the walker, softly, and widens again once it is clear
     const hits = ctx.leafy || ctx.solid; if (hits) { const len = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]), free = Math.max(Math.min(1, t.orbitMin / len), springArm(look, pos, hits));
       rig.ring = fresh || still ? free : rig.ring + (free - rig.ring) * (1 - Math.exp(-(free < rig.ring ? 9 : 1.5) * dt)); if (free < rig.ring - .25) rig.ring = free + .25; pos = lerp(look, pos, rig.ring); pos[1] = Math.max(pos[1], floor(pos[0], pos[2]) + .6); }
   } else {
     if (!rig.fly) rig.fly = [...rig.pos];
-    const m = ctx.move || {}, v = (m.fast ? t.flyFast : t.fly) * dt, side = [Math.cos(yaw), 0, -Math.sin(yaw)];
-    rig.fly = add(add(add(rig.fly, fwd, (m.f || 0) * v), side, (m.s || 0) * v), [0, 1, 0], (m.u || 0) * v);
+    const m = ctx.move || {}, high = rig.fly[1] - floor(rig.fly[0], rig.fly[2]), v = (m.fast ? t.flyFast : t.fly) * Math.min(2, .7 + Math.max(0, high) / 90), side = [Math.cos(yaw), 0, -Math.sin(yaw)];
+    const want = add(add(add([0, 0, 0], fwd, (m.f || 0) * v), side, (m.s || 0) * v), [0, 1, 0], (m.u || 0) * v * .6);
+    rig.flyV = lerp(rig.flyV, want, 1 - Math.exp(-t.flyEase * dt)); rig.fly = add(rig.fly, rig.flyV, dt);   // it gathers speed and glides to a stop
     rig.fly[1] = Math.max(rig.fly[1], floor(rig.fly[0], rig.fly[2]) + .5);
     pos = [...rig.fly]; look = add(pos, fwd);
   }

@@ -10,8 +10,8 @@ export const TUNE = {
   fov: 55, fovRun: 6, fovDash: 10, fovKick: 2.5,
   thirdBack: 4.3, thirdBackTall: 4.8, thirdSide: .42,   // the spring arm behind the walker (a tall screen keeps the left shoulder, clear of the stick)
   birdHeight: 15, birdMin: 8, birdMax: 160,
-  orbitRadius: 11, orbitHeight: 5, orbitSpin: .18, orbitMin: 3.5,
-  fly: 9, flyFast: 32,
+  birdTilt: 1.12, orbitRadius: 11, orbitTilt: .36, orbitMin: 3.5,   // tilts: how high the view stands over you when you look level
+  fly: 26, flyFast: 95, flyEase: 5,                     // near the ground .7 of it, high up twice as fast, so near things can still be seen
   doubleTap: .3,
   lookMouse: .0022, lookDrag: .005, lookPad: 2.4, lookUp: 1,       // lookUp -1 turns up and down around; radians per pixel locked, per pixel dragged, per second of a full stick
 };

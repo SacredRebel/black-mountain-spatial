@@ -51,6 +51,12 @@ export function createSound() {
       [[130.81, 196, 329.63], [130.81, 196, 329.63], [98, 196, 293.66], [130.81, 196, 329.63], [130.81, 261.63, 392]].forEach((c, i) => c.forEach(f => note(f, i * 6, 6, .05, true)));
       return () => { bus.gain.setTargetAtTime(0, ctx.currentTime, .35); setTimeout(() => bus.disconnect(), 2500); };
     },
+    /** One bill leaves the toy blaster: a puff and a small coin. */
+    bill() {
+      if (!ctx || muted) return; const t0 = ctx.currentTime, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), o = ctx.createOscillator(), c = ctx.createGain();
+      s.buffer = noise; f.type = 'bandpass'; f.frequency.value = 1500 + Math.random() * 900; f.Q.value = .8; g.gain.setValueAtTime(.09, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + .09); s.connect(f).connect(g).connect(master); s.start(t0, Math.random() * 2.5, .1);
+      o.frequency.value = 1560 + Math.random() * 160; c.gain.setValueAtTime(.018, t0); c.gain.exponentialRampToValueAtTime(.0001, t0 + .16); o.connect(c).connect(master); o.start(t0); o.stop(t0 + .17);
+    },
     /** A soft rising arpeggio for a discovery. */
     chime() {
       if (!ctx || muted) return;

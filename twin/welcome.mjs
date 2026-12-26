@@ -4,6 +4,7 @@
 import {GATE, fromGate} from './ranch-gate.mjs';
 import {corners} from './menu/geometry.mjs';
 import {WORLDS_ORIGINS} from './worlds-transition.mjs';
+import {createBills} from './bills.mjs';
 
 const KEPT = 'bmr-welcome', LINK = /^([a-z0-9]{16})\.([A-Za-z0-9_-]{43})$/;
 const b64 = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -29,19 +30,44 @@ async function dress(THREE, bytes){
   const [{GLTFLoader}, {rigPerson}] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('./visitor-person.mjs')]);
   const {scene, animations} = await new GLTFLoader().parseAsync(bytes.buffer, ''), toy = scene.getObjectByName('Toy'), hand = toy.parent;
   scene.traverse(o => { if (o.isMesh){ o.castShadow = true; o.frustumCulled = false; o.material.metalness = 0; } });
-  hand.remove(toy); const g = rigPerson(THREE, scene, null); hand.add(toy); g.userData.body = 'partner';
+  hand.remove(toy); const g = rigPerson(THREE, scene, null); hand.add(toy); g.userData.body = 'partner'; const carry = carrier(THREE, g, scene, toy);
   const gait = g.userData.pose, bones = []; scene.traverse(o => { if (o.isBone) bones.push(o); });
   const hips = scene.getObjectByName('Hips'), rest = bones.map(b => b.quaternion.clone()), hip0 = hips.position.clone(), from = rest.map(q => q.clone()), hipF = hip0.clone(), q = new THREE.Quaternion(), v = new THREE.Vector3();
   // the clips are read directly: three's mixer skips a value it thinks is already set, which the melting below has changed
-  const clips = Object.fromEntries(animations.map(c => [c.name, {length: c.duration, tracks: c.tracks.map(k => { const [n, what] = k.name.split('.'); return {to: scene.getObjectByName(n)[what], at: k.createInterpolant()}; })}])); let playing = null, melt = 1, last = 0, time = 0;
+  const clips = Object.fromEntries(animations.map(c => [c.name, {length: c.duration, tracks: c.tracks.map(k => { const [n, what] = k.name.split('.'); return {to: scene.getObjectByName(n)[what], at: k.createInterpolant()}; })}])); let playing = null, melt = 1, last = 0, time = 0, kept = false;
+  for (const k of clips.main.tracks) k.to.fromArray(k.at.evaluate(0)); carry.learn(); bones.forEach((b, i) => b.quaternion.copy(rest[i])); hips.position.copy(hip0);
   const wear = coat => { for (const [n, on] of [['Tee', !coat], ['Shoes1', !coat], ['Coat', coat], ['Shoes2', coat], ['Toy', coat]]) scene.getObjectByName(n).visible = on; };
   const api = {group: g, get playing(){ return playing; }, ended: null,
-    play(name){ if (name === playing) return; const was = playing; bones.forEach((b, i) => from[i].copy(b.quaternion)); hipF.copy(hips.position); melt = 0; playing = name; time = 0; wear(name === 'main'); if (was && !name) api.ended?.(was); },
+    play(name){ if (name === playing) return; const was = playing; bones.forEach((b, i) => from[i].copy(b.quaternion)); hipF.copy(hips.position); melt = 0; playing = name; time = 0; wear(kept ||= name === 'main'); if (was && !name) api.ended?.(was); },
+    /** The coat and the blaster stay on (or off again, for the entrance). */
+    keep(on){ kept = on; wear(on || playing === 'main'); }, get armed(){ return kept; }, carry,
     pose(p, dt){ if (playing && p && Math.abs(p.left.hip) + Math.abs(p.right.hip) > .04) api.play(null);
-      if (playing){ const c = clips[playing]; time = (time + dt) % c.length; for (const k of c.tracks) k.to.fromArray(k.at.evaluate(time)); } else { bones.forEach((b, i) => b.quaternion.copy(rest[i])); hips.position.copy(hip0); gait(p); }
+      if (playing){ const c = clips[playing]; time = (time + dt) % c.length; for (const k of c.tracks) k.to.fromArray(k.at.evaluate(time)); } else { bones.forEach((b, i) => b.quaternion.copy(rest[i])); hips.position.copy(hip0); gait(p); if (kept) carry.hold(p, dt); }
       if (melt < 1){ melt = Math.min(1, melt + dt / .45); const k = smooth(melt); bones.forEach((b, i) => { q.copy(b.quaternion); b.quaternion.copy(from[i]).slerp(q, k); }); v.copy(hips.position); hips.position.copy(hipF).lerp(v, k); } }};
   g.userData.pose = p => { const now = performance.now(), dt = Math.min(.1, (now - last) / 1000); last = now; api.pose(p, dt); };
   wear(false); return api;
+}
+
+/** Carrying the toy blaster while he walks or rides: both hands hold it as in his Action pose, across the chest, and level it where he aims. */
+function carrier(THREE, g, scene, toy){
+  const get = n => scene.getObjectByName(n), arm = s => ['Arm', 'ForeArm', 'Hand'].map(n => get(s + n)), right = arm('Right'), left = arm('Left'), rel = new THREE.Matrix4(), fingers = [], V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
+  const a = V(), b = V(), c = V(), d = V(), n = V(), to = V(), elbow = V(), size = V(), q = Q(), q2 = Q(), gq = Q(), want = Q(), m = new THREE.Matrix4(), X = V(), Y = V(), Z = V(), UP = new THREE.Vector3(0, 1, 0); let raise = 0;
+  const turnTo = (bone, world) => { bone.parent.getWorldQuaternion(q2).invert(); bone.quaternion.copy(q2.multiply(world)); bone.updateWorldMatrix(false, true); };
+  const point = (bone, child, goal) => { bone.getWorldPosition(a); child.getWorldPosition(b); q.setFromUnitVectors(b.sub(a).normalize(), c.copy(goal).sub(a).normalize()); turnTo(bone, q.multiply(bone.getWorldQuaternion(want))); };
+  /** Two bones reach for a point, the elbow towards `pole`. */
+  const reach = ([up, low, end], goal, pole) => { const A = up.getWorldPosition(V()), l1 = A.distanceTo(low.getWorldPosition(b)), l2 = low.getWorldPosition(a).distanceTo(end.getWorldPosition(b)); d.copy(goal).sub(A); const l = Math.min(d.length(), (l1 + l2) * .985); d.normalize(); const k = (l * l + l1 * l1 - l2 * l2) / (2 * l), h = Math.sqrt(Math.max(0, l1 * l1 - k * k));
+    n.copy(pole).addScaledVector(d, -pole.dot(d)).normalize(); elbow.copy(A).addScaledVector(d, k).addScaledVector(n, h); point(up, low, elbow); point(low, end, goal); };
+  return {aim: null,
+    /** Called once in the Action pose: how the left hand lies on the blaster and how the fingers close. */
+    learn(){ g.updateWorldMatrix(true, true); rel.copy(toy.matrixWorld).invert().multiply(left[2].matrixWorld); scene.traverse(o => { if (o.isBone && /Hand(Index|Middle|Ring|Pinky|Thumb)/.test(o.name)) fingers.push([o, o.quaternion.clone()]); }); },
+    hold(p, dt){ const riding = p.speed === undefined, aim = this.aim; raise += ((aim ? 1 : 0) - raise) * (1 - Math.exp(-dt * (aim ? 16 : 6))); for (const [o, r] of fingers) if (!riding || o.name.startsWith('Right')) o.quaternion.copy(r);
+      g.updateWorldMatrix(true, true); g.getWorldQuaternion(gq); const s = smooth(raise), yaw = (aim ?? this.was)?.yaw ?? 0, tilt = (aim ?? this.was)?.pitch ?? 0; if (aim) this.was = aim;
+      // the barrel: across the chest and up to his left at rest, straight ahead when he aims
+      X.set(-.64, .5, -.58).normalize().lerp(Y.set(-Math.sin(yaw) * Math.cos(tilt), Math.sin(tilt), -Math.cos(yaw) * Math.cos(tilt)), s).normalize().applyQuaternion(gq); Z.crossVectors(X, UP).normalize(); Y.crossVectors(Z, X); want.setFromRotationMatrix(m.makeBasis(X, Y, Z)).multiply(q.copy(toy.quaternion).invert()); const hand = want.clone();
+      right[0].getWorldPosition(to); d.set(-.06, -.4, -.23).lerp(size.set(-.05, -.13, -.33).applyAxisAngle(UP, yaw * .8), s).applyQuaternion(gq); to.add(d); reach(right, to.clone(), X.set(.7, -1, .25).applyQuaternion(gq)); turnTo(right[2], hand);
+      if (riding) return; m.copy(toy.matrixWorld).multiply(rel); m.decompose(to, want, size); const palm = want.clone(); reach(left, to.clone(), X.set(-.7, -1, .1).applyQuaternion(gq)); turnTo(left[2], palm); },
+    /** Where a bill leaves, and which way. */
+    muzzle(){ toy.updateWorldMatrix(true, false); const from = toy.localToWorld(V().set(.52, .03, 0)), back = toy.localToWorld(V().set(0, .03, 0)); return [from, back.sub(from).negate().normalize()]; }};
 }
 
 /** The light he calls: a flower of life under him, sparks that rise into his hands, a glow in each hand, one ring that travels to the gate. */
@@ -93,10 +119,11 @@ body.welcoming :is(#joy,#study-ui){visibility:hidden!important}
 /** host: what the page lends (camera, gate, visitor, startWalk …; see index.html). Always returns an object; it does nothing without a good link. */
 export function createWelcome(host){
   const {THREE, gate, camera, still} = host, W = {playing: false, mine: false, step(){}, carry: u => u};
-  let link = linkFrom(location.hash);
+  const NOW = 'bmr-welcome-now', done = () => { try { sessionStorage.removeItem(NOW); } catch { /* no storage */ } document.documentElement.classList.remove('gifting'); document.getElementById('gifting')?.remove(); };
+  let link = linkFrom(location.hash), again = null; try { again = sessionStorage.getItem(NOW); } catch { /* no storage */ } if (!link && again) link = linkFrom('#welcome=' + again); else if (link) try { sessionStorage.setItem(NOW, link.id + '.' + link.key); } catch { /* no storage */ }   // a phone short of memory loads the page again by itself: the entrance then starts over instead of being lost
   if (location.hash.startsWith('#welcome=')) history.replaceState(null, '', location.pathname + location.search);   // the key leaves the address bar whatever it was
   const fresh = !!link; if (!link) try { link = linkFrom('#welcome=' + localStorage.getItem(KEPT)); } catch { /* no storage: the link itself still works */ }
-  if (!link || !globalThis.crypto?.subtle) return W;
+  if (!link || !globalThis.crypto?.subtle){ done(); return W; }
   const opening = fetch(`data/welcome/${link.id}.bin`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => unseal(link.id, new Uint8Array(b), link.key));
   W.mine = true;   // the stock person is not fetched while this one is on its way; host.stock() asks for it when the link is no good
   /** A door into Lemuria Worlds takes this character along, while it is the one worn: the same link, behind the # again. Nobody else's address ever gets it. */
@@ -106,17 +133,17 @@ export function createWelcome(host){
   opening.then(async ({meta, model}) => {
     try { localStorage.setItem(KEPT, link.id + '.' + link.key); } catch { /* private window */ }
     document.head.append(el('style', {textContent: CSS})); menu(); if (fresh || new URLSearchParams(location.search).has('welcome')) entrance(meta);
-    me = await dress(THREE, model); await host.prepare(me.group); host.wear(me.group, me.group.userData.pose); ready = true; me.ended = was => { if (was === 'lean' && !W.playing) gate.set(1); };
-  }).catch(() => { W.mine = false; if (W.playing) finish(); host.stock(); });
+    me = await dress(THREE, model); await host.prepare(me.group); host.wear(me.group, me.group.userData.pose); ready = true; if (!W.playing) me.keep(true); bills = createBills(THREE, host.visitor.parent, host.floor); void host.prepare(bills.mesh); host.armed?.(); me.ended = was => { if (was === 'lean' && !W.playing) gate.set(1); };
+  }).catch(() => { W.mine = false; if (W.playing) finish(); done(); host.stock(); });
 
   // ---- the entrance: with `film` in the sealed words, first a flight over the ranch with those lines. Then the sign, then down to him; arms wide, he calls the light. The greeting. He turns, opens the gate with it, walks in,
   // turns round, and the light becomes what he holds in his Action pose. Then the invitation, and the walk is his
   const at = (u, y, w) => gate.root.localToWorld(new THREE.Vector3(u, y, w)), HOME = 1.0, INSIDE = -7, WALK = 6; const FILM = 12; let beam = null, snow = null, hush = null, lines = [];
   function entrance(meta, again = false){
-    host.vision(); host.startWalk(...fromGate(0, HOME), GATE.out); W.playing = true; me?.play(null); t = 0; go('wait'); gate.set(0); document.body.classList.add('welcoming');
+    host.vision(); host.startWalk(...fromGate(0, HOME), GATE.out); W.playing = true; me?.play(null); me?.keep(false); t = 0; go('wait'); gate.set(0); document.body.classList.add('welcoming');
     ui = el('div', {id: 'wl'}); veil = el('div', {id: 'wl-veil'}); lines = (still ? [] : meta.film ?? []).map(textContent => el('p', {className: 'wl-line', textContent})); for (const l of lines) l.setAttribute('role', 'status'); const skip = el('button', {id: 'wl-skip', type: 'button', textContent: 'Skip', onclick: () => finish()});
     card = el('div', {id: 'wl-card'}); card.setAttribute('role', 'dialog'); card.setAttribute('aria-labelledby', 'wl-h'); const enter = el('button', {className: 'btn gold', type: 'button', textContent: 'Enter Black Mountain', onclick: () => { if (phase === 'open') return begin(meta); if (phase === 'ready') return leave(); if (phase !== 'greet') return; card.classList.remove('on'); if (still) veil.style.opacity = 1; else me.play('sky'); go('enter'); }});
-    card.append(el('h2', {id: 'wl-h', textContent: `Welcome, ${meta.name}`}), el('p', {textContent: meta.greeting}), enter); card.insertAdjacentHTML('beforeend', corners); ui.append(veil, el('i'), el('i'), ...lines, card, skip); if (lines.length && !still) snow = snowfall(THREE, gate.root.parent); document.body.append(ui);
+    card.append(el('h2', {id: 'wl-h', textContent: `Welcome, ${meta.name}`}), el('p', {textContent: meta.greeting}), enter); card.insertAdjacentHTML('beforeend', corners); ui.append(veil, el('i'), el('i'), ...lines, card, skip); if (lines.length && !still) snow = snowfall(THREE, gate.root.parent); document.body.append(ui); document.documentElement.classList.remove('gifting'); document.getElementById('gifting')?.remove();
     start = {enter}; W.meta = meta;
     // his gift, still closed: opening it is the press a browser asks for before it plays a sound, and the land loads behind it meanwhile
     if (meta.open && !again){ go('open'); card.classList.add('gift'); card.insertAdjacentHTML('afterbegin', FLOWER); card.querySelector('h2').textContent = `For ${meta.name}`; card.querySelector('p').textContent = meta.open; enter.textContent = 'Open'; requestAnimationFrame(() => requestAnimationFrame(show)); } else begin(meta);
@@ -133,7 +160,7 @@ export function createWelcome(host){
   }
   const leave = () => { card.classList.remove('on'); if (still) return finish(); me.play(null); go('leave'); };
   W.replay = () => { if (W.meta && !W.playing) entrance(W.meta, true); };
-  function finish(){ if (!W.playing) return; W.playing = false; beam?.gone(); beam = null; snow?.gone(); snow = null; hush?.(); hush = null; document.body.classList.remove('welcoming'); const old = ui; if (still){ old.remove(); } else { veil.style.opacity = 0; card.classList.remove('on'); setTimeout(() => old.remove(), 900); } gate.set(1); me?.play(null); if (phase !== 'enter' || walked < 3) host.startWalk(...fromGate(0, INSIDE), GATE.out + 180); else host.startWalk(...fromGate(0, HOME - walked), GATE.out + 180); walked = 0; }
+  function finish(){ if (!W.playing) return; W.playing = false; done(); me?.keep(true); beam?.gone(); beam = null; snow?.gone(); snow = null; hush?.(); hush = null; document.body.classList.remove('welcoming'); const old = ui; if (still){ old.remove(); } else { veil.style.opacity = 0; card.classList.remove('on'); setTimeout(() => old.remove(), 900); } gate.set(1); me?.play(null); if (phase !== 'enter' || walked < 3) host.startWalk(...fromGate(0, INSIDE), GATE.out + 180); else host.startWalk(...fromGate(0, HOME - walked), GATE.out + 180); walked = 0; }
   let walked = 0;
   const eye = new THREE.Vector3(), look = new THREE.Vector3(), aim = (e, l) => { camera.position.copy(e); camera.lookAt(l); };
   W.step = (dt, now) => { dt = Math.min(dt, .05); t += dt; phaseT += dt; gate.settle(); const tall = camera.aspect < 1, far = tall ? 7.6 : 5.0, v = host.visitor;
@@ -165,6 +192,19 @@ export function createWelcome(host){
     if (walked || !still && phase === 'enter'){ const side = tall ? 0 : -.42, open = 1 - smooth(walked / 4), back = 4.3 + open * (tall ? 1.7 : .9), hero = phase === 'turn' ? smooth(phaseT / 1.6) : phase === 'ready' ? 1 : phase === 'leave' ? 1 - smooth(phaseT / .9) : 0, k = phase === 'enter' && !still ? smooth(phaseT / 2) : 1;
       const e2 = at(side * (1 - hero) + hero * (tall ? 0 : .35), base + 1.62 - hero * .22, w + back - hero * (tall ? .2 : 1.1)), l2 = at(side * (1 - hero) + hero * (tall ? 0 : .55), base + 1.35 - hero * (tall ? .95 : .25), w - 4 * (1 - hero)); eye.lerp(e2, k); look.lerp(l2, k); }
     aim(eye, look); if (camera.fov !== 50 + down * 5){ camera.fov = 50 + down * 5; camera.updateProjectionMatrix(); } };
+
+  // ---- the blaster: he keeps it, and it shoots money
+  let bills = null, wait = 0, until = 0, was = null;
+  Object.defineProperty(W, 'armed', {get: () => !W.playing && ready && me.armed && host.visitor.userData.person === 'partner'});
+  /** One frame after the walk or the ride. fire: the key, the button or the mouse is down. */
+  W.shoot = (dt, fire, now) => {
+    if (!bills) return; const p = host.visitor.position, speed = was && dt > 0 ? [(p.x - was[0]) / dt, 0, (p.z - was[1]) / dt].map(v => Math.max(-12, Math.min(12, v))) : [0, 0, 0]; was = [p.x, p.z]; bills.step(dt); wait -= dt;
+    fire &&= W.armed; if (fire){ if (me.playing) me.play(null); until = now + 700; } if (!W.armed || now > until){ me.carry.aim = null; return; }
+    if (!me.carry.aim) wait = Math.max(wait, .13);   // first it comes up, then it shoots
+    me.carry.aim = host.aim(); if (!fire || wait > 0) return; wait = .085;
+    const [from, dir] = me.carry.muzzle(); for (let i = 0; i < 2; i++) bills.shoot(from.toArray(), dir.toArray(), speed); if (++shots % 2) host.sound?.bill?.();
+  };
+  let shots = 0;
 
   // ---- his own movements: the menu shows them under Character, Movements
   function menu(){

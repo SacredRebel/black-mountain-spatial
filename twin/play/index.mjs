@@ -8,4 +8,4 @@
 export { TUNE } from './tuning.mjs';
 export { KEYS, createInput, moveFrom, doubleTap, radial } from './input.mjs';
 export { createMover, stepMover, dropBy } from './move.mjs';
-export { MODES, MODE_NAMES, createRig, cycleCamera, snapRig, stepRig, feel, forward, springArm } from './camera.mjs';
+export { MODES, MODE_NAMES, createRig, cycleCamera, snapRig, stepRig, feel, forward, springArm, pitchSpan } from './camera.mjs';

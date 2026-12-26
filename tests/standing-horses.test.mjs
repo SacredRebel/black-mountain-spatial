@@ -30,3 +30,10 @@ test('got off against a raised terrace, it waits on the last even ground, not ha
   for (let d = 0; d <= 20; d += .1) h.step(.016, a.x + d, a.y, true); T.kind = null; h.step(.016, a.x + 21.6, a.y, true);
   const b = h.list[0]; assert.ok(b.x > a.x + 18 && b.x < a.x + 19.3, `${b.x - a.x}`); assert.ok(Math.abs(b.body.rotation.r[2]) < .01);
 });
+
+test('the partner\'s black stallion stands inside the ranch gate, beside the drive, and is ridden as itself', async () => {
+  const { STALLION } = await import('../twin/world/horses.mjs'), { GATE } = await import('../twin/ranch-gate.mjs'); assert.ok(STALLION.dark && STALLION.size > 1); assert.equal(HORSES.length, 3, 'nobody else meets it');
+  const d = Math.hypot(STALLION.x - GATE.x, STALLION.y - GATE.y); assert.ok(d > 9 && d < 20, `${d} m from the gate`);
+  const got = [], T = { kind: null, start(k, from) { got.push(from); return true; } }, h = createHorses({ S: (x, y) => [x, -y], groundAt: () => 0, extra: [STALLION], make: q => { got.push(q); return { position: { set() {} }, rotation: { set() {} }, userData: { ready: Promise.resolve(true), move() {} } }; }, prepare: async o => o, travel: () => T, touch() {} });
+  h.step(.016, STALLION.x + 1, STALLION.y, true); await settle(); h.step(.016, STALLION.x + 1, STALLION.y, true); assert.ok(h.ride()); assert.ok(got[0].dark && got.at(-1).dark && got.at(-1).size === STALLION.size);
+});

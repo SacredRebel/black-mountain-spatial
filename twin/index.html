@@ -6,7 +6,8 @@
 <script>/* inside a frame (the Playground's Lemuria page) its own bar is the way back: hide links that would load the Playground inside itself */try{if(top!==self)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Mountain living twin</title>
-<script>/* the opening wave (wave.mjs): the start waits behind it, from the first moment */if(!/[?&](building|enter|place|portal|walk|welcome|destination|community|open|kind|worlds|map-[a-z]+)=/.test(location.search)&&!location.hash.startsWith('#welcome=')){document.documentElement.classList.add('waving');window.__wave=null;window.__waveUp=import('./wave.mjs').then(m=>document.body?m:new Promise(r=>addEventListener('DOMContentLoaded',()=>r(m)))).then(m=>window.__wave=m.openWave()).catch(e=>{console.warn('wave:',e.message);document.documentElement.classList.remove('waving')})}</script>
+<script>/* a private welcome: its own opening screen from the first moment, also when a phone loads the page again by itself (welcome.mjs) */{let now=location.hash.startsWith('#welcome=');try{now=now||!!sessionStorage.getItem('bmr-welcome-now')}catch(e){}if(now){document.documentElement.classList.add('gifting');setTimeout(()=>document.documentElement.classList.remove('gifting'),120000)}}</script>
+<script>/* the opening wave (wave.mjs): the start waits behind it, from the first moment */if(!/[?&](building|enter|place|portal|walk|welcome|destination|community|open|kind|worlds|map-[a-z]+)=/.test(location.search)&&!document.documentElement.classList.contains('gifting')){document.documentElement.classList.add('waving');window.__wave=null;window.__waveUp=import('./wave.mjs').then(m=>document.body?m:new Promise(r=>addEventListener('DOMContentLoaded',()=>r(m)))).then(m=>window.__wave=m.openWave()).catch(e=>{console.warn('wave:',e.message);document.documentElement.classList.remove('waving')})}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -29,11 +30,12 @@ h2{font-size:15px;margin:0 0 6px;font-weight:700}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #wave{position:fixed;inset:0;z-index:40;transition:opacity .2s ease-out}#wave.go{opacity:0;pointer-events:none}#wave.calm{background:#061513}#wave.calm.slow{opacity:0;transition:opacity .5s ease-out!important}#wave canvas{width:100%;height:100%;display:block}
 #wave svg{position:absolute;left:50%;top:50%;width:min(60vmin,420px);transform:translate(-50%,-50%);fill:none;stroke:var(--gold);stroke-width:.35;opacity:.8}#wave p{position:absolute;left:16px;right:16px;bottom:max(28px,env(safe-area-inset-bottom));margin:0;text-align:center;font:600 18px/1.35 var(--lm-serif);color:var(--gold);transition:opacity .25s}#wave p.go{opacity:0}#wave small{display:block;margin-top:4px;font:500 14px/1.4 Manrope,system-ui,sans-serif;color:var(--dim)}
-html.waving #menu{visibility:hidden;opacity:0}#menu{transition:opacity .28s ease-out}html.waved #menu{transition-delay:.35s}
+html:is(.waving,.gifting) #menu{visibility:hidden;opacity:0}#gifting{display:none}.gifting #gifting{position:fixed;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;gap:8px;padding:24px;text-align:center;background:#0a1413;color:#f8f2e2;font:500 16px/1.45 Manrope,system-ui,sans-serif}#gifting svg{width:min(148px,26vh);margin-bottom:14px;overflow:visible;fill:none;stroke:#ecd08f;stroke-width:.018}#gifting b{font:600 26px/1.15 var(--lm-serif);color:#ecd08f}#gifting p{margin:0}#gifting i{width:180px;height:2px;margin-top:14px;background:rgba(236,208,143,.22)}#gifting i::after{content:'';display:block;height:100%;background:#ecd08f;transform-origin:0 50%;transform:scaleX(var(--done,.04));transition:transform .5s ease-out}#menu{transition:opacity .28s ease-out}html.waved #menu{transition-delay:.35s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-mode="fly">
+<div id="gifting" role="status"><svg viewBox="-2.1 -2.1 4.2 4.2" aria-hidden="true"><circle cx="0.000" cy="0.000" r="1"/><circle cx="1.000" cy="0.000" r="1"/><circle cx="0.500" cy="0.866" r="1"/><circle cx="-0.500" cy="0.866" r="1"/><circle cx="-1.000" cy="0.000" r="1"/><circle cx="-0.500" cy="-0.866" r="1"/><circle cx="0.500" cy="-0.866" r="1"/><circle r="2"/></svg><b>A Christmas welcome</b><p>It opens in a moment</p><i></i></div>
 <!-- The menu stands at once, before three.js and the land are read; the page below hands itself to it when it is up (near the end of this file). -->
 <style>
 html{--glass:rgba(8,29,27,.84);--glass2:rgba(8,29,27,.94);--ink:#f8f2e2;--dim:#c9d4c9;--line:rgba(236,208,143,.34);--gold:#ecd08f}
@@ -192,7 +194,7 @@ import {shaping} from './solid.mjs';
 import {flights, floorEdges, doorways, riser} from './flights.mjs';
 import {pathLine, shrubsBeside, HALF} from './door-paths.mjs';
 import {layDown} from './garden.mjs';
-import {KEYS as PLAY_KEYS,MODES,createInput,createMover,stepMover,createRig,cycleCamera,snapRig,stepRig,feel,MODE_NAMES,TUNE} from './play/index.mjs';
+import {KEYS as PLAY_KEYS,MODES,createInput,createMover,stepMover,createRig,cycleCamera,snapRig,stepRig,feel,pitchSpan,MODE_NAMES,TUNE} from './play/index.mjs';
 import {createSound} from './walk-sound.mjs';
 import {createNature} from './walk-nature.mjs';
 import {createBench} from './retreat-bench.mjs';
@@ -235,7 +237,7 @@ const SC_COL = {existing:'#9fb3a3', phase1:'#e6c04a', phase2:'#f08a3c', phase3:'
 // The new menu (menu-map.mjs), once both it and the page stand; what was asked of it before that waits in later.
 const askedEarly = []; let menu = null, menuFirst = null; window.__menuUp?.then(m=>{ menuFirst=m; }).catch(()=>{});
 const toMenu = f => { if (menu) f(menu); else askedEarly.push(f); };
-const prog = (f, m) => menuFirst?.progress(f, m);
+const prog = (f, m) => { menuFirst?.progress(f, m); $('gifting')?.style.setProperty('--done', Math.max(.04, f)); };
 
 async function fetchBuf(url, f0, f1, msg){
   const r = await fetch(url); if (!r.ok) throw Error(url+' '+r.status);
@@ -259,7 +261,7 @@ try {
   T = validateBundle(JSON.parse(new TextDecoder().decode(await fetchBuf('data/twin.json', 0, .45, 'Reading the record…'))));
   H10 = await heights(await fetchBuf('data/'+T.terrain.file10, .45, .75, 'Reading the ground…'));
   if (mobile) H20 = await heights(await fetchBuf('data/'+T.terrain.file20, .75, .8, 'Reading the ground…'));
-} catch(e){ window.__wave?.leave(); void window.__menuUp?.then(m=>m.failed()); throw e; }
+} catch(e){ window.__wave?.leave(); document.documentElement.classList.remove('gifting'); void window.__menuUp?.then(m=>m.failed()); throw e; }
 const [LIVING, REGISTRY, SHELLS, REGIONS, NATURE] = await extras$, slopeImg = await slopeImg$;
 const TODAY_NOTE = LIVING ? '14 existing footprints are drawn from public maps; their use and condition are unverified.' : 'Existing buildings are not yet in the verified inventory.';
 const TR = T.terrain, ZR = TR.zmax - TR.zmin;
@@ -1403,10 +1405,12 @@ function leafy(sx, z, sz){ if (camSolid(sx, z, sz)) return true; const [x,y]=M(s
   return false; }
 let lastHere=0;
 const sceneFloor=(x,z)=>{ const [a,b]=M(x,z); return meshAt(a,b); }, lookAt3=new THREE.Vector3();
+let firing=false;
 function stepWalk(dt){
   let mvx=0, mvy=0, moved=0;
   const now=performance.now(), a=play.frame(now, dt), study=studies?.active;
-  if (a.look.dx||a.look.dy){ yaw-=a.look.dx; pitch=Math.max(-1.3,Math.min(1.3,pitch-a.look.dy)); }
+  firing=a.fire && !study && rig.mode!=='fly'; const [low,top]=pitchSpan(inside||study?'first':rig.mode);
+  if (a.look.dx||a.look.dy) yaw-=a.look.dx; pitch=Math.max(low,Math.min(top,pitch-a.look.dy));
   if (a.camera && !study && !inside){ const {drop}=cycleCamera(rig); say('Camera: '+MODE_NAMES[rig.mode], 1500);
     if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } }   // leaving free fly sets you down under it
   const flying=rig.mode==='fly' && !inside && !study, f=flying?0:a.move.y, s_=flying?0:a.move.x, outdoors=mode==='walk' && !inside && !study;
@@ -1628,7 +1632,7 @@ function frame(now){
     fly.update();
     const [mx,my]=M(camera.position.x,camera.position.z); const g=hAt(mx,my)+8; if (camera.position.y<g) camera.position.y=g;
     const d=camera.position.distanceTo(fly.target); markers.visible = d>350 && menu?.part!=='circle'; markersFar.visible = false;   // M2: district names from far away; declutter() keeps them apart
-  } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); world?.ride(dt) || stepWalk(dt); horses?.step(dt, walkPos.x, walkPos.y, scenIdx===SCN.length-1 && !inside && !studySession); if (menu) afterStep(dt); } nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
+  } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); world?.ride(dt) || stepWalk(dt); welcome.shoot?.(dt,firing,now); if (menu) afterStep(dt); } horses?.step(dt, walkPos.x, walkPos.y, scenIdx===SCN.length-1 && !inside && !studySession); nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   sound.update(dt, duskV, !air); if (burst.visible) burstTick(dt);
   if (regions && !studySession){ const [ex,ey]=M(camera.position.x,camera.position.z); regions.update({x:ex,y:ey,z:camera.position.y}); }
   if (!studySession) groundLOD.update(camera.position, renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360)), groundCovered);
@@ -1702,7 +1706,9 @@ if(arrival||mapDestination)si=SCN.indexOf((arrival||mapDestination).scenario);
 { const w=switchFromQuery(mapParams.get('scenario'),SCN.length); if (w>=0 && !arrival && !mapDestination) si=w; }   // M5: ?scenario=today|vision opens on that side of the switch
 applyScenario(si); renderPins(); let ownPerson=null;
 welcome=createWelcome({THREE,sound,gate,camera,visitor,S,still,gait,ground:meshAt,startWalk,stock:()=>setTimeout(callPerson,1200),vision:()=>{ if (scenIdx!==SCN.length-1) applyScenario(SCN.length-1); },
-  face:h=>{ face=h!=null?-h*Math.PI/180:yaw+Math.PI; }, prepare:readyPerson, wear:(person,f)=>{ person.userData.pose=f; ownPerson=person; wearPerson(person); }, say});
+  face:h=>{ face=h!=null?-h*Math.PI/180:yaw+Math.PI; }, prepare:readyPerson, floor:(x,z)=>groundAt(...M(x,z)).z,
+  aim:()=>{ if (!world?.travel.kind) face+=wrap(yaw-face)*.4; return {yaw:Math.max(-1.3,Math.min(1.3,wrap(yaw-visitor.rotation.y))), pitch:rig.mode==='third'||rig.mode==='first'?Math.max(-.5,Math.min(.9,pitch+.04)):.05}; },
+  armed:()=>toMenu(up=>up.addThumb({id:'fire',icon:'spark',name:'Money'})), wear:(person,f)=>{ person.userData.pose=f; ownPerson=person; wearPerson(person); }, say});
 if(arrival||mapDestination){
  const b=T.buildings.find(b=>b.id===(arrival?arrival.building:mapDestination.id));
  setMode('fly');flyTo(b.x,b.y);inspectBuilding(b,!!arrival?.enter);
@@ -1939,12 +1945,12 @@ let opened=false; void window.__waveUp?.then(w=>{ if (!w) return; if (shownFirst
 window.__twin = {blocked, groundAt, WALKED, get within(){return inside}, exitBuilding, toFloor, get portals(){return PORTALS}, walkIn, goPortal, concepts, conceptsReady, showPlaceCard, get collection(){return COL}, ownInside, meshAt, grade, S, get regions(){return regions?.stats}, hAt, hBase, places:PLACES, openPlace, startPreview, endPreview, get preview(){return preview&&{id:preview.b.id,model:preview.shell.model_id}}, LMAP, redrawOverlay, fly, stopRegions:()=>{regions?.stop(); regions=null;}, renderer, scene, visitor, bench, nature, batchMeshes, T, applyScenario, flyTo, startWalk, enterBuilding, setMode, inspectPoint, inspectBuilding, placed, groundLOD, get warming(){return !!warming}, get warmed(){return warmed}, sound, found, setStroll, jump, play, get rig(){return rig}, get body(){return body}, get guide(){return guide}, get mode(){return mode}, sharp, get strong(){return strong}, get walkPos(){return walkPos}, look:(y,p)=>{yaw=y;pitch=p;}, get study(){const s=studies?.active; return s&&{id:s.site.asset.id, lod:s.lod, position:s.position.toArray()};}, camera, keys, day, setLook, get shown(){return shown}, get land(){return land?.stats}, get aerial(){return aerial?.stats}};
 // L70: the open world (twin/world) loads after the map is up; without it everything above works as before.
 const worldUp=import('./world/index.mjs').then(m=>m.openWorld({THREE, scene, camera, renderer, S, M, T, day, visitor, still, compact:light, phone:mobile, size:[TR.width,TR.height], arrival:ARRIVAL, meshAt, groundAt:(x,y)=>groundAt(x,y,rides()), blocked:(x,y)=>blocked(x,y) || rides() && (!!groundAt(x,y).on || bench.deck(x,y) && !bench.deck(walkPos.x,walkPos.y)), trunk, onRanch:(x,y)=>ranchHas(L,x,y), LAYERS, LMAP, L, poly, line, dot, redrawOverlay, say, esc, play, fly, resetInput, startWalk, setMode:m=>menu&&m==='fly'?menu.toMap():setMode(m), applyScenario, flyTo, enterBuilding, exitBuilding, ownInside, fromAbove:()=>mode==='fly'||!!menu?.sky, fromAbove:()=>mode==='fly'||!!menu?.sky, inspectBuilding, inspectSite, placed, concepts, conceptsReady, drape:drapeImg,
-  mode:()=>mode, scenario:()=>scenIdx, inside:()=>inside, yaw:()=>yaw, setYaw:v=>{yaw=syaw=v;}, atDoor:id=>{ const b=placed.find(b=>b.id===id); return b?.front?.at ? beside(b,[b.front.at,-b.d/2,0,-1],3) : null; }, walkPos:()=>walkPos, setPos:(x,y,z)=>{walkPos.x=x;walkPos.y=y;walkPos.z=z;}, pose:p=>pose(p), input:dt=>play.frame(performance.now(),dt), leaveInside:()=>exitBuilding(true), under:()=>M(fly.target.x,fly.target.z), studying:()=>!!studySession,
+  mode:()=>mode, scenario:()=>scenIdx, inside:()=>inside, yaw:()=>yaw, setYaw:v=>{yaw=syaw=v;}, atDoor:id=>{ const b=placed.find(b=>b.id===id); return b?.front?.at ? beside(b,[b.front.at,-b.d/2,0,-1],3) : null; }, walkPos:()=>walkPos, setPos:(x,y,z)=>{walkPos.x=x;walkPos.y=y;walkPos.z=z;}, pose:p=>pose(p), input:dt=>{ const a=play.frame(performance.now(),dt); firing=a.fire && rig.mode!=='fly'; return a; }, rig, floor:(x,z)=>sceneFloor(x,z), solid:(x,y,z)=>camSolid(x,y,z), leafy:(x,y,z)=>leafy(x,y,z), leaveInside:()=>exitBuilding(true), under:()=>M(fly.target.x,fly.target.z), studying:()=>!!studySession,
   get sitesOff(){return sitesOff;}, set sitesOff(v){sitesOff=v;}, cutFlight:()=>{flyAnim=null;}})).then(w=>{ world=w; window.__twin.world=w; return import('./world/horses.mjs'); }).then(m=>{   // horses that wait on the land of the Vision
-  horses=window.__twin.horses=m.createHorses({S, groundAt:(x,y)=>groundAt(x,y,true).z, travel:()=>world.travel, touch:()=>day.touch(), make:()=>{ const o=world.travel.horse(); o.name='horse'; scene.add(o); return o; }, prepare:o=>{ day.adoptAll(o); return readyPerson(o); }}); }).catch(e=>console.warn('open world:',e.message));
+  horses=window.__twin.horses=m.createHorses({S, groundAt:(x,y)=>groundAt(x,y,true).z, travel:()=>world.travel, touch:()=>day.touch(), extra:welcome.mine?[m.STALLION]:[], make:h=>{ const o=world.travel.horse(h); o.name='horse'; scene.add(o); return o; }, prepare:o=>{ day.adoptAll(o); return readyPerson(o); }}); }).catch(e=>console.warn('open world:',e.message));
 // ------------------------------------------------------------------ the new menu: everything it may read and do (menu-map.mjs says what it makes of it)
 void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_KEY}]=await Promise.all([import('./world/router.mjs'),import('./living-earth.mjs')]); let movers=new Map();
-  const cam=id=>{ if (world?.travel.kind || inside) return; const {drop}=cycleCamera(rig,id); if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } };
+  const cam=id=>{ if (inside) return; const {drop}=cycleCamera(rig,id); if (drop && !world?.travel.kind){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } };
   const at=(x,y)=>{ const q=renderer.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x-q.left)/q.width*2-1, -(y-q.top)/q.height*2+1), camera); };
   const eyeBack=()=>{ camera.near=mode==='fly'?1:.1; camera.fov=fovNow; camera.updateProjectionMatrix(); snapRig(rig); day.touch(); };
   up.attach({THREE, renderer, scene, camera, day, visitor, T, S, M, hAt, meshAt, start:ARRIVAL, size:[TR.width,TR.height], LAYERS, LMAP, VEG, SLOPE_KEY, routeSteps, routeCautions, found, say, recordOf, thumbOf, shortName, nameOf, ownInside, enterHere, callPerson, places:PLACES,
@@ -1956,15 +1962,15 @@ void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_K
     setFloor:toFloor, roomAt:b=>{ if (!b.plan||b.round) return null; const [u,v]=local(b,walkPos.x,walkPos.y); return b.plan[floorN]?.rooms.find(q=>u>q.u0&&u<q.u1&&v>q.v0&&v<q.v1)?.name; },
     pickAt:(x,y)=>{ at(x,y); studying=true; try{ pick(); }finally{ studying=false; } }, whatAt:(x,y)=>{ at(x,y); const got=catching={}; try{ pick(); }finally{ catching=null; } return got; },
     settings:q=>{ TUNE.lookMouse=.0022*q.look; TUNE.lookDrag=.005*q.look; TUNE.lookPad=2.4*q.look; TUNE.lookUp=q.invert?-1:1; $('study-quality').value=q.quality; sound.setLevels(...q.sound); },
-    setCamera:cam, bind:k=>{ const taken=new Set(Object.values(k)), rest=(a,d)=>PLAY_KEYS[a].slice(d).filter(c=>!taken.has(c)); for (const a of ['forward','back','left','right','jump','camera','use']) BIND[a]=[k[a],...rest(a,1)]; BIND.sprint=k.sprint==='ShiftLeft'?['ShiftLeft','ShiftRight']:[k.sprint]; BIND.up=[k.use]; for (const a of ['dash','crouch','down']) BIND[a]=rest(a,0); },
+    setCamera:cam, bind:k=>{ const taken=new Set(Object.values(k)), rest=(a,d)=>PLAY_KEYS[a].slice(d).filter(c=>!taken.has(c)); for (const a of ['forward','back','left','right','jump','camera','use']) BIND[a]=[k[a],...rest(a,1)]; BIND.sprint=k.sprint==='ShiftLeft'?['ShiftLeft','ShiftRight']:[k.sprint]; BIND.up=[k.use]; for (const a of ['dash','crouch','down','fire']) BIND[a]=rest(a,0); },
     thumb:(el,a)=>play.button(el,a,{toggle:a==='sprint'}), pause:on=>{ resetInput(); play.enabled=!on&&mode!=='fly'; if (on&&noteMode===false) renderer.domElement.style.cursor=''; }, enterSky:()=>{ clearDoor(); day.touch(); }, leaveSky:eyeBack, leaveStage:eyeBack,
     stamp:()=>touches+'|'+shown+'|'+scenIdx, idle:()=>pose(gait(0,0)), lightSide:()=>{ const v=day.shared.sunDir.value; return Math.atan2(v.x,v.z)+.95; },
     hideTags:()=>{ const list=[...placed.map(b=>b.model?.tag), ...concepts.list.map(b=>b.tag), ...PORTALS.map(p=>p.tag), burst].filter(o=>o&&o.visible); for (const o of list) o.visible=false; return ()=>{ for (const o of list) o.visible=true; }; },
-    get ownLook(){ return ownPerson&&{worn:visitor.userData.person==='partner', moves:welcome.moves||[], wear:async()=>{ wearPerson(ownPerson); return true; }}; },
+    get ownLook(){ return ownPerson&&{worn:visitor.userData.person==='partner', moves:welcome.moves||[], armed:welcome.armed, wear:async()=>{ wearPerson(ownPerson); return true; }}; },
     setCharacter:async({body,outfit})=>{ const card={v:1, body, colors:myCard?.colors??{skin:'#b97a57',hair:'#33251d',outfit:'#176b5b',eyes:'#493525'}, outfit, items:myCard?.items??[]}, me=visitorModel(card);
       try{ const person=me&&await import('./visitor-person.mjs').then(m=>m.loadPerson(THREE,me.id,me.colors)).then(readyPerson); personAsked=true; myCard=card; try{ localStorage.setItem('bmr-character-v1',JSON.stringify(card)); }catch(e){} wearPerson(person||null); return true; }catch(e){ console.warn('look:',e.message); return false; } },
     moves:async()=>{ const p=visitor.userData.other; if (!p) return null; if (!movers.has(p)) movers.set(p, import('./moves.mjs').then(m=>m.createMoves(THREE, p, /ananya|feminine/.test(p.userData.body)?'lemurian-linen-feminine':'lemurian-linen-masculine'))); return movers.get(p); }});
-  { const hud=up.game.hud; up.game.hud=()=>{ const h=hud(); if (!h.act && horses?.near && mode!=='fly') h.act={icon:'horse', name:'Ride', run:()=>horses.ride()}; return h; }; }
+  { const hud=up.game.hud; up.game.hud=()=>{ const h=hud(); if (!h.act && horses?.near && mode!=='fly') h.act={icon:'horse', name:'Ride', run:()=>horses.ride()}; if (!welcome.armed) (h.idle??=[]).push('fire'); return h; }; }
   menu=up; window.__twin.menu=up; if (WALKING && mode==='fly'){ up.land(); const id=mapParams.get('place'); if (id && !up.again) up.there=Promise.race([worldUp.then(()=>world.arrive(id)), new Promise(r=>setTimeout(r,20000))]).catch(()=>{}); } if (shownFirst) up.ready(); const last=askedEarly.pop(); if (last) last(up); else if (mode!=='fly') up.walk();   // back out of a portal, or straight into a building: you stand there, without the start
 }).catch(e=>console.warn('menu:',e.message));
 }

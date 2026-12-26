@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { TUNE, createMover, stepMover, dropBy, createRig, cycleCamera, stepRig, feel, MODES, moveFrom, doubleTap, createInput, radial } from '../twin/play/index.mjs';
+import { TUNE, createMover, stepMover, dropBy, createRig, cycleCamera, stepRig, feel, MODES, moveFrom, doubleTap, createInput, radial, forward, pitchSpan } from '../twin/play/index.mjs';
 
 const idle = { amount: 0 };
 const run = (m, inp, s, dt = 1 / 60) => { const ev = []; for (let t = 0; t < s; t += dt) ev.push(...stepMover(m, inp, dt).events); return ev; };
@@ -137,4 +137,22 @@ test('the phone Sprint button toggles, so one thumb steers while it runs', () =>
   const tap = () => ls.pointerdown({ preventDefault() {}, stopPropagation() {} });
   tap(); assert.equal(play.frame(0, 1 / 60).sprint, true); assert.equal(play.frame(16, 1 / 60).sprint, true); assert.equal(el.attrs['aria-pressed'], 'true');
   tap(); assert.equal(play.frame(32, 1 / 60).sprint, false); assert.equal(el.attrs['aria-pressed'], 'false');
+});
+
+test('from above and around you the look turns and tilts the view, nothing turns by itself, and forward leads away from the camera', () => {
+  for (const mode of ['bird', 'orbit']) {
+    const at = (yaw, pitch, zoom = 0) => { const r = createRig(mode); for (let i = 0; i < 90; i++) stepRig(r, { ...ctx(), yaw, pitch, zoom: i ? 0 : zoom }, 1 / 60); return r.pos; };
+    const [low, top] = pitchSpan(mode), a = at(0, 0), tall = p => p[1] / Math.hypot(p[0], p[2]), long = Math.hypot(...a);
+    const r = createRig(mode); for (let i = 0; i < 300; i++) stepRig(r, ctx(), 1 / 60); r.pos.forEach((v, i) => assert.ok(Math.abs(v - a[i]) < 1e-6, `${mode} moved by itself`));
+    assert.ok(tall(at(0, low)) > 8, `${mode} looks straight down`); assert.ok(tall(at(0, top)) < .5, `${mode} looks along the land`); assert.ok(at(0, top)[1] > 0);
+    const q = at(.9, 0), f = forward(.9, 0); assert.ok((-q[0] * f[0] - q[2] * f[2]) / Math.hypot(q[0], q[2]) > .999, `${mode}: forward is away from the camera`);
+    assert.ok(Math.hypot(...at(0, 0, 5)) > long * 1.3); assert.ok(Math.hypot(...at(0, 0, -5)) < long * .8);
+  }
+});
+
+test('free fly is quick, much quicker with Sprint, glides to a stop, and only a real flight sets the walker down elsewhere', () => {
+  const run = fast => { const r = createRig('fly'); r.pos = [0, 60, 0]; for (let i = 0; i < 60; i++) stepRig(r, { ...ctx(), move: { f: 1, fast } }, 1 / 60); const z = r.pos[2]; for (let i = 0; i < 60; i++) stepRig(r, { ...ctx(), move: { f: 1, fast } }, 1 / 60); return [z - r.pos[2], r]; };
+  const [slow] = run(false), [fast, r] = run(true); assert.ok(slow > 20 && slow < 60, `${slow} m/s`); assert.ok(fast > slow * 3 && fast < 200, `${fast} m/s`);
+  const z = r.pos[2]; for (let i = 0; i < 120; i++) stepRig(r, ctx(), 1 / 60); assert.ok(r.pos[2] < z); const rest = r.pos[2]; stepRig(r, ctx(), 1 / 60); assert.ok(Math.abs(r.pos[2] - rest) < .01);
+  const pass = createRig(); stepRig(pass, ctx(), 1 / 60); cycleCamera(pass, 'fly'); stepRig(pass, ctx(), 1 / 60); assert.equal(cycleCamera(pass, 'third').drop, null);
 });
