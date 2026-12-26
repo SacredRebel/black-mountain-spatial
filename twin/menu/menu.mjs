@@ -13,11 +13,14 @@
 //   at(id), names()                 screen points for the card's golden line and for the names on the land (part map only)
 //   drag(part,dx,dy), wheel(part,d), tap(part,x,y)   the land under the menu
 //   views, view(), setView(i)       the camera views while walking
-//   hud()                           {goal, heading, marks, act, extra, sheet} read a few times a second while walking; without heading no compass,
+//   hud()                           {goal, heading, marks, act, extra, sheet, card} read a few times a second while walking; without heading no compass,
 //                                   without views no View button, mini:false leaves the round map out; refit() after these change
 //   dialog()                        true while a window of the game itself is open over the world: the menu then leaves the keys alone
 //   opened(on)                      the game pauses its own input while the menu is open
 //   still, slow                     less motion; a computer that draws slowly gets no dust
+//   wear                            a world's own colours and letters, read by refit(): {gold, ink, dim, deep, glass, lift, on} as '#rrggbb'
+//                                   (line and mark, letters, quiet letters, darkest ground, panel, lighter ground, letters on gold), serif, sans, round
+//   ownPages, own(part, tab, id)    a world with menu pages of its own opens them and says true: the menu's page then stays closed
 //   keys, padName?                  see keys.mjs
 // }
 import {I, ic} from './icons.mjs';
@@ -109,7 +112,9 @@ export async function createMenu({host, game, style = new URL('./menu.css', impo
   const near = () => { if (!phone()) $('.list [aria-selected=true]')?.scrollIntoView({block:'nearest', inline:'center'}); };
 
   // ---- moving about ---------------------------------------------------------------------------------------------------------------------
+  const own = (...to) => begun && !!game.own?.(...to);
   function show(part, tab, id){
+    if (part !== 'none' && part !== 'hud' && own(part, tab, id)) return;
     if (part === 'none' || part === S && (!tab || tab === tabOf[S]) && id === undefined) { if (part !== 'none') return; }
     root.classList.remove('tall'); drop(); const was = S, open = part !== 'hud' && part !== 'none', wasOpen = S !== 'hud' && S !== 'none'; hear = null; S = part; if (tab) tabOf[S] = tab; if (id !== undefined) idOf[sheet()] = id; if (S === 'hud') begun = true;
     root.dataset.s = S; root.dataset.open = open; $('#hud').inert = S !== 'hud'; if (open !== wasOpen) { game.opened?.(open); hush(open); }
@@ -144,6 +149,7 @@ ${!game.views?.length ? '' : `<div class="views" role="group" aria-label="Camera
   function hudTick(all){ if (S !== 'hud') return; if (all) shown = {}; const h = game.hud?.() || {}, g = h.goal;
     set('goal', g ? g.icon+g.name+g.line : '', () => { const b = $('.goal'); b.hidden = !g; if (g){ $('.gic').innerHTML = ic(g.icon); $('h3', b).textContent = g.name; $('p', b).textContent = (g.line || '').replace(/(\d) (k?m)\b/g, '$1\u00a0$2'); b.setAttribute('aria-label', `${g.name}. ${g.line || ''}. Open your journey`); } });
     set('sheet', !!h.sheet, () => root.classList.toggle('sheet', !!h.sheet));   // a page to read lies underneath, not a land: no shade over it, and nothing to rest from
+    set('aside', !!h.card, () => root.classList.toggle('aside', !!h.card));   // a card of the world's own is open: on a phone the small buttons step aside for it
     set('band', h.heading == null, () => { $('.compass').hidden = h.heading == null; }); const hd = Math.round((h.heading || 0)*.5)*2; set('compass', hd+(h.marks || []).map(m => m.icon+Math.round(m.at/2)).join(), () => compass(hd, h.marks));
     const a = h.act; /* without a `run` it only tells: no key, nothing to press */ set('act', a ? a.name+by+label('use')+!a.run : '', () => { const b = $('.prompt'); b.hidden = !a; b.disabled = !a?.run; if (a) b.innerHTML = `${a.run ? key('use') : ''}${ic(a.icon || 'worlds')}${esc(a.name)}`; });
     // what the thumb buttons do now: lit while it lasts, another name on a horse, gone where it would do nothing
@@ -214,7 +220,7 @@ ${!game.views?.length ? '' : `<div class="views" role="group" aria-label="Camera
     if (typing(e) && e.target !== host && !host.contains(e.target)) return;   // a form of the game's own, not the menu's
     if (typing(e)){ if (c === 'Escape'){ swallow(e); e.composedPath()[0].blur(); root.focus({preventScroll:true}); } else { if (c === 'Enter' && shadow.contains(e.composedPath()[0])){ swallow(e); enter(); } else if (/^Arrow(Up|Down)$/.test(c) && e.composedPath()[0].type === 'search'){ swallow(e); step(c === 'ArrowDown' ? 1 : -1); } if (S !== 'hud') e.stopImmediatePropagation(); } return; }
     if (e.ctrlKey || e.metaKey || e.altKey || S === 'hud' && game.dialog?.()) return; const k = game.keys();
-    if (S === 'hud'){ if (c === k.menu){ swallow(e); return show(parts()[0]); } if (c === 'Escape'){ if (game.escape?.()) return swallow(e); swallow(e); return show(parts()[0]); } if (c === k.rest){ swallow(e); if (!e.repeat) show('circle'); return; } if (c === k.camera && (game.views || []).length && !game.ownCamera?.()){ swallow(e); if (!e.repeat) look((game.view?.() ?? 0)+1); return; } if (c === k.use && shown.a?.run){ swallow(e); if (!e.repeat) shown.a.run(); } return; }
+    if (S === 'hud'){ if (c === k.menu){ swallow(e); return show(parts()[0]); } if (c === 'Escape'){ if (game.escape?.()) return swallow(e); swallow(e); return show(parts()[0]); } if (c === k.rest && !root.classList.contains('own')){ swallow(e); if (!e.repeat) show('circle'); return; } if (c === k.camera && (game.views || []).length && !game.ownCamera?.()){ swallow(e); if (!e.repeat) look((game.view?.() ?? 0)+1); return; } if (c === k.use && shown.a?.run){ swallow(e); if (!e.repeat) shown.a.run(); } return; }
     const range = e.composedPath()[0]?.type === 'range', onButton = e.composedPath()[0]?.matches?.('button,a,summary');
     if (c === 'Escape'){ swallow(e); return back(); } if (c === 'Tab') return void e.stopImmediatePropagation();
     if (c === 'PageDown' || c === 'PageUp'){ swallow(e); return read(c === 'PageDown' ? innerHeight*.45 : -innerHeight*.45); }
@@ -246,7 +252,8 @@ ${!game.views?.length ? '' : `<div class="views" role="group" aria-label="Camera
   function comfort({calm = false, strong = false, text = 1} = {}){ root.classList.toggle('calm', calm); root.classList.toggle('strong', strong); root.style.setProperty('--tz', text); }
 
   /** What stays on the screen, built again: a game with several worlds has other views and thumbs in each. */
-  const refit = () => { $('#hud').innerHTML = hudHTML(); shown = {}; game.thumbsReady?.($$('.thumbs [data-thumb]'), $('.mini .p')); if (S === 'hud') hudTick(true); };
+  function wear(w){ const c = h => /^#[0-9a-f]{6}$/i.test(h) ? [1, 3, 5].map(i => parseInt(h.slice(i, i+2), 16)).join(', ') : ''; for (const k of ['gold', 'ink', 'dim', 'deep', 'glass', 'lift', 'on']) host.style.setProperty('--c-'+k, c(w?.[k])); for (const k of ['serif', 'sans', 'round']) host.style.setProperty('--w-'+k, w?.[k] || ''); }   // an empty value takes the property away again
+  const refit = () => { wear(game.wear); root.classList.toggle('own', !!game.ownPages); $('#hud').innerHTML = hudHTML(); shown = {}; game.thumbsReady?.($$('.thumbs [data-thumb]'), $('.mini .p')); if (S === 'hud') hudTick(true); };
   await ready; root.style.visibility = ''; refit(); $('#hud').inert = true;
   return {show, back, draw, values, refit, tick, arrive, say, busy, portal, won, talk, comfort, look, pick, closeOver, get part(){ return S; }, get tab(){ return tabOf[S]; }, get chosen(){ return idOf[sheet()]; }, get open(){ return S !== 'hud' && S !== 'none'; }, get begun(){ return begun; }, set begun(v){ begun = v; }, get over(){ return !!over || !!$('.gate'); }, by:() => by, root, hud:() => hudTick(true), stop(){ clearInterval(pads); host.remove(); }};
 }

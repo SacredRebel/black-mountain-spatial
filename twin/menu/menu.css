@@ -1,15 +1,17 @@
 /* The look of the one game menu: taken over from docs/tasks/game-menu/style.css (playground-app), approved 23 December 2026.
    It lives inside the menu's own shadow root, so nothing of a page reaches in and nothing reaches out.
-   Shared with Lemuria Worlds: twin/menu here and app/src/menu there are the same files, checked by their fingerprints. */
+   Shared with Lemuria Worlds: twin/menu here and app/src/menu there are the same files, checked by their fingerprints.
+   A world may hand over its own colours and letters (game.wear in menu.mjs): they come in as --c-* (red, green, blue) and --w-*.
+   Without them every value is the one written beside it, Lemuria's own. */
 :host {
-  --ink: #f8f2e2;
-  --dim: #c9d4c9;
-  --gold: #ecd08f;
-  --deep: #081c1a;
-  --glass: rgba(8, 29, 27, 0.84);
-  --line: rgba(236, 208, 143, 0.34);
-  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
-  --sans: Manrope, 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+  --ink: rgb(var(--c-ink, 248, 242, 226));
+  --dim: rgb(var(--c-dim, 201, 212, 201));
+  --gold: rgb(var(--c-gold, 236, 208, 143));
+  --deep: rgb(var(--c-deep, 8, 28, 26));
+  --glass: rgba(var(--c-glass, 8, 29, 27), 0.84);
+  --line: rgba(var(--c-gold, 236, 208, 143), 0.34);
+  --serif: var(--w-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', serif);
+  --sans: var(--w-sans, Manrope, 'Manrope Variable', 'Segoe UI', system-ui, sans-serif);
   --ease: cubic-bezier(0.2, 0.8, 0.25, 1);
 }
 * {
@@ -113,28 +115,28 @@ svg {
 }
 .sh.l {
   background:
-    linear-gradient(90deg, rgba(6, 24, 22, 0.95), rgba(6, 24, 22, 0.8) 27%, rgba(6, 24, 22, 0.16) 52%, transparent 70%),
-    linear-gradient(0deg, rgba(6, 24, 22, 0.85), transparent 20%),
-    linear-gradient(180deg, rgba(6, 24, 22, 0.9), rgba(6, 24, 22, 0.45) 12%, transparent 24%);
+    linear-gradient(90deg, rgba(var(--c-deep, 6, 24, 22), 0.95), rgba(var(--c-deep, 6, 24, 22), 0.8) 27%, rgba(var(--c-deep, 6, 24, 22), 0.16) 52%, transparent 70%),
+    linear-gradient(0deg, rgba(var(--c-deep, 6, 24, 22), 0.85), transparent 20%),
+    linear-gradient(180deg, rgba(var(--c-deep, 6, 24, 22), 0.9), rgba(var(--c-deep, 6, 24, 22), 0.45) 12%, transparent 24%);
 }
 .sh.n {
   background:
-    linear-gradient(90deg, rgba(6, 24, 22, 0.96), rgba(6, 24, 22, 0.88) 52%, rgba(6, 24, 22, 0.3) 72%),
-    linear-gradient(180deg, rgba(6, 24, 22, 0.9), transparent 26%);
+    linear-gradient(90deg, rgba(var(--c-deep, 6, 24, 22), 0.96), rgba(var(--c-deep, 6, 24, 22), 0.88) 52%, rgba(var(--c-deep, 6, 24, 22), 0.3) 72%),
+    linear-gradient(180deg, rgba(var(--c-deep, 6, 24, 22), 0.9), transparent 26%);
 }
 .sh.f {
   background:
-    linear-gradient(180deg, rgba(6, 24, 22, 0.9), transparent 26%),
-    radial-gradient(ellipse at 60% 45%, rgba(7, 32, 29, 0.6), rgba(6, 24, 22, 0.95));
+    linear-gradient(180deg, rgba(var(--c-deep, 6, 24, 22), 0.9), transparent 26%),
+    radial-gradient(ellipse at 60% 45%, rgba(var(--c-deep, 7, 32, 29), 0.6), rgba(var(--c-deep, 6, 24, 22), 0.95));
 }
 .sh.h {
-  background: linear-gradient(0deg, rgba(6, 24, 22, 0.5), transparent 24%), linear-gradient(180deg, rgba(6, 24, 22, 0.6), transparent 24%);
+  background: linear-gradient(0deg, rgba(var(--c-deep, 6, 24, 22), 0.5), transparent 24%), linear-gradient(180deg, rgba(var(--c-deep, 6, 24, 22), 0.6), transparent 24%);
 }
 .sh.c {
   background:
-    linear-gradient(0deg, rgba(6, 24, 22, 0.88), transparent 26%),
-    linear-gradient(118deg, rgba(6, 24, 22, 0.9), rgba(6, 24, 22, 0.3) 26%, transparent 42%),
-    linear-gradient(270deg, rgba(6, 24, 22, 0.55), transparent 45%);
+    linear-gradient(0deg, rgba(var(--c-deep, 6, 24, 22), 0.88), transparent 26%),
+    linear-gradient(118deg, rgba(var(--c-deep, 6, 24, 22), 0.9), rgba(var(--c-deep, 6, 24, 22), 0.3) 26%, transparent 42%),
+    linear-gradient(270deg, rgba(var(--c-deep, 6, 24, 22), 0.55), transparent 45%);
 }
 #dust {
   position: fixed;
@@ -232,7 +234,7 @@ svg {
   min-width: 28px;
   height: 28px;
   padding: 0 8px;
-  border: 1px solid rgba(248, 242, 226, 0.6);
+  border: 1px solid rgba(var(--c-ink, 248, 242, 226), 0.6);
   border-radius: 7px;
   font: 700 13px/1 var(--sans);
   background: var(--glass);
@@ -405,17 +407,17 @@ svg {
   border-radius: 50%;
   object-fit: cover;
   display: block;
-  background: radial-gradient(circle, #5a7768, #123631);
+  background: radial-gradient(circle, rgb(var(--c-lift, 90, 119, 104)), rgb(var(--c-lift, 18, 54, 49)));
 }
 .row[aria-selected='true'] .face {
-  border-color: #112b27;
+  border-color: rgb(var(--c-on, 17, 43, 39));
 }
 .row:before {
   content: '';
   position: absolute;
   inset: 3px 0;
   z-index: -1;
-  background: linear-gradient(90deg, #efd592, rgba(233, 200, 130, 0.93) 72%, transparent);
+  background: linear-gradient(90deg, rgb(var(--c-gold, 239, 213, 146)), rgba(var(--c-gold, 233, 200, 130), 0.93) 72%, transparent);
   clip-path: polygon(0 8%, 1.5% 0, 38% 2%, 99% 0, 95% 60%, 97% 100%, 40% 98%, 1% 100%, 0 88%);
   opacity: 0;
   transform: scaleX(0.5);
@@ -431,20 +433,20 @@ svg {
 }
 .row[aria-selected='true'] {
   padding-left: 20px;
-  color: #112b27;
+  color: rgb(var(--c-on, 17, 43, 39));
 }
 .row[aria-selected='true']:before {
   opacity: 1;
   transform: none;
 }
 .row[aria-selected='true'] small {
-  color: #29443d;
+  color: rgb(var(--c-on, 41, 68, 61));
 }
 .row[aria-selected='true'] .hex {
-  color: #112b27;
+  color: rgb(var(--c-on, 17, 43, 39));
 }
 .row[aria-selected='true'] .hex:before {
-  background: #112b27;
+  background: rgb(var(--c-on, 17, 43, 39));
   opacity: 0.75;
 }
 .frame {
@@ -487,7 +489,7 @@ svg {
   gap: 10px;
   min-height: 46px;
   padding: 0 18px;
-  border-radius: 4px;
+  border-radius: var(--w-round, 4px);
   border: 1px solid var(--line);
   font-weight: 700;
   background: var(--glass);
@@ -502,7 +504,7 @@ svg {
 }
 .btn.g {
   background: var(--gold);
-  color: #112b27;
+  color: rgb(var(--c-on, 17, 43, 39));
 }
 .btn:active {
   transform: scale(0.97);
@@ -551,9 +553,9 @@ svg {
   inset: 21px 11px 11px;
   border-radius: 50% 50% 5px 5px/27.4% 27.4% 2% 2%;
   background:
-    linear-gradient(0deg, #0a2724 34%, rgba(10, 39, 36, 0.55) 47%, transparent 62%),
+    linear-gradient(0deg, rgb(var(--c-glass, 10, 39, 36)) 34%, rgba(var(--c-glass, 10, 39, 36), 0.55) 47%, transparent 62%),
     var(--p) 50% 0 / auto 72% no-repeat,
-    #0a2724;
+    rgb(var(--c-glass, 10, 39, 36));
   overflow: hidden;
   transition: filter 0.3s;
 }
@@ -578,7 +580,7 @@ svg {
 .sign .plate {
   position: absolute;
   inset: 0;
-  fill: #0a2724;
+  fill: rgb(var(--c-glass, 10, 39, 36));
   stroke: var(--gold);
   width: 100%;
   height: 100%;
@@ -608,11 +610,11 @@ svg {
   stroke-width: 1.1;
   color: var(--gold);
   border-radius: 50%;
-  background: #0a2724;
+  background: rgb(var(--c-glass, 10, 39, 36));
   box-shadow:
     0 0 0 1.5px var(--gold),
-    0 0 0 6px #0a2724,
-    0 0 0 7px rgba(236, 208, 143, 0.5);
+    0 0 0 6px rgb(var(--c-glass, 10, 39, 36)),
+    0 0 0 7px rgba(var(--c-gold, 236, 208, 143), 0.5);
 }
 .sign b {
   font: 600 34px/1.1 var(--serif);
@@ -637,7 +639,7 @@ svg {
   opacity: 0;
 }
 .sign[aria-selected='true'] {
-  filter: drop-shadow(0 0 26px rgba(236, 208, 143, 0.34));
+  filter: drop-shadow(0 0 26px rgba(var(--c-gold, 236, 208, 143), 0.34));
 }
 .brand {
   position: absolute;
@@ -646,7 +648,7 @@ svg {
 }
 .brand h1 {
   font-size: clamp(58px, 6.6vw, 108px);
-  text-shadow: 0 2px 30px rgba(6, 24, 22, 0.55);
+  text-shadow: 0 2px 30px rgba(var(--c-deep, 6, 24, 22), 0.55);
 }
 .brand p {
   color: var(--gold);
@@ -654,9 +656,9 @@ svg {
   font-weight: 650;
   margin-top: 4px;
   text-shadow:
-    0 1px 2px #061816,
-    0 0 10px rgba(6, 24, 22, 0.9),
-    0 0 22px rgba(6, 24, 22, 0.8);
+    0 1px 2px rgb(var(--c-deep, 6, 24, 22)),
+    0 0 10px rgba(var(--c-deep, 6, 24, 22), 0.9),
+    0 0 22px rgba(var(--c-deep, 6, 24, 22), 0.8);
 }
 .brand h1 span {
   display: inline-block;
@@ -702,7 +704,7 @@ svg {
   width: 13px;
   height: 13px;
   border: 1.6px solid var(--gold);
-  background: rgba(8, 29, 27, 0.85);
+  background: rgba(var(--c-glass, 8, 29, 27), 0.85);
   transform: rotate(45deg);
   transition: background 0.2s;
 }
@@ -733,7 +735,7 @@ svg {
   bottom: 0;
   width: 1px;
   height: 118px;
-  background: linear-gradient(0deg, var(--gold), rgba(236, 208, 143, 0.35));
+  background: linear-gradient(0deg, var(--gold), rgba(var(--c-gold, 236, 208, 143), 0.35));
   transform-origin: 50% 100%;
   animation: st 0.7s 0.55s var(--ease) both;
 }
@@ -770,7 +772,7 @@ svg {
   width: 150px;
   height: 112px;
   object-fit: cover;
-  background: radial-gradient(circle at 50% 45%, #48695a, #0d2f2b 75%);
+  background: radial-gradient(circle at 50% 45%, rgb(var(--c-lift, 72, 105, 90)), rgb(var(--c-lift, 13, 47, 43)) 75%);
   border: 1px solid var(--line);
   flex: none;
 }
@@ -810,7 +812,7 @@ svg {
 }
 @media (hover: hover) {
   .ways button:hover {
-    background: rgba(236, 208, 143, 0.14);
+    background: rgba(var(--c-gold, 236, 208, 143), 0.14);
   }
 }
 /* journey */
@@ -827,12 +829,12 @@ svg {
   height: auto;
 }
 .wheel .lit {
-  fill: rgba(236, 208, 143, 0.17);
+  fill: rgba(var(--c-gold, 236, 208, 143), 0.17);
   stroke-width: 0.6;
 }
 .wheel text {
   fill: var(--ink);
-  stroke: #0d2a26;
+  stroke: rgb(var(--c-glass, 13, 42, 38));
   stroke-width: 1.5;
   stroke-linejoin: round;
   paint-order: stroke;
@@ -843,8 +845,8 @@ svg {
   opacity: 0.45;
 }
 .wheel .jw {
-  fill: #0a2724;
-  stroke: rgba(236, 208, 143, 0.55);
+  fill: rgb(var(--c-glass, 10, 39, 36));
+  stroke: rgba(var(--c-gold, 236, 208, 143), 0.55);
   stroke-width: 0.35;
 }
 .wheel .jw,
@@ -869,10 +871,10 @@ svg {
   stroke-width: 1.5;
 }
 .wheel .got .gl * {
-  stroke: #112b27;
+  stroke: rgb(var(--c-on, 17, 43, 39));
 }
 .wheel .yet text {
-  fill: #a9bbb1;
+  fill: rgb(var(--c-dim, 169, 187, 177));
 }
 .wheel .yet .gl {
   opacity: 0.65;
@@ -938,7 +940,7 @@ svg {
   inset: 0;
   overflow: hidden;
   border-radius: 165px 165px 4px 4px;
-  background: radial-gradient(circle at 50% 34%, var(--c), #1b2340 62%, #081c1a);
+  background: radial-gradient(circle at 50% 34%, var(--c), #1b2340 62%, rgb(var(--c-deep, 8, 28, 26)));
 }
 .door img {
   position: absolute;
@@ -984,7 +986,7 @@ svg {
   inset: auto 0 0;
   padding: 70px 18px 20px;
   text-align: center;
-  background: linear-gradient(0deg, rgba(6, 24, 22, 0.94) 45%, transparent);
+  background: linear-gradient(0deg, rgba(var(--c-deep, 6, 24, 22), 0.94) 45%, transparent);
 }
 .door b {
   display: block;
@@ -1023,7 +1025,7 @@ svg {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, #0f3a35, #04100f 70%);
+  background: radial-gradient(circle, rgb(var(--c-lift, 15, 58, 53)), rgb(var(--c-deep, 4, 16, 15)) 70%);
 }
 .gate .gi {
   position: absolute;
@@ -1169,7 +1171,7 @@ svg {
   align-content: center;
   gap: 14px;
   text-align: center;
-  background: radial-gradient(circle, rgba(8, 34, 31, 0.86), rgba(4, 16, 15, 0.95));
+  background: radial-gradient(circle, rgba(var(--c-glass, 8, 34, 31), 0.86), rgba(var(--c-deep, 4, 16, 15), 0.95));
   animation: gf 0.3s both;
 }
 .won svg.geo {
@@ -1182,7 +1184,7 @@ svg {
   stroke: none;
 }
 .won .gl * {
-  stroke: #112b27;
+  stroke: rgb(var(--c-on, 17, 43, 39));
   stroke-width: 1.4;
 }
 .won .jw,
@@ -1216,14 +1218,14 @@ svg {
   opacity: 0.38;
 }
 .medal .jw {
-  fill: #0a2724;
+  fill: rgb(var(--c-glass, 10, 39, 36));
   stroke-width: 0.7;
 }
 .medal .on {
   fill: var(--gold);
 }
 .medal .no {
-  fill: #0a2724;
+  fill: rgb(var(--c-glass, 10, 39, 36));
   opacity: 0.75;
 }
 .medal .jw,
@@ -1308,7 +1310,7 @@ svg {
   left: 50%;
   bottom: 36px;
   padding: 8px 14px;
-  border-radius: 4px;
+  border-radius: var(--w-round, 4px);
   background: var(--glass);
   transform: translateX(-50%);
   display: flex;
@@ -1328,7 +1330,7 @@ button.goal {
 }
 button.key.wait {
   background: var(--gold);
-  color: #112b27;
+  color: rgb(var(--c-on, 17, 43, 39));
 }
 button.key {
   justify-self: center;
@@ -1340,9 +1342,9 @@ button.key {
   margin: 18px 0 0;
 }
 .strong {
-  --glass: rgba(4, 16, 15, 0.98);
-  --dim: #eef3ec;
-  --line: rgba(236, 208, 143, 0.75);
+  --glass: rgba(var(--c-deep, 4, 16, 15), 0.98);
+  --dim: rgb(var(--c-ink, 238, 243, 236));
+  --line: rgba(var(--c-gold, 236, 208, 143), 0.75);
 }
 .list,
 .tale,
@@ -1378,7 +1380,7 @@ button.key {
   align-items: center;
   min-height: 56px;
   animation: in 0.24s calc(min(var(--n), 8) * 20ms) var(--ease) both;
-  border-bottom: 1px solid rgba(236, 208, 143, 0.14);
+  border-bottom: 1px solid rgba(var(--c-gold, 236, 208, 143), 0.14);
   transition: background 0.25s;
 }
 .opt .ic {
@@ -1390,7 +1392,7 @@ button.key {
 @media (hover: hover) {
   .opt:hover,
   .opt:focus-within {
-    background: linear-gradient(90deg, rgba(236, 208, 143, 0.2), transparent);
+    background: linear-gradient(90deg, rgba(var(--c-gold, 236, 208, 143), 0.2), transparent);
   }
 }
 .pick {
@@ -1417,7 +1419,7 @@ button.key {
   width: 220px;
   margin: 0 15px;
   height: 30px;
-  background: linear-gradient(90deg, var(--gold) var(--v), rgba(248, 242, 226, 0.28) 0) center/100% 2px no-repeat;
+  background: linear-gradient(90deg, var(--gold) var(--v), rgba(var(--c-ink, 248, 242, 226), 0.28) 0) center/100% 2px no-repeat;
 }
 .opt input::-webkit-slider-thumb {
   appearance: none;
@@ -1426,7 +1428,7 @@ button.key {
   background: var(--gold);
   transform: rotate(45deg);
   box-shadow:
-    0 0 0 4px rgba(8, 29, 27, 0.9),
+    0 0 0 4px rgba(var(--c-glass, 8, 29, 27), 0.9),
     0 0 0 5px var(--gold);
 }
 .hint {
@@ -1573,7 +1575,7 @@ button.key {
   padding: 0 20px 0 10px;
   background: var(--glass);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--w-round, 4px);
   font-weight: 700;
   text-shadow: none;
   white-space: nowrap;
@@ -1607,8 +1609,12 @@ button.key {
 .sheet .open.two {
   display: none;
 }
+/* a world that opens its own pages brings its own way to them */
+.own .open {
+  display: none;
+}
 .sheet .open {
-  background: #0b2723;
+  background: rgb(var(--c-glass, 11, 39, 35));
 }
 [hidden] {
   display: none !important;
@@ -1645,7 +1651,7 @@ button.key {
   margin-top: 4px;
   padding: 0 20px 0 10px;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--w-round, 4px);
 }
 .views.on button {
   display: flex;
@@ -1698,7 +1704,7 @@ button.key {
     height: calc(68px + env(safe-area-inset-bottom));
     gap: 0;
     justify-content: space-around;
-    background: rgba(6, 24, 22, 0.96);
+    background: rgba(var(--c-deep, 6, 24, 22), 0.96);
     z-index: 4;
   }
   #top:after {
@@ -1842,14 +1848,14 @@ button.key {
   .sh.l,
   .sh.c {
     background:
-      linear-gradient(0deg, rgba(6, 24, 22, 0.97) 45%, rgba(6, 24, 22, 0.25) 58%, transparent 70%),
-      linear-gradient(180deg, rgba(6, 24, 22, 0.6), transparent 22%);
+      linear-gradient(0deg, rgba(var(--c-deep, 6, 24, 22), 0.97) 45%, rgba(var(--c-deep, 6, 24, 22), 0.25) 58%, transparent 70%),
+      linear-gradient(180deg, rgba(var(--c-deep, 6, 24, 22), 0.6), transparent 22%);
   }
   .s.low {
     top: 47%;
   }
   .sh.n {
-    background: linear-gradient(180deg, rgba(6, 24, 22, 0.94) 60%, rgba(6, 24, 22, 0.35) 74%);
+    background: linear-gradient(180deg, rgba(var(--c-deep, 6, 24, 22), 0.94) 60%, rgba(var(--c-deep, 6, 24, 22), 0.35) 74%);
   }
   .brand {
     left: 18px;
@@ -2202,7 +2208,7 @@ a {
   text-overflow: ellipsis;
 }
 .which option {
-  background: #0a2724;
+  background: rgb(var(--c-glass, 10, 39, 36));
   color: var(--ink);
 }
 .which .ic {
@@ -2239,10 +2245,10 @@ a {
   background: var(--gold);
 }
 .row[aria-selected='true'] .tick {
-  border-color: #112b27;
+  border-color: rgb(var(--c-on, 17, 43, 39));
 }
 .row[aria-selected='true'] .tick[data-on='true'] {
-  background: #112b27;
+  background: rgb(var(--c-on, 17, 43, 39));
 }
 .two {
   display: flex;
@@ -2257,7 +2263,7 @@ a {
   flex: none;
   color: var(--gold);
   border: 1px solid var(--line);
-  background: radial-gradient(circle at 50% 45%, #48695a, #0d2f2b 75%);
+  background: radial-gradient(circle at 50% 45%, rgb(var(--c-lift, 72, 105, 90)), rgb(var(--c-lift, 13, 47, 43)) 75%);
 }
 .nopic .ic {
   width: 52px;
@@ -2355,7 +2361,7 @@ a.btn {
   color: var(--ink);
 }
 .steps li.now:before {
-  box-shadow: 0 0 0 3px rgba(236, 208, 143, 0.3);
+  box-shadow: 0 0 0 3px rgba(var(--c-gold, 236, 208, 143), 0.3);
 }
 .opt label small {
   display: block;
@@ -2432,7 +2438,7 @@ a.btn {
 }
 .mini .p {
   overflow: hidden;
-  background: #0a2724;
+  background: rgb(var(--c-glass, 10, 39, 36));
 }
 .mini .p canvas {
   width: 100%;
@@ -2466,7 +2472,7 @@ a.btn {
   padding: 9px 18px;
   background: var(--glass);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--w-round, 4px);
   text-align: center;
   font-weight: 600;
   z-index: 7;
@@ -2475,7 +2481,7 @@ a.btn {
   pointer-events: auto;
 }
 .gate .gi:not([style]) {
-  background: radial-gradient(circle, #1c5a50, #0a2724 70%);
+  background: radial-gradient(circle, rgb(var(--c-lift, 28, 90, 80)), rgb(var(--c-glass, 10, 39, 36)) 70%);
 }
 /* something is loading: the ring, drawn as far as it is, and one line */
 .busy {
@@ -2487,7 +2493,7 @@ a.btn {
 .brand .busy {
   color: var(--ink);
   font-size: 15px;
-  text-shadow: 0 1px 8px rgba(6, 24, 22, 0.9);
+  text-shadow: 0 1px 8px rgba(var(--c-deep, 6, 24, 22), 0.9);
 }
 .busy svg {
   width: 44px;
@@ -2513,7 +2519,7 @@ a.btn {
   overflow: auto;
   padding: 96px 8vw 44px;
   z-index: 10; /* above the open page of a phone (9): a question asked from a page is answered there */
-  background: linear-gradient(transparent, rgba(6, 24, 22, 0.78) 34%, rgba(4, 16, 15, 0.96));
+  background: linear-gradient(transparent, rgba(var(--c-deep, 6, 24, 22), 0.78) 34%, rgba(var(--c-deep, 4, 16, 15), 0.96));
 }
 .talk.first {
   animation: tk 0.24s var(--ease) both;
@@ -2694,7 +2700,7 @@ a.btn {
   }
   .thumbs button[aria-pressed='true'] {
     background: var(--gold);
-    color: #112b27;
+    color: rgb(var(--c-on, 17, 43, 39));
   }
   .say {
     top: 30%;
@@ -2721,7 +2727,7 @@ a.btn {
   }
   .thumbs button[aria-pressed='true'] {
     background: var(--gold);
-    color: #112b27;
+    color: rgb(var(--c-on, 17, 43, 39));
   }
 }
 /* a neighbour, standing there: the picture of the real model on its ring */
@@ -2928,7 +2934,7 @@ a.btn {
     padding: 5px 12px;
     text-align: center;
     line-height: 1.3;
-    background: rgba(6, 24, 22, 0.88);
+    background: rgba(var(--c-deep, 6, 24, 22), 0.88);
     z-index: 3;
   }
   [data-s='circle'] #chip {
@@ -3469,7 +3475,7 @@ a.btn {
   }
   :is([data-s='map'], [data-s='character']) #chip:not(:empty) {
     padding-top: 14px;
-    background: linear-gradient(rgba(7, 27, 25, 0), rgba(7, 27, 25, 0.97) 42%);
+    background: linear-gradient(rgba(var(--c-glass, 7, 27, 25), 0), rgba(var(--c-glass, 7, 27, 25), 0.97) 42%);
   }
 
   /* a page */
@@ -3486,7 +3492,7 @@ a.btn {
   .sh.l,
   .sh.n,
   .sh.f {
-    background: rgba(6, 24, 22, 0.93);
+    background: rgba(var(--c-deep, 6, 24, 22), 0.93);
   }
   .s :is(.list, .set) {
     width: auto;
@@ -3507,7 +3513,7 @@ a.btn {
   }
   .s:not(.map, .low) > .sub,
   [data-s='settings'] .sub {
-    background: linear-gradient(#081d1b 82%, transparent);
+    background: linear-gradient(rgb(var(--c-glass, 8, 29, 27)) 82%, transparent);
   }
   .sub button {
     flex: none;
@@ -3524,7 +3530,7 @@ a.btn {
   .sub button[aria-pressed='true'] {
     background: var(--gold);
     border-color: var(--gold);
-    color: #112b27;
+    color: rgb(var(--c-on, 17, 43, 39));
   }
   .two {
     gap: 8px !important;
@@ -3536,9 +3542,9 @@ a.btn {
     gap: 13px;
     margin-bottom: 6px;
     padding: 8px 14px 8px 8px;
-    border: 1px solid rgba(236, 208, 143, 0.16);
+    border: 1px solid rgba(var(--c-gold, 236, 208, 143), 0.16);
     border-radius: 20px;
-    background: rgba(16, 48, 43, 0.62);
+    background: rgba(var(--c-lift, 16, 48, 43), 0.62);
   }
   .row b {
     font-size: 16.5px;
@@ -3553,7 +3559,7 @@ a.btn {
   .row[aria-selected='true'] {
     padding-left: 8px;
     border-color: var(--gold);
-    background: rgba(236, 208, 143, 0.16);
+    background: rgba(var(--c-gold, 236, 208, 143), 0.16);
     color: var(--ink);
   }
   .row[aria-selected='true'] small {
@@ -3608,7 +3614,7 @@ a.btn {
     padding: 0 16px 20px !important;
     border-radius: 26px 26px 0 0;
     border-top: 1px solid var(--line);
-    background: rgba(7, 27, 25, 0.95);
+    background: rgba(var(--c-glass, 7, 27, 25), 0.95);
     transition: top 0.26s var(--ease);
     pointer-events: auto !important;
   }
@@ -3616,7 +3622,7 @@ a.btn {
     top: var(--head);
   }
   [data-s='map'] .sh.l {
-    background: linear-gradient(rgba(6, 24, 22, 0.7), transparent 24%);
+    background: linear-gradient(rgba(var(--c-deep, 6, 24, 22), 0.7), transparent 24%);
   }
   .grow {
     display: grid;
@@ -3650,15 +3656,15 @@ a.btn {
     padding: 12px 16px 40px !important;
     border-radius: 26px 26px 0 0;
     border-top: 1px solid var(--line);
-    background: rgba(7, 27, 25, 0.95);
+    background: rgba(var(--c-glass, 7, 27, 25), 0.95);
   }
   [data-s='character'] .sh.l {
-    background: linear-gradient(rgba(6, 24, 22, 0.55), transparent 20%);
+    background: linear-gradient(rgba(var(--c-deep, 6, 24, 22), 0.55), transparent 20%);
   }
   [data-s='character'] .sub {
     top: -12px;
     padding-top: 6px;
-    background: linear-gradient(#081d1b 82%, transparent);
+    background: linear-gradient(rgb(var(--c-glass, 8, 29, 27)) 82%, transparent);
   }
   .opt {
     grid-template-columns: 34px 1fr auto;
@@ -3671,7 +3677,7 @@ a.btn {
     inset: 0;
     z-index: 8;
     display: block;
-    background: rgba(3, 14, 13, 0.55);
+    background: rgba(var(--c-deep, 3, 14, 13), 0.55);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.2s, visibility 0.2s;
@@ -3687,7 +3693,7 @@ a.btn {
     scrollbar-width: none;
     border-top: 1px solid var(--gold);
     border-radius: 28px 28px 0 0;
-    background: #0a2522;
+    background: rgb(var(--c-glass, 10, 37, 34));
     box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.45);
     visibility: hidden;
     transform: translateY(102%);
@@ -3716,7 +3722,7 @@ a.btn {
     place-items: center;
     height: 54px;
     margin: 0 -18px;
-    background: linear-gradient(#0a2522 78%, transparent);
+    background: linear-gradient(rgb(var(--c-glass, 10, 37, 34)) 78%, transparent);
     touch-action: none;
   }
   .pull i {
@@ -3822,7 +3828,7 @@ a.btn {
     padding: 0 34px;
     border-radius: 25px;
     background: var(--gold);
-    color: #112b27;
+    color: rgb(var(--c-on, 17, 43, 39));
     font-weight: 700;
     font-size: 16.5px;
   }
@@ -3844,7 +3850,7 @@ a.btn {
     height: 60px;
     right: 92px;
     bottom: 20px;
-    background: rgba(8, 29, 27, 0.62);
+    background: rgba(var(--c-glass, 8, 29, 27), 0.62);
     transition: scale 0.14s ease-out, background-color 0.14s, color 0.14s;
   }
   .thumbs button[hidden] {
@@ -3881,7 +3887,7 @@ a.btn {
   }
   .thumbs button:active {
     scale: 0.92;
-    background: rgba(236, 208, 143, 0.34);
+    background: rgba(var(--c-gold, 236, 208, 143), 0.34);
   }
   .prompt {
     left: auto;
@@ -3894,12 +3900,12 @@ a.btn {
     border: 0;
     border-radius: 25px;
     background: var(--gold);
-    color: #112b27;
+    color: rgb(var(--c-on, 17, 43, 39));
     text-align: left;
   }
   .prompt .ic {
     flex: none;
-    color: #112b27;
+    color: rgb(var(--c-on, 17, 43, 39));
   }
 
   /* somebody talks: a sheet over the lower half; the words scroll, the answers stay in reach */
@@ -3910,7 +3916,7 @@ a.btn {
     padding: 18px 16px calc(14px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--gold);
     border-radius: 28px 28px 0 0;
-    background: #0a2522;
+    background: rgb(var(--c-glass, 10, 37, 34));
   }
   .talk h2 {
     font-size: 21px;
@@ -3976,5 +3982,11 @@ a.btn {
   .inside {
     bottom: calc(var(--bar) + 86px);
     gap: 6px 16px;
+  }
+}
+@media (max-width: 760px) {
+  /* a world's own card is open: nothing small lies over it */
+  .aside :is(.views, .open.two, .thumbs, .prompt, .extra) {
+    visibility: hidden;
   }
 }
