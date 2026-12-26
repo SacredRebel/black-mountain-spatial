@@ -41,6 +41,16 @@ export function createSound() {
       s.buffer = noise; f.type = gravel ? 'bandpass' : 'highpass'; f.frequency.value = gravel ? 800 + Math.random() * 500 : 2400; f.Q.value = .9;
       g.gain.setValueAtTime(Math.max(.0001, v * strength * steps), t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur); s.connect(f).connect(g).connect(master); s.start(t0, Math.random() * 2.5, dur + .05);
     },
+    /** The welcome's music box: the first phrase of Silent Night (Gruber, 1818) over soft chords. Returns how to fade it out. */
+    carol(beat = .56) {
+      if (!ctx) return () => {}; const bus = ctx.createGain(), t1 = ctx.currentTime + .5; bus.gain.value = 1; bus.connect(master);
+      const note = (f, at, len, v, soft) => [1, 2.005, 3.01].forEach((h, j) => { const o = ctx.createOscillator(), g = ctx.createGain(), a = t1 + at * beat, d = len * beat; o.frequency.value = f * h;
+        g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(v / (1 + j * (soft ? 9 : 3)), a + (soft ? .7 : .012)); g.gain.exponentialRampToValueAtTime(.0001, a + d + (soft ? 1.4 : 1.9)); o.connect(g).connect(bus); o.start(a); o.stop(a + d + 2); });
+      const G = 783.99, A = 880, E = 659.26, D = 1174.66, B = 987.77, C = 1046.5; let at = 0;
+      for (const [f, len] of [[G, 1.5], [A, .5], [G, 1], [E, 3], [G, 1.5], [A, .5], [G, 1], [E, 3], [D, 2], [D, 1], [B, 3], [C, 2], [C, 1], [G, 3]]) { note(f, at, len, .085); at += len; }
+      [[130.81, 196, 329.63], [130.81, 196, 329.63], [98, 196, 293.66], [130.81, 196, 329.63], [130.81, 261.63, 392]].forEach((c, i) => c.forEach(f => note(f, i * 6, 6, .05, true)));
+      return () => { bus.gain.setTargetAtTime(0, ctx.currentTime, .35); setTimeout(() => bus.disconnect(), 2500); };
+    },
     /** A soft rising arpeggio for a discovery. */
     chime() {
       if (!ctx || muted) return;

@@ -3,6 +3,7 @@
 // docs/welcome/CLAIM.md says how the character is claimed later. Nothing about the visitor is sent anywhere.
 import {GATE, fromGate} from './ranch-gate.mjs';
 import {corners} from './menu/geometry.mjs';
+import {WORLDS_ORIGINS} from './worlds-transition.mjs';
 
 const KEPT = 'bmr-welcome', LINK = /^([a-z0-9]{16})\.([A-Za-z0-9_-]{43})$/;
 const b64 = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -44,6 +45,16 @@ async function dress(THREE, bytes){
 }
 
 /** The light he calls: a flower of life under him, sparks that rise into his hands, a glow in each hand, one ring that travels to the gate. */
+/** Christmas over the ranch: soft light falling round the camera, one draw. */
+function snowfall(THREE, parent){
+  const N = 900, SIZE = 22, c = Object.assign(document.createElement('canvas'), {width: 32, height: 32}), x = c.getContext('2d'), g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, 'rgba(255,250,236,1)'); g.addColorStop(.35, 'rgba(255,244,214,.7)'); g.addColorStop(1, 'rgba(255,240,200,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32);
+  const seed = Float32Array.from({length: N * 3}, Math.random), p = new THREE.BufferAttribute(new Float32Array(N * 3), 3), geo = new THREE.BufferGeometry().setAttribute('position', p), map = new THREE.CanvasTexture(c), pts = new THREE.Points(geo, new THREE.PointsMaterial({map, size: .2, transparent: true, opacity: 0, depthWrite: false})), wrap = (a, m) => ((a - m) % SIZE + SIZE) % SIZE + m;
+  pts.frustumCulled = false; parent.add(pts);
+  return {step(t, cam, power){ for (let i = 0; i < N; i++){ const a = seed[i * 3], b = seed[i * 3 + 1], d = seed[i * 3 + 2]; p.setXYZ(i, wrap(a * SIZE + Math.sin(t * .5 + b * 9) * .7, cam.x - SIZE / 2), wrap(b * SIZE - t * (.55 + d * .5), cam.y - SIZE / 2), wrap(d * SIZE + Math.cos(t * .4 + a * 9) * .7, cam.z - SIZE / 2)); } p.needsUpdate = true; pts.material.opacity = power * .85; },
+    gone(){ pts.removeFromParent(); geo.dispose(); map.dispose(); pts.material.dispose(); }};
+}
+const smoother = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
+const FLOWER = '<svg viewBox="-2.1 -2.1 4.2 4.2" aria-hidden="true">' + [[0, 0], ...[0, 1, 2, 3, 4, 5].map(i => [Math.cos(i * Math.PI / 3), Math.sin(i * Math.PI / 3)])].map(([x, y]) => `<circle cx="${x.toFixed(3)}" cy="${y.toFixed(3)}" r="1"/>`).join('') + '<circle r="2"/></svg>';
 function light(THREE, parent, me){
   const root = new THREE.Group(), GOLD = 0xffb21f, N = 240, hands = ['LeftHandMiddle1', 'RightHandMiddle1'].map(n => me.group.getObjectByName(n) ?? me.group.getObjectByName(n.replace('Middle1', ''))), at = [new THREE.Vector3(), new THREE.Vector3()], v = new THREE.Vector3();
   const flower = []; const circle = (x, y, r) => { for (let i = 0; i < 48; i++) for (const k of [i, i + 1]) flower.push(x + r * Math.cos(k * Math.PI / 24), y + r * Math.sin(k * Math.PI / 24), 0); };
@@ -72,19 +83,24 @@ const CSS = `#wl{font:inherit}#wl{position:fixed;inset:0;z-index:8;pointer-event
 #wl-card.on{opacity:1;visibility:visible;transform:translate(-50%,0)}@media(max-width:760px){#wl-skip{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px))}#wl-card{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}@media(min-aspect-ratio:1/1){#wl-card{left:auto;right:6vw;bottom:16vh;width:min(380px,40vw);transform:translate(0,12px)}#wl-card.on{transform:none}}
 #wl-card h2{font:600 29px/1.1 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",serif;color:#ecd08f;margin:0 0 8px;text-wrap:balance}#wl-card p{margin:0 0 18px;text-wrap:balance;font:500 16px/1.45 Manrope,system-ui,sans-serif;color:#f8f2e2}#wl-card button{background:#ecd08f;border:1px solid #ecd08f;color:#112b27}#wl-card a{display:flex;align-items:center;justify-content:center;min-height:44px;margin:8px 0 -10px;font:600 16px/1.2 Manrope,system-ui,sans-serif;color:#ecd08f;text-underline-offset:4px}#wl-card a:focus-visible{outline:2px solid #ecd08f;outline-offset:-4px}
 @media(max-width:760px){#wl-card{padding:14px 18px 16px}#wl-card h2{font-size:24px;margin-bottom:4px}#wl-card p{font-size:15px;line-height:1.38;margin-bottom:12px}}
+.wl-line+.wl-line{transition-delay:.05s}#wl>i{position:absolute;left:0;right:0;height:9vh;background:#050d0c;transition:transform .9s cubic-bezier(.23,1,.32,1)}#wl>i:nth-of-type(1){top:0;transform:translateY(-101%)}#wl>i:nth-of-type(2){bottom:0;transform:translateY(101%)}#wl.film>i{transform:none}
 @media(max-height:500px){#wl-card{bottom:8vh;padding:16px 20px}#wl-card h2{font-size:23px}#wl-card p{font-size:15px;margin-bottom:12px}}
+.wl-line{position:absolute;left:24px;right:24px;top:27%;margin:0;text-align:center;text-wrap:balance;font:600 clamp(34px,6.4vw,76px)/1.08 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",serif;color:#fff3cf;text-shadow:0 2px 6px rgba(4,18,16,.75),0 0 44px rgba(4,18,16,.7);opacity:0;transform:translateY(calc(-50% + 14px));transition:opacity .9s ease-out,transform 1.4s cubic-bezier(.23,1,.32,1)}.wl-line.on{opacity:1;transform:translateY(-50%)}
+#wl #wl-card.gift{left:50%;right:auto;top:50%;bottom:auto;width:min(420px,calc(100vw - 32px));transform:translate(-50%,-47%) scale(.97);background:none;border:0}#wl #wl-card.gift.on{transform:translate(-50%,-50%)}.gift>:not(svg,h2,p,button),.gift svg~svg{display:none}.gift svg{display:block;width:min(148px,26vh);margin:0 auto 22px;overflow:visible;fill:none;stroke:#ecd08f;stroke-width:.018}.gift circle{stroke-dasharray:12.6;animation:wl-draw 2.4s cubic-bezier(.65,0,.2,1) both}.gift circle:nth-child(n+2){animation-delay:.25s}@keyframes wl-draw{from{stroke-dashoffset:12.6}}
 body.welcoming :is(#joy,#study-ui){visibility:hidden!important}
-@media(prefers-reduced-motion:reduce){#wl :is(div,button){transition:none}}`;
+@media(prefers-reduced-motion:reduce){#wl :is(div,button){transition:none}.gift circle{animation:none}}`;
 
 /** host: what the page lends (camera, gate, visitor, startWalk …; see index.html). Always returns an object; it does nothing without a good link. */
 export function createWelcome(host){
-  const {THREE, gate, camera, still} = host, W = {playing: false, mine: false, step(){}};
+  const {THREE, gate, camera, still} = host, W = {playing: false, mine: false, step(){}, carry: u => u};
   let link = linkFrom(location.hash);
   if (location.hash.startsWith('#welcome=')) history.replaceState(null, '', location.pathname + location.search);   // the key leaves the address bar whatever it was
   const fresh = !!link; if (!link) try { link = linkFrom('#welcome=' + localStorage.getItem(KEPT)); } catch { /* no storage: the link itself still works */ }
   if (!link || !globalThis.crypto?.subtle) return W;
   const opening = fetch(`data/welcome/${link.id}.bin`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => unseal(link.id, new Uint8Array(b), link.key));
   W.mine = true;   // the stock person is not fetched while this one is on its way; host.stock() asks for it when the link is no good
+  /** A door into Lemuria Worlds takes this character along, while it is the one worn: the same link, behind the # again. Nobody else's address ever gets it. */
+  W.carry = u => { try { return W.mine && ready && host.visitor.userData.person === 'partner' && WORLDS_ORIGINS.includes(new URL(u).origin) ? u.split('#')[0] + '#welcome=' + link.id + '.' + link.key : u; } catch { return u; } };
   let me = null, ready = false, card, veil, ui, t = 0, phase = 'wait', phaseT = 0, start = null; const go = p => { phase = p; phaseT = 0; }, el = (tag, props) => Object.assign(document.createElement(tag), props);
 
   opening.then(async ({meta, model}) => {
@@ -93,30 +109,38 @@ export function createWelcome(host){
     me = await dress(THREE, model); await host.prepare(me.group); host.wear(me.group, me.group.userData.pose); ready = true; me.ended = was => { if (was === 'lean' && !W.playing) gate.set(1); };
   }).catch(() => { W.mine = false; if (W.playing) finish(); host.stock(); });
 
-  // ---- the entrance: the sign first, then down to him; arms wide, he calls the light. The greeting. He turns, opens the gate with it, walks in,
+  // ---- the entrance: with `film` in the sealed words, first a flight over the ranch with those lines. Then the sign, then down to him; arms wide, he calls the light. The greeting. He turns, opens the gate with it, walks in,
   // turns round, and the light becomes what he holds in his Action pose. Then the invitation, and the walk is his
-  const at = (u, y, w) => gate.root.localToWorld(new THREE.Vector3(u, y, w)), HOME = 1.0, INSIDE = -7, WALK = 6; let beam = null;
-  function entrance(meta){
+  const at = (u, y, w) => gate.root.localToWorld(new THREE.Vector3(u, y, w)), HOME = 1.0, INSIDE = -7, WALK = 6; const FILM = 12; let beam = null, snow = null, hush = null, lines = [];
+  function entrance(meta, again = false){
     host.vision(); host.startWalk(...fromGate(0, HOME), GATE.out); W.playing = true; me?.play(null); t = 0; go('wait'); gate.set(0); document.body.classList.add('welcoming');
-    ui = el('div', {id: 'wl'}); veil = el('div', {id: 'wl-veil'}); const skip = el('button', {id: 'wl-skip', type: 'button', textContent: 'Skip', onclick: () => finish()});
-    card = el('div', {id: 'wl-card'}); card.setAttribute('role', 'dialog'); card.setAttribute('aria-labelledby', 'wl-h'); const enter = el('button', {className: 'btn gold', type: 'button', textContent: 'Enter Black Mountain', onclick: () => { if (phase === 'ready') return leave(); if (phase !== 'greet') return; card.classList.remove('on'); if (still) veil.style.opacity = 1; else me.play('sky'); go('enter'); }});
-    card.append(el('h2', {id: 'wl-h', textContent: `Welcome, ${meta.name}`}), el('p', {textContent: meta.greeting}), enter); card.insertAdjacentHTML('beforeend', corners); ui.append(veil, card, skip); document.body.append(ui);
+    ui = el('div', {id: 'wl'}); veil = el('div', {id: 'wl-veil'}); lines = (still ? [] : meta.film ?? []).map(textContent => el('p', {className: 'wl-line', textContent})); for (const l of lines) l.setAttribute('role', 'status'); const skip = el('button', {id: 'wl-skip', type: 'button', textContent: 'Skip', onclick: () => finish()});
+    card = el('div', {id: 'wl-card'}); card.setAttribute('role', 'dialog'); card.setAttribute('aria-labelledby', 'wl-h'); const enter = el('button', {className: 'btn gold', type: 'button', textContent: 'Enter Black Mountain', onclick: () => { if (phase === 'open') return begin(meta); if (phase === 'ready') return leave(); if (phase !== 'greet') return; card.classList.remove('on'); if (still) veil.style.opacity = 1; else me.play('sky'); go('enter'); }});
+    card.append(el('h2', {id: 'wl-h', textContent: `Welcome, ${meta.name}`}), el('p', {textContent: meta.greeting}), enter); card.insertAdjacentHTML('beforeend', corners); ui.append(veil, el('i'), el('i'), ...lines, card, skip); if (lines.length && !still) snow = snowfall(THREE, gate.root.parent); document.body.append(ui);
     start = {enter}; W.meta = meta;
+    // his gift, still closed: opening it is the press a browser asks for before it plays a sound, and the land loads behind it meanwhile
+    if (meta.open && !again){ go('open'); card.classList.add('gift'); card.insertAdjacentHTML('afterbegin', FLOWER); card.querySelector('h2').textContent = `For ${meta.name}`; card.querySelector('p').textContent = meta.open; enter.textContent = 'Open'; requestAnimationFrame(() => requestAnimationFrame(show)); } else begin(meta);
+  }
+  function begin(meta){
+    host.sound?.start(); if (lines.length) hush = host.sound?.carol(); t = 0; go(lines.length ? 'film' : 'wait'); if (!card.classList.contains('gift')) return; card.classList.remove('on');
+    setTimeout(() => { card.classList.remove('gift'); card.querySelector('svg').remove(); card.querySelector('h2').textContent = `Welcome, ${meta.name}`; card.querySelector('p').textContent = meta.greeting; start.enter.textContent = 'Enter Black Mountain'; }, 320);
   }
   const show = () => { card.classList.add('on'); setTimeout(() => start.enter.focus({preventScroll: true}), 320); };
   /** Inside: the same card, now the way into Lemuria. Joining is a page of its own and opens beside the walk. */
   function invite(){
-    card.querySelector('h2').textContent = `You are in, ${W.meta.name}`; card.querySelector('p').textContent = 'This is your opening into Lemuria. Walk the land now, or join us.'; start.enter.textContent = 'Start walking';
+    card.querySelector('h2').textContent = `You are in, ${W.meta.name}`; card.querySelector('p').textContent = 'This is your opening into Lemuria. Walk the land, visit the worlds from the menu, or join us.'; start.enter.textContent = 'Start walking';
     if (!card.querySelector('a')) start.enter.after(el('a', {href: 'https://lemuria.life/join', target: '_blank', rel: 'noopener', textContent: 'Join Lemuria'})); show();
   }
   const leave = () => { card.classList.remove('on'); if (still) return finish(); me.play(null); go('leave'); };
-  W.replay = () => { if (W.meta && !W.playing) entrance(W.meta); };
-  function finish(){ if (!W.playing) return; W.playing = false; beam?.gone(); beam = null; document.body.classList.remove('welcoming'); const old = ui; if (still){ old.remove(); } else { veil.style.opacity = 0; card.classList.remove('on'); setTimeout(() => old.remove(), 900); } gate.set(1); me?.play(null); if (phase !== 'enter' || walked < 3) host.startWalk(...fromGate(0, INSIDE), GATE.out + 180); else host.startWalk(...fromGate(0, HOME - walked), GATE.out + 180); walked = 0; }
+  W.replay = () => { if (W.meta && !W.playing) entrance(W.meta, true); };
+  function finish(){ if (!W.playing) return; W.playing = false; beam?.gone(); beam = null; snow?.gone(); snow = null; hush?.(); hush = null; document.body.classList.remove('welcoming'); const old = ui; if (still){ old.remove(); } else { veil.style.opacity = 0; card.classList.remove('on'); setTimeout(() => old.remove(), 900); } gate.set(1); me?.play(null); if (phase !== 'enter' || walked < 3) host.startWalk(...fromGate(0, INSIDE), GATE.out + 180); else host.startWalk(...fromGate(0, HOME - walked), GATE.out + 180); walked = 0; }
   let walked = 0;
   const eye = new THREE.Vector3(), look = new THREE.Vector3(), aim = (e, l) => { camera.position.copy(e); camera.lookAt(l); };
   W.step = (dt, now) => { dt = Math.min(dt, .05); t += dt; phaseT += dt; gate.settle(); const tall = camera.aspect < 1, far = tall ? 7.6 : 5.0, v = host.visitor;
-    if (phase === 'wait' && t > .35) veil.style.opacity = 0;
-    const down = phase === 'wait' ? 0 : phase === 'reveal' ? smooth(phaseT / 2.3) : 1, near = smooth(phase === 'greet' ? phaseT / 3 : phase === 'enter' ? 1 : 0), w = HOME - walked, floor = host.ground(...fromGate(0, w));
+    if (t > .35 && phase !== 'enter' && phase !== 'open') veil.style.opacity = 0; ui.classList.toggle('film', phase === 'film' || phase === 'wait' || phase === 'reveal');
+    snow?.step(now / 1000, camera.position, phase === 'open' ? 0 : 1 - (phase === 'ready' || phase === 'leave' ? smooth(phaseT / 2) : 0));
+    if (phase === 'film'){ lines.forEach((l, i) => l.classList.toggle('on', phaseT > 1.2 + i * 4.6 && phaseT < 5 + i * 4.6)); if (phaseT > FILM){ lines.forEach(l => l.classList.remove('on')); go('wait'); t = 1; } }
+    const down = phase === 'wait' || phase === 'film' || phase === 'open' ? 0 : phase === 'reveal' ? smooth(phaseT / 2.3) : 1, near = smooth(phase === 'greet' ? phaseT / 3 : phase === 'enter' ? 1 : 0), w = HOME - walked, floor = host.ground(...fromGate(0, w));
     if (phase === 'wait' && ready && t > 1.4){ me.play(still ? 'idle' : 'sky'); go(still ? 'bow' : 'reveal'); if (still) phaseT = 99; }
     if (phase === 'reveal' && phaseT > 3.8){ me.play('bow'); go('bow'); }
     if (phase === 'bow' && phaseT > 1.9){ if (still) me.play('idle'); go('greet'); show(); }
@@ -125,7 +149,7 @@ export function createWelcome(host){
     if (phase === 'enter'){ if (still){ if (phaseT > .3){ walked = WALK; gate.set(1); me.play('main'); veil.style.opacity = 0; go('ready'); invite(); } }
       else { turn = smooth(phaseT / 1.2); gate.set(smooth((phaseT - 1.9) / 2.2)); sent = phaseT > 1.2 && phaseT < 2.8 ? (phaseT - 1.2) / 1.6 : null; power = 1 - smooth((phaseT - 2.4) / 1.4); if (phaseT > 3.5 && me.playing) me.play(null);
         speed = 1.7 * smooth((phaseT - 3.6) / .7) * Math.min(1, .25 + (WALK - walked) / .8); walked = Math.min(WALK, walked + speed * dt); if (walked > WALK - .02){ me.play('idle'); go('turn'); } } }
-    if (phase === 'turn'){ turn = 1 - smooth(phaseT / 1.1); power = smooth((phaseT - .5) / 1.1); if (phaseT > 1.75){ me.play('main'); go('ready'); start.at = 1.5; } }
+    if (phase === 'turn'){ turn = 1 - smooth(phaseT / 1.1); power = smooth((phaseT - .5) / 1.1); if (phaseT > 1.75){ me.play('main'); go('ready'); start.at = 1.5; host.sound?.chime(); } }
     if (phase === 'ready' && !still){ burst = 1 - smooth(phaseT / 1.1); power = .0; if (start.at && phaseT > start.at){ start.at = 0; invite(); } }
     if (phase === 'leave'){ turn = smooth(phaseT / .9); if (phaseT > .95) return finish(); }
     const [x, y] = fromGate(0, w), [sx, sz] = host.S(x, y); v.visible = ready; v.position.set(sx, floor, sz); v.rotation.y = Math.PI - GATE.out * Math.PI / 180 + Math.PI + turn * Math.PI;
@@ -135,6 +159,8 @@ export function createWelcome(host){
     const drift = Math.sin(t * .25) * .12, base = v.position.y - gate.root.position.y;
     eye.copy(at((tall ? .25 : .9) + drift, .75 + near * .75, HOME + far - down * .5 - near * (tall ? 2.5 : 2.0))); eye.y = Math.max(eye.y, host.ground(...fromGate(.9, HOME + far)) + .45);
     look.copy(at(tall ? 0 : .1, 4.05 - down * (tall ? 1.75 : 1.85) - near * (tall ? 1.35 : .85), near * HOME));
+    // the flight: high over the road, down to the closed gate, and it arrives without a jolt
+    if (phase === 'film' || phase === 'open'){ const k = phase === 'open' ? 0 : smoother(phaseT / FILM), q = 1 - k, e2 = at(95 * q * q, 4 + 118 * q * q, HOME + far + 250 * q), l2 = at(-30 * q, 4.05 + 14 * q * k, -260 * q); e2.y = Math.max(e2.y, host.ground(...fromGate(95 * q * q, HOME + far + 250 * q)) + 3 + 9 * q); if (k < .999){ eye.lerpVectors(eye, e2, smooth(q * 12)); look.lerpVectors(look, l2, smooth(q * 5)); } }
     // behind him while he opens the gate and walks; closer and in front once he has turned round; then where the walk's own camera stands
     if (walked || !still && phase === 'enter'){ const side = tall ? 0 : -.42, open = 1 - smooth(walked / 4), back = 4.3 + open * (tall ? 1.7 : .9), hero = phase === 'turn' ? smooth(phaseT / 1.6) : phase === 'ready' ? 1 : phase === 'leave' ? 1 - smooth(phaseT / .9) : 0, k = phase === 'enter' && !still ? smooth(phaseT / 2) : 1;
       const e2 = at(side * (1 - hero) + hero * (tall ? 0 : .35), base + 1.62 - hero * .22, w + back - hero * (tall ? .2 : 1.1)), l2 = at(side * (1 - hero) + hero * (tall ? 0 : .55), base + 1.35 - hero * (tall ? .95 : .25), w - 4 * (1 - hero)); eye.lerp(e2, k); look.lerp(l2, k); }

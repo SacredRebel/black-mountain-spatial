@@ -1168,7 +1168,7 @@ function unveil(after=0){ menu?.unveil(); }
 /** A model with its own floors here (row.walk): you are set down at its south door, facing in. */
 function enterHere(b){ veil(nameOf(b), ()=>Promise.resolve(b.floors).then(()=>{ if (b.solids) startWalk(b.x, b.y-b.d/2+.6, 0); unveil(200); })); }
 addEventListener('pageshow', ()=>unveil());   // coming back with the browser's Back button
-const asMe={follow:u=>{ u=menu?.toWorld?.(u)??u; window.open(u+(u.includes('#')?'':characterHash(myCard)),'_top'); }};   // a followed link takes the visitor's character along; inside the game it is already there
+const asMe={follow:u=>{ u=menu?.toWorld?.(u)??u; window.open(welcome.carry(u+(u.includes('#')?'':characterHash(myCard))),'_top'); }};   // a followed link takes the visitor's character along; inside the game it is already there
 /** M6: a placed model with rooms and an open door of its own (the shops, the visitor centre): the first free spot behind its front door, or null. Its rooms are walked as they are drawn. */
 function roomOf(b){ const m=b.model; if (!m || b.site || b.floors || ownInside(b) || benched(b)) return null; if (!b.shape) for (const _ of shapeOfSite(b)); const at=(u,v)=>b.shape?.at(u,v)>b.pad_z+.15, u0=b.front?.at||0; let best=null, least=1e9;
   for (let u=-m.w/2+.75;u<m.w/2-.5;u+=.25) for (let v=-m.d/2+.9;v<m.d/2-.5;v+=.25){ const d=Math.hypot(u-u0,v+m.d/2); if (d<least && at(u,v) && at(u+.5,v) && at(u-.5,v) && at(u,v+.5) && at(u,v-.5)){ least=d; best=[u,v]; } }
@@ -1701,7 +1701,7 @@ const mapDestination=!hasWorldsReturn&&mapKeys.every(k=>mapParams.getAll(k).leng
 if(arrival||mapDestination)si=SCN.indexOf((arrival||mapDestination).scenario);
 { const w=switchFromQuery(mapParams.get('scenario'),SCN.length); if (w>=0 && !arrival && !mapDestination) si=w; }   // M5: ?scenario=today|vision opens on that side of the switch
 applyScenario(si); renderPins(); let ownPerson=null;
-welcome=createWelcome({THREE,gate,camera,visitor,S,still,gait,ground:meshAt,startWalk,stock:()=>setTimeout(callPerson,1200),vision:()=>{ if (scenIdx!==SCN.length-1) applyScenario(SCN.length-1); },
+welcome=createWelcome({THREE,sound,gate,camera,visitor,S,still,gait,ground:meshAt,startWalk,stock:()=>setTimeout(callPerson,1200),vision:()=>{ if (scenIdx!==SCN.length-1) applyScenario(SCN.length-1); },
   face:h=>{ face=h!=null?-h*Math.PI/180:yaw+Math.PI; }, prepare:readyPerson, wear:(person,f)=>{ person.userData.pose=f; ownPerson=person; wearPerson(person); }, say});
 if(arrival||mapDestination){
  const b=T.buildings.find(b=>b.id===(arrival?arrival.building:mapDestination.id));
