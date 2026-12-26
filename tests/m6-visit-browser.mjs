@@ -31,7 +31,7 @@ const ARRIVAL=[5279.6,3290];
 async function measure(side,W,H){
   const {context,page,errors}=await newPage(W,H), cdp=await context.newCDPSession(page); let bytes=0;
   await cdp.send('Network.enable'); await cdp.send('Performance.enable'); cdp.on('Network.loadingFinished',e=>{ bytes+=e.encodedDataLength||0; });
-  await page.goto(sides[side].base+'/twin/'); await page.waitForFunction(()=>!!window.__twin && !!window.__firstPicture,{timeout:180000});
+  await page.goto(sides[side].base+'/twin/'); await page.waitForFunction(()=>!!window.__twin && !!window.__firstPicture,null,{timeout:180000});
   const first=await page.evaluate(()=>Math.round(window.__firstPicture));
   await page.evaluate(()=>window.__twin.conceptsReady); await page.waitForTimeout(4000);
   const loaded=await page.evaluate(()=>Math.round(performance.now()));
@@ -60,8 +60,8 @@ const problems=[];
 for (const [W,H] of [[1366,768],[375,812]]){ const {context,page,errors}=await newPage(W,H); const step=[];
   try{
     await page.route('https://worlds.lemuria.life/**',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Lemuria Worlds stand-in</title><p>Lemuria Worlds</p>'}));
-    await page.goto(sides.here.base+'/twin/'); await page.waitForFunction(()=>!!window.__twin,{timeout:180000}); await page.evaluate(()=>window.__twin.conceptsReady);
-    await page.waitForFunction(()=>window.__twin.collection.length>0,{timeout:120000}); step.push('open'); await shot(page,`m6-visit-${W}-1-open.png`);
+    await page.goto(sides.here.base+'/twin/'); await page.waitForFunction(()=>!!window.__twin,null,{timeout:180000}); await page.evaluate(()=>window.__twin.conceptsReady);
+    await page.waitForFunction(()=>window.__twin.collection.length>0,null,{timeout:120000}); step.push('open'); await shot(page,`m6-visit-${W}-1-open.png`);
     await ui.ready(page); await ui.land(page,'today'); assert.equal(await ui.which(page),'today'); assert.equal(await page.evaluate(()=>window.__twin.placed.filter(b=>b.g?.visible&&b.site).length),0); step.push('today'); await shot(page,`m6-visit-${W}-2-today.png`);
     await ui.land(page,'vision'); assert.equal(await ui.which(page),'vision'); step.push('vision');
     await ui.find(page,'Oak Court'); await ui.pick(page,(await ui.rows(page))[0].id); await ui.card(page,/Oak Court/); step.push('find a place'); await shot(page,`m6-visit-${W}-3-place.png`);
@@ -72,7 +72,7 @@ for (const [W,H] of [[1366,768],[375,812]]){ const {context,page,errors}=await n
     // a world door: the map hands over to Lemuria Worlds (stand-in page), then Worlds sends the walker back through the same door
     await page.evaluate(()=>window.__twin.goPortal(window.__twin.portals.find(p=>p.id==='sanctuary')));
     await page.waitForURL(/worlds\.lemuria\.life/,{timeout:30000}); step.push('portal -> '+new URL(page.url()).pathname);
-    await page.goto(sides.here.base+'/twin/?portal=sanctuary'); await page.waitForFunction(()=>window.__twinArrival?.portal==='sanctuary',{timeout:180000});
+    await page.goto(sides.here.base+'/twin/?portal=sanctuary'); await page.waitForFunction(()=>window.__twinArrival?.portal==='sanctuary',null,{timeout:180000});
     step.push('back'); await page.waitForTimeout(2500); await shot(page,`m6-visit-${W}-6-back.png`);
     assert.deepEqual(errors,[]);
   }catch(e){ problems.push(W+' after '+step.join(' > ')+': '+e.message.slice(0,600)); await shot(page,`m6-visit-${W}-failed.png`); }

@@ -1691,6 +1691,7 @@ if(location.hash==='#perf'){
  requestAnimationFrame(tick);
 }
 
+const placed=[];   // the models on the land; made before the arrival below, which already asks for it
 let si=SCN.length-1; try{ if (localStorage.getItem('bmr-scen')==='0') si=0; }catch(e){}   // opens on the vision, or on today for someone who left it there
 const mapParams=new URLSearchParams(location.search), WALKING=mapParams.get('walk')==='1';   // ?walk=1: no start, you arrive walking (with place=<id>: at that place)
 const mapKeys=['map-property','map-generated','map-phase','map-object'];
@@ -1715,7 +1716,7 @@ void configureStudies();
 const READY = performance.now(); prog(.97,'Drawing the first picture…');   // the opening picture goes once the map itself is drawn (Q2, at the end of this file)
 // Building models from the placement list sit on their building's spot and pad, flat on a plinth like the block they replace.
 // A model that does not load leaves the block as it was. The far copy is the light one, the near copy has the detail.
-const placed=[], loaded=new Map(), readerFor=far=>new GLTFLoader().register(picturesFor(()=>pictureLimit({far, phone:mobile, weak:light||pace>=200||!!navigator.connection?.saveData, memory:navigator.deviceMemory||8, chip:renderer.capabilities.maxTextureSize, ask:+new URLSearchParams(location.search).get('pictures')||0})));   // arrivals.mjs: a picture is read at the size this device can show
+const loaded=new Map(), readerFor=far=>new GLTFLoader().register(picturesFor(()=>pictureLimit({far, phone:mobile, weak:light||pace>=200||!!navigator.connection?.saveData, memory:navigator.deviceMemory||8, chip:renderer.capabilities.maxTextureSize, ask:+new URLSearchParams(location.search).get('pictures')||0})));   // arrivals.mjs: a picture is read at the size this device can show
 const gltf=readerFor(false), gltfFar=readerFor(true);
 const walkFiles=new Map(), walkFile=u=>walkFiles.get(u)||walkFiles.set(u,fetch(u).then(r=>{ if (!r.ok) throw Error(r.status); return r.json(); })).get(u);
 /** A masterwork's garden reaches past its walls: its pad follows the ground-level outline of the light copy, [u,v] with v to the north. */

@@ -25,8 +25,8 @@ try{
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('https://cdn.jsdelivr.net/npm/three@0.170.0/**',route=>{ const rel=new URL(route.request().url()).pathname.split('/three@0.170.0/')[1], folder=resolve(deps,'node_modules/three'), file=resolve(folder,rel||''); if(!file.startsWith(folder+'/'))return route.abort(); return route.fulfill({path:file,contentType:'text/javascript'}); });
   try{
-   await page.goto(base+'/twin/'); await page.waitForFunction(()=>!!window.__twin,{timeout:120000});
-   await page.evaluate(()=>window.__twin.conceptsReady); await page.waitForFunction(()=>window.__twin.collection.length>0,{timeout:120000});
+   await page.goto(base+'/twin/'); await page.waitForFunction(()=>!!window.__twin,null,{timeout:120000});
+   await page.evaluate(()=>window.__twin.conceptsReady); await page.waitForFunction(()=>window.__twin.collection.length>0,null,{timeout:120000});
    await ui.ready(page);
    // Map, Places: every place is in the list, and each district can be chosen.
    await ui.show(page,'map','places'); const list=new Set((await ui.allRows(page)).map(r=>r.id));

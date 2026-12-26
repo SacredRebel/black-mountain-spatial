@@ -64,7 +64,7 @@ try{
    assert.equal(errors.length,0,errors.join('\n'));
    if(!mobile){
     await page.goto(base+'/twin/');
-    await page.waitForFunction(()=>!!window.__twin,{timeout:90000});
+    await page.waitForFunction(()=>!!window.__twin,null,{timeout:90000});
     await ui.ready(page); await ui.show(page,'map','places'); assert.deepEqual((await page.locator('#menu [data-side]').allTextContents()).map(t=>t.trim()),['Today','Vision']);
     await page.evaluate(()=>window.__twin.applyScenario(1));
     await ui.show(page,'map','study','ask');   // the guide lives under Map, Study
@@ -98,7 +98,7 @@ try{
    }
    // Actual twin return at both viewports; no external navigation or real account.
    await page.goto(base+'/twin/?building=b029&scenario=phase1&enter=1');
-   await page.waitForFunction(()=>!!window.__twin,{timeout:90000});
+   await page.waitForFunction(()=>!!window.__twin,null,{timeout:90000});
    assert.deepEqual(await page.evaluate(()=>window.__twinArrival),{building:'b029',scenario:'phase1',inside:true});
    const backLink=new URL(await page.locator('#b-worlds').getAttribute('href'));
    assert.equal(backLink.searchParams.get('twin'),'b029');
