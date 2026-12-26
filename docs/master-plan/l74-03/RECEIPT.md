@@ -45,6 +45,8 @@ The candidates propose 143 instances of 28 unique models: the 85 above, and new 
 | `test_validate.py`, damaged files must be caught | 12 passed |
 | `navcheck.py`, every plan walked | 104 reach every room; 8 do not, listed in `INTEGRATION.md` |
 | Pictures | Day and interior pictures of all 112 looked at once; those rebuilt later were checked in samples |
+| Cinematic stills | 24 at 1600 x 900: day, dusk and interior of eight priority buildings, `previews/cinematic-stills.webp` |
+| Fresh clone of `l74-03/asset-files` | 112 masters open with no missing texture; 112 pass `validate.py --no-hero` |
 
 Not run: the walk checks of Lemuria Worlds and the M5 foot checks of the map on these models; any test in a browser or on a phone.
 
