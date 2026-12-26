@@ -1,0 +1,224 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "drawn-meditation-pavilion",
+ "name": "Meditation Pavilion",
+ "family": "sanctuary",
+ "lineage": "L59/L60 drawings",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "bm-l58/meditation/pavilion",
+ "type_id": "bmt:bm-l58/meditation/pavilion@6a9b49c47b1d",
+ "source": {
+  "file": "docs/master-plan/l60/production/meditation/pavilion/production-l60.json",
+  "sha256": "e8cb437766fad71b175bc68ee08650b9a2a1d3d03f1b8c88982735989d1a0eba"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 9.6,
+  "depth_m": 8.314,
+  "levels": 1,
+  "bounds_min": [
+   -7.571,
+   0.0,
+   -6.557
+  ],
+  "bounds_max": [
+   7.571,
+   8.361,
+   8.537
+  ],
+  "interior_m2": 59.859
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 1,
+ "doors": {
+  "drawn": 1,
+  "built": 1,
+  "leaves": 2
+ },
+ "windows": {
+  "drawn": 5,
+  "built": 5,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 33,
+  "new_in_l74": 0
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -2.4,
+     2.9,
+     2.078
+    ],
+    "kind": "ceiling",
+    "lumens": 700,
+    "room": "MP-HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -2.4,
+     2.9,
+     -2.078
+    ],
+    "kind": "ceiling",
+    "lumens": 700,
+    "room": "MP-HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.4,
+     2.9,
+     2.078
+    ],
+    "kind": "ceiling",
+    "lumens": 700,
+    "room": "MP-HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.4,
+     2.9,
+     -2.078
+    ],
+    "kind": "ceiling",
+    "lumens": 700,
+    "room": "MP-HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.905,
+     2.05,
+     4.482
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.905,
+     2.05,
+     4.482
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "MP-HALL"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 354.84
+ },
+ "files": {
+  "hero": {
+   "file": "drawn-meditation-pavilion-hero.glb",
+   "bytes": 4874732,
+   "sha256": "833524831669cb7ad4b9b05a038f46cc22b64435bdfc1f03756ee568a8a1cab8",
+   "triangles": 8874,
+   "draws": 31,
+   "materials": 14,
+   "textures": 30
+  },
+  "nav": {
+   "file": "drawn-meditation-pavilion-nav.glb",
+   "bytes": 15516,
+   "sha256": "6c70ad0cfd52c9830cf9ce6c50a13a4dabaae85f328c01cddd5136893d7661de",
+   "triangles": 502,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "drawn-meditation-pavilion-collision.glb",
+   "bytes": 49644,
+   "sha256": "b54c3e29381d0e7d2d58c565b9ec028842c8bcc53296a3bcaf47876b7ccd02ef",
+   "triangles": 964,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "drawn-meditation-pavilion.glb",
+   "bytes": 184820,
+   "sha256": "fbd7ab33398e5f9149975c034d28066ad40d342e506486e8d4a80fa030a847e7",
+   "triangles": 2858,
+   "draws": 11,
+   "materials": 11,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "drawn-meditation-pavilion-lod1.glb",
+   "bytes": 34052,
+   "sha256": "6a2f82cb70338bc5e3e5ad82a6d3ad41148c46eba50520e5193abad3c6124e6d",
+   "triangles": 424,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "drawn-meditation-pavilion.blend",
+   "bytes": 283626,
+   "sha256": "ac43141f82c97217401bd8d02c003513bd5d8e20b03bc21c391d590af43080a5"
+  },
+  "thumb_day": {
+   "file": "drawn-meditation-pavilion-day.webp",
+   "bytes": 17536,
+   "sha256": "4e3e1d6166d4c52f0cd9653ea24ff6cbb1d76f21480adc7c7af314cdce22cb76"
+  },
+  "thumb_night": {
+   "file": "drawn-meditation-pavilion-night.webp",
+   "bytes": 8698,
+   "sha256": "a2d841b60e63fd238a9b3b875b89d42c0e6b8231fc19391e1a7c385f3f642d74"
+  },
+  "thumb_interior": {
+   "file": "drawn-meditation-pavilion-interior.webp",
+   "bytes": 19104,
+   "sha256": "c2d04082a24595db5c414493bb6f29cc3a88318a2d2ffb439f74221d75a315c5"
+  }
+ },
+ "seconds": {
+  "build": 2.5,
+  "total": 87.1
+ },
+ "blender": "5.3.1"
+}

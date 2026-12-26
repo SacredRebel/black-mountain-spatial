@@ -1,0 +1,643 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "estate-crystal-light-residence",
+ "name": "Crystal Light Residence",
+ "family": "signature-estate",
+ "lineage": "L59/L60 drawings",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "bm-l60/estate/crystal-light-residence",
+ "type_id": "bmt:bm-l60/estate/crystal-light-residence@381532574576",
+ "source": {
+  "file": "docs/master-plan/l60/drawings/estates/crystal-light-residence/house/production-l60.json",
+  "sha256": "7624ccd2eabb0de969321e2a785e7fcad3cef22eecf8abd1f348b955cb4318f6"
+ },
+ "hold": null,
+ "corrections": [
+  {
+   "stair": "CL-STAIR",
+   "action": "stair moved 0.41 m within its own room so that its doors open onto a floor"
+  },
+  {
+   "door": "D05",
+   "action": "moved 1.16 m along its wall to clear the stair flight, width 0.91 to 0.82 m"
+  },
+  {
+   "door": "D23",
+   "action": "opens over a stair flight and has no clear place on its wall: needs a plan decision",
+   "open": true
+  }
+ ],
+ "dimensions": {
+  "width_m": 21.667,
+  "depth_m": 22.523,
+  "levels": 2,
+  "bounds_min": [
+   -11.533,
+   -1.1,
+   -13.942
+  ],
+  "bounds_max": [
+   12.638,
+   9.14,
+   13.417
+  ],
+  "interior_m2": 598.995
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 24,
+ "doors": {
+  "drawn": 27,
+  "built": 27,
+  "leaves": 29
+ },
+ "windows": {
+  "drawn": 35,
+  "built": 35,
+  "skylights": 3
+ },
+ "stairs": 2,
+ "furniture": {
+  "drawn": 45,
+  "new_in_l74": 19
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -0.0,
+     3.4,
+     6.404
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "CL-CORS",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.0,
+     3.4,
+     -4.096
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "CL-CORN",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -5.25,
+     3.4,
+     1.154
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "CL-CORW",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     5.25,
+     3.4,
+     1.154
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "CL-CORE",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -8.417,
+     3.4,
+     5.499
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "CL-SCUL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -8.417,
+     2.6,
+     1.671
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-KIT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -8.417,
+     2.6,
+     -2.674
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-KIT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     8.417,
+     3.4,
+     5.706
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "CL-MECH",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     8.417,
+     3.4,
+     2.809
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "CL-LDY",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     8.417,
+     3.4,
+     0.74
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "CL-PWD",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     8.417,
+     3.4,
+     -2.363
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "CL-STAIR",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -9.494,
+     3.4,
+     9.208
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "CL-GS1B",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.991,
+     2.6,
+     9.208
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-GS1",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.096,
+     2.6,
+     9.208
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-ENTRY",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     5.721,
+     2.6,
+     9.208
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-MUS",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     9.129,
+     2.6,
+     9.208
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-MUS",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -9.356,
+     2.6,
+     -7.385
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-DIN",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -6.401,
+     2.6,
+     -7.385
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-DIN",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -2.955,
+     2.6,
+     -7.385
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-GREAT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.985,
+     2.6,
+     -7.385
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-GREAT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.924,
+     2.6,
+     -7.385
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-GREAT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     8.864,
+     2.6,
+     -7.385
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-GREAT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -8.807,
+     6.1,
+     -8.054
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-GS2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.364,
+     6.9,
+     -5.777
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "CL-GS2B",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.364,
+     6.1,
+     -8.985
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-SPA",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.169,
+     6.1,
+     -6.45
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-PRI",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.169,
+     6.1,
+     -9.658
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-PRI",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     7.56,
+     6.1,
+     -6.068
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CL-DRS",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     7.56,
+     6.9,
+     -9.276
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "CL-PRIB",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -8.729,
+     6.9,
+     -3.123
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "CL-ART",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.521,
+     6.9,
+     -3.123
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "CL-ART",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.312,
+     6.9,
+     -3.123
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "CL-ART",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     3.896,
+     6.9,
+     -3.123
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "CL-ART",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     8.417,
+     6.9,
+     -2.363
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "CL-STAIR-U",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     11.158,
+     2.05,
+     4.953
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.305,
+     2.05,
+     11.587
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.115,
+     2.05,
+     11.587
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.859,
+     2.05,
+     -10.248
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     5.049,
+     2.05,
+     -10.248
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "CL-CORS",
+   "CL-CORN",
+   "CL-CORW",
+   "CL-CORE",
+   "CL-SCUL",
+   "CL-KIT",
+   "CL-MECH",
+   "CL-LDY",
+   "CL-PWD",
+   "CL-STAIR",
+   "CL-GS1B",
+   "CL-GS1",
+   "CL-ENTRY",
+   "CL-MUS",
+   "CL-DIN",
+   "CL-GREAT",
+   "CL-STAIR-U"
+  ],
+  "rooms_missed": [
+   "CL-GS2",
+   "CL-GS2B",
+   "CL-SPA",
+   "CL-PRI",
+   "CL-DRS",
+   "CL-PRIB",
+   "CL-ART"
+  ],
+  "stair_links": [
+   {
+    "bottom": [
+     6.55,
+     0.3,
+     -0.796
+    ],
+    "top": [
+     10.283,
+     3.8,
+     -0.796
+    ],
+    "joined": true
+   }
+  ],
+  "area_m2": 741.701
+ },
+ "files": {
+  "hero": {
+   "file": "estate-crystal-light-residence-hero.glb",
+   "bytes": 8554300,
+   "sha256": "977d093279237b7ba6a7da22983013a9701ea894143f2754422fd9d13e379359",
+   "triangles": 47970,
+   "draws": 137,
+   "materials": 21,
+   "textures": 36
+  },
+  "nav": {
+   "file": "estate-crystal-light-residence-nav.glb",
+   "bytes": 28992,
+   "sha256": "755bd58f286971ae96969bb8ff1d392dabc4b0de129b6b31154a8d87b1e79286",
+   "triangles": 950,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "estate-crystal-light-residence-collision.glb",
+   "bytes": 183956,
+   "sha256": "87ccd2132b13f4e92ade9abb1b9f7de1cefd9142d71b342e50440bbb5719e734",
+   "triangles": 3887,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "estate-crystal-light-residence.glb",
+   "bytes": 550748,
+   "sha256": "aca480229b9c5fb4f8bc06cb4c1139217004af6f319354c37f2910164523b5ad",
+   "triangles": 8346,
+   "draws": 10,
+   "materials": 10,
+   "textures": 0,
+   "reduced": [
+    "lighting",
+    "planting",
+    "furniture"
+   ]
+  },
+  "lod1": {
+   "file": "estate-crystal-light-residence-lod1.glb",
+   "bytes": 30384,
+   "sha256": "82c68c06d12bbb8c15de7221906f34522398dc73839403efadb869c6d6461c71",
+   "triangles": 416,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "estate-crystal-light-residence.blend",
+   "bytes": 957524,
+   "sha256": "6971ce8914c6fd2805e9290a410063d12e335d9d4c16374a136fc57d5993c1b1"
+  },
+  "thumb_day": {
+   "file": "estate-crystal-light-residence-day.webp",
+   "bytes": 32958,
+   "sha256": "2e36c19d4fe9d2b38fb9e27aa32f5543695435122a8a13d3ca0c1b805d58dcc9"
+  },
+  "thumb_night": {
+   "file": "estate-crystal-light-residence-night.webp",
+   "bytes": 15734,
+   "sha256": "8533825fb009d858e2327a9e57c9b95640615634073a7e39c109e03c589c673b"
+  },
+  "thumb_interior": {
+   "file": "estate-crystal-light-residence-interior.webp",
+   "bytes": 34906,
+   "sha256": "ce28d4408bc3ce22855384319f902810608b04455b7919fb431e801870190167"
+  }
+ },
+ "seconds": {
+  "build": 6.1,
+  "total": 232.6
+ },
+ "blender": "5.3.1"
+}

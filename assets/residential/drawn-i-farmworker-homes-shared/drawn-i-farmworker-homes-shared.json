@@ -1,0 +1,230 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "drawn-i-farmworker-homes-shared",
+ "name": "Farm Community Shared House",
+ "family": "residential",
+ "lineage": "L59/L60 drawings",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "bm-program/i-farmworker-homes/shared",
+ "type_id": "bmt:bm-program/i-farmworker-homes/shared@5a92ca92af1f",
+ "source": {
+  "file": "docs/master-plan/l60/production/i-farmworker-homes/shared/production-l60.json",
+  "sha256": "b768b86cc385b158d7d4c20d473a49cb92abe504ca5b5656ffc4112002ce42fa"
+ },
+ "hold": null,
+ "corrections": [
+  {
+   "window": "W01",
+   "action": "omitted: the doorway takes its place"
+  }
+ ],
+ "dimensions": {
+  "width_m": 8.0,
+  "depth_m": 5.0,
+  "levels": 1,
+  "bounds_min": [
+   -4.6,
+   0.0,
+   -4.305
+  ],
+  "bounds_max": [
+   4.6,
+   4.435,
+   4.655
+  ],
+  "interior_m2": 40.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 2,
+ "doors": {
+  "drawn": 3,
+  "built": 3,
+  "leaves": 4
+ },
+ "windows": {
+  "drawn": 3,
+  "built": 2,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 4,
+  "new_in_l74": 3
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -1.2,
+     2.7,
+     1.25
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "SH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.2,
+     2.7,
+     -1.25
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "SH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.8,
+     2.7,
+     0.0
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "SH-02",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.01,
+     2.05,
+     2.825
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -2.41,
+     2.05,
+     2.825
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.047,
+     2.05,
+     -2.825
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "SH-01",
+   "SH-02"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 204.347
+ },
+ "files": {
+  "hero": {
+   "file": "drawn-i-farmworker-homes-shared-hero.glb",
+   "bytes": 1436204,
+   "sha256": "12f8b8d53206f03cf1415ba8569e6e0c7a348b3c9f44cc38dd5e4abb80b194a0",
+   "triangles": 7710,
+   "draws": 41,
+   "materials": 16,
+   "textures": 30
+  },
+  "nav": {
+   "file": "drawn-i-farmworker-homes-shared-nav.glb",
+   "bytes": 7288,
+   "sha256": "b7a816ec4572264cccb403d57c8f19354c6689ef5b5433c857afe395fe8f2738",
+   "triangles": 205,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "drawn-i-farmworker-homes-shared-collision.glb",
+   "bytes": 19864,
+   "sha256": "f7ab1f62587392de9d11c222e85c395e2a468dd3f9252bc0bc985cfd94d150b2",
+   "triangles": 400,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "drawn-i-farmworker-homes-shared.glb",
+   "bytes": 133364,
+   "sha256": "f8b31366848a64014173813ac2d5f50c33b064b99f1a1ca14770252105f6b99f",
+   "triangles": 1982,
+   "draws": 10,
+   "materials": 10,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "drawn-i-farmworker-homes-shared-lod1.glb",
+   "bytes": 7228,
+   "sha256": "eadb1f5dbf8c88378529de8937ee3f7f621b3468b7e94bd81bb310247aaf92bb",
+   "triangles": 70,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "drawn-i-farmworker-homes-shared.blend",
+   "bytes": 249771,
+   "sha256": "8859b782eab6d98ee47613370423fec8a494799229eb23f4f0f526ed723090c9"
+  },
+  "thumb_day": {
+   "file": "drawn-i-farmworker-homes-shared-day.webp",
+   "bytes": 21180,
+   "sha256": "984a1ec0d3c089acf27ae54faba6ecf4491aec9d940ec7e59e42b4e2e5b21528"
+  },
+  "thumb_night": {
+   "file": "drawn-i-farmworker-homes-shared-night.webp",
+   "bytes": 11368,
+   "sha256": "e66124af1b5209256a366f4382e9ab5f7be5f5683cfbd09f2303ba08b8fa3e09"
+  },
+  "thumb_interior": {
+   "file": "drawn-i-farmworker-homes-shared-interior.webp",
+   "bytes": 17066,
+   "sha256": "7e10321245c9e879b3e01bfa3ec4d83d4a74e1e9109f836803425d517e79ce51"
+  }
+ },
+ "seconds": {
+  "build": 1.6,
+  "total": 93.3
+ },
+ "blender": "5.3.1"
+}

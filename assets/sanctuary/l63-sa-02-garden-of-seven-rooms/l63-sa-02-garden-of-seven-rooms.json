@@ -1,0 +1,178 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l63-sa-02-garden-of-seven-rooms",
+ "name": "Garden of Seven Rooms",
+ "family": "sanctuary",
+ "lineage": "L63 concept collection",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L63-SA-02",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l63/concepts/sanctuary/l63-sa-02-garden-of-seven-rooms/spec-l63.json",
+  "sha256": "baede74a32dc899cacd9b0a9e8dab97b5f759c58634ead68af57eb0cb3d1e702"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 31.672,
+  "depth_m": 26.289,
+  "levels": 1,
+  "bounds_min": [
+   -16.066,
+   -0.1,
+   -13.374
+  ],
+  "bounds_max": [
+   16.066,
+   3.743,
+   15.324
+  ],
+  "interior_m2": 0.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 0,
+ "doors": {
+  "drawn": 7,
+  "built": 7,
+  "leaves": 0
+ },
+ "windows": {
+  "drawn": 16,
+  "built": 16,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 0
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -8.141,
+     2.05,
+     13.494
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -10.531,
+     2.05,
+     13.494
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 927.248
+ },
+ "files": {
+  "hero": {
+   "file": "l63-sa-02-garden-of-seven-rooms-hero.glb",
+   "bytes": 4363220,
+   "sha256": "c576ce39329ea32afb3e01ffca3c7f5cadd89a7a5739c4951092179683877960",
+   "triangles": 2616,
+   "draws": 24,
+   "materials": 15,
+   "textures": 30
+  },
+  "nav": {
+   "file": "l63-sa-02-garden-of-seven-rooms-nav.glb",
+   "bytes": 9928,
+   "sha256": "9aceec4e424af3c85ff2792c4f667c9eab27e2e49e7365015de7679135aac3d2",
+   "triangles": 288,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l63-sa-02-garden-of-seven-rooms-collision.glb",
+   "bytes": 61648,
+   "sha256": "2fd4d0e55878f3e6483d7374e713c7fa18233e3e0b6d8cf8280b576eab354f91",
+   "triangles": 1313,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l63-sa-02-garden-of-seven-rooms.glb",
+   "bytes": 99880,
+   "sha256": "833b252f53a784a4d3e82b41839362da50b3d3c4764feea0ad6d826e0b4e4dec",
+   "triangles": 1326,
+   "draws": 10,
+   "materials": 10,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l63-sa-02-garden-of-seven-rooms-lod1.glb",
+   "bytes": 22276,
+   "sha256": "4c06c81bf52578ae23670c22f9aba2ac44d5801e76b865ad3185190f26394efd",
+   "triangles": 269,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "l63-sa-02-garden-of-seven-rooms.blend",
+   "bytes": 210127,
+   "sha256": "89f25a01917e91f4c5acbbd5f08d14d9bd5588b0325a96fa09f9dc6ef455364b"
+  },
+  "thumb_day": {
+   "file": "l63-sa-02-garden-of-seven-rooms-day.webp",
+   "bytes": 14016,
+   "sha256": "33f16828a16302aad845fc105abc2e5e8d511ffc279b950a69d4f35c374071ca"
+  },
+  "thumb_night": {
+   "file": "l63-sa-02-garden-of-seven-rooms-night.webp",
+   "bytes": 5452,
+   "sha256": "65b215966fd141bae04fc90724c0ef04dfbdc3497e99dd5f6b2d8b78e6ac8e0f"
+  },
+  "thumb_interior": {
+   "file": "l63-sa-02-garden-of-seven-rooms-interior.webp",
+   "bytes": 9384,
+   "sha256": "ee84746ab77edd4647b34c54386198e7513f720c3f2d7237d8d3051cb99a5235"
+  }
+ },
+ "seconds": {
+  "build": 2.8,
+  "total": 50.5
+ },
+ "blender": "5.3.1"
+}

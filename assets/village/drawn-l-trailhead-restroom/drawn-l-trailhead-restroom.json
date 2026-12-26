@@ -1,0 +1,214 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "drawn-l-trailhead-restroom",
+ "name": "Trailhead Restroom",
+ "family": "village",
+ "lineage": "L59/L60 drawings",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "bm-program/l-trailhead/restroom",
+ "type_id": "bmt:bm-program/l-trailhead/restroom@666fd943ce95",
+ "source": {
+  "file": "docs/master-plan/l60/production/l-trailhead/restroom/production-l60.json",
+  "sha256": "e1d73f6222fc75bb4c8747f737671ca8504b40fc76a23a26a260fea09977ce1b"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 4.67,
+  "depth_m": 3.0,
+  "levels": 1,
+  "bounds_min": [
+   -3.0,
+   0.0,
+   -2.36
+  ],
+  "bounds_max": [
+   3.414,
+   4.117,
+   11.0
+  ],
+  "interior_m2": 13.998
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 2,
+ "doors": {
+  "drawn": 2,
+  "built": 2,
+  "leaves": 2
+ },
+ "windows": {
+  "drawn": 0,
+  "built": 0,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 4,
+  "new_in_l74": 0
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -1.167,
+     2.7,
+     0.0
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "TH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.167,
+     2.7,
+     0.0
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "TH-02",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.415,
+     2.05,
+     1.825
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.919,
+     2.05,
+     1.825
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.919,
+     2.05,
+     1.825
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "TH-01",
+   "TH-02"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 283.647
+ },
+ "files": {
+  "hero": {
+   "file": "drawn-l-trailhead-restroom-hero.glb",
+   "bytes": 3195716,
+   "sha256": "5e833251f1350f8bd7dd431a70b6558b5e1889719bd972196e3a4a8b366bc047",
+   "triangles": 3732,
+   "draws": 33,
+   "materials": 14,
+   "textures": 24
+  },
+  "nav": {
+   "file": "drawn-l-trailhead-restroom-nav.glb",
+   "bytes": 8752,
+   "sha256": "a04339ffb8c34f1a3efa1d22b9b17d5c23c0324daaf1eed0ce62b3fa8167c772",
+   "triangles": 262,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "drawn-l-trailhead-restroom-collision.glb",
+   "bytes": 12884,
+   "sha256": "5e11ca9bc21ca9cf01e7707227b26737c1900896821842d4ef72872fccc90752",
+   "triangles": 254,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "drawn-l-trailhead-restroom.glb",
+   "bytes": 105484,
+   "sha256": "ed5740851f0b97b11f2701d2d25021f9f607f84d49853b252320d0bae0d79614",
+   "triangles": 1760,
+   "draws": 9,
+   "materials": 9,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "drawn-l-trailhead-restroom-lod1.glb",
+   "bytes": 10220,
+   "sha256": "3fa4cc82d150cd7d2e809db821f03de71d0fba338314109e5568f8096c87293e",
+   "triangles": 124,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "master": {
+   "file": "drawn-l-trailhead-restroom.blend",
+   "bytes": 191734,
+   "sha256": "de8c71bd2ced30dac0c61c22aa97dc67102fc78152568b00de98ef697ff0386e"
+  },
+  "thumb_day": {
+   "file": "drawn-l-trailhead-restroom-day.webp",
+   "bytes": 19194,
+   "sha256": "0531e5e3606266b1c1d2abaa707f3e2338799eede58825d36c8625912dacfbf6"
+  },
+  "thumb_night": {
+   "file": "drawn-l-trailhead-restroom-night.webp",
+   "bytes": 9528,
+   "sha256": "53af8c54638eac7ae42e17502b21cc209bf4a60c61a5ce5473c4121123f18567"
+  },
+  "thumb_interior": {
+   "file": "drawn-l-trailhead-restroom-interior.webp",
+   "bytes": 14094,
+   "sha256": "23a4458112c64b8e85f1f869eefe1fdbe72eb48fc9b10de7f89c13b4d963399b"
+  }
+ },
+ "seconds": {
+  "build": 2.6,
+  "total": 92.0
+ },
+ "blender": "5.3.1"
+}

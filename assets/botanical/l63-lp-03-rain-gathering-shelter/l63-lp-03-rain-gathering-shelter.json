@@ -1,0 +1,180 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l63-lp-03-rain-gathering-shelter",
+ "name": "Rain Gathering Shelter",
+ "family": "botanical",
+ "lineage": "L63 concept collection",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L63-LP-03",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l63/concepts/landscape_pavilion/l63-lp-03-rain-gathering-shelter/spec-l63.json",
+  "sha256": "ab82f8dc188e88ffe7dde2511e11a37d2529ef82f58e81765a00c0d5a533cf63"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 8.348,
+  "depth_m": 7.94,
+  "levels": 1,
+  "bounds_min": [
+   -4.174,
+   -0.1,
+   -3.97
+  ],
+  "bounds_max": [
+   4.881,
+   4.308,
+   5.6
+  ],
+  "interior_m2": 0.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 0,
+ "doors": {
+  "drawn": 0,
+  "built": 0,
+  "leaves": 0
+ },
+ "windows": {
+  "drawn": 0,
+  "built": 0,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 6
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -3.083,
+     1.15,
+     -0.006
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "DECK",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.646,
+     1.15,
+     -1.847
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "DECK",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "DECK"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 194.323
+ },
+ "files": {
+  "hero": {
+   "file": "l63-lp-03-rain-gathering-shelter-hero.glb",
+   "bytes": 587908,
+   "sha256": "9e150f248f53566fa8fa7574eaed8ed9d88daed761f43d8de4d441bc786202d4",
+   "triangles": 2614,
+   "draws": 17,
+   "materials": 11,
+   "textures": 18
+  },
+  "nav": {
+   "file": "l63-lp-03-rain-gathering-shelter-nav.glb",
+   "bytes": 7324,
+   "sha256": "a2a60302a2d5a4a12d66360c433faad961a0633dab89227bd6ffd0ae8a202e70",
+   "triangles": 210,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l63-lp-03-rain-gathering-shelter-collision.glb",
+   "bytes": 6416,
+   "sha256": "373a392618d5ef227ab4537f03ff1b4b8ec4e8e2d3b1a5148ae6d917cba1a305",
+   "triangles": 102,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l63-lp-03-rain-gathering-shelter.glb",
+   "bytes": 87640,
+   "sha256": "476ae8f2ada9352df43ddfc495a1fbc7a4a8c81aa5f2c79c07c17494d845b0f8",
+   "triangles": 1382,
+   "draws": 8,
+   "materials": 8,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l63-lp-03-rain-gathering-shelter-lod1.glb",
+   "bytes": 28292,
+   "sha256": "5424a747c8d24545fa32c390efc41c6149fabcd2fec83c504f48e02a9c136874",
+   "triangles": 415,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "master": {
+   "file": "l63-lp-03-rain-gathering-shelter.blend",
+   "bytes": 177745,
+   "sha256": "0cdddfa569a3cb9ee7f2e284ecb5863d5aba28dd3e92f543c0fc7bb3585e802b"
+  },
+  "thumb_day": {
+   "file": "l63-lp-03-rain-gathering-shelter-day.webp",
+   "bytes": 19260,
+   "sha256": "cebb0213675ff8c3defa98aa3388b964861e885900ae669b595c401f8b2705b3"
+  },
+  "thumb_night": {
+   "file": "l63-lp-03-rain-gathering-shelter-night.webp",
+   "bytes": 8670,
+   "sha256": "cc8dac966769f6e05b616694048f50a760a65248b37ddacab3ec4f1f4313fbfc"
+  },
+  "thumb_interior": {
+   "file": "l63-lp-03-rain-gathering-shelter-interior.webp",
+   "bytes": 18656,
+   "sha256": "d2e471c05d5112364d8492b9dbff918fe72df1b2c5ca55101d990a9dc1ec6389"
+  }
+ },
+ "seconds": {
+  "build": 0.6,
+  "total": 41.5
+ },
+ "blender": "5.3.1"
+}

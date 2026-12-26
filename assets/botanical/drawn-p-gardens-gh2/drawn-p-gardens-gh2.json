@@ -1,0 +1,299 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "drawn-p-gardens-gh2",
+ "name": "Garden Greenhouse 2",
+ "family": "botanical",
+ "lineage": "L59/L60 drawings",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "bm-program/p-gardens/gh2",
+ "type_id": "bmt:bm-program/p-gardens/gh2@3ff0834cb902",
+ "source": {
+  "file": "docs/master-plan/l60/production/p-gardens/gh2/production-l60.json",
+  "sha256": "8b080465c95ec05ad3f79208af1df8b224772821b1446685a6fbcdaa2f36b8ac"
+ },
+ "hold": null,
+ "corrections": [
+  {
+   "window": "W04",
+   "action": "narrowed from 8.60 to 3.31 m beside the doorway"
+  },
+  {
+   "window": "W03",
+   "action": "narrowed from 8.60 to 3.31 m beside the doorway"
+  }
+ ],
+ "dimensions": {
+  "width_m": 30.0,
+  "depth_m": 9.0,
+  "levels": 1,
+  "bounds_min": [
+   -17.155,
+   0.0,
+   -4.861
+  ],
+  "bounds_max": [
+   17.155,
+   4.985,
+   4.861
+  ],
+  "interior_m2": 270.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   1.0,
+   0.0
+  ],
+  "placed": false
+ },
+ "rooms": 1,
+ "doors": {
+  "drawn": 2,
+  "built": 2,
+  "leaves": 4
+ },
+ "windows": {
+  "drawn": 4,
+  "built": 4,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 1,
+  "new_in_l74": 0
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -12.0,
+     2.6,
+     2.25
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "PG-2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -12.0,
+     2.6,
+     -2.25
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "PG-2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -6.0,
+     2.6,
+     2.25
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "PG-2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -6.0,
+     2.6,
+     -2.25
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "PG-2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     2.25
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "PG-2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     -2.25
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "PG-2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     6.0,
+     2.6,
+     2.25
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "PG-2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     6.0,
+     2.6,
+     -2.25
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "PG-2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     12.0,
+     2.6,
+     2.25
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "PG-2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     12.0,
+     2.6,
+     -2.25
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "PG-2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     15.325,
+     2.05,
+     1.21
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -15.325,
+     2.05,
+     -1.21
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "PG-2"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 613.215
+ },
+ "files": {
+  "hero": {
+   "file": "drawn-p-gardens-gh2-hero.glb",
+   "bytes": 1105204,
+   "sha256": "0be56ac5b801732ecee45050c8d291abe2f31dd525500c0146cd0e1670bc5e3b",
+   "triangles": 11076,
+   "draws": 31,
+   "materials": 11,
+   "textures": 18
+  },
+  "nav": {
+   "file": "drawn-p-gardens-gh2-nav.glb",
+   "bytes": 7768,
+   "sha256": "9b0484e50e4e495f3462f630a9748e284d9e50b55da6a612343a02d35f3d6d0c",
+   "triangles": 225,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "drawn-p-gardens-gh2-collision.glb",
+   "bytes": 15496,
+   "sha256": "86065f239e7eac0c69fc003aea1145be392364e0c1c25df63b7b24460699d798",
+   "triangles": 300,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "drawn-p-gardens-gh2.glb",
+   "bytes": 205724,
+   "sha256": "50364d1c6c60a293506eb206a91d84119a638586138f1bcce60e0b73ad13c9ef",
+   "triangles": 3464,
+   "draws": 8,
+   "materials": 8,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "drawn-p-gardens-gh2-lod1.glb",
+   "bytes": 12600,
+   "sha256": "93a84bfa2af9db7ee7e8eb086dc0e1b8db0f4a3f79a10979fa822980becb571b",
+   "triangles": 158,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "drawn-p-gardens-gh2.blend",
+   "bytes": 289059,
+   "sha256": "fe05df2f88670e26b675a04da4dc1ceb1c21e193ed21ac12f56c03142f374586"
+  },
+  "thumb_day": {
+   "file": "drawn-p-gardens-gh2-day.webp",
+   "bytes": 14992,
+   "sha256": "4f7279e2a41b9a37fcada7aabf7b96b59b38f2e2be37990f33340e7106e61dd9"
+  },
+  "thumb_night": {
+   "file": "drawn-p-gardens-gh2-night.webp",
+   "bytes": 7682,
+   "sha256": "2147c58a22c3df5a0bac8018fd9a34f1812f52a9fb9ace2d7247d3318ce6101b"
+  },
+  "thumb_interior": {
+   "file": "drawn-p-gardens-gh2-interior.webp",
+   "bytes": 20970,
+   "sha256": "26913171e3e9a5678ac5c2d30d107ca273fdfb77c13d51611a70785d0beeacbf"
+  }
+ },
+ "seconds": {
+  "build": 1.5,
+  "total": 66.5
+ },
+ "blender": "5.3.1"
+}

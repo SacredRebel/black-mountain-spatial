@@ -1,0 +1,280 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l63-wr-03-spiral-rest-cabins",
+ "name": "Spiral Rest Cabins",
+ "family": "wellness-resort",
+ "lineage": "L63 concept collection",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L63-WR-03",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l63/concepts/wellness/l63-wr-03-spiral-rest-cabins/spec-l63.json",
+  "sha256": "5852f94938db8fb34e8915be3a5e29b139d03972a750039702a403753da40180"
+ },
+ "hold": null,
+ "corrections": [
+  {
+   "roof": "eaves",
+   "action": "1 roof facets trimmed at the wall: as drawn, a lower eave ran into the room next door"
+  }
+ ],
+ "dimensions": {
+  "width_m": 63.568,
+  "depth_m": 44.804,
+  "levels": 1,
+  "bounds_min": [
+   -31.955,
+   0.0,
+   -22.618
+  ],
+  "bounds_max": [
+   31.897,
+   4.027,
+   22.529
+  ],
+  "interior_m2": 208.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   -1.0,
+   0.0
+  ],
+  "placed": false
+ },
+ "rooms": 8,
+ "doors": {
+  "drawn": 8,
+  "built": 8,
+  "leaves": 8
+ },
+ "windows": {
+  "drawn": 32,
+  "built": 32,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 32
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -4.85,
+     2.6,
+     -8.073
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "K1_C",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -5.811,
+     2.6,
+     -14.078
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "K2_C",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -12.629,
+     2.6,
+     -18.159
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "K3_C",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -22.438,
+     2.6,
+     -14.763
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "K4_C",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -27.277,
+     2.6,
+     -2.094
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "K5_C",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -18.661,
+     2.6,
+     13.388
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "K6_C",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.069,
+     2.6,
+     17.768
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "K7_C",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     27.541,
+     2.6,
+     -1.304
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "K8_C",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -13.3,
+     2.05,
+     -14.385
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -15.679,
+     2.05,
+     10.643
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "K1_C",
+   "K2_C",
+   "K3_C",
+   "K4_C",
+   "K5_C",
+   "K6_C",
+   "K7_C",
+   "K8_C"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 2405.563
+ },
+ "files": {
+  "hero": {
+   "file": "l63-wr-03-spiral-rest-cabins-hero.glb",
+   "bytes": 2262820,
+   "sha256": "a5904be7bfc9b54484fc5934536a1d52fdfe54e10d08038f9f4182b497470f1f",
+   "triangles": 18689,
+   "draws": 49,
+   "materials": 16,
+   "textures": 33
+  },
+  "nav": {
+   "file": "l63-wr-03-spiral-rest-cabins-nav.glb",
+   "bytes": 23660,
+   "sha256": "4622f6141360855929627692f7bf6cf59f0573eafc7dccea11f715bc9373217f",
+   "triangles": 741,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l63-wr-03-spiral-rest-cabins-collision.glb",
+   "bytes": 116908,
+   "sha256": "65199089408f2ee292924e473c830aa927d509506feef85a1d527684f6b991de",
+   "triangles": 2492,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l63-wr-03-spiral-rest-cabins.glb",
+   "bytes": 566860,
+   "sha256": "eb37210f2307b93fd0038df5199f6c0fbbf9d3c707cbca4f1bd9dde874981830",
+   "triangles": 7953,
+   "draws": 11,
+   "materials": 11,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l63-wr-03-spiral-rest-cabins-lod1.glb",
+   "bytes": 28604,
+   "sha256": "5d1bf482c5d24c62474deebb55195d85caabdf481bd347969b043285af4a9c46",
+   "triangles": 371,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "l63-wr-03-spiral-rest-cabins.blend",
+   "bytes": 523743,
+   "sha256": "4ba1eeba62d038d36de259e82722f15084b5ff9b14e91a7ebe23a2687b9d6a18"
+  },
+  "thumb_day": {
+   "file": "l63-wr-03-spiral-rest-cabins-day.webp",
+   "bytes": 13032,
+   "sha256": "19104ec24d1d2bd7667bc9b7d6b586c875fa290bee6783bc63d851ea8f82e54f"
+  },
+  "thumb_night": {
+   "file": "l63-wr-03-spiral-rest-cabins-night.webp",
+   "bytes": 5504,
+   "sha256": "58d838fabbe890f89b281e9439e8de0eff0da84879cac898606fbbb509740797"
+  },
+  "thumb_interior": {
+   "file": "l63-wr-03-spiral-rest-cabins-interior.webp",
+   "bytes": 22142,
+   "sha256": "151fb8834dcec7f5b60956c72523fa2ed9467b79ef25f4b39cda8f5869ed34a4"
+  }
+ },
+ "seconds": {
+  "build": 4.3,
+  "total": 83.0
+ },
+ "blender": "5.3.1"
+}

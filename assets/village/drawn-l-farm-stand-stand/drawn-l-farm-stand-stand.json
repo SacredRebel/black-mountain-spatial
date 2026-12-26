@@ -1,0 +1,219 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "drawn-l-farm-stand-stand",
+ "name": "Farm Stand",
+ "family": "village",
+ "lineage": "L59/L60 drawings",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "bm-program/l-farm-stand/stand",
+ "type_id": "bmt:bm-program/l-farm-stand/stand@fa758f23973b",
+ "source": {
+  "file": "docs/master-plan/l60/production/l-farm-stand/stand/production-l60.json",
+  "sha256": "aacaff064ef273e66066b3f698d6a925553ade6406c3551c79b269df55321869"
+ },
+ "hold": null,
+ "corrections": [
+  {
+   "window": "W01",
+   "action": "omitted: the doorway takes its place"
+  }
+ ],
+ "dimensions": {
+  "width_m": 7.5,
+  "depth_m": 4.4,
+  "levels": 1,
+  "bounds_min": [
+   -4.35,
+   0.0,
+   -4.005
+  ],
+  "bounds_max": [
+   4.35,
+   4.705,
+   7.18
+  ],
+  "interior_m2": 33.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 2,
+ "doors": {
+  "drawn": 3,
+  "built": 3,
+  "leaves": 4
+ },
+ "windows": {
+  "drawn": 3,
+  "built": 2,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 2
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -0.795,
+     2.6,
+     0.0
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.954,
+     3.1,
+     0.0
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "FS-02",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.415,
+     2.05,
+     2.525
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -2.005,
+     2.05,
+     2.525
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.203,
+     2.05,
+     -2.525
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "FS-01",
+   "FS-02"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 241.247
+ },
+ "files": {
+  "hero": {
+   "file": "drawn-l-farm-stand-stand-hero.glb",
+   "bytes": 4871920,
+   "sha256": "1a9d30b742e3438229222fbeb9ec6f69fe4ec3434e1f12b51467c7f626f24263",
+   "triangles": 5522,
+   "draws": 39,
+   "materials": 17,
+   "textures": 30
+  },
+  "nav": {
+   "file": "drawn-l-farm-stand-stand-nav.glb",
+   "bytes": 7896,
+   "sha256": "8d0636d4d3fe25b1dc23eb8ec650113732fd25020bb2147337c537117efb7488",
+   "triangles": 231,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "drawn-l-farm-stand-stand-collision.glb",
+   "bytes": 17644,
+   "sha256": "896825383e5e9ccfe0fdf28789edeaddfe1443c4b3c1db2cc499950df02b73e5",
+   "triangles": 362,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "drawn-l-farm-stand-stand.glb",
+   "bytes": 117948,
+   "sha256": "7dbb90af95cd066146b6a35777fe603f32b9dc9ebd68132177b3bdafff58a0c0",
+   "triangles": 1822,
+   "draws": 10,
+   "materials": 10,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "drawn-l-farm-stand-stand-lod1.glb",
+   "bytes": 10296,
+   "sha256": "23885601fb34248f2b0b0d0df7d6220082c43b8db79717f79c77c12f0adcf7dc",
+   "triangles": 114,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "drawn-l-farm-stand-stand.blend",
+   "bytes": 222027,
+   "sha256": "97b389b479fb173176e609eeb7613ffd9e30a0adcb410c9b463fffdaaa80af0f"
+  },
+  "thumb_day": {
+   "file": "drawn-l-farm-stand-stand-day.webp",
+   "bytes": 19328,
+   "sha256": "790540a82cba19663920e2f93ad745dc804e91dd9bb237894befb9b54859d6df"
+  },
+  "thumb_night": {
+   "file": "drawn-l-farm-stand-stand-night.webp",
+   "bytes": 9516,
+   "sha256": "73cde1c7e254a157d1186cfd4827c293f8def14dbe3bc4098fea1cba7ed6cefc"
+  },
+  "thumb_interior": {
+   "file": "drawn-l-farm-stand-stand-interior.webp",
+   "bytes": 14584,
+   "sha256": "e2955c79666c9e7ec446c07dff57c8083937d582843f7119c9aedeaf8907999c"
+  }
+ },
+ "seconds": {
+  "build": 3.3,
+  "total": 89.7
+ },
+ "blender": "5.3.1"
+}

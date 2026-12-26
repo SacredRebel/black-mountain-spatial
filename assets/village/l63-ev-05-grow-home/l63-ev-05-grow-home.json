@@ -1,0 +1,286 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l63-ev-05-grow-home",
+ "name": "Grow-Home",
+ "family": "village",
+ "lineage": "L63 concept collection",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L63-EV-05",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l63/concepts/eco_village/l63-ev-05-grow-home/spec-l63.json",
+  "sha256": "656fe63cf0f443a22a5cf7d3bc58819934fe7543d1bf1636d8f251b7c1bd9a26"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 15.6,
+  "depth_m": 8.4,
+  "levels": 1,
+  "bounds_min": [
+   -7.8,
+   0.0,
+   -4.202
+  ],
+  "bounds_max": [
+   9.03,
+   4.427,
+   5.78
+  ],
+  "interior_m2": 103.68
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 8,
+ "doors": {
+  "drawn": 11,
+  "built": 11,
+  "leaves": 11
+ },
+ "windows": {
+  "drawn": 10,
+  "built": 10,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 15
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -5.4,
+     2.6,
+     1.8
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "CORE",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.8,
+     2.6,
+     1.8
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "B1",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -5.4,
+     2.6,
+     -1.8
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "LIV",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.8,
+     2.6,
+     -1.8
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "K",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.8,
+     2.6,
+     1.8
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "B2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.8,
+     2.6,
+     -1.8
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "B3",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     5.4,
+     2.6,
+     1.8
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "ENT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     5.4,
+     2.6,
+     -1.8
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "DIN",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.605,
+     2.05,
+     3.95
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -6.195,
+     2.05,
+     3.95
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     7.55,
+     2.05,
+     1.005
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "CORE",
+   "B1",
+   "LIV",
+   "K",
+   "B2",
+   "B3",
+   "ENT",
+   "DIN"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 317.315
+ },
+ "files": {
+  "hero": {
+   "file": "l63-ev-05-grow-home-hero.glb",
+   "bytes": 6300844,
+   "sha256": "b5456e30cbb945582bab93f18d21231cc7f8b432d36f1ec5cf0496e2b5b521e1",
+   "triangles": 12190,
+   "draws": 66,
+   "materials": 20,
+   "textures": 36
+  },
+  "nav": {
+   "file": "l63-ev-05-grow-home-nav.glb",
+   "bytes": 12240,
+   "sha256": "23ed4a1b5028c7ffaddd3ee9f4ad898b3eaae903762fc168d701b5cd8e41d55f",
+   "triangles": 369,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l63-ev-05-grow-home-collision.glb",
+   "bytes": 57280,
+   "sha256": "bba4d1a912af28c8b08eae853d2e324645959d67fd28b8b15e2cf8eaa483a2b3",
+   "triangles": 1234,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l63-ev-05-grow-home.glb",
+   "bytes": 272340,
+   "sha256": "31124b199936a71e36ea75c4230cfa80beafe0f32bb1485521747a020b20c9ee",
+   "triangles": 4212,
+   "draws": 12,
+   "materials": 12,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l63-ev-05-grow-home-lod1.glb",
+   "bytes": 7332,
+   "sha256": "7b984c6c6b828e72575340c6ba963cf0c700cb6c6afa8e5ee71eca0e8e07384e",
+   "triangles": 70,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "l63-ev-05-grow-home.blend",
+   "bytes": 338821,
+   "sha256": "7ead0d49ce70a18a8e0beda88c7f39b009334592bb244982e1911493637c9f0f"
+  },
+  "thumb_day": {
+   "file": "l63-ev-05-grow-home-day.webp",
+   "bytes": 17948,
+   "sha256": "ae97a931b24043c93ee54705fb25b5284ffaa489e6a94cbe71968f6e3a363bc1"
+  },
+  "thumb_night": {
+   "file": "l63-ev-05-grow-home-night.webp",
+   "bytes": 10442,
+   "sha256": "cf508b1f9309ee2be1eb25e42b6f5af762bb6e97df13619d9e417cde7224f81f"
+  },
+  "thumb_interior": {
+   "file": "l63-ev-05-grow-home-interior.webp",
+   "bytes": 20050,
+   "sha256": "55a376adc23b03a5e4f7fac56ebb94eb3be114ab4828fab68c11a1d08c775e81"
+  }
+ },
+ "seconds": {
+  "build": 2.8,
+  "total": 95.2
+ },
+ "blender": "5.3.1"
+}

@@ -1,0 +1,191 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l63-sa-04-dawn-terrace",
+ "name": "Dawn Terrace",
+ "family": "sanctuary",
+ "lineage": "L63 concept collection",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L63-SA-04",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l63/concepts/sanctuary/l63-sa-04-dawn-terrace/spec-l63.json",
+  "sha256": "ffa0e96974a62b9606eea0f46f4136ac2a572d2297352ab1675d66694ced6120"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 25.0,
+  "depth_m": 25.0,
+  "levels": 1,
+  "bounds_min": [
+   -14.32,
+   0.0,
+   -12.0
+  ],
+  "bounds_max": [
+   4.881,
+   4.15,
+   12.0
+  ],
+  "interior_m2": 0.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 0,
+ "doors": {
+  "drawn": 0,
+  "built": 0,
+  "leaves": 0
+ },
+ "windows": {
+  "drawn": 0,
+  "built": 0,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 2
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     1.298,
+     1.15,
+     2.249
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "STAGE",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -2.597,
+     1.15,
+     -0.0
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "STAGE",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.298,
+     1.15,
+     -2.249
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "STAGE",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "STAGE"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 170.979
+ },
+ "files": {
+  "hero": {
+   "file": "l63-sa-04-dawn-terrace-hero.glb",
+   "bytes": 1514096,
+   "sha256": "ba53a6987906737d6c009ede9435ffd299a5c2a00db22626f0cba0c9e5eddacf",
+   "triangles": 2639,
+   "draws": 11,
+   "materials": 6,
+   "textures": 12
+  },
+  "nav": {
+   "file": "l63-sa-04-dawn-terrace-nav.glb",
+   "bytes": 3964,
+   "sha256": "6a3455061f0c789eb11a7c33a101241d61949c72a476c8863cc4ab3fd6e84e7f",
+   "triangles": 90,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l63-sa-04-dawn-terrace-collision.glb",
+   "bytes": 6548,
+   "sha256": "ba7b247ca6ca3711bd9c68df4b311d3aef6f3d844a16a0ab655aa4daa805572f",
+   "triangles": 116,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l63-sa-04-dawn-terrace.glb",
+   "bytes": 138328,
+   "sha256": "a126ff5e39a81817390d63177619f11b0442b9c09d89b5b5479ca60903f97a70",
+   "triangles": 2399,
+   "draws": 5,
+   "materials": 5,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l63-sa-04-dawn-terrace-lod1.glb",
+   "bytes": 89916,
+   "sha256": "e09ab9817df4a79e33c628faedf92b87f3f3d2a688b98b53e10f2005adaa21a8",
+   "triangles": 1561,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "master": {
+   "file": "l63-sa-04-dawn-terrace.blend",
+   "bytes": 166034,
+   "sha256": "4b49464d622268e057d7f45da643d767ca1a0a07ac6056b82b871a50c6405dd5"
+  },
+  "thumb_day": {
+   "file": "l63-sa-04-dawn-terrace-day.webp",
+   "bytes": 14566,
+   "sha256": "40b38f3d139af61503202dbb691edd6ea2e9604fa190cbf2285cb305b3aaaa37"
+  },
+  "thumb_night": {
+   "file": "l63-sa-04-dawn-terrace-night.webp",
+   "bytes": 6448,
+   "sha256": "f9b75db3a688beff53052357bb61b0ef54b66d4ca65f09c11cab1032952217de"
+  },
+  "thumb_interior": {
+   "file": "l63-sa-04-dawn-terrace-interior.webp",
+   "bytes": 16622,
+   "sha256": "aa27b4192504331ddfbca77cee2f7cce15f2a6c512d88d595e6a74a47fac77a7"
+  }
+ },
+ "seconds": {
+  "build": 1.2,
+  "total": 56.7
+ },
+ "blender": "5.3.1"
+}

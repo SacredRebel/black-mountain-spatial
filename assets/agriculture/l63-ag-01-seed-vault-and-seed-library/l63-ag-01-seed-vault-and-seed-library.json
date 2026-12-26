@@ -1,0 +1,248 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l63-ag-01-seed-vault-and-seed-library",
+ "name": "Seed Vault and Seed Library",
+ "family": "agriculture",
+ "lineage": "L63 concept collection",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L63-AG-01",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l63/concepts/agriculture/l63-ag-01-seed-vault-and-seed-library/spec-l63.json",
+  "sha256": "7d91f4bb9a746fdac888f8671c7d5d1695d788bd9ff1865c6531156fc559c605"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 14.4,
+  "depth_m": 24.7,
+  "levels": 1,
+  "bounds_min": [
+   -16.0,
+   -0.1,
+   -12.595
+  ],
+  "bounds_max": [
+   16.0,
+   5.7,
+   13.83
+  ],
+  "interior_m2": 220.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 3,
+ "doors": {
+  "drawn": 3,
+  "built": 3,
+  "leaves": 4
+ },
+ "windows": {
+  "drawn": 13,
+  "built": 13,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 9
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -4.333,
+     2.6,
+     9.65
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "LIB",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.333,
+     2.6,
+     5.65
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "LIB",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     9.65
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "LIB",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     5.65
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "LIB",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.333,
+     2.6,
+     9.65
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "LIB",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.333,
+     2.6,
+     5.65
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "LIB",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     3.6,
+     1.15,
+     0.75
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "VAULT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.1,
+     1.15,
+     -9.75
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "COLD",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "VAULT",
+   "COLD",
+   "LIB"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 569.049
+ },
+ "files": {
+  "hero": {
+   "file": "l63-ag-01-seed-vault-and-seed-library-hero.glb",
+   "bytes": 2732060,
+   "sha256": "78d465c8f73b752ed86e7572adf3e09bfa6a2d3cc011e4244c8532e1519ac5c4",
+   "triangles": 20032,
+   "draws": 43,
+   "materials": 21,
+   "textures": 39
+  },
+  "nav": {
+   "file": "l63-ag-01-seed-vault-and-seed-library-nav.glb",
+   "bytes": 10012,
+   "sha256": "e648154211889c060ebf828767a5764451a5e4cba7b44398a83a4a58a7820e5c",
+   "triangles": 292,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l63-ag-01-seed-vault-and-seed-library-collision.glb",
+   "bytes": 49672,
+   "sha256": "8d67a2e80be36d64718d47d5c62191d69073e83a970af8a2d30d01b0440863a0",
+   "triangles": 1012,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l63-ag-01-seed-vault-and-seed-library.glb",
+   "bytes": 312476,
+   "sha256": "4d413f9071145df2ab901e6b948c76328f1377558635300beba892a34c47de99",
+   "triangles": 4654,
+   "draws": 13,
+   "materials": 13,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l63-ag-01-seed-vault-and-seed-library-lod1.glb",
+   "bytes": 14948,
+   "sha256": "111e9bb82385ed369515b07714ae1cc4c9ea682b5c6820e3e2cbc769bb259c77",
+   "triangles": 174,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "l63-ag-01-seed-vault-and-seed-library.blend",
+   "bytes": 503786,
+   "sha256": "7a1d9de412d982d6f596469f3416123e73c1e2c7ae10e063c942a48e26b4a393"
+  },
+  "thumb_day": {
+   "file": "l63-ag-01-seed-vault-and-seed-library-day.webp",
+   "bytes": 17744,
+   "sha256": "d32759685c42aa7ebcbf1cac8e425a4b992b06aec74331de707847a6d58d9cdf"
+  },
+  "thumb_night": {
+   "file": "l63-ag-01-seed-vault-and-seed-library-night.webp",
+   "bytes": 9710,
+   "sha256": "596d9469bf8960086dd6e6a263d0486e80ef0fd5e4437632e1a52688d33de160"
+  },
+  "thumb_interior": {
+   "file": "l63-ag-01-seed-vault-and-seed-library-interior.webp",
+   "bytes": 14142,
+   "sha256": "811885f77c92686a440919a6196b85979a9ae1941da37d972000539468bea93e"
+  }
+ },
+ "seconds": {
+  "build": 2.7,
+  "total": 76.8
+ },
+ "blender": "5.3.1"
+}

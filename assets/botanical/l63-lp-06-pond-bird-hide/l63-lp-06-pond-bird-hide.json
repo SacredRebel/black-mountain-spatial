@@ -1,0 +1,191 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l63-lp-06-pond-bird-hide",
+ "name": "Pond Bird Hide",
+ "family": "botanical",
+ "lineage": "L63 concept collection",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L63-LP-06",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l63/concepts/landscape_pavilion/l63-lp-06-pond-bird-hide/spec-l63.json",
+  "sha256": "d3a1c9dc1b21b83e25c22f75a80b24f686cff523768c1396a39f8082efb657f1"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 28.0,
+  "depth_m": 17.2,
+  "levels": 1,
+  "bounds_min": [
+   -14.45,
+   -0.5,
+   -15.014
+  ],
+  "bounds_max": [
+   14.45,
+   3.0,
+   9.05
+  ],
+  "interior_m2": 14.4
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   -1.0
+  ],
+  "placed": false
+ },
+ "rooms": 1,
+ "doors": {
+  "drawn": 1,
+  "built": 1,
+  "leaves": 1
+ },
+ "windows": {
+  "drawn": 4,
+  "built": 4,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 6
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -0.0,
+     2.6,
+     -7.4
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "HIDE",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.752,
+     2.05,
+     -8.95
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.752,
+     2.05,
+     -8.95
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "HIDE"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 110.728
+ },
+ "files": {
+  "hero": {
+   "file": "l63-lp-06-pond-bird-hide-hero.glb",
+   "bytes": 1124144,
+   "sha256": "fe26acccb495b5ed6e2f64ef0842eab8bfe6fdd6113acfe98640b76307f65a61",
+   "triangles": 2590,
+   "draws": 28,
+   "materials": 16,
+   "textures": 33
+  },
+  "nav": {
+   "file": "l63-lp-06-pond-bird-hide-nav.glb",
+   "bytes": 4352,
+   "sha256": "54272112b14444ed16470928af56fc9dd60556e957baa8e11b78e6bf3acb5b72",
+   "triangles": 101,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l63-lp-06-pond-bird-hide-collision.glb",
+   "bytes": 19456,
+   "sha256": "f8817dbdc558b4504243d87e7bf059810fff91ef098c21b26eadd349aa1af425",
+   "triangles": 384,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l63-lp-06-pond-bird-hide.glb",
+   "bytes": 103932,
+   "sha256": "77eb234c12ff4d411aa32659b0520d60255c0435b3705bc1b45c300c1b388818",
+   "triangles": 1554,
+   "draws": 12,
+   "materials": 12,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l63-lp-06-pond-bird-hide-lod1.glb",
+   "bytes": 20728,
+   "sha256": "0dc4b6d274b3d3d07c00ed663d0705329c3c314c545212b7d585b248539559c2",
+   "triangles": 270,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "l63-lp-06-pond-bird-hide.blend",
+   "bytes": 182616,
+   "sha256": "313f8d3efb5dbc98bd19937ae5950cfe838fcfacd28362eb7eb935ad860e3688"
+  },
+  "thumb_day": {
+   "file": "l63-lp-06-pond-bird-hide-day.webp",
+   "bytes": 14972,
+   "sha256": "b97fe8afa0bfa525fae1255b61f8b5e1ad77c974db18b317c8225abc39b9b905"
+  },
+  "thumb_night": {
+   "file": "l63-lp-06-pond-bird-hide-night.webp",
+   "bytes": 6676,
+   "sha256": "bfd1f8af9b26792f7a119dbe75b1b7325d4ff9cc40ff643e48c689dce6fd5bd4"
+  },
+  "thumb_interior": {
+   "file": "l63-lp-06-pond-bird-hide-interior.webp",
+   "bytes": 21292,
+   "sha256": "a437786a178207adc268b20aa061e17d9649163b2cb2d36fb711ec12194bb456"
+  }
+ },
+ "seconds": {
+  "build": 0.8,
+  "total": 50.3
+ },
+ "blender": "5.3.1"
+}

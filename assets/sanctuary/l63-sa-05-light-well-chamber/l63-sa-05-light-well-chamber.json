@@ -1,0 +1,203 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l63-sa-05-light-well-chamber",
+ "name": "Light Well Chamber",
+ "family": "sanctuary",
+ "lineage": "L63 concept collection",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L63-SA-05",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l63/concepts/sanctuary/l63-sa-05-light-well-chamber/spec-l63.json",
+  "sha256": "3fdf932a6c1151a0e1237d724b1126db78c86551b2774e31c9718e7eea38374e"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 14.976,
+  "depth_m": 10.085,
+  "levels": 1,
+  "bounds_min": [
+   -12.406,
+   -0.556,
+   -9.961
+  ],
+  "bounds_max": [
+   10.741,
+   4.77,
+   7.039
+  ],
+  "interior_m2": 52.318
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.883,
+   0.469
+  ],
+  "placed": false
+ },
+ "rooms": 2,
+ "doors": {
+  "drawn": 2,
+  "built": 2,
+  "leaves": 2
+ },
+ "windows": {
+  "drawn": 2,
+  "built": 2,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 14
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -4.413,
+     1.15,
+     1.636
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "CH",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -6.378,
+     1.15,
+     -3.48
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "CH",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.973,
+     1.15,
+     -2.574
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "CH",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.014,
+     1.15,
+     2.03
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "PAS",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "CH",
+   "PAS"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 270.888
+ },
+ "files": {
+  "hero": {
+   "file": "l63-sa-05-light-well-chamber-hero.glb",
+   "bytes": 5615680,
+   "sha256": "f9796d5f01fe3be7699c60dfcf15f7a9063c165e672f472d72ecb42cf3202e55",
+   "triangles": 5317,
+   "draws": 30,
+   "materials": 15,
+   "textures": 33
+  },
+  "nav": {
+   "file": "l63-sa-05-light-well-chamber-nav.glb",
+   "bytes": 8180,
+   "sha256": "79ddde2ccd56afd721e8cd6a3e51902221d4c4cfee1128b11f19e9113a767232",
+   "triangles": 230,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l63-sa-05-light-well-chamber-collision.glb",
+   "bytes": 42068,
+   "sha256": "68334c20691c31037c8724ae0c3e05a4a13d3e14fe22cd4a9f8440f078e75f63",
+   "triangles": 832,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l63-sa-05-light-well-chamber.glb",
+   "bytes": 279592,
+   "sha256": "307257fb4fb8c1c69ddace1255925026512a8580a202bca7d962cdc76b69ec8d",
+   "triangles": 3599,
+   "draws": 12,
+   "materials": 12,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l63-sa-05-light-well-chamber-lod1.glb",
+   "bytes": 133212,
+   "sha256": "6f5f97617fbbafb5103e6e43de5767b67726b493be60a4e4428669d0ffd912a3",
+   "triangles": 1454,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "l63-sa-05-light-well-chamber.blend",
+   "bytes": 284472,
+   "sha256": "0be1ba23003bbf8e5381ff0440be0ad76e9f1204568727c563f7088bbf3a3753"
+  },
+  "thumb_day": {
+   "file": "l63-sa-05-light-well-chamber-day.webp",
+   "bytes": 13306,
+   "sha256": "44b4a996f168e444d37f140b84a1f25574dbbe875942c8496f0fdf2c278aa3fe"
+  },
+  "thumb_night": {
+   "file": "l63-sa-05-light-well-chamber-night.webp",
+   "bytes": 4614,
+   "sha256": "ac94bb434dae61854bf1850bad1afd6c30080f47758733a97b94d93d98c8e5e4"
+  },
+  "thumb_interior": {
+   "file": "l63-sa-05-light-well-chamber-interior.webp",
+   "bytes": 10382,
+   "sha256": "4245666e9af1dd73c1337ca4a5b21a4a94d8d21887dfff9cbb2b4b04b8fc638a"
+  }
+ },
+ "seconds": {
+  "build": 2.5,
+  "total": 89.1
+ },
+ "blender": "5.3.1"
+}

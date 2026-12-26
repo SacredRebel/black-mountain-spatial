@@ -1,0 +1,268 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l63-sg-11-isometric-hex-house",
+ "name": "Isometric Hex House",
+ "family": "sacred-residence",
+ "lineage": "L63 concept collection",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L63-SG-11",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l63/concepts/sacred_residence/l63-sg-11-isometric-hex-house/spec-l63.json",
+  "sha256": "9a2d3fd3491feeb6a457d9dc921cf6a7671884652d67b3ab7c9cf819a725473d"
+ },
+ "hold": null,
+ "corrections": [
+  {
+   "roof": "eaves",
+   "action": "6 roof facets trimmed at the wall: as drawn, a lower eave ran into the room next door"
+  }
+ ],
+ "dimensions": {
+  "width_m": 13.8,
+  "depth_m": 11.951,
+  "levels": 1,
+  "bounds_min": [
+   -7.027,
+   0.0,
+   -6.236
+  ],
+  "bounds_max": [
+   7.027,
+   5.143,
+   7.376
+  ],
+  "interior_m2": 93.531
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 7,
+ "doors": {
+  "drawn": 7,
+  "built": 7,
+  "leaves": 7
+ },
+ "windows": {
+  "drawn": 6,
+  "built": 6,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 23
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     0.0,
+     2.6,
+     0.0
+    ],
+    "kind": "pendant",
+    "lumens": 1980.0000000000002,
+    "room": "CORE",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     4.041
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "ENT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     3.5,
+     2.6,
+     2.021
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "K2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     3.5,
+     2.6,
+     -2.021
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "B1",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     -4.041
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "BA",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -3.5,
+     2.6,
+     -2.021
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "B2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -3.5,
+     2.6,
+     2.021
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "GR",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.795,
+     2.05,
+     5.546
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.795,
+     2.05,
+     5.546
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "CORE",
+   "ENT",
+   "K2",
+   "B1",
+   "BA",
+   "B2",
+   "GR"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 264.756
+ },
+ "files": {
+  "hero": {
+   "file": "l63-sg-11-isometric-hex-house-hero.glb",
+   "bytes": 2199912,
+   "sha256": "b556b64ce90b2b4a0d5ef5240781140bc3ceab2f1cebc0f9064d244a8f670c0b",
+   "triangles": 17554,
+   "draws": 55,
+   "materials": 20,
+   "textures": 36
+  },
+  "nav": {
+   "file": "l63-sg-11-isometric-hex-house-nav.glb",
+   "bytes": 10456,
+   "sha256": "16ad787d7f6cba58a1cd92c96b8de48a3cf093f85e3c56f453de0d1b92b22014",
+   "triangles": 305,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l63-sg-11-isometric-hex-house-collision.glb",
+   "bytes": 62360,
+   "sha256": "f333b64a64c2af8c9858521dacb06011a4238b21b28c70cd506d1f78811c8356",
+   "triangles": 1265,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l63-sg-11-isometric-hex-house.glb",
+   "bytes": 300244,
+   "sha256": "7f127773d0ed7132cc9dd327e542fd88504efb75558fa354f03fc56c3e9e2303",
+   "triangles": 4498,
+   "draws": 12,
+   "materials": 12,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l63-sg-11-isometric-hex-house-lod1.glb",
+   "bytes": 15644,
+   "sha256": "cd6138a654a881018ed7e9db1ddaf1b11057dac51c9cfccfb0b7c5f647699760",
+   "triangles": 178,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "l63-sg-11-isometric-hex-house.blend",
+   "bytes": 438286,
+   "sha256": "4081e744bbd27cbb5190791c84ae8e1cb89f924e75acf4cbd0142d8f53c64791"
+  },
+  "thumb_day": {
+   "file": "l63-sg-11-isometric-hex-house-day.webp",
+   "bytes": 17588,
+   "sha256": "7e6f8dd25879aac814fc82c9bcb900c0ba779ea1a7c6de264ccb88a3413b674c"
+  },
+  "thumb_night": {
+   "file": "l63-sg-11-isometric-hex-house-night.webp",
+   "bytes": 9458,
+   "sha256": "68b540a6b5c10d845672623f0ec066d0d73fd42bf69e3c3c4e22ee56f094d040"
+  },
+  "thumb_interior": {
+   "file": "l63-sg-11-isometric-hex-house-interior.webp",
+   "bytes": 18780,
+   "sha256": "327e989b0b1ccc0abaecc100744f4ca3ad493eaf7e7a811f962e9b8b932f158b"
+  }
+ },
+ "seconds": {
+  "build": 4.0,
+  "total": 105.9
+ },
+ "blender": "5.3.1"
+}

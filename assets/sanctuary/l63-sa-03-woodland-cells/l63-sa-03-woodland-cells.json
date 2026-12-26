@@ -1,0 +1,237 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l63-sa-03-woodland-cells",
+ "name": "Woodland Cells",
+ "family": "sanctuary",
+ "lineage": "L63 concept collection",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L63-SA-03",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l63/concepts/sanctuary/l63-sa-03-woodland-cells/spec-l63.json",
+  "sha256": "23c926de29a02f6651e6e18dbc30f8060763e63e6a8e4338f0929600dce0fbc2"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 26.996,
+  "depth_m": 5.996,
+  "levels": 1,
+  "bounds_min": [
+   -13.579,
+   0.0,
+   -3.079
+  ],
+  "bounds_max": [
+   13.579,
+   3.944,
+   3.68
+  ],
+  "interior_m2": 27.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 3,
+ "doors": {
+  "drawn": 3,
+  "built": 3,
+  "leaves": 3
+ },
+ "windows": {
+  "drawn": 9,
+  "built": 9,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 9
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -10.5,
+     2.6,
+     0.0
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "C1",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -2.5,
+     2.6,
+     0.0
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "C2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     10.5,
+     2.6,
+     0.0
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "C3",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -9.748,
+     2.05,
+     1.85
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -11.252,
+     2.05,
+     1.85
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.748,
+     2.05,
+     1.85
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     11.252,
+     2.05,
+     1.85
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 357.073
+ },
+ "files": {
+  "hero": {
+   "file": "l63-sa-03-woodland-cells-hero.glb",
+   "bytes": 5895512,
+   "sha256": "d1942667d97798fffbc92b9e27f969f3b353c60916298778e85d44535394cea7",
+   "triangles": 8346,
+   "draws": 36,
+   "materials": 16,
+   "textures": 33
+  },
+  "nav": {
+   "file": "l63-sa-03-woodland-cells-nav.glb",
+   "bytes": 6536,
+   "sha256": "ceaecfae4ea8cc6923f272114ed389d6467e233a5e7151ae6bca9d173dc76607",
+   "triangles": 177,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l63-sa-03-woodland-cells-collision.glb",
+   "bytes": 40036,
+   "sha256": "55a524d97f7d9d47c3299e98b7c7964d514a853924bf47dc21783e6beab5b96c",
+   "triangles": 858,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l63-sa-03-woodland-cells.glb",
+   "bytes": 163380,
+   "sha256": "20a7fec0885ecd3efeefdfe57d510ab0ff922e7843a3b8d41a4217eaa852e5ad",
+   "triangles": 2438,
+   "draws": 11,
+   "materials": 11,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l63-sa-03-woodland-cells-lod1.glb",
+   "bytes": 13092,
+   "sha256": "02a7ecd1c0541bc25f34543a49638fcd992c78f70e12b179e5ac93d93959de9e",
+   "triangles": 150,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "l63-sa-03-woodland-cells.blend",
+   "bytes": 272580,
+   "sha256": "3e70565a893656f64cfd4c67b24e8f17e514e1647cd15d3ad550ab385567fbde"
+  },
+  "thumb_day": {
+   "file": "l63-sa-03-woodland-cells-day.webp",
+   "bytes": 18254,
+   "sha256": "4ff241d5195a40308c7d6d1431a1f4d4e3b31705f39c188777080f582594d666"
+  },
+  "thumb_night": {
+   "file": "l63-sa-03-woodland-cells-night.webp",
+   "bytes": 8888,
+   "sha256": "b9cfe92fd4c535bf63299c6e9da9081d2b150ce7e8941711713df1587a4f7d2a"
+  },
+  "thumb_interior": {
+   "file": "l63-sa-03-woodland-cells-interior.webp",
+   "bytes": 19170,
+   "sha256": "dc8bc8b8a4841684f87dd72b5de43f66ebc4d35e37447d54814f5db9abf91376"
+  }
+ },
+ "seconds": {
+  "build": 2.3,
+  "total": 85.1
+ },
+ "blender": "5.3.1"
+}

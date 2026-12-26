@@ -1,0 +1,264 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l74-ch-c-cluster-home-court",
+ "name": "Cluster Home Court",
+ "family": "village",
+ "lineage": "NEW in L74-03: concept drawn for a programme type that had no drawing",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L74-CH-C",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l74-03/factory/designs.py",
+  "sha256": "dbf091ebdaa47db9d15ff085eb4d75a2bcf54525ff7cd2cb300ec26abf5f1914"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 12.9,
+  "depth_m": 10.8,
+  "levels": 1,
+  "bounds_min": [
+   -8.18,
+   0.0,
+   -6.83
+  ],
+  "bounds_max": [
+   6.71,
+   5.095,
+   8.796
+  ],
+  "interior_m2": 102.84
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   -1.0,
+   0.0
+  ],
+  "placed": false
+ },
+ "rooms": 7,
+ "doors": {
+  "drawn": 10,
+  "built": 10,
+  "leaves": 10
+ },
+ "windows": {
+  "drawn": 12,
+  "built": 12,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 26
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -3.75,
+     2.6,
+     2.05
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "LIV",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -3.75,
+     2.6,
+     -2.95
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "KIT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.45,
+     2.6,
+     -0.3
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.45,
+     2.6,
+     -3.1
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "STU",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.2,
+     2.6,
+     2.95
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "B1",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.2,
+     2.6,
+     -0.35
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "BATH",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.2,
+     2.6,
+     -3.3
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "B2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.05,
+     2.05,
+     2.155
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.795,
+     2.05,
+     -5.35
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "COURT",
+   "LIV",
+   "KIT",
+   "HALL",
+   "STU",
+   "B1",
+   "BATH",
+   "B2"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 315.451
+ },
+ "files": {
+  "hero": {
+   "file": "l74-ch-c-cluster-home-court-hero.glb",
+   "bytes": 7539832,
+   "sha256": "cb234b098cbc2c2e61c0d1ad8603435cd3dbe8db8c489894c6e3c61322628963",
+   "triangles": 15324,
+   "draws": 65,
+   "materials": 20,
+   "textures": 39
+  },
+  "nav": {
+   "file": "l74-ch-c-cluster-home-court-nav.glb",
+   "bytes": 12508,
+   "sha256": "7c2dff9eba72ad2713c60a56d28e4a69ae71e0da4ce4607efa5060fb21ffd70a",
+   "triangles": 375,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l74-ch-c-cluster-home-court-collision.glb",
+   "bytes": 77732,
+   "sha256": "9c7a68c8dcfd048beecb805ab62375d8de20acaaee2ba0d797a034fa327cc00e",
+   "triangles": 1668,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l74-ch-c-cluster-home-court.glb",
+   "bytes": 359236,
+   "sha256": "61c5499c79c7de9c9c3c53bf38ec9bc1fabddb04a8604e8741943b26c7c946f3",
+   "triangles": 5652,
+   "draws": 12,
+   "materials": 12,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l74-ch-c-cluster-home-court-lod1.glb",
+   "bytes": 12932,
+   "sha256": "c9883df1dfd5f371f6971d06299e775fc27c7f5592e84b0eebd19139b3fa4996",
+   "triangles": 158,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "l74-ch-c-cluster-home-court.blend",
+   "bytes": 424715,
+   "sha256": "c27eaff205fb28f31b1848c12d03f8835161a09722b5a013db04c731df1b4945"
+  },
+  "thumb_day": {
+   "file": "l74-ch-c-cluster-home-court-day.webp",
+   "bytes": 18052,
+   "sha256": "7d0b12941a81a9515cd59957c265a31a48fbdc249da64556f1626d4af71b5132"
+  },
+  "thumb_night": {
+   "file": "l74-ch-c-cluster-home-court-night.webp",
+   "bytes": 8808,
+   "sha256": "8b1cde7415839069e5f4709ec5c0f2324558346649ca5f62e313f7c759f57511"
+  },
+  "thumb_interior": {
+   "file": "l74-ch-c-cluster-home-court-interior.webp",
+   "bytes": 21570,
+   "sha256": "2a3c1ec9c0344b53cf7a02350ab80dd3f6200f38efd3de75793bead5ae3b39cd"
+  }
+ },
+ "seconds": {
+  "build": 3.5,
+  "total": 92.2
+ },
+ "blender": "5.3.1"
+}

@@ -1,0 +1,235 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "drawn-e-retreat-cabin01",
+ "name": "Retreat Cabin (Retreat Center)",
+ "family": "wellness-resort",
+ "lineage": "L59/L60 drawings",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "bm-program/e-retreat/cabin01",
+ "type_id": "bmt:bm-program/e-retreat/cabin01@14a5a3b24483",
+ "source": {
+  "file": "docs/master-plan/l60/production/e-retreat/cabin01/production-l60.json",
+  "sha256": "4c9581d51f6db357bfa16589eae1c4ef6f245311e95782f8a56aa75f517cfc31"
+ },
+ "hold": null,
+ "corrections": [
+  {
+   "window": "W02",
+   "action": "narrowed from 2.16 to 0.54 m beside the doorway"
+  },
+  {
+   "window": "W04",
+   "action": "omitted: the doorway takes its place"
+  }
+ ],
+ "dimensions": {
+  "width_m": 9.0,
+  "depth_m": 6.0,
+  "levels": 1,
+  "bounds_min": [
+   -6.381,
+   0.0,
+   -7.38
+  ],
+  "bounds_max": [
+   5.1,
+   4.645,
+   4.805
+  ],
+  "interior_m2": 54.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   -1.0
+  ],
+  "placed": false
+ },
+ "rooms": 3,
+ "doors": {
+  "drawn": 4,
+  "built": 4,
+  "leaves": 4
+ },
+ "windows": {
+  "drawn": 5,
+  "built": 4,
+  "skylights": 1
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 8,
+  "new_in_l74": 2
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -1.8,
+     2.7,
+     1.5
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "n01-SL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.8,
+     2.7,
+     -1.5
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "n01-SL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.7,
+     2.7,
+     1.8
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "n01-EN",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.7,
+     2.7,
+     -1.2
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "n01-BA",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -2.553,
+     2.05,
+     -3.325
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     3.453,
+     2.05,
+     3.325
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "n01-SL",
+   "n01-EN",
+   "n01-BA"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 254.8
+ },
+ "files": {
+  "hero": {
+   "file": "drawn-e-retreat-cabin01-hero.glb",
+   "bytes": 1401556,
+   "sha256": "1711c8eb9dba16fd33490a9e3fa717526c9daa84f6836cc8c1ddab90a6bcd8b1",
+   "triangles": 6486,
+   "draws": 48,
+   "materials": 18,
+   "textures": 33
+  },
+  "nav": {
+   "file": "drawn-e-retreat-cabin01-nav.glb",
+   "bytes": 8424,
+   "sha256": "39730634b2bf20b57440eb56b527cb31ba27be236f690f582eeeeec06ad290d5",
+   "triangles": 245,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "drawn-e-retreat-cabin01-collision.glb",
+   "bytes": 28884,
+   "sha256": "c73427ffd66b0be29db987024ee66b52e439fdbee9c509c2ea0bd5ed4cf2b395",
+   "triangles": 597,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "drawn-e-retreat-cabin01.glb",
+   "bytes": 156120,
+   "sha256": "6620386bcaf7971c366770e127f0416b09503975831185f9098387a0e76d2b52",
+   "triangles": 2456,
+   "draws": 11,
+   "materials": 11,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "drawn-e-retreat-cabin01-lod1.glb",
+   "bytes": 10156,
+   "sha256": "e0432cb6343f79dd8b7104bee563e9b76863e8ba2375478718ae742a22503c66",
+   "triangles": 112,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "drawn-e-retreat-cabin01.blend",
+   "bytes": 256845,
+   "sha256": "0d3b668b446825ea5db0f94d937ab87579c87f80f5ee59c63e46d60a5308a0b4"
+  },
+  "thumb_day": {
+   "file": "drawn-e-retreat-cabin01-day.webp",
+   "bytes": 19560,
+   "sha256": "12d4424341ef679b84af67384ca8f732c9932dccd320eedf7ff8b184cf4c196c"
+  },
+  "thumb_night": {
+   "file": "drawn-e-retreat-cabin01-night.webp",
+   "bytes": 8404,
+   "sha256": "128a08eca1b10a6574f413f0cefe756cd642ed739b62c3746fdc444c89868bf0"
+  },
+  "thumb_interior": {
+   "file": "drawn-e-retreat-cabin01-interior.webp",
+   "bytes": 18260,
+   "sha256": "62eb44a9cc468dc6b7def52b5293c213ec2a578982645c9b796863ce7d0cd0e0"
+  }
+ },
+ "seconds": {
+  "build": 1.0,
+  "total": 63.4
+ },
+ "blender": "5.3.1"
+}

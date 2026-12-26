@@ -1,0 +1,303 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "drawn-council-house",
+ "name": "Council House",
+ "family": "village",
+ "lineage": "L59/L60 drawings",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "bm-l58/council/house",
+ "type_id": "bmt:bm-l58/council/house@013606a7a113",
+ "source": {
+  "file": "docs/master-plan/l60/production/council/house/production-l60.json",
+  "sha256": "c157d15af0208bea6d50deb38ec02d360387af9769e446039c9df3f9faf187c2"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 14.485,
+  "depth_m": 19.285,
+  "levels": 1,
+  "bounds_min": [
+   -9.398,
+   0.0,
+   -12.343
+  ],
+  "bounds_max": [
+   9.398,
+   10.164,
+   9.398
+  ],
+  "interior_m2": 202.622
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   -1.0,
+   0.0
+  ],
+  "placed": false
+ },
+ "rooms": 3,
+ "doors": {
+  "drawn": 5,
+  "built": 5,
+  "leaves": 8
+ },
+ "windows": {
+  "drawn": 7,
+  "built": 7,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 74,
+  "new_in_l74": 0
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -4.828,
+     2.6,
+     -0.0
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CH-HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     4.828
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CH-HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     -0.0
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CH-HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     -4.828
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CH-HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.828,
+     2.6,
+     -0.0
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "CH-HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.5,
+     4.7,
+     -9.643
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "CH-WC",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.5,
+     4.7,
+     -9.643
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "CH-TEA",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -7.568,
+     2.05,
+     1.21
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -7.568,
+     2.05,
+     -1.21
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.21,
+     2.05,
+     7.568
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.21,
+     2.05,
+     7.568
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     7.568,
+     2.05,
+     -1.21
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     7.568,
+     2.05,
+     1.21
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "CH-HALL",
+   "CH-WC",
+   "CH-TEA"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 456.778
+ },
+ "files": {
+  "hero": {
+   "file": "drawn-council-house-hero.glb",
+   "bytes": 6332536,
+   "sha256": "3454003835da27736834f37c7df413a713aaaa62895625ff7278170d7166aceb",
+   "triangles": 21841,
+   "draws": 60,
+   "materials": 18,
+   "textures": 33
+  },
+  "nav": {
+   "file": "drawn-council-house-nav.glb",
+   "bytes": 24528,
+   "sha256": "1e373caf9b2ed004d2ba931b9858ec1b54f718778e60034bbf6e5b0ca4c1834b",
+   "triangles": 806,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "drawn-council-house-collision.glb",
+   "bytes": 88736,
+   "sha256": "141b4f231714b102f427c44f470ce06e7911863ec68fc6a378132f75f082a2ee",
+   "triangles": 1765,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "drawn-council-house.glb",
+   "bytes": 560860,
+   "sha256": "704c04590a62881b9323f312b2edf469d4df1e4d37a6799d165d329afdea9dd6",
+   "triangles": 8453,
+   "draws": 11,
+   "materials": 11,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "drawn-council-house-lod1.glb",
+   "bytes": 20700,
+   "sha256": "10b1700961939ca4a8c32d9dfd318daf6d89eae01ea25f2bb8f98577cb4d9496",
+   "triangles": 252,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "drawn-council-house.blend",
+   "bytes": 549418,
+   "sha256": "95190fc7df57076c336d42c68ab4483ded12ff0db372b2186cb2440b72e89df9"
+  },
+  "thumb_day": {
+   "file": "drawn-council-house-day.webp",
+   "bytes": 16694,
+   "sha256": "611827d7b3ecb982786bdb8013501ba7b7b1ae01a15ffa2db94f93a64ed6ef4e"
+  },
+  "thumb_night": {
+   "file": "drawn-council-house-night.webp",
+   "bytes": 8968,
+   "sha256": "f9ba1050b22de83c026da20bcb685195a70fd701a24d86e0d80efe26561a971e"
+  },
+  "thumb_interior": {
+   "file": "drawn-council-house-interior.webp",
+   "bytes": 28236,
+   "sha256": "e946d0af0b52014d33eff2f08353fb4b68bb456211d6a2a1e2206560d521d3c9"
+  }
+ },
+ "seconds": {
+  "build": 6.5,
+  "total": 100.1
+ },
+ "blender": "5.3.1"
+}

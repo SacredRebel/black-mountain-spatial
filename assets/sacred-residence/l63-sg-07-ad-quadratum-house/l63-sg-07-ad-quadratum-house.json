@@ -1,0 +1,266 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l63-sg-07-ad-quadratum-house",
+ "name": "Ad Quadratum House",
+ "family": "sacred-residence",
+ "lineage": "L63 concept collection",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L63-SG-07",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l63/concepts/sacred_residence/l63-sg-07-ad-quadratum-house/spec-l63.json",
+  "sha256": "0e1f8a2746954e0181b80f9efce2747d530f6dd81516d35f7c3e030fe361ea5c"
+ },
+ "hold": null,
+ "corrections": [
+  {
+   "roof": "eaves",
+   "action": "12 roof facets trimmed at the wall: as drawn, a lower eave ran into the room next door"
+  }
+ ],
+ "dimensions": {
+  "width_m": 19.2,
+  "depth_m": 19.2,
+  "levels": 1,
+  "bounds_min": [
+   -12.7,
+   -0.1,
+   -12.7
+  ],
+  "bounds_max": [
+   12.7,
+   8.944,
+   12.7
+  ],
+  "interior_m2": 324.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 5,
+ "doors": {
+  "drawn": 6,
+  "built": 6,
+  "leaves": 6
+ },
+ "windows": {
+  "drawn": 14,
+  "built": 14,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 37
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -6.0,
+     2.6,
+     -0.0
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     6.0
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     -0.0
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     -6.0
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     6.0,
+     2.6,
+     -0.0
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.5,
+     2.6,
+     -6.75
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "B1",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.5,
+     2.6,
+     -6.75
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "B2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.5,
+     2.6,
+     6.75
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "K",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.5,
+     2.6,
+     6.75
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "ST",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "HALL",
+   "B1",
+   "B2",
+   "K",
+   "ST"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 590.791
+ },
+ "files": {
+  "hero": {
+   "file": "l63-sg-07-ad-quadratum-house-hero.glb",
+   "bytes": 2731856,
+   "sha256": "82b39c966fe544b91eee16c939dd3db94335b726fde5317859e597861ac2c899",
+   "triangles": 21018,
+   "draws": 55,
+   "materials": 22,
+   "textures": 42
+  },
+  "nav": {
+   "file": "l63-sg-07-ad-quadratum-house-nav.glb",
+   "bytes": 15968,
+   "sha256": "3854730d85a58d74dc8ff085cb588e42e29f5a344a9609c129192d39a0933547",
+   "triangles": 507,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l63-sg-07-ad-quadratum-house-collision.glb",
+   "bytes": 73124,
+   "sha256": "fe43670ad8a7ca931bb2f2eb6127740f477447ef06d9c310503b612ab8d5b1d7",
+   "triangles": 1548,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l63-sg-07-ad-quadratum-house.glb",
+   "bytes": 468440,
+   "sha256": "74d943908a9466f936939b50f31653e900e59e4dd3a619c6c8e75e8ad209c540",
+   "triangles": 6956,
+   "draws": 13,
+   "materials": 13,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l63-sg-07-ad-quadratum-house-lod1.glb",
+   "bytes": 24308,
+   "sha256": "58400160d5c190e18a0ecc8fac37857ace2df76b88a76646c442f85178286af8",
+   "triangles": 334,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "l63-sg-07-ad-quadratum-house.blend",
+   "bytes": 511831,
+   "sha256": "b9a0cb0415e02df4863c6a24138f14b775376f806267110f1ba5bf520c4da69d"
+  },
+  "thumb_day": {
+   "file": "l63-sg-07-ad-quadratum-house-day.webp",
+   "bytes": 19484,
+   "sha256": "fbae971b0676e8246fdb205597e53e17e876b4ef9b7e4ea1a02a8f6f4a1776a0"
+  },
+  "thumb_night": {
+   "file": "l63-sg-07-ad-quadratum-house-night.webp",
+   "bytes": 9542,
+   "sha256": "eb8281b31e75ca0a3c390a2185260d6ff992f28ee21c4d86b2a5ff79794b3638"
+  },
+  "thumb_interior": {
+   "file": "l63-sg-07-ad-quadratum-house-interior.webp",
+   "bytes": 20442,
+   "sha256": "b064db337813da9e322b3104eaa15a186445d2459bff3fdb3d9b5d42138c6782"
+  }
+ },
+ "seconds": {
+  "build": 3.1,
+  "total": 83.2
+ },
+ "blender": "5.3.1"
+}

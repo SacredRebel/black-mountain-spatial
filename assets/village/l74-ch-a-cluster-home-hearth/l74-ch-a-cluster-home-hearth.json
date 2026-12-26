@@ -1,0 +1,284 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l74-ch-a-cluster-home-hearth",
+ "name": "Cluster Home Hearth",
+ "family": "village",
+ "lineage": "NEW in L74-03: concept drawn for a programme type that had no drawing",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L74-CH-A",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l74-03/factory/designs.py",
+  "sha256": "dbf091ebdaa47db9d15ff085eb4d75a2bcf54525ff7cd2cb300ec26abf5f1914"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 12.8,
+  "depth_m": 11.2,
+  "levels": 1,
+  "bounds_min": [
+   -7.746,
+   0.0,
+   -7.18
+  ],
+  "bounds_max": [
+   6.4,
+   5.595,
+   6.83
+  ],
+  "interior_m2": 120.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   -1.0
+  ],
+  "placed": false
+ },
+ "rooms": 6,
+ "doors": {
+  "drawn": 8,
+  "built": 8,
+  "leaves": 7
+ },
+ "windows": {
+  "drawn": 9,
+  "built": 9,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 25
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -4.3,
+     2.6,
+     2.2
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "LIV",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.9,
+     2.6,
+     2.2
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "LIV",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.3,
+     2.6,
+     -2.8
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "KIT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.9,
+     2.6,
+     -2.8
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "KIT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.6,
+     2.6,
+     0.0
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "HALL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.2,
+     2.6,
+     3.0
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "B1",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.2,
+     2.6,
+     -0.2
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "BATH",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.2,
+     2.6,
+     -3.2
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "B2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.095,
+     2.05,
+     -5.35
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.905,
+     2.05,
+     -5.35
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.42,
+     2.05,
+     5.35
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "LIV",
+   "KIT",
+   "HALL",
+   "B1",
+   "BATH",
+   "B2"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 316.817
+ },
+ "files": {
+  "hero": {
+   "file": "l74-ch-a-cluster-home-hearth-hero.glb",
+   "bytes": 6421344,
+   "sha256": "f98c0dbf3d54308c5e3618e3f253497ef876056986ba4162f19107806cf9f725",
+   "triangles": 14632,
+   "draws": 56,
+   "materials": 20,
+   "textures": 36
+  },
+  "nav": {
+   "file": "l74-ch-a-cluster-home-hearth-nav.glb",
+   "bytes": 11024,
+   "sha256": "68e4cceb797ba3551f2efc848ac2a6d911bd1aa18a3f8d44c6ea713e13f9b62b",
+   "triangles": 328,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l74-ch-a-cluster-home-hearth-collision.glb",
+   "bytes": 65980,
+   "sha256": "92377ea31ed563e605e7f21a8e0a4a7e3637bd13d9cee1f9f8d8c31e534c22e9",
+   "triangles": 1433,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l74-ch-a-cluster-home-hearth.glb",
+   "bytes": 317272,
+   "sha256": "a060b1172fe7960b9ac531ad54dd5a0fe0cc07c9ce0b3d004ab502d26a538d96",
+   "triangles": 4968,
+   "draws": 12,
+   "materials": 12,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l74-ch-a-cluster-home-hearth-lod1.glb",
+   "bytes": 7844,
+   "sha256": "c365421b3c09be349aed551e296056cee5f7d8dd8c0392706a21f2f9ebb3c6cf",
+   "triangles": 78,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "l74-ch-a-cluster-home-hearth.blend",
+   "bytes": 405835,
+   "sha256": "72780814640e8ea70a01570bf206f28efd175591f1d1045b5908eb455a30ac40"
+  },
+  "thumb_day": {
+   "file": "l74-ch-a-cluster-home-hearth-day.webp",
+   "bytes": 20614,
+   "sha256": "6c3b5f726d36dfccdfca0b63cffe36906899ee094b01b43ff335ec2146925372"
+  },
+  "thumb_night": {
+   "file": "l74-ch-a-cluster-home-hearth-night.webp",
+   "bytes": 10488,
+   "sha256": "29d9bd6890c38c9ad8f23b1060df2c50c23b1bdf5b57dd9b15bce6f1d3fa30f7"
+  },
+  "thumb_interior": {
+   "file": "l74-ch-a-cluster-home-hearth-interior.webp",
+   "bytes": 19202,
+   "sha256": "e091c7948127881452e599df1e6803b617614a9a8707d14bceea0cf776506bfd"
+  }
+ },
+ "seconds": {
+  "build": 3.7,
+  "total": 95.5
+ },
+ "blender": "5.3.1"
+}

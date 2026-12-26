@@ -1,0 +1,296 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "drawn-healing-cluster",
+ "name": "Healing Cluster",
+ "family": "healing",
+ "lineage": "L59/L60 drawings",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "bm-l58/healing/cluster",
+ "type_id": "bmt:bm-l58/healing/cluster@b6ae223fe955",
+ "source": {
+  "file": "docs/master-plan/l60/production/healing/cluster/production-l60.json",
+  "sha256": "ecf295266a45220dcc813126c9f880649f9e59702784080b45955a094fd2c534"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 15.0,
+  "depth_m": 15.588,
+  "levels": 1,
+  "bounds_min": [
+   -8.688,
+   0.0,
+   -8.654
+  ],
+  "bounds_max": [
+   8.688,
+   8.36,
+   9.949
+  ],
+  "interior_m2": 163.679
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 7,
+ "doors": {
+  "drawn": 10,
+  "built": 10,
+  "leaves": 11
+ },
+ "windows": {
+  "drawn": 12,
+  "built": 12,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 13,
+  "new_in_l74": 0
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -0.0,
+     2.9,
+     0.0
+    ],
+    "kind": "ceiling",
+    "lumens": 1540.0000000000002,
+    "room": "HC-COURT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.0,
+     2.9,
+     5.196
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "HC-ENT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.5,
+     2.9,
+     2.598
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "HC-T1",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.5,
+     2.9,
+     -2.598
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "HC-T2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.0,
+     2.9,
+     -5.196
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "HC-CON",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.5,
+     2.9,
+     -2.598
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "HC-T3",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -4.5,
+     2.9,
+     2.598
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "HC-WC",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.21,
+     2.05,
+     8.119
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.21,
+     2.05,
+     8.119
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     7.408,
+     2.05,
+     3.408
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     6.655,
+     2.05,
+     -4.711
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -7.408,
+     2.05,
+     -3.408
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "HC-COURT",
+   "HC-ENT",
+   "HC-T1",
+   "HC-T2",
+   "HC-CON",
+   "HC-T3",
+   "HC-WC"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 417.204
+ },
+ "files": {
+  "hero": {
+   "file": "drawn-healing-cluster-hero.glb",
+   "bytes": 2189540,
+   "sha256": "9fd539c228bcb6196abaf56ba4d35664322e3187057f8ed4fc94f62693fb1104",
+   "triangles": 17947,
+   "draws": 63,
+   "materials": 15,
+   "textures": 33
+  },
+  "nav": {
+   "file": "drawn-healing-cluster-nav.glb",
+   "bytes": 14808,
+   "sha256": "7c073c9f93218de8add134fb3718b8aa2aca8cfcd5a18ec55657c1bd642ee2c7",
+   "triangles": 469,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "drawn-healing-cluster-collision.glb",
+   "bytes": 76496,
+   "sha256": "89df86bd022c93397128a254feb9cdfc5a7c842a3d8a8239063a35164f7342da",
+   "triangles": 1545,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "drawn-healing-cluster.glb",
+   "bytes": 312228,
+   "sha256": "ae0acbe3654827542d6619431fb57fceaedb6b6c540d318c3e2057a25e5f407e",
+   "triangles": 4507,
+   "draws": 10,
+   "materials": 10,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "drawn-healing-cluster-lod1.glb",
+   "bytes": 37764,
+   "sha256": "5c10aacbb76407694e814d4f061ef35c1d9aa7fabf18fabe32b674df18ecc71e",
+   "triangles": 460,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "drawn-healing-cluster.blend",
+   "bytes": 440150,
+   "sha256": "161f6550075983259a2f504dd19131ca07675b63979ac6f385fe9bbe57ac76f1"
+  },
+  "thumb_day": {
+   "file": "drawn-healing-cluster-day.webp",
+   "bytes": 18960,
+   "sha256": "125f2b120ff920d52cbb8dab0351ae4a70f69f2a513da16ba67a05dde63c62af"
+  },
+  "thumb_night": {
+   "file": "drawn-healing-cluster-night.webp",
+   "bytes": 9342,
+   "sha256": "aeac0120a136e6586e778b0854578f27e9531e8c165fed240748c2401266469e"
+  },
+  "thumb_interior": {
+   "file": "drawn-healing-cluster-interior.webp",
+   "bytes": 15772,
+   "sha256": "b86a323a232803ccf4c0af02ae5d33e3b0c623e252c6411e0808375e78186922"
+  }
+ },
+ "seconds": {
+  "build": 2.7,
+  "total": 68.5
+ },
+ "blender": "5.3.1"
+}

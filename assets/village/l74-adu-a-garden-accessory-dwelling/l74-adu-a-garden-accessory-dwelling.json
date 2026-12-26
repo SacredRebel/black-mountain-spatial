@@ -1,0 +1,227 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l74-adu-a-garden-accessory-dwelling",
+ "name": "Garden Accessory Dwelling",
+ "family": "village",
+ "lineage": "NEW in L74-03: concept drawn for a programme type that had no drawing",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L74-ADU-A",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l74-03/factory/designs.py",
+  "sha256": "dbf091ebdaa47db9d15ff085eb4d75a2bcf54525ff7cd2cb300ec26abf5f1914"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 10.8,
+  "depth_m": 9.2,
+  "levels": 1,
+  "bounds_min": [
+   -6.83,
+   0.0,
+   -4.86
+  ],
+  "bounds_max": [
+   5.4,
+   4.995,
+   6.18
+  ],
+  "interior_m2": 80.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 4,
+ "doors": {
+  "drawn": 5,
+  "built": 5,
+  "leaves": 6
+ },
+ "windows": {
+  "drawn": 9,
+  "built": 9,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 19
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -2.2,
+     2.6,
+     2.0
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "LIV",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -2.2,
+     2.6,
+     -2.0
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "LIV",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.8,
+     2.6,
+     1.8
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "B1",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.85,
+     2.6,
+     -2.2
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "BATH",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     4.05,
+     2.6,
+     -2.2
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "ST",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -0.38,
+     2.05,
+     4.35
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "LIV",
+   "B1",
+   "BATH",
+   "ST"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 260.032
+ },
+ "files": {
+  "hero": {
+   "file": "l74-adu-a-garden-accessory-dwelling-hero.glb",
+   "bytes": 5837992,
+   "sha256": "83708e1ad269c0f6049e8e1a901b34809376d4c58f14ba713111b8092e930336",
+   "triangles": 13176,
+   "draws": 52,
+   "materials": 19,
+   "textures": 33
+  },
+  "nav": {
+   "file": "l74-adu-a-garden-accessory-dwelling-nav.glb",
+   "bytes": 9976,
+   "sha256": "b21486af3825cfffc3c790d7c74f840af88fa41e0f68c50ce2ee75877a86f47f",
+   "triangles": 291,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l74-adu-a-garden-accessory-dwelling-collision.glb",
+   "bytes": 55276,
+   "sha256": "2777074d66127e57d9681927f3baecb371e5edbd56995e40cc532d1b19e839c4",
+   "triangles": 1182,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l74-adu-a-garden-accessory-dwelling.glb",
+   "bytes": 257352,
+   "sha256": "ba2d19fb9b4785f79dc19c77dafc5e2025f1a6e9737b67852ff301a177825c36",
+   "triangles": 3950,
+   "draws": 11,
+   "materials": 11,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l74-adu-a-garden-accessory-dwelling-lod1.glb",
+   "bytes": 7440,
+   "sha256": "5d279f2395a6adedbb8927ad559af9c2d4be35b026b7d8fda3bfca81ff13523a",
+   "triangles": 72,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "l74-adu-a-garden-accessory-dwelling.blend",
+   "bytes": 376972,
+   "sha256": "d68e481cade2f0df58e3f83012400decfa7555faf77ad09cad8ccfd4e63d5927"
+  },
+  "thumb_day": {
+   "file": "l74-adu-a-garden-accessory-dwelling-day.webp",
+   "bytes": 20370,
+   "sha256": "2641948c659c62ee47d8ce43bdf7ba0d86bb2f1e0cf718b20b8ac46439bf0aaf"
+  },
+  "thumb_night": {
+   "file": "l74-adu-a-garden-accessory-dwelling-night.webp",
+   "bytes": 10758,
+   "sha256": "ac67fe68dfae394b4ddb0af2a216ee8363f6072c7ccf66ebaecefa539a2c4ad3"
+  },
+  "thumb_interior": {
+   "file": "l74-adu-a-garden-accessory-dwelling-interior.webp",
+   "bytes": 23242,
+   "sha256": "e3247ed56d0538c5349d9cda69a73cb0d0afa93b040195bec9aa7de8eaca579c"
+  }
+ },
+ "seconds": {
+  "build": 2.8,
+  "total": 90.4
+ },
+ "blender": "5.3.1"
+}

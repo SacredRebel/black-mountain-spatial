@@ -1,0 +1,180 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "l63-lp-05-spiral-overlook",
+ "name": "Spiral Overlook",
+ "family": "botanical",
+ "lineage": "L63 concept collection",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "L63-LP-05",
+ "type_id": null,
+ "source": {
+  "file": "docs/master-plan/l63/concepts/landscape_pavilion/l63-lp-05-spiral-overlook/spec-l63.json",
+  "sha256": "80c281194689b48d3fe795b8b4aff64f7402fe059b6c77e1beef040d4a50d001"
+ },
+ "hold": null,
+ "corrections": [],
+ "dimensions": {
+  "width_m": 16.0,
+  "depth_m": 16.0,
+  "levels": 1,
+  "bounds_min": [
+   -4.334,
+   0.0,
+   -2.765
+  ],
+  "bounds_max": [
+   5.828,
+   1.2,
+   6.879
+  ],
+  "interior_m2": 0.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   0.0,
+   1.0
+  ],
+  "placed": false
+ },
+ "rooms": 0,
+ "doors": {
+  "drawn": 0,
+  "built": 0,
+  "leaves": 0
+ },
+ "windows": {
+  "drawn": 0,
+  "built": 0,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 0,
+  "new_in_l74": 4
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -0.0,
+     1.15,
+     -1.995
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "CENTRE",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.526,
+     1.15,
+     -1.261
+    ],
+    "kind": "lantern",
+    "lumens": 380,
+    "room": "CENTRE",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "CENTRE"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 144.658
+ },
+ "files": {
+  "hero": {
+   "file": "l63-lp-05-spiral-overlook-hero.glb",
+   "bytes": 449356,
+   "sha256": "d7ef2836d73914bc0118df6525337b5956dc3126428b4f9dbfca22ee504a2809",
+   "triangles": 2279,
+   "draws": 10,
+   "materials": 7,
+   "textures": 12
+  },
+  "nav": {
+   "file": "l63-lp-05-spiral-overlook-nav.glb",
+   "bytes": 4380,
+   "sha256": "d12a20fef49e071fa33ec1369d900942235447a1cbbc2a42862b7bfecd35e1a1",
+   "triangles": 102,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "l63-lp-05-spiral-overlook-collision.glb",
+   "bytes": 7260,
+   "sha256": "79e3ac2d3838b817034841827eca4078fcbba9e971b2099f1f9fa991453a6455",
+   "triangles": 124,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "l63-lp-05-spiral-overlook.glb",
+   "bytes": 92956,
+   "sha256": "af93c1a37b8227fa74ea26e333caee320950806a1f8e6c6304c001495b2bea11",
+   "triangles": 1455,
+   "draws": 5,
+   "materials": 5,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "l63-lp-05-spiral-overlook-lod1.glb",
+   "bytes": 52564,
+   "sha256": "5c0a5b311c49965ef3e50f17710db6182a565d5a9b3c9cfdbd834cecd723ccc4",
+   "triangles": 718,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "master": {
+   "file": "l63-lp-05-spiral-overlook.blend",
+   "bytes": 162304,
+   "sha256": "b7e5c215047985f81298689df517e520e802bbe9bf8bc6f22d20be0a29fef724"
+  },
+  "thumb_day": {
+   "file": "l63-lp-05-spiral-overlook-day.webp",
+   "bytes": 18646,
+   "sha256": "a50568d6a04f00e4a9bd0a33b1657544b1930a24675744d857512c9d47d9b1c3"
+  },
+  "thumb_night": {
+   "file": "l63-lp-05-spiral-overlook-night.webp",
+   "bytes": 7572,
+   "sha256": "c55e26958917964cce52c10707ca766668b5a64463b64c5663f12083e5fafd3c"
+  },
+  "thumb_interior": {
+   "file": "l63-lp-05-spiral-overlook-interior.webp",
+   "bytes": 18694,
+   "sha256": "8bfc983a92422e40623a0ddaec551d68b27cc4e197651307fb575ac6fbc6a61a"
+  }
+ },
+ "seconds": {
+  "build": 0.7,
+  "total": 54.9
+ },
+ "blender": "5.3.1"
+}

@@ -1,0 +1,745 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "estate-forest-sanctuary",
+ "name": "Forest Sanctuary",
+ "family": "signature-estate",
+ "lineage": "L59/L60 drawings",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "bm-l60/estate/forest-sanctuary",
+ "type_id": "bmt:bm-l60/estate/forest-sanctuary@4f8191f836dc",
+ "source": {
+  "file": "docs/master-plan/l60/drawings/estates/forest-sanctuary/house/production-l60.json",
+  "sha256": "1c26ee4e48529469c69a20c0489a8711769450cdf471537b13e26aa026b99a22"
+ },
+ "hold": null,
+ "corrections": [
+  {
+   "stair": "FS-STAIR3",
+   "action": "stair moved 0.46 m within its own room so that its doors open onto a floor"
+  },
+  {
+   "stair": "FS-STAIR2",
+   "action": "stair moved 0.46 m within its own room so that its doors open onto a floor"
+  },
+  {
+   "door": "D16",
+   "action": "moved 3.10 m along its wall to clear the stair flight, width 0.91 to 0.86 m"
+  },
+  {
+   "door": "D14",
+   "action": "moved 3.10 m along its wall to clear the stair flight, width 0.91 to 0.86 m"
+  },
+  {
+   "door": "D17",
+   "action": "moved 1.98 m along its wall to clear the stair flight, width 0.92 to 0.86 m"
+  },
+  {
+   "door": "D15",
+   "action": "moved 2.86 m along its wall to clear the stair flight"
+  },
+  {
+   "door": "D19",
+   "action": "moved 2.10 m along its wall to clear the stair flight, width 0.92 to 0.82 m"
+  },
+  {
+   "door": "D15",
+   "action": "only 1.32 m high under the roof slope as drawn: needs a plan decision",
+   "open": true
+  },
+  {
+   "door": "D19",
+   "action": "only 1.13 m high under the roof slope as drawn: needs a plan decision",
+   "open": true
+  },
+  {
+   "furniture": "FS-GS1:bed:1",
+   "action": "drawn bed left out: it stood in the corrected doorway"
+  },
+  {
+   "furniture": "FS-GS2:bed:1",
+   "action": "drawn bed left out: it stood in the corrected doorway"
+  }
+ ],
+ "dimensions": {
+  "width_m": 35.556,
+  "depth_m": 26.067,
+  "levels": 2,
+  "bounds_min": [
+   -19.933,
+   0.0,
+   -13.253
+  ],
+  "bounds_max": [
+   19.583,
+   9.254,
+   15.188
+  ],
+  "interior_m2": 600.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   -1.0,
+   0.0
+  ],
+  "placed": false
+ },
+ "rooms": 25,
+ "doors": {
+  "drawn": 25,
+  "built": 25,
+  "leaves": 27
+ },
+ "windows": {
+  "drawn": 40,
+  "built": 40,
+  "skylights": 3
+ },
+ "stairs": 3,
+ "furniture": {
+  "drawn": 45,
+  "new_in_l74": 3
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -15.802,
+     3.2,
+     1.2
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-WALK",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -11.852,
+     3.2,
+     1.2
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-WALK",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -7.901,
+     3.2,
+     1.2
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-WALK",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -3.951,
+     3.2,
+     1.2
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-WALK",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     3.2,
+     1.2
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-WALK",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     3.951,
+     3.2,
+     1.2
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-WALK",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     7.901,
+     3.2,
+     1.2
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-WALK",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     11.852,
+     3.2,
+     1.2
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-WALK",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     15.802,
+     3.2,
+     1.2
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-WALK",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -14.965,
+     2.6,
+     -4.233
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-ENTRY",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -11.215,
+     3.2,
+     -4.233
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-BOOT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -16.755,
+     3.2,
+     -7.833
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-PWD",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -13.005,
+     3.2,
+     -7.833
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-SCUL",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -15.903,
+     3.2,
+     -11.167
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-LDY",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -12.153,
+     3.2,
+     -11.167
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-MECH",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -11.403,
+     2.6,
+     11.211
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-GREAT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -11.403,
+     2.6,
+     7.567
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-GREAT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -11.403,
+     2.6,
+     3.922
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-GREAT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -7.653,
+     2.6,
+     11.211
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-GREAT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -7.653,
+     2.6,
+     7.567
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-GREAT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -7.653,
+     2.6,
+     3.922
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-GREAT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.903,
+     2.6,
+     -1.7
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-DIN",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.847,
+     2.6,
+     -1.7
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-DIN",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.903,
+     2.6,
+     -6.5
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-KIT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.847,
+     2.6,
+     -6.5
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-KIT",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     2.857,
+     2.6,
+     6.167
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-GS1",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     6.607,
+     3.2,
+     6.167
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-GS1B",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     12.153,
+     2.6,
+     4.1
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-SAU",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     15.903,
+     2.6,
+     4.1
+    ],
+    "kind": "pendant",
+    "lumens": 900.0,
+    "room": "FS-SAU",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -15.903,
+     4.1,
+     -4.767
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-PRI",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -12.153,
+     4.1,
+     -4.767
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-PRI",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -16.349,
+     4.1,
+     -10.233
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-DRS",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -12.599,
+     4.1,
+     -10.233
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-PRIB",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -1.903,
+     4.1,
+     -7.167
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-WSTU",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     1.847,
+     4.1,
+     -7.167
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-WSTU",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     3.008,
+     4.1,
+     6.033
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-GS2",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     6.758,
+     4.1,
+     6.033
+    ],
+    "kind": "ceiling",
+    "lumens": 700.0,
+    "room": "FS-GS2B",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     18.103,
+     2.05,
+     0.448
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -18.103,
+     2.05,
+     -3.023
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -18.103,
+     2.05,
+     -5.443
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -7.433,
+     2.05,
+     13.358
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -11.623,
+     2.05,
+     13.358
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     14.78,
+     2.05,
+     6.425
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "FS-WALK",
+   "FS-STAIR",
+   "FS-ENTRY",
+   "FS-BOOT",
+   "FS-PWD",
+   "FS-SCUL",
+   "FS-LDY",
+   "FS-MECH",
+   "FS-GREAT",
+   "FS-DIN",
+   "FS-KIT",
+   "FS-STAIR3",
+   "FS-STAIR2",
+   "FS-GS1",
+   "FS-GS1B",
+   "FS-SAU",
+   "FS-STAIR-U",
+   "FS-PRI",
+   "FS-DRS",
+   "FS-PRIB",
+   "FS-STAIR3-U",
+   "FS-WSTU",
+   "FS-STAIR2-U"
+  ],
+  "rooms_missed": [
+   "FS-GS2",
+   "FS-GS2B"
+  ],
+  "stair_links": [
+   {
+    "bottom": [
+     -17.22,
+     0.3,
+     -0.9
+    ],
+    "top": [
+     -12.036,
+     3.6,
+     -0.9
+    ],
+    "joined": true
+   },
+   {
+    "bottom": [
+     -2.762,
+     0.3,
+     -10.1
+    ],
+    "top": [
+     2.422,
+     3.6,
+     -10.1
+    ],
+    "joined": true
+   },
+   {
+    "bottom": [
+     1.238,
+     0.3,
+     2.9
+    ],
+    "top": [
+     6.422,
+     3.6,
+     2.9
+    ],
+    "joined": true
+   }
+  ],
+  "area_m2": 1105.261
+ },
+ "files": {
+  "hero": {
+   "file": "estate-forest-sanctuary-hero.glb",
+   "bytes": 8380592,
+   "sha256": "a27ce0ee79bdab50c710c45c5fb959f4472e7768e328d9f7a12d3926dc7f0047",
+   "triangles": 47884,
+   "draws": 126,
+   "materials": 19,
+   "textures": 33
+  },
+  "nav": {
+   "file": "estate-forest-sanctuary-nav.glb",
+   "bytes": 31340,
+   "sha256": "8bb0664013d30f0aa9b0f3a63ea41e44848ad57772e2e40e17bd07f900d6065a",
+   "triangles": 1011,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "estate-forest-sanctuary-collision.glb",
+   "bytes": 194960,
+   "sha256": "28ca752b5e98f935c0b409b3b4bccb1e62ddcdd34a0397d54218eec359b4fab9",
+   "triangles": 4219,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "estate-forest-sanctuary.glb",
+   "bytes": 899428,
+   "sha256": "68cb0caf0699a41531db5d08c57b64dc584cd5759c6446f9b2e13ba41e94c21f",
+   "triangles": 13864,
+   "draws": 11,
+   "materials": 11,
+   "textures": 0,
+   "reduced": [
+    "lighting"
+   ]
+  },
+  "lod1": {
+   "file": "estate-forest-sanctuary-lod1.glb",
+   "bytes": 35264,
+   "sha256": "14867a9d5041b862633e1f3af43cc068493a5c2c1c3ff59a56aed287826e28eb",
+   "triangles": 496,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "estate-forest-sanctuary.blend",
+   "bytes": 977430,
+   "sha256": "b90055c717612fb8e381104aeead97d9290190e57bcc38fe2d3580b3f6bfc974"
+  },
+  "thumb_day": {
+   "file": "estate-forest-sanctuary-day.webp",
+   "bytes": 31698,
+   "sha256": "16207012f18a86a15cb06da1478b6923556312dff00816e6c162f1d690dc2a72"
+  },
+  "thumb_night": {
+   "file": "estate-forest-sanctuary-night.webp",
+   "bytes": 14198,
+   "sha256": "29cac76502ff655056b8fb45760a23b5a49070189cbf829b0bbb99da3b25b15e"
+  },
+  "thumb_interior": {
+   "file": "estate-forest-sanctuary-interior.webp",
+   "bytes": 49180,
+   "sha256": "fa3ebe796df04cad72b7a456c160e2a259ab6d1c7d36de0f9f69d93a3a342787"
+  }
+ },
+ "seconds": {
+  "build": 5.5,
+  "total": 222.9
+ },
+ "blender": "5.3.1"
+}

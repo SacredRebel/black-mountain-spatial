@@ -1,0 +1,299 @@
+{
+ "schema": "lemuria-l74-asset/1",
+ "id": "drawn-h-market-farm-gh1",
+ "name": "Gh1",
+ "family": "agriculture",
+ "lineage": "L59/L60 drawings",
+ "status": "concept design; not surveyed, engineered, approved, permitted or placed",
+ "drawing_id": "bm-program/h-greenhouses/gh1",
+ "type_id": "bmt:bm-program/h-greenhouses/gh1@fa36007c5534",
+ "source": {
+  "file": "docs/master-plan/l60/production/h-market-farm/gh1/production-l60.json",
+  "sha256": "b32f6e9ce33deb10872cda8e82c0f4a3423346b25e90e7ab8fdbce3d891de820"
+ },
+ "hold": null,
+ "corrections": [
+  {
+   "window": "W04",
+   "action": "narrowed from 9.20 to 3.60 m beside the doorway"
+  },
+  {
+   "window": "W03",
+   "action": "narrowed from 9.20 to 3.60 m beside the doorway"
+  }
+ ],
+ "dimensions": {
+  "width_m": 31.25,
+  "depth_m": 9.6,
+  "levels": 1,
+  "bounds_min": [
+   -17.78,
+   0.0,
+   -5.005
+  ],
+  "bounds_max": [
+   17.78,
+   4.93,
+   5.005
+  ],
+  "interior_m2": 300.0
+ },
+ "placement": {
+  "units": "metres",
+  "up": "+Y",
+  "origin": "grade under the plan origin of the drawing",
+  "finished_floor_y": 0.3,
+  "front_normal_xz": [
+   1.0,
+   0.0
+  ],
+  "placed": false
+ },
+ "rooms": 1,
+ "doors": {
+  "drawn": 2,
+  "built": 2,
+  "leaves": 4
+ },
+ "windows": {
+  "drawn": 4,
+  "built": 4,
+  "skylights": 0
+ },
+ "stairs": 0,
+ "furniture": {
+  "drawn": 2,
+  "new_in_l74": 0
+ },
+ "lighting": {
+  "fixtures": [
+   {
+    "position": [
+     -12.5,
+     2.6,
+     2.4
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "GH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -12.5,
+     2.6,
+     -2.4
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "GH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -6.25,
+     2.6,
+     2.4
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "GH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -6.25,
+     2.6,
+     -2.4
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "GH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     2.4
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "GH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     0.0,
+     2.6,
+     -2.4
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "GH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     6.25,
+     2.6,
+     2.4
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "GH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     6.25,
+     2.6,
+     -2.4
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "GH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     12.5,
+     2.6,
+     2.4
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "GH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     12.5,
+     2.6,
+     -2.4
+    ],
+    "kind": "pendant",
+    "lumens": 900,
+    "room": "GH-01",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     15.95,
+     2.05,
+     -1.21
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   },
+   {
+    "position": [
+     -15.95,
+     2.05,
+     1.21
+    ],
+    "kind": "sconce",
+    "lumens": 420,
+    "room": "outside",
+    "colour_k": 2700
+   }
+  ],
+  "variants": {
+   "day": {
+    "lamp_emissive": 0.0,
+    "fixtures": 0.0,
+    "sun_lux": 60000,
+    "sky": "clear, sun 34 deg"
+   },
+   "night": {
+    "lamp_emissive": 4.0,
+    "fixtures": 1.0,
+    "moon_lux": 0.25
+   }
+  }
+ },
+ "nav": {
+  "agent_radius_m": 0.22,
+  "rooms_reached": [
+   "GH-01"
+  ],
+  "rooms_missed": [],
+  "stair_links": [],
+  "area_m2": 607.342
+ },
+ "files": {
+  "hero": {
+   "file": "drawn-h-market-farm-gh1-hero.glb",
+   "bytes": 883020,
+   "sha256": "7890f416689f9de4f9190ef097e183f055989cd2f9d859e94a416a0fe3632781",
+   "triangles": 7788,
+   "draws": 31,
+   "materials": 12,
+   "textures": 18
+  },
+  "nav": {
+   "file": "drawn-h-market-farm-gh1-nav.glb",
+   "bytes": 8148,
+   "sha256": "7f20f3acac785b1b08d1f963624b5228540518ef231cb58dbeecf3aa5338721d",
+   "triangles": 239,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "collision": {
+   "file": "drawn-h-market-farm-gh1-collision.glb",
+   "bytes": 16152,
+   "sha256": "b7003f5e4d7499a66853c650aa2bd11d81b781911314549bd1cf8cfefb7972a5",
+   "triangles": 312,
+   "draws": 1,
+   "materials": 1,
+   "textures": 0
+  },
+  "runtime": {
+   "file": "drawn-h-market-farm-gh1.glb",
+   "bytes": 224124,
+   "sha256": "72e5532e62806ffb4231947f05af86c1f63dbfaf4f378fbeaf430cb69748d03b",
+   "triangles": 3724,
+   "draws": 8,
+   "materials": 8,
+   "textures": 0,
+   "reduced": []
+  },
+  "lod1": {
+   "file": "drawn-h-market-farm-gh1-lod1.glb",
+   "bytes": 12616,
+   "sha256": "32d0669919dc7754c910417d99e80120742cbcebc4ab14d613d8b9940f54b410",
+   "triangles": 158,
+   "draws": 2,
+   "materials": 2,
+   "textures": 0
+  },
+  "master": {
+   "file": "drawn-h-market-farm-gh1.blend",
+   "bytes": 236449,
+   "sha256": "dcdca2834e2b3a8332bd610147e152dc09222a95b4f601a6e68673b2ad990fa8"
+  },
+  "thumb_day": {
+   "file": "drawn-h-market-farm-gh1-day.webp",
+   "bytes": 15478,
+   "sha256": "747e2ab67cec9078be520beaee8b7f0a094563b67e2008722e4cf89adfe4caf4"
+  },
+  "thumb_night": {
+   "file": "drawn-h-market-farm-gh1-night.webp",
+   "bytes": 7788,
+   "sha256": "4b8074cfedc52f6e5501f0344cf1524bb688dc14cd532f27937f53ff825f3893"
+  },
+  "thumb_interior": {
+   "file": "drawn-h-market-farm-gh1-interior.webp",
+   "bytes": 31992,
+   "sha256": "68bdde3a8853963ee3a27c7bae8b1b2d0336f1a4513b1a5930452632f53cdbbd"
+  }
+ },
+ "seconds": {
+  "build": 1.3,
+  "total": 74.7
+ },
+ "blender": "5.3.1"
+}
