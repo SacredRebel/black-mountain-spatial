@@ -2215,7 +2215,8 @@ a {
 .finder ~ .list {
   max-height: calc(100% - 172px);
 }
-.list.calmly .row {
+.list.calmly .row,
+.calmly .info {
   animation: none;
 }
 .list .more {
@@ -2511,7 +2512,7 @@ a.btn {
   max-height: 72vh;
   overflow: auto;
   padding: 96px 8vw 44px;
-  z-index: 8;
+  z-index: 10; /* above the open page of a phone (9): a question asked from a page is answered there */
   background: linear-gradient(transparent, rgba(6, 24, 22, 0.78) 34%, rgba(4, 16, 15, 0.96));
 }
 .talk.first {
