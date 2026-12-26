@@ -1,6 +1,6 @@
 # A partner's welcome, and how the character is claimed later
 
-**Now:** a private link `/twin/#welcome=<id>.<key>` opens one sealed file, `twin/data/welcome/<id>.bin` (AES-GCM: model, poses, name, greeting). The key sits after the `#`, which browsers do not send to a server. The page takes it out of the address bar and keeps it in that browser. Anyone who has the full link can open it, so it is sent to one person only. "Claim my character" only says that claiming opens later. Nothing is stored about him anywhere but in his own browser.
+**Now:** a private link `/twin/#welcome=<id>.<key>` opens one sealed file, `twin/data/welcome/<id>.bin` (AES-GCM: model, poses, name, greeting). The words alone lie sealed beside it in `<id>-card.bin`, so that the gift stands at once while the land loads. The key sits after the `#`, which browsers do not send to a server. The page takes it out of the address bar and keeps it in that browser. Anyone who has the full link can open it, so it is sent to one person only. "Claim my character" only says that claiming opens later. Nothing is stored about him anywhere but in his own browser.
 
 `node scripts/welcome/pack.mjs <private folder>` seals a new model under the same link. Delete `LINK.txt` first for a new link.
 

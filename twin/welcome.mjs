@@ -5,23 +5,10 @@ import {GATE, fromGate} from './ranch-gate.mjs';
 import {corners} from './menu/geometry.mjs';
 import {WORLDS_ORIGINS} from './worlds-transition.mjs';
 import {createBills} from './bills.mjs';
+import {linkFrom, unseal} from './welcome-seal.mjs';
 
-const KEPT = 'bmr-welcome', LINK = /^([a-z0-9]{16})\.([A-Za-z0-9_-]{43})$/;
-const b64 = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-
-/** {id, key} from a link's hash, or null. */
-export function linkFrom(hash){ const m = typeof hash === 'string' && hash.startsWith('#welcome=') && LINK.exec(hash.slice(9)); return m ? {id: m[1], key: m[2]} : null; }
-/** One sealed file: 12 bytes nonce, then AES-GCM over [length of meta][meta as JSON][model]. The id is bound in, so files cannot be swapped. */
-export async function seal(id, meta, model, key = crypto.getRandomValues(new Uint8Array(32))){
-  const m = new TextEncoder().encode(JSON.stringify(meta)), plain = new Uint8Array(4 + m.length + model.length); new DataView(plain.buffer).setUint32(0, m.length); plain.set(m, 4); plain.set(model, 4 + m.length);
-  const iv = crypto.getRandomValues(new Uint8Array(12)), k = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['encrypt']), sealed = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(id)}, k, plain));
-  const file = new Uint8Array(12 + sealed.length); file.set(iv); file.set(sealed, 12); return {file, key: b64(key)};
-}
-/** {meta, model} or a rejection: a wrong key and a changed file look the same. */
-export async function unseal(id, file, key){
-  const k = await crypto.subtle.importKey('raw', un64(key), 'AES-GCM', false, ['decrypt']), plain = new Uint8Array(await crypto.subtle.decrypt({name: 'AES-GCM', iv: file.slice(0, 12), additionalData: new TextEncoder().encode(id)}, k, file.slice(12)));
-  const n = new DataView(plain.buffer).getUint32(0); return {meta: JSON.parse(new TextDecoder().decode(plain.subarray(4, 4 + n))), model: plain.slice(4 + n)};
-}
+export {linkFrom, seal, unseal} from './welcome-seal.mjs';
+const KEPT = 'bmr-welcome';
 
 const smooth = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 
@@ -124,15 +111,18 @@ export function createWelcome(host){
   if (location.hash.startsWith('#welcome=')) history.replaceState(null, '', location.pathname + location.search);   // the key leaves the address bar whatever it was
   const fresh = !!link; if (!link) try { link = linkFrom('#welcome=' + localStorage.getItem(KEPT)); } catch { /* no storage: the link itself still works */ }
   if (!link || !globalThis.crypto?.subtle){ done(); return W; }
-  const opening = fetch(`data/welcome/${link.id}.bin`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => unseal(link.id, new Uint8Array(b), link.key));
-  W.mine = true;   // the stock person is not fetched while this one is on its way; host.stock() asks for it when the link is no good
+  const early = globalThis.__gift?.id === link.id ? globalThis.__gift : null;   // the gift already stands (welcome-gift.mjs), and his file is on its way
+  const land = new Promise(r => { W.drawn = r; }), opening = (early ? Promise.race([land, new Promise(r => setTimeout(r, 25000))]) : Promise.resolve()).then(() => fetch(`data/welcome/${link.id}.bin`)).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => unseal(link.id, new Uint8Array(b), link.key));
+  W.mine = true; const menuFor = m => { document.head.append(el('style', {textContent: CSS})); menu(); if (fresh || new URLSearchParams(location.search).has('welcome')) entrance(m); };   // the stock person is not fetched while this one is on its way; host.stock() asks for it when the link is no good
   /** A door into Lemuria Worlds takes this character along, while it is the one worn: the same link, behind the # again. Nobody else's address ever gets it. */
   W.carry = u => { try { return W.mine && ready && host.visitor.userData.person === 'partner' && WORLDS_ORIGINS.includes(new URL(u).origin) ? u.split('#')[0] + '#welcome=' + link.id + '.' + link.key : u; } catch { return u; } };
   let me = null, ready = false, card, veil, ui, t = 0, phase = 'wait', phaseT = 0, start = null; const go = p => { phase = p; phaseT = 0; }, el = (tag, props) => Object.assign(document.createElement(tag), props);
 
+  // with the gift on the screen the land comes first: his own file loads while the film runs over it
+  if (early) early.card.then(m => { if (!m) W.drawn(); else if (!W.meta && W.mine) menuFor(m); });
   opening.then(async ({meta, model}) => {
     try { localStorage.setItem(KEPT, link.id + '.' + link.key); } catch { /* private window */ }
-    document.head.append(el('style', {textContent: CSS})); menu(); if (fresh || new URLSearchParams(location.search).has('welcome')) entrance(meta);
+    if (!W.meta) menuFor(meta);
     me = await dress(THREE, model); await host.prepare(me.group); host.wear(me.group, me.group.userData.pose); ready = true; if (!W.playing) me.keep(true); bills = createBills(THREE, host.visitor.parent, host.floor); void host.prepare(bills.mesh); host.armed?.(); me.ended = was => { if (was === 'lean' && !W.playing) gate.set(1); };
   }).catch(() => { W.mine = false; if (W.playing) finish(); done(); host.stock(); });
 
@@ -143,13 +133,14 @@ export function createWelcome(host){
     host.vision(); host.startWalk(...fromGate(0, HOME), GATE.out); W.playing = true; me?.play(null); me?.keep(false); t = 0; go('wait'); gate.set(0); document.body.classList.add('welcoming');
     ui = el('div', {id: 'wl'}); veil = el('div', {id: 'wl-veil'}); lines = (still ? [] : meta.film ?? []).map(textContent => el('p', {className: 'wl-line', textContent})); for (const l of lines) l.setAttribute('role', 'status'); const skip = el('button', {id: 'wl-skip', type: 'button', textContent: 'Skip', onclick: () => finish()});
     card = el('div', {id: 'wl-card'}); card.setAttribute('role', 'dialog'); card.setAttribute('aria-labelledby', 'wl-h'); const enter = el('button', {className: 'btn gold', type: 'button', textContent: 'Enter Black Mountain', onclick: () => { if (phase === 'open') return begin(meta); if (phase === 'ready') return leave(); if (phase !== 'greet') return; card.classList.remove('on'); if (still) veil.style.opacity = 1; else me.play('sky'); go('enter'); }});
-    card.append(el('h2', {id: 'wl-h', textContent: `Welcome, ${meta.name}`}), el('p', {textContent: meta.greeting}), enter); card.insertAdjacentHTML('beforeend', corners); ui.append(veil, el('i'), el('i'), ...lines, card, skip); if (lines.length && !still) snow = snowfall(THREE, gate.root.parent); document.body.append(ui); document.documentElement.classList.remove('gifting'); document.getElementById('gifting')?.remove();
+    card.append(el('h2', {id: 'wl-h', textContent: `Welcome, ${meta.name}`}), el('p', {textContent: meta.greeting}), enter); card.insertAdjacentHTML('beforeend', corners); ui.append(veil, el('i'), el('i'), ...lines, card, skip); if (lines.length && !still) snow = snowfall(THREE, gate.root.parent); document.body.append(ui); if (!early?.shown || again){ document.documentElement.classList.remove('gifting'); document.getElementById('gifting')?.remove(); }
     start = {enter}; W.meta = meta;
     // his gift, still closed: opening it is the press a browser asks for before it plays a sound, and the land loads behind it meanwhile
-    if (meta.open && !again){ go('open'); card.classList.add('gift'); card.insertAdjacentHTML('afterbegin', FLOWER); card.querySelector('h2').textContent = `For ${meta.name}`; card.querySelector('p').textContent = meta.open; enter.textContent = 'Open'; requestAnimationFrame(() => requestAnimationFrame(show)); } else begin(meta);
+    if (early?.shown && !again) go('open');   // W.step goes on once it is opened and the land is drawn
+    else if (meta.open && !again){ go('open'); card.classList.add('gift'); card.insertAdjacentHTML('afterbegin', FLOWER); card.querySelector('h2').textContent = `For ${meta.name}`; card.querySelector('p').textContent = meta.open; enter.textContent = 'Open'; requestAnimationFrame(() => requestAnimationFrame(show)); } else begin(meta);
   }
   function begin(meta){
-    host.sound?.start(); if (lines.length) hush = host.sound?.carol(); t = 0; go(lines.length ? 'film' : 'wait'); if (!card.classList.contains('gift')) return; card.classList.remove('on');
+    host.sound?.start(early?.audio); if (lines.length) hush = host.sound?.carol(); t = 0; go(lines.length ? 'film' : 'wait'); if (!card.classList.contains('gift')) return; card.classList.remove('on');
     setTimeout(() => { card.classList.remove('gift'); card.querySelector('svg').remove(); card.querySelector('h2').textContent = `Welcome, ${meta.name}`; card.querySelector('p').textContent = meta.greeting; start.enter.textContent = 'Enter Black Mountain'; }, 320);
   }
   const show = () => { card.classList.add('on'); setTimeout(() => start.enter.focus({preventScroll: true}), 320); };
@@ -163,7 +154,8 @@ export function createWelcome(host){
   function finish(){ if (!W.playing) return; W.playing = false; done(); me?.keep(true); beam?.gone(); beam = null; snow?.gone(); snow = null; hush?.(); hush = null; document.body.classList.remove('welcoming'); const old = ui; if (still){ old.remove(); } else { veil.style.opacity = 0; card.classList.remove('on'); setTimeout(() => old.remove(), 900); } gate.set(1); me?.play(null); if (phase !== 'enter' || walked < 3) host.startWalk(...fromGate(0, INSIDE), GATE.out + 180); else host.startWalk(...fromGate(0, HOME - walked), GATE.out + 180); walked = 0; }
   let walked = 0;
   const eye = new THREE.Vector3(), look = new THREE.Vector3(), aim = (e, l) => { camera.position.copy(e); camera.lookAt(l); };
-  W.step = (dt, now) => { dt = Math.min(dt, .05); t += dt; phaseT += dt; gate.settle(); const tall = camera.aspect < 1, far = tall ? 7.6 : 5.0, v = host.visitor;
+  W.step = (dt, now) => { W.drawn(); if (phase === 'open' && early?.opened && W.playing){ begin(W.meta); const g = document.getElementById('gifting'); document.documentElement.classList.remove('gifting'); g?.remove(); }
+    dt = Math.min(dt, .05); t += dt; phaseT += dt; gate.settle(); const tall = camera.aspect < 1, far = tall ? 7.6 : 5.0, v = host.visitor;
     if (t > .35 && phase !== 'enter' && phase !== 'open') veil.style.opacity = 0; ui.classList.toggle('film', phase === 'film' || phase === 'wait' || phase === 'reveal');
     snow?.step(now / 1000, camera.position, phase === 'open' ? 0 : 1 - (phase === 'ready' || phase === 'leave' ? smooth(phaseT / 2) : 0));
     if (phase === 'film'){ lines.forEach((l, i) => l.classList.toggle('on', phaseT > 1.2 + i * 4.6 && phaseT < 5 + i * 4.6)); if (phaseT > FILM){ lines.forEach(l => l.classList.remove('on')); go('wait'); t = 1; } }

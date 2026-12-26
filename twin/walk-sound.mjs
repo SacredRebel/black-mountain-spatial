@@ -13,10 +13,11 @@ export function createSound() {
     const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.connect(out); s.start(); };
   return {
     get on() { return !!ctx; }, get muted() { return muted; },
-    start() {
+    /** made: a sound made earlier inside a press, for a start that comes later than its press (the welcome's gift). */
+    start(made) {
       if (ctx) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       try {
-        ctx = new AC(); master = ctx.createGain(); master.gain.value = muted ? 0 : .6 * all; master.connect(ctx.destination);
+        ctx = made ?? new AC(); master = ctx.createGain(); master.gain.value = muted ? 0 : .6 * all; master.connect(ctx.destination);
         const sr = ctx.sampleRate; noise = ctx.createBuffer(1, sr * 3, sr); const n = noise.getChannelData(0); for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1;
         wind = bed('lowpass', 360, .5, .05); leaves = bed('highpass', 5200, .3, .005);
         crickets = ctx.createGain(); crickets.gain.value = 0; crickets.connect(master);

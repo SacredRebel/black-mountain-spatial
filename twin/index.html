@@ -6,7 +6,7 @@
 <script>/* inside a frame (the Playground's Lemuria page) its own bar is the way back: hide links that would load the Playground inside itself */try{if(top!==self)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Mountain living twin</title>
-<script>/* a private welcome: its own opening screen from the first moment, also when a phone loads the page again by itself (welcome.mjs) */{let now=location.hash.startsWith('#welcome=');try{now=now||!!sessionStorage.getItem('bmr-welcome-now')}catch(e){}if(now){document.documentElement.classList.add('gifting');setTimeout(()=>document.documentElement.classList.remove('gifting'),120000)}}</script>
+<script>/* a private welcome: its own opening screen from the first moment, also when a phone loads the page again by itself (welcome.mjs) */{let now=location.hash.startsWith('#welcome=');try{now=now||!!sessionStorage.getItem('bmr-welcome-now')}catch(e){}if(now){document.documentElement.classList.add('gifting');setTimeout(()=>{if(!window.__gift?.shown)document.documentElement.classList.remove('gifting')},120000)}}</script>
 <script>/* the opening wave (wave.mjs): the start waits behind it, from the first moment */if(!/[?&](building|enter|place|portal|walk|welcome|destination|community|open|kind|worlds|map-[a-z]+)=/.test(location.search)&&!document.documentElement.classList.contains('gifting')){document.documentElement.classList.add('waving');window.__wave=null;window.__waveUp=import('./wave.mjs').then(m=>document.body?m:new Promise(r=>addEventListener('DOMContentLoaded',()=>r(m)))).then(m=>window.__wave=m.openWave()).catch(e=>{console.warn('wave:',e.message);document.documentElement.classList.remove('waving')})}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@ h2{font-size:15px;margin:0 0 6px;font-weight:700}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #wave{position:fixed;inset:0;z-index:40;transition:opacity .2s ease-out}#wave.go{opacity:0;pointer-events:none}#wave.calm{background:#061513}#wave.calm.slow{opacity:0;transition:opacity .5s ease-out!important}#wave canvas{width:100%;height:100%;display:block}
 #wave svg{position:absolute;left:50%;top:50%;width:min(60vmin,420px);transform:translate(-50%,-50%);fill:none;stroke:var(--gold);stroke-width:.35;opacity:.8}#wave p{position:absolute;left:16px;right:16px;bottom:max(28px,env(safe-area-inset-bottom));margin:0;text-align:center;font:600 18px/1.35 var(--lm-serif);color:var(--gold);transition:opacity .25s}#wave p.go{opacity:0}#wave small{display:block;margin-top:4px;font:500 14px/1.4 Manrope,system-ui,sans-serif;color:var(--dim)}
-html:is(.waving,.gifting) #menu{visibility:hidden;opacity:0}#gifting{display:none}.gifting #gifting{position:fixed;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;gap:8px;padding:24px;text-align:center;background:#0a1413;color:#f8f2e2;font:500 16px/1.45 Manrope,system-ui,sans-serif}#gifting svg{width:min(148px,26vh);margin-bottom:14px;overflow:visible;fill:none;stroke:#ecd08f;stroke-width:.018}#gifting b{font:600 26px/1.15 var(--lm-serif);color:#ecd08f}#gifting p{margin:0}#gifting i{width:180px;height:2px;margin-top:14px;background:rgba(236,208,143,.22)}#gifting i::after{content:'';display:block;height:100%;background:#ecd08f;transform-origin:0 50%;transform:scaleX(var(--done,.04));transition:transform .5s ease-out}#menu{transition:opacity .28s ease-out}html.waved #menu{transition-delay:.35s}
+html:is(.waving,.gifting) #menu{visibility:hidden;opacity:0}#gifting{display:none}.gifting #gifting{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:8px;padding:24px;text-align:center;background:#0a1413;color:#f8f2e2;font:500 16px/1.45 Manrope,system-ui,sans-serif}#gifting svg{width:min(148px,26vh);margin-bottom:14px;overflow:visible;fill:none;stroke:#ecd08f;stroke-width:.018}#gifting b{font:600 26px/1.15 var(--lm-serif);color:#ecd08f}#gifting p{margin:0}#gifting i{width:180px;height:2px;margin-top:14px;background:rgba(236,208,143,.22)}#gifting i::after{content:'';display:block;height:100%;background:#ecd08f;transform-origin:0 50%;transform:scaleX(var(--done,.04));transition:transform 9s cubic-bezier(.1,.75,.25,1)}#gifting.gift i{display:none}#gifting p{max-width:min(420px,calc(100vw - 48px));text-wrap:balance}#gifting button{min-height:48px;margin-top:16px;padding:0 34px;border:1px solid #ecd08f;border-radius:4px;background:#ecd08f;color:#112b27;font:700 16px/1.2 Manrope,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;transition:transform .15s}#gifting button:active{transform:scale(.97)}#gifting button:focus-visible{outline:2px solid #f8f2e2;outline-offset:3px}@media(prefers-reduced-motion:no-preference){#gifting svg{animation:gift-turn 40s linear infinite}#gifting circle{animation:gift-glow 3.6s ease-in-out infinite alternate}#gifting circle:nth-child(2n){animation-delay:-1.8s}}@keyframes gift-turn{to{transform:rotate(1turn)}}@keyframes gift-glow{from{opacity:.45}}#menu{transition:opacity .28s ease-out}html.waved #menu{transition-delay:.35s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -179,6 +179,7 @@ table.m .cur{background:rgba(230,192,74,.14);color:var(--ink)}
 </div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>if(document.documentElement.classList.contains('gifting'))document.head.append(Object.assign(document.createElement('script'),{type:'module',src:'welcome-gift.mjs'}))</script>
 <script type="module">
 import * as THREE from 'three';
 import {MapControls} from 'three/addons/controls/MapControls.js';
@@ -255,6 +256,8 @@ async function heights(buf){ // lossless RGB PNG: v = R*256 + G
 // the living landscape is optional: the twin still opens if one of these files is missing
 const optional = f => fetch('data/'+f).then(r=>r.ok?r.json():null).catch(()=>null);
 const extras$ = Promise.all(['living-earth.json','structure-registry.json','design-shells.json','regions.json','nature.json'].map(optional));
+// behind the welcome's gift the land's files come together, not one after the other
+if (document.documentElement.classList.contains('gifting')) for (const f of ['terrain10.png', mobile&&'terrain20.png', mobile?'ground.webp':'ground.jpg', mobile?'drape.webp':'drape.jpg', 'far.png', 'cover.jpg', 'trees.bin']) if (f){ const im=/^(ground|drape|cover)/.test(f), l=Object.assign(document.createElement('link'),{rel:'preload', as:im?'image':'fetch', href:'data/'+f}); if (!im) l.crossOrigin='anonymous'; document.head.append(l); }
 const slopeImg$ = new Promise(res=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src='data/slope-classes.png'; });
 let T, H10, H20;
 try {
@@ -314,7 +317,8 @@ function terrainGeo(H, nx, ny, x0, ytop, step){
 prog(.82, 'Shaping the terrain…');
 const tgeo = mobile ? terrainGeo(H20, TR.nx20, TR.ny20, TR.x020, TR.ytop20, TR.step20) : terrainGeo(H10, TR.nx, TR.ny, TR.x0, TR.ytop, TR.step);
 const picture = src => new Promise(res => { const im = new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src='data/'+src; });
-const [drapeImg, groundImg, coverImg] = await Promise.all([picture('drape.jpg'), NATURE?picture(NATURE.ground.colour):null, NATURE?picture(NATURE.ground.cover):null]);
+const lighter = async src => mobile && await picture(src.replace(/\.jpg$/,'.webp')) || picture(src);   // phones: the same picture at the same size, a third of the bytes
+const [drapeImg, groundImg, coverImg] = await Promise.all([lighter('drape.jpg'), NATURE?lighter(NATURE.ground.colour):null, NATURE?picture(NATURE.ground.cover):null]);
 const texOf = (im, srgb=true) => { const t = new THREE.Texture(im); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; };
 const drapeTex = texOf(drapeImg), groundTex = groundImg?texOf(groundImg):drapeTex, coverTex = coverImg?texOf(coverImg,false):new THREE.DataTexture(new Uint8Array(4),1,1);
 if (!coverImg) coverTex.needsUpdate = true;
