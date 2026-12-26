@@ -31,6 +31,20 @@ function tuft(THREE, blades, spread, seed) {
     t.push([...p0, ...n, ...low], [...p1, ...n, ...low], [...m0, ...n, ...mid], [...p1, ...n, ...low], [...m1, ...n, ...mid], [...m0, ...n, ...mid], [...m0, ...n, ...mid], [...m1, ...n, ...mid], [...top, ...n, ...tip]); }
   return geometry(THREE, t);
 }
+/** The meadow of the Living Earth's calmer High, in shapes of our own: `bunch` is a knee-high tussock, `oat` a stem with hanging seed, `far` two
+ *  handfuls of broad blades that stand for many. `segs` pieces a blade: one is a single triangle, for where a bend can no longer be seen. */
+function meadow(THREE, kind, segs, seed) {
+  const t = [], h = (i, k) => rand(i, seed, k);
+  const blade = (x, z, yaw, tall, lean, wide, n, dry, light = 1) => { const dx = Math.cos(yaw), dz = Math.sin(yaw), nor = unit([dx * -.42 - dz * .18, .86, dz * -.42 + dx * .18]);
+    const at = (u, side) => { const w = wide * (n > 1 ? 1 : 1.9) * (1 - u ** 1.6) * .5 * side, k = light * (.46 + .78 * u ** .8), d = Math.min(1, dry * (.4 + .6 * u) + u * u * .22); return [x + dx * lean * u * u - dz * w, u ? tall * (u - .28 * (lean / tall) ** 2 * u * u) : -.05, z + dz * lean * u * u + dx * w, ...nor, k * (.80 + .28 * d), k * (.86 + .10 * d), k * (.58 + .18 * d)]; };
+    for (let i = 0; i < n; i++) { const a = i / n, b = (i + 1) / n; t.push(at(a, -1), at(a, 1), at(b, 1)); if (i < n - 1) t.push(at(a, -1), at(b, 1), at(b, -1)); } };
+  if (kind === 'bunch') for (let i = 0; i < 18; i++) { const a = i * 2.4, r = .17 * Math.sqrt(h(i, 2)), l = .24 + .32 * h(i, 3); blade(Math.cos(a) * r, Math.sin(a) * r, a + (h(i, 4) - .5) * 1.4, l, l * (.3 + .8 * h(i, 5)), .010 + .004 * h(i, 6), segs, h(i, 7) > .55 ? .95 : h(i, 7) * .5); }
+  else if (kind === 'oat') for (let i = 0; i < 4; i++) { const a = i * 2.4 + h(i, 1), r = .04 + .2 * h(i, 2), x = Math.cos(a) * r, z = Math.sin(a) * r, yaw = h(i, 4) * 6.283, l = .56 + .36 * h(i, 3), lean = l * (.1 + .24 * h(i, 5)), dx = Math.cos(yaw), dz = Math.sin(yaw); blade(x, z, yaw, l, lean, .0085, segs, .9);
+    for (let j = 0; j < 5; j++) { const u = .66 + .34 * j / 4, y = l * (u - .28 * (lean / l) ** 2 * u * u), px = x + dx * lean * u * u, pz = z + dz * lean * u * u, o = (h(i * 17 + j, 12) - .35) * .05, sx = dx * o - dz * (h(i * 17 + j, 13) - .5) * .05, sz = dz * o + dx * (h(i * 17 + j, 13) - .5) * .05, e = .034 + .01 * h(i * 17 + j, 14), n = unit([dx * .3, .9, dz * .3]);   // seed hangs from the last third of the stem
+      t.push([px + sx * .4, y, pz + sz * .4, ...n, 1.2, 1.08, .84], [px + sx - dz * .007, y - e * .6, pz + sz + dx * .007, ...n, 1.3, 1.17, .9], [px + sx * 1.2, y - e * 1.5, pz + sz * 1.2, ...n, 1.4, 1.25, .96]); } }
+  else for (let i = 0; i < 18; i++) { const a = i * 2.4, r = .66 * Math.sqrt((i + h(i, 2)) / 18), l = .32 + .34 * h(i, 3); blade(Math.cos(a) * r, Math.sin(a) * r, h(i, 4) * 6.283, l, l * (.2 + .5 * h(i, 5)), .030, 1, h(i, 7) > .6 ? .85 : h(i, 7) * .5, .84); }
+  return geometry(THREE, t);
+}
 /** A small leaf shape folded along its middle: two triangles. */
 function leaf(t, p, n, size, spin, col) {
   const a = Math.abs(n[1]) < .9 ? [0, 1, 0] : [1, 0, 0], u = unit([a[1] * n[2] - a[2] * n[1], a[2] * n[0] - a[0] * n[2], a[0] * n[1] - a[1] * n[0]]), v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
@@ -70,12 +84,12 @@ function oakParts(THREE, seed, cards) {
   for (let i = 0; i < 4; i++) { const a = i * 1.571 + r(i, 8), d = i ? 1.3 : .2; clumps.push([Math.cos(a) * d, 5.7 + r(i, 9) * .5, Math.sin(a) * d, 1.8 + r(i, 10) * .3]); }
   const crown = [], pos = [], nor = [], uv = [], col = [], ico = new THREE.IcosahedronGeometry(1, 1).toNonIndexed().attributes.position;
   const shade = (x, y, z) => .34 + .5 * Math.min(1, Math.max(0, (y - 3) / 3.6)) + .22 * Math.min(1, Math.hypot(x, z) / 4.6);
-  for (const [cx, cy, cz, cr] of clumps) for (let i = 0; i < ico.count; i++) { const n = [ico.getX(i), ico.getY(i), ico.getZ(i)], p = [cx + n[0] * cr * .7, cy + n[1] * cr * .52, cz + n[2] * cr * .7], k = shade(...p) * (.42 + rand(Math.round(n[0] * 9), Math.round(n[1] * 9), Math.round(n[2] * 9)) * .22); crown.push([...p, ...n, k, k, k * .9]); }
+  for (const [cx, cy, cz, cr] of clumps) for (let i = 0; i < ico.count; i++) { const n = [ico.getX(i), ico.getY(i), ico.getZ(i)], p = [cx + n[0] * cr * .62, cy + n[1] * cr * .46, cz + n[2] * cr * .62], k = shade(...p) * (.42 + rand(Math.round(n[0] * 9), Math.round(n[1] * 9), Math.round(n[2] * 9)) * .22); crown.push([...p, ...n, k, k, k * .9]); }
   // sprigs on the clumps' outside only; the dark inside is the solid above, so few cards look full
   for (let i = 0; i < cards; i++) { const [cx, cy, cz, cr] = clumps[i % clumps.length], m = Math.floor(i / clumps.length), a = m * 2.39996 + r(i, 11) * .5, y = .98 - 1.6 * (m + r(i, 12)) / (cards / clumps.length), q = Math.sqrt(Math.max(0, 1 - y * y)), n = [Math.cos(a) * q, y, Math.sin(a) * q], d = .8 + r(i, 13) * .28;
     const p = [cx + n[0] * cr * d, cy + n[1] * cr * .78 * d, cz + n[2] * cr * d]; if (clumps.some(([x, yy, z, R], j) => j !== i % clumps.length && Math.hypot(p[0] - x, (p[1] - yy) * 1.28, p[2] - z) < R * .62)) continue;
     const face = unit(n.map((c, k) => c + (r(i, 14 + k) - .5) * 1.1)), up = unit([r(i, 17) - .5, 1, r(i, 18) - .5]), u = unit([up[1] * face[2] - up[2] * face[1], up[2] * face[0] - up[0] * face[2], up[0] * face[1] - up[1] * face[0]]), v = [face[1] * u[2] - face[2] * u[1], face[2] * u[0] - face[0] * u[2], face[0] * u[1] - face[1] * u[0]];
-    const s = .5 + r(i, 19) * .2, out = unit([p[0] * .5 + n[0], (p[1] - 4) * .6 + n[1] + .35, p[2] * .5 + n[2]]), k = shade(...p) * (.85 + r(i, 20) * .35);
+    const s = (.5 + r(i, 19) * .2) * (cards < 600 ? 1.24 : 1.04), out = unit([p[0] * .5 + n[0], (p[1] - 4) * .6 + n[1] + .35, p[2] * .5 + n[2]]), k = shade(...p) * (.85 + r(i, 20) * .35);
     for (const [e, f] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { pos.push(...p.map((c, j) => c + u[j] * e * s + v[j] * f * s)); nor.push(...out); uv.push(e * .5 + .5, f * .5 + .5); col.push(k, k, k * .9); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   return { wood: geometry(THREE, wood), inside: geometry(THREE, crown), leaves: g };
@@ -107,20 +121,25 @@ export function createNature(host) {
   const breeze = still ? 0 : 1;
 
   // plants shrink into the ground towards the edge of their field, so nothing pops up in front of the walker
-  const plant = (options, radius, bend, tag, solid = false, push = 0) => { const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: solid ? THREE.FrontSide : THREE.DoubleSide, ...options });
+  const plant = (options, radius, bend, tag, solid = false, push = 0, from = 0, glow = 0) => { const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: solid ? THREE.FrontSide : THREE.DoubleSide, ...options });
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
       sh.vertexShader = 'uniform float uTime;uniform vec3 uEye;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-{ vec3 c=instanceMatrix[3].xyz; ${radius ? `transformed*=1.-smoothstep(${(radius * .72).toFixed(1)},${radius.toFixed(1)},distance(c.xz,uEye.xz));` : ''}
+{ vec3 c=instanceMatrix[3].xyz; ${radius ? `transformed*=1.-smoothstep(${(radius * .72).toFixed(1)},${radius.toFixed(1)},distance(c.xz,uEye.xz));` : ''}${from ? ` transformed*=smoothstep(${(from * .7).toFixed(1)},${from.toFixed(1)},distance(c.xz,uEye.xz));` : ''}
   float w=sin(uTime*1.5+c.x*.21+c.z*.17)+.5*sin(uTime*3.3+c.x*.9${bend < .05 ? '+position.x*1.7+position.z*1.3' : ''}); float b=${bend.toFixed(3)}*max(0.,position.y)*position.y*w*${breeze.toFixed(1)}; transformed.x+=b; transformed.z+=b*.45;${push ? `
   vec2 dp=c.xz-uEye.xz; float dd=length(dp)+1e-4, pk=(1.-smoothstep(.15,1.1,dd))*${push.toFixed(2)}*max(0.,position.y); vec3 ld=vec3(dp.x/dd,0.,dp.y/dd)*mat3(instanceMatrix); transformed.xz+=ld.xz*pk; transformed.y-=pk*.4;` : ''} }`);   // the walker's legs part the grass
       if (tag === 'leaf' || tag === 'in') sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + CLEAR_VIEW);
-      if (!solid) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);'); };   // both sides of a blade take the light of its upper side
+      if (!solid) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);');   // both sides of a blade take the light of its upper side
+      if (tag !== 'st' && tag !== 'wood') sh.fragmentShader = '#ifdef SHADOWMAP_TYPE_PCF_SOFT\n#undef SHADOWMAP_TYPE_PCF_SOFT\n#define SHADOWMAP_TYPE_BASIC\n#endif\n' + sh.fragmentShader;   // blades and leaves are too fine to show how soft a shadow's edge is: one look instead of sixteen
+      if (glow) sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+#if NUM_DIR_LIGHTS > 0
+{ float to=max(dot(-normalize(vViewPosition),directionalLights[0].direction),0.); totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.1,1.08,.62)*directionalLights[0].color*(.012+${glow.toFixed(2)}*to*to*to); }
+#endif`); };   // low sun shines through standing blades
     m.customProgramCacheKey = () => 'plant' + tag; return m; };
 
   // ---- fields: a square of cells that wraps around the walker; only cells that changed are written again
   const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), K = new THREE.Vector3(), C = new THREE.Color(), fields = [];
   function field({ geo, material, cell, radius, keep, size, colour, seed, shadow = false }) {
-    const n = Math.ceil(radius * 2 / cell), few = n < 40, mesh = new THREE.InstancedMesh(geo, material, n * n), at = new Int32Array(n * n * 2).fill(1 << 30); mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.castShadow = shadow; root.add(mesh);
+    const n = Math.ceil(radius * 2 / cell), few = n < (compact ? 40 : 20), mesh = new THREE.InstancedMesh(geo, material, n * n), at = new Int32Array(n * n * 2).fill(1 << 30); mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.castShadow = shadow; root.add(mesh);
     mesh.setColorAt(0, C.set('#fff')); let lx = null, ly = null;
     const f = { reset() { at.fill(1 << 30); lx = null; }, update(x, y, budget = 1e9) { const cx = Math.floor(x / cell), cy = Math.floor(y / cell); if (cx === lx && cy === ly) return 0; lx = cx; ly = cy; let changed = few, count = 0, wrote = 0;
       // past the budget the rest is planted on the next frames
@@ -134,9 +153,18 @@ export function createNature(host) {
   }
   const patch = (x, y) => { const f = (a, b) => rand(a, b, 77), u = x / 19, v = y / 19, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j; return (f(i, j) * (1 - a) + f(i + 1, j) * a) * (1 - b) + (f(i, j + 1) * (1 - a) + f(i + 1, j + 1) * a) * b; };
   const straw = (c, x, y, k) => { const p = patch(x, y); c.setRGB(.60 + k * .10 - p * .06, .47 + k * .08 - p * .01, .235 + k * .05 - p * .03); const q = host.tone?.(x, y); if (q) { const g = 1.5 + k * .5; c.setRGB(c.r * .45 + q.r * g, c.g * .45 + q.g * g, c.b * .45 + q.b * g); } return c; };
-  { const near = compact ? 9 : 14, far = compact ? 28 : 46;
-    field({ geo: tuft(THREE, 10, .24, 1), material: plant({}, near, .07, 'g1', false, 1.6), cell: compact ? .5 : .44, radius: near, keep: (x, y) => .5 + patch(x, y) * .5, size: (i, j) => .3 + rand(i, j, 21) * .3, colour: straw, seed: 1 });
-    field({ geo: tuft(THREE, 10, .5, 2), material: plant({}, far, .05, 'g2', false, 1.1), cell: compact ? 1.1 : 1, radius: far, keep: (x, y) => .45 + patch(x, y) * .55, size: (i, j) => .5 + rand(i, j, 22) * .35, colour: straw, seed: 11 });
+  if (compact) {
+    field({ geo: tuft(THREE, 10, .24, 1), material: plant({}, 9, .07, 'g1', false, 1.6), cell: .5, radius: 9, keep: (x, y) => .5 + patch(x, y) * .5, size: (i, j) => .3 + rand(i, j, 21) * .3, colour: straw, seed: 1 });
+    field({ geo: tuft(THREE, 10, .5, 2), material: plant({}, 28, .05, 'g2', false, 1.1), cell: 1.1, radius: 28, keep: (x, y) => .45 + patch(x, y) * .55, size: (i, j) => .5 + rand(i, j, 22) * .35, colour: straw, seed: 11 });
+  } else {   // High, after the calmer High of the Living Earth: whole blades to 8 m, single triangles to 17, broad ones to 44; tall stems stand in drifts
+    const dry = (c, x, y, k) => { straw(c, x, y, k); const d = Math.min(1, Math.max(0, patch(x * 3.4, y * 3.4 + 90) * 1.3 - .45 + k * .5, (.93 - c.g / c.r) * 6 + k * .3)); return c.setRGB(c.r * (.66 + .30 * d), c.g * (.74 + .16 * d), c.b * (.56 + .18 * d)); };   // olive where the ground stays damp or green, straw where it has dried
+    const drift = (x, y) => Math.min(1, Math.max(0, (patch(x * 1.7, y * 1.7) * .65 + patch(x * 5.6 + 40, y * 5.6) * .35 - .36) / .3));
+    field({ geo: meadow(THREE, 'bunch', 2, 1), material: plant({}, 8.5, .07, 'm1', false, 1.6, 0, .2), cell: .38, radius: 8.5, keep: (x, y) => .55 + drift(x, y) * .45, size: (i, j) => .7 + rand(i, j, 21) * .55, colour: dry, seed: 1 });
+    field({ geo: meadow(THREE, 'oat', 2, 2), material: plant({}, 13, .05, 'm2', false, 1.2, 0, .2), cell: .8, radius: 13, keep: (x, y) => drift(x, y) * .85, size: (i, j) => .7 + rand(i, j, 24) * .45, colour: dry, seed: 41 });
+    field({ geo: meadow(THREE, 'bunch', 1, 1), material: plant({}, 18, .07, 'm3', false, 0, 7.5, .2), cell: .5, radius: 18, keep: (x, y) => .55 + drift(x, y) * .45, size: (i, j) => .85 + rand(i, j, 21) * .6, colour: dry, seed: 51 });
+    field({ geo: meadow(THREE, 'far', 1, 3), material: plant({}, 44, .05, 'm4', false, 0, 14, .2), cell: 1, radius: 44, keep: (x, y) => .62 + drift(x, y) * .38, size: (i, j) => .85 + rand(i, j, 22) * .5, colour: dry, seed: 11 });
+  }
+  {
     field({ geo: stone(THREE, 3), material: plant({}, 45, 0, 'st', true), cell: 5.5, radius: 45, keep: () => .3, size: (i, j) => .06 + rand(i, j, 23) ** 4 * .42, colour: (c, x, y, k) => c.setRGB(.5 + k * .12, .46 + k * .1, .39 + k * .08), seed: 31, shadow: true });
   }
 
@@ -147,16 +175,18 @@ export function createNature(host) {
   const midMesh = new THREE.InstancedMesh(farOak(THREE, 1), farMat, midMax); midMesh.count = 0; midMesh.frustumCulled = false; midMesh.setColorAt(0, C.set('#fff')); root.add(midMesh);
   const chapMesh = new THREE.InstancedMesh(shrub(THREE, compact ? 120 : 220, 9), plant({}, 0, .008, 'chap'), compact ? 60 : 160); chapMesh.count = 0; chapMesh.frustumCulled = false; chapMesh.castShadow = chapMesh.receiveShadow = true; chapMesh.setColorAt(0, C.set('#fff')); root.add(chapMesh);
   let planted = [], swapped = [], trunks = [], tx = null, ty = null;
-  const treeSize = t => Math.max(.82, t.s), tint = (t, c) => { const k = rand(Math.round(t.x), Math.round(t.y), 3); return t.v === 'riparian' ? c.setRGB(.27 + k * .07, .33 + k * .07, .16) : t.v === 'olive' ? c.setRGB(.42, .45, .33) : c.setRGB(.20 + k * .05, .235 + k * .05, .125 + k * .03); };
+  const treeSize = t => Math.max(.82, t.s), tint = (t, c) => { const k = rand(Math.round(t.x), Math.round(t.y), 3); return t.v === 'riparian' ? c.setRGB(.27 + k * .07, .33 + k * .07, .16) : t.v === 'olive' ? c.setRGB(.42, .45, .33) : c.setRGB(.18 + k * .05, .205 + k * .05, .085 + k * .03); };
+  /** A planted oak whose stem would stand on a drive or a path steps aside, to the nearest free ground within four metres. */
+  const aside = t => { if (!host.bare(t.x, t.y)) return t; for (let r = .5; r <= 4; r += .5) for (let a = 0; a < 16; a++) { const x = t.x + Math.cos(a * .3927) * r, y = t.y + Math.sin(a * .3927) * r; if (!host.bare(x, y)) return { ...t, x, y }; } return t; };
   function placeTrees(x, y) {
     tx = x; ty = y; for (const i of swapped) host.hideFar(i, false); swapped = []; trunks = [];
     const list = []; host.trees.forEach((t, i) => { const d = Math.hypot(t.x - x, t.y - y); if (d < R2 && !host.treeHidden(i)) list.push([d, t, i]); });
-    for (const t of planted) { const d = Math.hypot(t.x - x, t.y - y); if (d < R2 && (t.door || host.plantingOn())) list.push([d, t, -1]); }
+    for (const p of planted) { if (!p.door && !host.plantingOn() || Math.hypot(p.x - x, p.y - y) >= R2) continue; const t = p.door ? p : aside(p); list.push([Math.hypot(t.x - x, t.y - y), t, -1]); }   // a doorstep's own planting stands exactly where it was set
     list.sort((a, b) => a[0] - b[0]); const used = tiers.map(() => 0); let near = 0, mid = 0, chap = 0;
     for (const [d, t, i] of list) { const s = treeSize(t), [sx, sz] = S(t.x, t.y), a = rand(Math.round(t.x), Math.round(t.y)) * 6.283; P.set(sx, (t.z ?? heightAt(t.x, t.y)) - .05, sz); Q.setFromAxisAngle(Y, a);
       if (t.v === 'chaparral') { if (d > 200 || chap >= chapMesh.instanceMatrix.count) continue; M4.compose(P, Q, K.set(3.1 * t.s, 2.6 * t.s, 3.1 * t.s)); chapMesh.setMatrixAt(chap, M4); chapMesh.setColorAt(chap++, t.door ? C.setRGB(.13, .165, .075) : C.setRGB(.27, .28, .15)); }
       else { const tall = t.v === 'riparian' ? 1.25 : 1, wide = t.v === 'riparian' ? .82 : 1; M4.compose(P, Q, K.set(s * wide, s * tall, s * wide));
-        if (d < R1 && near < nearMax) { const k = near++ % tiers.length; for (const m of tiers[k]) { m.setMatrixAt(used[k], M4); m.setColorAt(used[k], m === tiers[k][0] ? C.setRGB(.14, .11, .08) : tint(t, C)); } used[k]++; trunks.push([t.x, t.y, .42 * s + .3]); }
+        if (d < R1 && near < nearMax) { const k = near++ % tiers.length; for (const m of tiers[k]) { m.setMatrixAt(used[k], M4); m.setColorAt(used[k], m === tiers[k][0] ? C.setRGB(.21, .16, .115) : tint(t, C)); } used[k]++; trunks.push([t.x, t.y, .42 * s + .3]); }
         else if (mid < midMax) { midMesh.setMatrixAt(mid, M4); midMesh.setColorAt(mid++, tint(t, C)); } else continue; }
       if (i >= 0) { host.hideFar(i, true); swapped.push(i); } }
     tiers.forEach((ms, k) => { for (const m of ms) { m.count = used[k]; m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true; } });

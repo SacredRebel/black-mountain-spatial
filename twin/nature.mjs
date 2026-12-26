@@ -55,7 +55,7 @@ ${photo?'uniform sampler2D photoFar, photoSlot; uniform mediump sampler2DArray p
 float gBump = 0.; float gFade = 0.;
 vec4 det(vec2 p){ return texture2D(detailMap, p); }\n` + sh.fragmentShader
       .replace('#include <map_fragment>', `#include <map_fragment>
-  diffuseColor = vec4(diffuse, opacity); vec3 base = texture2D(map, vMapUv).rgb; vec3 cov = texture2D(coverMap, vMapUv).rgb; float dist = length(vViewPosition);
+  diffuseColor = vec4(diffuse, opacity); ${photo?'bool pictured = photoOn>.5 && natural>.999; vec3 base = vec3(0.); if (!pictured) base = texture2D(map, vMapUv).rgb;   /* under the photograph the drawn map is not seen, so it is not read */':'vec3 base = texture2D(map, vMapUv).rgb;'} vec3 cov = texture2D(coverMap, vMapUv).rgb; float dist = length(vViewPosition);
   { float slope = 1.-abs(normalize(cross(dFdx(vW), dFdy(vW))).y); float road = smoothstep(.25,.7,cov.b), rock = smoothstep(.22,.5,slope)*(1.-road)*(1.-cov.r*.7), soil = clamp(max(cov.g,road)*(1.-rock),0.,1.), lit = cov.r*(1.-rock)*(1.-road), gr = max(0.,1.-rock-soil-lit);
     vec4 w = vec4(gr, soil, rock, lit); w /= dot(w, vec4(1.));
     vec4 a = det(vW.xz/2.3), b = det(vW.zx/11.7+.37), c = det(vW.xz/67.+.71);
@@ -63,10 +63,14 @@ vec4 det(vec2 p){ return texture2D(detailMap, p); }\n` + sh.fragmentShader
     float tone = 1.+((n1-.5)*.95*f1+(n2-.5)*.7*f2+(n3-.5)*.42)*natural;
     vec3 warm = mix(vec3(1.), mix(vec3(.92,1.,.86), vec3(1.07,.99,.9), n2), .7*f2*gr);
     ${photo?`if (photoOn>.5){ vec3 ph = texture2D(photoFar, vMapUv).rgb; vec4 s = texelFetch(photoSlot, ivec2(vMapUv*PHOTO_GRID), 0); if (s.g>.5){ vec2 q = fract(vMapUv*PHOTO_GRID); ph = mix(ph, texture(photoNear, vec3(q, floor(s.r*255.+.5))).rgb, 1.); }
+     
       ph = surface(ph); float leafy = smoothstep(.0,.014,ph.g-ph.r)*cov.r*(1.-smoothstep(500.,1500.,dist)); ph = mix(ph, vec3(.115,.092,.058), leafy*.85);
       base = mix(base, ph, natural); tone = mix(1., tone, .55*max(f1, .35*f2)); warm = vec3(1.); }`:''}
     gBump = (n1*.012*f1*(1.-smoothstep(4.,45.,dist)*.8) + n2*.07*f2 + n3*.5)*natural;
-    diffuseColor.rgb *= base*tone*mix(vec3(1.), warm, natural)*mix(1., 1.-mix(.12,.42,smoothstep(500.,2400.,dist))*cov.r, natural); }`)
+    diffuseColor.rgb *= base*tone*mix(vec3(1.), warm, natural)*mix(1., 1.-mix(.12,.42,smoothstep(500.,2400.,dist))*cov.r, natural);
+    ${phone?'':`// High, after the calmer High of the Living Earth: past the single blades standing grass hides the soil, in clumps with dark feet and dry tops; between the blades it is shaded
+    { float stand = gr*(1.-smoothstep(60.,170.,dist))*natural, feet = stand*(1.-smoothstep(7.,20.,dist)), tuft = mix(.5, a.r*.55+b.r*.45, 1.-smoothstep(40.,120.,dist)); float dry = smoothstep(.5,.72,b.a*.6+c.r*.4);
+      diffuseColor.rgb *= mix(1., .70+.62*smoothstep(.3,.7,tuft), stand*.8)*mix(1., .80, feet); diffuseColor.rgb = mix(diffuseColor.rgb, dot(diffuseColor.rgb, vec3(.3,.59,.11))*vec3(1.42,1.0,.50), dry*stand*.30); }`} }`)
       .replace('#include <normal_fragment_maps>', `
   { vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPosition); vec2 dH = vec2(dFdx(gBump), dFdy(gBump)); vec3 r1 = cross(py, normal), r2 = cross(normal, px); float dt = dot(px, r1)*faceDirection;
     vec3 g = sign(dt)*(dH.x*r1+dH.y*r2); normal = normalize(abs(dt)*normal - g*1.1); }`)
@@ -74,6 +78,12 @@ vec4 det(vec2 p){ return texture2D(detailMap, p); }\n` + sh.fragmentShader
   m.customProgramCacheKey = () => 'ground'+(photo?'-photo':''); if (photo) m.defines = {PHOTO_GRID:photo};
   day.adopt(m); return {material:m, uniforms};
 }
+
+// Leaves and grass are too fine to show how soft a shadow's edge is, so they look into the shadow picture four times instead of sixteen.
+const LIGHT_SHADOW = '#ifdef SHADOWMAP_TYPE_PCF_SOFT\n#undef SHADOWMAP_TYPE_PCF_SOFT\n#define SHADOWMAP_TYPE_BASIC\n#endif\n';
+const lightShadow = src => LIGHT_SHADOW+src.replace('#include <shadowmap_pars_fragment>', THREE.ShaderChunk.shadowmap_pars_fragment.replace('shadow = texture2DCompare( shadowMap, shadowCoord.xy, shadowCoord.z );',
+  `vec2 st = shadowCoord.xy*shadowMapSize-.5, sf = fract(st), sp = 1./shadowMapSize, s0 = (floor(st)+.5)*sp; float sz = shadowCoord.z;
+			shadow = mix(mix(texture2DCompare(shadowMap,s0,sz), texture2DCompare(shadowMap,s0+vec2(sp.x,0.),sz), sf.x), mix(texture2DCompare(shadowMap,s0+vec2(0.,sp.y),sz), texture2DCompare(shadowMap,s0+sp,sz), sf.x), sf.y);`));
 
 // ------------------------------------------------------------------ tree models
 const FOLIAGE = [ // kind: leaf colour, crown shape
@@ -122,18 +132,18 @@ void billboard(out vec3 mv, bool ortho){
   mv = c.xyz + vR*(uv.x*2.-1.)*hw + vU*(uv.y*2.-1.)*hh; if (distance(iA.xz, nearEye.xy)<nearEye.z || iB.x<.02) mv = vec3(0., 0., 9e5); }\n`;
 
 const mobileShare = phone => phone?.25:.4;
-export async function createNature({renderer, scene, camera, day, toScene, width, height, hAt, manifest, base, phone, cover, groundPixels, water}){
+export async function createNature({renderer, scene, camera, day, toScene, width, height, hAt, manifest, base, phone, cover, groundPixels, water, photo}){
   const U = day.shared, leaf = leafTexture(), trees = readTrees(await (await fetch(base+manifest.trees.file)).arrayBuffer()), cells = cellsOf(trees), hidden = new Uint8Array(trees.n), row = i => trees.k[i]*VARIANTS+(trees.t[i]&1);
   const models=[], near=[]; for (let k=0;k<KINDS;k++) for (let v=0;v<VARIANTS;v++) models.push(treeGeometry(k, v+1, phone?.4:1));
   const atlas = treeAtlas(renderer, models, leaf, phone?128:256), nearEye = {value:new THREE.Vector4(0,0,0,0)}, root = new THREE.Group(); root.name='trees'; scene.add(root);
   // ---- far trees
   const bill = new THREE.MeshLambertMaterial({map:atlas.colour, alphaToCoverage:!phone, side:THREE.DoubleSide});
-  bill.onBeforeCompile = sh => { Object.assign(sh.uniforms, {nearEye, normalAtlas:{value:atlas.normal}, sunDir:U.sunDir, sunCol:U.sunCol, photoFar:{value:null}, photoOn:{value:0}});   // off, as it has always looked: the name used here before was the old photo button on the page, not the photograph
+  bill.onBeforeCompile = sh => { Object.assign(sh.uniforms, {nearEye, normalAtlas:{value:atlas.normal}, sunDir:U.sunDir, sunCol:U.sunCol, photoFar:photo?photo.photoFar:{value:null}, photoOn:photo?photo.photoOn:{value:0}});
     sh.vertexShader = BILL_PARS + sh.vertexShader.replace('#include <project_vertex>', 'vec3 bmv; billboard(bmv, false); vec4 mvPosition = vec4(bmv,1.); gl_Position = projectionMatrix*mvPosition;')
-      .replace('#include <worldpos_vertex>', 'vec4 worldPosition = vec4(iA.x, iA.y+iB.x*(.3+.6*uv.y), iA.z, 1.) + vec4(U_SUN*(iB.y*.9+min(18.,distance(cameraPosition, iA.xyz)*.0045)), 0.);\nif (photoOn>.5){ vPhoto = vec4(surface(texture2D(photoFar, vec2(iA.x/SIZE.x+.5, .5-iA.z/SIZE.y)).rgb), 1.); } else vPhoto = vec4(0.);').replace('#include <shadowmap_vertex>', '#include <shadowmap_vertex>').replaceAll('U_SUN','sunDir').replace('void main() {',`uniform vec3 sunDir; uniform sampler2D photoFar; uniform float photoOn; varying vec4 vPhoto; const vec2 SIZE = vec2(${width.toFixed(1)}, ${height.toFixed(1)});\n${PHOTO}void main() {`);
+      .replace('#include <worldpos_vertex>', 'vec4 worldPosition = vec4(iA.x, iA.y+iB.x*(.3+.6*uv.y), iA.z, 1.) + vec4(U_SUN*(iB.y*.9+min(18.,distance(cameraPosition, iA.xyz)*.0045)), 0.);\nif (photoOn>.5 && distance(cameraPosition, iA.xyz)>140.){ vPhoto = vec4(surface(texture2D(photoFar, vec2(iA.x/SIZE.x+.5, .5-iA.z/SIZE.y)).rgb), 1.); } else vPhoto = vec4(0.);').replace('#include <shadowmap_vertex>', '#include <shadowmap_vertex>').replaceAll('U_SUN','sunDir').replace('void main() {',`uniform vec3 sunDir; uniform sampler2D photoFar; uniform float photoOn; varying vec4 vPhoto; const vec2 SIZE = vec2(${width.toFixed(1)}, ${height.toFixed(1)});\n${PHOTO}void main() {`);
     sh.fragmentShader = 'uniform sampler2D normalAtlas; uniform vec3 sunCol; varying vec4 vPhoto; varying vec2 vA0, vA1; varying float vMix, vTint; varying vec3 vR, vU, vT;\n' + sh.fragmentShader
-      .replace('#include <map_fragment>', 'vec4 t = mix(texture2D(map, vA0), texture2D(map, vA1), vMix); float cut = .38; t.a = clamp((t.a-cut)/max(fwidth(t.a),.0001)+.5, 0., 1.); if (t.a<.5) discard; diffuseColor.rgb = t.rgb*t.rgb*(.72+.56*vTint)*mix(vec3(1.05,.97,.82), vec3(.92,1.03,.95), fract(vTint*7.3)); { float far = smoothstep(150.,900.,length(vViewPosition)); diffuseColor.rgb *= 1.15+.25*far; float l = dot(diffuseColor.rgb, vec3(.3,.59,.11)); vec3 seen = max(vPhoto.rgb, vec3(.012,.016,.008)); diffuseColor.rgb = mix(diffuseColor.rgb, seen*clamp(l/.055,.55,1.8)*1.15, vPhoto.a*.7*far); } diffuseColor.a = t.a;')
-      .replace('#include <normal_fragment_maps>', 'vec3 an = mix(texture2D(normalAtlas, vA0), texture2D(normalAtlas, vA1), vMix).xyz*2.-1.; normal = normalize(vR*an.x+vU*an.y+vT*max(an.z,.3));'); };
+      .replace('#include <map_fragment>', 'vec4 t = mix(texture2D(map, vA0), texture2D(map, vA1), vMix); float cut = .38; t.a = clamp((t.a-cut)/max(fwidth(t.a),.0001)+.5, 0., 1.); if (t.a<.5) discard; diffuseColor.rgb = t.rgb*t.rgb*(.72+.56*vTint)*mix(vec3(1.05,.97,.82), vec3(.92,1.03,.95), fract(vTint*7.3)); { float far = smoothstep(150.,900.,length(vViewPosition)); diffuseColor.rgb *= 1.15+.25*far*(1.-vPhoto.a); float l = dot(diffuseColor.rgb, vec3(.3,.59,.11)); vec3 seen = max(vPhoto.rgb, vec3(.012,.016,.008)); float leafy = smoothstep(-.006, .008, seen.g-seen.r); diffuseColor.rgb = mix(diffuseColor.rgb, seen*vec3(1.07,1.,.88)*clamp(l/.055,.55,1.8)*1.15, vPhoto.a*mix(.2,.62,leafy)*far); } diffuseColor.a = t.a;')
+      .replace('#include <normal_fragment_maps>', 'vec3 an = mix(texture2D(normalAtlas, vA0), texture2D(normalAtlas, vA1), vMix).xyz*2.-1.; normal = normalize(vR*an.x+vU*an.y+vT*max(an.z,.3));'); sh.fragmentShader = lightShadow(sh.fragmentShader); };
   bill.customProgramCacheKey = () => 'far-trees'; day.adopt(bill);
   const depth = new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking, map:atlas.colour, side:THREE.DoubleSide});
   depth.onBeforeCompile = sh => { Object.assign(sh.uniforms, {nearEye}); sh.vertexShader = BILL_PARS + sh.vertexShader.replace('#include <project_vertex>', 'vec3 bmv; billboard(bmv, true); vec4 mvPosition = vec4(bmv,1.); gl_Position = projectionMatrix*mvPosition;');
@@ -153,7 +163,7 @@ export async function createNature({renderer, scene, camera, day, toScene, width
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, col, {time:U.time, sunDir:U.sunDir, sunCol:U.sunCol}); sh.vertexShader='uniform float time;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+wind);
       sh.fragmentShader='uniform vec3 leafCol, barkCol, sunDir, sunCol;\n'+sh.fragmentShader.replace('#include <map_fragment>', LEAF_CUT+' diffuseColor.a = clamp((diffuseColor.a-.42)/max(fwidth(diffuseColor.a),.0001)+.5,0.,1.); if (diffuseColor.a<.5) discard; if (bark<.5) '+CLEAR_VIEW)
         .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal *= faceDirection;')
-        .replace('#include <emissivemap_fragment>', '{ vec3 sv = (viewMatrix*vec4(sunDir,0.)).xyz; float back = pow(max(dot(normalize(vViewPosition), -sv),0.),3.); totalEmissiveRadiance += diffuseColor.rgb*sunCol*back*.3*(1.-bark); }'); };
+        .replace('#include <emissivemap_fragment>', '{ vec3 sv = (viewMatrix*vec4(sunDir,0.)).xyz; float back = pow(max(dot(normalize(vViewPosition), -sv),0.),3.); totalEmissiveRadiance += diffuseColor.rgb*sunCol*back*.3*(1.-bark); }'); sh.fragmentShader = lightShadow(sh.fragmentShader); };
     m.customProgramCacheKey=()=>'near-trees'; day.adopt(m);
     const im=new THREE.InstancedMesh(g,m,NEAR.cap); im.count=0; im.frustumCulled=false; im.castShadow=im.receiveShadow=true; im.userData.nolight=1; im.raycast=()=>{}; im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(NEAR.cap*3).fill(1),3);
     const dm=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking, map:leaf, side:THREE.DoubleSide}); dm.onBeforeCompile=sh=>{ sh.uniforms.time=U.time; sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','if (vMapUv.x<1.9 && texture2D(map,vMapUv).a<.42) discard;'); }; im.customDepthMaterial=dm; near.push(im); root.add(im); });
@@ -169,7 +179,7 @@ export async function createNature({renderer, scene, camera, day, toScene, width
   const blade=mergeGeometries([0,1,2].map(i=>{ const g=new THREE.PlaneGeometry(.62,.46); g.translate(0,.21,0); g.rotateY(i*Math.PI/3); return g; })); { const q=blade.attributes.normal; for (let i=0;i<q.count;i++) q.setXYZ(i,0,1,0); }
   const gm=new THREE.MeshLambertMaterial({map:grassTexture(), side:THREE.DoubleSide, alphaToCoverage:!phone});
   gm.onBeforeCompile=sh=>{ sh.uniforms.time=U.time; sh.vertexShader='uniform float time; varying float vY;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvY=uv.y; { float g = sin(time*1.7+instanceMatrix[3].x*.35+instanceMatrix[3].z*.21)*.09+sin(time*4.1+instanceMatrix[3].x*2.)*.025; transformed.x += g*uv.y*uv.y; transformed.z += g*.5*uv.y*uv.y; }');
-    sh.fragmentShader='varying float vY;\n'+sh.fragmentShader.replace('#include <map_fragment>','vec4 g=texture2D(map,vMapUv); g.a=clamp((g.a-.4)/max(fwidth(g.a),.0001)+.5,0.,1.); if(g.a<.5) discard; diffuseColor.rgb*=g.rgb*mix(.8,1.9,vY); diffuseColor.a=g.a;').replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal*=faceDirection;'); };
+    sh.fragmentShader='varying float vY;\n'+sh.fragmentShader.replace('#include <map_fragment>','vec4 g=texture2D(map,vMapUv); g.a=clamp((g.a-.4)/max(fwidth(g.a),.0001)+.5,0.,1.); if(g.a<.5) discard; diffuseColor.rgb*=g.rgb*mix(.8,1.9,vY); diffuseColor.a=g.a;').replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal*=faceDirection;'); sh.fragmentShader = lightShadow(sh.fragmentShader); };
   gm.customProgramCacheKey=()=>'grass'; day.adopt(gm);
   const grass=new THREE.InstancedMesh(blade,gm,gmax); grass.count=0; grass.frustumCulled=false; grass.receiveShadow=true; grass.userData.nolight=1; grass.raycast=()=>{}; grass.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(gmax*3),3); scene.add(grass);
   let ownGrass=true, blocked=()=>false; const gEye=new THREE.Vector3(1e9,0,0), hash=(a,b)=>{ const s=Math.sin(a*127.1+b*311.7)*43758.5453; return s-Math.floor(s); };
