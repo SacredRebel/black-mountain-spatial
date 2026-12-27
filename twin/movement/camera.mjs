@@ -1,0 +1,24 @@
+// One camera for every place seen over the shoulder: it follows softly, comes closer when something is behind it, and is never
+// inside a wall or under the ground. Looking round stays the player's: yaw and pitch come from the drag, the stick or the mouse.
+import { clamp, ease, wrap } from './maths.mjs';
+
+export const VIEW = { back: 3.4, side: .38, high: 1.62, near: .45, ground: .28, pitch: .1, low: -1.1, top: .75, wide: 60, rush: 6 };
+export const createCamera = (yaw = 0, pitch = VIEW.pitch) => ({ yaw, pitch, arm: VIEW.back, y: null, lead: [0, 0], eye: [0, 0, 0], aim: [0, 0, 0], fov: VIEW.wide, looked: 0 });
+/** The player looks: angles in radians. */
+export function look(c, yaw, pitch) { c.yaw = wrap(c.yaw + yaw); c.pitch = clamp(c.pitch + pitch, VIEW.low, VIEW.top); c.looked = 1.6; }
+/**
+ * m: the mover. world.clear(from [x,y,z], to [x,y,z]) → how much of the way is free, 0…1 (leave out where nothing stands); world.ground as for the mover.
+ * back, side, high: another distance here; first: 0…1 through the eyes. Yaw 0 looks along -z. Writes c.eye, c.aim and c.fov.
+ */
+export function stepCamera(c, m, world, dt, { back = VIEW.back, side = VIEW.side, high = VIEW.high, first = 0, behind = false } = {}) {
+  c.looked = Math.max(0, c.looked - dt); if (behind && !c.looked && m.speed > .5) c.yaw = wrap(c.yaw + clamp(wrap(m.yaw + Math.PI - c.yaw) * ease(1.6, dt), -1.4 * dt, 1.4 * dt));
+  if (c.y === null || Math.abs(c.y - m.y) > 3) { c.y = m.y; c.lead = [0, 0]; } c.y += (m.y - c.y) * ease(m.mode === 'ground' ? 11 : 6, dt);
+  const e = ease(3, dt); c.lead[0] += (m.vx * .06 - c.lead[0]) * e; c.lead[1] += (m.vz * .06 - c.lead[1]) * e;
+  const s = Math.sin(c.yaw), k = Math.cos(c.yaw), up = Math.sin(-c.pitch), flat = Math.cos(c.pitch), px = m.x + c.lead[0] * (1 - first), pz = m.z + c.lead[1] * (1 - first), py = c.y + high, over = side * (1 - first), sx = px + k * over, sz = pz - s * over;
+  const far = back * (1 - first), to = [sx + s * flat * far, py - up * far, sz + k * flat * far], from = [px, py, pz]; let free = 1;
+  if (world.clear && far > .1) { free = world.clear(from, to); }
+  if (world.ground && far > .1) for (let i = 1; i <= 6; i++) { const u = i / 6, x = from[0] + (to[0] - from[0]) * u, y = from[1] + (to[1] - from[1]) * u, z = from[2] + (to[2] - from[2]) * u, g = world.ground(x, z, y + .5); if (g > -Infinity && y < g + VIEW.ground) { if (g + VIEW.ground - y < 1.1 && u > .4) to[1] = Math.max(to[1], from[1] + (g + VIEW.ground - from[1]) / u); else free = Math.min(free, (i - 1) / 6); } }
+  const want = Math.max(VIEW.near / Math.max(far, .5), free); c.arm += (want - c.arm) * (want < c.arm ? ease(40, dt) : ease(4, dt)); if (free < c.arm) c.arm = Math.max(free, Math.min(c.arm, want + .02)); const a = first > .98 ? 1 : c.arm;
+  for (let i = 0; i < 3; i++) c.eye[i] = from[i] + (to[i] - from[i]) * a; c.aim[0] = c.eye[0] - s * flat; c.aim[1] = c.eye[1] + up; c.aim[2] = c.eye[2] - k * flat;
+  c.fov += (VIEW.wide + (m.speed > 5 ? VIEW.rush : 0) - c.fov) * ease(5, dt); return c;
+}
