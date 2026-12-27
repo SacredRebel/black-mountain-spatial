@@ -55,3 +55,13 @@ test('the kind of a concept model follows its code', () => {
   assert.equal(kindOf({type:'concept', model:{row:{name:'Thermal Bath House (L63-WR-01)'}}}), 'wellness');
   assert.equal(kindOf({type:'masterwork'}), 'sacred');
 });
+
+// L81-02: local walk meshes are not the same as an approved or published Worlds handoff.
+test('the twelve L72 sacred concepts are discoverable and classified as locally walkable in Vision', () => {
+  const district = items.filter(i => /^s-l72-/.test(i.id));
+  assert.equal(district.length,12);
+  assert.ok(district.every(i=>i.walk && i.modelled && i.kind==='sacred'));
+  assert.equal(filterCollection(items,{phase:0,query:'temple of resonance'}).length,0);
+  assert.equal(filterCollection(items,{phase:SCN.length-1,query:'temple of resonance'}).filter(i=>i.id==='s-l72-grand-temple').length,1);
+  assert.ok(!items.some(i=>/white buffalo|indigenous wisdom/i.test(i.name)));
+});
