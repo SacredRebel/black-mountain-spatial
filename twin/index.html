@@ -1289,11 +1289,12 @@ function groundAt(x,y,land){   // land: without the bases, steps and gardens, wh
 const WATER=Object.keys(LOOK).indexOf('water'), wetName=o=>/water|pool/i.test([].concat(o.material)[0].name+' '+o.name);
 const siteCells=new Map(); let siteCount=0;   // by 16 m squares, each with what stands in it or within reach of it
 function* sited(x, y, more){ const all=placed.length+concepts.list.length, i=Math.floor(x/16), j=Math.floor(y/16), k=i*1e4+j; if (all!==siteCount){ siteCells.clear(); siteCount=all; }
-  let l=siteCells.get(k); if (!l) siteCells.set(k, l=[...placed,...concepts.list].filter(b=>{ const r=(b.reach??=Math.hypot(b.model.w,b.model.d)/2+16)+20; return Math.abs(i*16+8-b.x)<r && Math.abs(j*16+8-b.y)<r; }));
+  let l=siteCells.get(k); if (!l) siteCells.set(k, l=[...placed,...concepts.list].filter(b=>{ const r=(b.reach??=Math.hypot(b.model.w,b.model.d)/2+16)+42; return Math.abs(i*16+8-b.x)<r && Math.abs(j*16+8-b.y)<r; }));
   for (const b of l) if (b!==inside && !benched(b) && !(b.floors && onFloor(b,x,y)) && inScen(b) && Math.abs(x-b.x)<b.reach+more && Math.abs(y-b.y)<b.reach+more) yield b; }
 let shapeJob=null, shapesAt=0, shapeMs=3, stood=null;   // stood: where the last frame left the walker, forgotten when a shape is new
 /** Reads the structures around the walker, a few milliseconds per picture, more for the one underfoot. */
-function readShapes(){ const now=performance.now(); if (!shapeJob && now-shapesAt>250){ shapesAt=now; for (const b of sited(walkPos.x,walkPos.y,12)) if (shapeKey(b)!==b.shape?.key){ shapesAt=0; shapeJob=shapeOfSite(b); const [u,v]=local(b,walkPos.x,walkPos.y); shapeMs=Math.abs(u)<b.model.w/2+8 && Math.abs(v)<b.model.d/2+8 ? 12 : 3; break; } }
+function readShapes(){ const now=performance.now(); if (!shapeJob && now-shapesAt>250){ shapesAt=now; const unread=[...sited(walkPos.x,walkPos.y,12+speed*3)].filter(b=>shapeKey(b)!==b.shape?.key).sort((p,q)=>Math.hypot(p.x-walkPos.x,p.y-walkPos.y)-p.reach-Math.hypot(q.x-walkPos.x,q.y-walkPos.y)+q.reach);   // the nearest first, and further ahead the faster you go: one that is not read in time has to be read in a single long picture
+  for (const b of unread){ shapesAt=0; shapeJob=shapeOfSite(b); const [u,v]=local(b,walkPos.x,walkPos.y); shapeMs=Math.abs(u)<b.model.w/2+8 && Math.abs(v)<b.model.d/2+8 ? 12 : 3; break; } }
   while (shapeJob && performance.now()<now+shapeMs) if (shapeJob.next().done) shapeJob=stood=null; }
 function shapeKey(b){ const m=b.model; return [b.drawn?!!b.drawn.mesh:!m.row.near_on_approach||!!m.ready, !!b.floors, bench.root.visible&&bench.root.children[0]?.id, b.reseated, scenIdx].join(); }   // read again when its detailed copy has come, the ground around it changed (reseat) or the terraces were built anew
 function shapeLand(b,u,v){ const c=Math.cos(b.rot), s=Math.sin(b.rot), x=b.x+u*c-v*s, y=b.y+u*s+v*c; return bench.surface(x,y)??underfoot(x,y)+(onDrive(x,y)?.05:0); }
@@ -1662,12 +1663,12 @@ function frame(now){
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
-const BASE_PR=renderer.getPixelRatio(); let scale=1, slow=0, quick=0, lastFit=0;
+const BASE_PR=renderer.getPixelRatio(); let scale=1, slow=0, quick=0, lastFit=0, roof=1, grown=-1e9;   // roof: a size that proved too large a moment after it was tried is not tried again: every change of size costs a long picture
 function fitScale(ms, now){
   const q=$('study-quality').value, want = mode==='fly'||q==='detailed' ? 1 : q==='compact' ? .75 : scale;
   if (mode!=='fly' && q==='auto'){ slow = ms>(mobile?8:14) ? slow+1 : Math.max(0,slow-1); quick = ms<(mobile?5:8) ? quick+1 : 0; }   // budgets: 10 ms on a phone, 20 on a laptop, with room
   let next = want;
-  if (mode!=='fly' && q==='auto' && now-lastFit>500){ if (slow>12) next=Math.max(.7,scale-.1); else if (quick>90) next=Math.min(1,scale+.1); }
+  if (mode!=='fly' && q==='auto' && now-lastFit>500){ if (slow>12){ next=Math.max(.7,scale-.1); if (now-grown<12e3) roof=next; } else if (quick>90 && scale<roof-.01){ next=Math.min(roof,scale+.1); grown=now; } }
   if (Math.abs(next-scale)>.01 || (want!==scale && q!=='auto') || (mode==='fly' && scale!==1)){ scale=next; slow=quick=0; lastFit=now; nextPR=BASE_PR*scale*res; }
 }
 
