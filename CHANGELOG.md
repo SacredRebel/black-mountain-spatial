@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (L83-02 the Signature Estate, rooms finished)
+
+- Sofas, armchairs, beds, cabinets, kitchen, showers and curtains of the Signature Estate are remade in the same places, within the same number of triangles. Walls, doors, rooms and the walk are unchanged (`docs/master-plan/l83-02/estate`).
+
 ## Unreleased (L83-02 the temple, carved)
 
 - The Temple of Resonance has fluted columns with leaf capitals, 28 windows that let daylight in, a carved plate over each door, a star floor and timber-lined walls. Its seven chambers and four courts share the columns and planting, and lobby roofs no longer show inside. Walls to walk into, far models, doors, seats and instruments are unchanged (`docs/master-plan/l83-02`).

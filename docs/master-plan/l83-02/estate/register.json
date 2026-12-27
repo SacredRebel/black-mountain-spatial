@@ -1,0 +1,64 @@
+{
+ "schema": "l83-02-register/1",
+ "date": "2026-12-27",
+ "id": "lemuria-signature-estate",
+ "name": "Lemuria Signature Estate 1.2.0, rooms finished",
+ "licence": "Original to Lemuria. No outside model or picture used.",
+ "status": "Concept design. Not surveyed, engineered, permitted or built, and without a place on the land.",
+ "source": [
+  "docs/master-plan/l83-02/estate/source/craft_estate.py",
+  "docs/master-plan/l83-02/estate/source/shapes.py"
+ ],
+ "reads": "docs/master-plan/l69-b/models/lod-1.glb at 35ed7c6b627d0abf1b015baf5d65343a1cc59375 (f4b0ffa934da21cf39f55ce56c231e5f87e304668e284c3cf84703fb9dbee60f)",
+ "files": {
+  "lod-1.glb": {
+   "sha256": "91aab32e7d0a8fe700dcdc09912950c9872579e69376e7edb820d8d2479d89ed",
+   "bytes": 9693636
+  },
+  "collision.glb": {
+   "sha256": "d9587741166309d04df7be74d51cf4398cdbc03490e7c6438248f96ebe9ad9eb",
+   "bytes": 364516
+  },
+  "navigation.json": {
+   "sha256": "da74b8da9d2defbac0437d8e07081bc13d60ab2b8cfb1843ea4feb3838a04fc5",
+   "bytes": 4674
+  }
+ },
+ "before": {
+  "triangles": 249713,
+  "draws_in_game": 98,
+  "game_bytes": 8057600,
+  "game_bytes_gzip": 3036138
+ },
+ "after": {
+  "triangles": 249436,
+  "draws_in_game": 98,
+  "game_bytes": 8844940,
+  "game_bytes_gzip": 2948243
+ },
+ "triangles_built": {
+  "simplified": 15887,
+  "window rings": 7680,
+  "sofas": 18914,
+  "loose pillows": 2160,
+  "armchairs": 14184,
+  "beds": 8424,
+  "cabinet leaves": 1938,
+  "kitchen": 3386,
+  "baths": 3534,
+  "curtains": 2580,
+  "chimney blocks": 968,
+  "rug fringe": 860
+ },
+ "faces_turned_away": 277,
+ "untouched_sha256": "1d5e9b51f24690024d1fa1f6b397df23a7f9c20712401522d762936231504215",
+ "stages": {
+  "C1": "open: the editable source is this script; the Blender master of 1.2.0 is in the private package",
+  "C2": "pass (1.2.0)",
+  "C3": "pass (1.2.0)",
+  "C4": "pass: furnished, surfaces by name; the game draws the pictures",
+  "C5": "pass: read by the game's own importer",
+  "C6": "open: Worlds still pins the older file",
+  "C7": "open: no acceptance record"
+ }
+}
