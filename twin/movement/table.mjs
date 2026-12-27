@@ -4,7 +4,7 @@ export const TABLE = {
   walk: 1.6, run: 3.6, sprint: 7, crouch: .9, swim: 1.5, swimFast: 2.6, climb: .75,
   start: [3.6, 1.3],     // how fast the body gathers speed: m/s² at most, the second for every m/s it is going to
   gather: 7,             // … and how eagerly it closes the last of it
-  stopWalk: .27, stopRun: .85, stopSprint: 2.1,     // the way it still goes when the keys are let go
+  stopWalk: .27, stopRun: .85, stopSprint: .98,     // the way it still goes when the keys are let go
   jump: .75, gravity: 15, late: .12, early: .14,    // height; a jump still counts just after an edge and just before the ground
   doubleJump: .65,       // only where a world allows it (the Black Mountain map)
   dash: 13, dashTime: .18, dashCool: .9,

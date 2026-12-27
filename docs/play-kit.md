@@ -5,9 +5,11 @@ One camera and controls kit for every world. It uses plain ES modules with no fr
 | File | What it does |
 |---|---|
 | `input.mjs` | Keyboard by physical key code, mouse and pointer lock, gamepad, and touch (a floating stick on the left 45 %, drag to look, pinch and wheel to zoom). Produces one action map per frame: move, look, jump, sprint, dash, crouch, camera, use, plus up/down for free fly. |
-| `move.mjs` | The body: idle, walk, run, sprint, jump, double jump, fall, land, dash (with a cooldown) and crouch. Includes coyote time and a jump buffer. |
+| `move.mjs` | The body before the movement kit, walked with `?walker=old`: idle, walk, run, sprint, jump, double jump, fall, land, dash (with a cooldown) and crouch. Includes coyote time and a jump buffer. |
 | `camera.mjs` | Five views: behind (a spring arm that never passes through walls or ground), first person, bird's-eye, fly-around and free fly. Every change between views eases over 0.4 s. A double jump shakes the view and a dash leaves a streak. |
-| `tuning.mjs` | Every number, in one table. |
+| `tuning.mjs` | Every number of the camera and the hands. The speeds come from `twin/movement/table.mjs`. |
+
+The body itself moves with Lemuria's movement kit in `twin/movement/`, the same files as `app/src/movement/` in Lemuria Worlds, where they are changed (its `docs/MOVEMENT.md` says how). `twin/walk-kit.mjs` tells the kit where this land's ground, walls and steps are. The moves come from Lemuria Worlds; while they cannot be had, the clips of `walk-clips.mjs` walk on. `?moves=http://localhost:4173` takes them from a local copy.
 
 ## Controls
 
