@@ -33,3 +33,10 @@ test('every building can be entered on this map: floor, open door line, solid wa
   assert.equal(W.surface(10, 10, 5, 0, 0, 0), 5.03); assert.ok(Math.abs(W.surface(10, 10, 5, 0, 8, 0) - 3) < 1e-9); assert.equal(W.surface(10, 10, 5, 4, 8, 0), null);
   assert.throws(() => W.solids([[1, 2, 3]]));
 });
+
+test('the virtual campus link resolves to the existing Worlds masterworks route without making a siting claim', () => {
+ const temple = mine.find(r=>r.site.id==='s-l72-grand-temple');
+ assert.equal(temple.worlds,'https://worlds.lemuria.life/worlds/masterworks?space=temple-of-resonance');
+ assert.equal(temple.walkable,undefined); assert.equal(temple.label,'Concept');
+ assert.match(temple.site.why,/No survey, no approval/);
+});
