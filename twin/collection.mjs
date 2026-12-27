@@ -28,7 +28,7 @@ export function buildCollection(records, scenarioIds){
     if (!b || b.x==null || b.ground) continue;
     const phase=Math.max(0, scenarioIds.indexOf(b.scenario)), kind=kindOf(b), row=b.model?.row;
     const item={id:b.id, name:clean(row?.name||b.label), kind, district:b.territory||'', districtName:b.territory_name||'', x:b.x, y:b.y, phase,
-      model:row?.model&&!b.concept?String(row.model):null, walk:!!(row?.walkable||b.enterable), modelled:!!(row&&!b.concept), count:1, ids:[b.id], worlds:worldsPath(row)};
+      model:row?.model&&!b.concept?String(row.model):null, walk:!!(row?.walkable||row?.walk||b.enterable), modelled:!!(row&&!b.concept), count:1, ids:[b.id], worlds:worldsPath(row)};
     if (!item.modelled && !b.concept){ const k=b.type+'|'+b.territory+'|'+phase, g=groups.get(k);
       if (g){ g.count++; g.ids.push(b.id); continue; } groups.set(k,item); }
     out.push(item);
