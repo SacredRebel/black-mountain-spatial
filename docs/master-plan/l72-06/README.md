@@ -32,9 +32,13 @@ The plan is one campus. No single spot on the ranch passes the mapped rules for 
 
 ```sh
 cd docs/master-plan/l72-06/source && node make.mjs out && node route.mjs     # models, then a wheelchair-width route check
+node adopt.mjs out                                                             # same folder: publish them, if walls and routes are unchanged
+python3 relief.py textures                                                     # same folder: the carved-stone picture (numpy, opencv)
 node docs/master-plan/l72-06/site_l72.mjs --write                              # sites
 node docs/master-plan/l72-06/manifest_l72.mjs --place                          # map rows
 ```
+
+The near models were carved in [L83-02](../l83-02/README.md): `source/craft.mjs` and `source/temple-craft.mjs`.
 
 ## Read this before using it
 

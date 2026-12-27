@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (L83-02 the temple, carved)
+
+- The Temple of Resonance has fluted columns with leaf capitals, 28 windows that let daylight in, a carved plate over each door, a star floor and timber-lined walls. Its seven chambers and four courts share the columns and planting, and lobby roofs no longer show inside. Walls to walk into, far models, doors, seats and instruments are unchanged (`docs/master-plan/l83-02`).
+
 ## Unreleased (M10 arriving on foot)
 
 - "Black Mountain is a proposal" is one small line under the goal instead of a card in the way. A press opens the whole card, word for word. It shows for 20 seconds on each visit until it has been opened once.

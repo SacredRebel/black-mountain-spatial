@@ -1,0 +1,417 @@
+{
+ "schema": "l83-02-register/1",
+ "date": "2026-12-27",
+ "extends": "l78-03/asset-factory docs/master-plan/l78-03/registry/production-registry.json",
+ "base": "1811c890a2b060c198f429af7a62e6778b28fab0",
+ "licence": "Original to Lemuria. No outside model or picture used.",
+ "assets": [
+  {
+   "id": "grand-temple",
+   "name": "Temple of Resonance: Grand Temple",
+   "before": {
+    "triangles": 152966,
+    "draws": 22,
+    "bytes": 5298376,
+    "texture_mb_on_card": 29.3
+   },
+   "after": {
+    "triangles": 151414,
+    "draws": 24,
+    "bytes": 5528964,
+    "texture_mb_on_card": 36.0
+   },
+   "sha256": "a1dd722092ffcc737bea5e652c595b3acf2b641f85e906dcef530d3ee1be9a4f",
+   "source": [
+    "docs/master-plan/l72-06/source/temple-craft.mjs",
+    "docs/master-plan/l72-06/source/craft.mjs"
+   ],
+   "runtime": "docs/master-plan/l72-06/concepts/grand-temple/grand-temple.glb",
+   "far": "docs/master-plan/l72-06/concepts/grand-temple/grand-temple-lod1.glb",
+   "collision": "docs/master-plan/l72-06/walk-l72.json#grand-temple",
+   "stages": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "open: seats, instruments and textures are in; the L78-03 rule still counts it as unfurnished",
+    "C5": "pass",
+    "C6": "open: Worlds L81-05 loads the older pinned file",
+    "C7": "open: no acceptance record"
+   }
+  },
+  {
+   "id": "earth-chamber",
+   "name": "Earth Chamber",
+   "before": {
+    "triangles": 84148,
+    "draws": 23,
+    "bytes": 3284436,
+    "texture_mb_on_card": 29.3
+   },
+   "after": {
+    "triangles": 79612,
+    "draws": 23,
+    "bytes": 2911776,
+    "texture_mb_on_card": 29.3
+   },
+   "sha256": "b7243556d852f5bdfe87155cf37c591cdf03267daca6699b0b55ef129232b153",
+   "source": [
+    "docs/master-plan/l72-06/source/buildings.mjs",
+    "docs/master-plan/l72-06/source/craft.mjs"
+   ],
+   "runtime": "docs/master-plan/l72-06/concepts/earth-chamber/earth-chamber.glb",
+   "far": "docs/master-plan/l72-06/concepts/earth-chamber/earth-chamber-lod1.glb",
+   "collision": "docs/master-plan/l72-06/walk-l72.json#earth-chamber",
+   "stages": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "open: seats, instruments and textures are in; the L78-03 rule still counts it as unfurnished",
+    "C5": "pass",
+    "C6": "open: Worlds L81-05 loads the older pinned file",
+    "C7": "open: no acceptance record"
+   }
+  },
+  {
+   "id": "water-chamber",
+   "name": "Water Chamber",
+   "before": {
+    "triangles": 82894,
+    "draws": 23,
+    "bytes": 3213516,
+    "texture_mb_on_card": 29.3
+   },
+   "after": {
+    "triangles": 79274,
+    "draws": 23,
+    "bytes": 2879712,
+    "texture_mb_on_card": 29.3
+   },
+   "sha256": "338819054464626423780914f4f1b6145d3d337f914dfc17d0c561c7f19277bb",
+   "source": [
+    "docs/master-plan/l72-06/source/buildings.mjs",
+    "docs/master-plan/l72-06/source/craft.mjs"
+   ],
+   "runtime": "docs/master-plan/l72-06/concepts/water-chamber/water-chamber.glb",
+   "far": "docs/master-plan/l72-06/concepts/water-chamber/water-chamber-lod1.glb",
+   "collision": "docs/master-plan/l72-06/walk-l72.json#water-chamber",
+   "stages": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "open: seats, instruments and textures are in; the L78-03 rule still counts it as unfurnished",
+    "C5": "pass",
+    "C6": "open: Worlds L81-05 loads the older pinned file",
+    "C7": "open: no acceptance record"
+   }
+  },
+  {
+   "id": "solar-chamber",
+   "name": "Solar Chamber",
+   "before": {
+    "triangles": 69620,
+    "draws": 22,
+    "bytes": 2931060,
+    "texture_mb_on_card": 29.3
+   },
+   "after": {
+    "triangles": 66000,
+    "draws": 22,
+    "bytes": 2662064,
+    "texture_mb_on_card": 29.3
+   },
+   "sha256": "9e4d11340bed9dd043013441a444038c8747f83091475236d90ff34fc3bc7e4f",
+   "source": [
+    "docs/master-plan/l72-06/source/buildings.mjs",
+    "docs/master-plan/l72-06/source/craft.mjs"
+   ],
+   "runtime": "docs/master-plan/l72-06/concepts/solar-chamber/solar-chamber.glb",
+   "far": "docs/master-plan/l72-06/concepts/solar-chamber/solar-chamber-lod1.glb",
+   "collision": "docs/master-plan/l72-06/walk-l72.json#solar-chamber",
+   "stages": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "open: seats, instruments and textures are in; the L78-03 rule still counts it as unfurnished",
+    "C5": "pass",
+    "C6": "open: Worlds L81-05 loads the older pinned file",
+    "C7": "open: no acceptance record"
+   }
+  },
+  {
+   "id": "air-chamber",
+   "name": "Air Chamber",
+   "before": {
+    "triangles": 70166,
+    "draws": 20,
+    "bytes": 2574608,
+    "texture_mb_on_card": 24.0
+   },
+   "after": {
+    "triangles": 69822,
+    "draws": 20,
+    "bytes": 2439580,
+    "texture_mb_on_card": 24.0
+   },
+   "sha256": "7c8d6f601e88fd1d757a492ede2478a458a1e991b3aac38d7f94ba410ac21c1f",
+   "source": [
+    "docs/master-plan/l72-06/source/buildings.mjs",
+    "docs/master-plan/l72-06/source/craft.mjs"
+   ],
+   "runtime": "docs/master-plan/l72-06/concepts/air-chamber/air-chamber.glb",
+   "far": "docs/master-plan/l72-06/concepts/air-chamber/air-chamber-lod1.glb",
+   "collision": "docs/master-plan/l72-06/walk-l72.json#air-chamber",
+   "stages": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "open: seats, instruments and textures are in; the L78-03 rule still counts it as unfurnished",
+    "C5": "pass",
+    "C6": "open: Worlds L81-05 loads the older pinned file",
+    "C7": "open: no acceptance record"
+   }
+  },
+  {
+   "id": "resonance-chamber",
+   "name": "Resonance Chamber",
+   "before": {
+    "triangles": 84170,
+    "draws": 22,
+    "bytes": 3293384,
+    "texture_mb_on_card": 29.3
+   },
+   "after": {
+    "triangles": 80770,
+    "draws": 22,
+    "bytes": 3012980,
+    "texture_mb_on_card": 29.3
+   },
+   "sha256": "9547faed04da74f97351d90474b2a110c0989350c767a58ab8353a010ce782c8",
+   "source": [
+    "docs/master-plan/l72-06/source/buildings.mjs",
+    "docs/master-plan/l72-06/source/craft.mjs"
+   ],
+   "runtime": "docs/master-plan/l72-06/concepts/resonance-chamber/resonance-chamber.glb",
+   "far": "docs/master-plan/l72-06/concepts/resonance-chamber/resonance-chamber-lod1.glb",
+   "collision": "docs/master-plan/l72-06/walk-l72.json#resonance-chamber",
+   "stages": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "open: seats, instruments and textures are in; the L78-03 rule still counts it as unfurnished",
+    "C5": "pass",
+    "C6": "open: Worlds L81-05 loads the older pinned file",
+    "C7": "open: no acceptance record"
+   }
+  },
+  {
+   "id": "celestial-chamber",
+   "name": "Celestial Chamber",
+   "before": {
+    "triangles": 76042,
+    "draws": 22,
+    "bytes": 3040352,
+    "texture_mb_on_card": 26.7
+   },
+   "after": {
+    "triangles": 72706,
+    "draws": 22,
+    "bytes": 2720276,
+    "texture_mb_on_card": 26.7
+   },
+   "sha256": "a17b139c0182475e35b05cd0ea9e350a3aa46dbed91ad09840eaf0e44163f00e",
+   "source": [
+    "docs/master-plan/l72-06/source/buildings.mjs",
+    "docs/master-plan/l72-06/source/craft.mjs"
+   ],
+   "runtime": "docs/master-plan/l72-06/concepts/celestial-chamber/celestial-chamber.glb",
+   "far": "docs/master-plan/l72-06/concepts/celestial-chamber/celestial-chamber-lod1.glb",
+   "collision": "docs/master-plan/l72-06/walk-l72.json#celestial-chamber",
+   "stages": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "open: seats, instruments and textures are in; the L78-03 rule still counts it as unfurnished",
+    "C5": "pass",
+    "C6": "open: Worlds L81-05 loads the older pinned file",
+    "C7": "open: no acceptance record"
+   }
+  },
+  {
+   "id": "silence-chamber",
+   "name": "Silence Chamber",
+   "before": {
+    "triangles": 68032,
+    "draws": 21,
+    "bytes": 2881132,
+    "texture_mb_on_card": 29.3
+   },
+   "after": {
+    "triangles": 64916,
+    "draws": 21,
+    "bytes": 2671664,
+    "texture_mb_on_card": 29.3
+   },
+   "sha256": "5361b078ba6d2d862e54035f149285162d8e54078cf060896a1bdb9554808f96",
+   "source": [
+    "docs/master-plan/l72-06/source/buildings.mjs",
+    "docs/master-plan/l72-06/source/craft.mjs"
+   ],
+   "runtime": "docs/master-plan/l72-06/concepts/silence-chamber/silence-chamber.glb",
+   "far": "docs/master-plan/l72-06/concepts/silence-chamber/silence-chamber-lod1.glb",
+   "collision": "docs/master-plan/l72-06/walk-l72.json#silence-chamber",
+   "stages": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "open: seats, instruments and textures are in; the L78-03 rule still counts it as unfurnished",
+    "C5": "pass",
+    "C6": "open: Worlds L81-05 loads the older pinned file",
+    "C7": "open: no acceptance record"
+   }
+  },
+  {
+   "id": "lotus-court",
+   "name": "Lotus Court",
+   "before": {
+    "triangles": 110994,
+    "draws": 19,
+    "bytes": 3455840,
+    "texture_mb_on_card": 21.3
+   },
+   "after": {
+    "triangles": 115410,
+    "draws": 19,
+    "bytes": 3441436,
+    "texture_mb_on_card": 21.3
+   },
+   "sha256": "3d8731dc34fdf93e47c27e0374c3413c0aad30b48c58b2829ff9353a2b2ce173",
+   "source": [
+    "docs/master-plan/l72-06/source/buildings.mjs",
+    "docs/master-plan/l72-06/source/craft.mjs"
+   ],
+   "runtime": "docs/master-plan/l72-06/concepts/lotus-court/lotus-court.glb",
+   "far": "docs/master-plan/l72-06/concepts/lotus-court/lotus-court-lod1.glb",
+   "collision": "docs/master-plan/l72-06/walk-l72.json#lotus-court",
+   "stages": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "open: seats, instruments and textures are in; the L78-03 rule still counts it as unfurnished",
+    "C5": "pass",
+    "C6": "open: Worlds L81-05 loads the older pinned file",
+    "C7": "open: no acceptance record"
+   }
+  },
+  {
+   "id": "thermal-courts",
+   "name": "Thermal Courts",
+   "before": {
+    "triangles": 17722,
+    "draws": 18,
+    "bytes": 1415408,
+    "texture_mb_on_card": 24.0
+   },
+   "after": {
+    "triangles": 16316,
+    "draws": 18,
+    "bytes": 1304880,
+    "texture_mb_on_card": 24.0
+   },
+   "sha256": "c8e85a5d1d341a028c399a21438fd4e5ebfd5c03895480132d93d58f1187539c",
+   "source": [
+    "docs/master-plan/l72-06/source/buildings.mjs",
+    "docs/master-plan/l72-06/source/craft.mjs"
+   ],
+   "runtime": "docs/master-plan/l72-06/concepts/thermal-courts/thermal-courts.glb",
+   "far": "docs/master-plan/l72-06/concepts/thermal-courts/thermal-courts-lod1.glb",
+   "collision": "docs/master-plan/l72-06/walk-l72.json#thermal-courts",
+   "stages": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "open: seats, instruments and textures are in; the L78-03 rule still counts it as unfurnished",
+    "C5": "pass",
+    "C6": "open: Worlds L81-05 loads the older pinned file",
+    "C7": "open: no acceptance record"
+   }
+  },
+  {
+   "id": "secluded-pavilions",
+   "name": "Secluded Pavilions",
+   "before": {
+    "triangles": 33660,
+    "draws": 13,
+    "bytes": 1528456,
+    "texture_mb_on_card": 16.0
+   },
+   "after": {
+    "triangles": 34916,
+    "draws": 13,
+    "bytes": 1445068,
+    "texture_mb_on_card": 16.0
+   },
+   "sha256": "3b8e55d33aa16e0f2a2bebd928c127185022dc9fc43fb0c52b69918fb8f8b1ce",
+   "source": [
+    "docs/master-plan/l72-06/source/buildings.mjs",
+    "docs/master-plan/l72-06/source/craft.mjs"
+   ],
+   "runtime": "docs/master-plan/l72-06/concepts/secluded-pavilions/secluded-pavilions.glb",
+   "far": "docs/master-plan/l72-06/concepts/secluded-pavilions/secluded-pavilions-lod1.glb",
+   "collision": "docs/master-plan/l72-06/walk-l72.json#secluded-pavilions",
+   "stages": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "open: seats, instruments and textures are in; the L78-03 rule still counts it as unfurnished",
+    "C5": "pass",
+    "C6": "open: Worlds L81-05 loads the older pinned file",
+    "C7": "open: no acceptance record"
+   }
+  },
+  {
+   "id": "botanical-court",
+   "name": "Botanical Court",
+   "before": {
+    "triangles": 63660,
+    "draws": 13,
+    "bytes": 2256560,
+    "texture_mb_on_card": 13.3
+   },
+   "after": {
+    "triangles": 57192,
+    "draws": 13,
+    "bytes": 1739768,
+    "texture_mb_on_card": 13.3
+   },
+   "sha256": "f83451c10a3aced71af24e0501a5c2858ccab2f4d56584f005ab1c9b6418f019",
+   "source": [
+    "docs/master-plan/l72-06/source/buildings.mjs",
+    "docs/master-plan/l72-06/source/craft.mjs"
+   ],
+   "runtime": "docs/master-plan/l72-06/concepts/botanical-court/botanical-court.glb",
+   "far": "docs/master-plan/l72-06/concepts/botanical-court/botanical-court-lod1.glb",
+   "collision": "docs/master-plan/l72-06/walk-l72.json#botanical-court",
+   "stages": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "open: seats, instruments and textures are in; the L78-03 rule still counts it as unfurnished",
+    "C5": "pass",
+    "C6": "open: Worlds L81-05 loads the older pinned file",
+    "C7": "open: no acceptance record"
+   }
+  }
+ ],
+ "held": [
+  {
+   "id": "temple-of-the-white-buffalo",
+   "stage": "C0",
+   "why": "no written cultural permission on record"
+  },
+  {
+   "id": "indigenous-wisdom-center",
+   "stage": "C0",
+   "why": "no written cultural permission on record"
+  }
+ ]
+}
