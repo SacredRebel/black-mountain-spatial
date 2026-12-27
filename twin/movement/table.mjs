@@ -14,6 +14,7 @@ export const TABLE = {
   steer: 8.5, steerFast: 5.5,   // how quickly a walking and a sprinting body comes round (radians a second)
   wade: .75, float: 1.15,       // water up to here slows you; from here on you swim. The water stands `float` above the soles.
   highFall: 7.5, rollFall: 9.5, // m/s down: from here the landing is heavy; from here it is rolled off
+  jumpArms: .5, // how far the arms of a jump hang down again: 0 as captured, level with the shoulders; 1 at the sides
   radius: .3, tall: 1.8,
 };
 /** The way a body still goes from speed v after the keys are let go. */

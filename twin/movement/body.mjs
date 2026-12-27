@@ -113,7 +113,7 @@ export class Body {
     if (!(dt > 0)) dt = 1e-3; dt = Math.min(dt, .25); const rig = this.rig, s = this.size, D = this.D, H = this.H, sin = Math.sin(m.yaw), cos = Math.cos(m.yaw);
     this.lvx = m.vx * cos - m.vz * sin; this.lvz = m.vx * sin + m.vz * cos; // the way it goes, seen from the body
     this.facing = m.facing; this.balance = m.balance; this.choose(m, dt); this.advance(m, dt); const c = this.now; if (!c) return;
-    c.sample(this.time, D, H, this.mirror); if (c.loop && this.state === 'idle') this.idleAt = this.time;
+    c.sample(this.time, D, H, this.mirror); if (this.state === 'jumpStart' || this.state === 'jumpAir' || this.state === 'landing') this.wings(D); if (c.loop && this.state === 'idle') this.idleAt = this.time;
     if (this.changed) { // whatever the new move shows differently from the old one, and how that was moving, is taken along and fades
       this.changed = false; if (!this.fresh) { const e = this.lastDt || 1 / 60; c.sample(this.time + 1 / 60, this.next ??= new Float32Array(COUNT * 4), this.nextH ??= new Float32Array(3), this.mirror);
         for (let b = 0; b < COUNT; b++) { const i = b * 4, j = b * 3; qmuli(q, 0, this.out, i, D, i); qlog(this.gap, j, q, 0); qmuli(q, 0, this.out, i, this.old, i); qlog(v, 0, q, 0); qmuli(q, 4, this.next, i, D, i); qlog(v, 3, q, 4); for (let k = 0; k < 3; k++) this.gapV[j + k] = clamp(v[k] / e - v[3 + k] * 60, -14, 14); }
@@ -132,6 +132,11 @@ export class Body {
     if (detail < 2) this.stand(m, dt, env, sin, cos, hx, hy, hz); else for (const f of this.feet) f.pin = null;
     if (detail < 2) { this.touch(m, dt, env, sin, cos); if (detail < 1) this.gaze(m, dt, env, sin, cos); }
     rig.solve(D, rig.P[0], rig.P[1], rig.P[2]); rig.write(D, detail < 1); this.report.move = this.act ? this.act.t.name : c.name;
+  }
+  /** The captured jump throws both arms out level with the shoulders. Half of that is enough: the rest hangs as when standing. */
+  wings(D) {
+    const rest = this.hang ?? (() => { const i = this.moves.get('idle'); if (!i) return null; i.sample(0, this.hang = new Float32Array(COUNT * 4), new Float32Array(3), false); return this.hang; })(); if (!rest) return;
+    for (const [up, fore, hand] of ARMS) { const a = up * 4; q.set(D.subarray(a, a + 4), 0); qlerp(D, a, D, a, rest, a, this.t.jumpArms); qmuli(q, 4, D, a, q, 0); for (const b of [fore, hand]) { qmul(q, 8, q, 4, D, b * 4); D.set(q.subarray(8, 12), b * 4); } }
   }
   /** The upper body's own move over the walk. */
   overlay(dt) {
