@@ -12,7 +12,7 @@ export function look(c, yaw, pitch) { c.yaw = wrap(c.yaw + yaw); c.pitch = clamp
  */
 export function stepCamera(c, m, world, dt, { back = VIEW.back, side = VIEW.side, high = VIEW.high, first = 0, behind = false } = {}) {
   c.looked = Math.max(0, c.looked - dt); if (behind && !c.looked && m.speed > .5) c.yaw = wrap(c.yaw + clamp(wrap(m.yaw + Math.PI - c.yaw) * ease(1.6, dt), -1.4 * dt, 1.4 * dt));
-  if (c.y === null || Math.abs(c.y - m.y) > 3) { c.y = m.y; c.lead = [0, 0]; } c.y += (m.y - c.y) * ease(m.mode === 'ground' ? 11 : 6, dt);
+  if (c.y === null || Math.abs(c.y - m.y) > 3) { c.y = m.y; c.lead = [0, 0]; } c.y += (m.y - c.y) * ease((m.mode === 'ground' ? 11 : 6) + 12 * Math.min(1, Math.abs(m.y - c.y)), dt); // a hop stays calm, a slide or a fall is followed at once
   const e = ease(3, dt); c.lead[0] += (m.vx * .06 - c.lead[0]) * e; c.lead[1] += (m.vz * .06 - c.lead[1]) * e;
   const s = Math.sin(c.yaw), k = Math.cos(c.yaw), up = Math.sin(-c.pitch), flat = Math.cos(c.pitch), px = m.x + c.lead[0] * (1 - first), pz = m.z + c.lead[1] * (1 - first), py = c.y + high, over = side * (1 - first), sx = px + k * over, sz = pz - s * over;
   const far = back * (1 - first), to = [sx + s * flat * far, py - up * far, sz + k * flat * far], from = [px, py, pz]; let free = 1;

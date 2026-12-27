@@ -13,7 +13,8 @@ export const createMover = (x = 0, y = 0, z = 0, yaw = 0) => ({
   turn: null,     // a turn on the spot: {from, by, t, time}
   brake: 0, late: 0, early: 0, jumps: 0, dash: 0, dashCool: 0, crouch: false, slope: 0, fell: 0, steps: 0, events: [],
 });
-export const place = (m, x, y, z, yaw = m.yaw) => { Object.assign(m, createMover(x, y, z, yaw)); return m; };
+/** Put somewhere else: whatever was held or worn there is let go. */
+export const place = (m, x, y, z, yaw = m.yaw) => { Object.assign(m, createMover(x, y, z, yaw), { hand: null, foot: null, pose: null, tilt: null, wing: false }); return m; };
 
 const free = (_, d) => d;
 /**

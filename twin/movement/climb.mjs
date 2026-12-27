@@ -15,6 +15,7 @@ import { clamp, ease, smooth, wrap } from './maths.mjs';
  *   { kind: 'wall', a, b, n, bottom, top, stand }       a face with holds all over
  *   { kind: 'ladder', x, z, n, bottom, top, rung, stand }
  *   { kind: 'pole' | 'rope', x, z, bottom, top }        a rope hangs free below and swings
+ *   a wall may name its holds, [metres from a, height]: hands and feet then go from one to the next
  *   { kind: 'run', a, b, n, bottom, top }               a wall to run along
  *   { kind: 'slide', a: [x, y, z], b: [x, y, z], w }
  *   { kind: 'beam', a: [x, z], b: [x, z], w }           walked with care; the world's own ground carries it
@@ -25,7 +26,7 @@ export function markClimb(list) {
     if (m.kind === 'block') { const s = Math.sin(m.yaw || 0), c = Math.cos(m.yaw || 0), at = (x, z) => [m.x + x * c + z * s, m.z - x * s + z * c], w = m.w / 2, d = m.d / 2, P = [at(-w, d), at(w, d), at(w, -d), at(-w, -d)];
       for (let i = 0; i < 4; i++) line('edge', P[i], P[(i + 1) % 4], (m.yaw || 0) + i * Math.PI / 2, { y: m.top, bottom: m.bottom ?? 0, stand: m.stand !== false, thick: i % 2 ? m.w : m.d, group: m, next: 1 }); }
     else if (m.kind === 'ledge') line('edge', m.a, m.b, m.n, { y: m.y, bottom: m.bottom ?? -1e3, stand: !!m.stand, thick: 9, group: m });
-    else if (m.kind === 'wall') { line('wall', m.a, m.b, m.n, { bottom: m.bottom ?? 0, y: m.top, stand: m.stand !== false, thick: 9, group: m }); if (m.stand !== false) line('edge', m.a, m.b, m.n, { y: m.top, bottom: m.bottom ?? 0, stand: true, thick: 9, group: m }); }
+    else if (m.kind === 'wall') { line('wall', m.a, m.b, m.n, { bottom: m.bottom ?? 0, y: m.top, stand: m.stand !== false, thick: 9, group: m, holds: m.holds }); if (m.stand !== false) line('edge', m.a, m.b, m.n, { y: m.top, bottom: m.bottom ?? 0, stand: true, thick: 9, group: m }); }
     else if (m.kind === 'run') line('run', m.a, m.b, m.n, { bottom: m.bottom ?? 0, y: m.top });
     else if (m.kind === 'ladder') out.push({ kind: 'ladder', x: m.x, z: m.z, nx: Math.sin(m.n), nz: Math.cos(m.n), bottom: m.bottom ?? 0, y: m.top, rung: m.rung ?? .3, stand: m.stand !== false });
     else out.push({ ...m, y: m.top });
@@ -75,6 +76,9 @@ export function findClimb(m, push, world, list = world.climb || []) {
   if (m.mode === 'ground' && world.water && (moving || m.speed < .3)) { const x = m.x + fx * 1.5, z = m.z + fz * 1.5, w = world.water(x, z), g = world.ground(x, z, m.y); if (w > -Infinity && m.y - w > .6 && w - g > 1.2) return { act: 'dive', word: WORDS.dive, water: w }; }
   return null;
 }
+
+/** The hold of a wall that is nearest to where a hand or foot wants to go: hands lie on its upper side, feet stand on it. Without holds: anywhere. */
+function holdNear(e, s, y, hand) { if (!e.holds) return [s, y]; let best = .16, to = null; for (const h of e.holds) { const q = (h[0] - s) ** 2 + (h[1] - y) ** 2; if (q < best) { best = q; to = h; } } return to ? [to[0], to[1] + (hand ? .02 : .06)] : [s, y]; }
 
 // --- hands and feet that go from hold to hold --------------------------------------------------------------------------------
 /** places: function(limb 0..3, ahead) → the hold a limb would take now; limbs: left hand, right hand, left foot, right foot. */
@@ -183,7 +187,7 @@ const DO = {
     if (d.t > .15 && push.jump) { leave(c, m, 'air', e.nx * 2.6, 2.6, e.nz * 2.6); m.yaw = wrap(yaw + Math.PI); m.events.push('jump'); return; } if (d.t > .25 && push.action) { leave(c, m, 'air', e.nx * .5, 0, e.nz * .5); return; }
     const y0 = d.y, s0 = d.s; if (d.t > .15) { d.v = (d.v || 0) + (v - (d.v || 0)) * ease(10, dt); d.h = (d.h || 0) + (h - (d.h || 0)) * ease(10, dt); d.y += d.v * dt; d.s = clamp(d.s + d.h * dt, .3, e.long - .3); } const top = e.y - (e.stand ? 1.6 : 1.95) * k; if (d.y >= top) { d.y = top; if (e.stand && v > 0) { toTop(c, m, d, e); return; } } if (d.y <= e.bottom && v < 0) { m.y = e.bottom; leave(c, m, 'ground', 0, 0, 0); return; } d.y = Math.max(d.y, e.bottom);
     const p = edgeAt(e, d.s, .33 * k, d.y); meet(m, d, p.x, p.y, p.z, yaw, .22); const gone = Math.hypot(d.y - y0, d.s - s0), l = Math.hypot(d.v || 0, d.h || 0) || 1, high = [1.62, 1.62, .36, .36], wide = [.21, -.21, .2, -.2];
-    const g = grips(c, (i, ahead) => ({ ...edgeAt(e, d.s + wide[i] * left * k + (d.h || 0) / l * ahead * .7, i < 2 ? .05 : .13, Math.max(e.bottom + .1, Math.min(e.y - .03, d.y + high[i] * k + (d.v || 0) / l * ahead))), nx: e.nx, nz: e.nz }), gone, dt, .62); limbs(m, g, smooth(d.t / .25)); d.beat = ((d.beat || 0) + (d.y - y0 + Math.abs(d.s - s0)) / 1.05 * 2.04 + 20.4) % 2.04; pose(m, 'climb-wall', d.beat); m.vx = m.vz = 0; },
+    const g = grips(c, (i, ahead) => { const [s, y] = holdNear(e, d.s + wide[i] * left * k + (d.h || 0) / l * ahead * .7, Math.max(e.bottom + .1, Math.min(e.y - .03, d.y + high[i] * k + (d.v || 0) / l * ahead)), i < 2); return { ...edgeAt(e, s, i < 2 ? .05 : .13, y), nx: e.nx, nz: e.nz }; }, gone, dt, .62); limbs(m, g, smooth(d.t / .25)); d.beat = ((d.beat || 0) + (d.y - y0 + Math.abs(d.s - s0)) / 1.05 * 2.04 + 20.4) % 2.04; pose(m, 'climb-wall', d.beat); m.vx = m.vz = 0; },
   run(c, m, d, push, world, dt, t) {
     const e = d.e, k = d.k, end = d.dir > 0 ? e.long - d.s : d.s, time = 1.15, u = d.t / time, yaw = Math.atan2(e.tx * d.dir, e.tz * d.dir), left = Math.sin(yaw) * -e.nz + Math.cos(yaw) * e.nx > 0; // the wall is on his right when its front looks to his left
     d.offer = 'drop'; if (push.jump && d.t > .1) { leave(c, m, 'air', e.tx * d.dir * d.v * .8 + e.nx * 3, 4.2, e.tz * d.dir * d.v * .8 + e.nz * 3); m.yaw = Math.atan2(m.vx, m.vz); m.events.push('jump'); return; }
