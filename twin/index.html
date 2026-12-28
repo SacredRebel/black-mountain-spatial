@@ -717,7 +717,10 @@ let doorways0=[];   // the paths to doors that show now (doorPaths)
 for (const d of T.drives){ const xs=d.p.map(p=>p[0]), ys=d.p.map(p=>p[1]); d.bb=[Math.min(...xs)-4,Math.min(...ys)-4,Math.max(...xs)+4,Math.max(...ys)+4]; }
 function onDrive(x,y){ for (const d of T.drives){ if (!d.mesh.visible || x<d.bb[0] || y<d.bb[1] || x>d.bb[2] || y>d.bb[3]) continue; if (near(d.p,x,y,3.2)) return true; }
   for (const {bb,line} of doorways0) if (x>bb[0] && y>bb[1] && x<bb[2] && y<bb[3] && near(line,x,y,HALF)) return true; return false; }
-function onBuilding(x,y,but){ for (const b of T.buildings.concat(SITED)){ if (b===but || Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w || !inScen(b)) continue; const [u,v]=local(b,x,y); if (b.pad? inRing(b.pad,u,v) : b.round? Math.hypot(u,v)<b.w/2+.9 : Math.abs(u)<b.w/2+.9 && Math.abs(v)<b.d/2+.9) return true; } return false; }
+const HOUSES=new Map(); let housesFor=-1;   // which houses can reach a square of 32 m: grass asks this thousands of times on a run
+function housesAt(x,y){ const n=T.buildings.length*1e4+SITED.length; if (n!==housesFor){ housesFor=n; HOUSES.clear(); } const i=Math.floor(x/32), j=Math.floor(y/32), key=i*1e5+j; let l=HOUSES.get(key);
+  if (!l){ l=T.buildings.concat(SITED).filter(b=>Math.abs((i+.5)*32-b.x)<b.w+17 && Math.abs((j+.5)*32-b.y)<b.w+17); if (HOUSES.size>4000) HOUSES.clear(); HOUSES.set(key,l); } return l; }
+function onBuilding(x,y,but){ for (const b of housesAt(x,y)){ if (b===but || Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w || !inScen(b)) continue; const [u,v]=local(b,x,y); if (b.pad? inRing(b.pad,u,v) : b.round? Math.hypot(u,v)<b.w/2+.9 : Math.abs(u)<b.w/2+.9 && Math.abs(v)<b.d/2+.9) return true; } return false; }
 // Grass, stones and the bench's planted oaks close to the walker. The land, the measured trees and the sunlight are nature.mjs and daylight.mjs.
 const nature = createNature({THREE, scene, S, heightAt:meshAt, trees:[], compact:light, still:matchMedia('(prefers-reduced-motion:reduce)').matches, treeHidden:()=>false, hideFar(){}, farChanged(){ day.touch(); },
   bare:(x,y)=>onBuilding(x,y)||onDrive(x,y)||onRoute(x,y)||bench.bare(x,y)||(GP?.(x,y).road||0)>.35, plantingOn:()=>bench.root.visible, tone:GP});

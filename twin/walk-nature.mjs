@@ -141,9 +141,9 @@ export function createNature(host) {
   function field({ geo, material, cell, radius, keep, size, colour, seed, shadow = false }) {
     const n = Math.ceil(radius * 2 / cell), few = n < (compact ? 40 : 20), mesh = new THREE.InstancedMesh(geo, material, n * n), at = new Int32Array(n * n * 2).fill(1 << 30); mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.castShadow = shadow; root.add(mesh);
     mesh.setColorAt(0, C.set('#fff')); let lx = null, ly = null;
-    const f = { reset() { at.fill(1 << 30); lx = null; }, update(x, y, budget = 1e9) { const cx = Math.floor(x / cell), cy = Math.floor(y / cell); if (cx === lx && cy === ly) return 0; lx = cx; ly = cy; let changed = few, count = 0, wrote = 0;
+    const f = { reset() { at.fill(1 << 30); lx = null; }, update(x, y, budget = 1e9, until = Infinity) { const cx = Math.floor(x / cell), cy = Math.floor(y / cell); if (cx === lx && cy === ly) return 0; lx = cx; ly = cy; let changed = few, count = 0, wrote = 0;
       // past the budget the rest is planted on the next frames
-      cells: for (let j = cy - (n >> 1); j < cy - (n >> 1) + n; j++) for (let i = cx - (n >> 1); i < cx - (n >> 1) + n; i++) { let k = mod(j, n) * n + mod(i, n); if (!few) { if (at[k * 2] === i && at[k * 2 + 1] === j) continue; if (wrote >= budget) { lx = null; break cells; } at[k * 2] = i; at[k * 2 + 1] = j; changed = true; }
+      cells: for (let j = cy - (n >> 1); j < cy - (n >> 1) + n; j++) for (let i = cx - (n >> 1); i < cx - (n >> 1) + n; i++) { let k = mod(j, n) * n + mod(i, n); if (!few) { if (at[k * 2] === i && at[k * 2 + 1] === j) continue; if (wrote >= budget || (wrote & 15) === 15 && performance.now() > until) { lx = null; break cells; } at[k * 2] = i; at[k * 2 + 1] = j; changed = true; }
         wrote++; const px = (i + rand(i, j, seed)) * cell, py = (j + rand(i, j, seed + 1)) * cell, on = rand(i, j, seed + 2) < keep(px, py) && !host.bare(px, py); if (few) { if (!on) continue; k = count++; }   // sparse fields are packed, so empty cells cost nothing
         const s = on ? size(i, j) : 0, [sx, sz] = S(px, py);
         M4.compose(P.set(sx, on ? heightAt(px, py) : -9999, sz), Q.setFromAxisAngle(Y, rand(i, j, seed + 3) * 6.283), K.set(s, s * (.8 + rand(i, j, seed + 4) * .45), s)); mesh.setMatrixAt(k, M4); if (on) mesh.setColorAt(k, colour(C, px, py, rand(i, j, seed + 5))); }
@@ -201,7 +201,7 @@ export function createNature(host) {
     refresh() { swapped = []; tx = null; for (const f of fields) f.reset(); },
     trunk(x, y, wide = 0) { for (const [a, b, r] of trunks) if (Math.abs(x - a) < r + wide && Math.hypot(x - a, y - b) < r + wide) return true; return false; },
     update(x, y, z, dt) {
-      if (!active) return; if (!host.still) U.uTime.value += dt; const [sx, sz] = S(x, y); U.uEye.value.set(sx, z, sz); let work = 2500; for (const f of fields) if (work > 0) work -= f.update(x, y, work);   // a fresh field is planted over a few frames, not in one long one
+      if (!active) return; if (!host.still) U.uTime.value += dt; const [sx, sz] = S(x, y); U.uEye.value.set(sx, z, sz); let work = 2500; const until = performance.now() + 4; for (const f of fields) if (work > 0 && performance.now() < until) work -= f.update(x, y, work, until);   // planting takes at most about 4 ms of a frame; what is left over is planted on the next ones, the grass at the feet first
       if (tx === null || Math.hypot(x - tx, y - ty) > 9) placeTrees(x, y);
     },
     /** Grain and dry colours on the ground near the walker; the recorded picture stays what it is further out and from the air. */
