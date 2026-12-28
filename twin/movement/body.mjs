@@ -113,9 +113,9 @@ export class Body {
     if (!(dt > 0)) dt = 1e-3; dt = Math.min(dt, .25); const rig = this.rig, s = this.size, D = this.D, H = this.H, sin = Math.sin(m.yaw), cos = Math.cos(m.yaw);
     this.lvx = m.vx * cos - m.vz * sin; this.lvz = m.vx * sin + m.vz * cos; // the way it goes, seen from the body
     this.facing = m.facing; this.balance = m.balance; this.choose(m, dt); this.advance(m, dt); const c = this.now; if (!c) return;
-    c.sample(this.time, D, H, this.mirror); if (this.state === 'jumpStart' || this.state === 'jumpAir' || this.state === 'landing') this.wings(D); if (c.loop && this.state === 'idle') this.idleAt = this.time;
+    c.sample(this.time, D, H, this.mirror); const leap = this.state === 'jumpStart' || this.state === 'jumpAir' || this.state === 'landing', high = leap && m.mode === 'air' ? this.t.jumpLegs * clamp(((m.y - (env.ground ? env.ground(m.x, m.z, m.y) : 0)) / s - .12) / .4, 0, 1) : 0; if (leap) this.wings(D, high); if (c.loop && this.state === 'idle') this.idleAt = this.time;
     if (this.changed) { // whatever the new move shows differently from the old one, and how that was moving, is taken along and fades
-      this.changed = false; if (!this.fresh) { const e = this.lastDt || 1 / 60; c.sample(this.time + 1 / 60, this.next ??= new Float32Array(COUNT * 4), this.nextH ??= new Float32Array(3), this.mirror);
+      this.changed = false; if (!this.fresh) { const e = this.lastDt || 1 / 60; c.sample(this.time + 1 / 60, this.next ??= new Float32Array(COUNT * 4), this.nextH ??= new Float32Array(3), this.mirror); if (leap) this.wings(this.next, high);
         for (let b = 0; b < COUNT; b++) { const i = b * 4, j = b * 3; qmuli(q, 0, this.out, i, D, i); qlog(this.gap, j, q, 0); qmuli(q, 0, this.out, i, this.old, i); qlog(v, 0, q, 0); qmuli(q, 4, this.next, i, D, i); qlog(v, 3, q, 4); for (let k = 0; k < 3; k++) this.gapV[j + k] = clamp(v[k] / e - v[3 + k] * 60, -14, 14); }
         for (let k = 0; k < 3; k++) { this.gapH[k] = this.shownH[k] - H[k]; this.gapHV[k] = clamp((this.shownH[k] - this.oldH[k]) / e - (this.nextH[k] - H[k]) * 60, -3, 3); } }
     }
@@ -133,10 +133,11 @@ export class Body {
     if (detail < 2) { this.touch(m, dt, env, sin, cos); if (detail < 1) this.gaze(m, dt, env, sin, cos); }
     rig.solve(D, rig.P[0], rig.P[1], rig.P[2]); rig.write(D, detail < 1); this.report.move = this.act ? this.act.t.name : c.name;
   }
-  /** The captured jump throws both arms out level with the shoulders. Half of that is enough: the rest hangs as when standing. */
-  wings(D) {
+  /** The captured jump throws both arms out level with the shoulders and both knees wide. A part of that is enough: the rest hangs as when standing. */
+  wings(D, legs) {
     const rest = this.hang ?? (() => { const i = this.moves.get('idle'); if (!i) return null; i.sample(0, this.hang = new Float32Array(COUNT * 4), new Float32Array(3), false); return this.hang; })(); if (!rest) return;
     for (const [up, fore, hand] of ARMS) { const a = up * 4; q.set(D.subarray(a, a + 4), 0); qlerp(D, a, D, a, rest, a, this.t.jumpArms); qmuli(q, 4, D, a, q, 0); for (const b of [fore, hand]) { qmul(q, 8, q, 4, D, b * 4); D.set(q.subarray(8, 12), b * 4); } }
+    if (legs > 0) for (const leg of LEGS) for (const b of leg) qlerp(D, b * 4, D, b * 4, rest, b * 4, legs);
   }
   /** The upper body's own move over the walk. */
   overlay(dt) {
@@ -162,8 +163,9 @@ export class Body {
       const wx = m.x + tx * cos + tz * sin, wz = m.z - tx * sin + tz * cos, low = ty - rig.ball, down = on && c.down(this.time, k, this.mirror) && low < .09 * s;
       // what this foot is held by
       if (!on) { f.pin = null; f.step = 0; }
-      else if (down && !f.pin && !f.step) { f.pin = { x: wx + f.hx, z: wz + f.hz }; f.yaw = m.yaw + f.turn0 || m.yaw; f.pinYaw = m.yaw + (f.hold || 0); }
+      else if (down && !f.pin && !f.step && !f.left) { f.pin = { x: wx + f.hx, z: wz + f.hz }; f.yaw = m.yaw + f.turn0 || m.yaw; f.pinYaw = m.yaw + (f.hold || 0); }
       else if (!down && f.pin) f.pin = null;
+      if (!down) f.left = false;
       if (f.pin) { const gx = f.pin.x - wx, gz = f.pin.z - wz, far = Math.hypot(gx, gz), twist = wrap(f.pinYaw - m.yaw), limit = (still ? .07 : .2) * s, spin = still ? .42 : .95;
         if (far > (still ? .3 : .26) * s || Math.abs(twist) > 1.25) { f.pin = null; }                                            // carried off: let go at once
         else if ((far > limit || Math.abs(twist) > spin) && !o.step && (still ? this.since > .12 || far > .15 * s : true) && !(m.speed > 1.2)) { f.step = 1e-3; f.stepX = f.hx; f.stepZ = f.hz; f.stepYaw = f.hold || 0; f.pin = null; }  // a small step to where the body is now
@@ -171,11 +173,11 @@ export class Body {
       let rise = 0;
       if (f.step) { f.step = Math.min(1, f.step + dt / .26); const u = smooth(f.step); f.hx = f.stepX * (1 - u); f.hz = f.stepZ * (1 - u); f.hold = f.stepYaw * (1 - u); rise = Math.sin(Math.PI * f.step) * .055 * s; if (f.step >= 1) { f.step = 0; if (down) { f.pin = { x: wx, z: wz }; f.pinYaw = m.yaw; } } }
       else if (!f.pin) { const e = Math.exp(-11 * dt); f.hx *= e; f.hz *= e; f.hold = (f.hold || 0) * e; }
-      const x = wx + f.hx, z = wz + f.hz; let up = 0, nx = 0, nz = 0;
+      const x = wx + f.hx, z = wz + f.hz; let up = 0, nx = 0, nz = 0, own;
       if (ground && on) { const from = m.y + .5, e = .1 * s; let h = ground(x, z, from); if (h === -Infinity || Math.abs(h - m.y) > .62) h = m.y; const heel = ground(x - sin * .13 * s, z - cos * .13 * s, from);
-        if (Math.abs(heel - h) < .13) { if (f.pin || low < .05) { const a = ground(x - e, z, from), b = ground(x + e, z, from), c2 = ground(x, z - e, from), d = ground(x, z + e, from); nx = (a - b) / (2 * e); nz = (c2 - d) / (2 * e); if (!(Math.hypot(nx, nz) < .9)) nx = nz = 0; } } else if (!f.pin) h = Math.max(h, heel > m.y + .62 ? h : heel);
-        f.here = h; if (!f.pin && m.speed > .3) for (const w of [.14, .3]) { const ex = ground(x + m.vx / m.speed * w * s, z + m.vz / m.speed * w * s, from); if (ex > h && ex < m.y + .5) h = ex; } up = h - m.y; }
-      let goal = m.y + up; if (f.pin && ground) { if (f.pin.y === undefined || Math.abs(f.pin.y - goal) < .06) f.pin.y = goal; goal = f.pin.y; f.here = Math.min(f.here, goal); } f.high = f.high === undefined || !on || Math.abs(f.high - goal) > 1 ? goal : f.high + (goal - f.high) * ease(f.pin ? 30 : goal > f.high ? 26 : 12, dt); if (ground && on) f.high = Math.max(f.high, f.here - Math.max(0, low + rise - .012 * s)); f.g = f.high - m.y; const e2 = ease(16, dt); f.nx += (nx - f.nx) * e2; f.nz += (nz - f.nz) * e2;
+        if (Math.abs(heel - h) < .13) { if (f.pin || low < .05) { const a = ground(x - e, z, from), b = ground(x + e, z, from), c2 = ground(x, z - e, from), d = ground(x, z + e, from); nx = (a - b) / (2 * e); nz = (c2 - d) / (2 * e); if (!(Math.hypot(nx, nz) < .9)) nx = nz = 0; } } else if (!f.pin) { own = h; h = Math.max(h, heel > m.y + .62 ? h : heel); } else if (f.pin.y === undefined) { const edge = ground(x - sin * .07 * s, z - cos * .07 * s, from); if (edge < m.y + .62) h = Math.max(h, edge); } // toes over the edge of a step: the foot stands on that step
+        f.here = own ?? h; if (!f.pin && m.speed > .3) for (const w of [.14, .3]) { const ex = ground(x + m.vx / m.speed * w * s, z + m.vz / m.speed * w * s, from); if (ex > h && ex < m.y + .5) h = ex; } up = h - m.y; }
+      let goal = m.y + up; if (f.pin && ground) { if (f.pin.y === undefined || Math.abs(f.pin.y - goal) < .06) f.pin.y = goal; goal = f.pin.y; f.here = Math.min(f.here, goal); } f.high = f.high === undefined || !on || Math.abs(f.high - goal) > 1 ? goal : f.high + (goal - f.high) * ease(f.pin ? 30 : goal > f.high ? 26 : 12, dt); if (ground && on) f.high = Math.max(f.high, f.here - (low + rise < -.012 * s ? low + rise + .012 * s : Math.max(0, low + rise - .012 * s))); f.g = f.high - m.y; const e2 = ease(16, dt); f.nx += (nx - f.nx) * e2; f.nz += (nz - f.nz) * e2;
       // back to the body's own view
       const ox = x - m.x, oz = z - m.z; g.x = ox * cos - oz * sin; g.z = ox * sin + oz * cos; g.y = P[t * 3 + 1] - (this.base - m.y) - this.dip * s + f.g + rise; g.yaw = f.hold || 0; g.low = clamp(1 - low / (.09 * s), 0, 1);
       if (f.pin) { const p = f.seen; if (p && p.pin === f.pin) this.report.slid += Math.hypot(p.x - x, p.z - z); f.seen = { pin: f.pin, x, z }; } else f.seen = null;
@@ -187,8 +189,8 @@ export class Body {
       const f = this.feet[k], len = Math.hypot(f.nx, f.nz); if (len > .01) { const nx = f.nx * cos - f.nz * sin, nz = f.nx * sin + f.nz * cos, l3 = Math.hypot(nx, nz); qaxis(q, 0, nz / l3, 0, -nx / l3, Math.atan(l3) * g.low); for (const b of [a, t]) { qmul(q, 4, q, 0, D, b * 4); D.set(q.subarray(4, 8), b * 4); } }
       qrot(v, 0, D, a * 4, rig.off[t * 3], rig.off[t * 3 + 1], rig.off[t * 3 + 2]); return [g.x - v[0], g.y - v[1], g.z - v[2]]; });
     this.drop += (Math.min(0, need) * .3 - this.drop) * ease(13, dt); const y0 = hy + this.drop; let y = y0;
-    LEGS.forEach(([u, l, a], k) => { const [x, yy, z] = legs[k], long = (len3(rig.off, l) + len3(rig.off, a)) * .9985, ux = P[u * 3] - P[0], uy = P[u * 3 + 1] - P[1], uz = P[u * 3 + 2] - P[2], flat = Math.hypot(x - hx - ux, z - hz - uz); if (flat < long) lack = Math.max(lack, y0 + uy - (yy + Math.sqrt(long * long - flat * flat))); });
-    this.sink = (this.sink || 0) + (Math.min(lack, .16 * s) - (this.sink || 0)) * ease(lack > (this.sink || 0) ? 45 : 12, dt); y -= this.sink; this.report.drop = this.drop - this.sink;
+    LEGS.forEach(([u, l, a], k) => { const [x, yy, z] = legs[k], long = (len3(rig.off, l) + len3(rig.off, a)) * .9985, ux = P[u * 3] - P[0], uy = P[u * 3 + 1] - P[1], uz = P[u * 3 + 2] - P[2], flat = Math.hypot(x - hx - ux, z - hz - uz); const short = this.feet[k].short = flat < long ? y0 + uy - (yy + Math.sqrt(long * long - flat * flat)) : 1; if (flat < long) lack = Math.max(lack, short); });
+    this.sink = (this.sink || 0) + (Math.min(lack, .16 * s) - (this.sink || 0)) * ease(lack > (this.sink || 0) ? 45 : 12, dt); y -= this.sink; for (const f of this.feet) if (f.pin && f.short - this.sink > .02 * s) { f.pin = null; f.left = true; } /* longer than the leg: the step is over, the foot comes along instead of being dragged */ this.report.drop = this.drop - this.sink;
     const dy = y - P[1]; for (let i = 1; i < COUNT * 3; i += 3) P[i] += dy;
     LEGS.forEach(([u, l, a], k) => { const [x, yy, z] = legs[k]; qrot(v, 0, D, l * 4, 0, 0, 1); reach(rig, D, u, l, a, x, yy, z, v[0], v[1], v[2]); });
   }
