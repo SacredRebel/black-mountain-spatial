@@ -12,7 +12,7 @@ export const TABLE = {
   steep: 1.0,            // rise over run a person can still walk up (45°)
   turn: [.34, .46],      // turning on the spot takes the first, plus the second for a half turn: 0.8 s
   steer: 8.5, steerFast: 5.5,   // how quickly a walking and a sprinting body comes round (radians a second)
-  wade: .75, float: 1.15,       // water up to here slows you; from here on you swim. The water stands `float` above the soles.
+  wet: .25, wade: .75, float: 1.15,   // from the first on nobody runs; from the second on the walk is slower; from here on you swim. The water stands `float` above the soles.
   highFall: 7.5, rollFall: 9.5, // m/s down: from here the landing is heavy; from here it is rolled off
   jumpArms: .6, // how far the arms of a jump hang down again: 0 as captured, level with the shoulders; 1 at the sides
   jumpLegs: .4, // the same for the legs, high in the air: 0 as captured, knees drawn up and wide; 1 hanging straight

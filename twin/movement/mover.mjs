@@ -34,7 +34,7 @@ function stepOnce(m, push, world, dt, t) {
   m.crouch = !!push.crouch && m.mode === 'ground'; m.dashCool = Math.max(0, m.dashCool - dt); m.dash = Math.max(0, m.dash - dt);
   // the soft half of a stick walks slower than a walk, never below a stroll
   m.want = !moving ? 0 : push.pace ? push.pace : Math.max(Math.min(.8, top), top * (push.run || push.sprint ? 1 : Math.min(1, len / .7)));
-  const depth = world.water ? world.water(m.x, m.z) - ground(m.x, m.z, m.y) : 0; if (m.mode === 'ground' && depth > t.wade) m.want *= .55;
+  const depth = world.water ? world.water(m.x, m.z) - ground(m.x, m.z, m.y) : 0; if (m.mode === 'ground' && depth > t.wet) m.want = Math.min(m.want, t.walk) * (depth > t.wade ? .55 : 1);
   if (moving) m.aim = Math.atan2(push.x, push.z);
   const ahead = push.face === undefined ? m.aim : m.aim, off = wrap(ahead - m.yaw), speed = Math.hypot(m.vx, m.vz);
 
@@ -58,6 +58,7 @@ function stepOnce(m, push, world, dt, t) {
   } else {
     m.brake = 0; const s = ease(m.mode === 'swim' ? 3 : t.gather, dt), start = t.start[0] + t.start[1] * m.want; let dx = (wx - m.vx) * s, dz = (wz - m.vz) * s; const d = Math.hypot(dx, dz), most = (Math.hypot(wx, wz) < speed ? start * 1.5 : start) * dt; if (d > most) { dx *= most / d; dz *= most / d; } m.vx += dx; m.vz += dz;
   }
+  if (m.mode === 'ground' && depth > t.wet) { const v = Math.hypot(m.vx, m.vz); if (v > t.walk) { const k = (t.walk + (v - t.walk) * Math.exp(-7 * dt)) / v; m.vx *= k; m.vz *= k; } } // knee-deep water stops a run at once
   if (!moving) { /* brake keeps its rate until the body stands */ if (speed < .02) { m.vx = m.vz = 0; } } else if (wx || wz) m.brake = 0;
 
   // --- jumping ---
