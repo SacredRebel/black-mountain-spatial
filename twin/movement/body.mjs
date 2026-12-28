@@ -53,17 +53,18 @@ export class Body {
   get acting() { return this.act?.t.name ?? null; }
 
   choose(m, dt) {
-    if (m.mode === 'held') this.act = null; const speed = m.speed, moving = m.want > 0, s = this.size, c = this.now, has = n => m.events?.includes(n);
+    if (m.mode === 'held') this.act = null; const speed = m.speed; this.stuck = m.want > 0 && speed < .2 && m.mode === 'ground' && !m.turn ? (this.stuck || 0) + dt : 0; // against a wall one stands, and does not freeze in the middle of a step
+    const moving = m.want > 0 && this.stuck < .2, s = this.size, c = this.now, has = n => m.events?.includes(n);
     if (this.act) { const a = this.act, over = !a.t.loop && this.time >= (moving && a.end || a.t.seconds) - .02; if (over && !a.hold) { if (a.then && this.play(a.then)) return; this.act = null; if (moving && speed > .6) { this.enterGait(speed, .12); this.state = 'go'; return; } this.state = 'ended'; } else if (moving && a.t.name !== 'roll-rm' && !a.hold && !a.firm) { this.act = null; this.state = 'ended'; } else return; }
     if (m.mode === 'held') { const p = m.pose; if (!p) return; const w = this.moves.get(p.move); if (!w) return; if (c !== w || this.mirror !== !!p.mirror || this.state !== 'held') this.go(w, p.time, !!p.mirror, p.half ?? .11); this.time = p.time; this.state = 'held'; return; }
     if (this.state === 'held') { this.state = m.mode === 'air' ? 'jumpStart' : 'ended'; if (m.mode === 'air') { const w = this.moves.get('jumpAir'); if (w && this.go(w, 0, false, .14)) this.state = 'jumpAir'; } else if (m.mode === 'ground' && m.speed > .6 && moving) { this.enterGait(speed, .13); this.state = 'go'; return; } }
     if (m.mode === 'swim') { const n = speed > .35 ? 'swim' : 'swimIdle'; if (this.state !== n) { const w = this.moves.get(n); if (w && this.go(w, this.time, false, .25)) this.state = n; } return; }
     if (m.mode === 'air') { this.air(m, dt); return; }
     if (this.state === 'jumpStart' || this.state === 'jumpAir' || this.state === 'swim' || this.state === 'swimIdle') { // down again
-      const hit = m.hit ?? 3; if (hit > this.t.rollFall && speed > 1 && this.play('roll-rm', { from: .62, half: .09 })) { this.act.firm = true; this.act.end = 1.12; this.state = 'act'; return; } this.dipV -= clamp(hit * .16, .1, 1.3); if (moving || speed > 1) { this.enterGait(Math.max(speed, .6), .12); this.state = 'go'; } else { const l = this.moves.get('jumpLand'); if (l && this.state !== 'swim' && this.state !== 'swimIdle') { this.go(l, .02, false, .08); this.state = 'landing'; } else this.enterIdle(.2); } return; }
+      const hit = m.hit ?? 3; if (hit > this.t.rollFall && speed > 1 && this.play('roll-rm', { from: .62, half: .09 })) { this.act.firm = true; this.act.end = 1.12; this.state = 'act'; return; } this.dipV -= clamp(hit * .16, .1, 1.3); if (moving && speed > .4 || speed > 1) { this.enterGait(Math.max(speed, .6), .12); this.state = 'go'; } else { const l = this.moves.get('jumpLand'); if (l && this.state !== 'swim' && this.state !== 'swimIdle') { this.go(l, .02, false, .08); this.state = 'landing'; } else this.enterIdle(.2); } return; }
     if (m.crouch) { const n = speed > .12 ? 'crouchWalk' : 'crouchIdle', w = this.moves.get(n); if (this.state !== n && w) { if (n === 'crouchWalk' || c?.name !== n) this.go(w, 0, false, .14); this.state = n; } return; }
     if (this.state === 'crouchWalk' || this.state === 'crouchIdle') this.state = 'ended';
-    if (this.state === 'landing') { if (moving) { this.enterGait(Math.max(.8, speed), .12); this.state = 'go'; } else if (this.time >= c.seconds - .05) this.enterIdle(.2); return; }
+    if (this.state === 'landing') { if (moving && speed > .3) { this.enterGait(Math.max(.8, speed), .12); this.state = 'go'; } else if (this.time >= c.seconds - .05) this.enterIdle(.2); return; }
 
     if (m.turn && this.turn !== m.turn && Math.abs(m.turn.by) > .6) { // round on the spot, and away
       this.turn = m.turn; const a = Math.abs(m.turn.by) * 180 / Math.PI, left = m.turn.by > 0, near = a < 85 ? 60 : a < 150 ? 120 : 180, w = this.moves.get(`turn${left ? 'Left' : 'Right'}${near}${moving ? 'Walk' : ''}`), o = w || this.moves.get(`turn${left ? 'Right' : 'Left'}${near}${moving ? 'Walk' : ''}`);
