@@ -1,4 +1,5 @@
 // Every move of the animals (Mesh2Motion, CC0): each file holds its own skeleton and one clip, for a body with the same bones.
+//   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);   // the files are packed
 //   const { scene, animations } = await loader.loadAsync(animalFile('horse', 'trot'))
 // 1 goes on, 0 plays once.
 export const ANIMALS = {
