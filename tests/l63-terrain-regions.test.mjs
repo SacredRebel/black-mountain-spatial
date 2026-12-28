@@ -56,3 +56,44 @@ test('feet stand on the square as it is drawn, cut down to a pad, not on the sur
   assert.equal(R.drawn(50,50),null); for (const at of [1000,2000,3000]){ R.update({x:50,y:50,z:0},at); await tick(); }
   assert.equal(R.at(50,50),13); assert.equal(R.drawn(50,50),9); assert.equal(R.drawn(60,50),9+4*.4); assert.equal(R.drawn(75,75),13);
 });
+
+test('malformed detail cannot replace the continuous base or a valid lower LOD', async () => {
+  const R=createRegions({THREE,manifest:tiny,baseURL:'',scene:new Group(),material:material(),toScene:(x,y)=>[x,-y],width:200,height:100,baseEdge:()=>7,grade:(x,y,z)=>z,onChange(){},phone:false,
+    fetchFn:async u=>({ok:true,arrayBuffer:async()=>u}),decode:async u=>u[0]==='1'?new Uint16Array(25).fill(3):new Uint16Array(2)});
+  R.update({x:50,y:50,z:900},performance.now()); await tick();
+  assert.equal(R.stats.held,2); assert.equal(R.at(50,50),13);
+  R.update({x:50,y:50,z:0},performance.now()+1000); await tick();
+  assert.equal(R.stats.held,2); assert.equal(R.stats.fine,0); assert.equal(R.stats.failed,2);
+  assert.equal(R.at(50,50),13); assert.ok(Number.isFinite(R.drawn(50,50)));
+});
+test('invalid initial detail leaves the base unmasked', async () => {
+  const R=createRegions({THREE,manifest:tiny,baseURL:'',scene:new Group(),material:material(),toScene:(x,y)=>[x,-y],width:200,height:100,baseEdge:()=>7,grade:(x,y,z)=>z,onChange(){},phone:false,
+    fetchFn:async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(0)}),decode:async()=>new Uint16Array(0)});
+  R.update({x:50,y:50,z:0},performance.now()); await tick();
+  assert.equal(R.stats.held,0); assert.equal(R.stats.failed,2); assert.equal(R.drawn(50,50),null);
+});
+test('a decoder completing after cancellation cannot install stale terrain', async () => {
+  const pending=[];
+  const R=createRegions({THREE,manifest:tiny,baseURL:'',scene:new Group(),material:material(),toScene:(x,y)=>[x,-y],width:200,height:100,baseEdge:()=>7,grade:(x,y,z)=>z,onChange(){},phone:false,
+    fetchFn:async u=>({ok:true,arrayBuffer:async()=>u}),decode:async()=>new Promise(resolve=>pending.push(resolve))});
+  const now=performance.now(); R.update({x:50,y:50,z:0},now); await tick();
+  assert.equal(pending.length,2);
+  R.update({x:50,y:50,z:9000},now+1000);
+  R.update({x:50,y:50,z:0},now+2000);
+  pending.splice(0).forEach(resolve=>resolve(new Uint16Array(49).fill(3))); await tick();
+  assert.equal(R.stats.held,0); assert.equal(pending.length,2);
+  pending.splice(0).forEach(resolve=>resolve(new Uint16Array(49).fill(5))); await tick();
+  assert.equal(R.stats.held,2); assert.equal(R.at(50,50),15);
+});
+
+test('L86 coverage index refers to original destination records without re-siting', () => {
+  const index=JSON.parse(readFileSync('twin/data/l86-03-coverage.json'));
+  const world=JSON.parse(readFileSync('twin/data/open-world.json'));
+  const lookup=new Map(world.places.map(p=>[p.id,p]));
+  assert.equal(index.groups.length,17);
+  for(const group of index.groups) for(const ref of group.references){
+    const p=lookup.get(ref.id); assert.ok(p,ref.id);
+    assert.deepEqual(ref,{id:p.id,name:p.name,status:p.status,scenario:p.s});
+  }
+  assert.equal(index.groups.find(g=>g.id==='grand-portal-sanctuary').references.length,0);
+});
