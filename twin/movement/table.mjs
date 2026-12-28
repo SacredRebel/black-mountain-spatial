@@ -16,6 +16,7 @@ export const TABLE = {
   highFall: 7.5, rollFall: 9.5, // m/s down: from here the landing is heavy; from here it is rolled off
   jumpArms: .6, // how far the arms of a jump hang down again: 0 as captured, level with the shoulders; 1 at the sides
   jumpLegs: .4, // the same for the legs, high in the air: 0 as captured, knees drawn up and wide; 1 hanging straight
+  jumpKnees: .6, // how much of what points outward in a jumping leg is drawn in
   radius: .3, tall: 1.8,
 };
 /** The way a body still goes from speed v after the keys are let go. */

@@ -3,7 +3,7 @@
 // a tenth of a second (inertialization, after Daniel Holden's spring.h, MIT: see LICENCES.md). A walk is turned by the ground
 // the body has covered, a turn by how far it has turned, a stop by the way still to go. So no sole has to slide.
 import { AT, COUNT, FINGER, PARENT, UPPER } from './bones.mjs';
-import { clamp, ease, qaxis, qexp, qlerp, qlog, qmul, qmuli, qrot, smooth, wrap } from './maths.mjs';
+import { clamp, ease, qaxis, qexp, qfrom, qlerp, qlog, qmul, qmuli, qrot, smooth, wrap } from './maths.mjs';
 import { reach } from './rig.mjs';
 import { TABLE, wayToStop } from './table.mjs';
 
@@ -137,7 +137,11 @@ export class Body {
   wings(D, legs) {
     const rest = this.hang ?? (() => { const i = this.moves.get('idle'); if (!i) return null; i.sample(0, this.hang = new Float32Array(COUNT * 4), new Float32Array(3), false); return this.hang; })(); if (!rest) return;
     for (const [up, fore, hand] of ARMS) { const a = up * 4; q.set(D.subarray(a, a + 4), 0); qlerp(D, a, D, a, rest, a, this.t.jumpArms); qmuli(q, 4, D, a, q, 0); for (const b of [fore, hand]) { qmul(q, 8, q, 4, D, b * 4); D.set(q.subarray(8, 12), b * 4); } }
-    if (legs > 0) for (const leg of LEGS) for (const b of leg) qlerp(D, b * 4, D, b * 4, rest, b * 4, legs);
+    if (legs > 0) for (const leg of LEGS) {
+      for (const b of leg) qlerp(D, b * 4, D, b * 4, rest, b * 4, legs);
+      const near = 1 - this.t.jumpKnees * legs / this.t.jumpLegs; for (let k = 0; k < 2; k++) { // the thigh, then the shin: what points outward is drawn in, the rest of the leg goes along
+        qrot(q, 0, D, leg[k] * 4, 0, -1, 0); const x = q[0] * near, l = 1 / (Math.hypot(x, q[1], q[2]) || 1); qfrom(q, 4, q[0], q[1], q[2], x * l, q[1] * l, q[2] * l); for (let i = k; i < leg.length; i++) { qmul(q, 8, q, 4, D, leg[i] * 4); D.set(q.subarray(8, 12), leg[i] * 4); } }
+    }
   }
   /** The upper body's own move over the walk. */
   overlay(dt) {
