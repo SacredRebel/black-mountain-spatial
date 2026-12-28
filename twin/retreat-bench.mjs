@@ -30,8 +30,8 @@ function textures(THREE) {
 export function createBench(host) {
   const { THREE, S, heightAt } = host, root = new THREE.Group(); root.visible = false; host.scene.add(root);
   const list = BENCH.map(id => host.buildings.find(b => b.id === id)).filter(Boolean), lines = pathLines();
-  const parts = new Map(), frame = new THREE.Matrix4(), M = new THREE.Matrix4(), E = new THREE.Euler(), solids = [], walks = [];
-  let mat = null, water = null, seed = 0;
+  const parts = new Map(), frame = new THREE.Matrix4(), M = new THREE.Matrix4(), E = new THREE.Euler();
+  let mat = null, water = null, seed = 0, solids = [], walks = [], fresh = null, work = null;
   function materials() {
     const tex = textures(THREE), lam = (o, m) => { const x = new THREE.MeshLambertMaterial(o); x.userData.m = m; return x; }, one = m => { m.userData.m = 1; return m; };
     return {   // userData.m: metres one picture covers
@@ -172,24 +172,37 @@ export function createBench(host) {
       if (!lodge && !spa) { bed(-W, p.x0 - .4, D + .7, dense); bed(p.x1 + .4, W, D + .7, dense); }
       bed(-W, W, -D - .9, dense * 1.6);
     }
-    const r = Math.hypot(W + 6, D + 12); solids.push({ b, stop, r }); walks.push({ b, flat: [...decks, ...steps], r });
+    const r = Math.hypot(W + 6, D + 12); fresh.solids.push({ b, stop, r }); fresh.walks.push({ b, flat: [...decks, ...steps], r });
   }
 
-  function paths() {
+  function* paths() {
     frame.identity();
     const at = (x, y, up) => { const [a, c] = S(x, y); return [a, heightAt(x, y) + up, c]; };
     const strip = (rows, up) => { const pos = [], uv = [], idx = [], n = rows[0].length; for (const row of rows) for (const [x, y] of row) { pos.push(...at(x, y, up)); uv.push(x / 2.5, y / 2.5); }
       for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < n - 1; i++) { const a = j * n + i, b = a + 1, c = a + n, d = c + 1; idx.push(a, b, c, b, d, c); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); push('gravel', g, true); };
     const [fx, fy, fr] = FORECOURT;
-    lines.forEach(([h, pts], k) => {
+    for (const [k, [h, pts]] of lines.entries()) {
       const side = i => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
       strip(pts.map(([x, y], i) => { const [nx, ny] = side(i); return [1, .5, 0, -.5, -1].map(s => { const w = h * s * (.94 + random(i, k + s) * .1); return [x + nx * w, y + ny * w]; }); }), .035 + k * .001);
       for (let i = 2; i < pts.length - 2; i++) { if (Math.hypot(pts[i][0] - fx, pts[i][1] - fy) < fr + 1) continue; const [nx, ny] = side(i); for (const s of [-1, 1]) {
         if (random(i, s + k * 7) < .42) { const q = .09 + random(i, k * 3 + s) * .12, g = new THREE.IcosahedronGeometry(q, 0); g.scale(1.25, .8, 1); g.rotateY(random(i, k) * 6); g.translate(...at(pts[i][0] + nx * s * (h + .12), pts[i][1] + ny * s * (h + .12), q * .25)); push('stone', g, true); }
-        if (i % 13 === 6 && s === (i % 26 < 13 ? 1 : -1)) { const x = pts[i][0] + nx * s * (h + .5), y = pts[i][1] + ny * s * (h + .5); if (Math.hypot(x - fx, y - fy) < fr + 1) continue; const [a, b, c] = at(x, y, 0); box('beam', .12, .95, .12, a, b + .4, c); lampAt(a, b + .88, c); } } } });
+        if (i % 13 === 6 && s === (i % 26 < 13 ? 1 : -1)) { const x = pts[i][0] + nx * s * (h + .5), y = pts[i][1] + ny * s * (h + .5); if (Math.hypot(x - fx, y - fy) < fr + 1) continue; const [a, b, c] = at(x, y, 0); box('beam', .12, .95, .12, a, b + .4, c); lampAt(a, b + .88, c); } } } yield; }
     strip(Array.from({ length: 9 }, (_, j) => Array.from({ length: 49 }, (_, i) => { const a = -i / 48 * 6.28319, r = Math.max(.01, fr * j / 8); return [fx + Math.cos(a) * r, fy + Math.sin(a) * r]; })), .05);
     for (let i = 0; i < 60; i++) { const a = i / 60 * 6.283, x = fx + Math.cos(a) * (fr + .15), y = fy + Math.sin(a) * (fr + .15); if (!lines.some(([h, p]) => p.some(q => Math.hypot(q[0] - x, q[1] - y) < h + .3))) box('stone', .92, .34, .34, ...at(x, y, .06), 0, a + Math.PI / 2); }
+  }
+
+  /** Everything here, one building, one path and one material at a time. */
+  function* pieces() {
+    seed = 0; fresh = { solids: [], walks: [], meshes: [] };
+    for (const b of list) { dress(b); yield; } yield* paths();
+    for (const [k, geos] of parts) { const m = new THREE.Mesh(mergeGeometries(geos, false), mat[k]), clear = k === 'glass' || k === 'glow'; m.castShadow = !clear && k !== 'gravel'; m.receiveShadow = !clear; fresh.meshes.push(m); yield; }
+    parts.clear();
+  }
+  function swap() {
+    for (const c of [...root.children]) if (c !== water) { root.remove(c); c.geometry?.dispose(); }
+    if (water) root.remove(water); for (const m of fresh.meshes) root.add(m); ({ solids, walks } = fresh); fresh = null;
+    const b = list.find(q => q.id === POOL); if (b) { if (!water) { const [x, z] = S(b.x, b.y); water = new THREE.Mesh(new THREE.PlaneGeometry(b.w - 1, b.d - 1).rotateX(-Math.PI / 2), waterMaterial(THREE)); water.position.set(x, b.pad_z + .33, z); water.rotation.y = b.rot; } root.add(water); }
   }
 
   const extent = p => p.box ??= p.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [1e9, 1e9, -1e9, -1e9]);
@@ -197,18 +210,10 @@ export function createBench(host) {
   const near = (set, x, y, hit) => { if (root.visible) for (const e of set) { const dx = x - e.b.x, dy = y - e.b.y; if (Math.abs(dx) > e.r || Math.abs(dy) > e.r) continue; const c = Math.cos(e.b.rot), s = Math.sin(e.b.rot); if (hit(e, dx * c + dy * s, dx * s - dy * c)) return true; } return false; };
   return {
     list, root, has: b => list.includes(b),
-    build() {
-      if (mat) return; mat = materials(); for (const b of list) dress(b); paths();
-      for (const [k, geos] of parts) { const m = new THREE.Mesh(mergeGeometries(geos, false), mat[k]), clear = k === 'glass' || k === 'glow'; m.castShadow = !clear && k !== 'gravel'; m.receiveShadow = !clear; root.add(m); }
-      parts.clear();
-      const b = list.find(q => q.id === POOL); if (b) { const [x, z] = S(b.x, b.y); water = new THREE.Mesh(new THREE.PlaneGeometry(b.w - 1, b.d - 1).rotateX(-Math.PI / 2), waterMaterial(THREE)); water.position.set(x, b.pad_z + .33, z); water.rotation.y = b.rot; root.add(water); }
-    },
-    /** Build again on ground that changed (a streamed lidar tile came in): paths and steps lie on heightAt. */
-    reground() {
-      if (!mat) return;
-      for (const c of [...root.children]) { root.remove(c); c.geometry?.dispose(); if (c === water) c.material.dispose(); }
-      for (const m of Object.values(mat)) m.dispose?.(); mat = null; water = null; this.build();
-    },
+    build() { if (mat) return; mat = materials(); for (const _ of pieces()); swap(); },
+    /** Build again on ground that changed (a streamed lidar tile came in): paths and steps lie on heightAt. It goes on piece by piece in tick(), so that
+     * nobody who walks there waits for it; until then the old ones stand. `after` is called when the new ones do. */
+    reground(after) { if (!mat) return; parts.clear(); work = { on: pieces(), after }; },
     /** Height of a porch, step, terrace or path at a map point, or null on open ground. */
     surface(x, y) { let top = null; near(walks, x, y, ({ b, flat }, u, v) => { for (const f of flat) if (u >= f.x0 && u <= f.x1 && v >= f.z0 && v <= f.z1) top = Math.max(top ?? -1e9, b.pad_z + f.y); });
       return top ?? (root.visible && Math.hypot(x - FORECOURT[0], y - FORECOURT[1]) < FORECOURT[2] ? heightAt(x, y) + .05 : root.visible && onPath(x, y, 0) ? heightAt(x, y) + .035 : null); },
@@ -223,7 +228,8 @@ export function createBench(host) {
       return Math.hypot(x - FORECOURT[0], y - FORECOURT[1]) < FORECOURT[2] + .3 || near(walks, x, y, ({ flat }, u, v) => flat.some(f => u > f.x0 - .3 && u < f.x1 + .3 && v > f.z0 - .3 && v < f.z1 + .3))
         || onPath(x, y, .25);
     },
-    tick(dt) { if (water && root.visible) water.material.uniforms.uTime.value += dt; },
+    tick(dt, most = 3) { if (water && root.visible) water.material.uniforms.uTime.value += dt;
+      if (work) { const from = performance.now(); do if (work.on.next().done) { const { after } = work; work = null; swap(); after?.(); break; } while (performance.now() - from < most); } },
   };
 }
 

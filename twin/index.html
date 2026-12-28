@@ -759,7 +759,7 @@ function reseat(list){ // things that lie on the ground follow it; buildings kee
   for (const g of pinRoot.children) g.position.y=hAt(g.userData.note.x,g.userData.note.y);
   nature.refresh();   // plants and the walk's own paths follow the new ground too
   for (const b of [...placed,...concepts.list]){ const R=Math.max(b.model.w,b.model.d)+16; if (list.some(r=>inRegion({x:r.x-R,y:r.y-R,w:r.w+2*R,h:r.h+2*R},b.x,b.y))) { b.reseated=(b.reseated||0)+1; b.model.base?.userData.again?.(); } }   // what feet stand on there is read again
-  if (bench.root.visible && bench.list.some(b=>list.some(r=>inRegion({x:r.x-90,y:r.y-90,w:r.w+180,h:r.h+180},b.x,b.y)))) { bench.reground(); day.sweep(); day.touch(); }
+  if (bench.root.visible && bench.list.some(b=>list.some(r=>inRegion({x:r.x-90,y:r.y-90,w:r.w+180,h:r.h+180},b.x,b.y)))) bench.reground(()=>{ day.sweep(); day.touch(); });
 }
 const bankGround=Object.assign(tmat.clone(),{onBeforeCompile:tmat.onBeforeCompile, customProgramCacheKey:tmat.customProgramCacheKey, defines:{...tmat.defines}}); day.adopt(bankGround);   // the land's own look for the banks under the masterworks; taken here, before the land learns to step aside for finer ground
 if (REGIONS?.schema==='bm-ground-regions/1' && REGIONS.property===T.id) regions = createRegions({THREE, manifest:REGIONS, baseURL:'data/', decode:heights, scene, material:tmat, toScene:S, width:TR.width, height:TR.height, baseEdge, grade, onChange:reseat, phone:light});
@@ -1388,7 +1388,7 @@ function doorPaths(){ const now=performance.now(), on=mode!=='fly' && !studySess
   if (!fresh && show.length===doorways0.length) return; doorways0=show; shrubs=show.flatMap(p=>p.shrubs); nature.planting(oaks.concat(shrubs)); if (fresh) nature.refresh(); day.touch(); }
 function showBench(){
   const on = mode!=='fly' && !studySession && scenIdx>=2 && bench.list.some(b=>Math.hypot(b.x-walkPos.x,b.y-walkPos.y)<150);
-  if (on===bench.root.visible) return; if (on){ bench.build(); day.adoptAll(bench.root,{cast:false}); } bench.root.visible=on; { const t=land?.trees; oaks=PLANTING.filter(p=>{ if (t) for (let i=0;i<t.n;i++) if (t.k[i]!==2 && Math.hypot(t.x[i]-p.x,t.y[i]-p.y)<5 && !land.isHidden(i)) return false; return true; }); nature.planting(oaks.concat(shrubs)); } day.touch(); nature.refresh();   // a measured tree keeps its place
+  if (on===bench.root.visible) return; if (on){ bench.build(); day.adoptAll(bench.root,{cast:false}); } bench.root.visible=on; { const t=land?.trees; oaks=PLANTING.filter(p=>{ if (t) { const X=t.x, Y=t.y; for (let i=0;i<t.n;i++){ const dx=X[i]-p.x, dy=Y[i]-p.y; if (dx<5 && dx>-5 && dy<5 && dy>-5 && dx*dx+dy*dy<25 && t.k[i]!==2 && !land.isHidden(i)) return false; } } return true; }); nature.planting(oaks.concat(shrubs)); } day.touch(); nature.refresh();   // a measured tree keeps its place
   for (const b of bench.list) hide(b, on || !!b.model || !!b.det?.visible);
 }
 function updateLOD(){
