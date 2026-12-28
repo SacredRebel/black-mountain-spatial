@@ -44,6 +44,11 @@ test('in first person the body goes sideways and backwards; led along a way it g
   w.meet(50, 50, 1); assert.deepEqual([w.x, w.y, w.mover.speed], [50, 50, 0]);
 });
 
+test('a link that opens the map inside a house: the walker asks for the ground only on its first step', () => {
+  let asked = 0; const w = createWalker({ height: () => { asked++; return 2; }, stopped: () => false }); w.left(); assert.equal(asked, 0); w.meet(0, 0, 0); assert.ok(asked > 0 && w.z === 2);
+  assert.ok(/walker\?\.left\(\)/.test(readFileSync(new URL('../twin/index.html', import.meta.url), 'utf8').split('function setMode(')[1].split('\nfunction ')[0]));
+});
+
 test('moves come from Lemuria Worlds, or from a copy on this computer or one of its own previews, and from nowhere else', () => {
   const usual = 'https://lemuria-worlds.vercel.app/assets/moves/';
   assert.equal(movesHome(null), usual); assert.equal(movesHome('http://localhost:4173'), 'http://localhost:4173/assets/moves/'); assert.equal(movesHome('https://lemuria-worlds-abc1.vercel.app/x'), 'https://lemuria-worlds-abc1.vercel.app/assets/moves/');

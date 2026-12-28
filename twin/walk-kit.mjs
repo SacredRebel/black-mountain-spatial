@@ -21,13 +21,15 @@ const HALF = Math.PI;
  * Returns the walker: step() once a frame, then x, y, z (metres), face (map yaw), air, and what happened in events.
  */
 export function createWalker(land) {
-  const m = createMover(), w = {
+  let gone = false; const m = createMover(), w = {
     mover: m, dt: 1 / 60, get x() { return m.x; }, get y() { return -m.z; }, get z() { return m.y; }, get face() { return wrap(m.yaw - HALF); }, get air() { return m.mode === 'air'; }, /** how high the eyes ride, without the jerk of a step */ eye: 0,
     get state() { return m.dash > 0 ? 'dash' : m.mode === 'air' ? (m.jumps === 2 && m.vy > 0 ? 'double' : m.vy > 0 ? 'jump' : 'fall') : m.crouch ? 'crouch' : !m.want ? 'idle' : m.want > (TABLE.run + TABLE.sprint) / 2 ? 'sprint' : m.want > (TABLE.walk + TABLE.run) / 2 ? 'run' : 'walk'; },
     /** Set down somewhere: standing still. */
-    put(x, y, face) { place(m, x, land.height(x, y), -y, face + HALF); w.eye = m.y; },
+    put(x, y, face) { place(m, x, land.height(x, y), -y, face + HALF); w.eye = m.y; gone = false; },
+    /** Somewhere else from now on, nobody knows where yet: the next meet() sets the walker down there. */
+    left() { gone = true; },
     /** Wherever someone else has put the walker since the last frame, the walk goes on from there. */
-    meet(x, y, face) { if (Math.abs(x - m.x) + Math.abs(y + m.z) > 1e-6) w.put(x, y, face); else if (Math.abs(wrap(face + HALF - m.yaw)) > 1e-6) { m.yaw = wrap(face + HALF); m.turn = null; } },
+    meet(x, y, face) { if (gone || Math.abs(x - m.x) + Math.abs(y + m.z) > 1e-6) w.put(x, y, face); else if (Math.abs(wrap(face + HALF - m.yaw)) > 1e-6) { m.yaw = wrap(face + HALF); m.turn = null; } },
     /** push: {x, y} on the map, length 0…1, with run, sprint, crouch, jump, dash; look: the map yaw the body keeps facing (first person). */
     step({ x, y, look, ...how }, dt) { w.dt = dt; stepMover(m, { ...how, x, z: -y, face: look === undefined ? undefined : look + HALF }, world, dt); ride(dt); return m; },
     /** Led along a way: x, y, face say where the body is now. */

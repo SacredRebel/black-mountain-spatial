@@ -1133,7 +1133,7 @@ function setMode(m){
   resetInput(); clearDoor(); if (m!=='fly') endPreview();
   mode=m; play.enabled = m!=='fly'; document.body.dataset.mode = m;
   $('joy').style.display = (m!=='fly' && mobile)?'block':'none';
-  if (m==='fly' && camera.fov!==55){ camera.fov=fovNow=55; } body.z=body.vz=0; body.air=false; body.jumps=0; dip=0; walker?.put(walkPos.x,walkPos.y,yaw);
+  if (m==='fly' && camera.fov!==55){ camera.fov=fovNow=55; } body.z=body.vz=0; body.air=false; body.jumps=0; dip=0; walker?.left();   // it asks for the ground on its next step: a link into a house changes the mode before the buildings are there
   camera.near = m==='fly'?1:0.1; camera.updateProjectionMatrix();
   visitor.visible=false; vel.x=vel.y=0; speed=0; snapRig(rig); face=yaw;
   const onFoot = m!=='fly' && !studySession;   // study grounds keep their own light and air
