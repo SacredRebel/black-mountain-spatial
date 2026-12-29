@@ -222,7 +222,8 @@ ${!game.views?.length ? '' : `<div class="views" role="group" aria-label="Camera
     if (e.ctrlKey || e.metaKey || e.altKey || S === 'hud' && game.dialog?.()) return; const k = game.keys();
     if (S === 'hud'){ if (c === k.menu){ swallow(e); return show(parts()[0]); } if (c === 'Escape'){ if (game.escape?.()) return swallow(e); swallow(e); return show(parts()[0]); } if (c === k.rest && !root.classList.contains('own')){ swallow(e); if (!e.repeat) show('circle'); return; } if (c === k.camera && (game.views || []).length && !game.ownCamera?.()){ swallow(e); if (!e.repeat) look((game.view?.() ?? 0)+1); return; } if (c === k.use && shown.a?.run){ swallow(e); if (!e.repeat) shown.a.run(); } return; }
     const range = e.composedPath()[0]?.type === 'range', onButton = e.composedPath()[0]?.matches?.('button,a,summary');
-    if (c === 'Escape'){ swallow(e); return back(); } if (c === 'Tab') return void e.stopImmediatePropagation();
+    if (c === 'Escape'){ swallow(e); return back(); } if (S === 'circle' && c === k.menu && !e.shiftKey){ swallow(e); return show(parts()[0]); }   // the key that opens the menu does so from the start too; Shift and Tab walk through the buttons
+    if (c === 'Tab') return void e.stopImmediatePropagation();
     if (c === 'PageDown' || c === 'PageUp'){ swallow(e); return read(c === 'PageDown' ? innerHeight*.45 : -innerHeight*.45); }
     if (c === 'KeyE' || c === 'KeyQ'){ swallow(e); if (!e.repeat && S !== 'circle') part(c === 'KeyE' ? 1 : -1); return; }
     if (/^Arrow/.test(c) && !range){ swallow(e); const n = /Down|Right/.test(c) ? 1 : -1, side = /Left|Right/.test(c); if (S === 'character' && side) return game.drag?.('character', 40*n, 0); if (page?.kind === 'settings'){ const f = $$('.set button:not([disabled]),.set input,.set a'), i = f.indexOf(shadow.activeElement); return side ? undefined : f[(i+n+f.length)%f.length]?.focus(); } if (side && page?.kind === 'list') return tabStep(n); return step(n); }

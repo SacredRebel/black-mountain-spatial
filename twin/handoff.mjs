@@ -2,7 +2,7 @@
 // Inside Lemuria Worlds (the map shown in its frame) the map asks the game to open the place, so the game's menu stays.
 // Opened alone, the map follows the link in the same tab. Lane W receives the message (W4); the contract is in
 // docs/m3-handoff.md and below.
-import {WORLDS_ORIGINS} from './worlds-transition.mjs';
+import {WORLDS_ORIGINS, isWorldsLink} from './worlds-transition.mjs';
 export const OPEN='lemuria:open', ACK='lemuria:open-ack', VERSION=1;
 /** The Lemuria Worlds origin that frames this map, or null when the map is on its own or in anyone else's frame. */
 export function framingWorlds(win){
@@ -14,7 +14,7 @@ export function framingWorlds(win){
 /** The message for one hand-over. Only a Lemuria Worlds address is ever handed over; `from` says where the visitor stood. */
 export function openMessage(url, from){
   let u; try{ u=new URL(url); }catch(e){ return null; }
-  if (!WORLDS_ORIGINS.includes(u.origin) || !/^\/(?!\/)/.test(u.pathname)) return null;
+  if (!isWorldsLink(u.href) || !/^\/(?!\/)/.test(u.pathname)) return null;
   const f={map:'black-mountain'};
   if (typeof from?.building==='string' && /^[a-z0-9-]{1,48}$/i.test(from.building)) f.building=from.building;
   if (typeof from?.portal==='string' && /^[a-z0-9-]{1,32}$/.test(from.portal)) f.portal=from.portal;

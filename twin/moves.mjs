@@ -1,9 +1,10 @@
 // The movements of the menu's Character part (Wave, Heart greeting, Meditation, Dance). The clips are Lemuria Worlds' own: they
 // travel inside its linen looks and fit every body on the same bones, so a body without clips borrows them from there.
 // Read directly, not through three's mixer: the walk writes the same bones between two movements, and the melt must see that.
+import { worldsFile } from './worlds-transition.mjs';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const FROM = 'https://lemuria-worlds.vercel.app/assets/avatars/', MELT = .45, ONCE = new Set(['Wave', 'HeartGreeting']);
+const FROM = worldsFile('https://lemuria-worlds.vercel.app/assets/avatars/'), MELT = .45, ONCE = new Set(['Wave', 'HeartGreeting']);
 const smooth = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 const files = new Map();
 const read = file => { if (!files.has(file)) files.set(file, new GLTFLoader().loadAsync(`${FROM}${file}.glb`).catch(e => { files.delete(file); throw e; })); return files.get(file); };

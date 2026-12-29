@@ -4,13 +4,14 @@
 // ?walker=old walks with twin/play/move.mjs, walk-motion.mjs and walk-clips.mjs as before.
 import { TABLE, carried, createMover, createPerson, heard, movesFrom, place, stepMover } from './movement/index.mjs';
 import { walk, wrap } from './walk-motion.mjs';
+import { worldsFile } from './worlds-transition.mjs';
 
 const ask = new URLSearchParams(globalThis.location?.search ?? '');
 export const OLD = ask.get('walker') === 'old';
 /** Where the moves come from: Lemuria Worlds. ?moves= names another copy of it, on this computer or one of its own previews; nothing else is taken. */
 export function movesHome(wanted) {
   try { const u = new URL(wanted); if (/^(localhost|127\.0\.0\.1)$/.test(u.hostname) || u.protocol === 'https:' && /^lemuria-worlds(-[a-z0-9-]+)?\.vercel\.app$/.test(u.hostname)) return u.origin + '/assets/moves/'; } catch { /* the usual place */ }
-  return 'https://lemuria-worlds.vercel.app/assets/moves/';
+  return worldsFile('https://lemuria-worlds.vercel.app/assets/moves/');
 }
 movesFrom(movesHome(ask.get('moves')));
 

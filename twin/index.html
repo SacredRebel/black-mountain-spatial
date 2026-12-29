@@ -207,7 +207,7 @@ import {screen,onRanch as ranchHas,outline,inRing} from './placements.mjs';
 import * as WALK from './walk-models.mjs';
 import {creationRows,GARDEN} from './creations.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {WORLDS_ORIGIN,isWorldsLink,worldsEntry,worldsReturn} from './worlds-transition.mjs';
+import {WORLDS_ORIGIN,isWorldsLink,toWorlds,worldsFile,worldsEntry,worldsReturn} from './worlds-transition.mjs';
 import {createRegions} from './terrain-regions.mjs';
 import {livingLayers,slopeKeyHTML,landFacts,factsHTML,registryHTML,shellMesh} from './living-earth.mjs';
 import {createDaylight,HOURS} from './daylight.mjs';
@@ -224,7 +224,7 @@ import {createSharp, createRest} from './sharp.mjs';
 import {landPlaces,placeFromQuery,loadCommunities} from './destinations.mjs';
 import {buildCollection,thumbOf,findByWorlds,switchFromQuery} from './collection.mjs';
 import {handOff} from './handoff.mjs';
-import {buildPortals,checkPortals,before,crossed} from './portals.mjs';
+import {named,buildPortals,checkPortals,before,crossed} from './portals.mjs';
 import {createRanchGate,clearOfTrees} from './ranch-gate.mjs';
 import {createWelcome} from './welcome.mjs';
 let myCard=chosenCharacter(location.hash, (()=>{ try{ return localStorage; }catch{ return null; } })());   // the visitor's own character
@@ -886,7 +886,7 @@ function svc(b){
 }
 function worldsLink(b){
  const entry=worldsEntry(T,SCN[scenIdx],b.id,inside===b?'inside':mode==='walk'?'walk':'inspect');
- return entry?WORLDS_ORIGIN+'/worlds/black-mountain?'+new URLSearchParams(entry).toString()+characterHash(myCard):null;
+ return entry?toWorlds('/worlds/black-mountain')+'?'+new URLSearchParams(entry).toString()+characterHash(myCard):null;
 }
 /** quiet: only the words are written, the menu is left as it is. */
 function inspectBuilding(b, quiet=false){
@@ -1191,12 +1191,12 @@ function walkIn(b){ if (!b || !inScen(b)) return; const name=nameOf(b), own=ownI
 // Portals: one arch per world, in its own colour, on the land by the arrival lot (data/portals.v1.json).
 let PORTALS=[], portalRoot=null, lastStep=null;
 function goPortal(p){ if (!p) return; if (p.status!=='open'){ say(p.name+' is a concept: this world does not open yet', 2600); return; }
-  veil(p.name, ()=>handOff(window, p.address+'?from=black-mountain&portal='+encodeURIComponent(p.id), {portal:p.id, x:p.x, y:p.y, heading:p.heading}, asMe).then(r=>{ if (r==='game') unveil(500); }), undefined, p.id); }
+  veil(p.name, ()=>handOff(window, toWorlds(p.address)+'?from=black-mountain&portal='+encodeURIComponent(p.id), {portal:p.id, x:p.x, y:p.y, heading:p.heading}, asMe).then(r=>{ if (r==='game') unveil(500); }), undefined, p.id); }
 function showPortalCard(p){ if (catching){ catching.portal=p.id; return; } toMenu(m=>m.world(p.id)); }
 function portalStep(){ if (mode==='fly' || inside || !PORTALS.length){ lastStep=null; return; } const now=[walkPos.x,walkPos.y];
   if (lastStep) for (const p of PORTALS) if (crossed(p,lastStep,now)){ lastStep=null; goPortal(p); return; }
   lastStep=now; }
-void fetch('data/portals.v1.json').then(r=>r.ok?r.json():null).then(doc=>{ if (!doc || checkPortals(doc).length) return;
+void fetch('data/portals.v1.json').then(r=>r.ok?r.json():null).then(named).then(doc=>{ if (!doc || checkPortals(doc).length) return;
   const built=buildPortals(THREE, doc, {S, ground:(x,y)=>meshAt(x,y), tag:tag2, merge:g=>mergeGeometries(g,false)}); portalRoot=built.root; PORTALS=built.list; scene.add(portalRoot); day.adoptAll(portalRoot,{cast:false}); day.touch();
   const back=new URLSearchParams(location.search).get('portal'), p=PORTALS.find(q=>q.id===back);
   // out of the same arch, facing out, once the page has finished opening
@@ -1345,7 +1345,7 @@ function doorAt(b, x, y){
 /** The map point m metres out from that door (in, when m is negative). */
 function beside(b, [u,v,nu,nv], m){ const c=Math.cos(b.rot), s=Math.sin(b.rot), p=u+nu*m, q=v+nv*m; return [b.x+p*c-q*s, b.y+p*s+q*c]; }
 /** The page where a placed building's real rooms are walked, if it has one. */
-const ownInside=b=>!bench.has(b)&&b.model?.row.walkable&&isWorldsLink(b.model.row.worlds)?b.model.row.worlds:null;
+const ownInside=b=>!bench.has(b)&&b.model?.row.walkable&&isWorldsLink(b.model.row.worlds)?toWorlds(b.model.row.worlds):null;
 function enterBuilding(b){
   if (ownInside(b)) return void open(ownInside(b),'_top');   // its real rooms, not the plain box interior; _top: also right when the map is shown inside Lemuria Worlds
   if (!T.buildings.includes(b) || !b.enterable || !inScen(b)) return;
@@ -1749,7 +1749,7 @@ function groundOutline(m){ const at=[], v=new THREE.Vector3(); m.updateMatrixWor
   m.traverse(o=>{ if (!o.isMesh || o.name==='collider') return; const p=o.geometry.attributes.position; for (let i=0;i<p.count;i++){ v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld); if (v.y<.1) at.push([v.x,-v.z]); } });
   return outline(at,.6); }
 const offsetModel=(m,[x,z])=>{ const g=new THREE.Group(), c=m.clone(); c.position.set(x,0,z); g.add(c); return g; };
-const model=(url,far=false)=>{ if (!loaded.has(url)) loaded.set(url, (far?gltfFar:gltf).loadAsync(url).then(g=>g.scene)); return loaded.get(url); };
+const model=(url,far=false)=>{ if (!loaded.has(url)) loaded.set(url, (far?gltfFar:gltf).loadAsync(worldsFile(url)).then(g=>g.scene)); return loaded.get(url); };
 // L66-04: a masterwork stands on graded earth, not on a box: a bank from the outline of its own ground down to the land around it,
 // open in the middle so pools and sunken floors stay visible. Drawn, not engineered.
 const bankMat=new THREE.MeshStandardMaterial({color:'#7b6846', roughness:1, side:THREE.DoubleSide});

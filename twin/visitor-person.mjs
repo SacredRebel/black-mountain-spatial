@@ -2,10 +2,11 @@
 // into this repo: they come from Lemuria Worlds, or from the pinned public source, and are used only when their SHA-256 matches.
 // The dye masks and the shader follow lemuria-worlds app/src/avatar-pack/dye.ts. Nothing about the visitor is sent.
 // The two linen looks are built by Lemuria Worlds from the same bodies and come only from there.
+import { worldsFile } from './worlds-transition.mjs';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OLD, livePerson } from './walk-kit.mjs';
 
-const MODELS = ['https://lemuria-worlds.vercel.app/assets/avatars/', 'https://raw.githubusercontent.com/927tanmay/react-ai-voice-avatar/fc1398c2f8ba600c3676a5277684ed4f3e2731d7/assets/avatars/'];
+const MODELS = [worldsFile('https://lemuria-worlds.vercel.app/assets/avatars/'), 'https://raw.githubusercontent.com/927tanmay/react-ai-voice-avatar/fc1398c2f8ba600c3676a5277684ed4f3e2731d7/assets/avatars/'];
 const MASKS = 'https://raw.githubusercontent.com/SacredRebel/playground-app/a269c1f2eba7dddee81b5bb27b1f59382cf965eb/src/character/masks/';
 const SHA = {
   aarav: 'ebe6b1596256f314d1356cfc2f42d28203b5bf1864d0bf139845cb9d13ee6500', ananya: 'da87409e17292434ce468113888e40e1ce2259ccfe27214a775f8b1cd58066dd',

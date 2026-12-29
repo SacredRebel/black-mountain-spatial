@@ -4,7 +4,7 @@ import {isWorldsLink} from './worlds-transition.mjs';
 /** 'here' this page, 'sheet' a file for the viewer, 'text' the map as text, 'page' another page of this map (the architecture studio),
  *  'world' another Lemuria world, 'outside' anything else; null: no address at all. */
 export function wayOf(href, base){ let u, b; try { b = new URL(base); u = new URL(href, b); } catch { return null; } if (!/^https?:$/.test(u.protocol)) return null; const path = q => q.pathname.replace(/index\.html$/, '');
-  if (isWorldsLink(u.href)) return 'world'; if (u.origin !== b.origin) return 'outside';
+  if (isWorldsLink(u.href, b)) return 'world'; if (u.origin !== b.origin) return 'outside';
   if (path(u) === path(b)) return 'here';
   return /\/explore\.html$/.test(u.pathname) ? 'text' : /\.(svg|png|jpe?g|webp|json|dxf)$/i.test(u.pathname) ? 'sheet' : 'page'; }
 
