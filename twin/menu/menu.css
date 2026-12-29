@@ -4030,3 +4030,208 @@ a.btn {
     visibility: hidden;
   }
 }
+
+/* ---- the buttons for the thumbs, on every screen that fingers use: thumbs.mjs says where each one sits, and a player may move them ---- */
+#edge {
+  position: fixed;
+  visibility: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.tool {
+  display: none;
+}
+.fingers .thumbs {
+  position: fixed;
+  inset: 0 !important;
+  display: block;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+}
+.fingers .thumbs button,
+.fingers .thumbs button[hidden]:first-child + button {
+  position: fixed;
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: 0;
+  bottom: auto;
+  width: var(--d, 58px);
+  height: var(--d, 58px);
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(var(--c-glass, 8, 29, 27), 0.62);
+  color: var(--gold);
+  touch-action: none;
+  pointer-events: auto;
+}
+.fingers .thumbs button[aria-pressed='true'] {
+  background: var(--gold);
+  color: rgb(var(--c-on, 17, 43, 39));
+}
+.fingers .thumbs button[hidden],
+.fingers .gone {
+  display: none !important;
+}
+.fingers .tool,
+.fingers .open.two {
+  position: fixed;
+  display: grid;
+  place-content: center;
+  bottom: auto;
+  width: var(--d, 46px);
+  height: var(--d, 46px);
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--glass);
+  color: var(--gold);
+  font-size: 0;
+  pointer-events: auto;
+}
+.fingers :is(.tool, .open.two) .ic {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+.fingers .open:not(.two) {
+  top: calc(12px + env(safe-area-inset-top));
+  bottom: auto;
+}
+.fingers .views {
+  position: fixed;
+  bottom: auto;
+  flex-direction: row-reverse;
+}
+.fingers .views.left {
+  flex-direction: row;
+}
+.fingers .views button.cb {
+  width: var(--d, 46px);
+  height: var(--d, 46px);
+  min-height: 0;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0;
+  gap: 0;
+}
+.fingers .views button.cb > .ic {
+  margin: 0;
+}
+.fingers .views button.cb {
+  margin: 0;
+}
+.fingers .views button:not(.cb) {
+  width: auto;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 23px;
+}
+.fingers .prompt {
+  position: fixed;
+  bottom: auto;
+  transform: none;
+  max-width: min(250px, calc(100vw - 170px));
+  min-height: 50px;
+  padding: 6px 18px 6px 12px;
+  border: 0;
+  border-radius: 25px;
+  background: var(--gold);
+  color: rgb(var(--c-on, 17, 43, 39));
+  text-align: left;
+}
+.fingers .prompt .ic {
+  color: inherit;
+}
+.fingers .hud:has(.views.on) .open.two {
+  visibility: visible;
+}
+/* taking the buttons in the hand */
+.arrange {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: rgba(var(--c-deep, 8, 28, 26), 0.42);
+  pointer-events: auto;
+  touch-action: none;
+}
+.arrange-bar {
+  position: absolute;
+  left: calc(12px + env(safe-area-inset-left));
+  top: calc(12px + env(safe-area-inset-top));
+  max-width: min(330px, calc(100vw - 92px));
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--glass);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.arrange-bar div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.arrange-bar .btn {
+  width: auto;
+  min-width: 0;
+  padding: 0 13px;
+  min-height: 44px;
+  border-radius: 22px;
+}
+.arranging :is(.lead, .compass, .where, .mini) {
+  visibility: hidden;
+}
+.arranging #hud :is(.thumbs button, .tool, .open.two, .views, .prompt) {
+  z-index: 2;
+  outline: 2px dashed var(--gold);
+  outline-offset: 3px;
+}
+.arranging #hud .views {
+  border-radius: 50%;
+}
+.arranging #hud .off {
+  opacity: 0.42;
+  outline-color: var(--dim);
+}
+
+.fingers .open:not(.two) {
+  right: calc(12px + env(safe-area-inset-right));
+}
+.fingers .views {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: var(--d, 46px);
+  margin: 0;
+  padding: 0;
+}
+.fingers .thumbs span {
+  font: 600 13px/1 var(--sans);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.fingers .thumbs button[aria-pressed='true'] span {
+  color: inherit;
+}
+@media (max-height: 500px) and (min-width: 621px) {
+  .fingers .compass {
+    left: 240px;
+    right: auto;
+    width: calc(100vw - 600px);
+    transform: none;
+  }
+}
+.arranging #hud .thumbs {
+  z-index: 2;
+}
+.arranging #hud .open:not(.two) {
+  visibility: hidden;
+}
+.fingers :is(.tool, .open.two) {
+  gap: 0;
+  line-height: 0;
+}
