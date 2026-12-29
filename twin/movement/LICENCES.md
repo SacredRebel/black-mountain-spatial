@@ -2,6 +2,12 @@
 
 The kit is written for Lemuria. Parts of it follow work that others gave away under the MIT licence; their notices are kept here.
 The moves themselves are data and are named with their source and licence in `library.mjs` and `animals.mjs` (Microsoft Rocketbox MIT, Mesh2Motion CC0, Quaternius CC0).
+The recorded moves (`real.mjs`) and the ways of moving and activities (`ways.mjs`, `acts`) are data too. They are not free for every use:
+
+- Walk, run, sprint, and the recorded jumps, vaults and climbs: LAFAN1, Ubisoft La Forge, CC BY-NC-ND 4.0 (not for commercial use, no changed versions passed on).
+- Ways of moving (`st-*`): The 100STYLE Dataset, Ian Mason, CC BY 4.0. Converted to our skeleton, heads raised.
+- Many activities: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
+- Other activities (`mx-*`): Mixamo, Adobe.
 
 ## Motion-Matching (spring.h), Daniel Holden
 

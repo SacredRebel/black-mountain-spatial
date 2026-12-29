@@ -2,7 +2,8 @@
 // Everything the kit asks of a world is here: how high the ground is, what stands in the way, and where the picked-up steps are heard.
 // Map frame: x east, y north, yaw 0 looks north. The kit's: x east, z south, yaw 0 looks south; so its yaw is ours plus half a turn.
 // ?walker=old walks with twin/play/move.mjs, walk-motion.mjs and walk-clips.mjs as before.
-import { TABLE, carried, createMover, createPerson, heard, movesFrom, place, stepMover } from './movement/index.mjs';
+import { TABLE, WAYS, carried, createMover, createPerson, heard, movesFrom, place, stepMover, wearWay } from './movement/index.mjs';
+import { readShared, writeShared } from './menu/shared.mjs';
 import { walk, wrap } from './walk-motion.mjs';
 import { worldsFile } from './worlds-transition.mjs';
 
@@ -43,15 +44,20 @@ export function createWalker(land) {
   w.ground = ground; return w;
 }
 
+/** The way of moving the visitor chose, in any world of Lemuria. */
+let way = readShared().way || WAYS[0].id;
+export const myWay = () => way;
+export function chooseWay(id) { way = id; writeShared({ way: id }); }
 /**
  * A body from visitor-person.mjs's rigPerson, now in its rest pose, that moves by the kit. frame: +z ahead, feet at its origin. rest: its bones as they rest.
  * pose({mover, dt, ground}) with the walker of this map; without a mover the way the body is carried about says how it walks. false until the moves are here.
  */
 export function livePerson(frame, rest, sex) {
-  const p = createPerson(frame, { sex }); if (!p) return null; const own = createMover(), others = rest.filter(r => !p.rig.bones.includes(r.bone)); let ready = false, last = 0, away = true; p.ready.then(() => { ready = true; }, () => { /* the old clips walk on */ });
+  const p = createPerson(frame, { sex }); if (!p) return null; const own = createMover(), others = rest.filter(r => !p.rig.bones.includes(r.bone)); let ready = false, last = 0, away = true, worn = null; p.ready.then(() => { ready = true; }, () => { /* the old clips walk on */ });
   return { person: p, get ready() { return ready; }, /** Something else posed the bones: the next step starts afresh. */ left() { away = true; },
     pose({ mover, dt, ground, air, crouch, heard: hear } = {}) {
       if (!ready) return false; const now = performance.now(); dt ??= Math.min(.1, (now - last) / 1000); last = now;
+      if (mover && worn !== way) { worn = way; void wearWay(p, way); }   // only the visitor comes with a mover of their own
       if (away) { p.body.fresh = true; p.body.base = null; for (const f of p.body.feet) f.pin = null; away = false; }
       if (!mover) { frame.updateWorldMatrix(true, false); const e = frame.matrixWorld.elements; mover = carried(own, { x: e[12], y: e[13], z: e[14], yaw: Math.atan2(e[8], e[10]), air, crouch }, dt); ground = null; }
       for (const r of others) { r.bone.quaternion.copy(r.quaternion); r.bone.position.copy(r.position); }

@@ -11,6 +11,7 @@ export const TABLE = {
   step: .42,             // the highest step a foot takes without climbing
   steep: 1.0,            // rise over run a person can still walk up (45°)
   turn: [.34, .46],      // turning on the spot takes the first, plus the second for a half turn: 0.8 s
+  grip: 13, bank: .62,   // a runner turns only as tight as a foot can hold (m/s²), and leans into it by this share
   steer: 8.5, steerFast: 5.5,   // how quickly a walking and a sprinting body comes round (radians a second)
   wet: .25, wade: .75, float: 1.15,   // from the first on nobody runs; from the second on the walk is slower; from here on you swim. The water stands `float` above the soles.
   highFall: 7.5, rollFall: 9.5, // m/s down: from here the landing is heavy; from here it is rolled off

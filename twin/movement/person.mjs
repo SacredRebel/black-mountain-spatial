@@ -5,17 +5,28 @@ import { Body } from './body.mjs';
 import { createRig } from './rig.mjs';
 import { movesFor } from './moves.mjs';
 import { COUNT } from './bones.mjs';
+import { TABLE } from './table.mjs';
 import { Track } from './track.mjs';
+import { clamp } from './maths.mjs';
 
-/** frame: the group the body stands in, in its rest pose now. sex: whose moves. rename: bone names → ours. Returns null for a body without a person's skeleton. */
-export function createPerson(frame, { sex = 'masculine', rename, base, any, get } = {}) {
-  const rig = createRig(frame, { rename }); if (!rig) return null; const moves = movesFor(sex, rig, { base, any, get }), own = new Map(), body = new Body(rig, { get: n => own.get(n) || moves.get(n) }); body.own = own;
+/** frame: the group the body stands in, in its rest pose now. sex: whose moves. rename: bone names → ours. classic: keeps the library's own walk, run and jumps (a world's own people whose look was made with them). Returns null for a body without a person's skeleton. */
+export function createPerson(frame, { sex = 'masculine', rename, base, any, classic, get } = {}) {
+  const rig = createRig(frame, { rename }); if (!rig) return null; const moves = movesFor(sex, rig, { base, any, classic, get }), own = new Map(), body = new Body(rig, { get: n => own.get(n) || moves.get(n) }); body.own = own; body.recorded = moves.real; body.more = moves.more; const paces = createPaces();
   return {
     rig, moves, body, ready: moves.core(), /** Metres of this body against the one the moves were made on: put it on mover.scale, so that hands find their holds. */ scale: rig.size / .885,
     /** Poses the skeleton. Place the frame itself with `stand` (or yourself at m.x, m.y, m.z, m.yaw). */
-    update(m, dt, env, detail = 0) { body.update(m, dt, env, detail); },
+    update(m, dt, env, detail = 0) { paces(body, m, dt); m.real = body.real; body.update(m, dt, env, detail); },
     play: (name, how) => { if (body.play(name, how)) return true; const mine = body.asked = { name }; moves.need(name).then(() => { if (body.asked === mine) body.play(name, how); }).catch(e => console.warn(e.message)); return false; },
     stop: () => { body.asked = null; body.play(null); },
+  };
+}
+/** The mover goes as fast as this body's walk and run do, so that no foot slides. A way without a run of its own goes into the full sprint by keeping on. */
+function createPaces() {
+  let of = null, walk = 0, run = 0, t = 0; const table = { ...TABLE };
+  return (body, m, dt) => {
+    if (!body.real) { if (m.table === table) m.table = undefined; return; } const w = body.moves.get('walk'), r = body.moves.get('jog'); if (!w || !r) return;
+    if (of !== w) { of = w; walk = clamp((w.pace || 1.4) * body.size, .7, 2.2); } run = clamp((r.pace || 4) * body.size, 2.8, 4.5);
+    t = m.speed > 2.3 ? t + dt : 0; table.walk = walk; table.run = run; table.sprint = !body.styled || t > 1.6 ? TABLE.sprint : run; m.table = table;
   };
 }
 /**

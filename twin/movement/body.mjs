@@ -3,6 +3,9 @@
 // a tenth of a second (inertialization, after Daniel Holden's spring.h, MIT: see LICENCES.md). A walk is turned by the ground
 // the body has covered, a turn by how far it has turned, a stop by the way still to go. So no sole has to slide.
 import { AT, COUNT, FINGER, PARENT, UPPER } from './bones.mjs';
+import { JUMPS } from './real.mjs';
+import { AT as FL } from './bones.mjs';
+const FLESH = []; for (const [n, r] of Object.entries({ Hips: .12, Spine: .11, Spine1: .12, Spine2: .12, Neck: .08, Head: .1, LeftUpLeg: .1, RightUpLeg: .1, LeftLeg: .06, RightLeg: .06, LeftFoot: .07, RightFoot: .07, LeftToeBase: .025, RightToeBase: .025, LeftArm: .06, RightArm: .06, LeftForeArm: .05, RightForeArm: .05, LeftHand: .03, RightHand: .03 })) FLESH[FL[n]] = r;
 import { clamp, ease, qaxis, qexp, qfrom, qlerp, qlog, qmul, qmuli, qrot, smooth, wrap } from './maths.mjs';
 import { reach } from './rig.mjs';
 import { TABLE, wayToStop } from './table.mjs';
@@ -31,6 +34,10 @@ export class Body {
     this.report = { move: '', slid: 0, held: 0, drop: 0 };
   }
   get size() { return this.rig.size; }
+  /** The recorded moves, once the first of them have come: { m: by name, s: the size of this body, more(): fetch the climbs }. Null for a classic body. */
+  get real() { const m = this.recorded; if (!m?.jr) return null; const r = this.realNow ??= { m, s: 1, more: this.more }; r.s = this.size; return r; }
+  /** The next jump or landing of a kind; they take turns. */
+  leapOf(kind) { const l = JUMPS[kind], n = this.leaps = (this.leaps || 0) + 1; return this.real.m[l[n % l.length]]; }
 
   // --- choosing -----------------------------------------------------------------------------------------------------------
   /** Changes to another move; what shows now carries over. */
@@ -53,15 +60,15 @@ export class Body {
   get acting() { return this.act?.t.name ?? null; }
 
   choose(m, dt) {
-    if (m.mode === 'held') this.act = null; const speed = m.speed; this.stuck = m.want > 0 && speed < .2 && m.mode === 'ground' && !m.turn ? (this.stuck || 0) + dt : 0; // against a wall one stands, and does not freeze in the middle of a step
+    if (m.mode === 'held') this.act = null; const speed = this.mspeed = m.speed; this.stuck = m.want > 0 && speed < .2 && m.mode === 'ground' && !m.turn ? (this.stuck || 0) + dt : 0; // against a wall one stands, and does not freeze in the middle of a step
     const moving = m.want > 0 && this.stuck < .2, s = this.size, c = this.now, has = n => m.events?.includes(n);
     if (this.act) { const a = this.act, over = !a.t.loop && this.time >= (moving && a.end || a.t.seconds) - .02; if (over && !a.hold) { if (a.then && this.play(a.then)) return; this.act = null; if (moving && speed > .6) { this.enterGait(speed, .12); this.state = 'go'; return; } this.state = 'ended'; } else if (moving && a.t.name !== 'roll-rm' && !a.hold && !a.firm) { this.act = null; this.state = 'ended'; } else return; }
-    if (m.mode === 'held') { const p = m.pose; if (!p) return; const w = this.moves.get(p.move); if (!w) return; if (c !== w || this.mirror !== !!p.mirror || this.state !== 'held') this.go(w, p.time, !!p.mirror, p.half ?? .11); this.time = p.time; this.state = 'held'; return; }
+    if (m.mode === 'held') { const p = m.pose; if (!p) return; const w = this.real?.m[p.move] || this.moves.get(p.move); if (!w) return; if (c !== w || this.mirror !== !!p.mirror || this.state !== 'held') this.go(w, p.time, !!p.mirror, p.half ?? .11); this.time = p.time; this.state = 'held'; return; }
     if (this.state === 'held') { this.state = m.mode === 'air' ? 'jumpStart' : 'ended'; if (m.mode === 'air') { const w = this.moves.get('jumpAir'); if (w && this.go(w, 0, false, .14)) this.state = 'jumpAir'; } else if (m.mode === 'ground' && m.speed > .6 && moving) { this.enterGait(speed, .13); this.state = 'go'; return; } }
-    if (m.mode === 'swim') { const n = speed > .35 ? 'swim' : 'swimIdle'; if (this.state !== n) { const w = this.moves.get(n); if (w && this.go(w, this.time, false, .25)) this.state = n; } return; }
+    if (m.mode === 'swim') { const n = speed > .35 ? 'swim' : 'swimIdle', R = this.real, w = n === 'swim' && R?.m.br && m.want < 2 ? R.m.br : this.moves.get(n); R?.more(); if (this.state !== n || R && w && this.now !== w) { if (w && this.go(w, R ? 0 : this.time, false, .25)) this.state = n; } return; }
     if (m.mode === 'air') { this.air(m, dt); return; }
-    if (this.state === 'jumpStart' || this.state === 'jumpAir' || this.state === 'swim' || this.state === 'swimIdle') { // down again
-      const hit = m.hit ?? 3; if (hit > this.t.rollFall && speed > 1 && this.play('roll-rm', { from: .62, half: .09 })) { this.act.firm = true; this.act.end = 1.12; this.state = 'act'; return; } this.dipV -= clamp(hit * .16, .1, 1.3); if (moving && speed > .4 || speed > 1) { this.enterGait(Math.max(speed, .6), .12); this.state = 'go'; } else { const l = this.moves.get('jumpLand'); if (l && this.state !== 'swim' && this.state !== 'swimIdle') { this.go(l, .02, false, .08); this.state = 'landing'; } else this.enterIdle(.2); } return; }
+    if (this.state === 'leap' || this.state === 'jumpStart' || this.state === 'jumpAir' || this.state === 'swim' || this.state === 'swimIdle') { // down again
+      const hit = m.hit ?? 3, rl = this.real?.m.rl; if (hit > this.t.rollFall) this.real?.more(); if (hit > this.t.rollFall && speed > 1 && (rl ? (this.act = { t: rl, then: null, speed: 1.12, hold: false }, this.go(rl, 0, false, .1), true) : this.play('roll-rm', { from: .62, half: .09 }))) { this.act.firm = true; this.act.end = rl ? .9 : 1.12; this.state = 'act'; return; } this.dipV -= clamp(hit * .16, .1, 1.3); if (moving && speed > .4 || speed > 1) { this.enterGait(Math.max(speed, .6), .12); this.state = 'go'; } else { const l = this.state === 'leap' && this.real && this.leapOf('land') || this.moves.get('jumpLand'); if (l && this.state !== 'swim' && this.state !== 'swimIdle') { this.go(l, .02, false, .08); this.state = 'landing'; } else this.enterIdle(.2); } return; }
     if (m.crouch) { const n = speed > .12 ? 'crouchWalk' : 'crouchIdle', w = this.moves.get(n); if (this.state !== n && w) { if (n === 'crouchWalk' || c?.name !== n) this.go(w, 0, false, .14); this.state = n; } return; }
     if (this.state === 'crouchWalk' || this.state === 'crouchIdle') this.state = 'ended';
     if (this.state === 'landing') { if (moving && speed > .3) { this.enterGait(Math.max(.8, speed), .12); this.state = 'go'; } else if (this.time >= c.seconds - .05) this.enterIdle(.2); return; }
@@ -87,6 +94,11 @@ export class Body {
     this.go(best.w, best.b.t, best.b.mirror, .1); this.stopLeft = best.w.long - best.w.way[Math.round(best.b.t * best.w.move.fps)]; this.stopWay = left; this.stopGone = 0; this.state = 'stop';
   }
   air(m, dt) {
+    if (this.real && !m.events?.includes('double')) { // one whole jump of a real person, as far through it as the body is through its flight
+      if (this.state !== 'leap' && m.vy > 2 && this.state !== 'jumpAir') { const w = this.leapOf(m.speed > 5 ? 'sprint' : m.speed > 1 ? 'run' : 'still'), [n, g] = this.feel(); if (w) { this.leapV = m.vy; this.go(w, w.t0, m.speed > 1 && w.like(n, g, { from: Math.max(0, w.t0 - .07), to: w.t0 + .04, both: true }).mirror, .09); this.leapFall = false; this.state = 'leap'; } }
+      if (this.state !== 'leap' && !(m.vy > .4) && m.speed > 1) { const w = this.real.m.jr, [n, g] = this.feel(), at = w.t0 + .4 * (w.t1 - w.t0); this.leapFall = true; this.leapV = m.vy; this.go(w, at, w.like(n, g, { from: at - .07, to: at + .04, both: true }).mirror, .12); this.state = 'leap'; }
+      if (this.state === 'leap') { const u = this.leapFall ? .4 + .54 * (1 - Math.exp((m.vy - this.leapV) / 4)) : clamp((this.leapV - m.vy) / (2 * this.leapV), 0, .94); this.time = this.now.t0 + u * (this.now.t1 - this.now.t0); return; }
+    }
     const up = m.vy > .4; if (this.state !== 'jumpStart' && this.state !== 'jumpAir') { const w = up ? this.moves.get('jumpStart') : this.moves.get('jumpAir'); if (w) { this.go(w, 0, false, .07); this.state = up ? 'jumpStart' : 'jumpAir'; } }
     else if (this.state === 'jumpStart' && (this.time >= this.now.seconds - .04 || m.vy < -1.2)) { const w = this.moves.get('jumpAir'); if (w && this.go(w, 0, false, .14)) this.state = 'jumpAir'; }
     if (m.events?.includes('double')) { const w = this.moves.get('jumpStart'); if (w && this.go(w, 0, true, .07)) this.state = 'jumpStart'; }
@@ -94,7 +106,7 @@ export class Body {
 
   // --- time: by the ground, by the turn, or by the clock --------------------------------------------------------------------
   advance(m, dt) {
-    const c = this.now, s = this.size, gone = m.speed * dt / s; if (!c) return; this.since += dt;
+    const c = this.now, s = this.size, gone = m.speed * dt / s; if (!c) return; this.since += dt; if (this.state === 'leap') return;
     if (m.mode === 'held' && m.pose) return;
     if (this.state === 'turn') { const share = m.turn ? Math.abs(wrap(m.yaw - m.turn.from)) / Math.abs(m.turn.by) : 1, by = c.timeTurned(Math.min(share, .985)); this.turnGone += gone; const tail = m.turn ? 0 : this.time + Math.max(dt, gone / Math.max(.2, (c.way[c.n - 1] - c.way[Math.max(0, c.n - 7)]) / 6 * c.move.fps)); this.time = Math.min(c.seconds, Math.max(this.time, Math.min(by, this.time + dt * 5), tail)); return; }
     if (this.state === 'start') { this.way += gone; const t = c.timeAt((this.wayFrom || 0) + this.way); this.time = Math.min(c.seconds, Math.max(this.time + dt * .5, Math.min(t, this.time + dt * 2.6))); return; }
@@ -114,7 +126,7 @@ export class Body {
     if (!(dt > 0)) dt = 1e-3; dt = Math.min(dt, .25); const rig = this.rig, s = this.size, D = this.D, H = this.H, sin = Math.sin(m.yaw), cos = Math.cos(m.yaw);
     this.lvx = m.vx * cos - m.vz * sin; this.lvz = m.vx * sin + m.vz * cos; // the way it goes, seen from the body
     this.facing = m.facing; this.balance = m.balance; this.choose(m, dt); this.advance(m, dt); const c = this.now; if (!c) return;
-    c.sample(this.time, D, H, this.mirror); const leap = this.state === 'jumpStart' || this.state === 'jumpAir' || this.state === 'landing', high = leap && m.mode === 'air' ? this.t.jumpLegs * clamp(((m.y - (env.ground ? env.ground(m.x, m.z, m.y) : 0)) / s - .12) / .4, 0, 1) : 0; if (leap) this.wings(D, high); if (c.loop && this.state === 'idle') this.idleAt = this.time;
+    c.sample(this.time, D, H, this.mirror); const leap = !c.real && this.state === 'jumpStart' || this.state === 'jumpAir' || !c.real && this.state === 'landing', high = leap && m.mode === 'air' ? this.t.jumpLegs * clamp(((m.y - (env.ground ? env.ground(m.x, m.z, m.y) : 0)) / s - .12) / .4, 0, 1) : 0; if (leap) this.wings(D, high); if (c.loop && this.state === 'idle') this.idleAt = this.time;
     if (this.changed) { // whatever the new move shows differently from the old one, and how that was moving, is taken along and fades
       this.changed = false; if (!this.fresh) { const e = this.lastDt || 1 / 60; c.sample(this.time + 1 / 60, this.next ??= new Float32Array(COUNT * 4), this.nextH ??= new Float32Array(3), this.mirror); if (leap) this.wings(this.next, high);
         for (let b = 0; b < COUNT; b++) { const i = b * 4, j = b * 3; qmuli(q, 0, this.out, i, D, i); qlog(this.gap, j, q, 0); qmuli(q, 0, this.out, i, this.old, i); qlog(v, 0, q, 0); qmuli(q, 4, this.next, i, D, i); qlog(v, 3, q, 4); for (let k = 0; k < 3; k++) this.gapV[j + k] = clamp(v[k] / e - v[3 + k] * 60, -14, 14); }
@@ -132,7 +144,7 @@ export class Body {
     rig.solve(D, hx, hy, hz);
     if (detail < 2) this.stand(m, dt, env, sin, cos, hx, hy, hz); else for (const f of this.feet) f.pin = null;
     if (detail < 2) { this.touch(m, dt, env, sin, cos); if (detail < 1) this.gaze(m, dt, env, sin, cos); }
-    rig.solve(D, rig.P[0], rig.P[1], rig.P[2]); rig.write(D, detail < 1); this.report.move = this.act ? this.act.t.name : c.name;
+    rig.solve(D, rig.P[0], rig.P[1], rig.P[2]); if (c.low) { let up = 0; for (let b = 0; b < COUNT; b++) if (FLESH[b]) up = Math.max(up, FLESH[b] * this.size / .9 - rig.P[b * 3 + 1]); this.report.up = up; if (up > 0) rig.solve(D, rig.P[0], rig.P[1] + up, rig.P[2]); } rig.write(D, detail < 1); this.report.move = this.act ? this.act.t.name : c.name;
   }
   /** The captured jump throws both arms out level with the shoulders and both knees wide. A part of that is enough: the rest hangs as when standing. */
   wings(D, legs) {
@@ -155,7 +167,7 @@ export class Body {
   bend(m, dt, sin, cos) {
     const ax = clamp((m.vx - this.pvx) / dt, -16, 16), az = clamp((m.vz - this.pvz) / dt, -16, 16), e = ease(9, dt); this.pvx = m.vx; this.pvz = m.vz; this.ax += (ax - this.ax) * e; this.az += (az - this.az) * e;
     const on = m.mode === 'ground' && !this.act ? 1 : m.mode === 'air' ? .25 : 0, ahead = this.ax * sin + this.az * cos, aside = this.ax * cos - this.az * sin, swing = this.pyaw === null ? 0 : wrap(m.yaw - this.pyaw) / dt; this.pyaw = m.yaw;
-    const lean = clamp(ahead * .02, -.13, .17) * on + clamp(m.slope || 0, -.5, .5) * .16 * on * Math.min(1, m.speed), roll = clamp(-aside * .014 - swing * Math.min(m.speed, 6) * .006, -.2, .2) * on; this.lean += (lean - this.lean) * ease(8, dt); this.roll += (roll - this.roll) * ease(8, dt);
+    let roll; const lean = clamp(ahead * .02, -.13, .17) * on + clamp(m.slope || 0, -.5, .5) * .16 * on * Math.min(1, m.speed); roll = clamp(-aside * .014 - swing * Math.min(m.speed, 6) * .006, -.2, .2) * on; if (this.real && on) roll = clamp(-swing * Math.min(m.speed, 7) / 9.81 * this.t.bank, -.38, .38); this.lean += (lean - this.lean) * ease(8, dt); this.roll += (roll - this.roll) * ease(8, dt);
     if (Math.abs(this.lean) > .002) { this.twist(Hips, 1, 0, 0, this.lean * .45); this.twist(Spine, 1, 0, 0, this.lean * .55); } if (Math.abs(this.roll) > .002) { this.twist(Hips, 0, 0, 1, this.roll * .6); this.twist(Spine1, 0, 0, 1, this.roll * .4); }
   }
   /** Legs: soles stay where they came down, lie on the ground that is there, and the hips come down as far as the lower one needs. */
@@ -172,10 +184,11 @@ export class Body {
       else if (!down && f.pin) f.pin = null;
       if (!down) f.left = false;
       if (f.pin) { const gx = f.pin.x - wx, gz = f.pin.z - wz, far = Math.hypot(gx, gz), twist = wrap(f.pinYaw - m.yaw), limit = (still ? .07 : .2) * s, spin = still ? .42 : .95;
-        if (far > (still ? .3 : .26) * s || Math.abs(twist) > 1.25) { f.pin = null; }                                            // carried off: let go at once
+        if (far > (still ? .3 : .26) * s || Math.abs(twist) > 1.25) { f.pin = null; if (this.real && m.speed > 1.2) f.left = true; }                                            // carried off: let go at once
         else if ((far > limit || Math.abs(twist) > spin) && !o.step && (still ? this.since > .12 || far > .15 * s : true) && !(m.speed > 1.2)) { f.step = 1e-3; f.stepX = f.hx; f.stepZ = f.hz; f.stepYaw = f.hold || 0; f.pin = null; }  // a small step to where the body is now
         else { f.hx = gx; f.hz = gz; f.hold = twist; } }
       let rise = 0;
+      if (this.real) { f.up = (f.up || 0) + ((f.left && on ? .07 * s : 0) - (f.up || 0)) * ease(22, dt); rise = f.up; }
       if (f.step) { f.step = Math.min(1, f.step + dt / .26); const u = smooth(f.step); f.hx = f.stepX * (1 - u); f.hz = f.stepZ * (1 - u); f.hold = f.stepYaw * (1 - u); rise = Math.sin(Math.PI * f.step) * .055 * s; if (f.step >= 1) { f.step = 0; if (down) { f.pin = { x: wx, z: wz }; f.pinYaw = m.yaw; } } }
       else if (!f.pin) { const e = Math.exp(-11 * dt); f.hx *= e; f.hz *= e; f.hold = (f.hold || 0) * e; }
       const x = wx + f.hx, z = wz + f.hz; let up = 0, nx = 0, nz = 0, own;
@@ -188,12 +201,12 @@ export class Body {
       if (f.pin) { const p = f.seen; if (p && p.pin === f.pin) this.report.slid += Math.hypot(p.x - x, p.z - z); f.seen = { pin: f.pin, x, z }; } else f.seen = null;
       need = Math.min(need, f.g - (this.base - m.y)); moved ||= Math.abs(g.x - tx) + Math.abs(g.z - P[t * 3 + 2]) > .001 || Math.abs(f.g) > .002 || Math.abs(this.base - m.y) > .001 || Math.abs(this.dip) > .001 || g.yaw !== 0 || rise > 0 || Math.abs(f.nx) + Math.abs(f.nz) > .01;
     }
-    if (!on) { this.drop *= Math.exp(-10 * dt); return; } if (!moved && this.drop > -.001) return;
+    if (!on) { this.drop *= Math.exp(-10 * dt); return; } if (!moved && this.drop > -.001 && !(this.higher > .001)) return;
     // hips: down to the lower foot, and a little more where a leg would not be long enough
     let lack = 0; const legs = LEGS.map(([u, l, a, t], k) => { const g = goals[k]; qaxis(q, 0, 0, 1, 0, g.yaw); if (g.yaw) { for (const b of [a, t]) { qmul(q, 4, q, 0, D, b * 4); D.set(q.subarray(4, 8), b * 4); } }
       const f = this.feet[k], len = Math.hypot(f.nx, f.nz); if (len > .01) { const nx = f.nx * cos - f.nz * sin, nz = f.nx * sin + f.nz * cos, l3 = Math.hypot(nx, nz); qaxis(q, 0, nz / l3, 0, -nx / l3, Math.atan(l3) * g.low); for (const b of [a, t]) { qmul(q, 4, q, 0, D, b * 4); D.set(q.subarray(4, 8), b * 4); } }
       qrot(v, 0, D, a * 4, rig.off[t * 3], rig.off[t * 3 + 1], rig.off[t * 3 + 2]); return [g.x - v[0], g.y - v[1], g.z - v[2]]; });
-    this.drop += (Math.min(0, need) * .3 - this.drop) * ease(13, dt); const y0 = hy + this.drop; let y = y0;
+    this.drop += (Math.min(0, need) * .3 - this.drop) * ease(13, dt); const [fa, fb] = this.feet, higher = m.speed < .4 ? clamp(Math.min(fa.g, fb.g) - (this.base - m.y), 0, .35) : 0; this.higher = (this.higher || 0) + (higher - (this.higher || 0)) * ease(9, dt); const y0 = hy + this.drop + this.higher; let y = y0;
     LEGS.forEach(([u, l, a], k) => { const [x, yy, z] = legs[k], long = (len3(rig.off, l) + len3(rig.off, a)) * .9985, ux = P[u * 3] - P[0], uy = P[u * 3 + 1] - P[1], uz = P[u * 3 + 2] - P[2], flat = Math.hypot(x - hx - ux, z - hz - uz); const short = this.feet[k].short = flat < long ? y0 + uy - (yy + Math.sqrt(long * long - flat * flat)) : 1; if (flat < long) lack = Math.max(lack, short); });
     this.sink = (this.sink || 0) + (Math.min(lack, .16 * s) - (this.sink || 0)) * ease(lack > (this.sink || 0) ? 45 : 12, dt); y -= this.sink; for (const f of this.feet) if (f.pin && f.short - this.sink > .02 * s) { f.pin = null; f.left = true; } /* longer than the leg: the step is over, the foot comes along instead of being dragged */ this.report.drop = this.drop - this.sink;
     const dy = y - P[1]; for (let i = 1; i < COUNT * 3; i += 3) P[i] += dy;

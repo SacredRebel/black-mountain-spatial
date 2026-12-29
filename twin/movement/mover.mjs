@@ -22,7 +22,7 @@ const free = (_, d) => d;
  * pace: an exact speed instead (someone who is led). look: a yaw to turn to on the spot while nothing is asked for (somebody talks). face: a yaw to keep looking at (first person, talking): the body then goes sideways and backwards instead of turning.
  * Long frames are walked in short steps, so a slow computer covers the same ground.
  */
-export function stepMover(m, push, world, dt, t = TABLE) {
+export function stepMover(m, push, world, dt, t = m.table || TABLE) {
   m.events = []; m.facing = push.face !== undefined; if (!(dt > 0)) return m; dt = Math.min(dt, .5); const n = Math.max(1, Math.ceil(dt / (1 / 60) - .01));
   let once = push; for (let i = 0; i < n; i++) { stepOnce(m, once, world, dt / n, t); if (push.jump || push.dash) once = { ...push, jump: false, dash: false }; }
   return m;
@@ -45,12 +45,13 @@ function stepOnce(m, push, world, dt, t) {
     const u = m.turn; u.t = Math.min(u.time, u.t + dt); m.yaw = u.from + u.by * turning(u.t / u.time); if (u.t >= u.time) { m.yaw = u.to; m.turn = null; }
   } else if (moving && m.mode === 'ground' && speed < 1 && Math.abs(off) > .95) startTurn(m, t);
   else if (!moving && push.look !== undefined && m.mode === 'ground' && speed < .1 && Math.abs(wrap(push.look - m.yaw)) > .45) { m.aim = push.look; startTurn(m, t); }
-  else if (moving) { const rate = m.mode === 'air' ? 3 : t.steer + (t.steerFast - t.steer) * clamp((speed - t.run) / (t.sprint - t.run), 0, 1); m.yaw += clamp(off * ease(16, dt), -rate * dt, rate * dt); }
+  else if (moving) { if (m.real && m.mode === 'ground' && speed > 1) { // eased into and out of the turn, as tight as a foot can hold
+    const most = Math.min(7, t.grip / speed), goal = clamp(off * 7, -most, most); m.spin = (m.spin || 0) + (goal - (m.spin || 0)) * ease(14, dt); const by = Math.abs(m.spin * dt) > Math.abs(off) ? off : m.spin * dt; m.yaw += by; } else { m.spin = 0; const rate = m.mode === 'air' ? 3 : t.steer + (t.steerFast - t.steer) * clamp((speed - t.run) / (t.sprint - t.run), 0, 1); m.yaw += clamp(off * ease(16, dt), -rate * dt, rate * dt); } }
   m.yaw = wrap(m.yaw);
 
   // --- speed over the ground ---
   let wx = 0, wz = 0;
-  if (moving) { const k = m.want * (m.turn ? smooth((m.turn.t / m.turn.time - .45) / .5) : push.face === undefined && m.mode === 'ground' && Math.abs(off) > 1.9 && speed > 1 ? 0 : 1) / len; wx = push.x * k; wz = push.z * k; }
+  if (moving) { const k = m.want * (m.turn ? smooth((m.turn.t / m.turn.time - .45) / .5) : push.face === undefined && m.mode === 'ground' && Math.abs(off) > (m.real ? 2.3 : 1.9) && speed > 1 ? 0 : 1) / len; wx = push.x * k; wz = push.z * k; if (m.real && m.mode === 'ground' && push.face === undefined && !m.turn && k) { const v = m.want * (1 - .38 * clamp(Math.abs(off) / 1.57, 0, 1)); wx = Math.sin(m.yaw) * v; wz = Math.cos(m.yaw) * v; if (speed > .3) { m.vx = Math.sin(m.yaw) * speed; m.vz = Math.cos(m.yaw) * speed; } } }
   if (m.mode === 'air') { const s = ease(moving ? 2.6 : .5, dt); if (moving) { const k = Math.max(speed, m.want * .8) / (m.want || 1); m.vx += (wx * k - m.vx) * s; m.vz += (wz * k - m.vz) * s; } }
   else if (m.dash > 0) { m.vx = Math.sin(m.yaw) * t.dash; m.vz = Math.cos(m.yaw) * t.dash; }
   else if (!moving || (wx === 0 && wz === 0 && speed > .05)) { // the keys are let go: the last steps, not a wall
