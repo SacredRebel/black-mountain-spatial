@@ -7,7 +7,10 @@ The recorded moves (`real.mjs`) and the ways of moving and activities (`ways.mjs
 - Walk, run, sprint, and the recorded jumps, vaults and climbs: LAFAN1, Ubisoft La Forge, CC BY-NC-ND 4.0 (not for commercial use, no changed versions passed on).
 - Ways of moving (`st-*`): The 100STYLE Dataset, Ian Mason, CC BY 4.0. Converted to our skeleton, heads raised.
 - Many activities: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
-- Other activities (`mx-*`): Mixamo, Adobe.
+- Other activities (40 of `acts`, and the ways `mx-*`), and the clips behind the hanging and climbing moves: Mixamo, Adobe. Free to use in a game, also a sold one; the animation files themselves may not be given away.
+- The roll, the breast stroke and the walk on a beam: Carnegie Mellon, as above.
+
+Beside them stands a free set with the same names, made from Carnegie Mellon's recordings and with NVIDIA's MotionBricks (`assets/source/moves-free-2026-12-29/README.md`). `STANDARD` in `real.mjs` says which of the two the game plays.
 
 ## Motion-Matching (spring.h), Daniel Holden
 
