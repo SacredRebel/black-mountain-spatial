@@ -20,7 +20,7 @@ export const AIR = {
   chosen: { jr: [1 / 30, .5], jg: [1 / 30, 14 / 30], jh: [2 / 30, 19 / 30], jb: [.1, 19 / 30], js: [.1, .5] },
   free: { jr: [1 / 30, .5], jg: [1 / 30, .5], jh: [2 / 30, 17 / 30], jb: [4 / 30, 20 / 30], js: [.1, 20 / 30] },
 };
-/** Rolling: the whole body touches the ground, not only the soles. */
-export const LOW = ['rl'];
+/** Rolling and going over the hands: the whole body touches the ground, not only the soles. */
+export const LOW = ['rl', 'ninja-cartwheel'];
 /** The way of the body and of the hands in each climb, from real.json; of the set that is worn; filled when those moves have come. */
 export const PATHS = {};

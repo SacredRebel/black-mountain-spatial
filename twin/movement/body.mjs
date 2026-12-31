@@ -6,7 +6,7 @@ import { AT, COUNT, FINGER, PARENT, UPPER } from './bones.mjs';
 import { JUMPS } from './real.mjs';
 import { applyShape } from './shapes.mjs';
 import { AT as FL } from './bones.mjs';
-const FLESH = []; for (const [n, r] of Object.entries({ Hips: .12, Spine: .11, Spine1: .12, Spine2: .12, Neck: .08, Head: .1, LeftUpLeg: .1, RightUpLeg: .1, LeftLeg: .06, RightLeg: .06, LeftFoot: .07, RightFoot: .07, LeftToeBase: .025, RightToeBase: .025, LeftArm: .06, RightArm: .06, LeftForeArm: .05, RightForeArm: .05, LeftHand: .03, RightHand: .03 })) FLESH[FL[n]] = r;
+const FLESH = []; for (const [n, r] of Object.entries({ Hips: .12, Spine: .11, Spine1: .12, Spine2: .12, Neck: .08, Head: .1, LeftUpLeg: .1, RightUpLeg: .1, LeftLeg: .06, RightLeg: .06, LeftFoot: .07, RightFoot: .07, LeftToeBase: .025, RightToeBase: .025, LeftArm: .06, RightArm: .06, LeftForeArm: .05, RightForeArm: .05, LeftHand: .03, RightHand: .03, LeftHandMiddle3: .012, RightHandMiddle3: .012 })) FLESH[FL[n]] = r;
 import { clamp, ease, qaxis, qexp, qfrom, qlerp, qlog, qmul, qmuli, qrot, smooth, wrap } from './maths.mjs';
 import { reach } from './rig.mjs';
 import { TABLE, wayToStop } from './table.mjs';

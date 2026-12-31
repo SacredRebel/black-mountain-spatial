@@ -1,12 +1,13 @@
 // A move as it is played: sampled at any moment, seen in a mirror if wished, and asked where in it the feet are as they are now.
 import { AT, COUNT, MIRROR } from './bones.mjs';
 import { clamp, qlerp } from './maths.mjs';
+import { LOW } from './real.mjs';
 
 const L = AT.LeftToeBase, R = AT.RightToeBase, LF = AT.LeftFoot, RF = AT.RightFoot;
 export class Track {
   /** move: from move-file unpack; rig: anybody's, only for the proportions the feet are found with. */
   constructor(move, rig) {
-    this.move = move; this.name = move.name; this.seconds = move.seconds; this.loop = move.loop; this.n = move.n;
+    this.move = move; this.name = move.name; this.low = LOW.includes(move.name); this.seconds = move.seconds; this.loop = move.loop; this.n = move.n;
     const { n, turns, hips, root } = move, s = rig.size, F = this.feet = new Float32Array(n * 6), D = new Float32Array(COUNT * 4), keep = rig.P.slice();
     for (let f = 0; f < n; f++) { D.set(turns.subarray(f * COUNT * 4, (f + 1) * COUNT * 4)); rig.solve(D, hips[f * 3] * s, (hips[f * 3 + 1] + 1) * s + rig.ball, hips[f * 3 + 2] * s, 0, 16); for (const [k, b, a] of [[0, L, LF], [3, R, RF]]) { F[f * 6 + k] = rig.P[b * 3] / s; F[f * 6 + k + 1] = (rig.P[b * 3 + 1] + rig.P[a * 3 + 1]) / 2 / s; F[f * 6 + k + 2] = rig.P[b * 3 + 2] / s; } }
     rig.P.set(keep); this.mirrored = null;
