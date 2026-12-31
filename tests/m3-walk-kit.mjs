@@ -10,7 +10,7 @@ export async function open({ wide = true, size, framed = false, query = '', befo
     if (p === '/frame') { r.writeHead(200, { 'Content-Type': 'text/html' }); return r.end('<body style="margin:0"><input id="own"><iframe id="map" style="border:0;width:100vw;height:95vh" src="/twin/"></iframe>'); }
     if (p.endsWith('/')) p += 'index.html'; const f = resolve(root, '.' + p); if (!f.startsWith(root + sep) || !statSync(f).isFile()) throw 0; r.writeHead(200, { 'Content-Type': TYPE[extname(f)] || 'application/octet-stream' }); r.end(readFileSync(f)); } catch { r.writeHead(404); r.end(); } });
   await new Promise(r => server.listen(0, '127.0.0.1', r)); const base = 'http://127.0.0.1:' + server.address().port;
-  const browser = await chromium.launch({ channel: 'msedge', args: ['--use-angle=d3d11', '--enable-gpu'] });
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : { channel: 'msedge', args: ['--use-angle=d3d11', '--enable-gpu'] });   // CHROMIUM_PATH: a computer without Edge or a graphics card
   const ctx = await browser.newContext(wide ? { viewport: size || { width: 1280, height: 800 } } : { viewport: size || { width: 390, height: 844 }, isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = []; page.setDefaultTimeout(60000);
   page.on('pageerror', e => errors.push(e.message));
   // a tab that dies says why: the browser's own words, and what the page held shortly before
