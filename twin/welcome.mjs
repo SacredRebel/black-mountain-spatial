@@ -99,9 +99,9 @@ const CSS = `#wl{font:inherit}#wl{position:fixed;inset:0;z-index:8;pointer-event
 .wl-line+.wl-line{transition-delay:.05s}#wl>i{position:absolute;left:0;right:0;height:9vh;background:#050d0c;transition:transform .9s cubic-bezier(.23,1,.32,1)}#wl>i:nth-of-type(1){top:0;transform:translateY(-101%)}#wl>i:nth-of-type(2){bottom:0;transform:translateY(101%)}#wl.film>i{transform:none}
 @media(max-height:500px){#wl-card{bottom:8vh;padding:16px 20px}#wl-card h2{font-size:23px}#wl-card p{font-size:15px;margin-bottom:12px}}
 .wl-line{position:absolute;left:24px;right:24px;top:27%;margin:0;text-align:center;text-wrap:balance;font:600 clamp(34px,6.4vw,76px)/1.08 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",serif;color:#fff3cf;text-shadow:0 2px 6px rgba(4,18,16,.75),0 0 44px rgba(4,18,16,.7);opacity:0;transform:translateY(calc(-50% + 14px));transition:opacity .9s ease-out,transform 1.4s cubic-bezier(.23,1,.32,1)}.wl-line.on{opacity:1;transform:translateY(-50%)}
-#wl #wl-card.gift{left:50%;right:auto;top:50%;bottom:auto;width:min(420px,calc(100vw - 32px));transform:translate(-50%,-47%) scale(.97);background:none;border:0}#wl #wl-card.gift.on{transform:translate(-50%,-50%)}.gift>:not(svg,h2,p,button),.gift svg~svg{display:none}.gift svg{display:block;width:min(148px,26vh);margin:0 auto 22px;overflow:visible;fill:none;stroke:#ecd08f;stroke-width:.018}.gift circle{stroke-dasharray:12.6;animation:wl-draw 2.4s cubic-bezier(.65,0,.2,1) both}.gift circle:nth-child(n+2){animation-delay:.25s}@keyframes wl-draw{from{stroke-dashoffset:12.6}}
+#wl #wl-card.gift{left:50%;right:auto;top:50%;bottom:auto;width:min(420px,calc(100vw - 32px));transform:translate(-50%,-47%) scale(.97);background:none;border:0}#wl #wl-card.gift.on{transform:translate(-50%,-50%)}#wl .gift>:not(svg,h2,p,button),#wl .gift svg~svg{display:none}#wl .gift svg{display:block;width:min(148px,26vh);margin:0 auto 22px;overflow:visible;fill:none;stroke:#ecd08f;stroke-width:.018}#wl .gift circle{stroke-dasharray:12.6;animation:wl-draw 2.4s cubic-bezier(.65,0,.2,1) both}#wl .gift circle:nth-child(n+2){animation-delay:.25s}@keyframes wl-draw{from{stroke-dashoffset:12.6}}
 body.welcoming :is(#joy,#study-ui){visibility:hidden!important}
-@media(prefers-reduced-motion:reduce){#wl :is(div,button){transition:none}.gift circle{animation:none}}`;
+@media(prefers-reduced-motion:reduce){#wl :is(div,button){transition:none}#wl .gift circle{animation:none}}`;
 
 /** host: what the page lends (camera, gate, visitor, startWalk …; see index.html). Always returns an object; it does nothing without a good link. */
 export function createWelcome(host){
@@ -143,7 +143,8 @@ export function createWelcome(host){
     host.sound?.start(early?.audio); if (lines.length) hush = host.sound?.carol(); t = 0; go(lines.length ? 'film' : 'wait'); if (!card.classList.contains('gift')) return; card.classList.remove('on');
     setTimeout(() => { card.classList.remove('gift'); card.querySelector('svg').remove(); card.querySelector('h2').textContent = `Welcome, ${meta.name}`; card.querySelector('p').textContent = meta.greeting; start.enter.textContent = 'Enter Black Mountain'; }, 320);
   }
-  const show = () => { card.classList.add('on'); setTimeout(() => start.enter.focus({preventScroll: true}), 320); };
+  const hold = more => setTimeout(() => { if (!start.enter?.isConnected) return; start.enter.focus({preventScroll: true}); if (more && document.activeElement !== start.enter) hold(more - 1); }, 320);   /* a slow phone shows the card later than the clock says, and what is hidden takes no focus */
+  const show = () => { card.classList.add('on'); hold(20); };
   /** Inside: the same card, now the way into Lemuria. Joining is a page of its own and opens beside the walk. */
   function invite(){
     card.querySelector('h2').textContent = `You are in, ${W.meta.name}`; card.querySelector('p').textContent = 'This is your opening into Lemuria. Walk the land, visit the worlds from the menu, or join us.'; start.enter.textContent = 'Start walking';
