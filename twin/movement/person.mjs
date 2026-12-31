@@ -8,7 +8,6 @@ import { COUNT } from './bones.mjs';
 import { TABLE } from './table.mjs';
 import { Track } from './track.mjs';
 import { clamp } from './maths.mjs';
-import { followSet } from './ways.mjs';
 
 /** frame: the group the body stands in, in its rest pose now. sex: whose moves. rename: bone names → ours. classic: keeps the library's own walk, run and jumps (a world's own people whose look was made with them). Returns null for a body without a person's skeleton. */
 export function createPerson(frame, { sex = 'masculine', rename, base, any, classic, get } = {}) {
@@ -16,7 +15,7 @@ export function createPerson(frame, { sex = 'masculine', rename, base, any, clas
   return {
     rig, moves, body, ready: moves.core(), /** Metres of this body against the one the moves were made on: put it on mover.scale, so that hands find their holds. */ scale: rig.size / .885,
     /** Poses the skeleton. Place the frame itself with `stand` (or yourself at m.x, m.y, m.z, m.yaw). */
-    update(m, dt, env, detail = 0) { followSet(this); paces(body, m, dt); m.real = body.real; body.update(m, dt, env, detail); },
+    update(m, dt, env, detail = 0) { paces(body, m, dt); m.real = body.real; body.update(m, dt, env, detail); },
     play: (name, how) => { if (body.play(name, how)) return true; const mine = body.asked = { name }; moves.need(name).then(() => { if (body.asked === mine) body.play(name, how); }).catch(e => console.warn(e.message)); return false; },
     stop: () => { body.asked = null; body.play(null); },
   };

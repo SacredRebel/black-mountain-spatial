@@ -1,8 +1,7 @@
 // Ways of moving: a walk, a way of running and a way of standing that belong together, and that any person can take on. A way changes how
 // somebody goes, never what they can do: jumps, climbs and the full sprint stay the same for everyone.
-// The moves come from real people: 100STYLE by Ian Mason (CC BY 4.0) and Mixamo, made by scripts/movement/styles.mjs.
+// The moves come from real people: 100STYLE by Ian Mason (CC BY 4.0) and Carnegie Mellon's recordings (free for any use), made by scripts/movement/styles.mjs and free/.
 import { fetchMove } from './moves.mjs';
-import { APART, SET } from './real.mjs';
 import { Track } from './track.mjs';
 
 /** walk, run, idle: files in assets/moves/ways; without a run or an idle the usual one of real.mjs is used. The first way is the usual one altogether. */
@@ -58,14 +57,6 @@ export async function wearWay(p, id) {
   const set = (name, t) => { if (t) b.own.set(name, Object.create(t, { name: { value: name } })); else b.own.delete(name); };
   set('walk', walk); set('stroll', walk); set('jog', run); set('idle', idle); b.styled = !!run;
   if (b.act) { const n = b.act.t.name; if (n === 'walk' || n === 'jog') p.play(n, { hold: false }); }
-  else freshen(b);
+  else if (b.now && ['idle', 'settle', 'stop', 'start', 'turn', 'go'].includes(b.state)) { const v = b.mspeed ?? 0; b.now = null; b.idleAt = undefined; if (v > .4) { b.enterGait(v, .2); b.state = 'go'; } else { b.state = ''; b.enterIdle(.25); } }
   return true;
-}
-/** The same step in the moves that are worn from now on; what the body does flows on. */
-function freshen(b) { if (!b.now || b.act || !['idle', 'settle', 'stop', 'start', 'turn', 'go'].includes(b.state)) return; const v = b.mspeed ?? 0; b.now = null; b.idleAt = undefined; if (v > .4) { b.enterGait(v, .2); b.state = 'go'; } else { b.state = ''; b.enterIdle(.25); } }
-const turns = new WeakMap();
-/** Looks whether another set of recorded moves is worn since the last frame (useSet), and goes over to it. */
-export function followSet(p) {
-  const was = turns.get(p); if (was === SET.turn) return; turns.set(p, SET.turn); if (was === undefined) return; const b = p.body; if (!b.recorded) return;
-  const w = wayOf(asked.get(p)); if ([w.walk, w.run, w.idle].some(n => n && APART.includes('ways/' + n))) { asked.delete(p); void wearWay(p, w.id); } else freshen(b);
 }

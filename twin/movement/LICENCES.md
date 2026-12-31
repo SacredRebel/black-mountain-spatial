@@ -2,15 +2,11 @@
 
 The kit is written for Lemuria. Parts of it follow work that others gave away under the MIT licence; their notices are kept here.
 The moves themselves are data and are named with their source and licence in `library.mjs` and `animals.mjs` (Microsoft Rocketbox MIT, Mesh2Motion CC0, Quaternius CC0).
-The recorded moves (`real.mjs`) and the ways of moving and activities (`ways.mjs`, `acts`) are data too. They are not free for every use:
+The recorded moves (`real.mjs`) and the ways of moving and activities (`ways.mjs`, `acts`) are data too. All of them may be used in a sold game:
 
-- Walk, run, sprint, and the recorded jumps, vaults and climbs: LAFAN1, Ubisoft La Forge, CC BY-NC-ND 4.0 (not for commercial use, no changed versions passed on).
 - Ways of moving (`st-*`): The 100STYLE Dataset, Ian Mason, CC BY 4.0. Converted to our skeleton, heads raised.
-- Many activities: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
-- Other activities (40 of `acts`, and the ways `mx-*`), and the clips behind the hanging and climbing moves: Mixamo, Adobe. Free to use in a game, also a sold one; the animation files themselves may not be given away.
-- The roll, the breast stroke and the walk on a beam: Carnegie Mellon, as above.
-
-Beside them stands a free set with the same names, made from Carnegie Mellon's recordings and with NVIDIA's MotionBricks (`assets/source/moves-free-2026-12-29/README.md`). `STANDARD` in `real.mjs` says which of the two the game plays.
+- Walk, run, sprint, jumps, the hurdle, the roll, the breast stroke, the walk on a beam, most activities, and the ways `mx-*`: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." Free for all uses, also inside a sold product; the recordings themselves may not be sold.
+- The vault, the climbs and eleven activities: poses set by hand, with the movement between them by NVIDIA MotionBricks (code Apache 2.0, model NVIDIA Open Model Agreement: commercial use allowed, no claim to what it makes). The walk, run and sprint went through it as well. Neither its code nor the model is shipped.
 
 ## Motion-Matching (spring.h), Daniel Holden
 

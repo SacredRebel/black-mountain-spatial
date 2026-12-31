@@ -248,26 +248,24 @@ function realReach(c, m, d) {
   m.x = d.x0 + (p.x - d.x0) * w; m.y = d.y0 + (p.y - d.y0) * w; m.z = d.z0 + (p.z - d.z0) * w; m.yaw = wrap(d.yaw0 + wrap(facing(e) - d.yaw0) * w); m.tilt = null; const old = f < (up ? 13 : 9), [q, r] = up ? [9, 13] : [4, 9], [s, t] = up ? [19, 23] : [17, 22];
   m.hand = old && d.held ? d.held.map(h => ({ ...h, w: 1 - win(f, q, r), rate: 60 })) : onEdge(e, d.s, k, 'hi', 0, win(f, s, t)); m.foot = null; pose(m, n, u * R.T, { mirror: flip, half: .07 });
 }
-const OVER = { vt: 1.12, vh: 1.5 }, UPON = .7; // where the middle of the wall, or its edge, was in the recordings (m); a set with other recordings says so itself (over, edge in real.json)
-/** When each hand comes onto the wall and leaves it: the numbers of the recordings, or of the set itself (hands, in its own frames). */
-const HOLD = { vt: [[6847, 6852, 6872, 6876], [6833, 6837, 6849, 6853]], up: [[5894, 5898, 5918, 5923], [5896, 5900, 5904, 5908]] };
-const over = n => PATHS[n].over ?? OVER[n], upon = () => PATHS.up.edge ?? UPON, frame = (R, u) => R.f ? curve(R.f, u) : clamp(u, 0, 1) * (R.Z.length - 1);
-const lean2 = (n, u, at, wide) => { const R = PATHS[n], f = frame(R, u); return (R.hands || HOLD[n]).map((h, i) => h && { ...at((R.apart ?? wide) * (i ? -1 : 1)), w: win(f, h[0], h[1]) * (1 - win(f, h[2], h[3])), rate: 40 }); };
+// Each recording says in real.json where the middle of the wall (over) or its edge (edge) was, when each hand comes onto the wall and leaves it (hands, in frames), and how far apart they are.
+const frame = (R, u) => clamp(u, 0, 1) * (R.Z.length - 1);
+const lean2 = (n, u, at) => { const R = PATHS[n], f = frame(R, u); return R.hands.map((h, i) => h && { ...at(R.apart * (i ? -1 : 1)), w: win(f, h[0], h[1]) * (1 - win(f, h[2], h[3])), rate: 40 }); };
 const overName = (speed, h) => speed > 4.8 && h < 1.02 ? 'vh' : 'vt';
-function realNear(o, m) { const e = o.thing, S = m.real.s, n = overName(m.speed, e.y - m.y); return o.act === 'hop' ? (upon() - PATHS.up.Z[0] * S) + .04 : (over(n) - PATHS[n].Z[0] * S) - e.thick / 2 + .04; }
+function realNear(o, m) { const e = o.thing, S = m.real.s, n = overName(m.speed, e.y - m.y); return o.act === 'hop' ? (PATHS.up.edge - PATHS.up.Z[0] * S) + .04 : (PATHS[n].over - PATHS[n].Z[0] * S) - e.thick / 2 + .04; }
 function realOver(c, m, d, push, world, dt, t) {
-  const e = d.e, S = m.real.s * d.k, n = d.name ??= overName(d.speed, e.y - m.y), R = PATHS[n], low = n === 'vh', rate = low ? clamp(d.speed / 4.4, .9, 1.45) : clamp(d.speed / 2.1, 1.2, 1.7), u = d.t * rate / R.T, z = curve(R.Z, u) * S, half = e.thick / 2, out = over(n) * d.k - z - half;
-  if (d.mx === undefined) { d.y0 = m.y; const p = edgeAt(e, d.s, over(n) * d.k - R.Z.at(-1) * S - half, 0); d.y1 = world.ground(p.x, p.z, e.y - .3); if (d.y1 < e.y - 1.7) d.y1 = null; } d.s = clamp(d.s + d.side * .7 * dt, .2, e.long - .2);
+  const e = d.e, S = m.real.s * d.k, n = d.name ??= overName(d.speed, e.y - m.y), R = PATHS[n], low = n === 'vh', rate = low ? clamp(d.speed / 4.4, .9, 1.45) : clamp(d.speed / 2.1, 1.2, 1.7), u = d.t * rate / R.T, z = curve(R.Z, u) * S, half = e.thick / 2, out = PATHS[n].over * d.k - z - half;
+  if (d.mx === undefined) { d.y0 = m.y; const p = edgeAt(e, d.s, PATHS[n].over * d.k - R.Z.at(-1) * S - half, 0); d.y1 = world.ground(p.x, p.z, e.y - .3); if (d.y1 < e.y - 1.7) d.y1 = null; } d.s = clamp(d.s + d.side * .7 * dt, .2, e.long - .2);
   const y1 = d.y1 ?? e.y - .5, h = e.y - d.y0, y = low ? d.y0 + (y1 - d.y0) * smooth((u - .45) / .5) + Math.max(0, h - .7 * d.k) * 4 * u * (1 - u) : u < .5 ? d.y0 + h * curve(R.Y, u) : y1 + (e.y - y1) * curve(R.Y, u), p = edgeAt(e, d.s, out, y);
   const v = low ? d.speed : Math.max(2.4, d.speed * .85); meet(m, d, p.x, p.y, p.z, facing(e), .16); m.vx = -e.nx * v; m.vz = -e.nz * v;
-  if (low) m.hand = null; else { const l = leftOf(e); m.hand = lean2('vt', u, g => edgeAt(e, d.s + g * l * d.k, -half, e.y + .05), .2); } m.foot = null; pose(m, n, Math.min(u, 1) * R.T, { half: .1 });
+  if (low) m.hand = null; else { const l = leftOf(e); m.hand = lean2('vt', u, g => edgeAt(e, d.s + g * l * d.k, -half, e.y + .05)); } m.foot = null; pose(m, n, Math.min(u, 1) * R.T, { half: .1 });
   if (u >= 1 || d.y1 === null && u > .72) { const go = Math.hypot(push.x, push.z) > .1; if (d.y1 !== null) m.y = d.y1; leave(c, m, d.y1 === null ? 'air' : 'ground', -e.nx * (go ? v : 1.2), 0, -e.nz * (go ? v : 1.2)); m.events.push('over'); }
 }
 function realUp(c, m, d, push, t) {
   const e = d.e, S = m.real.s * d.k, R = PATHS.up, rate = clamp(d.speed / 1.6, 1.25, 1.75), u = d.t * rate / R.T, go = Math.hypot(push.x, push.z) > .1; if (d.mx === undefined) d.y0 = m.y;
-  const f = frame(R, u), p = edgeAt(e, d.s, upon() * d.k - curve(R.Z, u) * S, d.y0 + (e.y - d.y0) * curve(R.Y, u)); meet(m, d, p.x, p.y, p.z, facing(e), .16); m.vx = -e.nx * 1.4; m.vz = -e.nz * 1.4;
-  const l = leftOf(e); m.hand = lean2('up', u, g => edgeAt(e, d.s + g * l * d.k, -.1, e.y + .05), .22); m.foot = null; pose(m, 'up', Math.min(u, 1) * R.T, { half: .1 });
-  if (u >= 1 || go && f > (R.done ?? 5927)) { const v = go ? 1.5 : 0; m.y = e.y; leave(c, m, 'ground', -e.nx * v, 0, -e.nz * v); }
+  const f = frame(R, u), p = edgeAt(e, d.s, PATHS.up.edge * d.k - curve(R.Z, u) * S, d.y0 + (e.y - d.y0) * curve(R.Y, u)); meet(m, d, p.x, p.y, p.z, facing(e), .16); m.vx = -e.nx * 1.4; m.vz = -e.nz * 1.4;
+  const l = leftOf(e); m.hand = lean2('up', u, g => edgeAt(e, d.s + g * l * d.k, -.1, e.y + .05)); m.foot = null; pose(m, 'up', Math.min(u, 1) * R.T, { half: .1 });
+  if (u >= 1 || go && f > R.done) { const v = go ? 1.5 : 0; m.y = e.y; leave(c, m, 'ground', -e.nx * v, 0, -e.nz * v); }
 }
 const hopTo = (m, d, e, u, h) => { const out = HOP.edge * d.k - curve(HOP.z, u) * d.k, p = edgeAt(e, d.s, out, d.y0 + h * curve(HOP.y, u)); if (d.mx === undefined) d.y0 = m.y; meet(m, d, p.x, p.y, p.z, facing(e), .16); m.vx = -e.nx * 2.4; m.vz = -e.nz * 2.4; };
 const hopHands = (m, d, e, u) => { const w = smooth((u - .14) / .12) * (1 - smooth((u - .55) / .12)), l = leftOf(e); m.hand = [{ ...edgeAt(e, d.s + .3 * l * d.k, -.08, e.y + .05), w, rate: 60 }, null]; m.foot = null; };
