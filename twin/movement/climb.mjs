@@ -15,7 +15,7 @@ import { clamp, ease, smooth, wrap } from './maths.mjs';
  *   { kind: 'ledge', a: [x, z], b: [x, z], y, n }       an edge for the hands only; stand: true if one can pull up and stand there
  *   { kind: 'wall', a, b, n, bottom, top, stand }       a face with holds all over
  *   { kind: 'ladder', x, z, n, bottom, top, rung, stand }
- *   { kind: 'pole' | 'rope', x, z, bottom, top }        a rope hangs free below and swings
+ *   { kind: 'pole' | 'rope', x, z, bottom, top }        a rope hangs free below and swings; a pole with a radius r is a trunk to hug
  *   a wall may name its holds, [metres from a, height]: hands and feet then go from one to the next
  *   { kind: 'run', a, b, n, bottom, top }               a wall to run along
  *   { kind: 'slide', a: [x, y, z], b: [x, y, z], w }
@@ -102,7 +102,7 @@ function begin(c, m, o, push, world) {
   if (o.act === 'grab') d.time = clamp(.24 + Math.max(0, e.y - HANG * d.k - m.y) * .22, .24, .42);
   if (o.act === 'run') { d.dir = o.dir; d.v = clamp(m.speed, 4.6, 6.4); d.lift = Math.max(0, m.vy) * .12; }
   if (o.act === 'rope') { const a = Math.min(.5, m.speed * .11); d.down = clamp(e.y - m.y - HANG * d.k, .3, e.y - e.bottom - .1); d.ax = a * Math.sin(m.yaw); d.az = a * Math.cos(m.yaw); d.wx = d.wz = 0; }
-  if (o.act === 'dive') { d.v = Math.max(3, m.speed); d.vy = 3.4; }
+  if (o.act === 'dive') { d.wind = m.speed > 1.5 ? .12 : .45; d.v = Math.max(3, m.speed); d.vy = 3.4; d.go = m.speed > 1.5 ? m.speed : 0; }
   if (o.act === 'slide') d.v = Math.max(1.6, m.speed * .7);
 }
 /** Going to a hold from where the body happens to be: the difference melts away in the first moments. */
@@ -116,7 +116,7 @@ const leftOf = e => Math.sign(e.tx * Math.cos(facing(e)) - e.tz * Math.sin(facin
  * (then one thing leads into the next by itself). c.offer says what the button would do now, with its word.
  */
 export function stepPerson(c, m, push, world, dt, t = m.table || TABLE) {
-  if (m.tilt && !c.doing) { const f = Math.exp(-11 * dt); m.tilt.x *= f; m.tilt.z *= f; if (Math.abs(m.tilt.x) + Math.abs(m.tilt.z) < .01) m.tilt = null; }
+  if (!c.doing) m.shape = null; if (m.tilt && !c.doing) { const f = Math.exp(-11 * dt); m.tilt.x *= f; m.tilt.z *= f; if (Math.abs(m.tilt.x) + Math.abs(m.tilt.z) < .01) m.tilt = null; }
   if (!world.climb && !world.glide && !world.water) { stepMover(m, push, world, dt, t); return m; }
   if (!(dt > 0)) return m; c.cool = Math.max(0, c.cool - dt); c.wait = push.action ? .45 : Math.max(0, c.wait - dt);
   if (!c.doing) {
@@ -169,41 +169,74 @@ const DO = {
   /** Turning round at the top and feeling for the first rung. */
   ladderTop(c, m, d, push, world, dt) { const e = d.e, k = d.k, end = back(PULL.y, 1 - 1.45 / PULL.high); d.u = (d.u ?? PULL.end) - dt * PULL.rate * 1.15 / PULL.time; if (d.u <= end) { const y = e.y - 1.45 * k; d.act = 'ladder'; d.t = 0; d.x0 = m.x; d.y0 = m.y; d.z0 = m.z; d.yaw0 = m.yaw; d.mx = undefined; d.y = y; c.grips = null; return; }
     const out = .36 * k - (.36 * k + .32) * curve(PULL.z, d.u); meet(m, d, e.x + e.nx * out, e.y - PULL.high * k * (1 - curve(PULL.y, d.u)), e.z + e.nz * out, facing(e), .35); m.hand = m.foot = null; pose(m, 'ledge-climb-up', d.u * PULL.time); m.vx = m.vz = 0; },
+  /** Up a pole, a pipe or, with a radius r, round the trunk of a tree: hands and feet on its skin, one diagonal pair after the other. */
   pole(c, m, d, push, world, dt) {
-    const e = d.e, k = d.k; d.yaw ??= Math.atan2(e.x - d.x0, e.z - d.z0); const fx = Math.sin(d.yaw), fz = Math.cos(d.yaw), v = climbing(push, d.yaw, -fx, -fz) * (push.sprint || push.run ? 1.1 : .8), round = push.x * Math.cos(d.yaw) - push.z * Math.sin(d.yaw); d.y ??= Math.max(e.bottom, d.y0); d.offer = 'drop';
+    const e = d.e, k = d.k, r = e.r ?? .035, trunk = r > .09; d.yaw ??= Math.atan2(e.x - d.x0, e.z - d.z0); const fx = Math.sin(d.yaw), fz = Math.cos(d.yaw), round = push.x * Math.cos(d.yaw) - push.z * Math.sin(d.yaw); d.y ??= Math.max(e.bottom, d.y0); d.offer = 'drop';
+    const slide = !!push.crouch && !trunk && d.y > e.bottom, v = slide ? -2.1 : climbing(push, d.yaw, -fx, -fz) * (push.sprint || push.run ? 1.1 : .8) * (trunk ? .7 : 1);
     if (d.t > .15 && push.jump) { leave(c, m, 'air', -fx * 2.6, 2.6, -fz * 2.6); m.yaw = wrap(d.yaw + Math.PI); m.events.push('jump'); return; } if (d.t > .25 && push.action) { leave(c, m, 'air', 0, 0, 0); return; }
-    const was = d.y; if (d.t > .15) { d.y += (d.v = (d.v || 0) + (v - (d.v || 0)) * ease(10, dt)) * dt; if (!v && Math.abs(round) > .5) d.yaw = wrap(d.yaw + round * 1.4 * dt); } d.y = Math.min(d.y, e.y - 1.85 * k); if (d.y <= e.bottom && v < 0) { m.y = e.bottom; leave(c, m, 'ground', 0, 0, 0); return; } d.y = Math.max(d.y, e.bottom);
-    meet(m, d, e.x - fx * .29 * k, d.y, e.z - fz * .29 * k, d.yaw, .22); const high = [1.32, 1.62, .4, .26];
-    const g = grips(c, (i, ahead) => { const s = (i % 2 ? -1 : 1) * (i < 2 ? .035 : .06); return { x: e.x + fz * s - fx * (i < 2 ? .035 : .06), y: d.y + high[i] * k + Math.sign(v) * ahead, z: e.z - fx * s - fz * (i < 2 ? .035 : .06), nx: -fx, nz: -fz }; }, Math.abs(d.y - was), dt, .7); limbs(m, g, smooth(d.t / .25)); d.beat = ((d.beat || 0) + (d.y - was) / 1.04 * 1.83 + 18.3) % 1.83; pose(m, 'climb-pipe', d.beat); m.vx = m.vz = 0; },
+    const was = d.y; if (d.t > .15) { d.y += (d.v = (d.v || 0) + (v - (d.v || 0)) * ease(slide ? 4 : 10, dt)) * dt; if (!v && Math.abs(round) > .5) d.yaw = wrap(d.yaw + round * 1.4 * dt); } d.y = Math.min(d.y, e.y - 1.85 * k); if (d.y <= e.bottom && v < 0) { m.y = e.bottom; leave(c, m, 'ground', 0, 0, 0); return; } d.y = Math.max(d.y, e.bottom);
+    const out = trunk ? r + .15 * k : .29 * k, lx = fz, lz = -fx, on = (a, side, y, lift) => { const nx = -fx * Math.cos(a) + lx * Math.sin(a) * side, nz = -fz * Math.cos(a) + lz * Math.sin(a) * side; return { x: e.x + nx * (r + lift), y, z: e.z + nz * (r + lift), nx, nz }; };
+    meet(m, d, e.x - fx * out, d.y, e.z - fz * out, d.yaw, .22); const high = [1.32, 1.62, .42, .26].map(h => h * k), at = (i, ahead) => on(i < 2 ? (trunk ? 2.15 : 1.5) : (trunk ? 1.35 : 1.3), i % 2 ? -1 : 1, d.y + high[i] + ahead, i < 2 ? .012 : .055);
+    let g; if (slide) { c.grips = null; g = [0, 1, 2, 3].map(i => at(i, 0)); } else g = grips(c, (i, ahead) => at(i, Math.sign(v) * ahead), Math.abs(d.y - was), dt, trunk ? .55 : .7);
+    // the weight goes over to the side that holds, the hips sag while a hand is on its way
+    const moving = i => g[i].u < 1 ? Math.sin(Math.PI * g[i].u) : 0, shift = slide ? 0 : (moving(0) - moving(1)) * -.035; d.lat = (d.lat || 0) + (shift - (d.lat || 0)) * ease(8, dt); m.x += lx * d.lat; m.z += lz * d.lat; m.y -= .025 * Math.max(moving(0), moving(1)) * (trunk ? 1.5 : 1);
+    const w = smooth(d.t / .25), f = i => ({ x: g[i].x, y: g[i].y, z: g[i].z, w, rate: 40 }); m.hand = [{ ...f(0), palm: true }, { ...f(1), palm: true }]; m.foot = [f(2), f(3)];
+    d.beat = ((d.beat || 0) + (d.y - was) / 1.04 * 1.83 + 18.3) % 1.83; pose(m, 'climb-pipe', d.beat); m.vx = m.vz = 0; },
+  /** A weight on a string. Climbing it, the hands go over each other and the feet clamp the rope and push. */
   rope(c, m, d, push, world, dt, t) {
     const e = d.e, k = d.k, long = d.down + .2, g = 9.8 / Math.max(1, long); // a weight on a string, pushed along by the legs
     const far = Math.hypot(d.ax, d.az), room = clamp(1.15 - far / .8, 0, 1), help = (p, w) => p * (p * w >= 0 ? .95 * room : .25); d.wx += (-g * Math.sin(d.ax) + help(push.x, d.wx)) * dt; d.wz += (-g * Math.sin(d.az) + help(push.z, d.wz)) * dt; const f = Math.exp(-(.18 + (far > .75 ? 1.5 : 0)) * dt); d.wx *= f; d.wz *= f; d.ax += d.wx * dt; d.az += d.wz * dt; d.offer = 'drop';
     if (d.t > .2 && (push.jump || push.action)) { const vx = d.wx * long * Math.cos(d.ax), vz = d.wz * long * Math.cos(d.az), up2 = push.jump ? 2.6 : 0; leave(c, m, 'air', vx * 1.15, Math.max(up2, up2 + Math.hypot(vx, vz) * .25), vz * 1.15); if (Math.hypot(vx, vz) > .8) m.yaw = Math.atan2(vx, vz); m.events.push('jump'); return; }
-    const climb = push.run || push.sprint ? 0 : push.up || 0; d.down = clamp(d.down - climb * .8 * dt, .3, e.y - e.bottom - .1);
-    const hx = e.x + Math.sin(d.ax) * d.down, hz = e.z + Math.sin(d.az) * d.down, hy = e.y - Math.cos(Math.hypot(d.ax, d.az)) * d.down, swing = Math.hypot(d.ax, d.az), w = Math.hypot(d.wx, d.wz); d.yaw ??= Math.atan2(e.x - d.x0, e.z - d.z0) || d.yaw0; if (Math.hypot(push.x, push.z) > .3 && swing < .5) { const a = wrap(Math.atan2(push.x, push.z) - d.yaw), b = Math.abs(a) > 1.7 ? wrap(a + Math.PI) : a; d.yaw = wrap(d.yaw + clamp(b, -1.6 * dt, 1.6 * dt)); }
-    const fx = Math.sin(d.yaw), fz = Math.cos(d.yaw), high = HANG * k, lean = Math.asin(clamp((d.ax * fx + d.az * fz) * .9, -.9, .9)), side = Math.asin(clamp((d.ax * fz - d.az * fx) * .9, -.9, .9)); meet(m, d, hx - fx * .14, hy - high, hz - fz * .14, d.yaw, .22); m.tilt = { x: -lean, z: side, high };
-    const phase = Math.atan2(-(d.wx * fx + d.wz * fz) / Math.sqrt(g), d.ax * fx + d.az * fz), big = Math.max(swing, w / Math.sqrt(g)) > .16; const at = i => ({ x: hx + Math.sin(d.ax) * (i ? -.12 : .14), y: hy + (i ? .1 : -.14), z: hz + Math.sin(d.az) * (i ? -.12 : .14), w: smooth(d.t / .2), rate: 40 }); m.hand = [at(0), at(1)]; m.foot = null;
-    pose(m, big ? 'rope-swing' : 'rope-hang', big ? (((1.4 - phase / (2 * Math.PI) * 2) % 2) + 2) % 2 : d.t % 2.96, { half: .16 }); m.vx = d.wx * long; m.vz = d.wz * long; m.ropeEnd = { x: hx, y: hy, z: hz, thing: e }; },
+    const climb = push.run || push.sprint ? 0 : push.up || 0, was = d.down; d.climbed ??= 0; d.down = clamp(d.down - climb * .5 * (1 + .6 * Math.sin(d.climbed / .22 * Math.PI)) * dt, .3, e.y - e.bottom - .1); d.climbed += was - d.down;
+    const swing = Math.hypot(d.ax, d.az), sx = Math.sin(d.ax), sz = Math.sin(d.az), sy = -Math.cos(swing), at = L => ({ x: e.x + sx * L, y: e.y + sy * L, z: e.z + sz * L }), end = at(d.down);
+    d.yaw ??= Math.atan2(e.x - d.x0, e.z - d.z0) || d.yaw0; if (Math.hypot(push.x, push.z) > .3 && swing < .5) { const a = wrap(Math.atan2(push.x, push.z) - d.yaw), b = Math.abs(a) > 1.7 ? wrap(a + Math.PI) : a; d.yaw = wrap(d.yaw + clamp(b, -1.6 * dt, 1.6 * dt)); }
+    const fx = Math.sin(d.yaw), fz = Math.cos(d.yaw), high = HANG * k, lean = Math.asin(clamp((d.ax * fx + d.az * fz) * .9, -.9, .9)), side = Math.asin(clamp((d.ax * fz - d.az * fx) * .9, -.9, .9)); meet(m, d, end.x - fx * .14, end.y - high, end.z - fz * .14, d.yaw, .22); m.tilt = { x: -lean, z: side, high };
+    // how far a hold is from where the climber is: it stays put on the rope while the body goes by, then moves on
+    const hold = (period, lag) => { const n = Math.floor((d.climbed + lag) / period), a = (d.climbed + lag) / period - n; return { rel: (n - 1 + smooth(a / .4)) * period - lag - d.climbed, a: a < .4 ? Math.sin(Math.PI * a / .4) : 0 }; };
+    const rest = smooth(d.t / .2), palm = i => { const h = hold(.44, i * .22), p = at(d.down - h.rel - .22 - (i ? .06 : 0) + (i ? .12 : 0)), s = i ? -1 : 1; return { x: p.x + (fz * s * .022 - fx * h.a * .06) , y: p.y, z: p.z + (-fx * s * .022 - fz * h.a * .06), w: rest, rate: 40, palm: true }; };
+    m.hand = [palm(0), palm(1)];
+    const feet = hold(.44, .1), L = Math.min(e.y - e.bottom + .2, d.down + high - .62 - feet.rel - .22); m.foot = [0, 1].map(i => { const p = at(L + i * .09), s = i ? -1 : 1; return { x: p.x + fz * s * .05 - fx * (.07 + feet.a * .05), y: p.y, z: p.z - fx * s * .05 - fz * (.07 + feet.a * .05), w: rest }; });
+    // upright on the rope whether it hangs or swings: the tilt carries the swing, the feet keep their clamp
+    pose(m, 'rope-hang', d.t % 2.96, { half: .16 }); m.vx = d.wx * long; m.vz = d.wz * long; m.ropeEnd = { ...end, thing: e }; },
   wall(c, m, d, push, world, dt) {
     const e = d.e, k = d.k, yaw = facing(e), left = leftOf(e), fast = push.sprint || push.run ? 1.35 : 1, v = climbing(push, yaw, e.nx, e.nz) * .75 * fast, along = push.x * e.tx + push.z * e.tz, h = Math.abs(along) > .35 ? along * .65 * fast : 0; d.y ??= Math.max(e.bottom, d.y0); d.offer = 'drop';
     if (d.t > .15 && push.jump) { leave(c, m, 'air', e.nx * 2.6, 2.6, e.nz * 2.6); m.yaw = wrap(yaw + Math.PI); m.events.push('jump'); return; } if (d.t > .25 && push.action) { leave(c, m, 'air', e.nx * .5, 0, e.nz * .5); return; }
     const y0 = d.y, s0 = d.s; if (d.t > .15) { d.v = (d.v || 0) + (v - (d.v || 0)) * ease(10, dt); d.h = (d.h || 0) + (h - (d.h || 0)) * ease(10, dt); d.y += d.v * dt; d.s = clamp(d.s + d.h * dt, .3, e.long - .3); } const top = e.y - (e.stand ? 1.6 : 1.95) * k; if (d.y >= top) { d.y = top; if (e.stand && v > 0) { toTop(c, m, d, e); return; } } if (d.y <= e.bottom && v < 0) { m.y = e.bottom; leave(c, m, 'ground', 0, 0, 0); return; } d.y = Math.max(d.y, e.bottom);
     const p = edgeAt(e, d.s, .33 * k, d.y); meet(m, d, p.x, p.y, p.z, yaw, .22); const gone = Math.hypot(d.y - y0, d.s - s0), l = Math.hypot(d.v || 0, d.h || 0) || 1, high = [1.62, 1.62, .36, .36], wide = [.21, -.21, .2, -.2];
-    const g = grips(c, (i, ahead) => { const [s, y] = holdNear(e, d.s + wide[i] * left * k + (d.h || 0) / l * ahead * .7, Math.max(e.bottom + .1, Math.min(e.y - .03, d.y + high[i] * k + (d.v || 0) / l * ahead)), i < 2); return { ...edgeAt(e, s, i < 2 ? .05 : .13, y), nx: e.nx, nz: e.nz }; }, gone, dt, .62); limbs(m, g, smooth(d.t / .25)); d.beat = ((d.beat || 0) + (d.y - y0 + Math.abs(d.s - s0)) / 1.05 * 2.04 + 20.4) % 2.04; pose(m, 'climb-wall', d.beat); m.vx = m.vz = 0; },
+    const g = grips(c, (i, ahead) => { const [s, y] = holdNear(e, d.s + wide[i] * left * k + (d.h || 0) / l * ahead * .7, Math.max(e.bottom + .1, Math.min(e.y - .03, d.y + high[i] * k + (d.v || 0) / l * ahead)), i < 2); return { ...edgeAt(e, s, i < 2 ? .05 : .13, y), nx: e.nx, nz: e.nz }; }, gone, dt, .62); limbs(m, g, smooth(d.t / .25)); m.hand = m.hand.map(h => ({ ...h, palm: true })); d.beat = ((d.beat || 0) + (d.y - y0 + Math.abs(d.s - s0)) / 1.05 * 2.04 + 20.4) % 2.04; pose(m, 'climb-wall', d.beat); m.vx = m.vz = 0; },
   run(c, m, d, push, world, dt, t) {
     const e = d.e, k = d.k, end = d.dir > 0 ? e.long - d.s : d.s, time = 1.15, u = d.t / time, yaw = Math.atan2(e.tx * d.dir, e.tz * d.dir), left = Math.sin(yaw) * -e.nz + Math.cos(yaw) * e.nx > 0; // the wall is on his right when its front looks to his left
     d.offer = 'drop'; if (push.jump && d.t > .1) { leave(c, m, 'air', e.tx * d.dir * d.v * .8 + e.nx * 3, 4.2, e.tz * d.dir * d.v * .8 + e.nz * 3); m.yaw = Math.atan2(m.vx, m.vz); m.events.push('jump'); return; }
     if (u >= 1 || end < .2 || push.action && d.t > .2) { leave(c, m, 'air', e.tx * d.dir * d.v + e.nx * .9, u > .5 ? -.6 : .6, e.tz * d.dir * d.v + e.nz * .9); return; }
-    d.s += d.dir * d.v * dt; const y = Math.min(e.y - 1.9 * k, d.y0 + d.lift + Math.sin(Math.min(1, u * 1.15) * Math.PI * .62) * .95), p = edgeAt(e, d.s, .47 * k, y), w = smooth(d.t / .2); d.out0 ??= toLine(e, d.x0, d.z0).d; m.x = p.x + e.nx * (d.out0 - .47 * k) * (1 - w); m.z = p.z + e.nz * (d.out0 - .47 * k) * (1 - w); m.y = d.y0 + (y - d.y0) * w; m.yaw = wrap(d.yaw0 + wrap(yaw - d.yaw0) * w); m.vx = e.tx * d.dir * d.v; m.vz = e.tz * d.dir * d.v; m.hand = m.foot = null;
-    pose(m, 'wall-run', (d.t * d.v / 3.49 * .71) % .71, { mirror: !left, half: .1 }); },
+    d.s += d.dir * d.v * dt; const y = Math.min(e.y - 1.9 * k, d.y0 + d.lift + Math.sin(Math.min(1, u * 1.15) * Math.PI * .62) * .95), p = edgeAt(e, d.s, .47 * k, y), w = smooth(d.t / .2); d.out0 ??= toLine(e, d.x0, d.z0).d; m.x = p.x + e.nx * (d.out0 - .47 * k) * (1 - w); m.z = p.z + e.nz * (d.out0 - .47 * k) * (1 - w); m.y = d.y0 + (y - d.y0) * w; m.yaw = wrap(d.yaw0 + wrap(yaw - d.yaw0) * w); m.vx = e.tx * d.dir * d.v; m.vz = e.tz * d.dir * d.v;
+    const lean = w * smooth((1 - u) / .25); m.tilt = { x: 0, z: (left ? -.36 : .36) * lean, high: .95 * k }; // the body leans out, the feet go to the wall
+    // real steps: a sole stays where it lands on the wall while the body passes, then swings forward clear of it
+    d.gone = (d.gone || 0) + d.v * dt; const on = (ahead, out, up) => edgeAt(e, d.s + d.dir * ahead * k, out * k, m.y + up * k);
+    m.foot = [0, 1].map(i => { const p = (d.gone / 2.1 + i * .5) % 1, v = p < .4 ? 0 : (p - .4) / .6, lift = Math.sin(Math.PI * v), rel = p < .4 ? .42 - p * 2.1 : -.42 + .84 * smooth(v), wall = (i === 1) === left; // the foot on the wall's side steps a little higher
+      return { ...on(rel, .1 + lift * .12, .2 + (wall ? .18 : 0) + lift * .22), w: lean, sole: { x: e.nx, z: e.nz, w: lean * (1 - lift * .7) } }; });
+    m.hand = [null, null]; m.hand[left ? 1 : 0] = { ...on(.12, .02, 1.12), w: lean, rate: 30, palm: true };
+    pose(m, 'run', (d.gone / 2.1 * .7) % .7, { half: .12 }); },
   slide(c, m, d, push, world, dt, t) {
     const { a, b } = d.e, lx = b[0] - a[0], ly = b[1] - a[1], lz = b[2] - a[2], flat = Math.hypot(lx, lz), long = Math.hypot(flat, ly), yaw = Math.atan2(lx, lz), side = push.x * Math.cos(yaw) - push.z * Math.sin(yaw); d.g ??= clamp(((d.x0 - a[0]) * lx + (d.z0 - a[2]) * lz) / flat, 0, 1); d.off ??= clamp((d.x0 - a[0]) * Math.cos(yaw) - (d.z0 - a[2]) * Math.sin(yaw), -d.e.w / 2 + .3, d.e.w / 2 - .3);
     d.v = clamp(d.v + (9.8 * -ly / long - .9 - d.v * .14) * dt, 1.5, 9); d.g += d.v * dt * flat / long; d.off = clamp(d.off + side * 1.1 * dt, -d.e.w / 2 + .3, d.e.w / 2 - .3); d.offer = null;
     if (push.jump && d.t > .3) { leave(c, m, 'air', lx / flat * d.v, 3.6, lz / flat * d.v); m.events.push('jump'); return; }
     const x = a[0] + lx * d.g / flat + Math.cos(yaw) * d.off, z = a[2] + lz * d.g / flat - Math.sin(yaw) * d.off, y = a[1] + ly * d.g / flat, over = d.g - flat; if (over > .9) { m.x = x; m.z = z; m.y = b[1]; const v = Math.min(d.v, t.run); leave(c, m, 'ground', lx / flat * v, 0, lz / flat * v); return; }
     meet(m, d, x, over > 0 ? b[1] : y, z, yaw, .25); const slope = Math.atan2(-ly, flat); m.tilt = { x: slope * smooth(d.t / .3) * (1 - smooth((over + .5) / .7)), z: 0, high: 0 }; m.vx = lx / flat * d.v; m.vz = lz / flat * d.v; m.hand = m.foot = null; if (over > -.1) { d.out ??= d.t; pose(m, 'slide-exit', (d.t - d.out) * clamp(d.v / 2.6, .8, 2)); } else if (m.real?.m.sl) pose(m, 'sl', d.t % PATHS.sl.T, { half: .2 }), m.tilt.x = slope * smooth(d.t / .3) * clamp(-over / .95, 0, 1); else pose(m, d.t < .5 ? 'slide-start' : 'slide', d.t < .5 ? d.t : d.t % 1.96); },
-  dive(c, m, d, push, world, dt, t) { d.vy -= t.gravity * .8 * dt; const fx = Math.sin(d.yaw0), fz = Math.cos(d.yaw0); m.x += fx * d.v * dt; m.z += fz * d.v * dt; m.y += d.vy * dt; m.vx = fx * d.v; m.vz = fz * d.v; m.vy = d.vy; const w = world.water(m.x, m.z), g = world.ground(m.x, m.z, m.y); m.hand = m.foot = null; const nose = clamp(-Math.atan2(d.vy, d.v) + .2, -.2, 1.5) * smooth(d.t / .35); m.tilt = { x: nose, z: 0, high: 1 }; pose(m, 'flying-forward-super', d.t, { half: .14 });
-    if (w > -Infinity && m.y < w - .5) { m.events.push('splash'); leave(c, m, 'swim', fx * 2, -1.6, fz * 2); m.events.push('splash'); } else if (m.y <= g) { m.y = g; m.hit = -d.vy; leave(c, m, 'ground', 0, 0, 0); m.events.push('land'); } },
+  /** A wind-up (the knees give, the arms go back), both feet push off, then one straight line from hands to toes that follows its own flight
+   *  into the water, glides on and curves up to the surface. */
+  dive(c, m, d, push, world, dt, t) {
+    const fx = Math.sin(d.yaw0), fz = Math.cos(d.yaw0), k = d.k; m.hand = m.foot = m.tilt = null;
+    if (d.t < d.wind) { const u = smooth(d.t / d.wind); m.x += fx * d.go * dt; m.z += fz * d.go * dt; m.shape = d.go ? null : { crouch: u }; pose(m, 'idle', d.t, { half: .1 }); return; }
+    const air = d.t - d.wind, w = world.water(m.x, m.z), hips = .95 * k;
+    if (!d.in) d.vy -= t.gravity * .8 * dt; else { d.v += (1.5 - d.v) * ease(1.8, dt); d.vy += (1.8 - d.vy) * ease(2.3, dt); }
+    m.x += fx * d.v * dt; m.z += fz * d.v * dt; m.y += d.vy * dt; m.vx = fx * d.v; m.vz = fz * d.v; m.vy = d.vy;
+    const g = world.ground(m.x, m.z, m.y), deep = w - (m.y + hips); let along = clamp(Math.PI / 2 - Math.atan2(d.vy, d.v), .2, 2.95);
+    if (d.in && d.vy > 0) along += (Math.PI / 2 - along) * smooth((.9 - deep) / .6);
+    d.pitch = (d.pitch ?? 0) + (along - (d.pitch ?? 0)) * ease(d.in ? 7 : 12, dt) * (d.in ? 1 : smooth(air / .25));
+    m.shape = { crouch: d.go ? 0 : 1 - smooth(air / .22), line: smooth(air / .28), pitch: d.pitch }; pose(m, 'idle', d.t, { half: .1 });
+    if (!d.in && w > -Infinity && m.y + hips + 1.2 * k * Math.cos(d.pitch) < w) { d.in = true; m.events.push('splash'); }
+    if (d.in) { if (m.y < g + .2) { m.y = g + .2; d.vy = Math.max(d.vy, .6); } if (d.vy > 0 && deep < .3 || air > 4) { m.shape = null; leave(c, m, 'swim', fx * d.v, 0, fz * d.v); } }
+    else if (m.y <= g) { m.y = g; m.hit = -d.vy; m.shape = null; leave(c, m, 'ground', 0, 0, 0); m.events.push('land'); } },
   glide(c, m, d, push, world, dt, t) {
     const len = Math.hypot(push.x, push.z); d.v = (d.v ?? Math.max(3, d.speed)) + ((len > .1 ? 7.2 : 5) - (d.v ?? 3)) * ease(1, dt); d.vy = (d.vy ?? m.vy) + (-1.35 - (d.vy ?? m.vy)) * ease(2.4, dt); d.offer = 'drop'; const by = len > .1 ? clamp(wrap(Math.atan2(push.x, push.z) - m.yaw), -1, 1) : 0; d.bank = (d.bank || 0) + (by * .5 - (d.bank || 0)) * ease(3, dt); m.yaw = wrap(m.yaw + d.bank * 2.6 * dt);
     const to = (world.move || ((_, q) => q))({ x: m.x, y: m.y, z: m.z }, { x: Math.sin(m.yaw) * d.v * dt, z: Math.cos(m.yaw) * d.v * dt }); m.x += to.x; m.z += to.z; m.y += d.vy * dt; m.vx = Math.sin(m.yaw) * d.v; m.vz = Math.cos(m.yaw) * d.v; m.vy = d.vy; m.tilt = { x: .12, z: -d.bank, high: 1.9 }; m.hand = m.foot = null; if (m.real) { const s = Math.sin(m.yaw), c = Math.cos(m.yaw), w = smooth(d.t / .25); m.hand = [.21, -.21].map(x => ({ x: m.x + c * x - s * .03, y: m.y + 1.96, z: m.z - s * x - c * .03, w, rate: 40 })); m.tilt.x = .3 * smooth(d.t / .5); pose(m, 'ledge-hang', d.t % 1.83, { half: .16 }); } else pose(m, 'glide', d.t % .75, { half: .16 }); m.wing = true;
@@ -248,22 +281,26 @@ function realReach(c, m, d) {
   m.x = d.x0 + (p.x - d.x0) * w; m.y = d.y0 + (p.y - d.y0) * w; m.z = d.z0 + (p.z - d.z0) * w; m.yaw = wrap(d.yaw0 + wrap(facing(e) - d.yaw0) * w); m.tilt = null; const old = f < (up ? 13 : 9), [q, r] = up ? [9, 13] : [4, 9], [s, t] = up ? [19, 23] : [17, 22];
   m.hand = old && d.held ? d.held.map(h => ({ ...h, w: 1 - win(f, q, r), rate: 60 })) : onEdge(e, d.s, k, 'hi', 0, win(f, s, t)); m.foot = null; pose(m, n, u * R.T, { mirror: flip, half: .07 });
 }
-const OVER = { vt: 1.12, vh: 1.5 }, UPON = .7; // where the middle of the wall, or its edge, was in the recordings (m)
+const OVER = { vt: 1.12, vh: 1.5 }, UPON = .7; // where the middle of the wall, or its edge, was in the recordings (m); a set with other recordings says so itself (over, edge in real.json)
+/** When each hand comes onto the wall and leaves it: the numbers of the recordings, or of the set itself (hands, in its own frames). */
+const HOLD = { vt: [[6847, 6852, 6872, 6876], [6833, 6837, 6849, 6853]], up: [[5894, 5898, 5918, 5923], [5896, 5900, 5904, 5908]] };
+const over = n => PATHS[n].over ?? OVER[n], upon = () => PATHS.up.edge ?? UPON, frame = (R, u) => R.f ? curve(R.f, u) : clamp(u, 0, 1) * (R.Z.length - 1);
+const lean2 = (n, u, at, wide) => { const R = PATHS[n], f = frame(R, u); return (R.hands || HOLD[n]).map((h, i) => h && { ...at((R.apart ?? wide) * (i ? -1 : 1)), w: win(f, h[0], h[1]) * (1 - win(f, h[2], h[3])), rate: 40 }); };
 const overName = (speed, h) => speed > 4.8 && h < 1.02 ? 'vh' : 'vt';
-function realNear(o, m) { const e = o.thing, S = m.real.s, n = overName(m.speed, e.y - m.y); return o.act === 'hop' ? (UPON - PATHS.up.Z[0] * S) + .04 : (OVER[n] - PATHS[n].Z[0] * S) - e.thick / 2 + .04; }
+function realNear(o, m) { const e = o.thing, S = m.real.s, n = overName(m.speed, e.y - m.y); return o.act === 'hop' ? (upon() - PATHS.up.Z[0] * S) + .04 : (over(n) - PATHS[n].Z[0] * S) - e.thick / 2 + .04; }
 function realOver(c, m, d, push, world, dt, t) {
-  const e = d.e, S = m.real.s * d.k, n = d.name ??= overName(d.speed, e.y - m.y), R = PATHS[n], low = n === 'vh', rate = low ? clamp(d.speed / 4.4, .9, 1.45) : clamp(d.speed / 2.1, 1.2, 1.7), u = d.t * rate / R.T, z = curve(R.Z, u) * S, half = e.thick / 2, out = OVER[n] * d.k - z - half;
-  if (d.mx === undefined) { d.y0 = m.y; const p = edgeAt(e, d.s, OVER[n] * d.k - R.Z.at(-1) * S - half, 0); d.y1 = world.ground(p.x, p.z, e.y - .3); if (d.y1 < e.y - 1.7) d.y1 = null; } d.s = clamp(d.s + d.side * .7 * dt, .2, e.long - .2);
+  const e = d.e, S = m.real.s * d.k, n = d.name ??= overName(d.speed, e.y - m.y), R = PATHS[n], low = n === 'vh', rate = low ? clamp(d.speed / 4.4, .9, 1.45) : clamp(d.speed / 2.1, 1.2, 1.7), u = d.t * rate / R.T, z = curve(R.Z, u) * S, half = e.thick / 2, out = over(n) * d.k - z - half;
+  if (d.mx === undefined) { d.y0 = m.y; const p = edgeAt(e, d.s, over(n) * d.k - R.Z.at(-1) * S - half, 0); d.y1 = world.ground(p.x, p.z, e.y - .3); if (d.y1 < e.y - 1.7) d.y1 = null; } d.s = clamp(d.s + d.side * .7 * dt, .2, e.long - .2);
   const y1 = d.y1 ?? e.y - .5, h = e.y - d.y0, y = low ? d.y0 + (y1 - d.y0) * smooth((u - .45) / .5) + Math.max(0, h - .7 * d.k) * 4 * u * (1 - u) : u < .5 ? d.y0 + h * curve(R.Y, u) : y1 + (e.y - y1) * curve(R.Y, u), p = edgeAt(e, d.s, out, y);
   const v = low ? d.speed : Math.max(2.4, d.speed * .85); meet(m, d, p.x, p.y, p.z, facing(e), .16); m.vx = -e.nx * v; m.vz = -e.nz * v;
-  if (low) m.hand = null; else { const l = leftOf(e), f = curve(R.f, u), at = (g) => edgeAt(e, d.s + g * l * d.k, -half, e.y + .05); m.hand = [{ ...at(.2), w: smooth((f - 6847) / 5) * (1 - smooth((f - 6872) / 4)), rate: 40 }, { ...at(-.2), w: smooth((f - 6833) / 4) * (1 - smooth((f - 6849) / 4)), rate: 40 }]; } m.foot = null; pose(m, n, Math.min(u, 1) * R.T, { half: .1 });
+  if (low) m.hand = null; else { const l = leftOf(e); m.hand = lean2('vt', u, g => edgeAt(e, d.s + g * l * d.k, -half, e.y + .05), .2); } m.foot = null; pose(m, n, Math.min(u, 1) * R.T, { half: .1 });
   if (u >= 1 || d.y1 === null && u > .72) { const go = Math.hypot(push.x, push.z) > .1; if (d.y1 !== null) m.y = d.y1; leave(c, m, d.y1 === null ? 'air' : 'ground', -e.nx * (go ? v : 1.2), 0, -e.nz * (go ? v : 1.2)); m.events.push('over'); }
 }
 function realUp(c, m, d, push, t) {
   const e = d.e, S = m.real.s * d.k, R = PATHS.up, rate = clamp(d.speed / 1.6, 1.25, 1.75), u = d.t * rate / R.T, go = Math.hypot(push.x, push.z) > .1; if (d.mx === undefined) d.y0 = m.y;
-  const f = curve(R.f, u), p = edgeAt(e, d.s, UPON * d.k - curve(R.Z, u) * S, d.y0 + (e.y - d.y0) * curve(R.Y, u)); meet(m, d, p.x, p.y, p.z, facing(e), .16); m.vx = -e.nx * 1.4; m.vz = -e.nz * 1.4;
-  const l = leftOf(e), at = (g) => edgeAt(e, d.s + g * l * d.k, -.1, e.y + .05); m.hand = [{ ...at(.22), w: smooth((f - 5894) / 4) * (1 - smooth((f - 5918) / 5)), rate: 40 }, { ...at(-.22), w: smooth((f - 5896) / 4) * (1 - smooth((f - 5904) / 4)), rate: 40 }]; m.foot = null; pose(m, 'up', Math.min(u, 1) * R.T, { half: .1 });
-  if (u >= 1 || go && f > 5927) { const v = go ? 1.5 : 0; m.y = e.y; leave(c, m, 'ground', -e.nx * v, 0, -e.nz * v); }
+  const f = frame(R, u), p = edgeAt(e, d.s, upon() * d.k - curve(R.Z, u) * S, d.y0 + (e.y - d.y0) * curve(R.Y, u)); meet(m, d, p.x, p.y, p.z, facing(e), .16); m.vx = -e.nx * 1.4; m.vz = -e.nz * 1.4;
+  const l = leftOf(e); m.hand = lean2('up', u, g => edgeAt(e, d.s + g * l * d.k, -.1, e.y + .05), .22); m.foot = null; pose(m, 'up', Math.min(u, 1) * R.T, { half: .1 });
+  if (u >= 1 || go && f > (R.done ?? 5927)) { const v = go ? 1.5 : 0; m.y = e.y; leave(c, m, 'ground', -e.nx * v, 0, -e.nz * v); }
 }
 const hopTo = (m, d, e, u, h) => { const out = HOP.edge * d.k - curve(HOP.z, u) * d.k, p = edgeAt(e, d.s, out, d.y0 + h * curve(HOP.y, u)); if (d.mx === undefined) d.y0 = m.y; meet(m, d, p.x, p.y, p.z, facing(e), .16); m.vx = -e.nx * 2.4; m.vz = -e.nz * 2.4; };
 const hopHands = (m, d, e, u) => { const w = smooth((u - .14) / .12) * (1 - smooth((u - .55) / .12)), l = leftOf(e); m.hand = [{ ...edgeAt(e, d.s + .3 * l * d.k, -.08, e.y + .05), w, rate: 60 }, null]; m.foot = null; };

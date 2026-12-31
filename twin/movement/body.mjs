@@ -4,6 +4,7 @@
 // the body has covered, a turn by how far it has turned, a stop by the way still to go. So no sole has to slide.
 import { AT, COUNT, FINGER, PARENT, UPPER } from './bones.mjs';
 import { JUMPS } from './real.mjs';
+import { applyShape } from './shapes.mjs';
 import { AT as FL } from './bones.mjs';
 const FLESH = []; for (const [n, r] of Object.entries({ Hips: .12, Spine: .11, Spine1: .12, Spine2: .12, Neck: .08, Head: .1, LeftUpLeg: .1, RightUpLeg: .1, LeftLeg: .06, RightLeg: .06, LeftFoot: .07, RightFoot: .07, LeftToeBase: .025, RightToeBase: .025, LeftArm: .06, RightArm: .06, LeftForeArm: .05, RightForeArm: .05, LeftHand: .03, RightHand: .03 })) FLESH[FL[n]] = r;
 import { clamp, ease, qaxis, qexp, qfrom, qlerp, qlog, qmul, qmuli, qrot, smooth, wrap } from './maths.mjs';
@@ -12,6 +13,11 @@ import { TABLE, wayToStop } from './table.mjs';
 
 const { Hips, Spine, Spine1, Spine2, Neck, Head } = AT;
 const LEGS = [['LeftUpLeg', 'LeftLeg', 'LeftFoot', 'LeftToeBase'], ['RightUpLeg', 'RightLeg', 'RightFoot', 'RightToeBase']].map(l => l.map(n => AT[n]));
+/** A point of the world seen from the body, also when the whole body is tilted about a height (person.mjs stand). */
+function local(h, m, sin, cos) { if (h.body) return [h.x, h.y, h.z]; const ox = h.x - m.x, oz = h.z - m.z; let x = ox * cos - oz * sin, y = h.y - m.y, z = ox * sin + oz * cos; const t = m.tilt; if (t) { const H = t.high || 0, cx = Math.cos(t.x), sx = Math.sin(t.x), cz = Math.cos(t.z), sz = Math.sin(t.z), v = y - H, a = v * cx + z * sx; z = z * cx - v * sx; y = -x * sz + a * cz + H; x = x * cz + a * sz; } return [x, y, z]; }
+/** Turns a foot so that its sole lies on a surface: h.sole = { x, y, z (the surface's normal in the world), w }. */
+function stick(D, h, m, sin, cos, [, , foot, toe]) { const at = local(h, m, sin, cos), to = local({ x: h.x + h.sole.x, y: h.y + (h.sole.y || 0), z: h.z + h.sole.z }, m, sin, cos), [nx, ny, nz] = to.map((v, i) => v - at[i]), l = Math.hypot(nz, -nx) || 1; qaxis(q, 0, nz / l, 0, -nx / l, Math.acos(clamp(ny, -1, 1))); for (const b of [foot, toe]) qlerp(D, b * 4, D, b * 4, q, 0, h.sole.w); }
+const MID = [AT.LeftHandMiddle1, AT.RightHandMiddle1];
 const ARMS = [['LeftArm', 'LeftForeArm', 'LeftHand'], ['RightArm', 'RightForeArm', 'RightHand']].map(l => l.map(n => AT[n]));
 const GAITS = ['stroll', 'walk', 'jog', 'run'];
 /** Which walk belongs to a speed. Each is worn alone; between two speeds the one you are in is kept a little longer. */
@@ -127,6 +133,7 @@ export class Body {
     this.lvx = m.vx * cos - m.vz * sin; this.lvz = m.vx * sin + m.vz * cos; // the way it goes, seen from the body
     this.facing = m.facing; this.balance = m.balance; this.choose(m, dt); this.advance(m, dt); const c = this.now; if (!c) return;
     c.sample(this.time, D, H, this.mirror); const leap = !c.real && this.state === 'jumpStart' || this.state === 'jumpAir' || !c.real && this.state === 'landing', high = leap && m.mode === 'air' ? this.t.jumpLegs * clamp(((m.y - (env.ground ? env.ground(m.x, m.z, m.y) : 0)) / s - .12) / .4, 0, 1) : 0; if (leap) this.wings(D, high); if (c.loop && this.state === 'idle') this.idleAt = this.time;
+    if (this.shaped && !m.shape) this.changed = true; this.shaped = !!m.shape; // a written pose that ends fades out like a move that changes
     if (this.changed) { // whatever the new move shows differently from the old one, and how that was moving, is taken along and fades
       this.changed = false; if (!this.fresh) { const e = this.lastDt || 1 / 60; c.sample(this.time + 1 / 60, this.next ??= new Float32Array(COUNT * 4), this.nextH ??= new Float32Array(3), this.mirror); if (leap) this.wings(this.next, high);
         for (let b = 0; b < COUNT; b++) { const i = b * 4, j = b * 3; qmuli(q, 0, this.out, i, D, i); qlog(this.gap, j, q, 0); qmuli(q, 0, this.out, i, this.old, i); qlog(v, 0, q, 0); qmuli(q, 4, this.next, i, D, i); qlog(v, 3, q, 4); for (let k = 0; k < 3; k++) this.gapV[j + k] = clamp(v[k] / e - v[3 + k] * 60, -14, 14); }
@@ -135,6 +142,7 @@ export class Body {
     this.old.set(this.out); this.oldH.set(this.shownH);
     for (let b = 0; b < COUNT; b++) { const j = b * 3, i = b * 4; if (this.gap[j] || this.gap[j + 1] || this.gap[j + 2] || this.gapV[j]) { settle(this.gap, this.gapV, j, this.half, dt); settle(this.gap, this.gapV, j + 1, this.half, dt); settle(this.gap, this.gapV, j + 2, this.half, dt); if (Math.abs(this.gap[j]) + Math.abs(this.gap[j + 1]) + Math.abs(this.gap[j + 2]) < 1e-4) this.gap.fill(0, j, j + 3); qexp(q, 0, this.gap[j], this.gap[j + 1], this.gap[j + 2]); qmul(q, 4, q, 0, D, i); D[i] = q[4]; D[i + 1] = q[5]; D[i + 2] = q[6]; D[i + 3] = q[7]; } }
     for (let k = 0; k < 3; k++) { settle(this.gapH, this.gapHV, k, this.half, dt); H[k] += this.gapH[k]; }
+    if (m.shape) applyShape(D, H, m.shape);
     this.out.set(D); this.shownH.set(H); this.fresh = false; this.lastDt = dt;
     this.overlay(dt); if (detail < 2) this.bend(m, dt, sin, cos);
     // the height the body shows: steps and kerbs are taken by the legs, not by the whole body in one jerk
@@ -215,8 +223,8 @@ export class Body {
   /** Hands that take hold: of a rail, a ledge, a rope. Feet too, while climbing. */
   touch(m, dt, env, sin, cos) {
     const rig = this.rig, D = this.D; let any = false; for (let k = 0; k < 2; k++) { const h = (env.hand ?? m.hand)?.[k]; this.handW[k] += ((h ? h.w ?? 1 : 0) - this.handW[k]) * ease(h?.rate ?? 12, dt); if (h) this.hands[k] = h; any ||= this.handW[k] > .01; } if (any) {
-      rig.solve(D, rig.P[0], rig.P[1], rig.P[2]); for (let k = 0; k < 2; k++) { const w = this.handW[k], h = this.hands[k]; if (w <= .01 || !h) continue; const [a, b, c] = ARMS[k], ox = h.x - m.x, oy = h.y - m.y, oz = h.z - m.z, x = ox * cos - oz * sin, z = ox * sin + oz * cos, P = rig.P, i = c * 3; reach(rig, D, a, b, c, P[i] + (x - P[i]) * w, P[i + 1] + (oy - P[i + 1]) * w, P[i + 2] + (z - P[i + 2]) * w, k ? -.3 : .3, -.8, -.5); } }
-    const foot = env.foot ?? m.foot; if (foot) { rig.solve(D, rig.P[0], rig.P[1], rig.P[2]); for (let k = 0; k < 2; k++) { const h = foot[k]; if (!h) continue; const w = h.w ?? 1, [u, l, a] = LEGS[k], ox = h.x - m.x, oy = h.y - m.y, oz = h.z - m.z, x = ox * cos - oz * sin, z = ox * sin + oz * cos, P = rig.P, i = a * 3; reach(rig, D, u, l, a, P[i] + (x - P[i]) * w, P[i + 1] + (oy - P[i + 1]) * w, P[i + 2] + (z - P[i + 2]) * w, k ? -.2 : .2, 0, 1); } }
+      rig.solve(D, rig.P[0], rig.P[1], rig.P[2]); for (let k = 0; k < 2; k++) { const w = this.handW[k], h = this.hands[k]; if (w <= .01 || !h) continue; const [a, b, c] = ARMS[k], P = rig.P, i = c * 3, M = MID[k] * 3; let [x, y, z] = local(h, m, sin, cos); if (h.palm) { x -= (P[M] - P[i]) / 2; y -= (P[M + 1] - P[i + 1]) / 2; z -= (P[M + 2] - P[i + 2]) / 2; } /* the palm, not the wrist, goes there */ reach(rig, D, a, b, c, P[i] + (x - P[i]) * w, P[i + 1] + (y - P[i + 1]) * w, P[i + 2] + (z - P[i + 2]) * w, k ? -.3 : .3, -.8, -.5); } }
+    const foot = env.foot ?? m.foot; if (foot) { rig.solve(D, rig.P[0], rig.P[1], rig.P[2]); for (let k = 0; k < 2; k++) { const h = foot[k]; if (!h) continue; const w = h.w ?? 1, [u, l, a] = LEGS[k], [x, y, z] = local(h, m, sin, cos), P = rig.P, i = a * 3; reach(rig, D, u, l, a, P[i] + (x - P[i]) * w, P[i + 1] + (y - P[i + 1]) * w, P[i + 2] + (z - P[i + 2]) * w, k ? -.2 : .2, 0, 1); if (h.sole) stick(D, h, m, sin, cos, LEGS[k]); } }
   }
   /** Head: someone or something to look at, else now and then a glance of its own. */
   gaze(m, dt, env, sin, cos) {
