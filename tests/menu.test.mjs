@@ -37,7 +37,7 @@ test('the pictures of the menu are there and stay small', () => {
 });
 test('the menu is its own and shared: no page code, no library, one fingerprint for both games', () => {
   const {files, sha256} = JSON.parse(read('twin/menu/fingerprint.json')), all = files.map(f => read('twin/menu/' + f)).join('\n'); assert.doesNotMatch(all, /from '(?!\.\/)/, 'imports only its own files'); assert.doesNotMatch(all, /https?:\/\/(?!www\.w3\.org)/, 'loads nothing from elsewhere');
-  assert.equal(createHash('sha256').update(all).digest('hex'), sha256, 'the menu is written in Lemuria Worlds and copied here: node app/scripts/menu-fingerprint.mjs <path to this repository>'); assert.deepEqual(files, ['icons.mjs', 'geometry.mjs', 'keys.mjs', 'worlds.mjs', 'shared.mjs', 'credits.mjs', 'thumbs.mjs', 'menu.mjs', 'menu.css']);
+  assert.equal(createHash('sha256').update(all).digest('hex'), sha256, 'the menu is written in Lemuria Worlds and copied here: node app/scripts/menu-fingerprint.mjs <path to this repository>'); assert.deepEqual(files, ['icons.mjs', 'geometry.mjs', 'keys.mjs', 'worlds.mjs', 'shared.mjs', 'doors.mjs', 'credits.mjs', 'thumbs.mjs', 'menu.mjs', 'menu.css']);
 });
 test('one interface: the menu is all there is, no old panel, bar, drawer or button is left', () => {
   assert.doesNotMatch(page, /menu-new|get\('menu'\)/); for (const id of ['top', 'scen', 'pcard', 'notice', 'right', 'bottom', 'mini', 'hud', 'here', 'prompt', 'floor', 'found', 'loading', 'jumpb', 'm-walk', 'm-fly', 'shot', 'layers', 'credit', 'fade']) assert.doesNotMatch(page, new RegExp(`id="${id}"|\\$\\('${id}'\\)`), id); assert.equal([...page.matchAll(/import\('\.\/menu-map\.mjs'\)/g)].length, 1); assert.doesNotMatch(page, /^import .*menu-(map|stage|layers)/m);
