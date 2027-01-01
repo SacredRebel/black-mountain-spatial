@@ -22,21 +22,23 @@ try{
  await context.route(WORLDS+'/harness', route=>route.fulfill({contentType:'text/html', body:`<!doctype html><body style="margin:0"><iframe id="m" src="${MAP}/twin/" style="border:0;width:100vw;height:100vh"></iframe><script>
    window.got=[]; addEventListener('message',e=>{ if(e.origin!=='${MAP}'||e.data?.type!=='lemuria:open')return; window.got.push(e.data); e.source.postMessage({type:'lemuria:open-ack',path:e.data.path},e.origin); });</script>`}));
  await context.addInitScript(()=>{ window.__opened=[]; window.open=(u,t)=>{ window.__opened.push([String(u),t]); return null; }; });
- const page=await context.newPage(); page.on('pageerror',e=>errors.push(e.message));
+ const page=await context.newPage(); page.on('pageerror',e=>errors.push(e.message)); /* looked at by the clock, not by drawn pictures: a slow machine may draw none for half a minute after the land has come */ { const wait=page.waitForFunction.bind(page); page.waitForFunction=(f,v,o)=>wait(f,v,{polling:100,...o}); }
  const ready=async(f)=>{ await f.waitForFunction(()=>!!window.__twin,null,{timeout:120000}); await f.evaluate(()=>window.__twin.conceptsReady); await f.waitForFunction(()=>window.__twin.portals.length===5&&window.__twin.collection.length>0,null,{timeout:120000}); };
  try{
   // 1. alone: the portals, the card, the fade and the same-tab link
   await page.goto(MAP+'/twin/'); await ready(page); await ui.ready(page);
   await ui.show(page,'worlds'); const doors=await ui.rows(page); for (const id of await page.evaluate(()=>window.__twin.portals.map(p=>p.id))) assert.ok(doors.some(r=>r.id===id),id); await ui.show(page,'worlds',null,'skysea'); await page.waitForFunction(()=>{ const m=window.__twin.menu.menu; return m.chosen==='skysea'&&/Skysea/.test(m.root.querySelector('main [aria-selected="true"]')?.textContent||''); },null,{timeout:30000}); await page.waitForTimeout(2200); await shot(page,'m3-portal-card.png');
   await page.evaluate(()=>{ const m=window.__twin.menu.menu; [...m.root.querySelectorAll('#detail .btn, #foot [data-enter]')][0].click(); }); await page.waitForFunction(()=>window.__twin.menu.menu.root.querySelector('.gate p'),null,{timeout:60000,polling:50}); assert.match(await ui.text(page,'.gate p'),/Skysea/); await page.waitForFunction(()=>window.__opened.length>0,null,{timeout:60000});
-  let [url,target]=await page.evaluate(()=>window.__opened.at(-1)); assert.equal(url,WORLDS_SKYSEA()); assert.equal(target,'_top');
+  let [url,target]=await page.evaluate(()=>window.__opened.at(-1)); assert.equal(url.replace(/&set=[\w-]+$/,''),WORLDS_SKYSEA()); /* set: what the player chose, once there is something to carry along */ assert.equal(target,'_top');
   function WORLDS_SKYSEA(){ return 'https://worlds.lemuria.life/worlds/skysea?from=black-mountain&portal=skysea'; }
   // 2. walking through an arch takes you in
   await page.reload(); await ready(page);
   await page.evaluate(()=>{ const t=window.__twin, p=t.portals.find(q=>q.id==='sanctuary'), a=p.heading*Math.PI/180; t.startWalk(p.x-Math.sin(a)*3,p.y-Math.cos(a)*3,p.heading); });
   await page.waitForTimeout(800); await shot(page,'m3-portal-near.png');
-  await page.evaluate(()=>{ const t=window.__twin, p=t.portals.find(q=>q.id==='sanctuary'), a=p.heading*Math.PI/180, w=t.walkPos; w.x=p.x+Math.sin(a)*.6; w.y=p.y+Math.cos(a)*.6; });
-  await page.waitForFunction(()=>window.__opened.some(([u])=>/\/sanctuary\?from=black-mountain&portal=sanctuary$/.test(u)),null,{timeout:60000});
+  // The map counts a step from one picture to the next. Where none was drawn before the arch yet, the step is no walk through: back in front, and once more.
+  for (let n=0;;n++){ await page.evaluate(()=>{ const t=window.__twin, p=t.portals.find(q=>q.id==='sanctuary'), a=p.heading*Math.PI/180, w=t.walkPos; w.x=p.x+Math.sin(a)*.6; w.y=p.y+Math.cos(a)*.6; });
+   try{ await page.waitForFunction(()=>window.__opened.length||window.__twin.menu.menu.root.querySelector('.gate'),null,{timeout:15000}); break; }catch(e){ if (n===4) throw e; await page.evaluate(()=>{ const t=window.__twin, p=t.portals.find(q=>q.id==='sanctuary'), a=p.heading*Math.PI/180; t.startWalk(p.x-Math.sin(a)*3,p.y-Math.cos(a)*3,p.heading); }); await page.waitForTimeout(3000); } }
+  await page.waitForFunction(()=>window.__opened.some(([u])=>/\/sanctuary\?from=black-mountain&portal=sanctuary(&set=[\w-]+)?$/.test(u)),null,{timeout:60000});
   // 3. coming back: out of the same arch, facing out
   await page.goto(MAP+'/twin/?portal=sanctuary'); await ready(page); await page.waitForFunction(()=>window.__twinArrival?.portal==='sanctuary',null,{timeout:60000});
   const back=await page.evaluate(()=>{ const t=window.__twin, p=t.portals.find(q=>q.id==='sanctuary'); return {mode:t.mode, d:Math.hypot(t.walkPos.x-p.x,t.walkPos.y-p.y), along:(t.walkPos.x-p.x)*Math.sin(p.heading*Math.PI/180)+(t.walkPos.y-p.y)*Math.cos(p.heading*Math.PI/180)}; });
