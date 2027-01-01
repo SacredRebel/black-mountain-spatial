@@ -1,8 +1,7 @@
-// The recorded moves that Paul chose by eye on 28 December 2026: the standard of everybody who walks on the kit. They stand in for the
+// The recorded moves of everybody who walks on the kit, all made from free recordings and free tools (assets/source/moves-2026-12-28/README-free.md). They stand in for the
 // library's own by name, so whoever asks for a walk gets the chosen one. The earlier slide and ladder stay. (`classic` bodies keep the library's: person.mjs.)
-// There are two sets with the same names: the chosen one, and one made only from free recordings and free tools, to compare
-// (assets/source/moves-free-2026-12-29/README.md). STANDARD is the one place that says which of them the game plays.
-export const STANDARD = 'chosen', SETS = ['chosen', 'free'];
+// A second set can stand beside them to compare; this checkout holds one.
+export const STANDARD = 'chosen', SETS = ['chosen'];
 /** The set that is worn now; turn counts the changes, so that a body notices one (useSet in moves.mjs). */
 export const SET = { now: STANDARD, turn: 0 };
 /** The activities and ways of moving that the sets do not share; every other one is free already. */
@@ -17,8 +16,7 @@ export const FIRST = ['laf-b', 'rb', 'sa', 'jr', 'jg', 'jh', 'jb', 'js', 'jm', '
 export const JUMPS = { run: ['jr', 'jg'], sprint: ['jh'], still: ['jb', 'js'], land: ['jm', 'jl'] };
 /** From where to where a jump is off the ground (s). */
 export const AIR = {
-  chosen: { jr: [1 / 30, .5], jg: [1 / 30, 14 / 30], jh: [2 / 30, 19 / 30], jb: [.1, 19 / 30], js: [.1, .5] },
-  free: { jr: [1 / 30, .5], jg: [1 / 30, .5], jh: [2 / 30, 17 / 30], jb: [4 / 30, 20 / 30], js: [.1, 20 / 30] },
+  chosen: { jr: [1 / 30, .5], jg: [1 / 30, .5], jh: [2 / 30, 17 / 30], jb: [4 / 30, 20 / 30], js: [.1, 20 / 30] },
 };
 /** Rolling and going over the hands: the whole body touches the ground, not only the soles. */
 export const LOW = ['rl', 'ninja-cartwheel'];
