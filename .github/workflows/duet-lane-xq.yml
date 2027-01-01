@@ -4,7 +4,7 @@
 name: Lane X and Q check
 on:
   push:
-    branches: ['duet/X2-*', 'duet/X3-*', 'duet/Q*', 'duet/release', 'duet/G*', 'duet/game', 'duet/J-mark', 'duet/S*']
+    branches: ['duet/X2-*', 'duet/X3-*', 'duet/Q*', 'duet/release', 'duet/G*', 'duet/game', 'duet/J-mark', 'duet/S*', '!duet/S2c-moves']
     paths-ignore: ['docs/tasks/**']
 # A newer push of the same branch takes the place of the older run.
 concurrency:

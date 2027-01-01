@@ -191,7 +191,7 @@ import {corners} from './menu/geometry.mjs';
 import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 import {chosenCharacter,characterHash,visitorLook,visitorModel,buildVisitor,poseVisitor} from './visitor.mjs';
 import {ease,gait,stride,walk,wrap} from './walk-motion.mjs';
-import {OLD as OLD_WALKER,activity,asMade,createWalker} from './walk-kit.mjs';
+import {OLD as OLD_WALKER,activity,createWalker} from './walk-kit.mjs';
 import {shaping} from './solid.mjs';
 import {flights, floorEdges, doorways, riser} from './flights.mjs';
 import {pathLine, shrubsBeside, HALF} from './door-paths.mjs';
@@ -1426,7 +1426,7 @@ function stepWalk(dt){
     if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } }   // leaving free fly sets you down under it
   const flying=rig.mode==='fly' && !inside && !study, f=flying?0:a.move.y, s_=flying?0:a.move.x, outdoors=mode==='walk' && !inside && !study;
   if (a.use && !flying){ if (nearDoor) (typeof walkIn==='function'?walkIn:enterBuilding)(nearDoor); else if (inside) exitBuilding(); else if (horses?.near) horses.ride(); }
-  const ways={run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, on=walker && !study && (!asMade() || activity.now);
+  const ways={run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, on=walker && !study && !walker.made;
   walker?.meet(walkPos.x,walkPos.y,face);
   const res=on ? {speed:1, landed:0, events:[]} : stepMover(body, {amount:flying?0:a.amount, run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, dt);
   if (!on) feel(rig, res.events, still);

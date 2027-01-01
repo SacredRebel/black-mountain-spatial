@@ -28,6 +28,8 @@ export function createWalker(land) {
   let gone = false; const m = createMover(), w = {
     mover: m, dt: 1 / 60, get x() { return m.x; }, get y() { return -m.z; }, get z() { return m.y; }, get face() { return wrap(m.yaw - HALF); }, get air() { return m.mode === 'air'; }, /** how high the eyes ride, without the jerk of a step */ eye: 0,
     get state() { return m.dash > 0 ? 'dash' : m.mode === 'air' ? (m.jumps === 2 && m.vy > 0 ? 'double' : m.vy > 0 ? 'jump' : 'fall') : m.crouch ? 'crouch' : !m.want ? 'idle' : m.want > (TABLE.run + TABLE.sprint) / 2 ? 'sprint' : m.want > (TABLE.walk + TABLE.run) / 2 ? 'run' : 'walk'; },
+    /** The visitor goes with the map's first steps now ("As this world was made"); an activity is always the kit's. */
+    get made() { return asMade() && !doing; },
     /** Set down somewhere: standing still. */
     put(x, y, face) { place(m, x, land.height(x, y), -y, face + HALF); w.eye = m.y; gone = false; },
     /** Somewhere else from now on, nobody knows where yet: the next meet() sets the walker down there. */
