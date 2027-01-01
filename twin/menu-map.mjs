@@ -305,8 +305,8 @@ export async function openMenu(){
       for (const el of game.fingers || []) c.thumb(el, el.dataset.thumb); if (menu.part !== 'circle') menu.draw(); },
     /** The first picture of the land is drawn. */
     ready(){ menu.busy(''); const f = wanted; wanted = null; if (menu.part === 'circle' && !f) menu.draw(); f?.(); void Promise.resolve(api.there).then(() => landed?.()); },
-    /** Straight onto the land, without the start; read again (F5), you are where you were. */
-    walking, land(){ if (menu.part === 'circle') begin(!api.again); }, again:performance.getEntriesByType('navigation')[0]?.type === 'reload', there:null, toWorld:href => { const to = withComfort(href, set); return to === href && !/^https?:/.test(to) ? to : carry(to); },
+    /** Straight onto the land, without the start: at the arch or place that was asked for. With neither (Lemuria Worlds says "Go back to where you were"), and read again (F5), you are where you were; the first time that is the arrival. */
+    walking, land(){ if (menu.part === 'circle') begin(!api.again && /[?&](portal|place)=/.test(location.search)); }, again:performance.getEntriesByType('navigation')[0]?.type === 'reload', there:null, toWorld:href => { const to = withComfort(href, set); return to === href && !/^https?:/.test(to) ? to : carry(to); },
     /** Once a frame. true: what is on the screen needs no picture of the land. */
     covers(now, dt){ const p = menu.part, open = menu.open; if (!open){ if (p === 'hud'){ arriving(now); drawMini(now); } menu.tick(now); if (p === 'hud'){ prompting(); tidy(now); } return false; } menu.tick(now); if (p === 'map') return false; if (!c.opened) return false;
       if (p === 'journey' || p === 'worlds') return true; if (p === 'circle' && !menu.begun) return !bare && !!c.arrived;
