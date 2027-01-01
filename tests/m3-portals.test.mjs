@@ -2,9 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {checkPortals, before, crossed} from '../twin/portals.mjs';
+import {checkPortals, named, before, crossed} from '../twin/portals.mjs';
 import {openMessage, framingWorlds, handOff, OPEN} from '../twin/handoff.mjs';
-const doc = JSON.parse(fs.readFileSync(new URL('../twin/data/portals.v1.json', import.meta.url), 'utf8'));
+const doc = named(JSON.parse(fs.readFileSync(new URL('../twin/data/portals.v1.json', import.meta.url), 'utf8')));
 const T = JSON.parse(fs.readFileSync(new URL('../twin/data/twin.json', import.meta.url), 'utf8'));
 const {placements} = JSON.parse(fs.readFileSync(new URL('../twin/data/placements.json', import.meta.url), 'utf8'));
 test('the portal file is valid and names the five worlds of the task', () => {

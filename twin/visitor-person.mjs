@@ -2,9 +2,11 @@
 // into this repo: they come from Lemuria Worlds, or from the pinned public source, and are used only when their SHA-256 matches.
 // The dye masks and the shader follow lemuria-worlds app/src/avatar-pack/dye.ts. Nothing about the visitor is sent.
 // The two linen looks are built by Lemuria Worlds from the same bodies and come only from there.
+import { worldsFile } from './worlds-transition.mjs';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OLD, livePerson } from './walk-kit.mjs';
 
-const MODELS = ['https://lemuria-worlds.vercel.app/assets/avatars/', 'https://raw.githubusercontent.com/927tanmay/react-ai-voice-avatar/fc1398c2f8ba600c3676a5277684ed4f3e2731d7/assets/avatars/'];
+const MODELS = [worldsFile('https://lemuria-worlds.vercel.app/assets/avatars/'), 'https://raw.githubusercontent.com/927tanmay/react-ai-voice-avatar/fc1398c2f8ba600c3676a5277684ed4f3e2731d7/assets/avatars/'];
 const MASKS = 'https://raw.githubusercontent.com/SacredRebel/playground-app/a269c1f2eba7dddee81b5bb27b1f59382cf965eb/src/character/masks/';
 const SHA = {
   aarav: 'ebe6b1596256f314d1356cfc2f42d28203b5bf1864d0bf139845cb9d13ee6500', ananya: 'da87409e17292434ce468113888e40e1ce2259ccfe27214a775f8b1cd58066dd',
@@ -79,8 +81,11 @@ export function rigPerson(THREE, model, height = 1.78, sex = 'masculine') {
   const rest = []; model.traverse(o => { if (o.isBone) { const parent = rest.findIndex(r => r.bone === o.parent), over = restOf(o.parent);
     rest.push({ bone: o, parent, over, turn: restOf(o), quaternion: o.quaternion.clone(), position: o.position.clone(), at: body.worldToLocal(o.getWorldPosition(new THREE.Vector3())), into: o.parent.matrixWorld.clone().invert().multiply(body.matrixWorld) }); } });
   g.userData.rest = rest; let clipped = false;
-  import('./walk-clips.mjs').then(m => m.createWalk(THREE, g, rest, sex)).then(w => { g.userData.walk = w; }, () => { /* gait() keeps walking */ });
+  // Lemuria's movement kit walks this body; the old clips only while its moves cannot be had, and with ?walker=old
+  const live = g.userData.live = OLD ? null : livePerson(body, rest, sex), older = () => import('./walk-clips.mjs').then(m => m.createWalk(THREE, g, rest, sex)).then(w => { g.userData.walk = w; }, () => { /* gait() keeps walking */ });
+  if (live) live.person.ready.then(() => { g.userData.walk = live; }, older); else older();
   g.userData.pose = p => {
+    if (live && p.speed !== undefined && live.pose(p)) { model.position.y = base; clipped = true; return; } live?.left();
     const walk = g.userData.walk; if (walk && p.speed !== undefined) { walk.pose(p); model.position.y = base; clipped = true; return; }
     if (clipped) { for (const r of rest) { r.bone.quaternion.copy(r.quaternion); r.bone.position.copy(r.position); } clipped = false; held = 0; }
     grip(p.grip || 0);

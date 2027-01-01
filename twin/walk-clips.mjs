@@ -1,9 +1,10 @@
 // The walking body's real motion: Lemuria Worlds' motion kit (idle, walk, jog, sprint, jump, land, crouch), captured from people on this very skeleton.
 // Each clip is turned once onto the body that is worn, and its own pace is measured there. Then the ground the body really covers turns the
 // clips, so a planted foot stays where it is. Until they have arrived, and whenever they cannot, walk-motion's gait() moves the body.
+import { worldsFile } from './worlds-transition.mjs';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const FROM = 'https://lemuria-worlds.vercel.app/assets/motion/', FPS = 30, TAU = Math.PI * 2, GAITS = ['walk', 'jog', 'run'], STEPS = [...GAITS, 'crouchWalk'];
+const FROM = worldsFile('https://lemuria-worlds.vercel.app/assets/motion/'), FPS = 30, TAU = Math.PI * 2, GAITS = ['walk', 'jog', 'run'], STEPS = [...GAITS, 'crouchWalk'];
 const ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 const files = new Map(), once = (key, f) => { if (!files.has(key)) files.set(key, f().catch(e => { files.delete(key); throw e; })); return files.get(key); };
 

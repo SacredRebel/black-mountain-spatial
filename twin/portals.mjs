@@ -2,6 +2,9 @@
 // open yet sleeps (no light inside) and says Concept. Game positions only: never part of the program, parcel or placement data.
 // Light for a phone: per arch two pillars, one half ring, one veil and one ground ring, from five shared shapes.
 export const PORTAL_W=4.2, PORTAL_H=6.2;
+import {worldOf} from './menu/worlds.mjs';
+/** The arches with their name, line, colour and address from the one list of worlds; an arch of a world that is not on it is left out. */
+export const named=doc=>!doc||!Array.isArray(doc.portals)?doc:{...doc, portals:doc.portals.flatMap(p=>{ const w=worldOf(p.id); return w?.path?[{...p, name:w.name, line:w.line, colour:w.colour, address:'https://worlds.lemuria.life'+w.path}]:[]; })};
 export function checkPortals(doc){
   const e=[]; if (doc?.schema!=='bmr-portals/1' || !Array.isArray(doc.portals)) return ['schema'];
   const ids=new Set();

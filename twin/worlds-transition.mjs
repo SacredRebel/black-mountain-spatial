@@ -3,7 +3,16 @@ import {destinationFields} from './geographic-context.mjs';
 export const WORLDS_ORIGIN='https://worlds.lemuria.life';
 // The first address keeps working: old links lead there, and visitors come back from it with the same return fields.
 export const WORLDS_ORIGINS=[WORLDS_ORIGIN,'https://lemuria-worlds.vercel.app'];
-export const isWorldsLink=url=>typeof url==='string'&&WORLDS_ORIGINS.some(o=>url.startsWith(o+'/'));
+// Lemuria Worlds also shows this map under its own address (/black-mountain/twin/): there the way to a world stays on that site, and
+// what the player chose is kept in one place for both. `place` is the page's location; a test hands over its own.
+const ROOT='/black-mountain/';
+export const oneAddress=(place=globalThis.location)=>!!place&&/^https?:$/.test(place.protocol||'')&&(place.pathname||'').startsWith(ROOT)?place.origin:null;
+/** A page of Lemuria Worlds at the address that fits: its own site, or this one when the map stands under it. */
+export const toWorlds=(path,place=globalThis.location)=>{const o=oneAddress(place)||WORLDS_ORIGIN;let u;try{u=new URL(path,WORLDS_ORIGIN+'/');}catch(e){return path;}return WORLDS_ORIGINS.includes(u.origin)?o+u.pathname+u.search+u.hash:path;};
+/** A file of Lemuria Worlds (a model, a movement, a person): from the same site when the map stands under it, else from the published game as before. */
+export const worldsFile=(url,place=globalThis.location)=>/^https:/.test(url)&&oneAddress(place)?toWorlds(url,place):url;
+/** Another world, at either address of Lemuria Worlds. The map's own pages are none, although they can stand on the same site. */
+export const isWorldsLink=(url,place=globalThis.location)=>{if(typeof url!=='string')return false;const here=oneAddress(place),o=[...WORLDS_ORIGINS,here].find(o=>o&&url.startsWith(o+'/'));return !!o&&!url.slice(o.length).startsWith(ROOT);};
 const idOK=id=>typeof id==='string'&&/^b\d{3,4}$/.test(id);
 const phases=['phase1','phase2','phase3'];
 export function worldsEntry(d,phase,id,context){

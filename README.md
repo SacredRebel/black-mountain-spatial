@@ -1,5 +1,11 @@
 # Black Mountain Ranch — the world data pack
 
+> **What this repository is.** Only Black Mountain: its land, its buildings and its map, a place inside the Lemuria game.
+> The game itself is [lemuria-worlds](https://github.com/SacredRebel/lemuria-worlds): entrance, menu, characters, movement, keepers,
+> portals and every other world. `twin/menu` and `twin/movement` are copies, made from there by script and never edited here
+> (`app/scripts/menu-fingerprint.mjs` and `app/scripts/movement/fingerprint.mjs`, each with the path to this repository); a test fails when
+> they differ. Lemuria Worlds also shows this map under its own address, `/black-mountain/twin/`; the map's own address keeps working.
+
 63 assessor parcels · 3,380 acres · Ojai-Santa Paula Road (SR-150), Upper Ojai, Ventura County, California
 
 This repository is one property's ground truth for the walkable world

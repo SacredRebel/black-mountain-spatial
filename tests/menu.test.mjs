@@ -36,10 +36,30 @@ test('the pictures of the menu are there and stay small', () => {
   for (const n of ['start', 'start-small', 'journey']) assert.ok(existsSync(new URL(n + '.webp', dir)), n);
 });
 test('the menu is its own and shared: no page code, no library, one fingerprint for both games', () => {
-  const files = ['icons.mjs', 'geometry.mjs', 'keys.mjs', 'menu.mjs', 'menu.css'], all = files.map(f => read('twin/menu/' + f)).join('\n'); assert.doesNotMatch(all, /from '(?!\.\/)/, 'imports only its own files'); assert.doesNotMatch(all, /https?:\/\/(?!www\.w3\.org)/, 'loads nothing from elsewhere');
-  assert.equal(createHash('sha256').update(all).digest('hex'), JSON.parse(read('twin/menu/fingerprint.json')).sha256, 'after a change run: node scripts/menu/fingerprint.mjs, and copy the folder to Lemuria Worlds');
+  const {files, sha256} = JSON.parse(read('twin/menu/fingerprint.json')), all = files.map(f => read('twin/menu/' + f)).join('\n'); assert.doesNotMatch(all, /from '(?!\.\/)/, 'imports only its own files'); assert.doesNotMatch(all, /https?:\/\/(?!www\.w3\.org)/, 'loads nothing from elsewhere');
+  assert.equal(createHash('sha256').update(all).digest('hex'), sha256, 'the menu is written in Lemuria Worlds and copied here: node app/scripts/menu-fingerprint.mjs <path to this repository>'); assert.deepEqual(files, ['icons.mjs', 'geometry.mjs', 'keys.mjs', 'worlds.mjs', 'shared.mjs', 'credits.mjs', 'thumbs.mjs', 'menu.mjs', 'menu.css']);
 });
 test('one interface: the menu is all there is, no old panel, bar, drawer or button is left', () => {
   assert.doesNotMatch(page, /menu-new|get\('menu'\)/); for (const id of ['top', 'scen', 'pcard', 'notice', 'right', 'bottom', 'mini', 'hud', 'here', 'prompt', 'floor', 'found', 'loading', 'jumpb', 'm-walk', 'm-fly', 'shot', 'layers', 'credit', 'fade']) assert.doesNotMatch(page, new RegExp(`id="${id}"|\\$\\('${id}'\\)`), id); assert.equal([...page.matchAll(/import\('\.\/menu-map\.mjs'\)/g)].length, 1); assert.doesNotMatch(page, /^import .*menu-(map|stage|layers)/m);
   assert.doesNotMatch(adapter, /TODO|lorem|example\.com/i); assert.ok(twin.buildings.length > 100);
+});
+
+test('one list of worlds: the arches of the menu and on the land are the ones Lemuria Worlds lists', async () => {
+  const {WORLDS} = await import('../twin/menu/worlds.mjs'), {named} = await import('../twin/portals.mjs'), land = JSON.parse(read('twin/data/portals.v1.json'));
+  for (const p of land.portals) { assert.deepEqual(Object.keys(p).sort(), ['heading', 'id', 'status', 'x', 'y'], 'an arch keeps only its spot here'); assert.ok(WORLDS.some(w => w.id === p.id && w.path), p.id); }
+  assert.equal(named(land).portals.length, land.portals.length); assert.match(adapter, /ARCHES = \[\.\.\.WORLDS/); assert.equal(WORLDS.length, 11);
+});
+test('what a player chose is one record for both games', async () => {
+  const S = await import('../twin/menu/shared.mjs'), store = () => { const m = new Map(); return {getItem:k => m.get(k) ?? null, setItem:(k, v) => void m.set(k, v)}; };
+  const a = store(); a.setItem('bmr-settings', JSON.stringify({text:1.3, sound:20, look:50, quality:'compact', calm:true})); a.setItem('bmr-keys', JSON.stringify({jump:'KeyF'})); a.setItem(S.SHARED, JSON.stringify({sound:60}));
+  assert.deepEqual(S.adoptOld(a), {text:1.3, calm:true, sound:60, quality:'light', keys:{jump:'KeyF'}}, 'old values come over once, a newer one stays');
+  a.setItem('bmr-settings', JSON.stringify({text:1.15})); assert.equal(S.adoptOld(a).text, 1.3, 'and only once');
+  const b = store(), link = S.carry('https://worlds.lemuria.life/sanctuary?from=black-mountain', a, 'https://black-mountain-spatial.vercel.app'); assert.equal(S.arrive(link, b), 'https://worlds.lemuria.life/sanctuary?from=black-mountain'); assert.deepEqual(S.readShared(b), S.readShared(a));
+  assert.equal(S.carry('https://a.example/x', a, 'https://a.example'), 'https://a.example/x', 'on one address nothing travels'); assert.deepEqual(S.clean({text:7, sound:'x', keys:{jump:'Escape'}, way:'<b>', other:1}), {});
+});
+test('under the address of Lemuria Worlds the ways to other worlds stay on that site', async () => {
+  const {toWorlds, isWorldsLink} = await import('../twin/worlds-transition.mjs'), {wayOf} = await import('../twin/ways-out.mjs'), old = new URL('https://black-mountain-spatial.vercel.app/twin/'), one = new URL('https://worlds.lemuria.life/black-mountain/twin/'), lab = new URL('http://localhost:4173/black-mountain/twin/');
+  const {worldsFile} = await import('../twin/worlds-transition.mjs'); assert.equal(worldsFile('../docs/a.glb', lab), '../docs/a.glb'); assert.equal(worldsFile('https://lemuria-worlds.vercel.app/a.glb', lab), 'http://localhost:4173/a.glb'); assert.equal(worldsFile('https://lemuria-worlds.vercel.app/a.glb', old), 'https://lemuria-worlds.vercel.app/a.glb');
+  assert.equal(toWorlds('/sanctuary', old), 'https://worlds.lemuria.life/sanctuary'); assert.equal(toWorlds('https://worlds.lemuria.life/sanctuary?a=1', lab), 'http://localhost:4173/sanctuary?a=1'); assert.equal(toWorlds('https://example.com/', lab), 'https://example.com/');
+  assert.equal(isWorldsLink('https://worlds.lemuria.life/black-mountain/docs/a.svg', one), false); assert.equal(wayOf('../docs/a.svg', one.href), 'sheet'); assert.equal(wayOf('explore.html', one.href), 'text'); assert.equal(wayOf('https://worlds.lemuria.life/sanctuary', one.href), 'world'); assert.equal(wayOf('http://localhost:4173/sanctuary', lab.href), 'world');
 });
