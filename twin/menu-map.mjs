@@ -11,7 +11,8 @@ import {openSheet} from './viewer.mjs';
 import {comfortFrom, question, wayOf, withComfort} from './ways-out.mjs';
 import {WORLDS, HOME} from './menu/worlds.mjs';
 import {adoptOld, arrive, carry, readShared, writeShared} from './menu/shared.mjs';
-import {toWorlds} from './worlds-transition.mjs';
+import {oneAddress, toWorlds} from './worlds-transition.mjs';
+import {beenIn, isOpenDoor, KEEPERS, openDoors} from './menu/doors.mjs';
 import {chooseWay, myWay} from './walk-kit.mjs';
 import {WAYS as MOVING} from './movement/index.mjs';
 import {CREDITS} from './menu/credits.mjs';
@@ -130,7 +131,7 @@ export async function openMenu(){
   let marking = false;
 
   // ---- journey ------------------------------------------------------------------------------------------------------------------------------
-  const portal = id => c.PORTALS.find(p => p.id === id), through = id => { const p = portal(id); if (p) c.goPortal(p); else if (arch(id)) step(arch(id)); };
+  const portal = id => c.PORTALS.find(p => p.id === id), through = id => { if (!isOpen(id)) return toKeeper(id); const p = portal(id); if (p) c.goPortal(p); else if (arch(id)) step(arch(id)); };
   function storyPage(){ if (!story) return {kind:'list', rows:[], empty:'The story is on its way.'}; return {kind:'list', rows:story.story.map(q => ({id:q.id, icon:iconOf(q), name:q.title, line:`With ${who(q.by).name}`})), detail:id => { const q = story.story.find(x => x.id === id); if (!q) return null; const mine = noteIn(q);
       return {type:'tale', name:q.title, text:q.why, steps:q.steps, learn:q.learned, acts:[{icon:'worlds', gold:true, name:'Go to Living Earth', run:() => through(LIVING_EARTH)}], hint:'The story is played in Living Earth. Your progress is kept there.', wheel:{label:'The seven notes', notes:story.notes.map(n => ({name:n.name, icon:NOTE_ICON[n.id], on:false, next:n === mine}))}}; }, main:() => ({name:'Go to Living Earth', run:() => through(LIVING_EARTH)})}; }
   const LOOK_OF = {feminine:'lemurian-linen-feminine', masculine:'lemurian-linen-masculine'}, who = id => story.people.find(p => p.id === id), noteIn = q => story.notes.find(n => q.learned.includes(n.means)), iconOf = q => NOTE_ICON[noteIn(q)?.id] || ({'quiet-spring':'water', 'dry-week':'sun', 'fallen-oak':'hill', 'seven-into-one':'sound', 'the-evening':'fire'})[q.id] || 'journey';
@@ -163,7 +164,13 @@ export async function openMenu(){
   // ---- worlds ---------------------------------------------------------------------------------------------------------------------------------
   const arch = id => ARCHES.find(w => w.id === id), signOf = id => ['living-earth', 'sanctuary', 'skysea', 'seven-worlds', 'future-earth'].includes(id) ? `${PIC}${id}.webp` : toWorlds(`/menu/${id}.webp`);   // the newer signs lie with Lemuria Worlds
   const step = w => c.follow(w.name, toWorlds(w.path)+(w.id === 'build' ? '' : '?from=black-mountain&portal='+w.id));
-  function worldsPage(){ return {kind:'arc', rows:ARCHES.map(w => ({id:w.id, name:w.name, line:w.line, colour:w.colour, ...(w.seeds ? {seeds:w.seeds} : {picture:signOf(w.id)})})), detail:id => ({type:'inside', parts:arch(id)?.inside || []}), main:id => id && {name:'Walk through', run:() => step(arch(id))}}; }
+  /** The same doors as in the Sanctuary (menu/doors.mjs). On an address of its own the map cannot know them: there every world is open, as a link is. */
+  const isOpen = id => !oneAddress() || isOpenDoor(id, openDoors());
+  /** To the keeper of a door that is still closed: the city walks the player there. */
+  const toKeeper = id => c.follow('Sanctuary', `${toWorlds(arch(HOME).path)}?from=black-mountain&keeper=${id}`);
+  /** Somebody walks into an arch on the land. True when its door is still closed, and then says who opens it. */
+  function closed(id){ if (isOpen(id)) return false; const w = arch(id); menu.talk({name:w.name, role:'This door is still closed', text:`${KEEPERS[id]} keeps it, in the Sanctuary, and opens it for a small favour.`, answers:[{icon:'foot', name:'Walk me there', run:() => { menu.closeOver(); toKeeper(id); }}, {icon:'hill', name:'Stay on the land', run:() => menu.closeOver()}], close:() => {}}); return true; }
+  function worldsPage(){ return {kind:'arc', rows:ARCHES.map(w => ({id:w.id, name:w.name, line:isOpen(w.id) ? w.line : 'Its keeper waits in the Sanctuary'+(/A proposal/.test(w.line) ? '. A proposal' : ''), colour:w.colour, ...(isOpen(w.id) ? {} : {later:true}), ...(w.seeds ? {seeds:w.seeds} : {picture:signOf(w.id)})})), detail:id => ({type:'inside', parts:arch(id)?.inside || []}), main:id => id && (isOpen(id) ? {name:'Walk through', run:() => step(arch(id))} : {name:'Walk me there', run:() => toKeeper(id)})}; }
 
   // ---- settings: only what really changes something ---------------------------------------------------------------------------------------------
   const on = (icon, name, key, line) => ({type:'pick', icon, name, line, value:set[key] ? 'on' : 'off', options:[{id:'off', name:'Off'}, {id:'on', name:'On'}], set:v => put(key, v === 'on')}), range = (icon, name, key) => ({type:'range', icon, name, value:set[key], set:v => put(key, v)});
@@ -266,7 +273,7 @@ export async function openMenu(){
     if (now){ const k = menu.tab+(menu.tab === 'places' || menu.tab === 'travel' ? place?.id+(menu.tab === 'travel' ? way : '') : ''); if (k !== tabbed || was !== 'map'){ tabbed = k; if (menu.tab === 'travel') planTo(); aimSky(was !== 'map'); } }
     if (p !== was){ if (was !== 'none' && (p === 'hud')) stage?.leave(); if (p !== 'character' && p !== 'hud' && moving){ moving = null; player?.stop(); } if (p === 'character') void c.callPerson(true); if (p === 'settings' || p === 'character' || p === 'circle') dirty = true; if (p === 'hud'){ c.leaveStage(); if (!onLand) player?.stop(); if (c.mode === 'fly') c.startWalk(...c.start); } } };   // whatever led to the land first: you stand at the start
   game.opened = open => { document.documentElement.classList.toggle('menu-open', menu?.open || open); if (!c) return; c.pause(open || menu.open); if (menu.part === 'hud' && !open) savePlace(); };
-  function savePlace(){ if (!c || c.mode === 'fly' || c.inside) return; const p = c.walkPos(), n = nearest(120); writeShared({last:'black-mountain'}); keep('bmr-last', {x:Math.round(p.x*10)/10, y:Math.round(p.y*10)/10, h:Math.round(-c.yaw*180/Math.PI), name:n ? n.count > 1 ? n.name : `the ${n.name}` : '', view:c.view, to:c.world?.route?.to, way:c.world?.route?.profile}); }
+  function savePlace(){ if (!c || c.mode === 'fly' || c.inside) return; const p = c.walkPos(), n = nearest(120); writeShared({last:'black-mountain'}); beenIn('black-mountain'); keep('bmr-last', {x:Math.round(p.x*10)/10, y:Math.round(p.y*10)/10, h:Math.round(-c.yaw*180/Math.PI), name:n ? n.count > 1 ? n.name : `the ${n.name}` : '', view:c.view, to:c.world?.route?.to, way:c.world?.route?.profile}); }
   addEventListener('pagehide', savePlace);
 
   // ---- links: nothing leads out of the game by surprise (ways-out.mjs sorts them) ------------------------------------------------------------------
@@ -316,7 +323,7 @@ export async function openMenu(){
     gallery(now){ round(false); menu.tick(now); },
     flySky, fov:() => (set.wide-50)*.3, playing:() => player?.busy ? player : null, endMove(){ onLand = null; player?.stop(); },
     // the page's old ways in: a place, a portal, a panel
-    place(id){ places(); const it = byId.get(id); if (!it) return; place = it; menu.show('map', 'places', it.id); menu.draw(); }, world(id){ menu.show('worlds', undefined, id); menu.draw(); },
+    closed, place(id){ places(); const it = byId.get(id); if (!it) return; place = it; menu.show('map', 'places', it.id); menu.draw(); }, world(id){ menu.show('worlds', undefined, id); menu.draw(); },
     sheet(name, tab){ if (name === 'places') menu.show('map', 'places'); else if (name === 'layers') menu.show('map', 'layers'); else menu.show('map', 'study', name === 'about' ? 'about' : tab); menu.draw(); },
     kind(k){ find.kind = KIND_ICON[k] ? k : ''; }, toMap(){ menu.show('map'); }, walk(){ if (menu.part !== 'hud') menu.show('hud'); },
     veil(name, then, portalId){ let free; const until = () => new Promise(r => { free = r; then(); }), p = portalId && portal(portalId); void menu.portal({name, picture:p ? `${PIC}${['sanctuary'].includes(portalId) ? '' : 'wide-'}${portalId}.webp` : null, line:p || portalId === 'world' ? 'The portal opens' : 'You go inside', wait:p || portalId === 'world' ? 1500 : 260, until}); api.unveil = () => free?.(); }, unveil(){}};

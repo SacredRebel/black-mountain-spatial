@@ -1191,6 +1191,7 @@ function walkIn(b){ if (!b || !inScen(b)) return; const name=nameOf(b), own=ownI
 // Portals: one arch per world, in its own colour, on the land by the arrival lot (data/portals.v1.json).
 let PORTALS=[], portalRoot=null, lastStep=null;
 function goPortal(p){ if (!p) return; if (p.status!=='open'){ say(p.name+' is a concept: this world does not open yet', 2600); return; }
+  if (menu?.closed?.(p.id)) return;   // its keeper in the Sanctuary opens it
   veil(p.name, ()=>handOff(window, toWorlds(p.address)+'?from=black-mountain&portal='+encodeURIComponent(p.id), {portal:p.id, x:p.x, y:p.y, heading:p.heading}, asMe).then(r=>{ if (r==='game') unveil(500); }), undefined, p.id); }
 function showPortalCard(p){ if (catching){ catching.portal=p.id; return; } toMenu(m=>m.world(p.id)); }
 function portalStep(){ if (mode==='fly' || inside || !PORTALS.length){ lastStep=null; return; } const now=[walkPos.x,walkPos.y];
