@@ -191,7 +191,7 @@ import {corners} from './menu/geometry.mjs';
 import {guideAnswer,visibleObjects,validateBundle} from './explorer-model.mjs';
 import {chosenCharacter,characterHash,visitorLook,visitorModel,buildVisitor,poseVisitor} from './visitor.mjs';
 import {ease,gait,stride,walk,wrap} from './walk-motion.mjs';
-import {OLD as OLD_WALKER,createWalker} from './walk-kit.mjs';
+import {OLD as OLD_WALKER,activity,createWalker} from './walk-kit.mjs';
 import {shaping} from './solid.mjs';
 import {flights, floorEdges, doorways, riser} from './flights.mjs';
 import {pathLine, shrubsBeside, HALF} from './door-paths.mjs';
@@ -1426,7 +1426,7 @@ function stepWalk(dt){
     if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } }   // leaving free fly sets you down under it
   const flying=rig.mode==='fly' && !inside && !study, f=flying?0:a.move.y, s_=flying?0:a.move.x, outdoors=mode==='walk' && !inside && !study;
   if (a.use && !flying){ if (nearDoor) (typeof walkIn==='function'?walkIn:enterBuilding)(nearDoor); else if (inside) exitBuilding(); else if (horses?.near) horses.ride(); }
-  const ways={run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, on=walker && !study;
+  const ways={run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, on=walker && !study && !walker.made;
   walker?.meet(walkPos.x,walkPos.y,face);
   const res=on ? {speed:1, landed:0, events:[]} : stepMover(body, {amount:flying?0:a.amount, run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, dt);
   if (!on) feel(rig, res.events, still);
@@ -1479,7 +1479,7 @@ function stepWalk(dt){
   // the view is the kit's camera: behind the shoulder by default (it comes closer where a wall, post, trunk or slope is in the way; the left shoulder
   // on tall screens, clear of the stick), first person, bird's-eye, fly-around or free fly with C or the Camera button; indoors always first person
   const tilt = inside || rig.mode!=='third' ? spitch : Math.max(-1.1, Math.min(.5, spitch-.07));
-  if (!inside){ visitor.position.set(sx, hz, sz); visitor.rotation.y=face; const p=gait(phase, speed); p.air=body.air; p.crouch=body.state==='crouch'; if (on){ p.mover=walker.mover; p.dt=dt; p.ground=walker.ground; p.heard=footfall; } pose(p); phase=visitor.userData.other?.userData.walk?.phase??phase; }
+  if (!inside){ visitor.position.set(sx, hz, sz); visitor.rotation.y=face; const p=gait(phase, speed); p.air=body.air; p.crouch=body.state==='crouch'; p.mine=true; if (on){ p.carry=(x,z)=>{ if (!inside && walker.carry(x,z)){ walkPos.x=walker.x; walkPos.y=walker.y; stood={x:walkPos.x,y:walkPos.y}; } }; p.mover=walker.mover; p.dt=dt; p.ground=walker.ground; p.heard=footfall; } pose(p); phase=visitor.userData.other?.userData.walk?.phase??phase; }
   const cam=stepRig(rig, {feet:[sx,ez,sz], eye:body.state==='crouch'?TUNE.crouchEye:TUNE.eye, yaw:syaw, pitch:tilt, tall:camera.aspect<1, solid:camSolid, leafy:rig.mode==='orbit'&&leafy, floor:sceneFloor,
     force:inside?'first':null, still, zoom:a.zoom, move:{f:a.move.y, s:a.move.x, u:(a.up?1:0)-(a.down?1:0), fast:a.sprint}}, dt);
   visitor.visible = !inside && cam.body;
@@ -1632,7 +1632,7 @@ async function softly(){ while (window.__wave?.sweeping) await new Promise(r=>se
   const gl=$('gl'), old=Object.assign(document.createElement('canvas'),{width:gl.width,height:gl.height}); renderer.render(scene,camera); old.getContext('2d').drawImage(gl,0,0); old.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none'; gl.after(old); const f=old.animate([{opacity:1},{opacity:0}],{duration:800,delay:120,fill:'both',easing:'ease-in-out'}); f.onfinish=()=>old.remove(); }
 /** After a step on foot with the new menu: the turning keys, the chosen field of view, and a movement that ends as soon as you walk on. */
 function afterStep(dt){ if (keys.Comma) yaw+=dt*1.6; if (keys.Period) yaw-=dt*1.6; const want=fovNow+menu.fov(); if (!world?.travel.kind && Math.abs(camera.fov-want)>.02){ camera.fov=want; camera.updateProjectionMatrix(); }
-  const p=menu.playing(); if (p){ if (p.playing && (speed>.25 || body.air || world?.travel.kind)) menu.endMove(); p.step(dt); } }
+  if (activity.now && world?.travel.kind) activity.stop(); const p=menu.playing(); if (p){ if (p.playing && (speed>.25 || body.air || world?.travel.kind)) menu.endMove(); p.step(dt); } }
 function frame(now){
   if (studySession && !studySession.entered) {
     last=now;
@@ -1985,7 +1985,7 @@ void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_K
     settings:q=>{ TUNE.lookMouse=.0022*q.look; TUNE.lookDrag=.005*q.look; TUNE.lookPad=2.4*q.look; TUNE.lookUp=q.invert?-1:1; $('study-quality').value=q.quality; sound.setLevels(...q.sound); },
     setCamera:cam, bind:k=>{ const taken=new Set(Object.values(k)), rest=(a,d)=>PLAY_KEYS[a].slice(d).filter(c=>!taken.has(c)); for (const a of ['forward','back','left','right','jump','camera','use']) BIND[a]=[k[a],...rest(a,1)]; BIND.sprint=k.sprint==='ShiftLeft'?['ShiftLeft','ShiftRight']:[k.sprint]; BIND.up=[k.use]; for (const a of ['dash','crouch','down','fire']) BIND[a]=rest(a,0); },
     thumb:(el,a)=>play.button(el,a,{toggle:a==='sprint'}), pause:on=>{ resetInput(); play.enabled=!on&&mode!=='fly'; if (on&&noteMode===false) renderer.domElement.style.cursor=''; }, enterSky:()=>{ clearDoor(); day.touch(); }, leaveSky:eyeBack, leaveStage:eyeBack,
-    stamp:()=>touches+'|'+shown+'|'+scenIdx, idle:()=>pose(gait(0,0)), lightSide:()=>{ const v=day.shared.sunDir.value; return Math.atan2(v.x,v.z)+.95; },
+    stamp:()=>touches+'|'+shown+'|'+scenIdx, idle:()=>{ const p=gait(0,0); p.mine=true; pose(p); }, lightSide:()=>{ const v=day.shared.sunDir.value; return Math.atan2(v.x,v.z)+.95; },
     hideTags:()=>{ const list=[...placed.map(b=>b.model?.tag), ...concepts.list.map(b=>b.tag), ...PORTALS.map(p=>p.tag), burst].filter(o=>o&&o.visible); for (const o of list) o.visible=false; return ()=>{ for (const o of list) o.visible=true; }; },
     get ownLook(){ return ownPerson&&{worn:visitor.userData.person==='partner', moves:welcome.moves||[], armed:welcome.armed, wear:async()=>{ wearPerson(ownPerson); return true; }}; },
     setCharacter:async({body,outfit})=>{ const card={v:1, body, colors:myCard?.colors??{skin:'#b97a57',hair:'#33251d',outfit:'#176b5b',eyes:'#493525'}, outfit, items:myCard?.items??[]}, me=visitorModel(card);

@@ -4,7 +4,7 @@
 // The two linen looks are built by Lemuria Worlds from the same bodies and come only from there.
 import { worldsFile } from './worlds-transition.mjs';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { OLD, livePerson } from './walk-kit.mjs';
+import { OLD, activity, asMade, livePerson, myWay } from './walk-kit.mjs';
 
 const MODELS = [worldsFile('https://lemuria-worlds.vercel.app/assets/avatars/'), 'https://raw.githubusercontent.com/927tanmay/react-ai-voice-avatar/fc1398c2f8ba600c3676a5277684ed4f3e2731d7/assets/avatars/'];
 const MASKS = 'https://raw.githubusercontent.com/SacredRebel/playground-app/a269c1f2eba7dddee81b5bb27b1f59382cf965eb/src/character/masks/';
@@ -82,11 +82,15 @@ export function rigPerson(THREE, model, height = 1.78, sex = 'masculine') {
     rest.push({ bone: o, parent, over, turn: restOf(o), quaternion: o.quaternion.clone(), position: o.position.clone(), at: body.worldToLocal(o.getWorldPosition(new THREE.Vector3())), into: o.parent.matrixWorld.clone().invert().multiply(body.matrixWorld) }); } });
   g.userData.rest = rest; let clipped = false;
   // Lemuria's movement kit walks this body; the old clips only while its moves cannot be had, and with ?walker=old
-  const live = g.userData.live = OLD ? null : livePerson(body, rest, sex), older = () => import('./walk-clips.mjs').then(m => m.createWalk(THREE, g, rest, sex)).then(w => { g.userData.walk = w; }, () => { /* gait() keeps walking */ });
+  let first = null, asked = false;
+  const live = g.userData.live = OLD ? null : livePerson(body, rest, sex), older = () => import('./walk-clips.mjs').then(m => m.createWalk(THREE, g, rest, sex)).then(w => { first = w; if (!live || !live.ready) g.userData.walk = w; }, () => { /* gait() keeps walking */ });
   if (live) live.person.ready.then(() => { g.userData.walk = live; }, older); else older();
   g.userData.pose = p => {
-    if (live && p.speed !== undefined && live.pose(p)) { model.position.y = base; clipped = true; return; } live?.left();
-    const walk = g.userData.walk; if (walk && p.speed !== undefined) { walk.pose(p); model.position.y = base; clipped = true; return; }
+    if (p.mine && globalThis.window){ const b = window.__lemuriaBody ??= {frames:0}; Object.assign(b, {way:myWay(), made:asMade(), doing:activity.now?.id ?? '', x:g.position.x, y:g.position.y, z:g.position.z, yaw:g.rotation.y, speed:p.mover?.speed ?? p.speed ?? 0, frames:b.frames+1}); }   // for the check that walks through every world
+    // the visitor who chose "As this world was made" goes with the map's first steps
+    const made = p.mine && asMade() && !activity.now; if (made && !first && !asked) { asked = true; older(); }
+    if (live && !made && p.speed !== undefined && live.pose(p)) { model.position.y = base; clipped = true; return; } live?.left();
+    const walk = made ? first : g.userData.walk; if (made && first) g.userData.walk = first; else if (live?.ready && !made) g.userData.walk = live; if (walk && p.speed !== undefined) { walk.pose(p); model.position.y = base; clipped = true; return; }
     if (clipped) { for (const r of rest) { r.bone.quaternion.copy(r.quaternion); r.bone.position.copy(r.position); } clipped = false; held = 0; }
     grip(p.grip || 0);
     turn('Spine', p.lean, 0, 0, 0); turn('Neck', p.lean * .3, 0, p.lean, 0);
