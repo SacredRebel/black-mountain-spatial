@@ -19,6 +19,8 @@ export function setShown(kept, id, yes){ id = buttonId(id); const usual = !HIDDE
 
 // the arc of the right thumb, from the lower right corner: the large one, then the small ones round it
 const ARC = [[58, 66, 84], [134, 48, 58], [126, 116, 56], [52, 142, 56], [190, 92, 56]];
+/** How far down the Menu button reaches. */
+const MENU = 60;
 const side = [['map', 46], ['bag', 46], ['view', 46], ['rest', 46]];
 /**
  * Where every button sits: {id: {x, y, d, right}} in pixels of the screen, the middle and the width. `thumbs` are the world's own buttons in
@@ -26,7 +28,7 @@ const side = [['map', 46], ['bag', 46], ['view', 46], ['rest', 46]];
  */
 export function layout({w, h, thumbs = [], tools = [], kept = cleanButtons(), edge = {}, mini = false, lift = 0, menu = 122, prompt = [0, 50]}){
   const wide = w > h, own = kept.at[wide ? 'wide' : 'tall'], e = {top:0, right:0, bottom:0, left:0, ...edge}, z = kept.size, out = {};
-  const put = (id, x, y, d) => { const p = own[buttonId(id)]; if (p){ x = p[0]*w/1000; y = p[1]*h/1000; } const r = d/2+4; out[id] = {x:Math.round(Math.max(e.left+r, Math.min(w-e.right-r, x))), y:Math.round(Math.max(e.top+r, Math.min(h-e.bottom-r, y))), d:Math.round(d), moved:!!p}; };
+  const put = (id, x, y, d) => { const p = own[buttonId(id)]; if (p){ x = p[0]*w/1000; y = p[1]*h/1000; } const r = d/2+4; x = Math.max(e.left+r, Math.min(w-e.right-r, x)); y = Math.max(e.top+r, Math.min(h-e.bottom-r, y)); /* never on the Menu button: below it */ if (p && x+r > w-menu && y-r < e.top+MENU) y = e.top+MENU+r; out[id] = {x:Math.round(x), y:Math.round(y), d:Math.round(d), moved:!!p}; };
   const run = thumbs.findIndex(id => buttonId(id) === 'run'), order = run > 0 ? [thumbs[run], ...thumbs.filter((_, i) => i !== run)] : thumbs;
   order.forEach((id, i) => { const [x, y, d] = ARC[Math.min(i, ARC.length-1)]; put(id, w-e.right-x*z, h-e.bottom-lift-y*z, d*z); });
   // the golden button above the arc, its right edge on the edge of the thumb
