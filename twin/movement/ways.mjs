@@ -1,6 +1,6 @@
 // Ways of moving: a walk, a way of running and a way of standing that belong together, and that any person can take on. A way changes how
 // somebody goes, never what they can do: jumps, climbs and the full sprint stay the same for everyone.
-// The moves come from real people: 100STYLE by Ian Mason (CC BY 4.0) and Mixamo, made by scripts/movement/styles.mjs.
+// The moves come from real people: 100STYLE by Ian Mason (CC BY 4.0) and the free set, listed in LICENCES.md.
 import { fetchMove } from './moves.mjs';
 import { APART, SET } from './real.mjs';
 import { Track } from './track.mjs';
