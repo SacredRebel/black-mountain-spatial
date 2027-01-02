@@ -194,8 +194,8 @@ import {ease,gait,stride,walk,wrap} from './walk-motion.mjs';
 import {OLD as OLD_WALKER,createWalker} from './walk-kit.mjs';
 import {shaping} from './solid.mjs';
 import {flights, floorEdges, doorways, riser} from './flights.mjs';
-import {pathLine, shrubsBeside, HALF} from './door-paths.mjs';
-import {planLandscape,landscapeMesh,disposeLandscape,groundGrade} from './living-landscape.mjs';
+import {pathLine, HALF} from './door-paths.mjs';
+import {planLandscape,landscapeMesh,disposeLandscape} from './living-landscape.mjs';
 import {layDown} from './garden.mjs';
 import {KEYS as PLAY_KEYS,MODES,createInput,createMover,stepMover,createRig,cycleCamera,snapRig,stepRig,feel,pitchSpan,MODE_NAMES,TUNE} from './play/index.mjs';
 import {createSound} from './walk-sound.mjs';
@@ -1368,7 +1368,7 @@ function exitBuilding(silent){
 function toFloor(n){ const b=inside, r=b?.plan[n]?.rooms[0]; if (!r) return; floorN=n; const [u,v]=[(r.u0+r.u1)/2,(r.v0+r.v1)/2], c=Math.cos(b.rot), s=Math.sin(b.rot); walkPos.x=b.x+u*c-v*s; walkPos.y=b.y+u*s+v*c; }
 // M6: a short gravel path from the foot of the steps, or up the bank of a masterwork, out to the drive or into the open, with shrubs beside it. Only on foot, near the walker.
 let oaks=PLANTING, shrubs=[], pathsAt=0; const downRay=new THREE.Raycaster();
-function landscapeSolid(x,y){ return doorways0.some(p=>p.mesh?.visible && p.fixtures?.some(o=>Math.hypot(x-o.x,y-o.y)<o.r+.32)); }
+function landscapeSolid(x,y){ return doorways0.some(p=>p.mesh?.visible && p.owner && inScen(p.owner) && p.fixtures?.some(o=>Math.hypot(x-o.x,y-o.y)<o.r+.32)); }
 // Existing mapped exclusions; no new paving or planting in held or environmentally sensitive land.
 function landscapeAllowed(x,y){ if(!ranchHas(L,x,y)||inPond(x,y))return false; if(['wetlands','floodplain','critical_habitat','archaeology','landslides'].some(k=>fNear(k,x,y).length))return false; return !fNear('territories',x,y).some(f=>['G','R'].includes(f.p.letter)); }
 function pathTo(b){ const m=b.model, c=Math.cos(b.rot), s=Math.sin(b.rot), out=[s,-c], u=b.front?.at||0, spot=v=>[b.x+u*c+v*s, b.y+u*s-v*c], work=m.row.type==='masterwork';   // spot(v): v metres out of the middle, in front of the door
@@ -1380,14 +1380,13 @@ function pathTo(b){ const m=b.model, c=Math.cos(b.rot), s=Math.sin(b.rot), out=[
   const land0=pathLine(spot(to),out,free(HALF+.7),[...T.drives.filter(d=>SCN.indexOf(d.scenario)<=scenIdx).map(d=>d.p),T.walk_route.p]), up=[]; for (let v=from;v<to;v+=.5) up.push(spot(v)); const line=[...up,...land0]; if (line.length<4) return null;
   const pos=[], uv=[], idx=[]; line.forEach(([x,y],k)=>{ const p=line[Math.max(0,k-1)], q=line[Math.min(line.length-1,k+1)], l=Math.hypot(q[0]-p[0],q[1]-p[1])||1, w=HALF*Math.min(1,.45+(line.length-1-k)*.12);
     for (let j=-2;j<=2;j++){ const X=x-(q[1]-p[1])/l*w*j/2, Y=y+(q[0]-p[0])/l*w*j/2, [a,z]=S(X,Y); pos.push(a,Math.max(bankAt(X,Y)??-1e9,underfoot(X,Y))+.05,z); uv.push(.36+.32*Math.abs(j),k*.6); if (k && j<2){ const i=k*5+j+2; idx.push(i-5,i,i-4, i-4,i,i+1); } } });
-  const foot=[]; if (!work && b.pad_z-b.base_z>.8) for (let q=-m.w/2+.6;q<m.w/2;q+=2.3) if (Math.abs(q-u)>2.8) foot.push({x:b.x+q*c+(m.d/2+1.5)*s, y:b.y+q*s-(m.d/2+1.5)*c, s:.24+Math.abs(Math.sin(q*3.7))*.14, v:'chaparral', door:true});   // along a tall wall
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals(); const mesh=new THREE.Mesh(g,driveMat); mesh.receiveShadow=true;
-  const xs=line.map(p=>p[0]), ys=line.map(p=>p[1]), n=Math.round(b.x*7+b.y*13), rand=i=>{ const q=Math.sin(n+i*12.9898)*43758.5453; return q-Math.floor(q); };
+  const xs=line.map(p=>p[0]), ys=line.map(p=>p[1]), n=Math.round(b.x*7+b.y*13);
   const surface=(x,y)=>Math.max(bankAt(x,y)??-1e9,underfoot(x,y)), safe=(x,y)=>landscapeAllowed(x,y)&&!onBuilding(x,y)&&free(1.2)(x,y), road=(x,y,r=0)=>T.drives.some(d=>d.mesh.visible&&near(d.p,x,y,3.5+r))||near(T.walk_route.p,x,y,2+r)||((GP?.(x,y).road||0)>.25)||!!world?.net.nearest(x,y,e=>e.s<=scenIdx,3+r), plantSite=(x,y)=>{ if(!safe(x,y)||road(x,y)||onDrive(x,y)||!Number.isFinite(meshAt(x,y))||meshAt(x,y)<190||meshAt(x,y)>865)return null; const v=fNear('vegetation',x,y)[0]?.v; return ['oak','chaparral','scrub','grassland'].includes(v)?'chaparral':null; };
   const detail=planLandscape(land0,{height:surface,allowStone:(x,y)=>safe(x,y)&&!T.drives.some(d=>d.mesh.visible&&near(d.p,x,y,3.5)),allowFixture:(x,y,r)=>!!world&&safe(x,y)&&!road(x,y,r)&&!onDrive(x,y)&&!landscapeSolid(x,y),plantSite,seed:n,compact:light,fixture:work||['visitor','village_shop','garden'].includes(b.type)});
   const décor=landscapeMesh(THREE,S,detail); mesh.add(décor); day.adoptAll(décor);
   return {mesh, line:land0, bb:[Math.min(...xs)-HALF,Math.min(...ys)-HALF,Math.max(...xs)+HALF,Math.max(...ys)+HALF], 
-    fixtures:detail.fixtures, décor, shrubs:detail.plants}; }
+    owner:b, fixtures:detail.fixtures, décor, shrubs:detail.plants}; }
 function doorPaths(){ const now=performance.now(), on=mode!=='fly' && !studySession; if (now-pathsAt<300) return; pathsAt=now; const show=[]; let fresh=false, built=false;
   for (const b of placed){ const d=on && inScen(b) && b.model.base && !bench.has(b) ? Math.hypot(b.x-walkPos.x,b.y-walkPos.y) : 1e9, key=[b.reseated,b.made,scenIdx,!!world,!!land].join(); if (d>190){ if (b.path?.mesh) b.path.mesh.visible=false; continue; }
     if (b.path?.key!==key && !built){ built=true; if (b.path?.mesh){ scene.remove(b.path.mesh); if(b.path.décor)disposeLandscape(b.path.décor); b.path.mesh.geometry.dispose(); } const again=!!b.path; b.path={...pathTo(b), key}; if (b.path.mesh) scene.add(b.path.mesh); fresh||=!again || d<80; }   // one a turn, so no picture waits

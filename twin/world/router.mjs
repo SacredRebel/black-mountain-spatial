@@ -58,13 +58,13 @@ export function findRoute(net, from, to, opt = {}){
 }
 /** Metres steeper than a ramp, with the steepest stretches counted again. */
 export const steepness = r => r.over[8.33]+r.over[12]+2*r.over[20];
-function search(net, from, to, {profile = 'walk', scenario = 0, height = null} = {}){
+function search(net, from, to, {profile = 'walk', scenario = 0, height = null, pathOnly = false, ranchOnly = false} = {}){
   const P = PROFILES[profile], goal = net.places.get(to), start = typeof from === 'string' ? net.places.get(from) : null; if (!P || !goal || goal.node < 0) return null;
   // A car or bicycle has three parts: walk to it, ride, walk on. Each part is a layer of the search; there is no way back up.
-  const built = e => e.s <= Math.max(scenario, goal.s), N = net.nodes, layers = P.onFoot ? 3 : 1, D = new Float64Array(N*layers).fill(Infinity), via = new Array(N*layers), Q = heap(); let near = null, whole = 0;
+  const built = e => e.s <= Math.max(scenario, goal.s) && (!pathOnly || e.kind !== OPEN && e.kind !== HWY) && (!ranchOnly || e.ranch), N = net.nodes, layers = P.onFoot ? 3 : 1, D = new Float64Array(N*layers).fill(Infinity), via = new Array(N*layers), Q = heap(); let near = null, whole = 0;
   const reach = (k, c, v) => { if (c < D[k]){ D[k] = c; via[k] = v; Q.push(c, k); } }, onFoot = l => layers === 3 && l !== 1;
   if (start) reach(start.node, 0, null);
-  else { near = net.nearest(from.x, from.y, e => built(e) && e.kind !== HWY, 2500); if (!near) return null; const e = near.e; near.s = along(e, near.i, near.t); for (let i = 1; i < e.n; i++) whole += Math.hypot(e.p[i*2]-e.p[i*2-2], e.p[i*2+1]-e.p[i*2-1]); near.whole = whole;
+  else { near = net.nearest(from.x, from.y, e => built(e) && e.kind !== HWY, 2500); if (!near || pathOnly && near.d>3) return null; const e = near.e; near.s = along(e, near.i, near.t); for (let i = 1; i < e.n; i++) whole += Math.hypot(e.p[i*2]-e.p[i*2-2], e.p[i*2+1]-e.p[i*2-1]); near.whole = whole;
     for (const [n, fwd] of [[e.a, false], [e.b, true]]) for (let l = 0; l < Math.min(2, layers); l++){ const share = whole ? (fwd ? whole-near.s : near.s)/whole : 0, c = cost(P, e, fwd, onFoot(l)); if (c < Infinity) reach(l*N+n, c*share, {first:true, e, fwd, foot:onFoot(l)}); } }
   let end = -1;
   while (Q.size){ const [d, k] = Q.pop(); if (d > D[k]) continue; const n = k%N, l = (k-n)/N; if (n === goal.node){ end = k; break; }

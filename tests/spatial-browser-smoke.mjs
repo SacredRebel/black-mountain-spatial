@@ -65,7 +65,7 @@ try{
    if(!mobile){
     await page.goto(base+'/twin/');
     await page.waitForFunction(()=>!!window.__twin,null,{timeout:90000});
-    await ui.ready(page); await ui.show(page,'map','places'); assert.deepEqual((await page.locator('#menu [data-side]').allTextContents()).map(t=>t.trim()),['Today','Vision']);
+    await ui.ready(page); await ui.show(page,'map','places'); assert.deepEqual((await page.locator('#menu [data-side]').allTextContents()).map(t=>t.trim()),['Today','Proposals only','Vision (all concepts)']);
     await page.evaluate(()=>window.__twin.applyScenario(1));
     await ui.show(page,'map','study','ask');   // the guide lives under Map, Study
     await page.locator('#guide-question').fill('Find b020');
