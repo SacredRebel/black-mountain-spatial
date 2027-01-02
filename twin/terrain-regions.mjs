@@ -13,6 +13,7 @@ export function planRegions(regions, eye, budget, held = new Map()){
   const near = regions.map(r => ({id:r.id, d:boxDistance(r, eye.x, eye.y, Math.max(0, eye.z-Math.max(r.z[1], 0))*.7)})).sort((a,b) => a.d-b.d || (a.id<b.id?-1:1));
   const want = new Map(); let fine = 0;
   for (const {id, d} of near){ const h = held.get(id)||0;
+    if (want.size>=budget.near[1]+budget.mid[1]) break;
     if (fine<budget.near[1] && d < budget.near[0]*(h===2?1.2:1)){ want.set(id, 2); fine++; }
     else if (want.size<budget.near[1]+budget.mid[1] && d < budget.mid[0]*(h?1.2:1)) want.set(id, 1); }
   return want;
@@ -35,7 +36,7 @@ export function createRegions({THREE, manifest, baseURL, decode, scene, material
   { const before = material.onBeforeCompile, key = material.customProgramCacheKey();
     material.onBeforeCompile = (sh, r) => { before(sh, r); sh.uniforms.regionMask = {value:maskTex};
       sh.fragmentShader = 'uniform sampler2D regionMask;\n' + sh.fragmentShader.replace('#include <map_fragment>',
-        `{ vec2 rp = vMapUv*vec2(${width.toFixed(1)}, ${height.toFixed(1)}); if (rp.x<${M.extent[0].toFixed(1)} && rp.y<${M.extent[1].toFixed(1)} && min(texelFetch(regionMask, ivec2(max(rp-.3,0.)/${size.toFixed(1)}), 0).r, texelFetch(regionMask, ivec2((rp+.3)/${size.toFixed(1)}), 0).r) > .5) discard; }\n#include <map_fragment>`); };
+        `{ vec2 rp = vMapUv*vec2(${width.toFixed(1)}, ${height.toFixed(1)}); if (rp.x<${M.extent[0].toFixed(1)} && rp.y<${M.extent[1].toFixed(1)} && min(texelFetch(regionMask, ivec2(max(rp-.3,0.)/${size.toFixed(1)}), 0).r, texelFetch(regionMask, clamp(ivec2((rp+.3)/${size.toFixed(1)}), ivec2(0), textureSize(regionMask, 0)-ivec2(1)), 0).r) > .5) discard; }\n#include <map_fragment>`); };
     material.customProgramCacheKey = () => key+'-regions'; material.needsUpdate = true; }
 
   const setMask = (r, on) => { mask[(r.r*M.cols+r.c)*4] = on?255:0; maskTex.needsUpdate = true; };
@@ -79,7 +80,11 @@ export function createRegions({THREE, manifest, baseURL, decode, scene, material
   async function load(id, level){
     const r = byId.get(id), key = id+'/'+level, abort = new AbortController(); busy.set(id, {level, abort});
     try { const res = await fetchFn(baseURL+M.path.replace('{level}', level).replace('{id}', id), {signal:abort.signal}); if (!res.ok) throw Error(res.status);
-      const H = await decode(await res.arrayBuffer()); fetched++; if ((want.get(id)||0)===level) swap(r, build(r, level, H)); failed.delete(key);
+      const H = await decode(await res.arrayBuffer()); 
+      if (abort.signal.aborted || !enabled || want.get(id)!==level) return;
+      const cell=M.levels[level], expected=(r.w/cell+3)*(r.h/cell+3);
+      if (!(H instanceof Uint16Array) || H.length!==expected) throw Error('invalid terrain tile '+key);
+      fetched++; swap(r, build(r, level, H)); failed.delete(key);
     } catch (e) { if (!abort.signal.aborted) failed.set(key, performance.now()); }
     finally { busy.delete(id); pump(); }
   }

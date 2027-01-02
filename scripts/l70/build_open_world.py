@@ -35,7 +35,7 @@ for b in T['buildings']:
 rows = [r for r in read('twin/data/placements.json')['placements'] if r.get('site')]
 for r in rows:
     q = r['site']; b = dict(x=q['x'], y=q['y'], rot=q['rot'], w=r['footprint'][0], d=r['footprint'][1])
-    places.append(dict(id=q['id'], uid='bmr:site:'+q['id'], name=r.get('name') or r['model'], kind='masterwork' if r['type'] == 'masterwork' else 'concept', status='concept', s=SC.index(q['scenario']), t=q['territory'], b=b, solid=True, enter=bool(r.get('walkable'))))
+    places.append(dict(id=q['id'], uid='bmr:site:'+q['id'], name=r.get('name') or r['model'], kind='masterwork' if r['type'] == 'masterwork' else 'concept', status='concept', s=SC.index(q['scenario']), t=q['territory'], b=b, solid=True, enter=bool(r.get('walkable') or r.get('walk'))))
 have = {p['id'] for p in places}
 for q in read('twin/data/concept-sites.json')['sites']:
     if q.get('model_site') in have: continue

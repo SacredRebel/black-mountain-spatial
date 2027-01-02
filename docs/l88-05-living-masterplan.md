@@ -1,0 +1,9 @@
+# L88-05 — Living masterplan integration candidate
+Base: January 1 shared movement/menu main, 4375be0aff88fca24514dab2c1fe18b8fabbc75b.
+Recovery only: existing L66/L72 candidate models and route graph, not new siting. Reconciles selected sacred discovery changes from #19 and terrain continuity from #20 against current main. Both earlier PRs had failed acceptance; this is not a release or a claim that the full map has passed.
+- Today, Proposals only and Vision (all concepts) are distinct; fallback masterworks are discoverable under Sacred, and concept records do not leak into other views.
+- 12 existing L72 walk descriptors now drive both the collection and generated route registry; local entry uses its existing walk mesh. The separately authored virtual Temple of Resonance study is explicitly unplaced; its link is not a real-world portal.
+- Rejected model promises no longer poison the loader cache; detailed models can retry after 20 seconds without dropping their low-detail copy.
+- Recover the earlier terrain bounds, malformed-tile rejection, cancellation and mask fixes without changing ground or placements.
+- Existing coordinates, models, phases, cultural holds and route edges are preserved. No entitlement, acquisition or survey claim.
+Validation: run node --test tests/l88-05-living-masterplan.test.mjs tests/l63-terrain-regions.test.mjs tests/l70-router.test.mjs tests/l72-resonance.test.mjs tests/m2-collection.test.mjs on the exact head. Browser acceptance must capture arrival, village, lake, gardens, temple approach and interior, return path, other districts and mobile view with no debug teleport; report failed loads and collision/grade gaps. The original masterworks do not prove an approved cohesive physical site; retain the mapped height conflict and consultation holds. Grand Portal, detailed landscape furniture, planting/drainage and full-route accessibility remain separate acceptance work. No private source documents copied.

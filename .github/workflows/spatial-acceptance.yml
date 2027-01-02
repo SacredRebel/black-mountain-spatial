@@ -71,3 +71,29 @@ jobs:
           path: ${{ runner.temp }}/spatial-evidence/*.png
           if-no-files-found: ignore
           retention-days: 14
+
+  l88-masterplan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: L88 source, landscape and route regressions
+        run: node --test tests/l88-*.test.mjs
+      - name: Install pinned browser dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/spatial-browser" --no-save --package-lock=false playwright@1.51.1 three@0.170.0
+          "$RUNNER_TEMP/spatial-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: L88 actual scene screenshots and interior spot checks
+        run: PW_ROOT="$RUNNER_TEMP/spatial-browser" SPATIAL_EVIDENCE="$RUNNER_TEMP/l88-evidence" node tests/l88-landscape-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l88-native-scene-evidence
+          path: ${{ runner.temp }}/l88-evidence/*
+          if-no-files-found: ignore
+          retention-days: 14
