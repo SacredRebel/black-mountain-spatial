@@ -221,6 +221,7 @@ import {createTerrainLOD,slopePicture,readSlopes} from './terrain-lod.mjs';
 import {batchFar,HIT_LAYER} from './far-batch.mjs';
 import {takenBy, pictureLimit, picturesFor} from './arrivals.mjs';
 import {createSharp, createRest} from './sharp.mjs';
+import {Pace} from './pace.mjs';
 import {landPlaces,placeFromQuery,loadCommunities} from './destinations.mjs';
 import {buildCollection,thumbOf,findByWorlds,switchFromQuery} from './collection.mjs';
 import {handOff} from './handoff.mjs';
@@ -1634,13 +1635,15 @@ async function softly(){ while (window.__wave?.sweeping) await new Promise(r=>se
 /** After a step on foot with the new menu: the turning keys, the chosen field of view, and a movement that ends as soon as you walk on. */
 function afterStep(dt){ if (keys.Comma) yaw+=dt*1.6; if (keys.Period) yaw-=dt*1.6; const want=fovNow+menu.fov(); if (!world?.travel.kind && Math.abs(camera.fov-want)>.02){ camera.fov=want; camera.updateProjectionMatrix(); }
   if (activity.now && world?.travel.kind) activity.stop(); const p=menu.playing(); if (p){ if (p.playing && (speed>.25 || body.air || world?.travel.kind)) menu.endMove(); p.step(dt); } }
+const pacer=new Pace(renderer.getContext());
 function frame(now){
   if (studySession && !studySession.entered) {
     last=now;
     requestAnimationFrame(frame);
     return;
   }
-  const dt=Math.min(.1,(now-last)/1000); if (!atRest) pace+=(Math.min(2000,now-last)-pace)*.12; last=now;   // a frame that drew nothing says nothing about how long a picture takes
+  if (shownFirst && !atRest && !pacer.ready()) return void requestAnimationFrame(frame);   // the graphics chip is still busy with two pictures: this turn is left out, the next one covers its time
+  const took=now-last, dt=Math.min(.1,took/1000); if (!atRest) pace+=(Math.min(2000,now-last)-pace)*.12; last=now;   // a frame that drew nothing says nothing about how long a picture takes
   if (world?.gallery(now, !!menu?.menu.open)){ menu?.gallery(now); sharp?.stop(); return void requestAnimationFrame(frame); }
   if (menu && welcome.playing && menu.part!=='none') menu.menu.show('none'); else if (menu?.part==='none' && !welcome.playing) menu.walk();
   if (window.__wave && !window.__wave.over && menu && menu.part!=='circle') window.__wave.leave();
@@ -1663,14 +1666,14 @@ function frame(now){
   if (!strong && sharp?.cost) goFiner();
   if (sharp?.tick(now, air && !(sky?menu.moving:flyAnim) && !studySession && !pressed && !burst.visible && arrived && (forced || pace<200), sceneMark())){ requestAnimationFrame(frame); return; }   // the still picture is up: nothing else to draw
   atRest=resting.keeps(now, opened && air && !(sky?menu.moving:flyAnim) && !studySession && !pressed && !burst.visible && !nextPR && !document.hidden && pace>=200, sceneMark()); if (atRest){ requestAnimationFrame(frame); return; }   // every picture takes long here: the one on the screen stays while nothing changes
-  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); sharp?.rendered(now); resting.drawn(now); fitScale(performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0), now); if (air) keepSmooth(dt); if (!opened){ opened=true; void drained(renderer.getContext()).then(()=>{ shownFirst=true; performance.mark('first-picture'); menu?.ready(); window.__wave?.open(); }); } requestAnimationFrame(frame);
+  if (nextPR){ renderer.setPixelRatio(nextPR); resize(); nextPR=0; } const t0=performance.now(); renderer.render(scene, camera); pacer.drawn(); sharp?.rendered(now); resting.drawn(now); fitScale(mobile?performance.now()-t0+(t0-now>0&&t0-now<50?t0-now:0):took, now); if (air) keepSmooth(dt); if (!opened){ opened=true; void drained(renderer.getContext()).then(()=>{ shownFirst=true; performance.mark('first-picture'); menu?.ready(); window.__wave?.open(); }); } requestAnimationFrame(frame);
 }
 // On foot the picture is drawn a little smaller when frames run long (Graphics: Auto), always smaller on Compact, never on Detailed;
 // the map from the air keeps full size. Steps are slow so the picture does not pump.
 const BASE_PR=renderer.getPixelRatio(); let scale=1, slow=0, quick=0, lastFit=0, roof=1, grown=-1e9;   // roof: a size that proved too large a moment after it was tried is not tried again: every change of size costs a long picture
 function fitScale(ms, now){
   const q=$('study-quality').value, want = mode==='fly'||q==='detailed' ? 1 : q==='compact' ? .75 : scale;
-  if (mode!=='fly' && q==='auto'){ slow = ms>(mobile?8:14) ? slow+1 : Math.max(0,slow-1); quick = ms<(mobile?5:8) ? quick+1 : 0; }   // budgets: 10 ms on a phone, 20 on a laptop, with room
+  if (mode!=='fly' && q==='auto'){ if (ms<600) slow = ms>(mobile?8:24) ? slow+1 : Math.max(0,slow-1); quick = ms<(mobile?5:18) ? quick+1 : 0; }   // on a phone the work of handing a picture over; on a computer the whole time from one picture to the next, the graphics chip's share included
   let next = want;
   if (mode!=='fly' && q==='auto' && now-lastFit>500){ if (slow>12){ next=Math.max(.7,scale-.1); if (now-grown<12e3) roof=next; } else if (quick>90 && scale<roof-.01){ next=Math.min(roof,scale+.1); grown=now; } }
   if (Math.abs(next-scale)>.01 || (want!==scale && q!=='auto') || (mode==='fly' && scale!==1)){ scale=next; slow=quick=0; lastFit=now; nextPR=BASE_PR*scale*res; }

@@ -28,6 +28,8 @@
 }
 #root[data-open='true'] {
   pointer-events: auto;
+  -webkit-user-select: none;
+  user-select: none;
 }
 #root[data-s='none'] > * {
   display: none;
@@ -5115,7 +5117,7 @@ a.btn {
     gap: 11px;
     padding: 0 8px 0 7px;
     border: 1px solid rgba(var(--c-gold, 236, 208, 143), 0.3);
-    border-radius: var(--w-round, 24px);
+    border-radius: 24px;
     background: linear-gradient(rgba(var(--c-gold, 236, 208, 143), 0.1), rgba(var(--c-gold, 236, 208, 143), 0) 60%), rgba(var(--c-glass, 8, 29, 27), 0.9);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     font: 600 15.5px/1 var(--sans);
@@ -5148,7 +5150,7 @@ a.btn {
     min-width: 30px;
     height: 26px;
     border-color: rgba(var(--c-ink, 248, 242, 226), 0.2);
-    border-radius: min(13px, var(--w-round, 13px));
+    border-radius: 13px;
     background: rgba(var(--c-ink, 248, 242, 226), 0.07);
     color: var(--dim);
     font-size: 12px;
@@ -5164,7 +5166,7 @@ a.btn {
   }
   #root:not(.fingers) :is(.extra button, .btn.note, .tip) {
     border: 1px solid rgba(var(--c-gold, 236, 208, 143), 0.3);
-    border-radius: var(--w-round, 24px);
+    border-radius: 24px;
     background: rgba(var(--c-glass, 8, 29, 27), 0.9);
   }
   #root:not(.fingers) .tip {

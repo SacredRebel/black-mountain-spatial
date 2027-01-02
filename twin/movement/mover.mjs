@@ -36,31 +36,28 @@ function stepOnce(m, push, world, dt, t) {
   m.want = !moving ? 0 : push.pace ? push.pace : Math.max(Math.min(.8, top), top * (push.run || push.sprint ? 1 : Math.min(1, len / .7)));
   const depth = world.water ? world.water(m.x, m.z) - ground(m.x, m.z, m.y) : 0; if (m.mode === 'ground' && depth > t.wet) m.want = Math.min(m.want, t.walk) * (depth > t.wade ? .55 : 1);
   if (moving) m.aim = Math.atan2(push.x, push.z);
-  const ahead = push.face === undefined ? m.aim : m.aim, off = wrap(ahead - m.yaw), speed = Math.hypot(m.vx, m.vz);
+  const off = wrap(m.aim - m.yaw), speed = Math.hypot(m.vx, m.vz);
 
   // --- facing ---
   if (push.face !== undefined) { m.turn = null; m.yaw += wrap(push.face - m.yaw) * ease(14, dt); }
-  else if (m.turn) { // on the spot: feet first, then away
-    if (moving && Math.abs(wrap(m.aim - m.turn.to)) > .5 && m.turn.t < m.turn.time * .8) startTurn(m, t);
-    const u = m.turn; u.t = Math.min(u.time, u.t + dt); m.yaw = u.from + u.by * turning(u.t / u.time); if (u.t >= u.time) { m.yaw = u.to; m.turn = null; }
-  } else if (moving && m.mode === 'ground' && speed < 1 && Math.abs(off) > .95) startTurn(m, t);
-  else if (!moving && push.look !== undefined && m.mode === 'ground' && speed < .1 && Math.abs(wrap(push.look - m.yaw)) > .45) { m.aim = push.look; startTurn(m, t); }
-  else if (moving) { if (m.real && m.mode === 'ground' && speed > 1) { // eased into and out of the turn, as tight as a foot can hold
-    const most = Math.min(7, t.grip / speed), goal = clamp(off * 7, -most, most); m.spin = (m.spin || 0) + (goal - (m.spin || 0)) * ease(14, dt); const by = Math.abs(m.spin * dt) > Math.abs(off) ? off : m.spin * dt; m.yaw += by; } else { m.spin = 0; const rate = m.mode === 'air' ? 3 : t.steer + (t.steerFast - t.steer) * clamp((speed - t.run) / (t.sprint - t.run), 0, 1); m.yaw += clamp(off * ease(16, dt), -rate * dt, rate * dt); } }
+  else if (moving) { // the way asked for at once; the body comes round while it goes
+    m.turn = null; const rate = m.mode === 'air' ? 8 : t.steer + (t.steerFast - t.steer) * clamp((speed - t.run) / (t.sprint - t.run), 0, 1); m.yaw += clamp(off * ease(30, dt), -rate * dt, rate * dt);
+  } else if (m.turn) { const u = m.turn; u.t = Math.min(u.time, u.t + dt); m.yaw = u.from + u.by * turning(u.t / u.time); if (u.t >= u.time) { m.yaw = u.to; m.turn = null; } } // looking round on the spot
+  else if (push.look !== undefined && m.mode === 'ground' && speed < .1 && Math.abs(wrap(push.look - m.yaw)) > .45) { m.aim = push.look; startTurn(m, t); }
   m.yaw = wrap(m.yaw);
 
   // --- speed over the ground ---
   let wx = 0, wz = 0;
-  if (moving) { const k = m.want * (m.turn ? smooth((m.turn.t / m.turn.time - .45) / .5) : push.face === undefined && m.mode === 'ground' && Math.abs(off) > (m.real ? 2.3 : 1.9) && speed > 1 ? 0 : 1) / len; wx = push.x * k; wz = push.z * k; if (m.real && m.mode === 'ground' && push.face === undefined && !m.turn && k) { const v = m.want * (1 - .38 * clamp(Math.abs(off) / 1.57, 0, 1)); wx = Math.sin(m.yaw) * v; wz = Math.cos(m.yaw) * v; if (speed > .3) { m.vx = Math.sin(m.yaw) * speed; m.vz = Math.cos(m.yaw) * speed; } } }
-  if (m.mode === 'air') { const s = ease(moving ? 2.6 : .5, dt); if (moving) { const k = Math.max(speed, m.want * .8) / (m.want || 1); m.vx += (wx * k - m.vx) * s; m.vz += (wz * k - m.vz) * s; } }
+  if (moving) { wx = push.x * m.want / len; wz = push.z * m.want / len; }
+  if (m.mode === 'air') { const s = ease(moving ? 5 : .5, dt); if (moving) { const k = Math.max(speed, m.want * .8) / (m.want || 1); m.vx += (wx * k - m.vx) * s; m.vz += (wz * k - m.vz) * s; } }
   else if (m.dash > 0) { m.vx = Math.sin(m.yaw) * t.dash; m.vz = Math.cos(m.yaw) * t.dash; }
-  else if (!moving || (wx === 0 && wz === 0 && speed > .05)) { // the keys are let go: the last steps, not a wall
-    if (!m.brake) m.brake = moving ? 9 : speed / Math.max(.05, wayToStop(speed, t)); const k = Math.exp(-m.brake * dt), less = Math.max(0, speed * k - (m.mode === 'swim' ? .2 : .55) * dt) / (speed || 1); m.vx *= less; m.vz *= less;
+  else if (!moving) { // the keys are let go: the last steps, not a wall
+    if (!m.brake) m.brake = speed / Math.max(.05, wayToStop(speed, t)); const k = Math.exp(-m.brake * dt), less = Math.max(0, speed * k - (m.mode === 'swim' ? .2 : .55) * dt) / (speed || 1); m.vx *= less; m.vz *= less;
   } else {
     m.brake = 0; const s = ease(m.mode === 'swim' ? 3 : t.gather, dt), start = t.start[0] + t.start[1] * m.want; let dx = (wx - m.vx) * s, dz = (wz - m.vz) * s; const d = Math.hypot(dx, dz), most = (Math.hypot(wx, wz) < speed ? start * 1.5 : start) * dt; if (d > most) { dx *= most / d; dz *= most / d; } m.vx += dx; m.vz += dz;
   }
   if (m.mode === 'ground' && depth > t.wet) { const v = Math.hypot(m.vx, m.vz); if (v > t.walk) { const k = (t.walk + (v - t.walk) * Math.exp(-7 * dt)) / v; m.vx *= k; m.vz *= k; } } // knee-deep water stops a run at once
-  if (!moving) { /* brake keeps its rate until the body stands */ if (speed < .02) { m.vx = m.vz = 0; } } else if (wx || wz) m.brake = 0;
+  if (!moving) { /* brake keeps its rate until the body stands */ if (speed < .02) { m.vx = m.vz = 0; } }
 
   // --- jumping ---
   m.late = m.mode === 'air' ? m.late - dt : t.late; m.early = push.jump ? t.early : Math.max(0, m.early - dt);

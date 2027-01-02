@@ -21,9 +21,9 @@ test('north is forward: walk, run and sprint at the speeds of every world', () =
   for (const k of ['walk', 'run', 'sprint', 'crouch', 'dash']) assert.equal(TUNE[k], TABLE[k], k + ' of the old walker');
 });
 
-test('it comes to rest in a step after a walk and two after a run, and turns round on its feet', () => {
-  for (const [how, far] of [[{}, .3], [{ run: true }, 1]]) { const w = go(createWalker(flat), { x: 0, y: 1, ...how }, 2), y = w.y; go(w, { x: 0, y: 0 }, 2); assert.ok(w.y - y <= far && w.y - y > .1, `${w.y - y} m`); }
-  const w = createWalker(flat); w.put(0, 0, 0); let t = 0; while (Math.abs(Math.abs(w.face) - Math.PI) > .05 && t < 3) { w.step({ x: 0, y: -1 }, dt); t += dt; } assert.ok(t > .5 && t < 1, `half a turn in ${t} s`);
+test('it comes to rest in a step after a walk and after a run, and turns round at once', () => {
+  for (const [how, far] of [[{}, .3], [{ run: true }, 1]]) { const w = go(createWalker(flat), { x: 0, y: 1, ...how }, 2), y = w.y; go(w, { x: 0, y: 0 }, 2); assert.ok(w.y - y <= far && w.y - y > .05, `${w.y - y} m`); }
+  const w = createWalker(flat); w.put(0, 0, 0); let t = 0; while (Math.abs(Math.abs(w.face) - Math.PI) > .05 && t < 3) { w.step({ x: 0, y: -1 }, dt); t += dt; } assert.ok(t < .35, `half a turn in ${t} s`);
 });
 
 test('a jump of three quarters of a metre, a second one in the air, and a landing that is told', () => {
