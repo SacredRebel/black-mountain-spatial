@@ -468,7 +468,7 @@ let aerialPixel = null, land = null, ring = null; const GP = coverImg && (() => 
   return (x,y)=>{ const k=(Math.min(a.height-1,((TR.height-y)/TR.height*a.height)|0)*a.width+Math.min(a.width-1,(x/TR.width*a.width)|0))*4; o.r=lin(a.data[k]); o.g=lin(a.data[k+1]); o.b=lin(a.data[k+2]); o.cover=b.data[k]/255; o.bare=b.data[k+1]/255; o.road=b.data[k+2]/255; aerialPixel?.(x,y,o); return o; }; })();
 function underBuilding(pad){ const cell=60, grid=new Map(); for (const b of T.buildings.concat(SITED)) if (inScen(b)){ const r=Math.max(b.w,b.d)*.71+pad+9; for (let i=Math.floor((b.x-r)/cell); i<=Math.floor((b.x+r)/cell); i++) for (let j=Math.floor((b.y-r)/cell); j<=Math.floor((b.y+r)/cell); j++){ const k=i*1000+j; (grid.get(k)||grid.set(k,[]).get(k)).push([b,Math.cos(b.rot),Math.sin(b.rot)]); } }
   return (x,y,r=0)=>{ for (const [b,c,s] of grid.get(Math.floor(x/cell)*1000+Math.floor(y/cell))||[]){ const dx=x-b.x, dy=y-b.y, u=dx*c+dy*s, v=-dx*s+dy*c; if (Math.abs(u)<b.w/2+pad+r*.7 && Math.abs(v)<b.d/2+pad+r*.7 || b.pad && inRing(b.pad,u*.95,v*.95)) return true; } return false; }; }
-function placeTrees(only){ if (!land) return; if (only) land.relift(only); else { const drive=T.drives.filter(d=>SCN.indexOf(d.scenario)<=scenIdx).map(d=>({pts:d.p,bb:bbox([d.p.map(q=>[q[0],q[1]])])})), onDrive=(x,y)=>drive.some(({pts,bb})=>x>bb[0]-4 && y>bb[1]-4 && x<bb[2]+4 && y<bb[3]+4 && pts.some((p,i)=>{ if(!i) return false; const q=pts[i-1], vx=p[0]-q[0], vy=p[1]-q[1], k=Math.max(0,Math.min(1,((x-q[0])*vx+(y-q[1])*vy)/(vx*vx+vy*vy||1))); return Math.hypot(x-q[0]-k*vx,y-q[1]-k*vy)<3.4; })), hit=underBuilding(2.5), near=underBuilding(.5), path=(x,y)=>scenIdx>=2&&bench.bare(x,y), gated=scenIdx===SCN.length-1?clearOfTrees:()=>false; land.setBlocked((x,y)=>near(x,y)||onDrive(x,y)||gated(x,y), (x,y,r)=>hit(x,y,r)||onDrive(x,y)||path(x,y)||gated(x,y)); } }
+function placeTrees(only){ if (!land) return; if (only) land.relift(only); else { const drive=T.drives.filter(d=>SCN.indexOf(d.scenario)<=scenIdx).map(d=>({pts:d.p,bb:bbox([d.p.map(q=>[q[0],q[1]])])})), onDrive=(x,y)=>drive.some(({pts,bb})=>x>bb[0]-4 && y>bb[1]-4 && x<bb[2]+4 && y<bb[3]+4 && pts.some((p,i)=>{ if(!i) return false; const q=pts[i-1], vx=p[0]-q[0], vy=p[1]-q[1], k=Math.max(0,Math.min(1,((x-q[0])*vx+(y-q[1])*vy)/(vx*vx+vy*vy||1))); return Math.hypot(x-q[0]-k*vx,y-q[1]-k*vy)<3.4; })), hit=underBuilding(2.5), near=underBuilding(.5), path=(x,y)=>scenIdx>=2&&bench.bare(x,y), gated=scenIdx===SCN.length-1?clearOfTrees:()=>false; land.setBlocked((x,y)=>near(x,y)||onDrive(x,y)||gated(x,y)||creatures?.bare(x,y), (x,y,r)=>hit(x,y,r)||onDrive(x,y)||path(x,y)||gated(x,y)); } }
 if (NATURE){ prog(.88, 'Planting the measured trees…');
   try { const far = await heights(await fetchBuf('data/'+NATURE.far.file,.88,.9,'Reading the mountains…'));
     ring = surroundings({scene, day, detail:GU.detailMap, H:far, meta:NATURE.far, width:TR.width, height:TR.height, edge:hBase, phone:light, colours:NATURE.ground.palette});
@@ -723,7 +723,7 @@ function housesAt(x,y){ const n=T.buildings.length*1e4+SITED.length; if (n!==hou
 function onBuilding(x,y,but){ for (const b of housesAt(x,y)){ if (b===but || Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.w || !inScen(b)) continue; const [u,v]=local(b,x,y); if (b.pad? inRing(b.pad,u,v) : b.round? Math.hypot(u,v)<b.w/2+.9 : Math.abs(u)<b.w/2+.9 && Math.abs(v)<b.d/2+.9) return true; } return false; }
 // Grass, stones and the bench's planted oaks close to the walker. The land, the measured trees and the sunlight are nature.mjs and daylight.mjs.
 const nature = createNature({THREE, scene, S, heightAt:meshAt, trees:[], compact:light, still:matchMedia('(prefers-reduced-motion:reduce)').matches, treeHidden:()=>false, hideFar(){}, farChanged(){ day.touch(); },
-  bare:(x,y)=>onBuilding(x,y)||onDrive(x,y)||onRoute(x,y)||bench.bare(x,y)||(GP?.(x,y).road||0)>.35, plantingOn:()=>bench.root.visible, tone:GP});
+  bare:(x,y)=>onBuilding(x,y)||onDrive(x,y)||onRoute(x,y)||bench.bare(x,y)||creatures?.bare(x,y)||(GP?.(x,y).road||0)>.35, plantingOn:()=>bench.root.visible, tone:GP});
 nature.planting(PLANTING);
 const near3=[]; let trunkAt=null; // stems of the measured trees within reach of the walker
 function trunk(x,y,wide=0){ const T0=land?.trees; if (T0 && (!trunkAt || Math.hypot(x-trunkAt[0],y-trunkAt[1])>12)){ trunkAt=[x,y]; near3.length=0; for (let i=0;i<T0.n;i++) if (T0.k[i]!==2 && Math.abs(T0.x[i]-x)<30 && Math.abs(T0.y[i]-y)<30 && !land.isHidden(i)) near3.push([T0.x[i],T0.y[i],.25+T0.h[i]*.022,T0.r[i]+.5,T0.h[i]]); }
@@ -810,7 +810,7 @@ function applyScenario(i){
   for (const d of T.drives) d.mesh.visible = SCN.indexOf(d.scenario) <= scenIdx;
   const s = T.scenarios[i]; $('scenDesc').innerHTML = i===0?`<b>Today.</b> What stands on the land now. ${TODAY_NOTE}`:`<b>${i===SCN.length-1?'Vision':esc(s.name)}.</b> ${i===SCN.length-1?'Everything planned, together on one map.':esc(scenarioTitle(s))+'.'} All of it is concept: siting and approvals are unconfirmed.`;
   regions?.refresh(); placeTrees(); nature.refresh(); showBench(); redrawOverlay(); renderMetrics(); try{ localStorage.setItem('bmr-scen', i); }catch(e){}
- gate.show(i===SCN.length-1); horses?.step(0,0,0,false);   // hidden at once; the next step on foot shows them again in the Vision
+ gate.show(i===SCN.length-1); horses?.step(0,0,0,false); creatures?.step(0,false);   // hidden at once; the next step on foot shows them again in the Vision
 }
 $('b-met').addEventListener('click', e=>{ const b=e.target.closest('#phases button'); if(b) applyScenario(+b.dataset.i); });
 
@@ -1257,7 +1257,7 @@ function pick(){
 }
 
 // ------------------------------------------------------------------ walking physics, doors, interiors
-let nearDoor=null, horses=null;
+let nearDoor=null, horses=null, creatures=null;
 function clearDoor(){ nearDoor=null; }
 function local(b, x, y){ const dx=x-b.x, dy=y-b.y, c=Math.cos(b.rot), s=Math.sin(b.rot); return [dx*c+dy*s, -dx*s+dy*c]; }
 const WALKED=[];   // L72-06: models with a walk file (row.walk): their floors and walls are real on this map
@@ -1266,7 +1266,7 @@ const PONDS=(LIVING?.layers.water_status||[]).filter(f=>f.p.kind==='pond').map(f
 const inPond=(x,y)=>PONDS.some(r=>inRing(r,x,y));
 function blocked(x, y, dropping){
   if (!dropping && sitedAt(x,y)===null) return true;
-  if (bench.solid(x,y) || trunk(x,y) || gate.solid(x,y) || inPond(x,y) || horses?.solid(x,y)) return true;
+  if (bench.solid(x,y) || trunk(x,y) || gate.solid(x,y) || inPond(x,y) || horses?.solid(x,y) || creatures?.solid(x,y)) return true;
   for (const b of WALKED){ if (Math.abs(x-b.x)>b.w || Math.abs(y-b.y)>b.d || !inScen(b)) continue; const [u,v]=local(b,x,y); if (WALK.meets(b.solids,u,v)) return true; }
   for (const b of T.buildings){ if (!inScen(b)) continue; const R=Math.max(b.w,b.d); if (Math.abs(x-b.x)>R || Math.abs(y-b.y)>R) continue;
     const [u,v]=local(b,x,y), r=.32;
@@ -1426,7 +1426,7 @@ function stepWalk(dt){
   if (a.camera && !study && !inside){ const {drop}=cycleCamera(rig); say('Camera: '+MODE_NAMES[rig.mode], 1500);
     if (drop){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } }   // leaving free fly sets you down under it
   const flying=rig.mode==='fly' && !inside && !study, f=flying?0:a.move.y, s_=flying?0:a.move.x, outdoors=mode==='walk' && !inside && !study;
-  if (a.use && !flying){ if (nearDoor) (typeof walkIn==='function'?walkIn:enterBuilding)(nearDoor); else if (inside) exitBuilding(); else if (horses?.near) horses.ride(); }
+  if (a.use && !flying){ if (nearDoor) (typeof walkIn==='function'?walkIn:enterBuilding)(nearDoor); else if (inside) exitBuilding(); else if (horses?.near) horses.ride(); else creatures?.act?.run(); }
   const ways={run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, on=walker && !study && !walker.made;
   walker?.meet(walkPos.x,walkPos.y,face);
   const res=on ? {speed:1, landed:0, events:[]} : stepMover(body, {amount:flying?0:a.amount, run:a.run, sprint:a.sprint, crouch:a.crouch && !flying, jump:a.jump && outdoors, dash:a.dash && outdoors}, dt);
@@ -1652,7 +1652,7 @@ function frame(now){
     fly.update();
     const [mx,my]=M(camera.position.x,camera.position.z); const g=hAt(mx,my)+8; if (camera.position.y<g) camera.position.y=g;
     const d=camera.position.distanceTo(fly.target); markers.visible = d>350 && menu?.part!=='circle'; markersFar.visible = false;   // M2: district names from far away; declutter() keeps them apart
-  } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); world?.ride(dt) || stepWalk(dt); welcome.shoot?.(dt,firing,now); if (menu) afterStep(dt); } horses?.step(dt, walkPos.x, walkPos.y, scenIdx===SCN.length-1 && !inside && !studySession); nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
+  } else { markers.visible=markersFar.visible=false; if (welcome.playing) welcome.step(dt,now); else { gate.settle(); world?.ride(dt) || stepWalk(dt); welcome.shoot?.(dt,firing,now); if (menu) afterStep(dt); } horses?.step(dt, walkPos.x, walkPos.y, scenIdx===SCN.length-1 && !inside && !studySession); creatures?.step(dt, scenIdx===SCN.length-1 && !inside && !studySession); nature.update(walkPos.x,walkPos.y,walkPos.z,dt); bench.tick(dt); }
   sound.update(dt, duskV, !air); if (burst.visible) burstTick(dt);
   if (regions && !studySession){ const [ex,ey]=M(camera.position.x,camera.position.z); regions.update({x:ex,y:ey,z:camera.position.y}); }
   if (!studySession) groundLOD.update(camera.position, renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360)), groundCovered);
@@ -1970,6 +1970,7 @@ const worldUp=import('./world/index.mjs').then(m=>m.openWorld({THREE, scene, cam
   mode:()=>mode, scenario:()=>scenIdx, inside:()=>inside, yaw:()=>yaw, setYaw:v=>{yaw=syaw=v;}, atDoor:id=>{ const b=placed.find(b=>b.id===id); return b?.front?.at ? beside(b,[b.front.at,-b.d/2,0,-1],3) : null; }, walkPos:()=>walkPos, setPos:(x,y,z)=>{walkPos.x=x;walkPos.y=y;walkPos.z=z;}, pose:p=>pose(p), input:dt=>{ const a=play.frame(performance.now(),dt); firing=a.fire && rig.mode!=='fly'; return a; }, rig, floor:(x,z)=>sceneFloor(x,z), solid:(x,y,z)=>camSolid(x,y,z), leafy:(x,y,z)=>leafy(x,y,z), leaveInside:()=>exitBuilding(true), under:()=>M(fly.target.x,fly.target.z), studying:()=>!!studySession,
   get sitesOff(){return sitesOff;}, set sitesOff(v){sitesOff=v;}, cutFlight:()=>{flyAnim=null;}})).then(w=>{ world=w; window.__twin.world=w; return import('./world/horses.mjs'); }).then(m=>{   // horses that wait on the land of the Vision
   horses=window.__twin.horses=m.createHorses({S, groundAt:(x,y)=>groundAt(x,y,true).z, travel:()=>world.travel, touch:()=>day.touch(), extra:welcome.mine?[m.STALLION]:[], make:h=>{ const o=world.travel.horse(h); o.name='horse'; scene.add(o); return o; }, prepare:o=>{ day.adoptAll(o); return readyPerson(o); }}); }).catch(e=>console.warn('open world:',e.message));
+void worldUp.then(()=>conceptsReady).then(()=>import('./world/creatures.mjs')).then(m=>m.openCreatures({THREE, scene, day, phone:mobile, S, height:underfoot, onLand:(x,y)=>ranchHas(L,x,y), inPond, closed:(x,y)=>onBuilding(x,y)||onDrive(x,y)||bench.solid(x,y)||bench.bare(x,y)||gate.solid(x,y)||nature.trunk(x,y), trees:()=>land, models:()=>[...placed,...concepts.list].filter(inScen), local, walkPos:()=>walkPos, busy:(x,y)=>!!horses?.solid(x,y), play:activity.start, regrass:()=>{ land?.regrass(); nature.refresh(); }, prepare:readyPerson})).then(c=>{ creatures=window.__twin.creatures=c; }).catch(e=>console.warn('animals:',e.message));   // without them the map is as before
 // ------------------------------------------------------------------ the new menu: everything it may read and do (menu-map.mjs says what it makes of it)
 void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_KEY}]=await Promise.all([import('./world/router.mjs'),import('./living-earth.mjs')]); let movers=new Map();
   const cam=id=>{ if (inside) return; const {drop}=cycleCamera(rig,id); if (drop && !world?.travel.kind){ const [x,y]=M(drop[0],drop[2]); if (ranchHas(L,x,y) && !blocked(x,y)){ walkPos.x=x; walkPos.y=y; walkPos.z=groundAt(x,y).z; } } };
@@ -1992,7 +1993,7 @@ void window.__menuUp.then(async up=>{ const [{routeSteps,routeCautions},{SLOPE_K
     setCharacter:async({body,outfit})=>{ const card={v:1, body, colors:myCard?.colors??{skin:'#b97a57',hair:'#33251d',outfit:'#176b5b',eyes:'#493525'}, outfit, items:myCard?.items??[]}, me=visitorModel(card);
       try{ const person=me&&await import('./visitor-person.mjs').then(m=>m.loadPerson(THREE,me.id,me.colors)).then(readyPerson); personAsked=true; myCard=card; try{ localStorage.setItem('bmr-character-v1',JSON.stringify(card)); }catch(e){} wearPerson(person||null); return true; }catch(e){ console.warn('look:',e.message); return false; } },
     moves:async()=>{ const p=visitor.userData.other; if (!p) return null; if (!movers.has(p)) movers.set(p, import('./moves.mjs').then(m=>m.createMoves(THREE, p, /ananya|feminine/.test(p.userData.body)?'lemurian-linen-feminine':'lemurian-linen-masculine'))); return movers.get(p); }});
-  { const hud=up.game.hud; up.game.hud=()=>{ const h=hud(); if (!h.act && horses?.near && mode!=='fly') h.act={icon:'horse', name:'Ride', run:()=>horses.ride()}; if (!welcome.armed) (h.idle??=[]).push('fire'); return h; }; }
+  { const hud=up.game.hud; up.game.hud=()=>{ const h=hud(); if (!h.act && horses?.near && mode!=='fly') h.act={icon:'horse', name:'Ride', run:()=>horses.ride()}; if (!h.act && creatures?.act && mode!=='fly') h.act=creatures.act; if (!welcome.armed) (h.idle??=[]).push('fire'); return h; }; }
   menu=up; window.__twin.menu=up; if (WALKING && mode==='fly'){ up.land(); const id=mapParams.get('place'); if (id && !up.again) up.there=Promise.race([worldUp.then(()=>world.arrive(id)), new Promise(r=>setTimeout(r,20000))]).catch(()=>{}); } if (shownFirst) up.ready(); const last=askedEarly.pop(); if (last) last(up); else if (mode!=='fly') up.walk();   // back out of a portal, or straight into a building: you stand there, without the start
 }).catch(e=>console.warn('menu:',e.message));
 }
