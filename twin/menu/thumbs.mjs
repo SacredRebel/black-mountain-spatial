@@ -19,14 +19,16 @@ export function setShown(kept, id, yes){ id = buttonId(id); const usual = !HIDDE
 
 // the arc of the right thumb, from the lower right corner: the large one, then the small ones round it
 const ARC = [[58, 66, 84], [134, 48, 58], [126, 116, 56], [52, 142, 56], [190, 92, 56]];
-const side = [['map', 46], ['bag', 46], ['view', 46], ['rest', 46]];
+/** How far down the Menu button reaches. */
+const MENU = 60;
+const side = [['more', 46], ['map', 46], ['bag', 46], ['view', 46], ['rest', 46]];
 /**
  * Where every button sits: {id: {x, y, d, right}} in pixels of the screen, the middle and the width. `thumbs` are the world's own buttons in
  * its order, `tools` the small ones at the top, `edge` what a notch takes, `menu` how far the Menu button reaches in from the right, `mini` true where the round map already stands in the corner.
  */
 export function layout({w, h, thumbs = [], tools = [], kept = cleanButtons(), edge = {}, mini = false, lift = 0, menu = 122, prompt = [0, 50]}){
   const wide = w > h, own = kept.at[wide ? 'wide' : 'tall'], e = {top:0, right:0, bottom:0, left:0, ...edge}, z = kept.size, out = {};
-  const put = (id, x, y, d) => { const p = own[buttonId(id)]; if (p){ x = p[0]*w/1000; y = p[1]*h/1000; } const r = d/2+4; out[id] = {x:Math.round(Math.max(e.left+r, Math.min(w-e.right-r, x))), y:Math.round(Math.max(e.top+r, Math.min(h-e.bottom-r, y))), d:Math.round(d), moved:!!p}; };
+  const put = (id, x, y, d) => { const p = own[buttonId(id)]; if (p){ x = p[0]*w/1000; y = p[1]*h/1000; } const r = d/2+4; x = Math.max(e.left+r, Math.min(w-e.right-r, x)); y = Math.max(e.top+r, Math.min(h-e.bottom-r, y)); /* never on the Menu button: below it */ if (p && x+r > w-menu && y-r < e.top+MENU) y = e.top+MENU+r; out[id] = {x:Math.round(x), y:Math.round(y), d:Math.round(d), moved:!!p}; };
   const run = thumbs.findIndex(id => buttonId(id) === 'run'), order = run > 0 ? [thumbs[run], ...thumbs.filter((_, i) => i !== run)] : thumbs;
   order.forEach((id, i) => { const [x, y, d] = ARC[Math.min(i, ARC.length-1)]; put(id, w-e.right-x*z, h-e.bottom-lift-y*z, d*z); });
   // the golden button above the arc, its right edge on the edge of the thumb
@@ -36,3 +38,13 @@ export function layout({w, h, thumbs = [], tools = [], kept = cleanButtons(), ed
   return out; }
 /** A finger let go of a button there: kept for this way of holding the phone. */
 export function moveButton(kept, id, x, y, w, h){ const k = w > h ? 'wide' : 'tall'; return cleanButtons({...kept, at:{...kept.at, [k]:{...kept.at[k], [buttonId(id)]:[Math.max(0, Math.min(1000, x/w*1000)), Math.max(0, Math.min(1000, y/h*1000))]}}}); }
+
+// ---- how a page follows the hand: pure sums, used by menu.mjs -----------------------------------------------------------------------------
+/** Where a flick would come to rest: `at` in pixels, `v` in pixels a second. */
+export const flick = (at, v, rate = .994) => at+v/1000*rate/(1-rate);
+/** Past the end the hand is followed less and less, never stopped short. */
+export const rubber = (over, size) => over*size*.55/(size+.55*Math.abs(over));
+/** One moment of a spring that does not swing over: {x, v} after `dt` seconds on the way to `to`. `response` is how long it takes, in seconds. */
+export function spring(x, v, to, dt, response = .3){ const w = 2*Math.PI/response, a = x-to, b = v+w*a, e = Math.exp(-w*dt); return {x:to+(a+b*dt)*e, v:(v-w*b*dt)*e}; }
+/** The resting place nearest to where the flick is going; never more than `reach` places from the one it started at. */
+export const rest = (spots, at, v, from = null, reach = 1) => { const to = flick(at, v), all = from === null ? spots : spots.filter((_, i) => Math.abs(i-from) <= reach); return all.reduce((a, b) => Math.abs(b-to) < Math.abs(a-to) ? b : a); };

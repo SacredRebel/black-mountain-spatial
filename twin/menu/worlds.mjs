@@ -2,7 +2,7 @@
 // this one list. It is written here, in Lemuria Worlds, and copied to the map by scripts/menu-fingerprint.mjs; a test in each
 // repository fails when the two differ. `path` is an address of Lemuria Worlds; Black Mountain is the place that has its own site.
 const PLACES = [
-  ['sanctuary', 'Sanctuary', 'Home. Ten doors, ten keepers', '#ecd08f', '/sanctuary', [['gem', 'The crystal temple'], ['worlds', 'A door to every world'], ['people', 'People to meet']]],
+  ['sanctuary', 'Sanctuary', 'Home. A keeper at every door', '#ecd08f', '/sanctuary', [['gem', 'The crystal temple'], ['worlds', 'A door to every world'], ['people', 'People to meet']]],
   ['living-earth', 'Living Earth', 'The living planet, walked on foot', '#8fd18a', '/worlds/living-earth', [['home', 'Village and farm'], ['leaf', 'Your garden'], ['people', 'Eight neighbours']]],
   ['black-mountain', 'Black Mountain', 'The land itself. A proposal', '#e9a06c', '', [['hill', 'The measured land'], ['home', 'Every building'], ['horse', 'On foot, by horse, in the air']]],
   ['skysea', 'Skysea', 'Sky and sea', '#7cc8e6', '/worlds/skysea', [['horse', 'Ride the stag'], ['wing', 'Whales in the sky'], ['journey', 'Calls to answer']]],
