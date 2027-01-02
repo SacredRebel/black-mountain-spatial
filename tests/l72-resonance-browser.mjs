@@ -20,6 +20,20 @@ try {
   const shot = f => page.screenshot({path: join(out, f), timeout: 120000});
   for (const g of got){ const id = g.id; await page.evaluate(id => { const t = window.__twin, b = t.placed.find(q => q.id === id), r = b.d / 2 + 16; t.startWalk(b.x + 7, b.y - r, 350); }, id);
     await page.waitForFunction(id => window.__twin.placed.find(q => q.id === id).model.ready, id); await page.waitForTimeout(2500); await shot(`l72-walk-${id.slice(6)}.png`); }
+  // L81-02: use the actual layer switch, not a camera or visibility override, to recover the sacred concept district.
+  await ui.show(page,'map','places');
+  await ui.land(page,'proposed');
+  assert.equal(await ui.which(page),'proposed');
+  await ui.find(page,'temple of resonance');
+  assert.equal((await ui.rows(page)).filter(r=>r.id==='s-l72-grand-temple').length,0);
+  await ui.land(page,'vision');
+  assert.equal(await ui.which(page),'vision');
+  await ui.find(page,'temple of resonance');
+  assert.equal((await ui.rows(page)).filter(r=>r.id==='s-l72-grand-temple').length,1);
+  await ui.pick(page,'s-l72-grand-temple');
+  await ui.card(page,/Temple of Resonance/);
+  assert.match(await ui.text(page),/Explore full virtual temple/);
+  await shot('l81-02-sacred-discovery.png');
   // Its card in Places leads inside, on this map: real floors, the walls hold, and the card says it is a proposal.
   await ui.find(page, 'temple of resonance'); await ui.pick(page, (await ui.rows(page)).find(r => r.id === 's-l72-grand-temple' || /Temple of Resonance/.test(r.name)).id); await ui.card(page, /Temple of Resonance/); assert.match(await ui.text(page), /Concept/); await ui.press(page, 'Go inside'); await ui.walking(page);
   await page.waitForFunction(() => { const t = window.__twin, b = t.placed.find(q => q.id === 's-l72-grand-temple'), p = t.walkPos; return t.mode === 'walk' && Math.abs(p.x-b.x) < b.w/2 && Math.abs(p.y-b.y) < b.d/2 && Math.abs(p.z-b.pad_z) < .5; }); await page.waitForTimeout(2500); await shot('l72-inside-temple.png');
