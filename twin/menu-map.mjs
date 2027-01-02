@@ -247,10 +247,10 @@ export async function openMenu(){
   // the small round map: the land around you, north up
   let mini = null, miniAt = 0; game.thumbsReady = (els, box) => { game.fingers = els; mini = Object.assign(document.createElement('canvas'), {width:232, height:232}); box.append(mini); };
   const round = on => { const box = mini?.parentElement; if (box) box.style.visibility = on ? '' : 'hidden'; };
-  function drawMini(now){ round(true); if (now-miniAt < 350 || !mini) return; miniAt = now; const x = mini.getContext('2d'), at = here(), span = 420, im = c.ground(), k = im.width/c.size[0], ky = im.height/c.size[1], s = mini.width/span; x.fillStyle = '#0d2f2b'; x.fillRect(0, 0, 232, 232); x.drawImage(im, (at.x-span/2)*k, (c.size[1]-at.y-span/2)*ky, span*k, span*ky, 0, 0, 232, 232);
+  function drawMini(now){ round(true); if (now-miniAt < 100 || !mini) return; miniAt = now; const x = mini.getContext('2d'), at = here(), span = 420, im = c.ground(), k = im.width/c.size[0], ky = im.height/c.size[1], s = mini.width/span; x.fillStyle = '#0d2f2b'; x.fillRect(0, 0, 232, 232); x.drawImage(im, (at.x-span/2)*k, (c.size[1]-at.y-span/2)*ky, span*k, span*ky, 0, 0, 232, 232);
     const P = (a, b) => [116+(a-at.x)*s, 116-(b-at.y)*s]; x.fillStyle = 'rgba(248,242,226,.75)'; for (const it of places()) if (!it.land && it.count === 1 && visible(it) && Math.abs(it.x-at.x) < 220 && Math.abs(it.y-at.y) < 220){ const [a, b] = P(it.x, it.y); x.fillRect(a-3, b-3, 6, 6); }
     const r = c.world?.route; if (r){ x.strokeStyle = '#ecd08f'; x.lineWidth = 5; x.lineJoin = 'round'; x.beginPath(); r.points.forEach((p, i) => x[i ? 'lineTo' : 'moveTo'](...P(p[0], p[1]))); x.stroke(); }
-    for (const n of c.notes()){ const [a, b] = P(n.x, n.y); x.fillStyle = '#ffd34a'; x.beginPath(); x.arc(a, b, 4, 0, 7); x.fill(); } x.save(); x.translate(116, 116); x.rotate(-c.yaw); x.fillStyle = '#fff'; x.strokeStyle = 'rgba(6,24,22,.8)'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(0, -13); x.lineTo(9, 10); x.lineTo(0, 5); x.lineTo(-9, 10); x.closePath(); x.stroke(); x.fill(); x.restore(); }
+    for (const n of c.notes()){ const [a, b] = P(n.x, n.y); x.fillStyle = '#ffd34a'; x.beginPath(); x.arc(a, b, 4, 0, 7); x.fill(); } }
 
   // ---- the camera of the map: over the land, the chosen place under its card ---------------------------------------------------------------------
   const TILT = .66, sky = {on:false, x:0, y:0, d:900, a:0, nx:.28, ny:-.5, now:null, to:null, t:1, moving:false};

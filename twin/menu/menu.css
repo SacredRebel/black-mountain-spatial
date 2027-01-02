@@ -1640,7 +1640,7 @@ button.key {
   bottom: 44px;
 }
 .open.two {
-  bottom: 100px;
+  bottom: 102px;
 }
 /* over a page to read */
 .paper[data-s='hud'] .sh.h {
@@ -1662,7 +1662,7 @@ button.key {
 .views {
   position: absolute;
   right: 44px;
-  bottom: 156px;
+  bottom: 160px;
   display: grid;
   justify-items: end;
   gap: 2px;
@@ -1722,21 +1722,6 @@ button.key {
   width: 100%;
   height: 100%;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
-  /* the ring turns as one finished picture: turned inside, it would be painted anew for every picture of the world */
-  animation: sp 160s linear infinite;
-  will-change: transform;
-}
-.mini .spin {
-  animation: none;
-}
-.mini:after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  border: 7px solid transparent;
-  border-bottom: 13px solid var(--ink);
-  transform: translate(-50%, -70%);
 }
 @media (max-width: 760px) {
   #top {
@@ -5121,4 +5106,146 @@ a.btn {
     --actions-right: calc(163px * var(--thumbs-z, 1) + 12px + env(safe-area-inset-right));
     --actions-bottom: calc(23px + var(--thumbs-lift, 0px) + env(safe-area-inset-bottom));
   }
+}
+
+/* ---- the buttons beside the walk, with a mouse and keys: the same round dark green and gold as the pages. The sign stands in a gold ring, the key waits quietly at the end. ---- */
+@media (min-width: 761px) {
+  #root:not(.fingers) :is(.open, .views button, .prompt) {
+    min-height: 48px;
+    gap: 11px;
+    padding: 0 8px 0 7px;
+    border: 1px solid rgba(var(--c-gold, 236, 208, 143), 0.3);
+    border-radius: var(--w-round, 24px);
+    background: linear-gradient(rgba(var(--c-gold, 236, 208, 143), 0.1), rgba(var(--c-gold, 236, 208, 143), 0) 60%), rgba(var(--c-glass, 8, 29, 27), 0.9);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    font: 600 15.5px/1 var(--sans);
+    letter-spacing: 0.01em;
+    transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease), scale 0.14s var(--ease);
+  }
+  #root:not(.fingers) :is(.open, .views button) {
+    width: 158px;
+  }
+  #root:not(.fingers) .views button:not(.cb) {
+    width: 190px;
+  }
+  #root:not(.fingers) .views {
+    gap: 6px;
+  }
+  #root:not(.fingers) :is(.open, .views button, .prompt) > .ic {
+    order: -1;
+    flex: none;
+    box-sizing: border-box;
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+    border: 1px solid rgba(var(--c-gold, 236, 208, 143), 0.42);
+    border-radius: 50%;
+    background: rgba(var(--c-deep, 6, 24, 22), 0.6);
+  }
+  #root:not(.fingers) :is(.open, .views button, .prompt) > .key {
+    order: 1;
+    margin-left: auto;
+    min-width: 30px;
+    height: 26px;
+    border-color: rgba(var(--c-ink, 248, 242, 226), 0.2);
+    border-radius: min(13px, var(--w-round, 13px));
+    background: rgba(var(--c-ink, 248, 242, 226), 0.07);
+    color: var(--dim);
+    font-size: 12px;
+  }
+  #root:not(.fingers) .prompt {
+    padding-right: 10px;
+  }
+  #root:not(.fingers) .prompt > .key {
+    margin-left: 6px;
+  }
+  #root:not(.fingers) .prompt:disabled {
+    padding-right: 20px;
+  }
+  #root:not(.fingers) :is(.extra button, .btn.note, .tip) {
+    border: 1px solid rgba(var(--c-gold, 236, 208, 143), 0.3);
+    border-radius: var(--w-round, 24px);
+    background: rgba(var(--c-glass, 8, 29, 27), 0.9);
+  }
+  #root:not(.fingers) .tip {
+    padding-inline: 20px;
+  }
+  /* the way into everything is the one in gold */
+  #root:not(.fingers) .open:not(.two) {
+    border-color: rgba(var(--c-gold, 236, 208, 143), 0.72);
+  }
+  #root:not(.fingers) .open:not(.two) > .ic {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: rgb(var(--c-deep, 8, 28, 26));
+  }
+  #root:not(.fingers) .views button[aria-pressed='true'] {
+    border-color: var(--gold);
+  }
+}
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  #root:not(.fingers) :is(.open, .views button, .prompt:enabled):hover {
+    border-color: var(--gold);
+    background-color: rgba(var(--c-glass-hi, 20, 56, 50), 0.96);
+  }
+  #root:not(.fingers) :is(.open, .views button, .prompt:enabled):hover > .key {
+    color: var(--ink);
+  }
+  .mini:hover .geo {
+    opacity: 1;
+  }
+}
+/* ---- the round map: north stays up, the arrow with its light shows where one looks ---- */
+.mini .p {
+  box-shadow: inset 0 0 0 1px rgba(var(--c-gold, 236, 208, 143), 0.5), 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.mini .p:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 58%, rgba(var(--c-deep, 6, 24, 22), 0.55));
+}
+.mini .north circle {
+  fill: rgb(var(--c-deep, 8, 28, 26));
+  stroke: var(--gold);
+  stroke-width: 0.8;
+}
+.mini .north text {
+  fill: var(--gold);
+  stroke: none;
+  font: 700 8.5px/1 var(--sans);
+  text-anchor: middle;
+}
+.mini .me {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+.mini .me stop {
+  stop-color: var(--gold);
+}
+.mini .me stop:first-child {
+  stop-opacity: 0.95;
+}
+.mini .me stop:last-child {
+  stop-opacity: 0.18;
+}
+.mini .cone {
+  fill: url(#ahead);
+  stroke: rgba(var(--c-deep, 8, 28, 26), 0.35);
+  stroke-width: 0.8;
+}
+.mini .arrow {
+  fill: var(--ink);
+  stroke: rgb(var(--c-deep, 8, 28, 26));
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+/* a small map that shows its player somewhere else than in the middle draws them itself */
+.mini:has(canvas[data-own]) .me {
+  display: none;
 }
