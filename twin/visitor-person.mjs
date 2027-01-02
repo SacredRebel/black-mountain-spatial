@@ -86,7 +86,7 @@ export function rigPerson(THREE, model, height = 1.78, sex = 'masculine') {
   const live = g.userData.live = OLD ? null : livePerson(body, rest, sex), older = () => import('./walk-clips.mjs').then(m => m.createWalk(THREE, g, rest, sex)).then(w => { first = w; if (!live || !live.ready) g.userData.walk = w; }, () => { /* gait() keeps walking */ });
   if (live) live.person.ready.then(() => { g.userData.walk = live; }, older); else older();
   g.userData.pose = p => {
-    if (p.mine && globalThis.window){ const b = window.__lemuriaBody ??= {frames:0}; Object.assign(b, {way:myWay(), made:asMade(), doing:activity.now?.id ?? '', x:g.position.x, y:g.position.y, z:g.position.z, yaw:g.rotation.y, speed:p.mover?.speed ?? p.speed ?? 0, frames:b.frames+1}); }   // for the check that walks through every world
+    if (p.mine && globalThis.window){ const b = window.__lemuriaBody ??= {frames:0}, at = g.parent?.position ?? g.position; /* where the visitor stands: the worn person itself stays at 0 in it */ Object.assign(b, {way:myWay(), made:asMade(), doing:activity.now?.id ?? '', x:at.x, y:at.y, z:at.z, yaw:(g.parent ?? g).rotation.y, speed:p.mover?.speed ?? p.speed ?? 0, frames:b.frames+1}); }   // for the check that walks through every world
     // the visitor who chose "As this world was made" goes with the map's first steps
     const made = p.mine && asMade() && !activity.now; if (made && !first && !asked) { asked = true; older(); }
     if (live && !made && p.speed !== undefined && live.pose(p)) { model.position.y = base; clipped = true; return; } live?.left();
